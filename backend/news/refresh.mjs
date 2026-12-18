@@ -53,8 +53,12 @@ async function run(store, [command, ...args]) {
     if ((await refresh(store, args, { pending })).length) process.exitCode = 1;
   } else if (command === 'loop') {
     const ids = (process.env.NEWS_QIDS || '').split(',').filter(Boolean);
+    const { openState } = await import('../../scripts/news/state.mjs');
+    const { schools } = await import('../../scripts/news/catalog.mjs');
+    const state = openState();
     for (;;) {
-      await refresh(store, ids, { pending, ttl: 6 * 3600_000 });
+      const active = [...schools.keys()].filter(id => state.read(id).active);
+      await refresh(store, [...ids, ...active], { pending, ttl: 6 * 3600_000 });
       await sleep(30 * 60_000);
     }
   } else {

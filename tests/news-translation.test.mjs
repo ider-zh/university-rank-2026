@@ -1,0 +1,93 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { openStore } from '../backend/news/store.mjs';
+import { translateNext } from '../backend/news/translate.mjs';
+import { decodeEvents, model, openCodeJSON } from '../backend/news/opencode.mjs';
+
+const qid = 'Q49112';
+const item = {
+  title: 'University opens a library', language: 'en', publishedAt: '2026-12-17T10:00:00Z',
+  source: 'Example', sourceType: 'official', url: 'https://example.org/1',
+};
+
+test('batch alignment and restarts protect existing translations and retry failed rows individually', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'news-batch-'));
+  const path = join(dir, 'batch.sqlite');
+  const store = openStore(path, new Set([qid]));
+  const db = new DatabaseSync(path);
+  t.after(() => { db.close(); store.close(); rmSync(dir, { recursive: true }); });
+  store.ingest(qid, [item, {...item,title:'A second article',url:item.url+'2'}]);
+  const wrongLength = { model, value: {items:[{zh:'错误数据',ja:'誤ったデータ'}]} };
+  assert.equal(await translateNext(db, () => wrongLength, 1), 'deferred');
+  assert.equal(await translateNext(db, assert.fail, 2), 'idle');
+  const inference = prompt => {
+    assert.equal(prompt.includes(item.title) && prompt.includes('A second article'), false);
+    return {model,value:{zh:'文章标题',ja:'記事の見出し'}};
+  };
+  assert.equal(await translateNext(db, inference, 601000), 'saved');
+  assert.equal(await translateNext(db, inference, 602000), 'saved');
+  assert.equal(await translateNext(db, assert.fail, 603000), 'idle');
+  for (const row of store.list(qid).items) assert.equal(row.translations.zh.title, '文章标题');
+});
+
+test('public titles deduplicate, persist, retry missing languages and never follow a changed headline', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'news-titles-'));
+  const path = join(dir, 'db.sqlite');
+  let store = openStore(path, new Set([qid]));
+  const db = new DatabaseSync(path);
+  t.after(() => { db.close(); store.close(); rmSync(dir, { recursive: true }); });
+  store.ingest(qid, [item], {pending: true});
+  assert.equal(await translateNext(db, assert.fail), 'idle');
+  store.review(qid, item.url, 'approved');
+  store.ingest(qid, [{...item, url: item.url + '2'}]);
+  await assert.rejects(translateNext(db, () => ({model:'opencode/other-free', value:{}})), /Unapproved/);
+  assert.equal(await translateNext(db, prompt => {
+    assert.ok(prompt.includes(item.title));
+    assert.ok(!prompt.includes('example.org') && !prompt.includes('Q49112'));
+    return {model, value:{zh:'大学图书馆开馆', ja:'<html>', en:'changed'}};
+  }, 10), 'saved');
+  assert.equal(await translateNext(db, assert.fail, 11), 'idle');
+  store.close();
+  store = openStore(path, new Set([qid]));
+  assert.equal(await translateNext(db, prompt => {
+    assert.ok(prompt.includes('"targets":["ja"]'));
+    return {model, value:{zh:'禁止覆盖',ja:'大学の図書館が開館'}};
+  }, 700000), 'saved');
+  for (const row of store.list(qid).items) {
+    assert.equal(row.title, item.title);
+    assert.equal(row.translations.zh.title, '大学图书馆开馆');
+    assert.equal(row.translations.zh.language, 'zh-Hans');
+    assert.equal(row.translations.ja.source, 'machine');
+    assert.equal(row.translations.ja.model, 'newapi/qwen4-35b-a3b');
+    assert.equal(row.translations.en, undefined);
+  }
+  assert.equal(await translateNext(db, assert.fail), 'idle');
+  store.ingest(qid, [{...item, title:'New headline'}]);
+  assert.equal(store.list(qid).items.find(i => i.title === 'New headline').translations, undefined);
+  await assert.rejects(translateNext(db, () => { throw Error('offline'); }), /offline/);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM news_titles').get().n, 2);
+});
+
+test('reject incomplete, billed, tool or error events and honor the shared persisted lease', async t => {
+  const text = JSON.stringify({type:'text',part:{text:'{"picks":[]}'}}) + '\n';
+  const end = JSON.stringify({type:'step_finish',part:{reason:'stop',cost:0}});
+  assert.deepEqual(decodeEvents(text + end), {picks:[]});
+  for (const output of [text, text + end.replace(':0', ':1'), text + '{"type":"tool_use"}\n' + end,
+    text + '{"type":"error"}\n' + end]) assert.throws(() => decodeEvents(output));
+  const dir = mkdtempSync(join(tmpdir(), 'news-lock-'));
+  const prev = process.env.NEWS_DB;
+  process.env.NEWS_DB = join(dir, 'db.sqlite');
+  t.after(() => {
+    if (prev) process.env.NEWS_DB = prev; else delete process.env.NEWS_DB;
+    rmSync(dir, { recursive: true });
+  });
+  const db = new DatabaseSync(process.env.NEWS_DB);
+  db.exec('CREATE TABLE news_local_inference(id INTEGER PRIMARY KEY,next INTEGER,failures INTEGER);' +
+    'INSERT INTO news_local_inference VALUES(1,9999999999999,0)');
+  db.close();
+  await assert.rejects(openCodeJSON('test'), /Cooldown/);
+});

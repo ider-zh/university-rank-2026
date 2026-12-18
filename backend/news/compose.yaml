@@ -13,6 +13,7 @@ x-app: &app
     - ./data:/data
   environment: &env
     NEWS_DB: /data/news.sqlite
+    NEWS_STATE_DB: /data/discovery.sqlite
 
 services:
   api:
@@ -34,3 +35,21 @@ services:
       <<: *env
       NEWS_QIDS: ${NEWS_QIDS:-}
       NEWS_REVIEW: ${NEWS_REVIEW:-approved}
+
+  translator:
+    <<: *app
+    profiles: ["translate"]
+    working_dir: /tmp
+    command: ["node", "/app/backend/news/translate.mjs"]
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    volumes:
+      - ./translate.mjs:/app/backend/news/translate.mjs:ro
+      - ./opencode.mjs:/app/backend/news/opencode.mjs:ro
+      - ../../scripts/news:/app/scripts/news:ro
+      - ../../src/data/catalog.json:/app/src/data/catalog.json:ro
+      - ../../public/data:/app/public/data:ro
+      - ../../node_modules:/app/node_modules:ro
+      - ${HOME}/.local/share/unirank-oc/1.19.6/package/bin/opencode:/usr/local/bin/opencode:ro
+      - ${HOME}/.local/share/unirank-oc/newapi.json:/run/secrets/newapi.json:ro
+      - ./data:/data

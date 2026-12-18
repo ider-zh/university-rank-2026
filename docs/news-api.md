@@ -40,6 +40,30 @@ curl http://127.0.0.1:8787/api/v1/schools/Q13371/news
 
 无成功导入时 `updatedAt` 为 null、`items` 为空。成功导入时记录 UTC 时间，按学校和去除追踪参数及片段的 URL 去重，增量更新，按发布时间倒序返回最新 20 条已发布记录。来源类型仅接受 official 或 media。整批先校验再事务写入，遇空数组、格式错误、采集超时或异常会保留上次内容及更新时间。
 
+## 新闻语言和配图
+
+GET /api/v1/schools/{QID}/news 沿用 v1。每条记录的 `title`、`language`、`url` 始终指向原文。可选的 `translations` 以 `en`、`zh`、`ja` 为键，每个值包含 `title`、`language`、`source`、`model` 和 UTC `translatedAt`。简体中文语言码为 `zh-Hans`。接口没有可用译文时省略该键，直接显示原文和原语种。以下为一条实际标题的部分字段。
+
+```json
+{
+  "title": "Year in Review: Looking back at NUS in 2026",
+  "language": "en",
+  "translations": {
+    "zh": {
+      "title": "年度回顾：回望新加坡国立大学的2026年",
+      "language": "zh-Hans",
+      "source": "machine",
+      "model": "newapi/qwen4-35b-a3b",
+      "translatedAt": "2026-12-18T05:56:30.722Z"
+    }
+  }
+}
+```
+
+翻译元数据只供审计。站点目前提供中英文路由。新闻组件另支持 ja，未新增日语站点。客户端使用浏览器本地日历日显示相对日期，原始时间戳保留在 time 元素中。新闻区位于学校与校园信息之后，保留 #news、学校 ID 和原文链接。无新闻时隐藏整个区块。
+
+只给已核对的文章关联 `image`，包括站内 `path`、作者 `credit`、授权 `license` 和凭证页 `source`。首条授权图来自 [Futurity 的耶鲁报道](https://www.futurity.org/asteroids-carbon-3356282/)，原图 [Bennu.png](https://commons.wikimedia.org/wiki/File:Bennu.png) 由 NASA Goddard Space Flight Center 和 University of Arizona 制作，页面标明公有领域。未修改的原图存放在 public/news，授权信息见图片版权页。没有授权图或加载失败时改为双栏文字。新图须逐项核对授权、原文关联和版权页，禁止采用任意远程图片地址。
+
 ## 后台刷新与审核
 
 采集进程调用 `scripts/news/collect.mjs` 导出的 `collectNews(qid)`。可一次更新多个 QID，或在独立进程中周期运行。指定 QID 必须属于当前目录。只启动一个循环实例，同批去重并串行处理，每校上限 120 秒。每轮结束等待 30 分钟，跳过 6 小时内成功的学校，失败项下轮重试。单次更新忽略过期时间，部分失败时退出码为 1。
@@ -59,7 +83,7 @@ node backend/news/refresh.mjs review Q13371 https://example.org/article approved
 
 部署目录为 `~/project/unirank-news`，按仓库结构放置下列文件。勿复制凭据、测试数据、Git 目录或本地数据库。
 
-- `backend/news/` 下的三个 mjs 文件及 compose.yaml、`scripts/news/` 下的采集器与来源配置
+- `backend/news/` 下的 mjs 文件及 compose.yaml、`scripts/news/` 下的采集与发现模块
 - `src/data/catalog.json`、其指向的 `public/data/<release>/ranking.json` 和同级的 `universities/` 院校身份数据
 - 根目录 `npm ci` 后的 `node_modules/sax`、`node_modules/ultrahtml` 和 `node_modules/entities` 三个纯 JS 包。更新锁文件后重新检查这三项与其依赖。
 
@@ -77,6 +101,23 @@ docker compose --profile collect up -d collector
 ```
 
 SQLite 使用 WAL，宿主机目录 `backend/news/data/` 必须持久保留。备份时使用 SQLite 在线备份或停掉写入进程后完整备份目录。更新源码后执行 `docker compose restart api`，同时重启使用中的 collector。关闭采集可用 `docker compose --profile collect stop collector`，不会中断读取。
+
+### 本地 OpenCode、增量补译与发现
+
+227 使用独立安装的 OpenCode 1.19.6，保留用户原来的 CLI。Compose 将宿主机 `~/.local/share/unirank-oc/1.19.6/package/bin/opencode` 和只含 newapi provider 的 `~/.local/share/unirank-oc/newapi.json` 只读挂载到 translator。目录权限 0700，凭据文件 0600，只经 SSH 传入，在仓库和部署树之外管理。API、collector 和 Pages 不挂载该文件。用户配置修改前的备份保存在原配置目录。连接 220 的地址沿用现有局域网 HTTP 设置。
+
+每次调用在临时目录使用独立 HOME、最小环境、禁止工具权限、禁共享和插件的 CLI，固定 `newapi/qwen4-35b-a3b` 为唯一模型与辅助模型，不开放模型端口。核对 CLI 完成事件、费用、会话 providerID 和 modelID 后才解析结果。翻译仅发送已批准标题、学校名和必要语言。发现仅传公开院校信息和候选的序号、类型、标签和路径，验证器核对真实来源与文章。两者均调用 `openCodeJSON(prompt)`，返回 `{ model, value }`。共享 SQLite 租约，串行执行，成功后至少间隔两秒，调用失败指数退避，未完成的标题单独排队重试。
+
+翻译按学校、原始标题、原始语言和目标语言去重，四条以内同校合批。原文变化时旧译文保留但不再命中。新增文章无需再次导入。翻译失败期间保留原文。发现每半小时最多三校，以全量目录为候选，优先未尝试的院校，按到期时间、租约和失败记录跳过不可执行项。collector 每轮将 active 的校号加入常规刷新集合。新闻与翻译、模型限速存放在 `NEWS_DB=/data/news.sqlite`，发现、证据、去重及下载退避独立存放在 `NEWS_STATE_DB=/data/discovery.sqlite`。两个文件均需备份。
+
+```sh
+docker compose --profile collect --profile translate config --quiet
+docker compose --profile collect --profile translate up -d --no-deps api collector translator
+docker compose exec -T collector node backend/news/status.mjs
+docker compose logs --tail=20 translator
+```
+
+生产 `NEWS_QIDS` 已持久配置为首批抽测的 40 校。上面的六校命令仅供初始部署，生产更新勿覆盖现有列表。统计命令只读，`outsideConfigured` 包含固定名单外的待测、可尝试、已启用和已发布学校，`available` 按每种语言合计原文及实际可用译文。停止翻译和发现用 `docker compose --profile translate stop translator`。回退后台时恢复备份的脚本和 Compose 配置、重建 api 与 collector，保留数据库新增表和期间采集的记录。
 
 宿主机只映射回环地址。生产机还将 `compose.tunnel.yaml` 放在 `compose.yaml` 旁并命名为 `compose.override.yaml`，让 Compose 在重建时自动将 API 加入现有的 `cloudflared-tunnel_default` 网络。collector 保持在独立网络。部署前可用 `docker compose config --quiet` 校验，再用 `docker compose up -d --no-deps api` 更新 API，无需重启隧道。
 

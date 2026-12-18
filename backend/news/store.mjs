@@ -51,7 +51,28 @@ export function openStore(path = process.env.NEWS_DB ?? 'backend/news/news.sqlit
       status TEXT NOT NULL CHECK(status IN ('pending','approved','rejected')), PRIMARY KEY(qid,url)
     );
     CREATE INDEX IF NOT EXISTS recent_news ON news(qid,status,publishedAt DESC,url);
+    CREATE TABLE IF NOT EXISTS news_titles (
+      qid TEXT NOT NULL, original TEXT NOT NULL, language TEXT NOT NULL,
+      target TEXT NOT NULL CHECK(target IN ('en','zh','ja')), title TEXT NOT NULL,
+      model TEXT NOT NULL, translatedAt TEXT NOT NULL,
+      PRIMARY KEY(qid, original, language, target)
+    );
   `);
+  const translations = db.prepare(`SELECT target,title,model,translatedAt FROM news_titles
+    WHERE qid=? AND original=? AND language=?`);
+  function localize(qid, item) {
+    const rows = translations.all(qid, item.title, item.language);
+    if (rows.length) item.translations = Object.fromEntries(rows.map(({target, ...row}) =>
+      [target, { ...row, language: target === 'zh' ? 'zh-Hans' : target, source: 'machine' }]));
+    // Curated associations only. Never accept an arbitrary image URL from a feed.
+    if (qid === 'Q49112' && item.url === 'https://www.futurity.org/asteroids-carbon-3356282/') {
+      item.image = {
+        path: '/news/bennu.png', credit: 'NASA GSFC / University of Arizona',
+        license: 'Public domain', source: 'https://commons.wikimedia.org/wiki/File:Bennu.png',
+      };
+    }
+    return item;
+  }
   const latest = db.prepare(`
     SELECT title,url,publishedAt,source,language,sourceType FROM news
     WHERE qid=? AND status='approved' ORDER BY publishedAt DESC,url LIMIT 20
@@ -88,7 +109,7 @@ export function openStore(path = process.env.NEWS_DB ?? 'backend/news/news.sqlit
       check(qid);
       return transaction('BEGIN', () => ({
         schemaVersion: 1, entityId: qid, updatedAt: timestamp.get(qid)?.updatedAt ?? null,
-        items: latest.all(qid),
+        items: latest.all(qid).map(item => localize(qid, item)),
       }));
     },
     ingest(qid, items, { pending = false, now = new Date() } = {}) {
