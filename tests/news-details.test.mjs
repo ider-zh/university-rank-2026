@@ -59,8 +59,39 @@ test('only translate stored excerpts, preserve names and stop serving stale data
   assert.equal(row.summary,summary);
   assert.equal(row.author,'Carol Smith');
   assert.equal(row.summaryTranslations.zh.model,model);
+  assert.equal(await translateSummaries(db,prompt=>{
+    assert.match(prompt,/Japanese/);
+    return {model,value:{items:[{ja:'新しい望遠鏡で遠方の銀河を観測できます。'}]}};
+  }),'saved');
+  assert.equal(store.list('Q13371').items[0].summaryTranslations.ja.model,model);
   assert.equal(await translateSummaries(db,assert.fail),'idle');
   store.ingest('Q13371',[{...item,title:'Another title'}]);
   assert.equal(store.list('Q13371').items[0].author,undefined);
   assert.equal(store.list('Q13371').items[0].summary,undefined);
+});
+
+test('long excerpts, independent target retries and stale in-flight summaries survive restart', async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'summary-retry-'));
+  const path=join(dir,'db.sqlite');
+  const id='Q13371';
+  const store=openStore(path,new Set([id]));
+  let db=new DatabaseSync(path);
+  t.after(()=>{ db.close(); store.close(); rmSync(dir,{recursive:true}); });
+  store.ingest(id,[{...item,language:'zh-Hans'}]);
+  db.prepare('INSERT INTO news_details VALUES(?,?,?,?,?,0)').run(id,item.url,item.title,'望远镜用于观测遥远的星系。',null);
+  const long='A large telescope can observe distant galaxies.\n'.repeat(25);
+  assert.equal(await translateSummaries(db,()=>({model,value:{items:[{en:long}]}}),1),'saved');
+  db.close();
+  db=new DatabaseSync(path);
+  const translated=store.list(id).items[0].summaryTranslations;
+  assert.ok(translated.en.summary.length>1024);
+  assert.doesNotMatch(translated.en.summary,/\n/);
+  assert.equal(await translateSummaries(db,()=>({model,value:{items:[{ja:'<html>'}]}}),2),'deferred');
+  assert.equal(await translateSummaries(db,assert.fail,3),'idle');
+  assert.equal(await translateSummaries(db,()=>{
+    store.ingest(id,[{...item,title:'Updated headline'}]);
+    return {model,value:{items:[{ja:'新しい望遠鏡で銀河を観測します。'}]}};
+  },610000),'deferred');
+  assert.equal(db.prepare('SELECT count(*) n FROM news_summaries').get().n,1);
+  assert.equal(store.list(id).items[0].summaryTranslations,undefined);
 });

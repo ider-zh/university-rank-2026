@@ -7,7 +7,17 @@ import { openStore } from './store.mjs';
 // Bound the collector's lifetime even if an upstream request hangs.
 if (!isMainThread) {
   const { collectNews } = await import('../../scripts/news/collect.mjs');
-  parentPort.postMessage(await collectNews(workerData));
+  const { failureCode } = await import('../../scripts/news/network.mjs');
+  const started = Date.now();
+  const attempts = [];
+  const rows = await collectNews(workerData, {
+    onAttempt: ({stage,count,stale}) => {
+      if (count !== undefined) attempts.push([stage,stale ? 'stale' : count]);
+    },
+    onError: (stage,error) => attempts.push([stage,failureCode(error)]),
+  });
+  if (!rows.length) console.warn('empty',workerData,Date.now()-started,JSON.stringify(attempts));
+  parentPort.postMessage(rows);
 }
 
 function collect(qid) {
@@ -56,16 +66,28 @@ async function run(store, [command, ...args]) {
     const { openState } = await import('../../scripts/news/state.mjs');
     const { schools } = await import('../../scripts/news/catalog.mjs');
     const state = openState();
+    let regularAt = 0;
+    const seen = new Map();
     for (;;) {
-      const active = [...schools.keys()].filter(id => state.read(id).active);
-      await refresh(store, [...ids, ...active], { pending, ttl: 6 * 3600_000 });
+      const regular = Date.now() >= regularAt;
+      const due = new Set(regular ? ids : []);
+      for (const id of schools.keys()) {
+        const active = state.read(id).active;
+        if (!active) continue;
+        if (regular || (seen.get(id) !== active.verifiedAt &&
+          !(Date.parse(store.updatedAt(id)) >= active.verifiedAt))) due.add(id);
+        seen.set(id,active.verifiedAt);
+      }
+      if (due.size) await refresh(store, [...due], { pending, ttl: regular ? 6 * 3600_000 : 0 });
+      if (!regular) { await sleep(30000); continue; }
       try {
         const { enrich } = await import('./details.mjs');
         await enrich();
       } catch (error) {
         console.warn('Details deferred', error.name);
       }
-      await sleep(30 * 60_000);
+      regularAt = Date.now() + 30 * 60_000;
+      await sleep(30000);
     }
   } else {
     throw Error('Use import QID FILE, review QID URL STATUS, once QID [...], or loop with NEWS_QIDS');

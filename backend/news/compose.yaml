@@ -39,6 +39,10 @@ services:
   translator:
     <<: *app
     profiles: ["translate"]
+    environment:
+      <<: *env
+      NEWS_DISCOVERY_CONCURRENCY: ${NEWS_DISCOVERY_CONCURRENCY:-3}
+      NEWS_DISCOVERY_INTERVAL_MS: ${NEWS_DISCOVERY_INTERVAL_MS:-2500}
     working_dir: /tmp
     command: ["node", "/app/backend/news/translate.mjs"]
     tmpfs:

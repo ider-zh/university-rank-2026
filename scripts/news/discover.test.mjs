@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { discoverBatch, allowedModel, needsDiscovery, inspectCandidates } from './discover.mjs';
+import { discoverBatch, allowedModel, needsDiscovery, inspectCandidates, recheckCached } from './discover.mjs';
 import { collectNews, identity } from './collect.mjs';
 import { openState } from './state.mjs';
 import { crawlRules, publicIP, safeURL } from './network.mjs';
@@ -203,4 +203,79 @@ test('all catalog rows including unchecked and unavailable schools stay in the d
   for (const row of summary.rows) {
     for (const config of row.configs) assert.ok(identity(row.id)?.owns(config.url), row.id);
   }
+});
+
+test('article dates require an unambiguous published field and a matching H1', async () => {
+  const {load,pages} = fixture();
+  const source = { kind:'list', url:list };
+  pages.set(urls[0], pages.get(urls[0]).replace(published,'December 16, 2026')
+    .replace('<h1>', '<h1>Newsroom</h1><h1>'));
+  const article = pages.get(urls[1]).replace(/<meta property="article:published_time".*?>/,
+    '<article><p class="article-published">This article was published on <time datetime="' + published + '">Dec 15</time></p></article>');
+  pages.set(urls[1],article);
+  assert.equal((await verifiedItems(source,identity(qid),load,now)).length,2);
+  pages.set(urls[0],pages.get(urls[0]).replace('December 16','November 31'));
+  pages.set(urls[1],article.replace('published on','updated on'));
+  assert.deepEqual(await verifiedItems(source,identity(qid),load,now),[]);
+});
+
+test('only a same-origin slash redirect is accepted and article canonical still has to match', async () => {
+  const {load} = fixture();
+  const url = list.slice(0,-1);
+  const read = location => async link => {
+    if (link === url) throw Object.assign(Error('redirect'), {status:301,location});
+    return load(link);
+  };
+  const run = location => verifiedItems({kind:'list',url},identity(qid),read(location),now);
+  assert.equal((await run(list)).length,2);
+  for (const target of ['https://news.yale.edu/news/',list+'?q=x','/login/', 'https://127.0.0.1/news/'])
+    await assert.rejects(run(target), /redirect/);
+});
+
+test('independent claims skip live leases and a late completion cannot overwrite newer evidence', async t => {
+  const dir=mkdtempSync(join(tmpdir(),'news-lease-'));
+  const path=join(dir,'lease.sqlite');
+  const state=openState(path), other=openState(path);
+  t.after(()=>{ state.close(); other.close(); rmSync(dir,{recursive:true}); });
+  const {load}=fixture();
+  const [old]=await discoverBatch([qid],{state,load,now,openCodeJSON:async ()=>{
+    const options={state:other,load,openCodeJSON:async()=>({model,value:{picks}})};
+    assert.deepEqual(await discoverBatch([qid],{...options,now:now+1}),[]);
+    assert.equal((await discoverBatch([qid],{...options,now:now+610000}))[0].status,'active');
+    throw Error('late error');
+  }});
+  assert.equal(old.reason,'lease-lost');
+  assert.equal(state.read(qid).active.evidence.length,2);
+  assert.equal(state.read(qid).failures,0);
+});
+
+test('offline parser recheck requires approved picks, fresh cached robots and two valid articles', async t => {
+  const state=openState(':memory:');
+  t.after(()=>state.close());
+  const {load,pages}=fixture();
+  const candidates=await inspectCandidates(qid,load);
+  const ranked={status:'quarantined',reason:'insufficient-evidence',attemptedAt:now,
+    candidates,picks:[candidates[0]],nextRetry:now+day,model};
+  state.update(qid,()=>ranked);
+  for(const [url,body] of pages) if(url!==home+'robots.txt') state.remember(url,body);
+  await assert.rejects(recheckCached(state,qid,now),/Robots check failed/);
+  assert.deepEqual(state.read(qid),ranked);
+  state.remember(home+'robots.txt',pages.get(home+'robots.txt'));
+  state.update(qid,()=>({model:'other'}));
+  assert.equal(await recheckCached(state,qid,now),false);
+  state.update(qid,()=>({model}));
+  assert.equal(await recheckCached(state,qid,now+day),false);
+  assert.equal(await recheckCached(state,qid,now+1),true);
+  assert.equal(state.read(qid).active.evidence.length,2);
+  assert.equal(await recheckCached(state,qid,now+2),false);
+});
+
+test('reject disallowed event sitemaps before probing or ranking them', async()=>{
+  const {load,pages}=fixture();
+  pages.set(home+'robots.txt','Sitemap: '+home+'sitemap.news-events.xml');
+  const links=await inspectCandidates(qid,async url=>{
+    if(url.includes('events')) throw Object.assign(Error('unexpected probe'),{status:429});
+    return load(url);
+  });
+  assert.ok(!links.some(l=>l.kind==='sitemap'));
 });

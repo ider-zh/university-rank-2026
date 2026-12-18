@@ -40,8 +40,8 @@ import { openCodeJSON } from './backend/news/opencode.mjs';
 const results = await discoverBatch(['Q49112', 'Q218506'], { openCodeJSON, limit: 2 });
 ```
 
-- `discoverBatch` 去重后跳过未知、未到期、已占用的 QID，只返回执行项 `{qid,status,model,nextRetry,reason}`。默认 3 校，上限 20，每校 14 次实际请求。无官方源、连续 3 次来源失败、连续 7 天无结果或最新稿件已过 14 天可触发。用 SQLite 事务抢占单校 10 分钟，网络及模型调用在事务外。失败延后 1 小时起，指数退避至 7 天，适配器可抛出含 `status: 429` 与 `retryAfterMs` 的错误停止当前批次。
-- 从核实的官网抓取公开多语种导航、RSS/Atom 声明、列表与站点地图。只向模型传递精简过的候选编号、类型、路径、标签及公开学校信息。适配器须返回 `{model, value: {picks: [{id: 1, kind: "list"}]}}`，只接受上述本地模型。按优先顺序最多选 3 项，类型限 feed、list、sitemap。额外 URL、未知编号、重复、类型变更或错误模型均拒绝。
+- `discoverBatch` 去重后跳过未知、未到期、已占用的 QID，返回执行项及 phase、checks、elapsedMs、候选与模型选择数量。手工批次默认 3 校，上限 20，每校 14 次实际请求。无官方源、连续 3 次来源失败、连续 7 天无结果或最新稿件已过 14 天可触发。用 SQLite 事务抢占单校 10 分钟，每两分钟续期，过期任务不能覆盖新持有者的结果，网络及模型调用在事务外。失败延后 1 小时起，指数退避至 7 天，适配器可抛出含 `status: 429` 与 `retryAfterMs` 的错误停止当前批次。
+- 从核实的官网抓取公开多语种导航、RSS/Atom 声明、列表与站点地图。只向模型传递精简过的候选编号、类型、主机名、路径、标签及公开学校信息。适配器须返回 `{model, value: {picks: [{id: 1, kind: "list"}]}}`，只接受上述本地模型。按优先顺序最多选 3 项，类型限 feed、list、sitemap。额外 URL、未知编号、重复、类型变更或错误模型均拒绝。
 - 仅允许该校官网或选定新闻子域。验证页必须有相符的 canonical/og:url、标题、发布元数据、语言和近期日期，订阅条目还须与原文标题及日期相符。至少两篇不同原文才切换为 active。歧义进入 quarantined，失败进入 deferred，保留已有源。正常采集每次重验，站点地图仅作链接索引。
 - 运行状态可用 `openState().read(qid)`（`scripts/news/state.mjs`）查看，使用后关闭。按目录版本和 QID 保存候选、选择、证据、模型、现用与前任来源、最后成功时间、失败次数和下次重试时间。时间字段为 Unix 毫秒。诊断、测试、生产分别使用不同库，避免测试结果进入正式采集。
 
@@ -52,6 +52,8 @@ node scripts/news/discover.mjs --verify Q49112
 node scripts/news/discover.mjs --run Q49112
 node scripts/news/collect.mjs Q49112
 ```
+
+解析器更新后可在 collector 执行 `node scripts/news/discover.mjs --recheck-cache QID`。只复核 15 分钟内因证据不足隔离的已审核候选，要求原始模型、序号、URL、类型和入口一致。请求预算为零，重新检查当前身份、缓存的 robots 及文章证据。缺失、失败和未通过时保持原有记录和重试时间。通过后由常规采集器再次复核并按审核设置入库。
 
 单测使用模拟适配器和临时数据库。`--inspect` 仅看真实候选，`--verify` 复核前三个真实候选及其原文，两者均不调模型、不启用来源。`--run` 仅在集成方提供 `backend/news/opencode.mjs` 且已配置独立状态库后使用。真实验收可在新测试库运行最后两条，核对 active 证据和重启后官方来源。2026-12-18 真实预检从耶鲁官网发现 [Yale News](https://news.yale.edu/)，核实 [原文之一](https://news.yale.edu/2026/12/16/snapshots-revisit-some-sights-and-sounds-2026) 等三篇。此项未调用 227 模型，未计作官方启用。
 

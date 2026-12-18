@@ -15,7 +15,10 @@ const details = db.prepare(`SELECT count(i.summary) AS summaries,count(i.author)
   count(CASE WHEN i.author IS NOT NULL AND i.summary IS NOT NULL THEN 1 END) AS both
   FROM news n JOIN news_details i ON n.qid=i.qid AND n.url=i.url AND n.title=i.original
   WHERE n.status='approved'`).get();
-details.translations = db.prepare('SELECT target,count(*) AS total FROM news_summaries GROUP BY target').all();
+details.translations = db.prepare(`SELECT s.target,count(*) AS total FROM news_summaries s
+  WHERE EXISTS (SELECT 1 FROM news n JOIN news_details i ON n.qid=i.qid AND n.url=i.url AND n.title=i.original
+    WHERE n.status='approved' AND n.qid=s.qid AND n.language=s.language AND i.summary=s.original)
+  GROUP BY s.target`).all();
 const titles = db.prepare('SELECT target FROM news_titles WHERE qid=? AND original=? AND language=?');
 const available = { en:0, zh:0, ja:0 };
 let translated = 0;
@@ -40,17 +43,24 @@ function summary(pool) {
     scheduled: count(id => configured.has(id) || read(id).active),
   };
 }
+const reasons = {};
+let inFlight = 0;
+for (const id of ids) {
+  const {reason,leaseUntil} = read(id);
+  if (leaseUntil > now) inFlight++;
+  if (reason) reasons[reason] = (reasons[reason] || 0) + 1;
+}
 const latest = ids.filter(id => read(id).attemptedAt)
   .sort((a,b) => read(b).attemptedAt - read(a).attemptedAt).slice(0,10).map(id => {
-    const { status, model, reason, nextRetry } = read(id);
-    return { id, configured: configured.has(id), status, model, reason,
+    const { status, model, reason, nextRetry, elapsedMs, phase, checks } = read(id);
+    return { id, configured: configured.has(id), status, model, reason, elapsedMs, phase, checks,
       nextRetry: nextRetry ? new Date(nextRetry).toISOString() : null };
   });
 const next = db.prepare('SELECT next FROM discovery_schedule WHERE id=1').get()?.next;
 console.log(JSON.stringify({
   release, asOf: new Date(now).toISOString(), all: summary(ids), configured: summary([...configured]),
   outsideConfigured: summary(extra), approved: news.length, translated, available, details,
-  nextDiscovery: next ? new Date(next).toISOString() : null, latest,
+  inFlight, reasons, nextDiscovery: next ? new Date(next).toISOString() : null, latest,
 }, null, 2));
 state.close();
 db.close();

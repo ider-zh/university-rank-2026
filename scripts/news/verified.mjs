@@ -10,7 +10,7 @@ const newsroom = /(?:news|press|stories|media-cent(?:er|re)|aktuelles|nachrichte
 const untrusted = /(?:^|[./_-])(?:blogs?|forums?|wiki|people|users?|profiles?|students?|events?|jobs?|careers?|login|logout|calendar|admin|search|redirect|accounts?|comments?|members?|wp-admin|uploads?)(?:[./_-]|$)/i;
 const articlePath = /^\/[\p{L}\p{N}._%/-]{5,}$/u;
 
-function visibleURL(value, base, school) {
+export function visibleURL(value, base, school) {
   const u = safeURL(value, base);
   if (!u || !school.owns(u.href) || u.search || untrusted.test(u.hostname + u.pathname)) return;
   const prefix = u.hostname === school.host ? '' : u.hostname.slice(0, -school.host.length - 1);
@@ -26,8 +26,10 @@ export function candidateLinks(html, base, school) {
   const candidates = new Map();
   for (const link of [...all(doc, 'link'), ...all(doc, 'a')]) {
     const { href, type, title, rel } = link.attributes;
-    const u = visibleURL(href, base, school);
-    if (!u || u.href === base || candidates.has(u.href)) continue;
+    // Convert explicit HTTP links to HTTPS before the same URL and ownership checks.
+    if (typeof href !== 'string') continue;
+    const u = visibleURL(href.replace(/^http:\/\//i, 'https://'), base, school);
+    if (!u || /^\/_blank\/?$/i.test(u.pathname) || u.href === base || candidates.has(u.href)) continue;
     const label = clean(title || text(link)).replace(/[^\p{L}\p{N} -]/gu, '').slice(0, 64);
     const path = decodeURIComponent(u.pathname);
     let kind;
@@ -39,7 +41,14 @@ export function candidateLinks(html, base, school) {
     if (kind) candidates.set(u.href, { kind, url: u.href, label, from: base });
     if (candidates.size === 24) break;
   }
-  return [...candidates.values()];
+  // A generic "Read more" article must not displace a linked official news index.
+  const score = ({kind,url}) => {
+    if (kind === 'feed') return 0;
+    const path = new URL(url).pathname;
+    if (kind === 'sitemap') return 2;
+    return path === '/' || /\/(?:news|press|stories|newsroom|latest|news-center)\/?$/i.test(path) ? 1 : 3;
+  };
+  return [...candidates.values()].sort((a,b) => score(a)-score(b));
 }
 
 export function sitemapLinks(xml) {
@@ -47,11 +56,19 @@ export function sitemapLinks(xml) {
   return [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].slice(0, 3000).map(m => decodeHTML(m[1]));
 }
 
-function articleDetails(html, url) {
+function publicationDate(value) {
+  const match = /^([A-Z][a-z]+) (\d{1,2}), (20\d\d)$/.exec(value);
+  if (!match) return value;
+  const month = 'January February March April May June July August September October November December'
+    .split(' ').indexOf(match[1]) + 1;
+  return month ? [match[3], String(month).padStart(2, '0'), match[2].padStart(2, '0')].join('-') : value;
+}
+
+function articleDetails(html, url, note) {
   const doc = parse(html);
   const meta = new Map(all(doc, 'meta').map(({ attributes: a }) => [a.property || a.name || a.itemprop, a.content]));
   const canonical = all(doc, 'link').find(n => n.attributes.rel === 'canonical')?.attributes.href || meta.get('og:url');
-  if (safeURL(canonical, url)?.href !== url) return;
+  if (safeURL(canonical, url)?.href !== url) return note('canonical');
   let date = meta.get('article:published_time') || meta.get('datePublished');
   let headline = meta.get('og:title');
   let article = meta.get('og:type') === 'article' || !!meta.get('article:published_time');
@@ -67,24 +84,54 @@ function articleDetails(html, url) {
       }
     } catch { /* ignore malformed structured data */ }
   }
-  const title = clean(text(one(doc, 'h1')));
+  // Explicit article-level publication metadata only. Never a generic page timestamp.
+  if (!date) {
+    const dates = all(doc, 'article').flatMap(node => all(node, 'time'))
+      .filter(t => t.parent.attributes.class?.split(/\s+/).includes('article-published'));
+    if (dates.length === 1 && /This article was published on/i.test(text(dates[0].parent))) {
+      date = dates[0].attributes.datetime;
+      article = true;
+    }
+  }
+  const headings = all(doc, 'h1').map(h => clean(text(h)));
+  const title = headings.length === 1 ? headings[0] : headings.find(t => normalize(t) === normalize(decodeHTML(headline || '')));
   const language = one(doc, 'html')?.attributes.lang;
-  if (!article || !date || !language || title.length < 6 || !normalize(headline).includes(normalize(title))) return;
+  if (!article || !date || !language) return note('article-metadata');
+  if (!title || title.length < 6 || !normalize(decodeHTML(headline || '')).includes(normalize(title))) return note('headline');
   try {
-    return { title, date, url, language: Intl.getCanonicalLocales(language)[0] };
-  } catch { return; }
+    return { title, date: publicationDate(date), url, language: Intl.getCanonicalLocales(language)[0] };
+  } catch { return note('language'); }
+}
+
+// Follow one same-origin trailing-slash correction. The destination still goes
+// through ownership, robots, rate limiting, DNS and canonical validation.
+export async function loadSource(url, school, load, note = () => {}) {
+  try { return { url, body: await load(url) }; }
+  catch (error) {
+    if (![301,302,307,308].includes(error.status)) throw error;
+    const next = visibleURL(error.location, url, school);
+    if (!next || next.href === url || next.href.replace(/\/$/, '') !== url.replace(/\/$/, '')) throw error;
+    note('slash-redirect');
+    return { url: next.href, body: await load(next.href) };
+  }
 }
 
 // Discovery and every subsequent refresh share the same article-level checks.
 // Never infer publication dates from sitemap lastmod, a URL, or the crawl time.
-export async function verifiedItems(source, school, load, now, maxArticles = 4) {
-  const base = visibleURL(source.url, school.website, school);
-  if (!base || !['list', 'feed', 'sitemap'].includes(source.kind)) throw Error('Invalid source');
-  const body = await load(base.href);
+export async function verifiedItems(source, school, load, now, maxArticles = 4, note = () => {}) {
+  let base = visibleURL(source.url, school.website, school);
+  if (!base || !['list', 'feed', 'sitemap'].includes(source.kind))
+    throw Object.assign(Error('Invalid source'), { category: 'source-policy' });
+  const {url: final, body} = await loadSource(base.href, school, load, note);
+  base = new URL(final);
   const profile = { name: school.query, list: base.href, path: articlePath };
   const isFeed = source.kind === 'feed';
   let rows;
-  if (isFeed) rows = selectItems(parseFeed(body), profile, now);
+  if (isFeed) {
+    try { rows = selectItems(parseFeed(body), profile, now); }
+    catch { throw Object.assign(Error('Invalid feed'), { category: 'feed-parse' }); }
+    if (!rows.length) note('feed-empty-or-stale');
+  }
   else if (source.kind === 'sitemap') rows = sitemapLinks(body).map(url => ({ url }));
   else rows = all(parse(body), 'a').map(a => ({ url: a.attributes.href }));
   const links = new Map();
@@ -98,17 +145,20 @@ export async function verifiedItems(source, school, load, now, maxArticles = 4) 
     links.set(u.href, row);
     if (links.size >= 200) break;
   }
+  if (!links.size) note('no-article-links');
   const items = [];
   let failure;
   const datedPath = url => Number(/\/20\d\d[/-]\d\d[/-]/.test(url));
   const ranked = [...links].sort(([a], [b]) => datedPath(b) - datedPath(a));
   for (const [url, row] of ranked.slice(0, maxArticles)) {
     try {
-      const article = articleDetails(await load(url), url);
+      const page = await loadSource(url, school, load, note);
+      const article = articleDetails(page.body, page.url, note);
       if (!article) continue;
       const [item] = selectItems([article], { ...profile, language: article.language }, now);
-      if (!item || (isFeed && (normalize(row.title) !== normalize(item.title)
-        || Math.abs(Date.parse(item.publishedAt) - Date.parse(row.publishedAt)) > 86400_000))) continue;
+      if (!item) { note('item-invalid-or-stale'); continue; }
+      if (isFeed && (normalize(row.title) !== normalize(item.title)
+        || Math.abs(Date.parse(item.publishedAt) - Date.parse(row.publishedAt)) > 86400_000)) { note('feed-mismatch'); continue; }
       if (!items.some(i => normalize(i.title) === normalize(item.title))) items.push(item);
     } catch (error) {
       failure = error;

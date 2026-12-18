@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { openStore } from '../backend/news/store.mjs';
-import { translateNext } from '../backend/news/translate.mjs';
+import { modelQueue, discoveryOrder, translateNext } from '../backend/news/translate.mjs';
 import { decodeEvents, model, openCodeJSON } from '../backend/news/opencode.mjs';
 
 const qid = 'Q49112';
@@ -90,4 +90,60 @@ test('reject incomplete, billed, tool or error events and honor the shared persi
     'INSERT INTO news_local_inference VALUES(1,9999999999999,0)');
   db.close();
   await assert.rejects(openCodeJSON('test'), /Cooldown/);
+});
+
+test('model calls are serial and alternate fairly through a busy lease and a gateway failure', async () => {
+  const seen = [], logs = [];
+  let active = 0;
+  const submit = modelQueue(async job => {
+    assert.equal(++active,1);
+    seen.push(job);
+    await Promise.resolve();
+    --active;
+    if (seen.length===1) throw Object.assign(Error('Cooldown'), {category:'model-lease',retryAfterMs:100});
+    if (job==='private-title') throw Object.assign(Error('private text'), {category:'gateway-429'});
+    return job;
+  }, async()=>{}, (...args)=>logs.push(args));
+  const done = await Promise.allSettled([submit('discovery')('a'), submit('discovery')('b'),
+    submit('title')('private-title'),submit('summary')('s')]);
+  assert.deepEqual(seen,['a','a','private-title','b','s']);
+  assert.deepEqual(done.map(x=>x.status),['fulfilled','fulfilled','rejected','fulfilled']);
+  assert.doesNotMatch(JSON.stringify(logs),/private/);
+  assert.match(JSON.stringify(logs),/gateway-429/);
+});
+
+test('diagnostics distinguish gateway, CLI, JSON and shape without echoing remote messages', () => {
+  const end = JSON.stringify({type:'step_finish',part:{reason:'stop',cost:0}});
+  const reply = text => JSON.stringify({type:'text',part:{text}})+'\n'+end;
+  for (const [stdout,category] of [
+    ['bad','cli-events-json'], [reply('private text'),'model-json'], [reply('[]'),'model-shape'],
+    [JSON.stringify({type:'error',error:{data:{statusCode:503,message:'private text'}}}),'gateway-503']]) {
+    assert.throws(()=>decodeEvents(stdout),{category,message:category});
+  }
+});
+
+test('untested schools precede retries, with an explicit retry turn and no leased/blocked work', () => {
+  const previous = 'Q49114';
+  const state = {read:id=>id===previous?{attemptedAt:10}:id==='Q49088'?{leaseUntil:40}:id==='Q7842'?{nextRetry:40}:{}};
+  const ordered = discoveryOrder(state,20);
+  assert.equal(ordered.at(-1),previous);
+  assert.equal(discoveryOrder(state,20,true)[0],previous);
+  assert.ok(!ordered.includes('Q49088')&&!ordered.includes('Q7842'));
+});
+
+test('a timed-out batch retries individual headlines after one minute', async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'news-timeout-'));
+  const path=join(dir,'news.sqlite');
+  const store=openStore(path,new Set([qid]));
+  const db=new DatabaseSync(path);
+  t.after(()=>{db.close();store.close();rmSync(dir,{recursive:true});});
+  store.ingest(qid,[item,{...item,title:'A second article',url:item.url+'2'}]);
+  await assert.rejects(translateNext(db,()=>{
+    throw Object.assign(Error('timeout'),{category:'cli-timeout-generation'});
+  },1),/timeout/);
+  assert.equal(await translateNext(db,assert.fail,59000),'idle');
+  assert.equal(await translateNext(db,prompt=>{
+    assert.ok(!prompt.includes(item.title)||!prompt.includes('A second article'));
+    return {model,value:{zh:'新图书馆开放',ja:'新しい図書館が開館'}};
+  },61000),'saved');
 });

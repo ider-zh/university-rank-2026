@@ -68,7 +68,7 @@ GET /api/v1/schools/{QID}/news 沿用 v1。每条记录的 `title`、`language`�
 
 原文摘要和署名分别用可选字段 `summary` 和 `author`。署名按原文显示，优先采用明确的文章署名，过滤机构、摄影说明及联系信息。摘要先匹配原文标题、规范链接、description、文章结构化数据和导语，再尝试按标题和 URL 精确匹配订阅摘要。去除 HTML、重复标题和模板。没有可靠字段就省略。详情按学校、URL、原题持久化，已批准新闻才进入采集。采集循环复用发现模块的域名检查、robots.txt、请求预算、限速和缓存，抓取失败延后六小时。
 
-可选的 `summaryTranslations.zh.summary` 和 `summaryTranslations.en.summary` 提供站点译文，同对象的 language、source、model 和 translatedAt 记录溯源。模型只翻译已有摘要，原文署名不进模型。未得到当前页面语言的摘要时隐藏该段。署名与本地相对日期同排，摘要至多两行。
+可选的 `summaryTranslations.zh.summary`、`summaryTranslations.en.summary` 和 `summaryTranslations.ja.summary` 提供站点译文，同对象的 language、source、model 和 translatedAt 记录溯源。模型只翻译已有摘要，原文署名不进模型。未得到当前页面语言的摘要时隐藏该段。署名与本地相对日期同排，摘要至多两行。
 
 在部署目录可执行 `docker compose exec -T collector node backend/news/details.mjs` 手动处理到期的回填任务。使用 `docker compose exec -T collector node backend/news/status.mjs` 查看 details 的摘要、作者、两者都有和翻译数量。
 
@@ -114,9 +114,11 @@ SQLite 使用 WAL，宿主机目录 `backend/news/data/` 必须持久保留。�
 
 227 使用独立安装的 OpenCode 1.19.6，保留用户原来的 CLI。Compose 将宿主机 `~/.local/share/unirank-oc/1.19.6/package/bin/opencode` 和只含 newapi provider 的 `~/.local/share/unirank-oc/newapi.json` 只读挂载到 translator。目录权限 0700，凭据文件 0600，只经 SSH 传入，在仓库和部署树之外管理。API、collector 和 Pages 不挂载该文件。用户配置修改前的备份保存在原配置目录。连接 220 的地址沿用现有局域网 HTTP 设置。
 
-每次调用在临时目录使用独立 HOME、最小环境、禁止工具权限、禁共享和插件的 CLI，固定 `newapi/qwen4-35b-a3b` 为唯一模型与辅助模型，不开放模型端口。核对 CLI 完成事件、费用、会话 providerID 和 modelID 后才解析结果。翻译仅发送已批准标题、学校名和必要语言。发现仅传公开院校信息和候选的序号、类型、标签和路径，验证器核对真实来源与文章。两者均调用 `openCodeJSON(prompt)`，返回 `{ model, value }`。共享 SQLite 租约，串行执行，成功后至少间隔两秒，调用失败指数退避，未完成的标题单独排队重试。
+每次调用在临时目录使用独立 HOME、最小环境、禁止工具权限、禁共享和插件的 CLI，固定 `newapi/qwen4-35b-a3b` 为唯一模型与辅助模型，不开放模型端口。核对 CLI 完成事件、费用、会话 providerID 和 modelID 后才解析结果。翻译仅发送已批准的标题或已有摘要、学校名和必要语言。发现仅传公开院校信息和候选的序号、类型、标签、主机名和路径，验证器核对真实来源与文章。两者均调用 `openCodeJSON(prompt)`，返回 `{ model, value }`。共享 SQLite 租约，串行执行，成功后至少间隔两秒，调用失败指数退避，未完成的标题单独排队重试。
 
-翻译按学校、原始标题、原始语言和目标语言去重，四条以内同校合批。原文变化时旧译文保留但不再命中。新增文章无需再次导入。翻译失败期间保留原文。发现每半小时最多三校，以全量目录为候选，优先未尝试的院校，按到期时间、租约和失败记录跳过不可执行项。collector 每轮将 active 的校号加入常规刷新集合。新闻与翻译、模型限速存放在 `NEWS_DB=/data/news.sqlite`，发现、证据、去重及下载退避独立存放在 `NEWS_STATE_DB=/data/discovery.sqlite`。两个文件均需备份。
+翻译按学校、原始标题、原始语言和目标语言去重，四条以内同校合批，合批标题共计不超过 200 字符。多条标题生成超时后一分钟起单条重试。原文变化时旧译文保留但不再命中。新增文章无需再次导入。翻译失败期间保留原文。标题与摘要轮换，摘要按目标语言独立退避，优先语言游标持久化。每次摘要只请求一个目标，最多三条同校记录、总计 480 字符，翻译字段最多 2400 字符。失败不覆盖任何已有译文。发现和翻译共享串行模型，双方有任务时交替，每次调用后按共享租约和指数退避等待。
+
+发现按目录持续推进，优先未尝试的院校，每十次给到期重试一次优先机会。可在后台 Compose 的 .env 中设置 NEWS_DISCOVERY_CONCURRENCY（1–6，默认 3）及 NEWS_DISCOVERY_INTERVAL_MS（1000–600000，默认 2500），只需重建 translator。每个并发任务都等到网络、模型及证据复核结束才领取下一校。域名请求仍由共享 SQLite 限速，各校租约每两分钟续期，异常退出后最多十分钟解锁。collector 每 30 秒检查新激活来源并重新核验，常规批次维持半小时间隔与六小时缓存。新闻与翻译、模型限速存放在 `NEWS_DB=/data/news.sqlite`，发现、证据、去重及下载退避独立存放在 `NEWS_STATE_DB=/data/discovery.sqlite`。两个文件均需备份。
 
 ```sh
 docker compose --profile collect --profile translate config --quiet
@@ -125,7 +127,7 @@ docker compose exec -T collector node backend/news/status.mjs
 docker compose logs --tail=20 translator
 ```
 
-生产 `NEWS_QIDS` 已持久配置为首批抽测的 40 校。上面的六校命令仅供初始部署，生产更新勿覆盖现有列表。统计命令只读，`outsideConfigured` 包含固定名单外的待测、可尝试、已启用和已发布学校，`available` 按每种语言合计原文及实际可用译文。停止翻译和发现用 `docker compose --profile translate stop translator`。回退后台时恢复备份的脚本和 Compose 配置、重建 api 与 collector，保留数据库新增表和期间采集的记录。
+生产 `NEWS_QIDS` 已持久配置为首批抽测的 40 校。上面的六校命令仅供初始部署，生产更新勿覆盖现有列表。统计命令只读，`outsideConfigured` 包含固定名单外的待测、可尝试、已启用和已发布学校，`available` 按每种语言合计原文及实际可用译文。status 中的 inFlight 为未到期的租约数，reasons 是各校最近一次状态分布，流量和速率应按带时间戳的容器日志计算。inference 记录任务类别、结果和本次调用毫秒数，translation 包含排队耗时，discovery 的 phase、checks 和 elapsedMs 区分候选、模型、证据和实际用时。模型租约或退避期间不把校记成失败。停止翻译和发现用 `docker compose --profile translate stop translator`。回退调度器时恢复备份的采集和翻译脚本及 Compose 配置，仅重建 translator 与 collector，保留数据库新增表和期间采集的记录。
 
 宿主机只映射回环地址。生产机还将 `compose.tunnel.yaml` 放在 `compose.yaml` 旁并命名为 `compose.override.yaml`，让 Compose 在重建时自动将 API 加入现有的 `cloudflared-tunnel_default` 网络。collector 保持在独立网络。部署前可用 `docker compose config --quiet` 校验，再用 `docker compose up -d --no-deps api` 更新 API，无需重启隧道。
 

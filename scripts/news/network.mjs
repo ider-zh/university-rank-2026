@@ -98,6 +98,28 @@ export function crawlRules(body, path) {
   return delay;
 }
 
+// Only bounded labels go to state and logs. Never record URLs, headers or remote messages.
+export function failureCode(error) {
+  if (error.category) return error.category;
+  if (error.message === 'Disallowed by robots.txt') return 'robots-denied';
+  if (error.message === 'Crawl delay exceeds budget') return 'robots-delay';
+  if (error.message === 'Host in backoff') return 'host-backoff';
+  if (error.message === 'Request budget exhausted') return 'request-budget';
+  if (error.message === 'Non-public DNS address') return 'dns-blocked';
+  if (error.message === 'Unsafe URL') return 'unsafe-url';
+  if (error.message === 'Homepage redirect limit') return 'redirect-limit';
+  if (error.message === 'News response too large') return 'response-limit';
+  if (error.message === 'Invalid response') return 'invalid-response';
+  if (error.message === 'Restricted') return 'restricted';
+  if (error.status >= 300 && error.status <= 599) return 'http-' + error.status;
+  if (error.name === 'AbortError' || error.code === 'ETIMEDOUT') return 'network-timeout';
+  if (['ENOTFOUND','EAI_AGAIN','ECONNRESET','ECONNREFUSED','EHOSTUNREACH'].includes(error.code))
+    return error.code.toLowerCase();
+  if (/TLS|CERT|SSL/.test(error.code)) return 'tls';
+  if (/^Backoff/.test(error.message)) return 'cache-backoff';
+  return 'parse-or-request';
+}
+
 export function downloader(state, budget = 14) {
   async function load(url, delay = 1200) {
     const u = safeURL(url);
@@ -126,13 +148,18 @@ export function downloader(state, budget = 14) {
       const next = safeURL(error.location, file);
       if (next && [301, 302, 307, 308].includes(error.status) && !next.search && next.pathname === file.pathname
         && next.hostname.replace(/^www\./, '') === u.hostname.replace(/^www\./, '')) return load(next.href);
-      throw Object.assign(Error('Robots check failed'), { status: error.status });
+      throw error;
     }
   }
   load.discovered = async url => {
     const u = safeURL(url);
     if (!u) throw Error('Unsafe URL');
-    const rules = await robots(u);
+    let rules;
+    try { rules = await robots(u); }
+    catch (error) {
+      throw Object.assign(Error('Robots check failed'), { status: error.status,
+        retryAfterMs: error.retryAfterMs, category: 'robots-' + failureCode(error) });
+    }
     if (u.pathname === '/robots.txt') return rules;
     return load(url, crawlRules(rules, decodeURIComponent(u.pathname)));
   };
