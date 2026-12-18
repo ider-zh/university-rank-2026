@@ -64,6 +64,14 @@ GET /api/v1/schools/{QID}/news 沿用 v1。每条记录的 `title`、`language`�
 
 只给已核对的文章关联 `image`，包括站内 `path`、作者 `credit`、授权 `license` 和凭证页 `source`。首条授权图来自 [Futurity 的耶鲁报道](https://www.futurity.org/asteroids-carbon-3356282/)，原图 [Bennu.png](https://commons.wikimedia.org/wiki/File:Bennu.png) 由 NASA Goddard Space Flight Center 和 University of Arizona 制作，页面标明公有领域。未修改的原图存放在 public/news，授权信息见图片版权页。没有授权图或加载失败时改为双栏文字。新图须逐项核对授权、原文关联和版权页，禁止采用任意远程图片地址。
 
+### 摘要与署名
+
+原文摘要和署名分别用可选字段 `summary` 和 `author`。署名按原文显示，优先采用明确的文章署名，过滤机构、摄影说明及联系信息。摘要先匹配原文标题、规范链接、description、文章结构化数据和导语，再尝试按标题和 URL 精确匹配订阅摘要。去除 HTML、重复标题和模板。没有可靠字段就省略。详情按学校、URL、原题持久化，已批准新闻才进入采集。采集循环复用发现模块的域名检查、robots.txt、请求预算、限速和缓存，抓取失败延后六小时。
+
+可选的 `summaryTranslations.zh.summary` 和 `summaryTranslations.en.summary` 提供站点译文，同对象的 language、source、model 和 translatedAt 记录溯源。模型只翻译已有摘要，原文署名不进模型。未得到当前页面语言的摘要时隐藏该段。署名与本地相对日期同排，摘要至多两行。
+
+在部署目录可执行 `docker compose exec -T collector node backend/news/details.mjs` 手动处理到期的回填任务。使用 `docker compose exec -T collector node backend/news/status.mjs` 查看 details 的摘要、作者、两者都有和翻译数量。
+
 ## 后台刷新与审核
 
 采集进程调用 `scripts/news/collect.mjs` 导出的 `collectNews(qid)`。可一次更新多个 QID，或在独立进程中周期运行。指定 QID 必须属于当前目录。只启动一个循环实例，同批去重并串行处理，每校上限 120 秒。每轮结束等待 30 分钟，跳过 6 小时内成功的学校，失败项下轮重试。单次更新忽略过期时间，部分失败时退出码为 1。

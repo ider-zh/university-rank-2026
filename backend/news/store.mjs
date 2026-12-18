@@ -57,13 +57,32 @@ export function openStore(path = process.env.NEWS_DB ?? 'backend/news/news.sqlit
       model TEXT NOT NULL, translatedAt TEXT NOT NULL,
       PRIMARY KEY(qid, original, language, target)
     );
+    CREATE TABLE IF NOT EXISTS news_details (
+      qid TEXT, url TEXT, original TEXT, summary TEXT, author TEXT, next INTEGER,
+      PRIMARY KEY(qid,url,original)
+    );
+    CREATE TABLE IF NOT EXISTS news_summaries (
+      qid TEXT, original TEXT, language TEXT, target TEXT, summary TEXT NOT NULL,
+      model TEXT NOT NULL, translatedAt TEXT NOT NULL, PRIMARY KEY(qid,original,language,target)
+    );
   `);
+  const details = db.prepare('SELECT summary,author FROM news_details WHERE qid=? AND url=? AND original=?');
+  const summaries = db.prepare('SELECT target,summary,model,translatedAt FROM news_summaries ' +
+    'WHERE qid=? AND original=? AND language=?');
   const translations = db.prepare(`SELECT target,title,model,translatedAt FROM news_titles
     WHERE qid=? AND original=? AND language=?`);
   function localize(qid, item) {
     const rows = translations.all(qid, item.title, item.language);
     if (rows.length) item.translations = Object.fromEntries(rows.map(({target, ...row}) =>
       [target, { ...row, language: target === 'zh' ? 'zh-Hans' : target, source: 'machine' }]));
+    const info = details.get(qid, item.url, item.title);
+    if (info?.author) item.author = info.author;
+    if (info?.summary) {
+      item.summary = info.summary;
+      const localized = summaries.all(qid, info.summary, item.language);
+      if (localized.length) item.summaryTranslations = Object.fromEntries(localized.map(({target, ...row}) =>
+        [target, { ...row, language: target === 'zh' ? 'zh-Hans' : target, source: 'machine' }]));
+    }
     // Curated associations only. Never accept an arbitrary image URL from a feed.
     if (qid === 'Q49112' && item.url === 'https://www.futurity.org/asteroids-carbon-3356282/') {
       item.image = {

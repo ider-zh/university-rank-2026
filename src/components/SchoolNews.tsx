@@ -10,6 +10,9 @@ type NewsItem = {
   source: string;
   language: string;
   sourceType: 'official' | 'media';
+  author?: string;
+  summary?: string;
+  summaryTranslations?: Partial<Record<NewsLocale, { summary: string; language: string }>>;
   translations?: Partial<Record<NewsLocale, {
     title: string; language: string; source: 'machine'; model: string; translatedAt: string;
   }>>;
@@ -144,6 +147,14 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
     const entry = item.translations?.[locale];
     const translated = entry?.source === 'machine' && typeof entry.title === 'string'
       && entry.title.trim() && entry.language === (locale === 'zh' ? 'zh-Hans' : locale);
+    const author = typeof item.author === 'string' ? item.author.trim() : '';
+    const localized = item.summaryTranslations?.[locale];
+    const original = new Intl.Locale(item.language);
+    const sameLanguage = original.language === locale && (locale !== 'zh' || original.maximize().script === 'Hans');
+    const summary = typeof item.summary !== 'string' || !item.summary.trim() ? '' :
+      sameLanguage ? item.summary.trim() :
+      localized?.language === (locale === 'zh' ? 'zh-Hans' : locale) && typeof localized.summary === 'string'
+        ? localized.summary.trim() : '';
     return (
       <a href={item.url} target="_blank" rel="noopener noreferrer" hrefLang={item.language}
         className="group block min-w-0 wrap-anywhere">
@@ -154,10 +165,13 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
             (featured ? 'text-xl md:text-2xl' : 'text-lg')}>
           {translated ? entry.title : item.title} <span aria-hidden="true" className="text-sm text-accent">↗</span>
         </span>
-        <span className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs leading-5 text-muted">
+        {summary && <span lang={locale} dir="auto"
+          className="mt-2 line-clamp-2 text-sm leading-6 text-muted" data-news-summary>{summary}</span>}
+        <span className="mt-2 flex min-w-0 items-baseline gap-2 text-xs leading-5 text-muted sm:gap-3">
           <time dateTime={item.publishedAt} title={dates.format(new Date(item.publishedAt))}
-            className="font-semibold text-accent tabular-nums">{relativeDay(item.publishedAt, locale, now)}</time>
-          {!translated && <span>{languages.of(new Intl.Locale(item.language).baseName) || item.language}</span>}
+            className="shrink-0 whitespace-nowrap font-semibold text-accent tabular-nums">{relativeDay(item.publishedAt, locale, now)}</time>
+          {author && <bdi data-news-author className="min-w-0 max-w-[52%] truncate sm:max-w-[65%]">{author}</bdi>}
+          {!translated && !sameLanguage && <span className="min-w-0 truncate">{languages.of(original.baseName) || item.language}</span>}
         </span>
         <span className="sr-only">{copy.open}</span>
       </a>

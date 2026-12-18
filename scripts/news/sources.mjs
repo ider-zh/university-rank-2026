@@ -166,7 +166,7 @@ export function parseList(html, profile) {
 const feedFields = new Map([['title', 'title'], ['link', 'url'], ['pubDate', 'date'],
   ['published', 'date'], ['dc:date', 'date'], ['guid', 'guid']]);
 
-export function parseFeed(xml) {
+export function parseFeed(xml, { details = false } = {}) {
   const parser = sax.parser(true, { strictEntities: true });
   const items = [];
   const stack = [];
@@ -182,6 +182,7 @@ export function parseFeed(xml) {
         if (!attributes.rel || attributes.rel === 'alternate') item.url = attributes.href;
       } else {
         field = feedFields.get(name);
+        if (details && (name === 'description' || name === 'summary')) field = 'summary';
       }
     }
   };

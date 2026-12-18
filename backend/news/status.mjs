@@ -11,6 +11,11 @@ const configured = new Set((process.env.NEWS_QIDS || '').split(',').filter(id =>
 const now = Date.now();
 const news = db.prepare("SELECT qid,title,language FROM news WHERE status='approved'").all();
 const published = new Set(news.map(r => r.qid));
+const details = db.prepare(`SELECT count(i.summary) AS summaries,count(i.author) AS authors,
+  count(CASE WHEN i.author IS NOT NULL AND i.summary IS NOT NULL THEN 1 END) AS both
+  FROM news n JOIN news_details i ON n.qid=i.qid AND n.url=i.url AND n.title=i.original
+  WHERE n.status='approved'`).get();
+details.translations = db.prepare('SELECT target,count(*) AS total FROM news_summaries GROUP BY target').all();
 const titles = db.prepare('SELECT target FROM news_titles WHERE qid=? AND original=? AND language=?');
 const available = { en:0, zh:0, ja:0 };
 let translated = 0;
@@ -44,7 +49,7 @@ const latest = ids.filter(id => read(id).attemptedAt)
 const next = db.prepare('SELECT next FROM discovery_schedule WHERE id=1').get()?.next;
 console.log(JSON.stringify({
   release, asOf: new Date(now).toISOString(), all: summary(ids), configured: summary([...configured]),
-  outsideConfigured: summary(extra), approved: news.length, translated, available,
+  outsideConfigured: summary(extra), approved: news.length, translated, available, details,
   nextDiscovery: next ? new Date(next).toISOString() : null, latest,
 }, null, 2));
 state.close();

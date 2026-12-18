@@ -59,6 +59,12 @@ async function run(store, [command, ...args]) {
     for (;;) {
       const active = [...schools.keys()].filter(id => state.read(id).active);
       await refresh(store, [...ids, ...active], { pending, ttl: 6 * 3600_000 });
+      try {
+        const { enrich } = await import('./details.mjs');
+        await enrich();
+      } catch (error) {
+        console.warn('Details deferred', error.name);
+      }
       await sleep(30 * 60_000);
     }
   } else {

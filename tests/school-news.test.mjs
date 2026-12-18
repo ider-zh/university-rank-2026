@@ -116,13 +116,13 @@ test('unsafe links and malformed entries are removed before picking the five new
 
 test('fallback keeps original text, exact timestamp, local date, language and safe link', () => {
   const items = [
-    { ...item, summary: 'unrequested', review: 'unrequested' },
+    { ...item, review: 'unrequested' },
     { ...item, url: 'https://example.org/media', sourceType: 'media', language: 'zh-Hans-x-news', title: '校园报道' },
   ];
   const en = render(items, 'en');
   const zh = render(items, 'zh');
-  assert.match(en, /Latest news.*English.*Simplified Chinese/);
-  assert.match(zh, /最新新闻.*英语.*中文/);
+  assert.match(en, /Latest news.*Simplified Chinese/);
+  assert.match(zh, /最新新闻.*英语/);
   const date = new Intl.DateTimeFormat('en',{ year:'numeric',month:'long',day:'numeric' });
   assert.ok(en.includes(date.format(new Date(item.publishedAt))));
   for (const html of [en, zh]) {
@@ -131,4 +131,18 @@ test('fallback keeps original text, exact timestamp, local date, language and sa
     assert.match(html, /lang="en".*Engineering &amp; &lt;science&gt;.*2026-11-01T23:55:00Z.*lang="zh-Hans-x-news".*校园报道/);
     assert.doesNotMatch(html, /unrequested/);
   }
+});
+
+test('summaries use the site locale, preserve bylines, and leave no placeholders for missing text', () => {
+  const article = { ...item, author: 'First Last', summary: 'Campus announcement', summaryTranslations: {
+    zh: {language:'zh-Hans',summary:'校园公告'}, ja: {language:'ja',summary:'キャンパスのお知らせ'},
+  }};
+  for (const [locale, phrase] of [['en','Campus announcement'],['ja','キャンパスのお知らせ'],['zh','校园公告']]) {
+    const html = render([article],locale);
+    assert.ok(html.includes(phrase));
+    assert.match(html,/line-clamp-2.*<time .*shrink-0.*data-news-author.*truncate.*First Last/);
+    assert.doesNotMatch(render([item],locale),/data-news-author|data-news-summary/);
+  }
+  assert.doesNotMatch(render([{...article,summaryTranslations:null}], 'zh'), /data-news-summary/);
+  assert.doesNotMatch(render([{...article,summary:undefined}], 'ja'), /data-news-summary/);
 });
