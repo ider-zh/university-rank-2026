@@ -1,0 +1,6 @@
+/system/status*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.unirank.net; frame-ancestors 'none'; base-uri 'none'; form-action 'none'

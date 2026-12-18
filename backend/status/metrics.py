@@ -15,7 +15,7 @@ def event(module, kind, stable_id, *, at=None, **values):
 
 
 def validate(e, now):
-    modules = json.loads(Path(__file__).with_name("modules.json").read_text())
+    modules = json.loads(Path(__file__).with_name("modules.json").read_bytes())
     fields = {"heartbeat": {"backlog", "active"}, "task": {"ok"},
               "usage": {"tokens"}, "output": {"action"}}
     kind = e["kind"]

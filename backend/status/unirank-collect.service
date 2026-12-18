@@ -1,0 +1,10 @@
+[Unit]
+Description=UniRank read-only snapshot
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/unirank-status/catalog
+ExecStart=/usr/bin/python3 %h/project/unirank-status/collect.py
+Nice=10
+UMask=0077
+NoNewPrivileges=true

@@ -1,0 +1,183 @@
+"""Host-side read-only sampler. Only numeric aggregates leave the private state directory."""
+from contextlib import closing
+from datetime import datetime
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import time
+
+from sources import STATE, checked, save
+
+HOME = Path.home()
+NEWS = HOME/"project/unirank-news/backend/news/data"
+CAMPUS = HOME/".local/share/unirank-campus"
+MODULES = json.loads(Path(__file__).with_name("modules.json").read_bytes())
+
+
+def midnight(now):
+    return (now+28800)//86400*86400-28800
+
+
+def readonly(path):
+    db = sqlite3.connect(path.as_uri()+"?mode=ro", uri=True, timeout=2)
+    db.execute("PRAGMA query_only=ON")
+    db.execute("BEGIN")
+    return closing(db)
+
+
+def digest(row):
+    return sha256(json.dumps(row).encode()).digest()
+
+
+def inventory(db, rows, now):
+    # A new baseline never turns existing records into additions.
+    db.executescript("""
+      CREATE TABLE IF NOT EXISTS inventory(id BLOB PRIMARY KEY, revision BLOB);
+      CREATE TABLE IF NOT EXISTS changes(id BLOB, kind TEXT, at INTEGER,
+                                         UNIQUE(id,kind,at));
+      CREATE TABLE IF NOT EXISTS baseline(at INTEGER);
+    """)
+    first = db.execute("SELECT min(at) FROM baseline").fetchone()[0]
+    if first is None:
+        db.execute("INSERT INTO baseline VALUES(?)", (now,))
+    for key, revision in rows:
+        prior = db.execute("SELECT revision FROM inventory WHERE id=?", (key,)).fetchone()
+        if prior and prior[0] == revision:
+            continue
+        if first is not None:
+            db.execute("INSERT OR IGNORE INTO changes VALUES(?,?,?)",
+                       (key, "updated" if prior else "added", now))
+        db.execute("INSERT OR REPLACE INTO inventory VALUES(?,?)", (key, revision))
+    def count(kind):
+        return db.execute("SELECT count(DISTINCT id) FROM changes WHERE kind=? AND at>=?",
+                          (kind, midnight(now))).fetchone()[0]
+    return dict(start=first or now, added=count("added"), updated=count("updated"))
+
+
+def news(now):
+    with readonly(NEWS/"news.sqlite") as src:
+        rows = [(digest(row[:2]),digest(row[2:])) for row in src.execute(
+            """SELECT qid,url,title,language,publishedAt,source,sourceType FROM news
+               WHERE status='approved'""")]
+        last = src.execute("SELECT max(unixepoch(updatedAt)) FROM refresh").fetchone()[0]
+    with closing(sqlite3.connect(STATE/"history.db")) as db, db:
+        return dict(total=len(rows), last=last, **inventory(db, rows, now))
+
+
+def translation(now):
+    with readonly(NEWS/"news.sqlite") as db:
+        total, today, last = db.execute("""
+          SELECT count(*),coalesce(sum(t>=?),0),max(t) FROM (
+          SELECT unixepoch(translatedAt) t FROM news_titles UNION ALL
+          SELECT unixepoch(translatedAt) FROM news_summaries)""",(midnight(now),)).fetchone()
+        backlog = db.execute("""
+          WITH items AS (SELECT DISTINCT qid,title,language FROM news WHERE status='approved'),
+          targets(target) AS (VALUES ('en'),('ja'),('zh'))
+          SELECT count(*) FROM items n CROSS JOIN targets t
+          WHERE NOT (lower(substr(n.language,1,2))=t.target AND
+            (t.target!='zh' OR lower(n.language) NOT IN ('zh-hant','zh-tw','zh-hk','zh-mo')))
+          AND NOT EXISTS (SELECT 1 FROM news_titles s WHERE s.qid=n.qid AND s.original=n.title
+                          AND s.language=n.language AND s.target=t.target)""").fetchone()[0]
+    return dict(total=total, today=today, last=last, backlog=backlog)
+
+
+def discovery(now):
+    with readonly(NEWS/"discovery.sqlite") as db:
+        row = db.execute("""
+          SELECT count(*),count(json_extract(data,'$.attemptedAt')),
+            sum(json_extract(data,'$.status')='active'),
+            sum(json_extract(data,'$.status')='quarantined'),
+            max(json_extract(data,'$.attemptedAt'))/1000,
+            max(json_extract(data,'$.lastSuccess'))/1000
+          FROM discovery WHERE release=?""", (os.environ["CATALOG"],)).fetchone()
+    total, tried, active, quarantine, heartbeat, last = row
+    if not total:
+        raise ValueError()
+    return dict(tasks=tried, backlog=total-tried, ok=active, anomalies=quarantine,
+                heartbeat=heartbeat, last=last)
+
+
+def slots(now):
+    with readonly(NEWS/"inference.sqlite") as db:
+        return dict(active=db.execute("SELECT count(*) FROM slots WHERE expires>?",(now*1000,)).fetchone()[0])
+
+
+def photos(now):
+    # Exclude benchmark/control runs. Only successful reviews belong to the inventory.
+    changes = {}
+    for name in ("gallery","restored","verified","ratings"):
+        path = CAMPUS/(name+".jsonl")
+        if not path.exists():
+            continue
+        with path.open() as f:
+            for line in f:
+                rec = json.loads(line)
+                if not rec.get("sha256") or not rec.get("result"):
+                    continue
+                done = int(datetime.fromisoformat(rec["started"]).timestamp()+rec["ms"]/1000)
+                revisions = changes.setdefault(rec["sha256"], {})
+                key = digest(rec["result"])
+                revisions[key] = min(done, revisions.get(key, done))
+    history = [sorted(revs.values()) for revs in changes.values()]
+    day = midnight(now)
+    return dict(start=min(h[0] for h in history), last=max(h[-1] for h in history),
+                total=len(history), added=sum(h[0]>=day for h in history),
+                updated=sum(len(h)>1 and h[-1]>=day for h in history))
+
+
+def service(name):
+    return int(subprocess.check_output(["docker","inspect","--format","{{.State.Status}}",name],
+                                       timeout=3,stderr=subprocess.DEVNULL).strip()==b"running")
+
+
+def module(name, now):
+    if not (STATE/"events.db").exists():
+        return {"state":"pending"}
+    with readonly(STATE/"events.db") as db:
+        beat = db.execute("""SELECT at,json_extract(data,'$.active'),json_extract(data,'$.backlog')
+            FROM events WHERE module=? AND kind='heartbeat' ORDER BY at DESC LIMIT 1""",(name,)).fetchone()
+        start, last = db.execute("""SELECT min(at),max(at) FILTER (WHERE kind='task' AND json_extract(data,'$.ok'))
+            FROM events WHERE module=?""",(name,)).fetchone()
+        if not start:
+            return {"state":"pending"}
+        tasks, ok, tokens, added, updated = db.execute("""
+          SELECT count(*) FILTER (WHERE kind='task'),
+            count(*) FILTER (WHERE kind='task' AND json_extract(data,'$.ok')),
+            sum(json_extract(data,'$.tokens')) FILTER (WHERE kind='usage'),
+            sum(coalesce(json_extract(data,'$.count'),1)) FILTER (WHERE kind='output' AND json_extract(data,'$.action')='added'),
+            sum(coalesce(json_extract(data,'$.count'),1)) FILTER (WHERE kind='output' AND json_extract(data,'$.action')='updated')
+          FROM events WHERE module=? AND at>=? AND at<=?""",(name,midnight(now),now)).fetchone()
+        result = dict(start=start,last=last,tasks=tasks,ok=ok,tokens=tokens,added=added,updated=updated)
+        if beat:
+            result.update(heartbeat=beat[0],active=beat[1],backlog=beat[2])
+        return result
+
+
+def snapshot(now):
+    result = {}
+    jobs = dict(news=news,translation=translation,discovery=discovery,slots=slots,photos=photos)
+    for name, spec in MODULES.items():
+        if spec["mode"]=="events":
+            jobs[name] = lambda t, key=name: module(key,t)
+    for name in ["catalog","model"]:
+        jobs[name] = lambda t, key=name: checked(key,json.loads((STATE/(key+".json")).read_bytes()))
+    for name, container in dict(api="unirank-news-api",collector="unirank-news-collector-1",
+                                translator="unirank-news-translator-1").items():
+        jobs[name] = lambda t, key=container: dict(running=service(key))
+    for name, job in jobs.items():
+        try:
+            item = job(now)
+            assert all(type(v) is int and 0<=v<2**53 or v is None or k=="state" and v=="pending"
+                       for k,v in item.items())
+            result[name] = dict({"at":now}, **item)
+        except Exception:
+            result[name] = {"state":"missing"}
+    return result
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    save(STATE/"public"/"snapshot.json",snapshot(int(time.time())))
