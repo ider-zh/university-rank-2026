@@ -51,4 +51,32 @@
 
 ## 6 标签增量（独立开关 `--tags`）
 
-标签字典与判定见 `schemas/tag-*.json` 与 `src/tags.py`。稳定 ID：`label:ivy_league:v1`、`label:project_985:v1`、`label:project_211:v1`。Wikidata 通道只读已核实结构化声明（P463→Q49113；P1416→Q2502602/Q1970502），不抓正文，有效期 `verified:false`。Wikipedia 通道记录原句/主体/语言/修订号。判定：直接证据单源采信并标注 `single_source`；两源一致 `dual_source`；缺失 `unknown`；冲突或主体歧义 `review`。985/211 独立判定。仅提及、否定、校区隶属、别校比较不推为成员。合成夹具与真实证据分开统计，重跑逐字段一致。
+标签字典与判定见 `schemas/tag-*.json` 与 `src/tags.py`。稳定 ID：`label:ivy_league:v1`、`label:project_985:v1`、`label:project_211:v1`。Wikidata 通道只读已核实结构化声明（P463→Q49113；P1416→Q2502602/Q1970502），不抓正文，有效期 `verified:false`。Wikipedia 通道记录原句/主体/语言/修订号。985/211 独立判定。仅提及、否定、校区隶属、别校比较不推为成员。合成夹具与真实证据分开统计，重跑逐字段一致。
+
+每条案例用**两个语义不混用的轴**描述，字段名从 draft.2 的 `outcome` / `evidence_status` 更名为 `decision` / `evidence_state`（取值集合不变，判定结果一字不改）：
+
+- `decision`（结论轴）：`supported` / `unknown` / `conflict`。`unknown` 表示「结论未成立」，绝非「已证实不成立」。
+- `evidence_state`（证据轴）：`single_source` / `dual_source` / `review` / `unknown`。`unknown` 表示「无证据」。
+
+判定规则不变：直接证据单源采信 `single_source`；两源一致 `dual_source`；缺失 `unknown`；冲突或主体歧义 `review`。
+
+### 6.1 与验收集 `expected` 的对应（机器可读，见产物 `tag-report.json` 的 `vocabulary` 段）
+
+| 本分支 `decision` | 验收集 `expected` | 判定规则 | 说明 |
+| --- | --- | --- | --- |
+| `supported` | `supported` | 至少一路直接证据采信 | 规则性成立 |
+| `unknown` | `not_supported` | 无直接证据 / 仅否定 / 仅歧义且无对向声明 | `not_supported` 表示规则性**未成立**，**不得**读作已证实不成立；缺失/否定/歧义均不证反例 |
+| `conflict` | `review` | 两路证据冲突或主体歧义 | 进入人工复核 |
+
+注：验收集 `expected` 还含 `unknown`（仅提及、完全无证据的合成例），本分支同样输出 `decision=unknown`；即本分支 `decision=unknown` 覆盖验收集 `not_supported` 与 `unknown` 两类。
+
+### 6.2 两轴交叉取值组合表（当前规则实际产生）
+
+| `decision` | `evidence_state` | 含义 |
+| --- | --- | --- |
+| `supported` | `single_source` | 单路直接证据（Wikidata 声明或 Wikipedia 正例其一） |
+| `supported` | `dual_source` | Wikidata 与 Wikipedia 两路一致 |
+| `unknown` | `unknown` | 结论未成立且无证据 |
+| `conflict` | `review` | Wikidata 声明与 Wikipedia 否定/歧义冲突 |
+
+其余 8 种 `decision × evidence_state` 组合（如 `supported×review`、`conflict×single_source`、`unknown×single_source`）当前判定规则不产生。`unknown` 一词在两轴上各自是合法取值，但语义分属不同键，不得跨轴混用。

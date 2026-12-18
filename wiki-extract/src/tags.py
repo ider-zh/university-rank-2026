@@ -23,6 +23,74 @@ from pathlib import Path
 VERSION = "1.0.0-draft.3-item101"
 SNAPSHOT = "20261207-incomplete"
 
+# Two disjoint axes describe the same case. The conclusion axis is `decision`
+# (supported / unknown / conflict); the evidence-strength axis is
+# `evidence_state` (single_source / dual_source / review / unknown). The token
+# "unknown" is a valid value on BOTH axes but means different things: on
+# `decision` it means "conclusion not established", on `evidence_state` it
+# means "no evidence". They are never interchangeable; each lives under its own
+# key. This mapping is machine-readable and mirrored in tag-output.schema.json.
+VOCABULARY = {
+    "field_rename": {
+        "outcome": "decision",
+        "evidence_status": "evidence_state",
+        "deprecated": "outcome / evidence_status are no longer produced; read decision / evidence_state instead",
+    },
+    "axes": {
+        "decision": {
+            "key": "decision",
+            "description": "Conclusion axis: whether the rule is established. unknown means not established, never a proven negative.",
+            "enum": ["supported", "unknown", "conflict"],
+            "values": {
+                "supported": "at least one channel of direct evidence; rule established",
+                "unknown": "conclusion not established (no direct evidence, or only negative/ambiguous without an opposing assertion); no negative inference",
+                "conflict": "two channels conflict or subject ambiguity; must be reviewed",
+            },
+        },
+        "evidence_state": {
+            "key": "evidence_state",
+            "description": "Evidence axis: strength of evidence. unknown means no evidence.",
+            "enum": ["single_source", "dual_source", "review", "unknown"],
+            "values": {
+                "single_source": "exactly one channel of direct evidence",
+                "dual_source": "Wikidata and Wikipedia agree as two independent channels",
+                "review": "evidence conflict or subject ambiguity; routed to review",
+                "unknown": "no evidence (absence); no inference",
+            },
+        },
+    },
+    "expected_mapping": {
+        "supported": {
+            "expected": "supported",
+            "note": "decision=supported maps to validation expected=supported: the rule is established.",
+        },
+        "unknown": {
+            "expected": "not_supported",
+            "note": "decision=unknown maps to validation expected=not_supported; not_supported means the rule is not established, NOT that it is proven absent (absence/negation/ambiguity never proves a negative).",
+        },
+        "conflict": {
+            "expected": "review",
+            "note": "decision=conflict maps to validation expected=review: conflict or subject ambiguity goes to human review.",
+        },
+    },
+    "cross_combinations": {
+        "supported_x_single_source": {"decision": "supported", "evidence_state": "single_source", "produced": True,
+                                      "meaning": "one channel of direct evidence (Wikidata assertion or Wikipedia positive alone)"},
+        "supported_x_dual_source": {"decision": "supported", "evidence_state": "dual_source", "produced": True,
+                                    "meaning": "Wikidata and Wikipedia agree"},
+        "unknown_x_unknown": {"decision": "unknown", "evidence_state": "unknown", "produced": True,
+                              "meaning": "conclusion not established and no evidence (includes negation/ambiguity/mention without an opposing assertion)"},
+        "conflict_x_review": {"decision": "conflict", "evidence_state": "review", "produced": True,
+                              "meaning": "Wikidata assertion conflicts with Wikipedia negation/ambiguity; routed to review"},
+    },
+    "not_produced": (
+        "All other decision x evidence_state combinations are not produced by the current rules: "
+        "supported_x_review, supported_x_unknown, unknown_x_single_source, unknown_x_dual_source, "
+        "unknown_x_review, conflict_x_single_source, conflict_x_dual_source, conflict_x_unknown. "
+        "The token unknown is a legal value on each axis under its own key and must never be mixed across axes."
+    ),
+}
+
 NEG_RE = re.compile(
     r"is\s+not\s+(?:a\s+)?member|not\s+in\s+the\s+ivy|"
     r"并未入选|没有入选|未入选|不是.{0,8}(?:工程|高校)|不属于", re.IGNORECASE,
@@ -106,15 +174,15 @@ def judge(example: dict, dictionary: dict) -> dict:
     wiki = _wikipedia_channel(example, label)
 
     if wd["asserted"] and wiki["status"] == "positive":
-        outcome, status = "supported", "dual_source"
+        decision, evidence_state = "supported", "dual_source"
     elif wd["asserted"] and wiki["status"] in {"unknown", "pending"}:
-        outcome, status = "supported", "single_source"
+        decision, evidence_state = "supported", "single_source"
     elif (not wd["asserted"]) and wiki["status"] == "positive":
-        outcome, status = "supported", "single_source"
+        decision, evidence_state = "supported", "single_source"
     elif wd["asserted"] and wiki["status"] in {"negative", "ambiguous"}:
-        outcome, status = "conflict", "review"
+        decision, evidence_state = "conflict", "review"
     else:
-        outcome, status = "unknown", "unknown"
+        decision, evidence_state = "unknown", "unknown"
 
     return {
         "case_id": example["case_id"],
@@ -126,8 +194,8 @@ def judge(example: dict, dictionary: dict) -> dict:
         "period_to": spec["wikidata"]["validity"]["end"],
         "period_verified": spec["wikidata"]["validity"]["verified"],
         "expected": example.get("expected"),
-        "outcome": outcome,
-        "evidence_status": status,
+        "decision": decision,
+        "evidence_state": evidence_state,
         "fixture": bool(example.get("fixture")),
         "evidence_origin": example.get("evidence_origin"),
         "scenario": example.get("scenario"),
@@ -147,16 +215,16 @@ def aggregate(results: list[dict]) -> list[dict]:
         group["wikipedia"].append(result["wikipedia"])
         group["fixture"] = group["fixture"] or result["fixture"]
         group["origins"].add(result["evidence_origin"])
-        group["status"] = result["evidence_status"]
-        group["outcome"] = result["outcome"]
+        group["evidence_state"] = result["evidence_state"]
+        group["decision"] = result["decision"]
     records = []
     for (qid, label, start, end), group in sorted(grouped.items()):
         records.append({
             "qid": qid,
             "label": label,
             "period": {"start": start, "end": end, "verified": False},
-            "outcome": group["outcome"],
-            "evidence_status": group["status"],
+            "decision": group["decision"],
+            "evidence_state": group["evidence_state"],
             "fixture": group["fixture"],
             "evidence_origins": sorted(group["origins"]),
             "wikidata_evidence": group["wikidata"],
@@ -180,8 +248,8 @@ def evaluate(dictionary_path: str | Path, examples_path: str | Path, out_dir: st
     def stats(items: list[dict]) -> dict:
         return {
             "count": len(items),
-            "outcomes": dict(Counter(r["outcome"] for r in items)),
-            "statuses": dict(Counter(r["evidence_status"] for r in items)),
+            "decisions": dict(Counter(r["decision"] for r in items)),
+            "evidence_states": dict(Counter(r["evidence_state"] for r in items)),
             "origins": dict(Counter(r["evidence_origin"] for r in items)),
         }
 
@@ -194,9 +262,10 @@ def evaluate(dictionary_path: str | Path, examples_path: str | Path, out_dir: st
         "real": stats(real),
         "fixture": stats(fixture),
         "cases": results,
+        "vocabulary": VOCABULARY,
         "coverage_gaps": [
             "Wikipedia quotes for the five real cases are pending 227 extraction; live model returned no text payload",
-            "MIT absence is not exhaustive proof; outcome stays unknown",
+            "MIT absence is not exhaustive proof; decision stays unknown",
             "Tsinghua Q16955 blocked_429 in the supplied set",
             "211-only real sample absent; synthetic cases are marked fixture",
             "validity periods are verified:false (no P580/P582 qualifiers)",

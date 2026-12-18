@@ -63,6 +63,19 @@ python -m src.cli validate --out out/main
 - 缓存：同一目录第二次运行 10 次命中、0 次回源，记录逐字节一致。
 - 标签：15 例（真实 5 / 合成 10）分开统计；3 条最小实跑 supported（哈佛 ivy、北大 985/211），MIT 未检出记 unknown，清华 429 记 unknown，冲突进 review；重跑逐字段一致。
 
+## 标签字段命名与迁移（item 101 增量）
+
+标签产物的两个轴字段名已统一为语义无歧义的名字，取值集合与判定结果一字不改：
+
+| 旧字段 | 新字段 | 取值（不变） | 语义 |
+| --- | --- | --- | --- |
+| `outcome` | `decision` | `supported` / `unknown` / `conflict` | 结论轴：规则性是否成立 |
+| `evidence_status` | `evidence_state` | `single_source` / `dual_source` / `review` / `unknown` | 证据轴：证据强弱 |
+
+- **旧名不再产出**：`tag-records.jsonl`、`tag-report.json`、`tag-query.json` 现在只写 `decision` / `evidence_state`，不再写 `outcome` / `evidence_status`；消费方请直接改读新名。
+- **两轴的 `unknown` 语义不同**：`decision=unknown` 是「结论未成立」（绝非已证实不成立）；`evidence_state=unknown` 是「无证据」。二者分属不同键，不得跨轴混用。
+- **与验收集对齐**：`decision` 与 `validation-examples.jsonl` 的 `expected` 对应关系、两轴交叉组合表，机器可读地写在 `tag-report.json` 的 `vocabulary` 段与 `CONTRACT.md` 第 6 节。
+
 ## 220 适配器与配置
 
 - `Http220Adapter` 经 220 HTTP CONNECT 代理；仅允许 `*.wikipedia.org` 与 `www.wikidata.org`。

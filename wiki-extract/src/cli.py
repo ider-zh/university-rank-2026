@@ -119,7 +119,7 @@ def cmd_tags(args) -> int:
         "cases": [
             {
                 "case_id": c["case_id"], "label": c["label"], "expected": c["expected"],
-                "outcome": c["outcome"], "evidence_status": c["evidence_status"],
+                "decision": c["decision"], "evidence_state": c["evidence_state"],
                 "fixture": c["fixture"], "evidence_origin": c["evidence_origin"],
             }
             for c in report["cases"]
