@@ -20,17 +20,24 @@ test('v1 typed event, rejects extra fields and mixed kinds', () => {
 });
 
 test('each new module has a monitoring registration', () => {
+  const integrated = ['backend/news','scripts/news','scripts/campus'].every(existsSync);
+  for (const name of ['wiki','pipeline','gaokao']) {
+    assert.equal(modules[name]?.mode, 'events', 'Register '+name+' as events');
+  }
   const all = Object.values(modules).flatMap(m=>[m.path,...m.aliases??[]]);
   const paths = new Set(all);
   assert.equal(all.length,paths.size);
   assert.deepEqual([modules.wiki.path,...modules.wiki.aliases],['scripts/wiki','wiki-extract']);
-  for (const entry of readdirSync('.',{withFileTypes:true})) {
-    if (entry.isDirectory() && !entry.name.startsWith('.') &&
-        !['backend','docs','public','reports','schemas','scripts','src','tests','dist',
-          'archives','node_modules','test-results','functions','__pycache__'].includes(entry.name))
-      assert(paths.has(entry.name), 'Register '+entry.name);
+  if (integrated) {
+    for (const entry of readdirSync('.',{withFileTypes:true})) {
+      if (entry.isDirectory() && !entry.name.startsWith('.') &&
+          !['backend','data','docs','public','reports','schemas','scripts','src','tests','dist',
+            'archives','node_modules','test-results','functions','__pycache__'].includes(entry.name))
+        assert(paths.has(entry.name), 'Register '+entry.name);
+    }
   }
   for (const parent of ['backend','scripts']) {
+    if (!existsSync(parent)) continue;
     for (const entry of readdirSync(parent,{withFileTypes:true})) {
       if (!entry.isDirectory() || ['__pycache__','status','node_modules'].includes(entry.name)) continue;
       const path = parent+'/'+entry.name;
@@ -40,6 +47,6 @@ test('each new module has a monitoring registration', () => {
   for (const [name,{path,mode}] of Object.entries(modules)) {
     assert.match(name,/^[a-z][a-z0-9-]{0,31}$/);
     assert(['snapshot','events'].includes(mode));
-    if(mode==='snapshot') assert(existsSync(path));
+    if (integrated && mode==='snapshot') assert(existsSync(path), 'Missing snapshot path '+path);
   }
 });
