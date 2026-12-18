@@ -1,0 +1,61 @@
+"""UniRank v1. Send JSON lines over a trusted SSH channel or import locally."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import sqlite3
+import sys
+import time
+
+
+def event(module, kind, stable_id, *, at=None, **values):
+    return dict(v=1, module=module, kind=kind,
+                id=hashlib.sha256(str(stable_id).encode()).hexdigest(),
+                at=int(time.time()) if at is None else at, **values)
+
+
+def validate(e, now):
+    modules = json.loads(Path(__file__).with_name("modules.json").read_text())
+    fields = {"heartbeat": {"backlog", "active"}, "task": {"ok"},
+              "usage": {"tokens"}, "output": {"action"}}
+    kind = e["kind"]
+    if (modules[e["module"]]["mode"] != "events"
+            or set(e) != {"v", "module", "kind", "id", "at"} | fields[kind]
+            or type(e["v"]) is not int or e["v"] != 1
+            or type(e["at"]) is not int or not 1 <= e["at"] <= now
+            or not isinstance(e["id"], str) or len(e["id"]) != 64
+            or not set(e["id"]) <= set("0123456789abcdef")):
+        raise ValueError()
+    for k in fields[kind]:
+        x = e[k]
+        if k == "ok":
+            if type(x) is not bool:
+                raise ValueError()
+        elif k == "action":
+            if x not in ("added", "updated"):
+                raise ValueError()
+        elif type(x) is not int or not 0 <= x <= 10**9:
+            raise ValueError()
+
+
+def record(db, e, now=None):
+    validate(e, int(time.time()) if now is None else now)
+    db.execute("""CREATE TABLE IF NOT EXISTS events(
+        module TEXT, kind TEXT, id TEXT, at INTEGER, data TEXT,
+        PRIMARY KEY(module,kind,id))""")
+    db.execute("CREATE INDEX IF NOT EXISTS recent ON events(module,kind,at)")
+    return db.execute("INSERT OR IGNORE INTO events VALUES(?,?,?,?,?)",
+                      (e["module"], e["kind"], e["id"], e["at"],
+                       json.dumps(e, separators=(",", ":")))).rowcount
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    try:
+        raw = sys.stdin.buffer.read(1025)
+        if len(raw) > 1024:
+            raise ValueError()
+        with sqlite3.connect(Path.home()/".local/share/unirank-status/events.db") as conn:
+            record(conn, json.loads(raw))
+    except Exception:
+        sys.exit("Rejected metric")

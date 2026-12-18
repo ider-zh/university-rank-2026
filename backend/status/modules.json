@@ -1,0 +1,8 @@
+{
+  "news": {"path":"backend/news","mode":"snapshot"},
+  "discovery": {"path":"scripts/news","mode":"snapshot"},
+  "campus": {"path":"scripts/campus","mode":"snapshot"},
+  "wiki": {"path":"scripts/wiki","mode":"events"},
+  "pipeline": {"path":"scripts/pipeline","mode":"events"},
+  "gaokao": {"path":"scripts/gaokao","mode":"events"}
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UniRank metric v1",
+  "type": "object",
+  "required": [
+    "v",
+    "module",
+    "id",
+    "at",
+    "kind"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "module": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,31}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "at": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "kind": {
+          "const": "heartbeat"
+        },
+        "active": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "backlog": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "active",
+        "backlog"
+      ],
+      "maxProperties": 7
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "task"
+        },
+        "ok": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ok"
+      ],
+      "maxProperties": 6
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "usage"
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "tokens"
+      ],
+      "maxProperties": 6
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "output"
+        },
+        "action": {
+          "enum": [
+            "added",
+            "updated"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "maxProperties": 6
+    }
+  ]
+}
