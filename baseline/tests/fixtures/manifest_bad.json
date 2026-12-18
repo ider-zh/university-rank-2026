@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "release": "fixture-bad",
+  "sourceSnapshot": "20251201",
+  "status": "provisional",
+  "universityCount": 5,
+  "excludedCount": 1,
+  "collapsedDuplicateGroups": 0,
+  "selection": {
+    "policy": "positive-higher-education-top-1000",
+    "ruleVersion": "higher-education-v2",
+    "limit": 5,
+    "eligibleCount": 8,
+    "qualityPassedCount": 5,
+    "rejectedCount": 1,
+    "quarantinedCount": 1,
+    "qualityFailedCount": 0,
+    "belowCutoffCount": 0
+  },
+  "subjects": [{"id": "subject-1", "name": "Art", "count": 3}],
+  "files": []
+}
