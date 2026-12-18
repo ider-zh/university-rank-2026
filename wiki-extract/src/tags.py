@@ -129,8 +129,8 @@ def decide(example, spec, wd, wiki):
         "period_to": spec["wikidata"]["validity"]["end"],
         "period_verified": spec["wikidata"]["validity"]["verified"],
         "expected": example.get("expected"),
-        "outcome": outcome,
-        "evidence_status": status,
+        "decision": outcome,
+        "evidence_state": status,
         "fixture": bool(example.get("fixture")),
         "evidence_origin": example.get("evidence_origin"),
         "scenario": example.get("scenario"),
@@ -158,12 +158,12 @@ def aggregate(results: list[dict]) -> list[dict]:
         states = {x["status"] for x in group["wikipedia"]}
         asserted = any(x["asserted"] for x in group["wikidata"])
         if (states & {"ambiguous", "conflict"}) or ("negative" in states and (asserted or "positive" in states)):
-            group["status"], group["outcome"] = "review", "conflict"
+            group["status"], group["decision"] = "review", "conflict"
         elif asserted or "positive" in states:
             group["status"] = "dual_source" if asserted and "positive" in states else "single_source"
-            group["outcome"] = "supported"
+            group["decision"] = "supported"
         else:
-            group["status"], group["outcome"] = "unknown", "unknown"
+            group["status"], group["decision"] = "unknown", "unknown"
     records = []
     for (qid, label, start, end), group in sorted(grouped.items()):
         records.append({
@@ -171,8 +171,8 @@ def aggregate(results: list[dict]) -> list[dict]:
             "label": label,
             "stable_id": group["stable_id"], "relation_type": group["relation_type"],
             "period": {"start": start, "end": end, "verified": False},
-            "outcome": group["outcome"],
-            "evidence_status": group["status"],
+            "decision": group["decision"],
+            "evidence_state": group["status"],
             "fixture": group["fixture"],
             "evidence_origins": sorted(group["origins"]),
             "wikidata_evidence": group["wikidata"],
@@ -201,8 +201,8 @@ def save_report(dictionary, results, out, snapshot=None):
     def stats(items: list[dict]) -> dict:
         return {
             "count": len(items),
-            "outcomes": dict(Counter(r["outcome"] for r in items)),
-            "statuses": dict(Counter(r["evidence_status"] for r in items)),
+            "decisions": dict(Counter(r["decision"] for r in items)),
+            "evidence_states": dict(Counter(r["evidence_state"] for r in items)),
             "origins": dict(Counter(r["evidence_origin"] for r in items)),
         }
 
@@ -224,12 +224,12 @@ def save_report(dictionary, results, out, snapshot=None):
         ],
     }
     if snapshot:
-        from .pipeline import VERSION as live_version
-        report.update(contract_version=live_version, snapshot_version=snapshot["snapshot_id"],
+        report.update(snapshot_version=snapshot["snapshot_id"],
                       snapshot_gap="only the audited structured projection for these subjects",
                       coverage_gaps=["Unqualified claims do not verify membership dates",
                                      "Missing direct evidence means unknown"])
     from .validate import ROOT, Draft202012Validator
+    report["vocabulary"] = json.loads((ROOT / "schemas/tag-vocabulary.json").read_text(encoding="utf-8"))
     schema = json.loads((ROOT / "schemas/tag-output.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator(schema).validate(report)
     (out / "tag-records.jsonl").write_text(

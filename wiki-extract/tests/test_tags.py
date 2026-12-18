@@ -31,13 +31,13 @@ class TagTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             report = evaluate(DICT, EXAMPLES, tmp)
             cases = {c["case_id"]: c for c in report["cases"]}
-            self.assertEqual(cases["POS-IVY-HARVARD-01"]["evidence_status"], "single_source")
+            self.assertEqual(cases["POS-IVY-HARVARD-01"]["evidence_state"], "single_source")
             self.assertEqual(cases["POS-985-PKU-01"]["stable_id"], "label:project_985:v1")
             self.assertEqual(cases["POS-211-PKU-02"]["stable_id"], "label:project_211:v1")
-            self.assertEqual(cases["NEG-IVY-MIT-01"]["outcome"], "unknown")
-            self.assertEqual(cases["SYN-CONFLICT-985-07"]["evidence_status"], "review")
-            self.assertEqual(cases["SYN-ONLY211-06"]["outcome"], "unknown")
-            self.assertEqual(cases["SYN-ONLY211-05"]["outcome"], "supported")
+            self.assertEqual(cases["NEG-IVY-MIT-01"]["decision"], "unknown")
+            self.assertEqual(cases["SYN-CONFLICT-985-07"]["evidence_state"], "review")
+            self.assertEqual(cases["SYN-ONLY211-06"]["decision"], "unknown")
+            self.assertEqual(cases["SYN-ONLY211-05"]["decision"], "supported")
             self.assertTrue(all(not c["fixture"] or c["evidence_origin"] == "synthetic"
                                 for c in report["cases"]))
 

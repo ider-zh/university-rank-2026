@@ -19,7 +19,7 @@ def checked(path, expected):
     return json.loads(raw)
 
 
-def export():
+def export(parts=PARTS):
     import duckdb
     manifest = checked(ROOT / "manifest.json", MANIFEST)
     audit = checked(ROOT / "completion-audit-20261104T121815.477679738Z/report.json", AUDIT)
@@ -33,7 +33,7 @@ def export():
         raise ValueError("incomplete snapshot")
     db = duckdb.connect(":memory:", config={"threads": 2, "memory_limit": "2GB"})
     entities = {}
-    for qid, part in PARTS.items():
+    for qid, part in parts.items():
         base = ROOT / f"batches/part-{part:06d}"
         def query(table, fields, extra=""):
             return db.execute(f"SELECT {fields} FROM read_parquet(?) WHERE entity_id=? {extra}",
@@ -60,4 +60,6 @@ def export():
 
 
 if __name__ == "__main__":
-    print(json.dumps(export(), sort_keys=True, indent=2, ensure_ascii=True))
+    import sys
+    parts = PARTS if len(sys.argv) == 1 else {**{t: PARTS[t] for t in TARGETS}, **json.loads(Path(sys.argv[1]).read_text())}
+    print(json.dumps(export(parts), sort_keys=True, indent=2, ensure_ascii=True))

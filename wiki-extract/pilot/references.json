@@ -1,0 +1,39 @@
+{
+  "checked": "2026-12-18",
+  "control": "Q4881210",
+  "count_211": 112,
+  "count_985": 39,
+  "count_ivy": 8,
+  "manual_checks": [
+    "https://ivyleague.com/sports/2017/8/13/HISTORY_0813173057.aspx",
+    "https://xwb.bupt.edu.cn/info/1069/2714.htm"
+  ],
+  "matches": {
+    "ivy_league": [
+      "Q13371"
+    ],
+    "project_211": [
+      "Q16952",
+      "Q16955",
+      "Q1074103",
+      "Q495015",
+      "Q178972",
+      "Q604470",
+      "Q1432030",
+      "Q4881210"
+    ],
+    "project_985": [
+      "Q16952",
+      "Q16955",
+      "Q1074103",
+      "Q495015",
+      "Q178972",
+      "Q604470",
+      "Q1432030"
+    ]
+  },
+  "source_sha256": {
+    "https://jdxy.zut.edu.cn/info/1152/2099.htm": "0d1d64e3c85614693facc9c6595111a8379ede6299baba25f1c6758a1363b539",
+    "https://www.moe.gov.cn/srcsite/A22/s7065/200512/t20051223_82762.html": "ea764c119e184f381ed04f26bc5d88c4c31254afd1ab704e37a5d46b89c1aa4e"
+  }
+}

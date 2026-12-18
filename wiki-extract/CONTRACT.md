@@ -1,5 +1,7 @@
 # UniRank 227 Wikipedia 正文抽取 · 数据契约补齐稿
 
+独立标签报告使用 `afd83f7` 的 `schemas/tag-output.schema.json`（`1.0.0-draft.3-item101`），事实清单沿用 draft.4。新记录使用 `decision`、`evidence_state` 和 `period.{start,end,verified}`，报告中的 `period_verified` 对未经核验的时期为 false。历史文件保持原样。
+
 - 契约版本：`1.0.0-draft.4-item101`（本地补齐稿，非冻结正式版）
 - 基线：事项 79 `UniDataPipeline-Contract-v1-draft1.zip` / `README.md` 的 `1.0.0-draft.1 · 2026-12-18`
 - 适用范围：227 侧「按 QID 与 sitelink 定位英文及学校主语言 Wikipedia 条目 → 经 220 HTTP 内容网关取正文 → 227 请求层缓存/限速/回放 → 227 本地模型仅做抽取 → 候选事实与校验报告」

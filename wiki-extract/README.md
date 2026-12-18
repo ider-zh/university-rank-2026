@@ -1,5 +1,7 @@
 # UniRank 227 Wikipedia 正文抽取（item 101）
 
+最新验收见 [事项 95 的 30 校与北邮对照](reports/pilot-31/README.md)，含逐校三标签、修订原句绑定、回放命令与状态回执。全部候选仅供内部复核。
+
 **真实联调**见 [227 复现与五例验收](reports/live-227/README.md) 和 [脱敏证据](reports/live-227/proof.json)。从 `live/input.json` 的五校八页取得 6 条带原文和年份的候选，全部 hold。事项 103 真实五例有 3 条双源、2 条 unknown。仓库原有 `out/` 与 `reports/` 旧日志仅作历史开发记录，不作为本次实跑证据。
 
 ## 契约与版本

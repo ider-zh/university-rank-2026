@@ -10,13 +10,14 @@ from .model import select
 from .tags import BRANCH_RE, COMPARISON_RE, NEG_RE, decide, load_dictionary, load_examples, save_report
 from .validate import read_jsonl, validate_output
 
+PILOT_PROJECTION = "7ced853f7cfd347563734f12cf857c614a7720deaf1fa412d7814fa46b956266"
 PROJECTION = "e559a5f322bb6f85c6f34b458ec159b31ac6f0420cc17d1957ac230cc2749261"
 
 
 def load_snapshot(path):
     obj = json.loads(Path(path).read_text(encoding="utf-8"))
     digest = hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
-    if not obj.get("scan_complete") or obj.get("publication_allowed") is not False or digest != PROJECTION:
+    if not obj.get("scan_complete") or obj.get("publication_allowed") is not False or digest not in {PROJECTION, PILOT_PROJECTION}:
         raise AdapterError("unverified or incomplete Wikidata projection")
     return obj
 

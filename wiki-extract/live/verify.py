@@ -95,14 +95,14 @@ def verify():
             check(ev["subject"] == qid and ev["title"] == p["title"] and ev["page_id"] == p["page_id"]
                   and ev["revision_id"] == p["revision_id"] and ev["sha256"] == p["body_sha256"]
                   and p["wikitext"].startswith(ev["quote"], ev["offset"]), "tag quote binding")
-            if ev["status"] != "mention" or r["evidence_status"] == "unknown":
+            if ev["status"] != "mention" or r["evidence_state"] == "unknown":
                 keep.append({k: ev[k] for k in ("language", "status", "quote", "offset", "uri")})
         if r["case_id"] in EXPECTED:
-            cases[r["case_id"]] = dict(qid=qid, label=r["stable_id"], status=r["evidence_status"],
+            cases[r["case_id"]] = dict(qid=qid, label=r["stable_id"], status=r["evidence_state"],
                                       wikidata=wd, quotes=keep, period_verified=r["period_verified"],
                                       revisions=r["wikipedia"]["checked_revisions"])
         else:
-            additional[r["case_id"]] = r["evidence_status"]
+            additional[r["case_id"]] = r["evidence_state"]
     check({k: v["status"] for k, v in cases.items()} == EXPECTED, "item 103")
     events = {}
     for kind in ("facts", "tags"):

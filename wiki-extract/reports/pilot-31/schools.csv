@@ -1,0 +1,32 @@
+qid,school,cohort,ivy_league,ivy_league_reference,project_985,project_985_reference,project_211,project_211_reference
+Q16952,Peking University,item95,unknown/unknown,,supported/dual_source,listed,supported/dual_source,listed
+Q16955,Tsinghua University,item95,unknown/unknown,,supported/dual_source,listed,supported/dual_source,listed
+Q1074103,University of Science and Technology of China,item95,unknown/unknown,,conflict/review,listed,conflict/review,listed
+Q495015,Fudan University,item95,unknown/unknown,,supported/dual_source,listed,supported/dual_source,listed
+Q178972,Sun Yat-sen University,item95,unknown/unknown,,conflict/review,listed,conflict/review,listed
+Q604470,Shandong University,item95,unknown/unknown,,supported/dual_source,listed,supported/dual_source,listed
+Q1432030,Jilin University,item95,unknown/unknown,,conflict/review,listed,conflict/review,listed
+Q13371,Harvard University,item95,supported/dual_source,listed,unknown/unknown,,unknown/unknown,
+Q49108,Massachusetts Institute of Technology,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q41506,Stanford University,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q161562,California Institute of Technology,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q190080,Carnegie Mellon University,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q864855,Georgia Tech,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q193727,Johns Hopkins University,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q168756,"University of California, Berkeley",item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q174710,"University of California, Los Angeles",item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q622664,"University of California, San Diego",item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q1061104,"University of California, San Francisco",item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q49213,University of Texas at Austin,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q739627,Pennsylvania State University,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q457281,University of Illinois Urbana–Champaign,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q955764,University of Illinois at Chicago,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q15142,University of Massachusetts Amherst,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q34433,University of Oxford,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q35794,University of Cambridge,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q193196,University College London,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q189022,Imperial College London,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q174570,London School of Economics and Political Science,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q170027,University of London,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q160302,University of Edinburgh,item95,unknown/unknown,,unknown/unknown,,unknown/unknown,
+Q4881210,Beijing University of Posts and Telecommunications,control,unknown/unknown,,unknown/unknown,,supported/single_source,listed

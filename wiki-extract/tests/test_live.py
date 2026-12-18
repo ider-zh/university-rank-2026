@@ -87,7 +87,7 @@ class Model(unittest.TestCase):
         blocks = [dict(body="| students = 1,200 (2021)\n| faculty = 30<ref>2023</ref>", language="en",
                        revision_id=44, title="Example", evidence_id="e1")]
         call.return_value = (dict(facts=[dict(row=0, year=2021, value=1200),
-                                         dict(row=1, year=2023, value=30)]), ["step_start"])
+                                         dict(row=1, year=2023, value=30)]), ["step_start"], {})
         with tempfile.TemporaryDirectory() as tmp:
             result = extract_facts("Q1", blocks, tmp, False)
             self.assertEqual([f["value"] for f in result["facts"]], [1200])

@@ -28,6 +28,24 @@ def session_answer(output, session_id, prompt):
     return json.loads(re.sub(r"^`{3}(?:json)?\s*|`{3}$", "", "".join(parts).strip()))
 
 
+def provenance(transcript, prompt, sid, events):
+    answer = session_answer(transcript, sid, prompt)
+    assistant = json.loads(transcript)["messages"][1]
+    info = assistant["info"]
+    text = "".join(p["text"] for p in assistant["parts"] if p["type"] == "text")
+    emitted = "".join(e["part"]["text"] for e in events if e["type"] == "text")
+    if emitted and emitted != text:
+        raise AdapterError("CLI / export text mismatch")
+    tokens = info.get("tokens") or {}
+    times = info.get("time") or {}
+    meta = dict(call_id=hashlib.sha256((sid + "/" + info["id"]).encode()).hexdigest(),
+                retrieval="cli_text_checked" if emitted else "session_export_recovered",
+                started_ms=times.get("created"), ended_ms=times.get("completed"),
+                tokens={k: tokens.get(k) for k in ("input", "output", "reasoning", "total")},
+                answer_sha256=hashlib.sha256(json.dumps(answer, sort_keys=True).encode()).hexdigest())
+    return answer, [e["type"] for e in events], meta
+
+
 def local_call(prompt):
     # Fail closed if the site's local-only provider has drifted.
     config = json.loads((Path.home() / ".config/opencode/opencode.jsonc").read_text())
@@ -60,7 +78,7 @@ def local_call(prompt):
                                       env=env, cwd=work, capture_output=True, timeout=30, encoding="utf-8")
             if exported.returncode:
                 raise AdapterError("OpenCode export failed")
-            return session_answer(exported.stdout, sid, prompt), [e["type"] for e in events]
+            return provenance(exported.stdout, prompt, sid, events)
         except subprocess.TimeoutExpired:
             raise AdapterError("OpenCode timeout") from None
 
@@ -82,7 +100,7 @@ def select(kind, instruction, qid, blocks, rows, cache, replay):
     else:
         if replay:
             raise AdapterError("missing offline model selection")
-        answer, events = local_call(prompt)
+        answer, events, meta = local_call(prompt)
         selections = answer.get(kind)
     if not isinstance(selections, list) or any(
             not isinstance(s, dict) or type(s.get("row")) is not int or not 0 <= s["row"] < len(rows)
@@ -90,7 +108,7 @@ def select(kind, instruction, qid, blocks, rows, cache, replay):
         raise AdapterError("invalid OpenCode selections")
     if not path.is_file():
         write_json(path, {"model": PINNED_MODEL, "key": key, "pages": binding,
-                          "selections": selections, "cli_events": events})
+                          "selections": selections, "cli_events": events, "provenance": meta})
     return selections
 
 
