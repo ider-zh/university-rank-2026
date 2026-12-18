@@ -1,6 +1,6 @@
 {
   "version": "v1-2026-batch1",
-  "checked_at_utc": "2026-12-18T11:25:24.803816+00:00",
+  "checked_at_utc": "2026-12-18T11:29:30.972852+00:00",
   "record_count": 17496,
   "errors": [],
   "warnings": [
@@ -36,11 +36,5 @@
       "unresolved": 3611,
       "not-applicable": 8
     }
-  },
-  "rerun": {
-    "returncode": 0,
-    "stdout_tail": "version: data/gaokao-cn/versions/v1-2026-batch1\nrecords: 17496 conflicts: 7\n  identical data/gaokao-cn/versions/v1-2026-batch1/admission_lines.jsonl\n  identical data/gaokao-cn/versions/v1-2026-batch1/admission_lines.csv\n  identical data/gaokao-cn/versions/v1-2026-batch1/quality.json\n  identical data/gaokao-cn/versions/v1-2026-batch1/manifest.json\nby province: {\"上海\": 1593, \"北京\": 1483, \"广东\": 5990, \"江苏\": 3633, \"黑龙江\": 4797}\n",
-    "stderr_tail": "",
-    "hashes_identical": true
   }
 }
