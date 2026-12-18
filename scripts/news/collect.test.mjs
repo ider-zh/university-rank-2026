@@ -8,6 +8,19 @@ const mit = sources.get('Q49108');
 const yale = 'Q49112';
 const article = 'https://www.futurity.org/research-3346153/';
 
+test('Stanford and Oxford accept department news but not vacancies or external links', async () => {
+  const rows = [
+    { title: 'Research', guid: 'CS oucl-Research-news-42', url: 'http://www.cs.ox.ac.uk/news/42-full.html' },
+    { title: 'Job', guid: 'CS oucl-Vacancies-Research-41', url: 'http://www.cs.ox.ac.uk/news/41-full.html' },
+    { title: 'External', guid: 'CS oucl-Awards-40', url: 'http://evil.org/news/40-full.html' },
+  ];
+  const oxford = selectItems(rows.map(row => ({ ...row, date: '2026-12-14' })), sources.get('Q34433'), now);
+  assert.deepEqual(oxford.map(item => item.url), ['https://www.cs.ox.ac.uk/news/42-full.html']);
+  const stanford = await collectNews('Q41506', { now, load: async () =>
+    '<rss><channel><item><title>Research</title><link>/news/test</link><pubDate>2026-12-17</pubDate></item></channel></rss>' });
+  assert.equal(stanford[0].url, 'https://engineering.stanford.edu/news/test');
+});
+
 function searchCard(label, url = article) {
   return `<div class="category-post"><a href="${url}">Headline</a>
     <span class="title-secondary"><a href="/university/x/">${label}</a></span></div>`;

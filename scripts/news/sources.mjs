@@ -3,6 +3,16 @@ import { decodeHTML } from 'entities';
 import { parse } from 'ultrahtml';
 import { querySelector as one, querySelectorAll as all } from 'ultrahtml/selector';
 
+function feed(name, url, path, language = 'en') {
+  return { name, feed: url, list: url, path, language };
+}
+const dated = /^\/\d{4}\/\d\d\/\d\d\/[\w-]+\/$/;
+const slug = /^\/[a-z0-9-]+\/$/;
+const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function calendar(day, month, year) {
+  return [year, pad(months.indexOf(month) + 1), pad(day)].join('-');
+}
+
 // Each profile controls both the network destinations and the permitted article paths.
 export const sources = new Map([
   ['Q49108', {
@@ -32,18 +42,60 @@ export const sources = new Map([
     date: row => text(one(row, 'p.time')).replaceAll('/', '-'),
   }],
   ['Q16955', {
-    name: '清华新闻网', language: 'zh-Hans', list: 'https://www.tsinghua.edu.cn/news/zxdt.htm',
+    name: '清华新闻网', language: 'zh-Hans', list: 'https://www.tsinghua.edu.cn/news/zxdt.htm', upgrade: true,
     path: /^\/info\/\d+\/\d+\.htm$/, rows: 'a', title: 'p.bt',
     date: row => text(one(row, '.sj span')).replace('.', '-') + '-' + pad(text(one(row, '.sj p'))),
   }],
-  ['Q41506', {
-    name: 'Stanford Report', list: 'https://news.stanford.edu/news-archive',
-    path: /^\/stories\/\d{4}\/\d{2}\/[\w-]+\/?$/, rows: 'article', title: 'h3 a',
-  }],
+  ['Q41506', feed('Stanford Engineering', 'https://engineering.stanford.edu/news/all/rss', /^\/news\/[\w-]+$/)],
   ['Q34433', {
-    name: 'Oxford University', list: 'https://www.ox.ac.uk/news',
-    path: /^\/news\/\d{4}-\d{2}-\d{2}-[\w-]+\/?$/, rows: 'article', title: 'h3 a',
+    ...feed('Oxford Computer Science', 'https://www.cs.ox.ac.uk/feeds/News-All.xml', /^\/news\/\d+-full\.html$/),
+    upgrade: true, accept: row => / oucl-((Research|Teaching|Department)-news|Awards|Publications)-\d+$/.test(row.guid),
   }],
+  ['Q35794', feed('University of Cambridge', 'https://www.cam.ac.uk/news/feed', /^\/(?:research\/)?news\/[\w-]+$/)],
+  ['Q336264', feed('京都大学', 'https://www.kyoto-u.ac.jp/ja/rss.xml', /^\/ja\/news\/\d{4}-\d\d-\d\d(?:-\d+)?$/, 'ja')],
+  ['Q168756', feed('Berkeley News', 'https://news.berkeley.edu/feed/', dated)],
+  ['Q391028', feed('UBC News', 'https://news.ubc.ca/feed/', /^\/\d{4}\/\d\d\/[\w-]+\/$/)],
+  ['Q230492', feed('University of Michigan News', 'https://news.umich.edu/feed/', slug)],
+  ['Q838330', feed('UW–Madison News', 'https://news.wisc.edu/feed/', slug)],
+  ['Q219563', feed('UW News', 'https://www.washington.edu/news/feed/', /^\/news\/\d{4}\/\d\d\/\d\d\/[\w-]+\/$/)],
+  ['Q835960', feed('Jornal da USP', 'https://jornal.usp.br/feed/', /^\/(?:[\w-]+\/){1,3}[\w-]+\/$/, 'pt-BR')],
+  ['Q495015', {
+    name: '复旦大学新闻文化网', language: 'zh-Hans', list: 'https://news.fudan.edu.cn/zhxw/list.htm',
+    path: /^\/\d{4}\/\d{4}\/c\d+a\d+\/page\.htm$/, rows: '.news_box', title: '.news_title a',
+    date: row => text(one(row, '.news_time .times')),
+  }],
+  ['Q525169', {
+    name: '上海交通大学新闻学术网', language: 'zh-Hans', list: 'https://news.sjtu.edu.cn/jdyw/index.html',
+    path: /^\/jdyw\/\d{8}\/\d+\.html$/, rows: 'a.card', title: 'p.dot',
+    date: row => text(one(row, '.time span')).replace(/[年月]/g, '-').replace('日', ''),
+  }],
+  ['Q683580', {
+    name: '南京大学新闻网', language: 'zh-Hans', list: 'https://www.nju.edu.cn/xww/zhxw.htm',
+    path: /^\/info\/\d+\/\d+\.htm$/, rows: 'a.flex', title: 'h3.l2',
+    date: row => text(one(row, '.kxdt-l span')) + '-' + text(one(row, '.kxdt-l p')),
+  }],
+  ['Q951305', {
+    name: 'UCT News', list: 'https://www.news.uct.ac.za/article/-action/list/-archive/news/-category/all/-year/all/-month/all',
+    path: /^\/article\/-\d{4}-\d\d-\d\d-[\w-]+$/, rows: '.vertical-center', title: 'a',
+    date: row => calendar(...text(one(row, '.date-tag')).trim().split(/\s+/)),
+  }],
+  ['Q127990', {
+    name: 'Australian National University', list: 'https://www.anu.edu.au/news/all-news',
+    path: /^\/news\/all-news\/[\w-]+$/, rows: '.order-lg-1', title: 'h3 a',
+    date: row => calendar(...['.day', '.month', '.year'].map(key => text(one(row, key)))),
+  }],
+  ['Q492467', {
+    name: 'University of Auckland', list: 'https://www.auckland.ac.nz/en/news.html',
+    path: /^\/en\/news\/\d{4}\/\d\d\/\d\d\/[\w-]+\.html$/, rows: '.news-feature__content', title: 'h3 a',
+    date: row => one(row, '.news-feature__publish-date')?.attributes['data-news-feature-article-date']?.split('/').reverse().join('-'),
+  }],
+]);
+
+export const secondary = new Map([
+  ['Q34433', { name: 'Oxford Mathematical Institute', list: 'https://www.maths.ox.ac.uk/news',
+    path: /^\/node\/\d+$/, rows: 'tr', title: 'h2 a' }],
+  ['Q41506', feed('Stanford Law School', 'https://law.stanford.edu/feed/', dated)],
+  ['Q336264', feed('Kyoto University', 'https://www.kyoto-u.ac.jp/en/rss.xml', /^\/en\/news\/\d{4}-\d\d-\d\d(?:-\d+)?$/)],
 ]);
 
 export const futurity = {
@@ -51,7 +103,7 @@ export const futurity = {
 };
 
 const pad = value => String(value).padStart(2, '0');
-function text(node) {
+export function text(node) {
   if (!node) return '';
   if (node.type === 2) return decodeHTML(node.value);
   return (node.children ?? []).map(text).join('');
@@ -70,7 +122,7 @@ export function parseList(html, profile) {
 
 // Read only direct children. Ignore media:title, descriptions, modification dates and embedded markup.
 const feedFields = new Map([['title', 'title'], ['link', 'url'], ['pubDate', 'date'],
-  ['published', 'date'], ['dc:date', 'date']]);
+  ['published', 'date'], ['dc:date', 'date'], ['guid', 'guid']]);
 
 export function parseFeed(xml) {
   const parser = sax.parser(true, { strictEntities: true });

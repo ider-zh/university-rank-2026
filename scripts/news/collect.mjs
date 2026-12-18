@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { futurity, parseFeed, parseList, readArticle, searchResults, sources } from './sources.mjs';
+import { futurity, parseFeed, parseList, readArticle, searchResults, sources, secondary } from './sources.mjs';
 
 const readJSON = url => JSON.parse(readFileSync(url, 'utf8'));
 const { release } = readJSON(new URL('../../src/data/catalog.json', import.meta.url));
@@ -58,7 +58,7 @@ function articleURL(value, profile) {
   if (!clean(value) || !URL.canParse(value, base)) return;
   const url = new URL(value, base);
   // Some links from Tsinghua's own list are still absolute HTTP URLs.
-  if (url.protocol === 'http:' && profile === sources.get('Q16955')) url.protocol = 'https:';
+  if (url.protocol === 'http:' && profile.upgrade) url.protocol = 'https:';
   if (url.protocol !== 'https:' || url.origin !== base.origin || url.username || url.password
     || !profile.path.test(url.pathname)) return;
   return url.origin + url.pathname;
@@ -83,7 +83,8 @@ export function selectItems(rows, profile, now) {
     const title = clean(row?.title);
     const url = articleURL(row?.url, profile);
     const date = timestamp(row?.date);
-    if (!url || !title || /[<>\u0000-\u001f]/.test(title) || !Number.isFinite(date)
+    if (!url || url.length > 4096 || !title || title.length > 1024 || /[<>\u0000-\u001f]/.test(title)
+      || (profile.accept && !profile.accept(row)) || !Number.isFinite(date)
       || date > now || now - date > maxAge) return [];
     return [{
       title, url, publishedAt: new Date(date).toISOString(), source: profile.name,
@@ -136,10 +137,11 @@ async function mediaSearch(school, load) {
 /** Return fresh records only. An empty result must not replace previously stored news. */
 export async function collectNews(qid, { load = download, now = Date.now(), onError = () => {} } = {}) {
   if (!schools.has(qid)) return [];
-  const profile = sources.get(qid);
   const steps = [];
-  if (profile?.feed) steps.push(['feed', profile, async () => parseFeed(await load(profile.feed))]);
-  if (profile) steps.push(['list', profile, async () => parseList(await load(profile.list), profile)]);
+  for (const profile of [sources.get(qid), secondary.get(qid)].filter(Boolean)) {
+    if (profile.feed) steps.push(['feed', profile, async () => parseFeed(await load(profile.feed))]);
+    if (profile.rows) steps.push(['list', profile, async () => parseList(await load(profile.list), profile)]);
+  }
   steps.push(['media', futurity, async () => {
     const school = identity(qid);
     return school ? mediaSearch(school, load) : [];
