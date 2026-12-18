@@ -1,9 +1,12 @@
 """Unit tests for the 220 wiki content gate (no network required)."""
 
+import concurrent.futures
 import json
 import os
 import sys
 import tempfile
+import threading
+import time
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
@@ -113,6 +116,68 @@ class CacheTest(unittest.TestCase):
             record = {"status": 200, "body": "正文", "cached_at": 1.0}
             g._write_cache(key, record)
             self.assertEqual(g._read_cache(key)["body"], "正文")
+
+
+class RefreshTest(unittest.TestCase):
+    def _payload(self, content="body-v1"):
+        return json.dumps(
+            {
+                "query": {
+                    "pages": [
+                        {
+                            "pageid": 1,
+                            "title": "Harvard University",
+                            "revisions": [
+                                {"revid": 2, "timestamp": "2026-01-01T00:00:00Z",
+                                 "slots": {"main": {"content": content}}}
+                            ],
+                        }
+                    ]
+                }
+            }
+        ).encode("utf-8")
+
+    def test_etag_304_revalidates_and_reuses_body(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            g = gate.Gate({"cache_dir": tmp, "soft_ttl_seconds": 0})
+            calls = []
+            payload = self._payload
+
+            def fake(self, url, domain, extra_headers=None):
+                calls.append(extra_headers or {})
+                if len(calls) == 1:
+                    return 200, {"etag": '"v1"'}, payload(), None
+                return 304, {"etag": '"v1"'}, b"", None
+
+            g._http_get = fake.__get__(g, gate.Gate)
+            params = {"lang": "en", "title": "Harvard University"}
+            s1, p1, x1 = g.get_content(params)
+            self.assertEqual((s1, x1), (200, "MISS"))
+            s2, p2, x2 = g.get_content(params)
+            self.assertEqual((s2, x2), (200, "REVALIDATED"))
+            self.assertEqual(p2["content"], p1["content"])
+            self.assertEqual(calls[1].get("If-None-Match"), '"v1"')
+
+    def test_singleflight_coalesces_concurrent_fetches(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            g = gate.Gate({"cache_dir": tmp})
+            counter = {"n": 0}
+            lock = threading.Lock()
+            payload = self._payload
+
+            def fake(self, url, domain, extra_headers=None):
+                with lock:
+                    counter["n"] += 1
+                time.sleep(0.2)
+                return 200, {}, payload(), None
+
+            g._http_get = fake.__get__(g, gate.Gate)
+            params = {"lang": "en", "title": "Harvard University"}
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+                results = list(ex.map(lambda _: g.get_content(params), range(8)))
+            self.assertEqual([r[0] for r in results], [200] * 8)
+            self.assertEqual(counter["n"], 1)
+            self.assertTrue(any(r[2] == "HIT" for r in results))
 
 
 if __name__ == "__main__":

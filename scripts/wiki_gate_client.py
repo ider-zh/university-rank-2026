@@ -74,13 +74,15 @@ def main() -> int:
     elif args.path:
         url = args.base + args.path
     elif args.pageid:
-        parts = [args.base, "wiki", args.lang, "pageid", args.pageid]
+        parts = [args.base, "wiki", args.lang, "pageid", urllib.parse.quote(args.pageid, safe="")]
         url = "/".join(parts)
         if args.revision:
             url += "?" + urllib.parse.urlencode({"revision": args.revision})
     else:
         title = args.title or "Harvard University"
-        url = "/".join([args.base, "wiki", args.lang, "title", title])
+        url = "/".join(
+            [args.base, "wiki", args.lang, "title", urllib.parse.quote(title, safe="")]
+        )
         if args.revision:
             url += "?" + urllib.parse.urlencode({"revision": args.revision})
 

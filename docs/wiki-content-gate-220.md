@@ -47,8 +47,8 @@
 ## 限速与缓存参数（220 侧默认，可配）
 
 - 按域令牌桶：4 r/s，burst 8（配置 `rate_per_second` / `rate_burst`）。
-- 正文硬 TTL 7 天；软过期 3600s 后带 `If-None-Match`/`If-Modified-Since` 条件刷新，304 复用正文；404 负缓存 600s。
-- singleflight 合并同 key 并发；上游 429 尊重 `Retry-After` 并指数退避（最多 3 次）。
+- 正文硬 TTL 7 天；软过期 3600s 后带 `If-None-Match`/`If-Modified-Since` 条件刷新，304 复用正文；404 负缓存 600s。实测当前经本地代理的 MediaWiki action API 不返回 ETag/Last-Modified，因此该路径按无验证头的普通刷新处理；条件刷新能力用 mock 上游单测验证（`tests/wiki_content_gate_test.py::RefreshTest`）。
+- singleflight 合并同 key 并发（单测验证只回源一次，其余合并请求记 HIT）；上游 429 尊重 `Retry-After` 并指数退避（最多 3 次）。
 - UA：`UnivRankWikiGate/1.0 (university-rank-2026; LAN-only; contact: internal)`。
 
 ## 部署与回滚

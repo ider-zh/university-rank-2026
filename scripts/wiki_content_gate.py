@@ -180,7 +180,7 @@ class Gate:
     def _write_cache(self, key: str, record: dict[str, Any]) -> None:
         path = self._cache_path(key)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        tmp = path + ".tmp"
+        tmp = f"{path}.tmp.{threading.get_ident()}.{random.random():.6f}"
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(record, fh, ensure_ascii=False)
         os.replace(tmp, path)
@@ -411,6 +411,12 @@ class Gate:
         if waiter is not None:
             waiter.wait(timeout=float(self.cfg["request_timeout_seconds"]) + 35)
             fresh = self._read_cache(key)
+            if fresh is not None and int(fresh.get("status", 0)) == 200:
+                # coalesced requests are served from the just-written cache entry
+                self.stats.bump("hit", domain)
+                fresh["x_cache"] = "HIT"
+                self._write_cache(key, fresh)
+                return "HIT"
             if fresh is not None:
                 return str(fresh.get("x_cache", "MISS"))
             return "MISS"
