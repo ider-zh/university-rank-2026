@@ -28,6 +28,8 @@ STATUS_SSH 使用已有受信采集机 SSH 别名。只为已授权作业配置�
 
 ## 上线检查
 
+wiki-extract/ 与 scripts/wiki 使用同一 wiki 注册和业务 ID。上报后将同一份 JSON 再交给 `python3 ~/project/unirank-status/metrics.py --verify`，只读比对已提交对象，核对通过输出 verified。首次写入返回 accepted，重复返回 duplicate。使用隔离 HOME 做模拟测试，线上只发送真实事件。
+
 1. 确认注册、展示名、实际目录、权限与时钟。运行 node --test tests/status*.test.mjs 和 python -m unittest discover -s tests -p "status*_test.py"。
 2. 在隔离库重放同一任务、跨日事件、过期心跳和非法字段，确认拒绝未知字段、无重复、无敏感信息。
 3. 备份现有配置，先部署接收端与注册表，再启用作业。对账当日、累计、最后成功与失败计数。未接入和过期状态须可辨。

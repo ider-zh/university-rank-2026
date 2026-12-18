@@ -18,7 +18,16 @@ test('v1 typed event, rejects extra fields and mixed kinds', () => {
 });
 
 test('each new module has a monitoring registration', () => {
-  const paths = new Set(Object.values(modules).map(m=>m.path));
+  const all = Object.values(modules).flatMap(m=>[m.path,...m.aliases??[]]);
+  const paths = new Set(all);
+  assert.equal(all.length,paths.size);
+  assert.deepEqual([modules.wiki.path,...modules.wiki.aliases],['scripts/wiki','wiki-extract']);
+  for (const entry of readdirSync('.',{withFileTypes:true})) {
+    if (entry.isDirectory() && !entry.name.startsWith('.') &&
+        !['backend','docs','public','reports','schemas','scripts','src','tests','dist',
+          'archives','node_modules','test-results','functions','__pycache__'].includes(entry.name))
+      assert(paths.has(entry.name), 'Register '+entry.name);
+  }
   for (const parent of ['backend','scripts']) {
     for (const entry of readdirSync(parent,{withFileTypes:true})) {
       if (!entry.isDirectory() || ['__pycache__','status','node_modules'].includes(entry.name)) continue;

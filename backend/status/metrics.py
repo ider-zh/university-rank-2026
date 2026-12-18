@@ -55,7 +55,21 @@ if __name__ == "__main__":
         raw = sys.stdin.buffer.read(1025)
         if len(raw) > 1024:
             raise ValueError()
-        with sqlite3.connect(Path.home()/".local/share/unirank-status/events.db") as conn:
-            record(conn, json.loads(raw))
+        path = Path.home()/".local/share/unirank-status/events.db"
+        item = json.loads(raw)
+        if sys.argv[1:] == ["--verify"]:
+            validate(item, int(time.time()))
+            with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as conn:
+                row = conn.execute("SELECT data FROM events WHERE module=? AND kind=? AND id=?",
+                                   (item["module"], item["kind"], item["id"])).fetchone()
+                if not row or json.loads(row[0]) != item:
+                    raise ValueError()
+                print("verified")
+        elif len(sys.argv) == 1:
+            with sqlite3.connect(path) as conn:
+                inserted = record(conn, item)
+            print("accepted" if inserted else "duplicate")
+        else:
+            raise ValueError()
     except Exception:
         sys.exit("Rejected metric")
