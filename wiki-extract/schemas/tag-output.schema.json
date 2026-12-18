@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://unirank.local/schemas/wikiextract-tag-output-1.0.0-draft.3-item101.json",
+  "$id": "https://unirank.local/schemas/wikiextract-tag-output-1.0.0-draft.4-item101.json",
   "title": "Tag evaluation output (item 101 increment)",
   "type": "object",
   "additionalProperties": false,
   "required": ["contract_version", "dictionary_schema", "snapshot_version", "total", "real", "fixture", "cases", "coverage_gaps"],
   "properties": {
-    "contract_version": { "const": "1.0.0-draft.3-item101" },
+    "contract_version": { "enum": ["1.0.0-draft.3-item101", "1.0.0-draft.4-item101"] },
     "dictionary_schema": { "type": "string" },
     "snapshot_version": { "type": "string" },
     "snapshot_gap": { "type": "string" },

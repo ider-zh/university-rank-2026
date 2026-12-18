@@ -86,6 +86,7 @@ def validate_output(out: str | Path) -> dict:
     error_validator = Draft202012Validator(ERROR_SCHEMA, format_checker=CHECKER)
     output_validator = Draft202012Validator(OUTPUT_SCHEMA, format_checker=CHECKER)
 
+    manifest = {}
     for index, record in enumerate(records, 1):
         for error in base_validator.iter_errors(record):
             issues.append(f"records.jsonl line {index}: {error.message}")
@@ -99,6 +100,12 @@ def validate_output(out: str | Path) -> dict:
             issues.append(f"missing {name}")
             continue
         obj = json.loads(path.read_text(encoding="utf-8"))
+        if name == "manifest.json":
+            manifest = obj
+            record_path = out / "records.jsonl"
+            if (not record_path.is_file() or hashlib.sha256(record_path.read_bytes()).hexdigest() != obj.get("records_sha256")
+                    or obj.get("rows") != len(records)):
+                issues.append("records hash or row count mismatch")
         for problem in output_validator.iter_errors(obj):
             issues.append(f"{name}: {problem.message}")
 
@@ -119,7 +126,21 @@ def validate_output(out: str | Path) -> dict:
             if eid not in evidence:
                 issues.append(f"{record['id']}: dangling evidence id {eid}")
 
+    live = manifest.get("adapter_versions", {}).get("extraction", "").startswith("opencode-local")
+    if len({r["id"] for r in records}) != len(records):
+        issues.append("duplicate record ids")
+    if live:
+        from .model import COUNT, YEAR
+        for obs in (r for r in records if r["kind"] == "Observation"):
+            for eid in obs["evidence_ids"]:
+                quote = evidence.get(eid, {}).get("excerpt", "")
+                match = COUNT.match(quote)
+                if (not match or int(match.group(2).replace(",", "")) != obs["value"]
+                        or YEAR.findall(quote[match.end():]) != [str(obs["period"].get("year"))]):
+                    issues.append(f"{eid}: count or period is not bound to excerpt")
     cache_dir = out / "cache" / "wikipedia"
+    if live and not cache_dir.is_dir():
+        issues.append("live run requires cached Wikipedia bodies")
     for ev in evidence.values():
         if ev.get("origin") != "wiki":
             continue
@@ -128,10 +149,10 @@ def validate_output(out: str | Path) -> dict:
         if not language or not ev.get("page_id") or not ev.get("revision_id"):
             issues.append(f"{ev['id']}: wiki evidence lacks language/page/revision")
             continue
-        if f"oldid={revision}" not in ev.get("uri", ""):
+        if ev.get("uri") != f"https://{language}.wikipedia.org/w/index.php?oldid={revision}":
             issues.append(f"{ev['id']}: uri is not bound to the cited revision")
         if cache_dir.is_dir():
-            title = ev.get("locator", "").split("/")[2] if len(ev.get("locator", "").split("/")) > 2 else ""
+            title = ev.get("locator", "").removeprefix(f"wikipedia/{language}/").removesuffix(f"/oldid/{revision}")
             found = False
             for path in cache_dir.glob(f"{language}/*.json"):
                 payload = json.loads(path.read_text(encoding="utf-8"))
@@ -140,6 +161,10 @@ def validate_output(out: str | Path) -> dict:
                     actual = hashlib.sha256(body.encode("utf-8")).hexdigest()
                     if actual != ev["sha256"]:
                         issues.append(f"{ev['id']}: body hash mismatch against cached wikitext")
+                    if live and (payload.get("page_id") != ev["page_id"] or payload.get("language") != language
+                                 or not ev.get("excerpt") or ev["excerpt"] not in body
+                                 or payload.get("body_sha256") != actual):
+                        issues.append(f"{ev['id']}: cached page or excerpt mismatch")
                     found = True
                     break
             if not found:

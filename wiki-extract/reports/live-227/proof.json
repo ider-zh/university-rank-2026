@@ -1,0 +1,498 @@
+{
+  "additional": {
+    "extra-Q13371-project_211": "unknown",
+    "extra-Q13371-project_985": "unknown",
+    "extra-Q16952-ivy_league": "unknown",
+    "extra-Q16955-project_211": "dual_source",
+    "extra-Q16955-project_985": "dual_source",
+    "extra-Q49108-project_211": "unknown",
+    "extra-Q49108-project_985": "unknown",
+    "extra-Q7842-ivy_league": "unknown",
+    "extra-Q7842-project_211": "unknown",
+    "extra-Q7842-project_985": "unknown"
+  },
+  "gateway": [
+    [
+      "/wikidata/sitelinks?qid=Q13371",
+      200,
+      "HIT"
+    ],
+    [
+      "/wiki/en/title/Harvard%20University?revision=1389574589",
+      200,
+      "HIT"
+    ],
+    [
+      "/wikidata/sitelinks?qid=Q16952",
+      200,
+      "HIT"
+    ],
+    [
+      "/wiki/en/title/Peking%20University?revision=1388081922",
+      200,
+      "HIT"
+    ],
+    [
+      "/wiki/zh/title/%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%AD%A6?revision=95732263",
+      200,
+      "HIT"
+    ],
+    [
+      "/wikidata/sitelinks?qid=Q49108",
+      200,
+      "HIT"
+    ],
+    [
+      "/wiki/en/title/Massachusetts%20Institute%20of%20Technology?revision=1391714896",
+      200,
+      "HIT"
+    ],
+    [
+      "/wikidata/sitelinks?qid=Q7842",
+      200,
+      "HIT"
+    ],
+    [
+      "/wiki/en/title/University%20of%20Tokyo?revision=1390908446",
+      200,
+      "HIT"
+    ],
+    [
+      "/wiki/ja/title/%E6%9D%B1%E4%BA%AC%E5%A4%A7%E5%AD%A6?revision=112148702",
+      200,
+      "HIT"
+    ],
+    [
+      "/wikidata/sitelinks?qid=Q16955",
+      200,
+      "HIT"
+    ],
+    [
+      "/wiki/en/title/Tsinghua%20University?revision=1391918420",
+      200,
+      "HIT"
+    ],
+    [
+      "/wiki/zh/title/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6?revision=95732274",
+      200,
+      "HIT"
+    ]
+  ],
+  "idempotent_files": [
+    "errors.jsonl",
+    "records.jsonl",
+    "selection/Q13371.json",
+    "selection/Q16952.json",
+    "selection/Q16955.json",
+    "selection/Q49108.json",
+    "selection/Q7842.json"
+  ],
+  "item103": {
+    "NEG-IVY-MIT-01": {
+      "label": "label:ivy_league:v1",
+      "period_verified": false,
+      "qid": "Q49108",
+      "quotes": [
+        {
+          "language": "en",
+          "offset": 21918,
+          "quote": "Unlike the [[Ivy League]] universities, MIT drew an unusually large share of its students from families of moderate means and depended heavily on [[Tuition payments|tuition]] rather than [[Financial endowment|endowment]] income for its operating budget.{{Sfn|Geiger|1993|pp=13–14}} The \"Technology Plan,\" launched by President [[Richard C.",
+          "status": "mention",
+          "uri": "https://en.wikipedia.org/w/index.php?oldid=1391714896"
+        },
+        {
+          "language": "en",
+          "offset": 44970,
+          "quote": "In 1991, the [[United States Department of Justice|Department of Justice]] sued MIT and the eight [[Ivy League]] universities, alleging that their practice of coordinating need-based financial aid offers violated [[Sherman Antitrust Act|antitrust law]].",
+          "status": "mention",
+          "uri": "https://en.wikipedia.org/w/index.php?oldid=1391714896"
+        }
+      ],
+      "revisions": {
+        "en": 1391714896
+      },
+      "status": "unknown",
+      "wikidata": {
+        "asserted": false,
+        "checked_statements": 18,
+        "claims": [],
+        "lastrevid": 2559648461,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261026",
+        "target_lastrevid": 2549827129
+      }
+    },
+    "POS-211-PKU-02": {
+      "label": "label:project_211:v1",
+      "period_verified": false,
+      "qid": "Q16952",
+      "quotes": [
+        {
+          "language": "en",
+          "offset": 3719,
+          "quote": "The university is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+          "status": "positive",
+          "uri": "https://en.wikipedia.org/w/index.php?oldid=1388081922"
+        },
+        {
+          "language": "zh",
+          "offset": 4292,
+          "quote": "與[[清华大学]]並稱為[[中华人民共和国]]最顶尖的兩所高校，現時屬於「[[QS世界大學排名|QS世界百強大學]]」、「[[泰晤士高等教育世界大學排名|泰晤士高等教育世界百強大學]]」、「[[美國新聞與世界報道|美國新聞與世界報道世界百強大學]]」及「[[世界大學學術排名|軟科世界百強大學]]」，是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学。",
+          "status": "positive",
+          "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732263"
+        }
+      ],
+      "revisions": {
+        "en": 1388081922,
+        "zh": 95732263
+      },
+      "status": "dual_source",
+      "wikidata": {
+        "asserted": true,
+        "checked_statements": 12,
+        "claims": [
+          {
+            "claim_id": "Q16952$E47A301E-1496-4E84-A453-11D77F2EC11B",
+            "object": "Q1970502",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2547941186,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261026",
+        "target_lastrevid": 2560412837
+      }
+    },
+    "POS-985-PKU-01": {
+      "label": "label:project_985:v1",
+      "period_verified": false,
+      "qid": "Q16952",
+      "quotes": [
+        {
+          "language": "en",
+          "offset": 3719,
+          "quote": "The university is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+          "status": "positive",
+          "uri": "https://en.wikipedia.org/w/index.php?oldid=1388081922"
+        },
+        {
+          "language": "zh",
+          "offset": 4292,
+          "quote": "與[[清华大学]]並稱為[[中华人民共和国]]最顶尖的兩所高校，現時屬於「[[QS世界大學排名|QS世界百強大學]]」、「[[泰晤士高等教育世界大學排名|泰晤士高等教育世界百強大學]]」、「[[美國新聞與世界報道|美國新聞與世界報道世界百強大學]]」及「[[世界大學學術排名|軟科世界百強大學]]」，是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学。",
+          "status": "positive",
+          "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732263"
+        }
+      ],
+      "revisions": {
+        "en": 1388081922,
+        "zh": 95732263
+      },
+      "status": "dual_source",
+      "wikidata": {
+        "asserted": true,
+        "checked_statements": 12,
+        "claims": [
+          {
+            "claim_id": "Q16952$074b3965-40c2-ebb3-6a00-13729549b662",
+            "object": "Q2502602",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2547941186,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261026",
+        "target_lastrevid": 2559207921
+      }
+    },
+    "POS-IVY-HARVARD-01": {
+      "label": "label:ivy_league:v1",
+      "period_verified": false,
+      "qid": "Q13371",
+      "quotes": [
+        {
+          "language": "en",
+          "offset": 9435,
+          "quote": "'''Harvard University''' is a [[Private university|private]] [[Ivy League]] [[research university]] in [[Cambridge, Massachusetts]], United States.",
+          "status": "positive",
+          "uri": "https://en.wikipedia.org/w/index.php?oldid=1389574589"
+        }
+      ],
+      "revisions": {
+        "en": 1389574589
+      },
+      "status": "dual_source",
+      "wikidata": {
+        "asserted": true,
+        "checked_statements": 21,
+        "claims": [
+          {
+            "claim_id": "Q13371$047fc530-4dbd-d6c7-effe-ce3abaf2b8b8",
+            "object": "Q49113",
+            "property": "P463",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2560802993,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261026",
+        "target_lastrevid": 2549827129
+      }
+    },
+    "UNK-IVY-TSINGHUA-01": {
+      "label": "label:ivy_league:v1",
+      "period_verified": false,
+      "qid": "Q16955",
+      "quotes": [],
+      "revisions": {
+        "en": 1391918420,
+        "zh": 95732274
+      },
+      "status": "unknown",
+      "wikidata": {
+        "asserted": false,
+        "checked_statements": 14,
+        "claims": [],
+        "lastrevid": 2553609295,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261026",
+        "target_lastrevid": 2549827129
+      }
+    }
+  },
+  "labels_replay_identical": true,
+  "manifest": {
+    "adapter_versions": {
+      "extraction": "opencode-local-v2",
+      "validation": "jsonschema-draft2020-12-v1",
+      "wikidata_mapping": "http-220-content-v2",
+      "wikipedia": "http-220-content-v2"
+    },
+    "cache_hits": 0,
+    "cache_misses": 8,
+    "checkpoint_state": "complete",
+    "cloud_fallback": false,
+    "contract_version": "1.0.0-draft.4-item101",
+    "counts_by_kind": {
+      "Evidence": 14,
+      "Identity": 5,
+      "Name": 8,
+      "Observation": 6,
+      "Review": 6
+    },
+    "ended_at": "2026-12-18T11:50:04Z",
+    "input_sha256": "af523b3041d117996bdde86f6ff3457d62b51759bf9c0e0576d2fb60d155e632",
+    "model": "newapi/qwen4-35b-a3b",
+    "rate_limit_events": 0,
+    "records_sha256": "e87304e2576778b393f355548f5004bc687a0f1705f499f5ec038d62ffa64707",
+    "replay_consistent": true,
+    "rows": 39,
+    "run_id": "run-227-live-20261218",
+    "started_at": "2026-12-18T11:42:00Z",
+    "wikipedia_body_binding": "revision_bound"
+  },
+  "observations": [
+    {
+      "excerpt": "| students               = 21,189 (fall 2024)",
+      "metric": "students.headcount",
+      "qid": "Q13371",
+      "uri": "https://en.wikipedia.org/w/index.php?oldid=1389574589",
+      "value": 21189,
+      "year": 2024
+    },
+    {
+      "excerpt": "| Faculty = 12,683（2021年）",
+      "metric": "faculty.headcount",
+      "qid": "Q16952",
+      "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732263",
+      "value": 12683,
+      "year": 2021
+    },
+    {
+      "excerpt": "| students               = 11,816 (Fall 2025)",
+      "metric": "students.headcount",
+      "qid": "Q49108",
+      "uri": "https://en.wikipedia.org/w/index.php?oldid=1391714896",
+      "value": 11816,
+      "year": 2025
+    },
+    {
+      "excerpt": "| faculty                = 6,311 (3,937 full-time / 2,374 part-time) (2022)",
+      "metric": "faculty.headcount",
+      "qid": "Q7842",
+      "uri": "https://en.wikipedia.org/w/index.php?oldid=1390908446",
+      "value": 6311,
+      "year": 2022
+    },
+    {
+      "excerpt": "| students               = 28,133 (2022)",
+      "metric": "students.headcount",
+      "qid": "Q7842",
+      "uri": "https://en.wikipedia.org/w/index.php?oldid=1390908446",
+      "value": 28133,
+      "year": 2022
+    },
+    {
+      "excerpt": "| Student = 50481（2025年）",
+      "metric": "students.headcount",
+      "qid": "Q16952",
+      "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732263",
+      "value": 50481,
+      "year": 2025
+    }
+  ],
+  "opencode_events": {
+    "facts": {
+      "Harvard University": [
+        "step_start",
+        "reasoning"
+      ],
+      "Massachusetts Institute of Technology": [
+        "step_start",
+        "reasoning",
+        "text"
+      ],
+      "Peking University": [
+        "step_start",
+        "reasoning"
+      ],
+      "Tsinghua University": [
+        "step_start",
+        "reasoning",
+        "text"
+      ],
+      "University of Tokyo": [
+        "step_start",
+        "reasoning",
+        "text"
+      ]
+    },
+    "tags": {
+      "Harvard University": [
+        "step_start",
+        "reasoning",
+        "text"
+      ],
+      "Massachusetts Institute of Technology": [
+        "step_start",
+        "reasoning",
+        "text"
+      ],
+      "Peking University": [
+        "step_start",
+        "reasoning",
+        "text"
+      ],
+      "Tsinghua University": [
+        "step_start",
+        "reasoning"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "body_sha256": "28de0e48cf805500293dad518c99db85fcc37c8adcbf85d24b47561f0210f4dc",
+      "language": "en",
+      "page_id": 72595,
+      "qid": "Q16955",
+      "retrieved_at": "2026-12-18T11:44:28Z",
+      "revision_id": 1391918420,
+      "revision_timestamp": "2026-12-16T18:48:37Z",
+      "title": "Tsinghua University"
+    },
+    {
+      "body_sha256": "c3c4adf194f86d474a9295a9647b9fb0fbfe278db20363fd4a80690f5631ce22",
+      "language": "en",
+      "page_id": 72296,
+      "qid": "Q16952",
+      "retrieved_at": "2026-12-18T11:43:44Z",
+      "revision_id": 1388081922,
+      "revision_timestamp": "2026-11-26T14:23:28Z",
+      "title": "Peking University"
+    },
+    {
+      "body_sha256": "078f59cee01b792bc16e3193c26972a2600083b2b4f94f3d4731a3cb6fa18c93",
+      "language": "en",
+      "page_id": 18426501,
+      "qid": "Q13371",
+      "retrieved_at": "2026-12-18T11:38:54Z",
+      "revision_id": 1389574589,
+      "revision_timestamp": "2026-12-04T14:28:35Z",
+      "title": "Harvard University"
+    },
+    {
+      "body_sha256": "8544101b1b118182501fe8422d3a8f3e6d476779fe17b21fd5fee4e969673aa9",
+      "language": "en",
+      "page_id": 18879,
+      "qid": "Q49108",
+      "retrieved_at": "2026-12-18T11:43:59Z",
+      "revision_id": 1391714896,
+      "revision_timestamp": "2026-12-15T18:02:05Z",
+      "title": "Massachusetts Institute of Technology"
+    },
+    {
+      "body_sha256": "eb7931f3c1122c2a30a5f50b256037ca0d25fa6a421bad21298186109bc08285",
+      "language": "en",
+      "page_id": 166215,
+      "qid": "Q7842",
+      "retrieved_at": "2026-12-18T11:44:10Z",
+      "revision_id": 1390908446,
+      "revision_timestamp": "2026-12-11T11:24:28Z",
+      "title": "University of Tokyo"
+    },
+    {
+      "body_sha256": "c524e84b0c8d82fe46617f1cbeb526df26e19a4080b459446c369b4b23c74f56",
+      "language": "ja",
+      "page_id": 1554242,
+      "qid": "Q7842",
+      "retrieved_at": "2026-12-18T11:44:15Z",
+      "revision_id": 112148702,
+      "revision_timestamp": "2026-12-14T11:06:22Z",
+      "title": "東京大学"
+    },
+    {
+      "body_sha256": "20959939a7f1829b3d15a5ba5b4634317acc5d151813bf9e1fb4db2b77f025d1",
+      "language": "zh",
+      "page_id": 1311,
+      "qid": "Q16955",
+      "retrieved_at": "2026-12-18T11:44:32Z",
+      "revision_id": 95732274,
+      "revision_timestamp": "2026-11-21T03:35:02Z",
+      "title": "清华大学"
+    },
+    {
+      "body_sha256": "c8c9f810d7f7ca891cde022e37cba7ab8189c4fdcaef1cb7a78351c83b2b8223",
+      "language": "zh",
+      "page_id": 4423,
+      "qid": "Q16952",
+      "retrieved_at": "2026-12-18T11:43:48Z",
+      "revision_id": 95732263,
+      "revision_timestamp": "2026-11-21T03:34:02Z",
+      "title": "北京大学"
+    }
+  ],
+  "replay_network_and_processes_blocked": true,
+  "tag_records_sha256": "1aeba932d959db8b5f6694a80c7892ee2c367e8c839be63aa168a0ac2653785f",
+  "validation": {
+    "errors": 0,
+    "issues": [],
+    "ok": true,
+    "records": 39
+  },
+  "warm_gate_requests": 0,
+  "warm_page_hits": 8
+}

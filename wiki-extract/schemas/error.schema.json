@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://unirank.local/schemas/wikiextract-error-1.0.0-draft.3-item101.json",
+  "$id": "https://unirank.local/schemas/wikiextract-error-1.0.0-draft.4-item101.json",
   "title": "UniRank 227 Wikipedia body extraction error record (item 101)",
   "type": "object",
   "additionalProperties": false,
   "required": ["contract_version", "code", "qid", "scope", "detail", "action", "occurred_at"],
   "properties": {
-    "contract_version": { "const": "1.0.0-draft.3-item101" },
+    "contract_version": { "enum": ["1.0.0-draft.3-item101", "1.0.0-draft.4-item101"] },
     "code": {
       "type": "string",
       "enum": [

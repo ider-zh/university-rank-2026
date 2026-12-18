@@ -1,11 +1,7 @@
 """Independent tag increment for item 101 (--tags).
 
-Two evidence channels:
-  * Wikidata: read-only structured claims already verified by the 220 handoff.
-    The 20261207 snapshot is still running, so claim ids are marked unverified
-    against the snapshot; no Wikidata body text is fetched.
-  * Wikipedia: body text extracted by the pinned 227 local model; the fixture
-    adapter supplies deterministic quotes during development.
+This module runs the historical rule set. See live_tags for the independently
+verified snapshot and pinned, model-selected Wikipedia evidence.
 
 Rules: direct evidence -> single_source; two agreeing channels -> dual_source;
 absence -> unknown (never a negative inference); conflict/subject ambiguity ->
@@ -82,7 +78,7 @@ def _wikipedia_channel(example: dict, label: str) -> dict:
     comparison = bool(COMPARISON_RE.search(quote))
     branch = bool(BRANCH_RE.search(quote))
     if comparison or branch:
-        status = "ambiguous"
+        status = "mention"
     elif negative:
         status = "negative"
     elif positive:
@@ -105,9 +101,16 @@ def judge(example: dict, dictionary: dict) -> dict:
     wd = _wikidata_channel(example, spec)
     wiki = _wikipedia_channel(example, label)
 
-    if wd["asserted"] and wiki["status"] == "positive":
+    return decide(example, spec, wd, wiki)
+
+
+def decide(example, spec, wd, wiki):
+    label = example["label"]
+    if wiki["status"] in {"ambiguous", "conflict"}:
+        outcome, status = "conflict", "review"
+    elif wd["asserted"] and wiki["status"] == "positive":
         outcome, status = "supported", "dual_source"
-    elif wd["asserted"] and wiki["status"] in {"unknown", "pending"}:
+    elif wd["asserted"] and wiki["status"] in {"unknown", "pending", "mention"}:
         outcome, status = "supported", "single_source"
     elif (not wd["asserted"]) and wiki["status"] == "positive":
         outcome, status = "supported", "single_source"
@@ -143,17 +146,30 @@ def aggregate(results: list[dict]) -> list[dict]:
     for result in results:
         key = (result["qid"], result["label"], result["period_from"], result["period_to"])
         group = grouped[key]
-        group["wikidata"].append(result["wikidata"])
-        group["wikipedia"].append(result["wikipedia"])
+        if group["wikidata"] and result["fixture"] != group["fixture"]:
+            raise ValueError("fixture and real evidence cannot be merged")
+        for channel in ("wikidata", "wikipedia"):
+            if result[channel] not in group[channel]:
+                group[channel].append(result[channel])
         group["fixture"] = group["fixture"] or result["fixture"]
         group["origins"].add(result["evidence_origin"])
-        group["status"] = result["evidence_status"]
-        group["outcome"] = result["outcome"]
+        group["stable_id"] = result["stable_id"]
+        group["relation_type"] = result["relation_type"]
+        states = {x["status"] for x in group["wikipedia"]}
+        asserted = any(x["asserted"] for x in group["wikidata"])
+        if (states & {"ambiguous", "conflict"}) or ("negative" in states and (asserted or "positive" in states)):
+            group["status"], group["outcome"] = "review", "conflict"
+        elif asserted or "positive" in states:
+            group["status"] = "dual_source" if asserted and "positive" in states else "single_source"
+            group["outcome"] = "supported"
+        else:
+            group["status"], group["outcome"] = "unknown", "unknown"
     records = []
     for (qid, label, start, end), group in sorted(grouped.items()):
         records.append({
             "qid": qid,
             "label": label,
+            "stable_id": group["stable_id"], "relation_type": group["relation_type"],
             "period": {"start": start, "end": end, "verified": False},
             "outcome": group["outcome"],
             "evidence_status": group["status"],
@@ -173,6 +189,11 @@ def evaluate(dictionary_path: str | Path, examples_path: str | Path, out_dir: st
     out.mkdir(parents=True, exist_ok=True)
 
     results = [judge(example, dictionary) for example in examples]
+    return save_report(dictionary, results, out)
+
+
+def save_report(dictionary, results, out, snapshot=None):
+    out.mkdir(parents=True, exist_ok=True)
     records = aggregate(results)
     real = [r for r in results if not r["fixture"]]
     fixture = [r for r in results if r["fixture"]]
@@ -195,13 +216,22 @@ def evaluate(dictionary_path: str | Path, examples_path: str | Path, out_dir: st
         "fixture": stats(fixture),
         "cases": results,
         "coverage_gaps": [
-            "Wikipedia quotes for the five real cases are pending 227 extraction; live model returned no text payload",
+            "Historical examples only. Use --live-run for verified Wikipedia evidence",
             "MIT absence is not exhaustive proof; outcome stays unknown",
             "Tsinghua Q16955 blocked_429 in the supplied set",
             "211-only real sample absent; synthetic cases are marked fixture",
             "validity periods are verified:false (no P580/P582 qualifiers)",
         ],
     }
+    if snapshot:
+        from .pipeline import VERSION as live_version
+        report.update(contract_version=live_version, snapshot_version=snapshot["snapshot_id"],
+                      snapshot_gap="only the audited structured projection for these subjects",
+                      coverage_gaps=["Unqualified claims do not verify membership dates",
+                                     "Missing direct evidence means unknown"])
+    from .validate import ROOT, Draft202012Validator
+    schema = json.loads((ROOT / "schemas/tag-output.schema.json").read_text(encoding="utf-8"))
+    Draft202012Validator(schema).validate(report)
     (out / "tag-records.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records),
         encoding="utf-8",

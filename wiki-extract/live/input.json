@@ -1,0 +1,61 @@
+{
+  "contract_version": "1.0.0-draft.4-item101",
+  "run_id": "run-227-live-20261218",
+  "created_at": "2026-12-18T11:42:00Z",
+  "primary_language_policy": {
+    "version": "item101-live-v1",
+    "evidence_priority": [
+      "operator_override"
+    ]
+  },
+  "items": [
+    {
+      "qid": "Q13371",
+      "expected_name": "Harvard University",
+      "forced_primary_language": "en",
+      "reason": "Acceptance sample, institutional language en with confirmed sitelink",
+      "revisions": {
+        "en": 1389574589
+      }
+    },
+    {
+      "qid": "Q16952",
+      "expected_name": "Peking University",
+      "forced_primary_language": "zh",
+      "reason": "Acceptance sample, institutional language zh with confirmed sitelink",
+      "revisions": {
+        "en": 1388081922,
+        "zh": 95732263
+      }
+    },
+    {
+      "qid": "Q49108",
+      "expected_name": "Massachusetts Institute of Technology",
+      "forced_primary_language": "en",
+      "reason": "Acceptance sample, institutional language en with confirmed sitelink",
+      "revisions": {
+        "en": 1391714896
+      }
+    },
+    {
+      "qid": "Q7842",
+      "expected_name": "University of Tokyo",
+      "forced_primary_language": "ja",
+      "reason": "Acceptance sample, institutional language ja with confirmed sitelink",
+      "revisions": {
+        "en": 1390908446,
+        "ja": 112148702
+      }
+    },
+    {
+      "qid": "Q16955",
+      "expected_name": "Tsinghua University",
+      "forced_primary_language": "zh",
+      "reason": "Acceptance sample, institutional language zh with confirmed sitelink",
+      "revisions": {
+        "en": 1391918420,
+        "zh": 95732274
+      }
+    }
+  ]
+}

@@ -10,10 +10,10 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .adapters import AdapterError, MissingPage, Page
+from .adapters import AdapterError, MissingPage, Page, RateLimited
 from .sitelinks import choose_primary, wikipedia_sitelinks
 
-VERSION = "1.0.0-draft.3-item101"
+VERSION = "1.0.0-draft.4-item101"
 BASE_VERSION = "1.0.0-draft.1"
 ALLOWED_METRICS = {"students.headcount", "faculty.headcount", "staff.headcount"}
 UNKNOWN_PERIOD = {"precision": "unknown", "reason": "统计年份未在来源中明确给出"}
@@ -71,19 +71,6 @@ def make_error(code: str, qid: str, scope: str, detail: str, action: str = "isol
     return error
 
 
-def _cache_wikipedia_payload(page: Page) -> dict:
-    return {
-        "language": page.language,
-        "title": page.title,
-        "page_id": page.page_id,
-        "revision_id": page.revision_id,
-        "retrieved_at": page.retrieved_at,
-        "html": page.html,
-        "qid": page.qid,
-        "redirected_from": page.redirected_from,
-    }
-
-
 def run_pipeline(
     input_obj: dict,
     adapter220,
@@ -105,7 +92,7 @@ def run_pipeline(
     run_id = input_obj["run_id"]
     policy = input_obj["primary_language_policy"]
     version = input_obj["contract_version"]
-    if version != VERSION:
+    if version not in (VERSION, "1.0.0-draft.3-item101"):
         raise ValueError(f"unsupported input contract_version {version!r}")
 
     records_path = out / "records.jsonl"
@@ -114,6 +101,16 @@ def run_pipeline(
 
     records: list[dict] = []
     errors: list[dict] = []
+    if resume and checkpoint_path.exists() and json.loads(checkpoint_path.read_text())["run_id"] != run_id:
+        raise ValueError("choose a separate output for each run")
+    manifest_path = out / "manifest.json"
+    if manifest_path.exists():
+        previous = json.loads(manifest_path.read_text())
+        if (previous["adapter_versions"]["extraction"] != extractor.version
+                or (extractor.version.startswith("opencode") and previous["input_sha256"] != sha256_bytes(canonical_bytes(input_obj)))):
+            raise ValueError("separate outputs required for different sources or live inputs")
+    if resume and records_path.exists() and not checkpoint_path.exists():
+        raise ValueError("missing checkpoint, use --no-resume to rebuild")
     if resume and records_path.exists():
         records = [json.loads(line) for line in records_path.read_text(encoding="utf-8").splitlines() if line]
     if resume and errors_path.exists():
@@ -124,13 +121,15 @@ def run_pipeline(
         if loaded.get("run_id") == run_id:
             checkpoint = loaded
 
-    resolved = 0
-    isolated = 0
-
     for item in input_obj["items"]:
         qid = item["qid"]
         if qid in checkpoint["done"]:
             continue
+        previous = checkpoint["failed"].get(qid)
+        if previous:
+            errors = [e for e in errors if e["qid"] != qid]
+            if isinstance(previous, dict):
+                records = [r for r in records if r["id"] not in previous["ids"]]
         task_id = rid("task", run_id, qid)
         snapshot_id = rid("snap", run_id)
         entity_id = "uni." + qid
@@ -139,10 +138,12 @@ def run_pipeline(
 
         try:
             entity = adapter220.get_wikidata(qid)
+            if entity.get("source") and wikipedia_sitelinks(entity).get("en") != item.get("expected_name"):
+                raise AdapterError("English sitelink does not match expected school")
         except Exception as exc:
-            errors.append(make_error("ADAPTER_ERROR", qid, "fetch", f"Wikidata fetch failed: {exc}"))
+            code = "RATE_LIMITED" if isinstance(exc, RateLimited) else "ADAPTER_ERROR"
+            errors.append(make_error(code, qid, "fetch", f"Wikidata fetch failed: {exc}"))
             checkpoint.setdefault("failed", {})[qid] = "wikidata_adapter_error"
-            isolated += 1
             continue
         write_json(cache_dir / "wikidata" / f"{qid}.json", entity)
 
@@ -159,7 +160,6 @@ def run_pipeline(
             errors.extend(item_errors)
             write_json(selection_dir / f"{qid}.json", selection.to_json(VERSION))
             checkpoint.setdefault("failed", {})[qid] = "missing_en_sitelink"
-            isolated += 1
             continue
 
         # Wikidata is mapping-only: no Evidence record and no body text is created here.
@@ -176,11 +176,14 @@ def run_pipeline(
                 continue
             try:
                 page = adapter220.get_wikipedia(lang, title)
+                if page.revision_id != item.get("revisions", {}).get(lang, page.revision_id):
+                    raise AdapterError("requested revision mismatch")
             except MissingPage as exc:
                 item_errors.append(make_error("MISSING_PAGE", qid, "fetch", str(exc), language=lang, title=title))
                 continue
             except Exception as exc:
-                item_errors.append(make_error("ADAPTER_ERROR", qid, "fetch", f"{lang} fetch failed: {exc}", language=lang))
+                code = "RATE_LIMITED" if isinstance(exc, RateLimited) else "ADAPTER_ERROR"
+                item_errors.append(make_error(code, qid, "fetch", f"{lang} fetch failed: {exc}", language=lang))
                 continue
             # The 227 request-layer cache is written by CachedWikipediaAdapter,
             # keyed by (language, title, oldid). Replay reads that cache only.
@@ -218,7 +221,7 @@ def run_pipeline(
                 "language": lang,
                 "page_id": page.page_id,
                 "revision_id": page.revision_id,
-                "excerpt": strip_html(page.body) or page.title,
+                "excerpt": page.body.strip()[:240],
             })
 
         if evidence_ids:
@@ -247,11 +250,6 @@ def run_pipeline(
                 "valid_from": UNKNOWN_PERIOD,
                 "evidence_ids": [evidence_ids[lang]],
             })
-
-        if selection.status == "resolved":
-            resolved += 1
-        else:
-            isolated += 1
 
         blocks = [
             {
@@ -316,6 +314,16 @@ def run_pipeline(
                     if not body_evidence:
                         continue
                     evidence_ids_for_fact = [body_evidence]
+                if entity.get("source"):
+                    source = next((r for r in item_records if r["id"] == fact.get("evidence_id")), None)
+                    page = next((p for p in pages if p.language == fact.get("language")), None)
+                    if not source or not page or source["language"] != page.language or not fact.get("excerpt") or fact["excerpt"] not in page.body:
+                        item_errors.append(make_error("MISSING_EXCERPT", qid, "extraction", "unbound fact"))
+                        continue
+                    exact = dict(source, id=rid("evi", source["id"], str(page.revision_id), fact["excerpt"]),
+                                 excerpt=fact["excerpt"])
+                    item_records.append(exact)
+                    evidence_ids_for_fact = [exact["id"]]
                 period = {"precision": "year", "year": year} if isinstance(year, int) else dict(UNKNOWN_PERIOD)
                 observation = {
                     "kind": "Observation",
@@ -356,7 +364,8 @@ def run_pipeline(
             "status": "isolated" if selection.status == "isolated" else "resolved",
         }
         checkpoint["failed"].pop(qid, None)
-        write_json(checkpoint_path, checkpoint)
+        if any(e["code"] in ("RATE_LIMITED", "ADAPTER_ERROR") for e in item_errors):
+            checkpoint["failed"][qid] = checkpoint["done"].pop(qid)
         atomic_write_text(
             records_path,
             "".join(json.dumps(r, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
@@ -367,6 +376,8 @@ def run_pipeline(
             "".join(json.dumps(e, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
                     for e in errors),
         )
+
+        write_json(checkpoint_path, checkpoint)
 
     # Final deterministic write of all artifacts.
     atomic_write_text(
@@ -388,11 +399,9 @@ def run_pipeline(
         "cache_misses": getattr(adapter220, "cache_misses", 0),
         "rate_limit_events": getattr(adapter220, "rate_limit_events", 0),
     }
-    report = build_report(
-        out, input_count=len(input_obj["items"]), resolved=resolved,
-        isolated=isolated, run_id=run_id, stats=stats,
-    )
-    write_json(out / "validation-report.json", report)
+    if hasattr(getattr(adapter220, "inner", None), "requests"):
+        if adapter220.inner.requests or not (out / "gateway.json").exists():
+            write_json(out / "gateway.json", adapter220.inner.requests)
 
     wiki_evidences = [r for r in records if r["kind"] == "Evidence" and r.get("origin") == "wiki"]
     binding = "revision_bound" if wiki_evidences and all(
@@ -426,6 +435,11 @@ def run_pipeline(
         manifest["checkpoint_state"] = "replayed"
     write_json(out / "manifest.json", manifest)
 
+    resolved = sum(c["status"] == "resolved" for c in checkpoint["done"].values())
+    isolated = len(input_obj["items"]) - resolved
+    report = build_report(out, input_count=len(input_obj["items"]), resolved=resolved,
+                          isolated=isolated, run_id=run_id, stats=stats)
+    write_json(out / "validation-report.json", report)
     validation = validate_output(out)
     return {
         "out": str(out),

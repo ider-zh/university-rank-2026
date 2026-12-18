@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://unirank.local/schemas/wikiextract-output-1.0.0-draft.3-item101.json",
+  "$id": "https://unirank.local/schemas/wikiextract-output-1.0.0-draft.4-item101.json",
   "title": "UniRank 227 Wikipedia body extraction run output (item 101)",
   "oneOf": [
     { "$ref": "#/$defs/Manifest" },
@@ -13,7 +13,7 @@
       "additionalProperties": false,
       "required": ["contract_version", "run_id", "adapter_versions", "model", "cloud_fallback", "wikipedia_body_binding", "input_sha256", "records_sha256", "rows", "counts_by_kind", "cache_hits", "cache_misses", "rate_limit_events", "replay_consistent", "started_at", "ended_at", "checkpoint_state"],
       "properties": {
-        "contract_version": { "const": "1.0.0-draft.3-item101" },
+        "contract_version": { "enum": ["1.0.0-draft.3-item101", "1.0.0-draft.4-item101"] },
         "run_id": { "type": "string" },
         "adapter_versions": {
           "type": "object",
@@ -47,7 +47,7 @@
       "additionalProperties": false,
       "required": ["contract_version", "qid", "en_sitelink", "primary_language", "supplemental_languages", "reason", "evidence", "redirects", "deduped", "status"],
       "properties": {
-        "contract_version": { "const": "1.0.0-draft.3-item101" },
+        "contract_version": { "enum": ["1.0.0-draft.3-item101", "1.0.0-draft.4-item101"] },
         "qid": { "type": "string", "pattern": "^Q[1-9][0-9]*$" },
         "en_sitelink": { "type": ["string", "null"] },
         "primary_language": { "type": ["string", "null"] },
@@ -64,7 +64,7 @@
       "additionalProperties": false,
       "required": ["contract_version", "run_id", "input_count", "resolved_count", "isolated_count", "errors_by_code", "record_rows", "fact_count", "facts_with_year", "facts_with_excerpt", "conflicts_isolated", "hash_checks", "cache_hits", "cache_misses", "rate_limit_events", "replay_consistent", "idempotent"],
       "properties": {
-        "contract_version": { "const": "1.0.0-draft.3-item101" },
+        "contract_version": { "enum": ["1.0.0-draft.3-item101", "1.0.0-draft.4-item101"] },
         "run_id": { "type": "string" },
         "input_count": { "type": "integer", "minimum": 0 },
         "resolved_count": { "type": "integer", "minimum": 0 },

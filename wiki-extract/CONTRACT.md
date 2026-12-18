@@ -1,16 +1,18 @@
 # UniRank 227 Wikipedia 正文抽取 · 数据契约补齐稿
 
-- 契约版本：`1.0.0-draft.3-item101`（本地补齐稿，非冻结正式版）
+- 契约版本：`1.0.0-draft.4-item101`（本地补齐稿，非冻结正式版）
 - 基线：事项 79 `UniDataPipeline-Contract-v1-draft1.zip` / `README.md` 的 `1.0.0-draft.1 · 2026-12-18`
-- 适用范围：227 侧「按 QID 与 sitelink 定位英文及学校主语言 Wikipedia 条目 → 经 220 HTTP CONNECT 代理取正文 → 227 请求层缓存/限速/回放 → 227 本地模型仅做抽取 → 候选事实与校验报告」
+- 适用范围：227 侧「按 QID 与 sitelink 定位英文及学校主语言 Wikipedia 条目 → 经 220 HTTP 内容网关取正文 → 227 请求层缓存/限速/回放 → 227 本地模型仅做抽取 → 候选事实与校验报告」
 - 边界：本稿不修改事项 79 的 `university.schema.json`、`valid.jsonl`、`invalid.jsonl`、`policy-cases.jsonl`、`metrics.csv`；原本解包在 `contract-v1-draft1/` 仅供只读核对。
 
 ## 0 更正记录（相对 draft.2）
 
 - **废弃**：draft.2 中「抓取 Wikidata 文本、将 Wikidata 标签文本作为证据/抽取输入」的做法全部作废，不继续投入；此前夹具中的 wikidata 标签证据标为 deprecated。
-- Wikidata 仅用于 QID → sitelink 的必要条目映射，以及主语言选择所需的结构化声明（不下载正文文本）。
+- Wikidata 网关仅用于 QID → sitelink 映射。标签独立读取 229 已审计快照中的结构化声明，禁止下载 Wikidata 正文文本。
 - 正文抓取目标仅为英文与学校主语言的 Wikipedia 条目正文（wikitext 或可追溯到修订 ID 的正文）。
-- 220 不解密隧道、不缓存正文；内容缓存放在 227 请求层，按（语言、条目、修订 oldid）键控。
+- 事项 100 落地为 220 内容网关。220 持久缓存并按域限速，227 另按（语言、条目、修订 oldid）缓存。draft.4 兼容 draft.3 的夹具输入，真实运行使用新目录。
+- draft.4 真实输入为每项增加 `revisions` 正整数映射，要求英文和主语言各一项（同语去重），并校验 `expected_name`、`forced_primary_language` 和 `reason`。抓取时刻来自网关 fetched_at 转 UTC Z，timestamp 单列为修订时间。
+- 真实 Evidence 保留每页记录，另为每个 Observation 绑定事实原句记录。两者共享正文哈希与修订号。标签用独立 JSONL 和原句偏移，附声明 ID、rank、qualifiers 及实体 lastrevid。
 
 ## 1 版本与兼容性
 
@@ -22,8 +24,8 @@
 ## 2 输入 schema（`schemas/input.schema.json`）
 
 - `items[].qid`：必填，`^Q[1-9][0-9]*$`。
-- `forced_primary_language` 可选，须同时给 `reason`，且 sitelink 中存在才生效。
-- `wikipedia.body_format`：仅允许 `wikitext`；`cache.key` 固定 `["language","title","oldid"]`；`transport.proxy_source = env`，`rate_limit` 为保守默认值。
+- 夹具的 `forced_primary_language` 可选，真实模式必填，须同时给 `reason`，且 sitelink 中存在才生效。
+- `wikipedia.body_format`：仅允许 `wikitext`；`wikipedia.cache_key` 固定 `["language","title","oldid"]`；网关固定为事项 100 指定的内网地址，`rate_limit` 为保守默认值。
 - 输入不得含任何代理凭据、API key、token；凭据只在 220 侧/本地环境变量。
 
 ## 3 输出 schema（`schemas/output.schema.json`）
@@ -49,6 +51,6 @@
 7. **模型**：仅抽取环节调用 227 本地 OpenCode 的 `newapi/qwen4-35b-a3b`，禁云端回退；夹具模式不触发网络模型。
 8. **发布**：候选与报告不写 ranking/manifest/release 指针，不改 sourceRank/sourceScore，不进入发布目录。
 
-## 6 标签增量（独立开关 `--tags`）
+## 6 标签增量（独立开关 `tags --enabled --live-run`）
 
-标签字典与判定见 `schemas/tag-*.json` 与 `src/tags.py`。稳定 ID：`label:ivy_league:v1`、`label:project_985:v1`、`label:project_211:v1`。Wikidata 通道只读已核实结构化声明（P463→Q49113；P1416→Q2502602/Q1970502），不抓正文，有效期 `verified:false`。Wikipedia 通道记录原句/主体/语言/修订号。判定：直接证据单源采信并标注 `single_source`；两源一致 `dual_source`；缺失 `unknown`；冲突或主体歧义 `review`。985/211 独立判定。仅提及、否定、校区隶属、别校比较不推为成员。合成夹具与真实证据分开统计，重跑逐字段一致。
+标签字典与判定见 `schemas/tag-*.json` 与 `src/tags.py`、`src/live_tags.py`。稳定 ID：`label:ivy_league:v1`、`label:project_985:v1`、`label:project_211:v1`。Wikidata 通道只读已核实结构化声明（P463→Q49113；P1416→Q2502602/Q1970502），不抓正文，有效期 `verified:false`。Wikipedia 通道记录原句/主体/语言/修订号。判定：直接证据单源采信并标注 `single_source`；两源一致 `dual_source`；缺失 `unknown`；冲突或主体歧义 `review`。985/211 独立判定。仅提及、否定、校区隶属、别校比较不推为成员。合成夹具与真实证据分开统计，重跑逐字段一致。
