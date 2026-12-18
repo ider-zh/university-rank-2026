@@ -17,7 +17,12 @@ from .adapters import (
     RateLimiter,
     Replay220Adapter,
 )
+from .batch import rollback_candidates, seal_batch, validate_batch
+from .consumer import Consumer, rollback_queue, scan_queue
+from .fields import EXTRACTION_VERSION
 from .pipeline import canonical_bytes, run_pipeline, sha256_bytes
+from .queue import DurableQueue
+from .status_events import Emitter
 from .tags import evaluate as evaluate_tags
 from .tags import query as query_tags
 from .validate import finalize_idempotency, finalize_replay_consistency, validate_input, validate_output
@@ -164,6 +169,106 @@ def cmd_tag_query(args) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------
+# 227 durable queue / consumer / batch sealing (item 101 follow-up)
+# ---------------------------------------------------------------------------
+
+import re as _re
+
+_QID_RE = _re.compile(r"^Q[1-9][0-9]*$")
+
+
+def _load_roster(path: str) -> list[dict]:
+    obj = json.loads(Path(path).read_text(encoding="utf-8"))
+    items = obj["items"] if isinstance(obj, dict) and "items" in obj else obj
+    if not isinstance(items, list) or not items:
+        raise ValueError("roster must be a non-empty list of schools")
+    for item in items:
+        if not _QID_RE.fullmatch(item.get("qid", "")):
+            raise ValueError(f"invalid qid in roster: {item.get('qid')!r}")
+    return items
+
+
+def cmd_scan(args) -> int:
+    items = _load_roster(args.input)
+    if not (args.batch or args.state):
+        raise ValueError("queue-scan requires --batch or --state")
+    state_dir = Path(args.state) if args.state else Path(args.batch) / "state"
+    queue = DurableQueue(state_dir / "queue", max_attempts=args.max_attempts,
+                         lease_seconds=args.lease_seconds)
+    try:
+        result = scan_queue(queue, items, args.extraction_version)
+    finally:
+        queue.close()
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_consume(args) -> int:
+    batch = Path(args.batch)
+    queue = DurableQueue(batch / "state" / "queue", max_attempts=args.max_attempts,
+                         lease_seconds=args.lease_seconds)
+    emitter = Emitter(args.transport, db_path=batch / "status" / "events.db",
+                      event_log_path=batch / "status-events.jsonl")
+    consumer = Consumer(
+        batch, queue=queue, emitter=emitter, adapter_name=args.adapter,
+        fixture_path=args.fixture, facts_extractor=args.facts_extractor,
+        profile_extractor=args.profile_extractor, owner=args.owner,
+        lease_seconds=args.lease_seconds, batch_size=args.limit,
+        max_inflight=args.max_inflight,
+    )
+    try:
+        if args.once:
+            summary = consumer.run_pass(args.limit)
+        else:
+            summary = consumer.serve(idle_seconds=args.idle_seconds, max_passes=args.max_passes)
+    finally:
+        queue.close()
+    health = consumer.health()
+    print(json.dumps({"summary": summary, "health": health}, ensure_ascii=False, indent=2, default=str))
+    return 0
+
+
+def cmd_health(args) -> int:
+    batch = Path(args.batch)
+    queue = DurableQueue(batch / "state" / "queue")
+    try:
+        health_path = batch / "health.json"
+        health = json.loads(health_path.read_text(encoding="utf-8")) if health_path.is_file() \
+            else {"queue": queue.health()}
+    finally:
+        queue.close()
+    print(json.dumps(health, ensure_ascii=False, indent=2, default=str))
+    return 0
+
+
+def cmd_rollback(args) -> int:
+    batch = Path(args.batch)
+    out: dict = {}
+    if args.scope in ("queue", "all"):
+        queue = DurableQueue(batch / "state" / "queue")
+        try:
+            out["queue"] = rollback_queue(queue, args.extraction_version)
+        finally:
+            queue.close()
+    if args.scope in ("candidates", "all"):
+        out["candidates"] = rollback_candidates(batch, args.baseline)
+    print(json.dumps(out, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_seal(args) -> int:
+    proof = seal_batch(args.batch, args.baseline)
+    print(json.dumps(proof, ensure_ascii=False, indent=2, default=str))
+    return 0 if proof["validation"]["ok"] else 1
+
+
+def cmd_validate_batch(args) -> int:
+    report = validate_batch(args.batch)
+    print(json.dumps(report, ensure_ascii=False, indent=2, default=str))
+    return 0 if report["ok"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -209,6 +314,54 @@ def build_parser() -> argparse.ArgumentParser:
     tag_query.add_argument("--qid")
     tag_query.add_argument("--label")
     tag_query.set_defaults(func=cmd_tag_query)
+
+    # -- 227 durable queue / consumer -----------------------------------
+
+    scan = sub.add_parser("queue-scan", help="idempotent incremental scan: enqueue new/changed schools")
+    scan.add_argument("--input", required=True, help="roster JSON (list or {items: [...]})")
+    scan.add_argument("--batch", help="batch directory; queue lives under <batch>/state/queue")
+    scan.add_argument("--state", help="override queue state directory (defaults to <batch>/state)")
+    scan.add_argument("--extraction-version", default=EXTRACTION_VERSION)
+    scan.add_argument("--max-attempts", type=int, default=3)
+    scan.add_argument("--lease-seconds", type=float, default=300.0)
+    scan.set_defaults(func=cmd_scan)
+
+    consume = sub.add_parser("consume", help="resumable resident consumer loop")
+    consume.add_argument("--batch", required=True, help="batch output directory")
+    consume.add_argument("--adapter", choices=["fixture", "http"], default="fixture")
+    consume.add_argument("--fixture", help="fixture responses JSON (fixture adapter)")
+    consume.add_argument("--facts-extractor", choices=["fixture", "opencode"], default="fixture")
+    consume.add_argument("--profile-extractor", choices=["fixture", "opencode"], default="fixture")
+    consume.add_argument("--transport", choices=["disabled", "local", "ssh"], default="disabled")
+    consume.add_argument("--limit", type=int, default=8)
+    consume.add_argument("--max-inflight", type=int, default=1)
+    consume.add_argument("--lease-seconds", type=float, default=300.0)
+    consume.add_argument("--max-attempts", type=int, default=3)
+    consume.add_argument("--owner", default="consumer-227")
+    consume.add_argument("--once", action="store_true", help="process one pass then exit")
+    consume.add_argument("--idle-seconds", type=float, default=10.0)
+    consume.add_argument("--max-passes", type=int, default=None)
+    consume.set_defaults(func=cmd_consume)
+
+    health = sub.add_parser("health", help="print queue / consumer health")
+    health.add_argument("--batch", required=True)
+    health.set_defaults(func=cmd_health)
+
+    rollback = sub.add_parser("rollback", help="roll back queue and/or candidate partition")
+    rollback.add_argument("--batch", required=True)
+    rollback.add_argument("--scope", choices=["queue", "candidates", "all"], default="all")
+    rollback.add_argument("--baseline", help="prior sealed batch directory (candidate rollback)")
+    rollback.add_argument("--extraction-version", default=None)
+    rollback.set_defaults(func=cmd_rollback)
+
+    seal = sub.add_parser("seal", help="validate and seal a traceable candidate batch")
+    seal.add_argument("--batch", required=True)
+    seal.add_argument("--baseline", help="prior sealed batch for baseline diff")
+    seal.set_defaults(func=cmd_seal)
+
+    validate_batch = sub.add_parser("validate-batch", help="validate base + profile + isolation")
+    validate_batch.add_argument("--batch", required=True)
+    validate_batch.set_defaults(func=cmd_validate_batch)
     return parser
 
 

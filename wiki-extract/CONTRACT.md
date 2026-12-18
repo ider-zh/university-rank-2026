@@ -56,3 +56,15 @@
 ## 6 标签增量（独立开关 `tags --enabled --live-run`）
 
 标签字典与判定见 `schemas/tag-*.json` 与 `src/tags.py`、`src/live_tags.py`。稳定 ID：`label:ivy_league:v1`、`label:project_985:v1`、`label:project_211:v1`。Wikidata 通道只读已核实结构化声明（P463→Q49113；P1416→Q2502602/Q1970502），不抓正文，有效期 `verified:false`。Wikipedia 通道记录原句/主体/语言/修订号。判定：直接证据单源采信并标注 `single_source`；两源一致 `dual_source`；缺失 `unknown`；冲突或主体歧义 `review`。985/211 独立判定。仅提及、否定、校区隶属、别校比较不推为成员。合成夹具与真实证据分开统计，重跑逐字段一致。
+
+## 7 扩展画像字段与 227 持久队列（draft.5 续作）
+
+基础业务记录封闭字段集合不变（`Evidence/Identity/Name/Observation/Review`，`schema_version=1.0.0-draft.1`）。扩展画像候选写入隔离的 `candidates/` 分区，遵循 `schemas/profile.schema.json`；队列消息遵循 `schemas/queue.schema.json`。
+
+- **字段**：`history.founded`、`history.description`、`nature.type`、`nature.affiliation`、`campus.list`、`faculty.list`、`research_institute.list`、`budget.amount`、`endowment.amount`、`alumni.list`、`alliance.list`。
+- **逐字段溯源**：每条候选保留 `revision_id`、`excerpt`、`subject`、`year`、`scope`、`currency`、`evidence_ids`、`source_languages`；不可确认值为 `null`，`evidence_state/review_state` 记 `unknown`/`to_review`，不构造估计值。
+- **队列**：SQLite 持久化，按 QID 排重；状态 `pending/leased/done/failed/dead`；租约到期回收；指数退避封顶；超限死信；跨进程断点续跑；单校失败隔离。
+- **跳过与补缺**：按修订号 + 抽取版本比较摘要，未变化且已完成不入队；版本升级只补缺，保留已确认候选。
+- **批次追溯**：`proof.json` 记录记录/候选摘要哈希、基础与画像校验结果、基线 diff、队列计数、分区与 `release_writes=0`；候选与发布隔离，不重算已密封试点。
+- **状态事件**：复用 wiki v1 契约 `heartbeat/task/usage/output`，身份为摘要哈希，按 `(module,kind,id)` 去重；事件不含 QID/标题/原句/正文。
+- **运行边界**：真实模式仅钉住 227 本机 `newapi/qwen4-35b-a3b`，`cloud_fallback=false`；消费周期由 Orca 调用驱动，服务不自设定时器；离线回放只读缓存。

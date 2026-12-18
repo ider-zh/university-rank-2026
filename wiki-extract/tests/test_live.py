@@ -83,6 +83,17 @@ class Model(unittest.TestCase):
             read()
 
     @patch("src.model.local_call")
+    def test_invalid_row_dropped_without_losing_valid_selection(self, call):
+        blocks = [dict(body="| students = 1,200 (2021)", language="en",
+                       revision_id=44, title="Example", evidence_id="e1")]
+        call.return_value = (dict(facts=[dict(row=99, year=2021, value=999),
+                                         dict(row=0, year=2021, value=1200)]),
+                             ["step_start"], {})
+        with tempfile.TemporaryDirectory() as tmp:
+            result = extract_facts("Q1", blocks, tmp, False)
+            self.assertEqual([f["value"] for f in result["facts"]], [1200])
+
+    @patch("src.model.local_call")
     def test_offline_and_numeric_verification(self, call):
         blocks = [dict(body="| students = 1,200 (2021)\n| faculty = 30<ref>2023</ref>", language="en",
                        revision_id=44, title="Example", evidence_id="e1")]

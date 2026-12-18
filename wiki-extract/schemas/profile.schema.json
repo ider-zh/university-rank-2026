@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unirank.local/schemas/wikiextract-profile-1.0.0-draft.5-item101.json",
+  "title": "UniRank 227 extended profile candidate record (item 101 follow-up)",
+  "oneOf": [
+    { "$ref": "#/$defs/ProfileCandidate" },
+    { "$ref": "#/$defs/ProfileSummary" }
+  ],
+  "$defs": {
+    "ProfileCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "id", "entity_id", "qid", "field", "field_label",
+                   "value", "subject", "year", "scope", "currency", "excerpt", "language",
+                   "source_languages", "revision_id", "evidence_ids", "evidence_state",
+                   "review_state", "definition_version", "extraction_version", "method", "dimensions"],
+      "properties": {
+        "kind": { "const": "ProfileCandidate" },
+        "schema_version": { "const": "1.0.0-draft.1" },
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$" },
+        "entity_id": { "type": "string", "pattern": "^uni\\.Q[1-9][0-9]*$" },
+        "qid": { "type": "string", "pattern": "^Q[1-9][0-9]*$" },
+        "field": {
+          "enum": ["history.founded", "history.description", "nature.type", "nature.affiliation",
+                   "campus.list", "faculty.list", "research_institute.list", "budget.amount",
+                   "endowment.amount", "alumni.list", "alliance.list"]
+        },
+        "field_label": { "type": "string", "minLength": 1 },
+        "value": {
+          "oneOf": [
+            { "type": "number" },
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["amount"],
+              "properties": {
+                "amount": { "type": ["number", "string"] },
+                "currency": { "type": ["string", "null"] },
+                "year": { "type": ["integer", "null"] }
+              }
+            },
+            { "type": "null" }
+          ]
+        },
+        "subject": { "type": "string", "pattern": "^Q[1-9][0-9]*$" },
+        "year": { "type": ["integer", "null"], "minimum": -9999, "maximum": 9999 },
+        "scope": { "enum": ["institution", "campus", "unit", "system", "region"] },
+        "currency": { "type": ["string", "null"], "pattern": "^[A-Z]{3}$" },
+        "excerpt": { "type": ["string", "null"] },
+        "language": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,19}$" },
+        "source_languages": { "type": "array", "items": { "type": "string" } },
+        "revision_id": { "type": ["integer", "null"], "minimum": 1 },
+        "evidence_ids": { "type": "array", "items": { "type": "string" } },
+        "evidence_state": { "enum": ["dual_source", "single_source", "unknown", "review"] },
+        "review_state": { "enum": ["confirmed", "to_review", "unknown"] },
+        "definition_version": { "type": "string", "minLength": 1 },
+        "extraction_version": { "type": "string", "minLength": 1 },
+        "method": { "enum": ["reported", "estimated", "derived"] },
+        "dimensions": { "type": "object" }
+      }
+    },
+    "ProfileSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["qid", "candidate_count", "gap_count", "fields", "gaps"],
+      "properties": {
+        "qid": { "type": "string", "pattern": "^Q[1-9][0-9]*$" },
+        "candidate_count": { "type": "integer", "minimum": 0 },
+        "gap_count": { "type": "integer", "minimum": 0 },
+        "fields": { "type": "object" },
+        "gaps": { "type": "object" }
+      }
+    }
+  }
+}

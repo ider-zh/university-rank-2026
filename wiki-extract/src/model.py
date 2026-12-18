@@ -102,10 +102,20 @@ def select(kind, instruction, qid, blocks, rows, cache, replay):
             raise AdapterError("missing offline model selection")
         answer, events, meta = local_call(prompt)
         selections = answer.get(kind)
-    if not isinstance(selections, list) or any(
-            not isinstance(s, dict) or type(s.get("row")) is not int or not 0 <= s["row"] < len(rows)
-            for s in selections):
+    if not isinstance(selections, list):
         raise AdapterError("invalid OpenCode selections")
+    # A single malformed row must not pollute the other valid selections: keep
+    # only in-range integer rows; anything uncertain/invalid is dropped and
+    # stays pending review instead of aborting the whole school.
+    valid = []
+    for s in selections:
+        if not isinstance(s, dict):
+            continue
+        row = s.get("row")
+        if type(row) is not int or not (0 <= row < len(rows)):
+            continue
+        valid.append(s)
+    selections = valid
     if not path.is_file():
         write_json(path, {"model": PINNED_MODEL, "key": key, "pages": binding,
                           "selections": selections, "cli_events": events, "provenance": meta})

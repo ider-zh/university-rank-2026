@@ -1,0 +1,8 @@
+{
+  "release": "fixture-2026-12",
+  "universities": [
+    { "id": "Q1001", "names": { "en": "Example Public University" }, "countryCode": "CN" },
+    { "id": "Q1002", "names": { "en": "Sparse College" }, "countryCode": "CN" },
+    { "id": "Q1004", "names": { "en": "Missing University" }, "countryCode": "US" }
+  ]
+}

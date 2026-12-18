@@ -16,6 +16,7 @@ import html as html_mod
 import json
 import os
 import re
+import threading
 import time
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
@@ -211,6 +212,17 @@ class Http220Adapter:
         self.requests = []
         self.deferred_until = 0
 
+    def reset_round(self) -> None:
+        """Drop pins/pages from a previous discovery round.
+
+        Stale pins (a revision changed since the last scan) must never bind a
+        new fetch, so every fresh scan round starts from an empty mapping.
+        """
+        self.pins = {}
+        self.pages = {}
+        self.deferred_until = 0
+        self.requests = []
+
     def _get(self, path):
         if self.deferred_until > time.time():
             raise RateLimited("220 queue deferred until Retry-After expires", self.deferred_until - time.time())
@@ -289,6 +301,9 @@ class CachedWikipediaAdapter:
         self.cache_hits = 0
         self.cache_misses = 0
         self._events = 0
+        # Guard the wikipedia index read-modify-write so concurrent scan/
+        # consumer work cannot drop or corrupt index entries.
+        self._index_lock = threading.Lock()
 
     @property
     def rate_limit_events(self):
@@ -337,11 +352,12 @@ class CachedWikipediaAdapter:
         temp.write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True), encoding="utf-8")
         os.replace(temp, path)
         index_path = self.cache_dir / "wikipedia" / "_index.json"
-        index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.is_file() else {}
-        index[f"{language.lower()}\0{title}"] = page.revision_id
-        index_temp = index_path.with_name(index_path.name + ".tmp")
-        index_temp.write_text(json.dumps(index, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-        os.replace(index_temp, index_path)
+        with self._index_lock:
+            index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.is_file() else {}
+            index[f"{language.lower()}\0{title}"] = page.revision_id
+            index_temp = index_path.with_name(index_path.name + ".tmp")
+            index_temp.write_text(json.dumps(index, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+            os.replace(index_temp, index_path)
         return page
 
 

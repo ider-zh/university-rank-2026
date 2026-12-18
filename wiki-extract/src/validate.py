@@ -77,8 +77,9 @@ def build_report(
     }
 
 
-def validate_output(out: str | Path) -> dict:
+def validate_output(out: str | Path, *, cache_dir: str | Path | None = None) -> dict:
     out = Path(out)
+    cache_dir = Path(cache_dir) if cache_dir is not None else out / "cache"
     issues: list[str] = []
     records = read_jsonl(out / "records.jsonl")
     errors = read_jsonl(out / "errors.jsonl")
@@ -138,8 +139,8 @@ def validate_output(out: str | Path) -> dict:
                 if (not match or int(match.group(2).replace(",", "")) != obs["value"]
                         or YEAR.findall(quote[match.end():]) != [str(obs["period"].get("year"))]):
                     issues.append(f"{eid}: count or period is not bound to excerpt")
-    cache_dir = out / "cache" / "wikipedia"
-    if live and not cache_dir.is_dir():
+    body_cache = cache_dir / "wikipedia"
+    if live and not body_cache.is_dir():
         issues.append("live run requires cached Wikipedia bodies")
     for ev in evidence.values():
         if ev.get("origin") != "wiki":
@@ -151,10 +152,10 @@ def validate_output(out: str | Path) -> dict:
             continue
         if ev.get("uri") != f"https://{language}.wikipedia.org/w/index.php?oldid={revision}":
             issues.append(f"{ev['id']}: uri is not bound to the cited revision")
-        if cache_dir.is_dir():
+        if body_cache.is_dir():
             title = ev.get("locator", "").removeprefix(f"wikipedia/{language}/").removesuffix(f"/oldid/{revision}")
             found = False
-            for path in cache_dir.glob(f"{language}/*.json"):
+            for path in body_cache.glob(f"{language}/*.json"):
                 payload = json.loads(path.read_text(encoding="utf-8"))
                 if payload.get("title") == title and str(payload.get("revision_id")) == revision:
                     body = payload.get("wikitext") or payload.get("html") or ""
