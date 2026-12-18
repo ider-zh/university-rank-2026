@@ -1,0 +1,274 @@
+{
+  "school_id": 31,
+  "year": 2026,
+  "results": [
+    {
+      "dataset": "province",
+      "school_id": 31,
+      "year": 2026,
+      "sort_name": "no_sort",
+      "e_sort": null,
+      "e_sorttype": null,
+      "num_found": 154,
+      "pages": 8,
+      "items": 154,
+      "unique": 154,
+      "dupes": 0,
+      "missing": 0,
+      "stable": true,
+      "per_page": [
+        {
+          "page": 1,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 2,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 3,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 4,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 5,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 6,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 7,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 8,
+          "len": 14,
+          "numFound": 154,
+          "unique_on_page": 14
+        }
+      ],
+      "first_keys": [
+        "row:ba67b55c56528b54aa59cf3bd5c1c1526f224c76cc27b2cfbbee5a2d44540bf5",
+        "row:440a3a12d2576d966dbe11020a6bef070f57dc293bbf7d1dbfbe9888affa0717",
+        "row:0b9323b6dea14370af7992dbec581bbc16f35a266e308edda33ff2a8189b1e5a"
+      ]
+    },
+    {
+      "dataset": "province",
+      "school_id": 31,
+      "year": 2026,
+      "sort_name": "default",
+      "e_sort": "zslx_rank,min",
+      "e_sorttype": "desc,desc",
+      "num_found": 154,
+      "pages": 8,
+      "items": 154,
+      "unique": 154,
+      "dupes": 0,
+      "missing": 0,
+      "stable": true,
+      "per_page": [
+        {
+          "page": 1,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 2,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 3,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 4,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 5,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 6,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 7,
+          "len": 20,
+          "numFound": 154,
+          "unique_on_page": 20
+        },
+        {
+          "page": 8,
+          "len": 14,
+          "numFound": 154,
+          "unique_on_page": 14
+        }
+      ],
+      "first_keys": [
+        "row:ba67b55c56528b54aa59cf3bd5c1c1526f224c76cc27b2cfbbee5a2d44540bf5",
+        "row:440a3a12d2576d966dbe11020a6bef070f57dc293bbf7d1dbfbe9888affa0717",
+        "row:22dc2e5ff7d613f6f688b83ff759ab3c567fa5d22669655ebc888afdafd0cb4f"
+      ]
+    },
+    {
+      "dataset": "special",
+      "school_id": 31,
+      "year": 2026,
+      "sort_name": "no_sort",
+      "e_sort": null,
+      "e_sorttype": null,
+      "num_found": 129,
+      "pages": 7,
+      "items": 129,
+      "unique": 129,
+      "dupes": 0,
+      "missing": 0,
+      "stable": true,
+      "per_page": [
+        {
+          "page": 1,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 2,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 3,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 4,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 5,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 6,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 7,
+          "len": 9,
+          "numFound": 129,
+          "unique_on_page": 9
+        }
+      ],
+      "first_keys": [
+        "id:gkspecialscore2026229690",
+        "id:gkspecialscore2026208956",
+        "id:gkspecialscore202628828"
+      ]
+    },
+    {
+      "dataset": "special",
+      "school_id": 31,
+      "year": 2026,
+      "sort_name": "default",
+      "e_sort": "zslx_rank,min",
+      "e_sorttype": "desc,desc",
+      "num_found": 129,
+      "pages": 7,
+      "items": 129,
+      "unique": 79,
+      "dupes": 50,
+      "missing": 50,
+      "stable": false,
+      "per_page": [
+        {
+          "page": 1,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 2,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 3,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 4,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 5,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 6,
+          "len": 20,
+          "numFound": 129,
+          "unique_on_page": 20
+        },
+        {
+          "page": 7,
+          "len": 9,
+          "numFound": 129,
+          "unique_on_page": 9
+        }
+      ],
+      "first_keys": [
+        "id:gkspecialscore202689601",
+        "id:gkspecialscore202689527",
+        "id:gkspecialscore20264180"
+      ]
+    }
+  ]
+}

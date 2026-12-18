@@ -1,0 +1,79 @@
+# gaokao.cn 离线验收交付（2026-12-19）
+
+## 范围
+
+- 只读验收；未访问外部 `--root`、调度者进程、私有日志或 229 主机；未新增联网请求；未提交/推送。
+- 本轮新增 `scripts/gaokao_cn_verify.py`、`tests/gaokao_cn_offline_test.py`；修改 `scripts/gaokao_cn_full.py` 的 1090 回退、页连续性、断点 manifest、`--repair-unstable` 分省修复与最终聚合过滤。
+- 未改 `data/gaokao-cn/api-batches/verify-140-2026/`、`data/gaokao-cn/full-root-test4/`、`schemas/`、官方数据或线上排名。
+- 已清理本轮冗余样本 `full-root-test*`（保留已验证 `full-root-test4`）、`sample-schools-3.csv`、废弃 `scripts/gaokao_cn_api.py`；未动 `verify-140-2026` 原件、`_diag.py` 和调度者文件。
+
+## 实测（已有 140 / 2026 样本）
+
+| 项目 | 结果 |
+|---|---:|
+| 分区 | 2（province + special），complete |
+| 页 | 17（8 + 9） |
+| 行 | 325（146 + 179） |
+| 逐页 `numFound` | 146 / 179，全分区恒定 |
+| 页长度/唯一 ID | 与 meta、`numFound` 一致 |
+| 分区重复/缺页 | 0 / 0 |
+| 缓存抽查 | 20/20 命中，0 不一致 |
+| `rows.jsonl` 与页拼接 | 2/2 字节一致 |
+| 验收状态 | `complete`，`ok=true` |
+
+报告：`reports/gaokao-cn/verify-140-2026-v4.json`。
+
+## 离线回归
+
+`python tests/gaokao_cn_offline_test.py -v`：**30 项通过，0 失败**。新增覆盖：
+
+- 31 省 `--repair-unstable`：北京 2 行 + 浙江 1 行 + 其余空，总数 3 严格对上；原 `partition.json` 保持 `unstable` 证据；
+- 多省不同 `numFound`（5/3/2/4）且 27 省空：验收逐省核，不做跨省 `numFound` 一致性比较，总唯一数 14 对上；
+- 首次运行即发现的 new unstable（无旧 partition.json）在同一次 `run_full` 内调用修复，不要求先跑一轮 `--resume`；
+- 全量状态门禁：`summary.status=running` 时即使已落盘分区全部通过，也只报 `in_progress`；`summary.status=complete` 但 manifest 的 `school_count×years×datasets` 未全部落盘时判 `failed`；`blocked`、`partial` 或未修复 `unstable` 分区令 `ok=false`，running 时仍保持 `in_progress`，最终 complete 后判 `failed`；无 summary 的合成小样继续按已观察分区兼容；
+- 旧扁平 baseline 与 legacy 省码：baseline（`ranking_dev_v1.gaokao_cn_entities`）优先 `admission_province_id`/`local_province_name`，缺失时旧院校 `province_id`、旧专业 `province` 数字串恢复招生省；该回退仅限 `load_baseline`，不用于新采集数据。legacy 是另一份嵌套表，数字省码映射仅限 legacy。缺 `year` 不猜测、不参与校年省 join。
+- 总唯一数不等于原全国 `numFound` 时拒绝，`repair.json` 写 `unstable`；
+- 1090 分省修复缓存后缀 `.prov11.size10`，实际 `page_size` 推进，不再用固定 20 提前停止；
+- 验收脚本把通过校验的 repair 计为 `partitions.repaired`，并将被改坏的省分片判为缺、不返回 `complete`。
+
+原有覆盖：
+
+- 缺页（页号不连续）、重复键、空分区；
+- 1090 长页按 `size=10` 回退、fallback 缓存命名与断点命中；
+- 旧 manifest 无 selection hash 的 `--resume`，保留 `started_at_utc`，全程 0 请求；
+- v1 状态字段过滤、同 id 去重、失败任务 `ok=false`；验收命令读取 `reports/status-events.jsonl`，summary 为 complete 但最后 task 为 false 时判失败；
+- baseline/legacy 的 UTF-8 BOM、嵌套解析、缺 year 只记录不补猜；
+- 验收脚本对进行中批次返回 `in_progress`，缺页返回 `failed`/退出码 2。
+
+## 关键修正
+
+- `pages_consistent()` 现在要求页号从 1 连续、每页 `items/unique` 与 keys 一致、`numFound` 恒定；缺页分区只能 `unstable`，不进最终聚合。
+- `write_partition_summary()` 对无页、缺页、重复、数量不符一律不写 `complete`。
+- 1090 回退只重组同一逻辑 20 行页，小页独立缓存，校验 `numFound` 一致；1064/1070/401/403/404/451 仍立即停止。
+- 最终 `province.jsonl`/`special.jsonl` 只拼接 `complete/empty` 且 `pages_consistent()` 为真的分区；原 `unstable` 只有在 31 省 repair 全部通过、总唯一数严格等于原全国 `numFound` 时才进入聚合，否则标缺。
+- 状态 id 稳定化；`task ok=true` 仅最终 `complete`。
+
+## 运行命令
+
+```powershell
+# 离线验收；--out 必须在 --root 之外
+python scripts\gaokao_cn_verify.py `
+  --root <外部全量 root> `
+  --batch <批次> `
+  --out <独立报告>.json `
+  --years 2026,2025,2024,2023,2022,2021,2020 `
+  --baseline-jsonl <可选 entities.jsonl> `
+  --legacy-jsonl <可选 legacy.jsonl>
+```
+
+- 进行中批次只读 `complete/empty` 分区，`*.tmp` 永不打开；`summary`/meta 的 Windows `WinError 5` 有限重试。
+- baseline/legacy 缺 `year` 全部进 `year_missing`；仅按 `(school_id,year,province)` 做共同键对照。
+- 旁路实体默认 `<out>.entities.jsonl`，保留 `entity_id,school_id,title` 口径。
+
+## 状态与缺口
+
+1. 3056 校 CSV 已由调度者在隔离目录提供；批次 `gaokao-cn-20261219` 于 2026-12-19 启动，长期运行，尚未完成。离线验收脚本可在外部 root 上再次运行。
+2. 2020 在 140 样本为 `empty`；2021–2025 未全量测；全量尚未完成。
+3. 专业接口无省码，`province_id=null`；招生省只由 `local_province_name` 映射，缺失不猜。
+4. 校区粒度和前端历史别名仍待提供；当前不按名称猜校区。
+5. 历史库旧院校 `province_id`/旧专业 `province` 是招生省码，旧专业缺 `year` 不可推断；已知缺口（旧院校表 2025 无天津/吉林/西藏、校 140 2024 院校 147/旧 138、专业 461/旧 669、2020 新接口空但旧库有数据）保留差异，不互相覆盖。

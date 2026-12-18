@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://unirank.local/schemas/gaokao-cn-score-v2.json",
+  "title": "UniRank gaokao.cn full score v2 (school-province + admission-province separated)",
+  "type": "object",
+  "required": [
+    "dataset", "record_type", "source", "source_uri", "collection_batch",
+    "school_id", "year", "batch_name", "subject_category", "special_group",
+    "group_status", "line_type", "score_min", "score_min_status",
+    "rank_min", "rank_min_status", "source_record_id", "dedup_key",
+    "business_key", "raw"
+  ],
+  "properties": {
+    "dataset": {"enum": ["province", "special"]},
+    "record_type": {"enum": ["institution_province", "major_special"]},
+    "source": {"const": "gaokao.cn"},
+    "source_uri": {"type": "string"},
+    "collection_batch": {"type": "string", "minLength": 1},
+    "school_id": {"type": ["integer", "string"]},
+    "school_title": {"type": ["string", "null"]},
+    "province_id": {
+      "type": ["integer", "null"],
+      "description": "School location province_id. For special records the source has no province code, so null."
+    },
+    "school_province": {"type": ["string", "null"]},
+    "admission_province_id": {
+      "type": ["integer", "null"],
+      "description": "Mapped from local_province_name; never guessed when mapping fails."
+    },
+    "admission_province": {"type": ["string", "null"]},
+    "province_source": {"enum": ["name", "missing"]},
+    "campus": {"type": ["string", "null"]},
+    "campus_text": {"type": ["string", "null"], "description": "Verbatim info/remark when it carries campus or cohort text; not a normalized campus id"},
+    "year": {"type": ["integer", "null"], "minimum": 2000, "maximum": 2100},
+    "batch_id": {"type": ["string", "null"]},
+    "batch_name": {"type": ["string", "null"], "description": "Source local_batch_name"},
+    "subject_category": {"type": ["string", "null"]},
+    "admission_type": {"type": ["string", "null"]},
+    "special_group": {"type": ["string", "null"], "description": "Group code; never a major"},
+    "group_status": {"enum": ["present", "absent"]},
+    "group_name": {"type": ["string", "null"]},
+    "group_subject": {"type": ["string", "null"]},
+    "group_subject_codes": {"type": ["string", "null"]},
+    "group_first_subject_code": {"type": ["string", "null"]},
+    "major_code": {"type": ["string", "null"]},
+    "major_name": {"type": ["string", "null"]},
+    "major_spe_id": {"type": ["integer", "string", "null"], "description": "Raw spe_id"},
+    "major_special_id": {"type": ["integer", "string", "null"], "description": "Raw special_id, separate from spe_id"},
+    "major_subject": {"type": ["string", "null"]},
+    "major_subject_codes": {"type": ["string", "null"]},
+    "major_first_subject_code": {"type": ["string", "null"]},
+    "line_type": {"enum": ["院校录取线", "专业录取线"]},
+    "score_min": {"type": ["number", "null"]},
+    "score_min_status": {"$ref": "#/definitions/status"},
+    "score_min_display": {"type": "string"},
+    "score_max": {"type": ["number", "null"]},
+    "score_max_status": {"$ref": "#/definitions/status"},
+    "score_max_display": {"type": "string"},
+    "score_average": {"type": ["number", "null"]},
+    "score_average_status": {"$ref": "#/definitions/status"},
+    "score_average_display": {"type": "string"},
+    "score_filing": {"type": ["number", "null"]},
+    "score_filing_status": {"$ref": "#/definitions/status"},
+    "score_filing_display": {"type": "string"},
+    "score_proscore": {"type": ["number", "null"]},
+    "score_proscore_status": {"$ref": "#/definitions/status"},
+    "score_proscore_display": {"type": "string"},
+    "rank_min": {"type": ["number", "null"]},
+    "rank_min_status": {"$ref": "#/definitions/status"},
+    "rank_min_display": {"type": "string"},
+    "plan_count": {"type": ["number", "null"]},
+    "plan_count_status": {"$ref": "#/definitions/status"},
+    "plan_count_display": {"type": "string"},
+    "admissions_display": {},
+    "diff": {"type": ["number", "null"]},
+    "diff_status": {"$ref": "#/definitions/status"},
+    "diff_display": {"type": "string"},
+    "answerurl": {"type": ["string", "null"]},
+    "source_record_id": {"type": "string", "minLength": 1, "description": "Raw id for special; full-row sha256 for province"},
+    "dedup_key": {"type": "string", "minLength": 1},
+    "business_key": {"type": "string", "minLength": 1},
+    "raw": {"type": "object", "description": "Verbatim API item; all source fields preserved"}
+  },
+  "definitions": {
+    "status": {
+      "enum": ["numeric", "zero", "suppressed", "blank", "not-applicable", "text", "range"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"dataset": {"const": "special"}}},
+      "then": {
+        "properties": {
+          "province_id": {"const": null},
+          "record_type": {"const": "major_special"},
+          "major_spe_id": {"type": ["integer", "string"]},
+          "major_special_id": {"type": ["integer", "string"]}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"dataset": {"const": "province"}}},
+      "then": {
+        "properties": {
+          "record_type": {"const": "institution_province"},
+          "major_name": {"const": null},
+          "major_spe_id": {"const": null},
+          "major_special_id": {"const": null},
+          "line_type": {"const": "院校录取线"}
+        }
+      }
+    }
+  ]
+}

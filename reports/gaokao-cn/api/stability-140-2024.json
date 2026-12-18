@@ -1,0 +1,242 @@
+{
+  "school_id": 140,
+  "year": 2024,
+  "results": [
+    {
+      "dataset": "province",
+      "school_id": 140,
+      "year": 2024,
+      "sort_name": "no_sort",
+      "e_sort": null,
+      "e_sorttype": null,
+      "num_found": 147,
+      "pages": 8,
+      "items": 147,
+      "unique": 147,
+      "dupes": 0,
+      "missing": 0,
+      "stable": true,
+      "per_page": [
+        {
+          "page": 1,
+          "len": 20,
+          "numFound": 147,
+          "unique_on_page": 20
+        },
+        {
+          "page": 2,
+          "len": 20,
+          "numFound": 147,
+          "unique_on_page": 20
+        },
+        {
+          "page": 3,
+          "len": 20,
+          "numFound": 147,
+          "unique_on_page": 20
+        },
+        {
+          "page": 4,
+          "len": 20,
+          "numFound": 147,
+          "unique_on_page": 20
+        },
+        {
+          "page": 5,
+          "len": 20,
+          "numFound": 147,
+          "unique_on_page": 20
+        },
+        {
+          "page": 6,
+          "len": 20,
+          "numFound": 147,
+          "unique_on_page": 20
+        },
+        {
+          "page": 7,
+          "len": 20,
+          "numFound": 147,
+          "unique_on_page": 20
+        },
+        {
+          "page": 8,
+          "len": 7,
+          "numFound": 147,
+          "unique_on_page": 7
+        }
+      ],
+      "first_keys": [
+        "row:749121cb570cf3cc51210d552f1d9761db0c2e6d2b07f8d8084670087db7cfea",
+        "row:a69ac50749e19a899f71bcfd4450038917f9fbbac2c3a0812cf3829e80f1c4b3",
+        "row:9d65c667333124c62a85ff689f79824bfa20fa24f980ab8bff7a3548df896bed"
+      ]
+    },
+    {
+      "dataset": "special",
+      "school_id": 140,
+      "year": 2024,
+      "sort_name": "no_sort",
+      "e_sort": null,
+      "e_sorttype": null,
+      "num_found": 461,
+      "pages": 24,
+      "items": 461,
+      "unique": 461,
+      "dupes": 0,
+      "missing": 0,
+      "stable": true,
+      "per_page": [
+        {
+          "page": 1,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 2,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 3,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 4,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 5,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 6,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 7,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 8,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 9,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 10,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 11,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 12,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 13,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 14,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 15,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 16,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 17,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 18,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 19,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 20,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 21,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 22,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 23,
+          "len": 20,
+          "numFound": 461,
+          "unique_on_page": 20
+        },
+        {
+          "page": 24,
+          "len": 1,
+          "numFound": 461,
+          "unique_on_page": 1
+        }
+      ],
+      "first_keys": [
+        "id:gkspecialscore20241410173",
+        "id:gkspecialscore20241410169",
+        "id:gkspecialscore20241410170"
+      ]
+    }
+  ]
+}

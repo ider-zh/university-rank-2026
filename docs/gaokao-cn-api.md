@@ -1,0 +1,198 @@
+# gaokao.cn 院校 / 专业分数线接口与落地契约（2026-12 校正版）
+
+> 本文替换旧版中的错误口径。旧版把 `province_id` 当招生省、请求带 `e_sort`、样本写 30 省、全量按 2450 校、静态路径写 `schoolspecialindex`，均已作废。旧 `scripts/gaokao_cn_api.py` 已移除，不再作为全量入口；历史探测结果保留在 `reports/gaokao-cn/api/`。
+
+## 1. 来源与边界
+
+- 数据源：中国教育在线 / 掌上高考 `gaokao.cn` 的公开 JSON API，实际域名为 `api.zjzw.cn`。
+- 两类数据：
+  - 院校分数线：`apidata/api/gk/score/province`
+  - 专业分数线：`apidata/api/gk/score/special`
+- 这是第三方聚合的“院校/专业录取线”，**不是省级考试院投档线**，不得用各省投档线替代，也不得与官方批次、线上排名混同。
+- 只做公开 GET；不登录、不携带 Cookie、不绕过签名/访问控制；逐页缓存、限速、退避、可续跑。
+- 当前全量入口：`scripts/gaokao_cn_full.py`。离线验收：`scripts/gaokao_cn_verify.py`。
+
+## 2. 请求与分页
+
+### 2.1 稳定请求
+
+```text
+https://api.zjzw.cn/web/api/?page=1&school_id=140&size=20&uri=apidata%2Fapi%2Fgk%2Fscore%2Fprovince&year=2026
+https://api.zjzw.cn/web/api/?page=1&school_id=140&size=20&uri=apidata%2Fapi%2Fgk%2Fscore%2Fspecial&year=2026
+```
+
+| 参数 | 说明 |
+|---|---|
+| `uri` | 两类数据集固定值 |
+| `school_id` | gaokao.cn 学校代码；全量名册由外部 CSV 提供 |
+| `page` | 从 1 开始 |
+| `size` | 正常 20；`>20` 会退化，不能放大 |
+| `year` | 2020–2026；全量按 2026→2020 |
+| `local_province_id` | 普通全量不传，一次分页覆盖全国；仅在 `--repair-unstable` 修复 unstable 分区时按 11–65 逐省追加 |
+| `e_sort` / `e_sorttype` | **不传**。采用无排序请求，但必须以逐页 `numFound/items/unique/keys` 验证；不稳定分区不得当完整 |
+
+### 2.2 排序与分页事实
+
+- 两类接口均省略 `e_sort/e_sorttype` 时，140/2026 实测：
+  - 院校 `numFound=146`，8 页，146 行 / 146 唯一。
+  - 专业 `numFound=179`，9 页，179 行 / 179 唯一。
+- 但“无排序一定稳定”不成立：2026 院校 50、51、53、54、55、58 实测跨页重复；51 `numFound=311` 只有 304 唯一，按 `id` 236、默认排序 310 也不齐。这类分区只能标 `unstable`，不能宣称完整；可在 `--resume` 上加 `--repair-unstable` 按 31 个 `local_province_id` 重取并严格对总。
+- 专业默认排序 `zslx_rank,min desc,desc` 在 140/2026 为 179 行但只有 140 唯一，39 条重复；`min_id` 169 唯一、`id` 115、`year_min` 175，均不适合全量。
+- 逐页必须满足：`numFound` 全分区恒定、页号连续、累计 `items` 等于 `numFound`、并集唯一键等于 `numFound`；否则 `partition.json` 记 `unstable`/`partial`，不得写最终聚合成功。
+- `code=1090` 表示单页响应超过 30000 字符（个别长专业名）。仅此错误可按 `size=10`、再 `size=5` 重组同一个逻辑 20 行页；每个小页独立缓存，校验 `numFound` 一致；补不齐标缺，不混用旧缓存。
+- `1064/1070`、HTTP 401/403/404/451：立即停止，不绕过。
+- 2020 在 140 校实测两类均 `numFound=0`，分区 `empty`；不是分页漏抓。
+
+### 2.3 响应外壳
+
+```json
+{"code":"0000","message":"成功","data":{"numFound":146,"item":[{...}]}}
+```
+
+## 3. 字段口径（重要纠正）
+
+### 3.1 省份
+
+- **院校记录的 `province_id` 是院校所在省**，不是招生省。例如清华 `province_id=11`（北京）。
+- 招生省来自 `local_province_name`，归一为 `admission_province_id`；映射不到时 `province_source=missing`，不猜测。
+- 专业记录**没有省码**，`province_id=null`；招生省同样只从 `local_province_name` 映射。
+- 不能用“分区省”反推院校省，也不能把 `province_id` 当招生省。
+
+### 3.2 年份 / 批次 / 科类
+
+- 两类接口都保留 `year`；专业接口实际响应有 `year`，不是旧口径说的“只有省没有年”。
+- 来源批次名：`local_batch_name` → `batch_name`；采集批次：`collection_batch`。两者分列，不能混同。
+- 来源批次 id：院校有 `local_batch_id` → `batch_id`；专业通常没有，保持 `null`。
+- 科类：`local_type_name` → `subject_category`；招生类型：`zslx_name` → `admission_type`。
+
+### 3.3 专业与专业组
+
+- 专业：`sp_scode` → `major_code`；`spname`/`sp_name` → `major_name`；`spe_id` → `major_spe_id`；`special_id` → `major_special_id`。`spe_id` 与 `special_id` 分列，不能合并。
+- 专业组：`special_group`、`group_status`、`group_name`、`group_subject`。`special_group` 为 `0`/空且无组名时置 `null`、`group_status=absent`；专业组不得当单专业。
+- 校验拒绝 `special_group == major_name`。
+
+### 3.4 校区 / 人数 / 数值
+
+- `campus`：原始独立字段有则保留；`campus_text`：`info`/`remark` 原文。不要按专业名猜校区。
+- `plan_count`、`score_min`、`score_max`、`score_average`、`score_filing`、`score_proscore`、`rank_min`、`diff` 均保留数值 + `*_status` + `*_display`。
+- 状态：`numeric` / `zero` / `suppressed` / `blank` / `not-applicable` / `text` / `range`。`0` 记 `zero`，`-` 记 `not-applicable`，空串记 `blank`，三者不能混。
+- `raw` 保留整条 API item 原值。
+
+### 3.5 去重与主键
+
+- 专业：来源 `id` 作为 `source_record_id` / `dedup_key`。
+- 院校：无 id，用完整行 canonical JSON 的 sha256 作为 `source_record_id` / `dedup_key`。
+- `business_key` 只作业务对照，不用于丢弃来源行；旧实现按业务键去重导致 16 条院校、39 条专业记录丢失。
+
+## 4. 落地布局
+
+```text
+<root>/                              # --root，必须在仓库外
+  cache/<dataset>/school-<id>/year-<year>/page-0001.json
+  batches/<batch>/
+    parts/<dataset>/school-<id>/year-<year>/
+      page-0001.jsonl
+      page-0001.meta.json            # num_found/items/unique/keys/sha256/page_size
+      rows.jsonl                     # 原子合并页
+      partition.json                 # complete/empty/unstable/partial
+    state/pages.jsonl
+    province.jsonl / special.jsonl
+    province.csv / special.csv
+    manifest.json
+    summary.json
+  reports/status-events.jsonl
+  reports/failures.jsonl
+```
+
+- 每页先写页 shard，再写 meta；均为临时文件 + `os.replace` 原子替换。
+- `summary.json` 每页后原子更新；进程中断后从首个缺失页恢复，不把整批放内存。
+- 最终 `province.jsonl` / `special.jsonl` 只拼接 `partition.json` 为 `complete/empty` 且 `pages_consistent()` 为真的分区；`unstable/partial` 不进入最终聚合。
+- 空分区（`numFound=0`）记 `empty`，不算缺页。
+- `rows.jsonl` 必须与按页序拼接的 shard 字节 hash 一致（幂等验收项）。
+
+## 5. 命令
+
+### 5.1 全量（当前由调度者在隔离目录运行）
+
+```powershell
+$ROOT = 'G:\gaokao-cn-data\full'
+$CSV  = 'G:\gaokao-cn-data\schools-3056.csv'
+
+python scripts\gaokao_cn_full.py `
+  --root $ROOT `
+  --school-csv $CSV `
+  --batch full-2026-2020-v1 `
+  --years 2026,2025,2024,2023,2022,2021,2020 `
+  --datasets both `
+  --delay 1.0 --jitter 0.3 --timeout 30 --retry 4
+```
+
+- 执行顺序：年份外层 2026→2020；年份内按 CSV 学校顺序；每校每年 `province`/`special` 交替。
+- 全量名册为外部 3056 校 CSV（UTF-8 BOM，`school_id,title`，id 非连续 30–3828）；已由调度者在隔离目录提供，批次 `gaokao-cn-20261219` 于 2026-12-19 启动，长期运行、尚未完成；旧 2450 校口径已废弃，不能用它宣称全量。
+- 历史库口径：旧院校 `province_id` 和旧专业 `province` 都是招生省码；旧专业缺 `year` 不可推断。新接口院校 `province_id` 是院校省、专业 `province_id=null`，招生省只由 `local_province_name` 映射。两套口径并存对照，不互相覆盖。
+- `--resume` 使用同一 root/batch/csv/years/datasets；旧 manifest 无 selection hash 时兼容，保留 `started_at_utc`。
+
+### 5.2 不稳定分区修复（可选）
+
+```powershell
+python scripts\gaokao_cn_full.py `
+  --root $ROOT `
+  --school-csv $CSV `
+  --batch full-2026-2020-v1 `
+  --years 2026,2025,2024,2023,2022,2021,2020 `
+  --datasets both `
+  --delay 1.0 --jitter 0.3 --timeout 30 --retry 4 `
+  --resume `
+  --repair-unstable
+```
+
+- 对原 `partition.json=unstable` 的院校/专业分区，按 31 个 `local_province_id`（11–65）重取分页；普通全国路径仍不传省筛选。
+- 只有 31 省各自页稳定、省名映射匹配、校/年一致，且并集唯一数/各省唯一数之和/总 items 都等于原全国 `numFound`，才输出 `repair/repair.json(status=complete)`；否则 `unstable`、标缺并排除汇总，不猜。
+- 省与省的 `numFound` 可以不同（含空省 0）；校验只在省内比较，省间只比较合计，不能把不同省的 `numFound` 当成全国分页变化。
+- 首次运行中新发现 `unstable` 且启用 `--repair-unstable` 时立即修复，不必等下一轮 `--resume`；修复成功才计入完成。
+- 原全国页、原缓存、原 `partition.json` 不覆盖；`repair/province-<pid>/` 与 `repair/rows.jsonl` 单独保存。
+- 1090 小页使用实际 `page_size` 推进；修复缓存带 `.prov<pid>` 后缀，不与全国缓存混用。
+
+### 5.3 离线验收（可在全量进行中运行）
+
+```powershell
+python scripts\gaokao_cn_verify.py `
+  --root $ROOT `
+  --batch full-2026-2020-v1 `
+  --out 'G:\gaokao-cn-data\verify-full.json' `
+  --years 2026,2025,2024,2023,2022,2021,2020
+```
+
+- 只读已完成的 `complete/empty/repaired` 分区；`running` 计入 `skipped_in_progress` 和 `pending`；`未修复 unstable`、`partial`、`blocked`、`failed`、`error` 计入 `hard_error`：running 时仍 `in_progress` 但 `ok=false`，summary 最终 complete 后判 `failed`。
+- `summary.status=running` 时始终 `in_progress`；只有 manifest 全部 `school_count×years×datasets` 组合落盘且 `summary.status=complete` 才 `complete`；`blocked` 或完成但计划未齐判 `failed`。
+- `ok` 只反映已验收范围是否通过，可与 `in_progress` 同时出现；必须看 `pending`，不能把 `ok=true` 当全量完成。无 summary 的合成小样保持兼容，但不能冒充全量。
+- 逐页核 `numFound`、长度、唯一 ID、分区身份；核字段口径、缓存原始值、幂等、覆盖/缺口。
+- 可选 `--baseline-jsonl` / `--legacy-jsonl`；旁路实体默认 `<out>.entities.jsonl`。baseline 是旧扁平 `ranking_dev_v1.gaokao_cn_entities`：优先 `admission_province_id`/`local_province_name`，没有再按旧院校 `province_id`、旧专业 `province` 数字串恢复招生省；该回退仅限 `load_baseline`，不用于新采集数据。legacy 是另一份分省年嵌套表，其数字省码映射也仅限 legacy。
+- 退出码 0 = 无硬错误；2 = 缺页/重复/meta/幂等/缓存不一致或完成门禁不满足。
+
+### 5.4 静态路径与前端（旧结论纠正）
+
+- `https://static.gaokao.cn/.../schoolprovincescore/{school_id}/{year}/{province_id}.json`：实测 404。
+- `https://static.gaokao.cn/.../schoolspecialscore/{school_id}/{year}/{province_id}.json`：实测 404。
+- 专业**不是** `schoolspecialindex`；旧文档的该路径已作废。
+- 当前前端 `static/js/2026_12_17_15_46.b0ee32d28da263d9.index~14.js` 直接指向 `api.zjzw.cn`，应复用 API，不猜静态路径。
+
+## 6. 状态事件
+
+- 使用 `jack/unirank-status` 的 `gaokao` v1；`jack/status-gaokao` 本分支为空，不能用它作为实现依据。
+- 只写本地 `<root>/reports/status-events.jsonl`，不发送。
+- 字段：
+  - heartbeat：`v,module,id,at,kind,active,backlog`
+  - task：`v,module,id,at,kind,ok`
+  - output：`v,module,id,at,kind,action,count`
+- 不带 `dataset`/`province_id` 等额外字段；同 id 去重；`task ok=true` 仅最终 `complete`，`partial/unstable/blocked` 不得算 ok。
+- 离线验收只读 `<root>/reports/status-events.jsonl`，校验 v1 字段；`summary.status=complete` 但最后 `task.ok=false` 时验收失败，不能当成功。
+
+## 7. 当前状态与缺口
+
+1. 3056 校 CSV 已由调度者在隔离目录提供；批次 `gaokao-cn-20261219` 于 2026-12-19 启动，长期运行，尚未完成；本工作区不读取或控制该外部 root。
+2. 2020 在 140 样本为空；2021–2025 尚未全量测；全量未完成，不能宣称完整。
+3. 校区粒度和前端历史别名/合并关系仍待调度者提供；当前 `campus` 不猜。
+4. 专业接口无省码，只能用 `local_province_name` 映射招生省；映射不到即缺失。
+5. 历史库/新接口口径差异必须保留：旧院校 `province_id`、旧专业 `province` 是招生省码；旧专业缺 `year` 不可推断。已知缺口：旧院校表 2025 无天津/吉林/西藏；校 140 于 2024 新库院校 147/旧 138、专业 461/旧 669；现接口 2020 为空但旧库有数据。不能互相覆盖。
+6. 第三方聚合不是官方投档线；不改官方批次、线上数据或排名。
