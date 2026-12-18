@@ -1,0 +1,152 @@
+{
+  "by_line_type": {
+    "投档线": 17488,
+    "特殊招生": 2,
+    "省控线": 6
+  },
+  "by_province": {
+    "上海": 1593,
+    "北京": 1483,
+    "广东": 5990,
+    "江苏": 3633,
+    "黑龙江": 4797
+  },
+  "by_qid_status": {
+    "exact-name": 13877,
+    "not-applicable": 8,
+    "unresolved": 3611
+  },
+  "by_rank_status": {
+    "blank": 11514,
+    "not-applicable": 4,
+    "numeric": 5978
+  },
+  "by_score_status": {
+    "blank": 101,
+    "not-applicable": 4,
+    "numeric": 17367,
+    "suppressed": 24
+  },
+  "by_source": {
+    "bj-2026-undergrad-batch": 1483,
+    "gd-2026-province-control-line": 8,
+    "gd-2026-undergrad-history": 1778,
+    "gd-2026-undergrad-physics": 4204,
+    "hlj-2026-undergrad-history": 1397,
+    "hlj-2026-undergrad-physics": 3400,
+    "js-2026-undergrad-physics": 3633,
+    "sh-2026-undergrad-batch": 1593
+  },
+  "conflict_count": 7,
+  "reconciliation_sample": [
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 1,
+      "school_name_raw": "复旦大学",
+      "score_display": "580分及以上",
+      "score_min": null,
+      "source_id": "sh-2026-undergrad-batch"
+    },
+    {
+      "page": 32,
+      "rank_min": null,
+      "row": 41,
+      "school_name_raw": "西北大学",
+      "score_display": null,
+      "score_min": 524,
+      "source_id": "sh-2026-undergrad-batch"
+    },
+    {
+      "page": 47,
+      "rank_min": null,
+      "row": 12,
+      "school_name_raw": "电子科技大学成都学院",
+      "score_display": null,
+      "score_min": 431,
+      "source_id": "bj-2026-undergrad-batch"
+    },
+    {
+      "page": 22,
+      "rank_min": 18230,
+      "row": 20,
+      "school_name_raw": "佛山大学",
+      "score_display": null,
+      "score_min": 554,
+      "source_id": "gd-2026-undergrad-history"
+    },
+    {
+      "page": 17,
+      "rank_min": 9563,
+      "row": 1,
+      "school_name_raw": "厦门大学",
+      "score_display": null,
+      "score_min": 632,
+      "source_id": "gd-2026-undergrad-physics"
+    },
+    {
+      "page": 41,
+      "rank_min": 37794,
+      "row": 12,
+      "school_name_raw": "陕西师范大学",
+      "score_display": null,
+      "score_min": 592,
+      "source_id": "gd-2026-undergrad-physics"
+    },
+    {
+      "page": 65,
+      "rank_min": 127927,
+      "row": 12,
+      "school_name_raw": "抚州医药学院",
+      "score_display": null,
+      "score_min": 529,
+      "source_id": "gd-2026-undergrad-physics"
+    },
+    {
+      "page": 32,
+      "rank_min": null,
+      "row": 23,
+      "school_name_raw": "中国海洋大学15专业组",
+      "score_display": null,
+      "score_min": 625,
+      "source_id": "js-2026-undergrad-physics"
+    },
+    {
+      "page": 72,
+      "rank_min": null,
+      "row": 23,
+      "school_name_raw": "四川轻化工大学",
+      "score_display": null,
+      "score_min": 543,
+      "source_id": "js-2026-undergrad-physics"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 426,
+      "school_name_raw": "哈尔滨师范大学",
+      "score_display": null,
+      "score_min": 470,
+      "source_id": "hlj-2026-undergrad-history"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 485,
+      "school_name_raw": "内蒙古科技大学",
+      "score_display": null,
+      "score_min": 394,
+      "source_id": "hlj-2026-undergrad-physics"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 1946,
+      "school_name_raw": "南阳师范学院",
+      "score_display": null,
+      "score_min": 427,
+      "source_id": "hlj-2026-undergrad-physics"
+    }
+  ],
+  "record_count": 17496
+}
