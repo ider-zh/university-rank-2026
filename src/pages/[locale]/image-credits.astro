@@ -31,6 +31,10 @@ const entries = catalogUniversities.flatMap(university => {
       ? '部分标识来自学校官方网站，已逐项标注“保留所有权利”。这些标识仅作为当前开发预览的院校识别素材；未取得开放许可，不代表学校授权或背书。公开分发前须另行核验使用权限。'
       : 'Some identity marks come from official university websites and are individually marked “All rights reserved”. They are retained for identification in this development preview. No open license, permission, or endorsement is claimed. Rights must be reviewed before public distribution.'}</p>
   </header>
+  <section class="mb-6 text-sm leading-7">
+    <h2 class="font-semibold">{zh ? '新闻配图 · 小行星贝努' : 'News photography · Asteroid Bennu'}</h2>
+    <a href="https://commons.wikimedia.org/wiki/File:Bennu.png" class="underline underline-offset-4">NASA Goddard Space Flight Center / University of Arizona · {zh ? '公有领域' : 'Public domain'}</a>
+  </section>
   {entries.length === 0 ? (
     <p role="status" class="rounded-lg border border-line p-6 text-sm text-muted">{zh ? '本地图片资源包尚未生成，来源与授权信息将在图片就绪后列出。' : 'The local image bundle has not been generated yet. Credits will appear when images are available.'}</p>
   ) : (

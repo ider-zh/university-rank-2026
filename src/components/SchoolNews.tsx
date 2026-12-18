@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { differenceInCalendarDays, startOfTomorrow } from 'date-fns';
 import type { Locale } from '../lib/catalog-types';
 
 type NewsLocale = Locale | 'ja';
@@ -27,7 +28,7 @@ function validItem(value: unknown): value is NewsItem {
   const item = value as Partial<NewsItem>;
   if (typeof item.title !== 'string' || !item.title.trim()
     || typeof item.source !== 'string' || !item.source.trim()
-    || !utcTime(item.publishedAt)
+    || !utcTime(item.publishedAt) || Date.parse(item.publishedAt) > Date.now()
     || (item.sourceType !== 'official' && item.sourceType !== 'media')
     || typeof item.language !== 'string' || !item.language
     || typeof item.url !== 'string' || !/^https:\/\/[^/]/i.test(item.url)
@@ -63,10 +64,43 @@ export async function loadNews(id: string, apiBase: string, signal: AbortSignal)
 }
 
 const labels = {
-  zh: { heading: '最新新闻', official: '校方', media: '媒体', machine: '机器翻译', open: '在新标签页打开原文' },
-  en: { heading: 'Latest news', official: 'Official', media: 'Media', machine: 'Machine translated', open: 'Open original in a new tab' },
-  ja: { heading: '最新ニュース', official: '大学公式', media: 'メディア', machine: '機械翻訳', open: '原文を新しいタブで開く' },
+  zh: { heading: '最新新闻', today: '今天', open: '在新标签页打开原文' },
+  en: { heading: 'Latest news', today: 'Today', open: 'Open original in a new tab' },
+  ja: { heading: '最新ニュース', today: '今日', open: '原文を新しいタブで開く' },
 };
+
+export function relativeDay(value: string, locale: NewsLocale, now: number) {
+  if (!utcTime(value) || Date.parse(value) > now) return '';
+  const days = differenceInCalendarDays(now, new Date(value));
+  if (!days) return labels[locale].today;
+  if (locale === 'zh') return days + ' 天前';
+  if (locale === 'ja') return days + '日前';
+  return days + (days === 1 ? ' day ago' : ' days ago');
+}
+
+function useLocalDay() {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    let timer: number;
+    function update() {
+      window.clearTimeout(timer);
+      const current = Date.now();
+      setNow(current);
+      timer = window.setTimeout(update, startOfTomorrow().getTime() - current + 20);
+    }
+    update();
+    document.addEventListener('visibilitychange', update);
+    window.addEventListener('pageshow', update);
+    window.addEventListener('focus', update);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', update);
+      window.removeEventListener('pageshow', update);
+      window.removeEventListener('focus', update);
+    };
+  }, []);
+  return now;
+}
 
 function licensed(item: NewsItem) {
   const image = item.image;
@@ -77,6 +111,7 @@ function licensed(item: NewsItem) {
 }
 
 export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLocale }) {
+  const now = useLocalDay();
   const section = useRef<HTMLElement>(null);
   const candidate = items.find(licensed);
   const [loaded, setLoaded] = useState('');
@@ -101,7 +136,7 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
   const lead = path && loaded === path ? candidate : undefined;
   const copy = labels[locale];
   const dates = new Intl.DateTimeFormat(locale, {
-    timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric',
+    year: 'numeric', month: 'long', day: 'numeric',
   });
   const languages = new Intl.DisplayNames([locale], { type: 'language' });
 
@@ -120,11 +155,9 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
           {translated ? entry.title : item.title} <span aria-hidden="true" className="text-sm text-accent">↗</span>
         </span>
         <span className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs leading-5 text-muted">
-          <time dateTime={item.publishedAt} className="tabular-nums">{dates.format(new Date(item.publishedAt))}</time>
-          <span className="font-semibold text-accent">{copy[item.sourceType]}</span>
-          <bdi>{item.source}</bdi>
-          <span>{languages.of(new Intl.Locale(item.language).baseName) || item.language}</span>
-          {translated && <span>{copy.machine}</span>}
+          <time dateTime={item.publishedAt} title={dates.format(new Date(item.publishedAt))}
+            className="font-semibold text-accent tabular-nums">{relativeDay(item.publishedAt, locale, now)}</time>
+          {!translated && <span>{languages.of(new Intl.Locale(item.language).baseName) || item.language}</span>}
         </span>
         <span className="sr-only">{copy.open}</span>
       </a>
@@ -139,11 +172,6 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
       <div className={lead && rest.length ? 'grid gap-6 md:grid-cols-2 md:gap-10' : ''}>
         {lead?.image && <figure className="min-w-0 max-w-2xl">
           {story(lead, true)}
-          <figcaption className="mt-2 text-[11px] leading-5 text-muted">
-            <a href={lead.image.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-              {lead.image.credit} · {lead.image.license}
-            </a>
-          </figcaption>
         </figure>}
         {!!rest.length && <ul className={lead ? 'divide-y divide-line' :
           'grid gap-x-10 ' + (rest.length > 1 ? 'md:grid-cols-2' : '')}>

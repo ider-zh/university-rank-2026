@@ -12,7 +12,7 @@ const compiled = ts.transpileModule(source, {
 }).outputText;
 const module = { exports: {} };
 new Function('require', 'module', 'exports', compiled)(createRequire(import.meta.url), module, module.exports);
-const { loadNews, NewsList, default: SchoolNews } = module.exports;
+const { loadNews, NewsList, relativeDay, default: SchoolNews } = module.exports;
 
 const id = 'Q49108';
 const item = {
@@ -22,6 +22,41 @@ const item = {
 const feed = { schemaVersion: 1, entityId: id, updatedAt: '2026-11-12T00:00:00.000Z', items: [item] };
 const render = (items, locale) => renderToStaticMarkup(createElement(NewsList, { items, locale }));
 const request = (qid = id, signal = new AbortController().signal) => loadNews(qid, 'https://api.example.org/', signal);
+
+test('site locale selects the matching translation, retaining the original language and URL', () => {
+  const translated = { ...item, translations: {
+    zh: { title: '科学新闻', language: 'zh-Hans', source: 'machine' },
+    ja: { title: '科学ニュース', language: 'ja', source: 'machine' },
+  }};
+  assert.match(render([translated], 'zh'), /科学新闻/);
+  assert.match(render([translated], 'ja'), /科学ニュース/);
+  for (const locale of ['en','zh','ja']) {
+    assert.doesNotMatch(render([translated], locale), /机器翻译|機械翻訳|[Mm]achine translat|AI翻译|newapi/);
+  }
+  assert.doesNotMatch(render([translated], 'en'), /Machine translated|科学/);
+  assert.match(render([translated], 'zh'), /example.org\/article.*hrefLang="en"/i);
+});
+
+test('local dates cross calendar boundaries, including daylight saving, in each language', () => {
+  const previous = process.env.TZ;
+  try {
+    process.env.TZ = 'Asia/Shanghai';
+    const published = '2026-03-08T15:59:59Z';
+    for (const [locale, today, one, two] of [['zh','今天','1 天前','2 天前'],
+      ['ja','今日','1日前','2日前'],['en','Today','1 day ago','2 days ago']]) {
+      assert.equal(relativeDay(published, locale, Date.parse(published)), today);
+      assert.equal(relativeDay(published, locale, Date.parse('2026-03-08T16:00:00Z')), one);
+      assert.equal(relativeDay(published, locale, Date.parse('2026-03-09T16:00:00Z')), two);
+    }
+    process.env.TZ = 'America/New_York';
+    assert.equal(relativeDay(published, 'en', Date.parse('2026-03-08T16:00:00Z')), 'Today');
+    assert.equal(relativeDay('2026-03-08T04:59:59Z','en',Date.parse('2026-03-09T04:00:00Z')), '2 days ago');
+    assert.equal(relativeDay('2026-03-08T16:01:00Z','en',Date.parse(published)), '');
+    assert.equal(relativeDay('invalid','en',Date.parse(published)), '');
+  } finally {
+    if (previous) process.env.TZ = previous; else delete process.env.TZ;
+  }
+});
 
 test('school news loads only at runtime, by QID, with no credentials or reused cache', async t => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(feed));
@@ -79,19 +114,21 @@ test('unsafe links and malformed entries are removed before picking the five new
   assert.deepEqual((await request()).map(entry => entry.title), ['6', '5', '4', '3', '2']);
 });
 
-test('both languages keep the original text, UTC date, language, provenance and safe link', () => {
+test('fallback keeps original text, exact timestamp, local date, language and safe link', () => {
   const items = [
     { ...item, summary: 'unrequested', review: 'unrequested' },
     { ...item, url: 'https://example.org/media', sourceType: 'media', language: 'zh-Hans-x-news', title: '校园报道' },
   ];
   const en = render(items, 'en');
   const zh = render(items, 'zh');
-  assert.match(en, /Latest news.*Nov 1, 2026.*Official.*English.*Media.*Simplified Chinese/);
-  assert.match(zh, /最新新闻.*2026年11月1日.*校方.*英语.*媒体.*中文/);
+  assert.match(en, /Latest news.*English.*Simplified Chinese/);
+  assert.match(zh, /最新新闻.*英语.*中文/);
+  const date = new Intl.DateTimeFormat('en',{ year:'numeric',month:'long',day:'numeric' });
+  assert.ok(en.includes(date.format(new Date(item.publishedAt))));
   for (const html of [en, zh]) {
     assert.match(html, /id="news"/);
     assert.match(html, /href="https:\/\/example.org\/article" target="_blank" rel="noopener noreferrer"/);
-    assert.match(html, /lang="en".*Engineering &amp; &lt;science&gt;.*Campus News.*lang="zh-Hans-x-news".*校园报道/);
+    assert.match(html, /lang="en".*Engineering &amp; &lt;science&gt;.*2026-11-01T23:55:00Z.*lang="zh-Hans-x-news".*校园报道/);
     assert.doesNotMatch(html, /unrequested/);
   }
 });
