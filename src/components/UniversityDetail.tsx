@@ -85,7 +85,7 @@ export default function UniversityDetail({
         )
           throw new Error("invalid");
         setData(value);
-        document.title = `${value.profiles[locale].name} · University Atlas`;
+        document.title = `${value.profiles[locale].name} · UniRank`;
       })
       .catch((error) => {
         if (error.name !== "AbortError")
