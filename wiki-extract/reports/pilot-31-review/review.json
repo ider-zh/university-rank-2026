@@ -1,0 +1,50 @@
+{
+  "after": {
+    "count": 93,
+    "decisions": {
+      "supported": 16,
+      "unknown": 77
+    },
+    "evidence_states": {
+      "dual_source": 15,
+      "single_source": 1,
+      "unknown": 77
+    },
+    "origins": {
+      "snapshot_and_wikipedia_run": 93
+    }
+  },
+  "before": {
+    "count": 93,
+    "decisions": {
+      "conflict": 6,
+      "supported": 10,
+      "unknown": 77
+    },
+    "evidence_states": {
+      "dual_source": 9,
+      "review": 6,
+      "single_source": 1,
+      "unknown": 77
+    },
+    "origins": {
+      "snapshot_and_wikipedia_run": 93
+    }
+  },
+  "binding_sha256": "e6100426ed1aeee814d8835d3c283b7fbbdd7df0c24a9df6213d96f4906a7cf1",
+  "bindings_unchanged": true,
+  "cached_calls_verified": 42,
+  "changes": 6,
+  "checked_queries": 93,
+  "identical_files": 3,
+  "identical_records": 87,
+  "new_sha256": "c793cd8cb466289edb4890451820d022cbae420e566ae91e4b986ceccaa5818e",
+  "offline_replays": 2,
+  "old_sha256": "9588214162e9b35bc4be867ccadda23dd93cb790e8911830a745a61089a6ef29",
+  "report_sha256": "62008531b7ca8935a31748a4cce654656aee4c84c68014aa112bdcf4a406f12f",
+  "schemas": [
+    "local",
+    "f74df60",
+    "afd83f7 (metadata projection only)"
+  ]
+}

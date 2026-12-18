@@ -1,0 +1,257 @@
+[
+  {
+    "after": [
+      "supported",
+      "dual_source"
+    ],
+    "before": [
+      "conflict",
+      "review"
+    ],
+    "claim": "Q1074103$DE79605C-C52E-4406-8AF3-B0C621826AF7",
+    "label": "project_211",
+    "qid": "Q1074103",
+    "record_id": "tag.Q1074103.project_211.1995",
+    "sentences": [
+      {
+        "after": "ambiguous",
+        "before": "ambiguous",
+        "language": "en",
+        "offset": 2763,
+        "quote_sha256": "e9717ae6f9979401065feb1924c7e8dbb3e8bede3926ecbed3780315e84dc3cc",
+        "reason": "unresolved_it",
+        "revision": 1390181934
+      },
+      {
+        "after": "positive",
+        "before": "ambiguous",
+        "language": "zh",
+        "offset": 1054,
+        "quote_sha256": "160a97685bd25a67ab03c3f9c09f598d51ccab4e543e65024181088d34dfbb44",
+        "reason": "roundtrip_title",
+        "revision": 95795559
+      },
+      {
+        "after": "mention",
+        "before": "mention",
+        "language": "zh",
+        "offset": 10659,
+        "quote_sha256": "d929cb9a81a0daa38e0f8ca0987d332dbfce680b90bb23bc0602ff5746e1e278",
+        "reason": "mention",
+        "revision": 95795559
+      }
+    ],
+    "target": "Q1970502"
+  },
+  {
+    "after": [
+      "supported",
+      "dual_source"
+    ],
+    "before": [
+      "conflict",
+      "review"
+    ],
+    "claim": "Q1074103$6DDDE02F-058C-4345-B632-25CD6EE410DE",
+    "label": "project_985",
+    "qid": "Q1074103",
+    "record_id": "tag.Q1074103.project_985.1998",
+    "sentences": [
+      {
+        "after": "ambiguous",
+        "before": "ambiguous",
+        "language": "en",
+        "offset": 2763,
+        "quote_sha256": "e9717ae6f9979401065feb1924c7e8dbb3e8bede3926ecbed3780315e84dc3cc",
+        "reason": "unresolved_it",
+        "revision": 1390181934
+      },
+      {
+        "after": "positive",
+        "before": "ambiguous",
+        "language": "zh",
+        "offset": 1054,
+        "quote_sha256": "160a97685bd25a67ab03c3f9c09f598d51ccab4e543e65024181088d34dfbb44",
+        "reason": "roundtrip_title",
+        "revision": 95795559
+      },
+      {
+        "after": "mention",
+        "before": "mention",
+        "language": "zh",
+        "offset": 10659,
+        "quote_sha256": "d929cb9a81a0daa38e0f8ca0987d332dbfce680b90bb23bc0602ff5746e1e278",
+        "reason": "mention",
+        "revision": 95795559
+      }
+    ],
+    "target": "Q2502602"
+  },
+  {
+    "after": [
+      "supported",
+      "dual_source"
+    ],
+    "before": [
+      "conflict",
+      "review"
+    ],
+    "claim": "Q1432030$26DA49BA-1AA9-403A-9BC2-1F31AFB5ED84",
+    "label": "project_211",
+    "qid": "Q1432030",
+    "record_id": "tag.Q1432030.project_211.1995",
+    "sentences": [
+      {
+        "after": "mention",
+        "before": "mention",
+        "language": "en",
+        "offset": 2401,
+        "quote_sha256": "1d44978359d3c220e3740dd892761eb3f3b4f055640a7fbd0d1c3952dbc24927",
+        "reason": "mention",
+        "revision": 1391213422
+      },
+      {
+        "after": "ambiguous",
+        "before": "ambiguous",
+        "language": "en",
+        "offset": 2916,
+        "quote_sha256": "87d2090e43283796894efd76ebe71ec79335a4cc1929abb2ba319cf9ae21dc84",
+        "reason": "unresolved_it",
+        "revision": 1391213422
+      },
+      {
+        "after": "positive",
+        "before": "positive",
+        "language": "zh",
+        "offset": 1528,
+        "quote_sha256": "abdfa36da56d3d15c66ddd011857fa254a55442264c379e12845db3e98470c99",
+        "reason": "exact_title",
+        "revision": 94519984
+      },
+      {
+        "after": "mention",
+        "before": "mention",
+        "language": "zh",
+        "offset": 7733,
+        "quote_sha256": "ded2b4ff9bb6a9bf27a0fac7d645be4a2e6248b235f9ae6ab80e047debe8a31e",
+        "reason": "mention",
+        "revision": 94519984
+      }
+    ],
+    "target": "Q1970502"
+  },
+  {
+    "after": [
+      "supported",
+      "dual_source"
+    ],
+    "before": [
+      "conflict",
+      "review"
+    ],
+    "claim": "Q1432030$ABF01AFF-29ED-4FA9-990D-BFA13854E2FA",
+    "label": "project_985",
+    "qid": "Q1432030",
+    "record_id": "tag.Q1432030.project_985.1998",
+    "sentences": [
+      {
+        "after": "mention",
+        "before": "mention",
+        "language": "en",
+        "offset": 2401,
+        "quote_sha256": "1d44978359d3c220e3740dd892761eb3f3b4f055640a7fbd0d1c3952dbc24927",
+        "reason": "mention",
+        "revision": 1391213422
+      },
+      {
+        "after": "ambiguous",
+        "before": "ambiguous",
+        "language": "en",
+        "offset": 2916,
+        "quote_sha256": "87d2090e43283796894efd76ebe71ec79335a4cc1929abb2ba319cf9ae21dc84",
+        "reason": "unresolved_it",
+        "revision": 1391213422
+      },
+      {
+        "after": "positive",
+        "before": "positive",
+        "language": "zh",
+        "offset": 1528,
+        "quote_sha256": "abdfa36da56d3d15c66ddd011857fa254a55442264c379e12845db3e98470c99",
+        "reason": "exact_title",
+        "revision": 94519984
+      }
+    ],
+    "target": "Q2502602"
+  },
+  {
+    "after": [
+      "supported",
+      "dual_source"
+    ],
+    "before": [
+      "conflict",
+      "review"
+    ],
+    "claim": "Q178972$931B5759-1659-44B6-BA03-1A674637969F",
+    "label": "project_211",
+    "qid": "Q178972",
+    "record_id": "tag.Q178972.project_211.1995",
+    "sentences": [
+      {
+        "after": "ambiguous",
+        "before": "ambiguous",
+        "language": "en",
+        "offset": 2657,
+        "quote_sha256": "64098c49c7b3924b58174d95b2f7b0e9643ce5fe8c76f15b1637f72742897a80",
+        "reason": "unresolved_it",
+        "revision": 1390941595
+      },
+      {
+        "after": "positive",
+        "before": "positive",
+        "language": "zh",
+        "offset": 3982,
+        "quote_sha256": "4987f337db97d1f1fca5ddd90db109f40a91ab1f264efc31a43e94afa60a0579",
+        "reason": "exact_title",
+        "revision": 95989777
+      }
+    ],
+    "target": "Q1970502"
+  },
+  {
+    "after": [
+      "supported",
+      "dual_source"
+    ],
+    "before": [
+      "conflict",
+      "review"
+    ],
+    "claim": "Q178972$8D6BA646-E762-4E19-9D00-C307FFDEC591",
+    "label": "project_985",
+    "qid": "Q178972",
+    "record_id": "tag.Q178972.project_985.1998",
+    "sentences": [
+      {
+        "after": "ambiguous",
+        "before": "ambiguous",
+        "language": "en",
+        "offset": 2657,
+        "quote_sha256": "64098c49c7b3924b58174d95b2f7b0e9643ce5fe8c76f15b1637f72742897a80",
+        "reason": "unresolved_it",
+        "revision": 1390941595
+      },
+      {
+        "after": "positive",
+        "before": "positive",
+        "language": "zh",
+        "offset": 3982,
+        "quote_sha256": "4987f337db97d1f1fca5ddd90db109f40a91ab1f264efc31a43e94afa60a0579",
+        "reason": "exact_title",
+        "revision": 95989777
+      }
+    ],
+    "target": "Q2502602"
+  }
+]

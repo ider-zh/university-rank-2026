@@ -44,10 +44,10 @@ class PilotTests(unittest.TestCase):
         ref = bind_quote(page, "原句", 2, dict(call_id="x", retrieval="cli_text_checked"))
         self.assertEqual(ref["offset"], 2)
 
-    def test_afd83f7_schema_and_conflict(self):
+    def test_f74df60_schema_and_conflict(self):
         schema = (ROOT/"schemas/tag-output.schema.json").read_text(encoding="utf-8")
         self.assertEqual(hashlib.sha256(schema.encode()).hexdigest(),
-                         "b262073dabdbc67147df93bc80df0ef55fc25e6199cc247032018b7c367a1d3b")
+                         "9c67ae6131fd0e0906df996cb747d5d3a0a904727b52b7bba3aaeec0e45be09f")
         record = dict(qid="Q1", label="ivy_league", stable_id="label:ivy_league:v1", relation_type="test",
                       period_from="1954", period_to=None, fixture=True, evidence_origin="synthetic",
                       wikidata={"asserted": True})

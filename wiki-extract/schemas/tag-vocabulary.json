@@ -76,5 +76,48 @@
     "evidence_status": "evidence_state",
     "outcome": "decision"
   },
-  "not_produced": "All other decision x evidence_state combinations are not produced by the current rules: supported_x_review, supported_x_unknown, unknown_x_single_source, unknown_x_dual_source, unknown_x_review, conflict_x_single_source, conflict_x_dual_source, conflict_x_unknown. The token unknown is a legal value on each axis under its own key and must never be mixed across axes."
+  "integration_vocabulary": {
+    "branch": "jack/wiki-gate-integration",
+    "commit": "018269352cbc9ce4c0ff6521094d061fcc4ef8cd",
+    "contract_version": "1.0.0-draft.4-item101",
+    "note": "integration live run writes outcome/evidence_status (see field_rename) and the period object; the normalizer maps both to decision/evidence_state and flat period fields",
+    "period_form": "object {start, end, verified}",
+    "publication_allowed": false,
+    "snapshot_verified": true,
+    "snapshot_version": "20261026",
+    "stats_rename": {
+      "outcomes": "decisions",
+      "statuses": "evidence_states"
+    }
+  },
+  "not_produced": "All other decision x evidence_state combinations are not produced by the current rules: supported_x_review, supported_x_unknown, unknown_x_single_source, unknown_x_dual_source, unknown_x_review, conflict_x_single_source, conflict_x_dual_source, conflict_x_unknown. The token unknown is a legal value on each axis under its own key and must never be mixed across axes.",
+  "period_forms": {
+    "canonical": [
+      "period_from",
+      "period_to",
+      "period_verified"
+    ],
+    "flat": {
+      "keys": [
+        "period_from",
+        "period_to",
+        "period_verified"
+      ],
+      "note": "case-level flat period fields used by judge()/decide(); already canonical"
+    },
+    "object": {
+      "fields": [
+        "start",
+        "end",
+        "verified"
+      ],
+      "key": "period",
+      "maps_to": [
+        "period_from",
+        "period_to",
+        "period_verified"
+      ],
+      "note": "record-level period object used by the integration live tag-records and by this branch's aggregate(); the normalizer expands it to the flat canonical fields"
+    }
+  }
 }

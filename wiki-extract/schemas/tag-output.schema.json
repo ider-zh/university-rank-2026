@@ -63,6 +63,52 @@
         "values": { "type": "object" }
       }
     },
+    "PeriodObjectForm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "fields", "maps_to", "note"],
+      "properties": {
+        "key": { "type": "string" },
+        "fields": { "type": "array", "items": { "type": "string" } },
+        "maps_to": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    },
+    "PeriodFlatForm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keys", "note"],
+      "properties": {
+        "keys": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    },
+    "PeriodForms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["object", "flat", "canonical"],
+      "properties": {
+        "object": { "$ref": "#/$defs/PeriodObjectForm" },
+        "flat": { "$ref": "#/$defs/PeriodFlatForm" },
+        "canonical": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "IntegrationVocabulary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["branch", "commit", "contract_version", "snapshot_version", "snapshot_verified", "publication_allowed", "stats_rename", "period_form", "note"],
+      "properties": {
+        "branch": { "type": "string" },
+        "commit": { "type": "string" },
+        "contract_version": { "type": "string" },
+        "snapshot_version": { "type": "string" },
+        "snapshot_verified": { "type": "boolean" },
+        "publication_allowed": { "type": "boolean" },
+        "stats_rename": { "type": "object" },
+        "period_form": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
     "MappingEntry": {
       "type": "object",
       "additionalProperties": false,
@@ -86,7 +132,7 @@
     "Vocabulary": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["field_rename", "axes", "expected_mapping", "cross_combinations", "not_produced"],
+      "required": ["field_rename", "period_forms", "integration_vocabulary", "axes", "expected_mapping", "cross_combinations", "not_produced"],
       "properties": {
         "field_rename": {
           "type": "object",
@@ -98,6 +144,8 @@
             "deprecated": { "type": "string" }
           }
         },
+        "period_forms": { "$ref": "#/$defs/PeriodForms" },
+        "integration_vocabulary": { "$ref": "#/$defs/IntegrationVocabulary" },
         "axes": {
           "type": "object",
           "additionalProperties": false,
