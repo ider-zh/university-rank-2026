@@ -31,9 +31,10 @@ export function candidateLinks(html, base, school) {
     const label = clean(title || text(link)).replace(/[^\p{L}\p{N} -]/gu, '').slice(0, 64);
     const path = decodeURIComponent(u.pathname);
     let kind;
-    if (/rss|atom/i.test(type) || /(?:\/feed\/?$|rss|atom\.xml)/i.test(path)) kind = 'feed';
+    if (/rss|atom/i.test(type) || /(?:\/feeds?\/\w+|\/(?:feed|rss|atom)(?:\.xml)?\/?|\.rss|\.atom)$/i.test(path)) kind = 'feed';
     else if (/sitemap/i.test(rel + ' ' + path)) kind = 'sitemap';
     else if (link.name === 'a' && newsroom.test(label + ' ' + u.hostname + path)
+      && !/(?:newsletters?|subscribe|impressum|expression|contact|categories|topics|for-journalists)/i.test(label + ' ' + path)
       && path.length < 100 && !/\d{4}[-/]/.test(path)) kind = 'list';
     if (kind) candidates.set(u.href, { kind, url: u.href, label, from: base });
     if (candidates.size === 24) break;
@@ -92,13 +93,16 @@ export async function verifiedItems(source, school, load, now, maxArticles = 4) 
     if (!u || u.origin !== base.origin || u.href === base.href || !articlePath.test(u.pathname)
       || !newsroom.test(decodeURIComponent(u.hostname + u.pathname))
       || /\.(?:xml|pdf|jpg|png|zip|rss)$/i.test(u.pathname)) continue;
-    if (!isFeed && !/\/(?:[^/]*[-_][^/]{4,}|\d{4,}[^/]*|[^/]{16,})\/?$/.test(u.pathname)) continue;
+    if (!isFeed && (/\/(?:topics?|categories|tags?|taxonomy|archives?|authors?)\//i.test(u.pathname)
+      || !/\/(?:[^/]*[-_][^/]{4,}|\d{4,}[^/]*|[^/]{16,})\/?$/.test(u.pathname))) continue;
     links.set(u.href, row);
-    if (links.size >= maxArticles) break;
+    if (links.size >= 200) break;
   }
   const items = [];
   let failure;
-  for (const [url, row] of links) {
+  const datedPath = url => Number(/\/20\d\d[/-]\d\d[/-]/.test(url));
+  const ranked = [...links].sort(([a], [b]) => datedPath(b) - datedPath(a));
+  for (const [url, row] of ranked.slice(0, maxArticles)) {
     try {
       const article = articleDetails(await load(url), url);
       if (!article) continue;
@@ -114,4 +118,3 @@ export async function verifiedItems(source, school, load, now, maxArticles = 4) 
   if (failure && !items.length) throw failure;
   return items.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
-

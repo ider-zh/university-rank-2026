@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { discoverBatch, allowedModel, needsDiscovery, inspectCandidates } from './discover.mjs';
 import { collectNews, identity } from './collect.mjs';
 import { openState } from './state.mjs';
-import { publicIP, safeURL } from './network.mjs';
+import { crawlRules, publicIP, safeURL } from './network.mjs';
 import { verifiedItems } from './verified.mjs';
 import { inventory, report } from './coverage.mjs';
 import { readRelease, releases } from './sources.mjs';
@@ -155,6 +155,45 @@ test('EurekAlert cards require both exact institute and school contact domain', 
   assert.equal(readRelease(article.replace('Yale University', 'Yale'), 'url', school), undefined);
 });
 
+test('honour robots exclusions and crawl delay for dynamically discovered URLs', () => {
+  const rules = 'User-agent: *\nDisallow: /private/\nDisallow: /*/draft$\nCrawl-delay: 3\n'
+    + 'User-agent: Other\nDisallow: /';
+  assert.equal(crawlRules(rules, '/news/'), 3000);
+  assert.throws(() => crawlRules(rules, '/private/news'));
+  assert.throws(() => crawlRules(rules, '/news/draft'));
+  assert.throws(() => crawlRules('User-agent: UniversityRankNews\nDisallow: /', '/news/'));
+});
+
+test('batch skips unknown schools, enforces limit and does not lose successful results on model failure', async () => {
+  const state = openState(':memory:');
+  const { load } = fixture();
+  const options = { state, now, load, limit: 1, openCodeJSON: async () => ({ model, value: { picks } }) };
+  const results = await discoverBatch(['Q0', qid, 'Q218506'], options);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].qid, qid);
+  const evidence = state.read(qid).active.evidence;
+  for (let i = 0; i < 3; i++) {
+    await collectNews(qid, { state, now, media: false, load: async () => { throw Error('offline'); } });
+  }
+  assert.equal(state.read(qid).sourceFailures, 3);
+  const deferred = await discoverBatch([qid], { ...options, now: now + 2 * day,
+    openCodeJSON: async () => { throw Error('offline'); } });
+  assert.equal(deferred[0].status, 'deferred');
+  assert.deepEqual(state.read(qid).active.evidence, evidence);
+  state.close();
+});
+
+test('cached responses and origin backoff survive independent callers', () => {
+  const state = openState(':memory:');
+  state.remember(home, 'ok');
+  assert.equal(state.cached(home), 'ok');
+  state.reserve('yale.edu', Date.now());
+  state.remember(list, null, { status: 429, retryAfterMs: 120000 });
+  assert.throws(() => state.cached(list), { status: 429 });
+  assert.throws(() => state.reserve('yale.edu', Date.now()), /backoff/);
+  state.close();
+});
+
 test('all catalog rows including unchecked and unavailable schools stay in the denominator', () => {
   const summary = report(inventory());
   assert.equal(summary.total, 1000);
@@ -165,4 +204,3 @@ test('all catalog rows including unchecked and unavailable schools stay in the d
     for (const config of row.configs) assert.ok(identity(row.id)?.owns(config.url), row.id);
   }
 });
-

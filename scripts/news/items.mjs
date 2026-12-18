@@ -15,6 +15,8 @@ export function articleURL(value, profile) {
 
 function timestamp(input) {
   let date = clean(input);
+  // Cornell Chronicle uses the RFC 822 US zone abbreviations.
+  date = date.replace(/ EST$/, ' -0500').replace(/ EDT$/, ' -0400');
   if (/^\d{4}-\d{2}-\d{2}$/.test(date)) date += 'T00:00:00Z';
   const iso = /^(\d{4})-(\d{2})-(\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.exec(date);
   const rss = /^(?:[A-Za-z]{3}, )?(\d{1,2}) ([A-Za-z]{3}) (\d{4}) (?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d (?:GMT|UTC|[+-]\d{4})$/.exec(date);
@@ -26,7 +28,7 @@ function timestamp(input) {
   return Date.parse(date);
 }
 
-export function selectItems(rows, profile, now) {
+export function selectItems(rows, profile, now, { maxAgeMs = maxAge } = {}) {
   const titles = new Set(), urls = new Set();
   return rows.flatMap(row => {
     const title = clean(row?.title);
@@ -34,7 +36,7 @@ export function selectItems(rows, profile, now) {
     const date = timestamp(row?.date);
     if (!url || url.length > 4096 || !title || title.length > 1024 || /[<>\u0000-\u001f]/.test(title)
       || (profile.accept && !profile.accept(row)) || !Number.isFinite(date)
-      || date > now || now - date > maxAge) return [];
+      || date > now || now - date > maxAgeMs) return [];
     return [{
       title, url, publishedAt: new Date(date).toISOString(), source: profile.name,
       language: profile.language ?? 'en', sourceType: profile.media ? 'media' : 'official',
@@ -48,4 +50,3 @@ export function selectItems(rows, profile, now) {
     return true;
   }).slice(0, 5);
 }
-

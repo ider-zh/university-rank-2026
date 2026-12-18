@@ -44,10 +44,10 @@ export function openState(path = process.env.NEWS_STATE_DB || ':memory:') {
       save.run(release, qid, JSON.stringify(next));
       return next;
     }),
-    reserve: (host, now) => atomic(() => {
+    reserve: (host, now, delay = 1200) => atomic(() => {
       const due = db.prepare('SELECT due FROM hosts WHERE host=?').get(host)?.due || now;
-      if (due - now > 4000) throw Error('Host in backoff');
-      db.prepare('INSERT OR REPLACE INTO hosts VALUES (?,?)').run(host, Math.max(now, due) + 1200);
+      if (due - now > 10000) throw Error('Host in backoff');
+      db.prepare('INSERT OR REPLACE INTO hosts VALUES (?,?)').run(host, Math.max(now, due) + delay);
       return Math.max(due - now, 0);
     }),
     cached(url) {
@@ -68,4 +68,3 @@ export function openState(path = process.env.NEWS_STATE_DB || ':memory:') {
     },
   };
 }
-

@@ -58,6 +58,7 @@ export const sources = new Map([
   ['Q230492', feed('University of Michigan News', 'https://news.umich.edu/feed/', slug)],
   ['Q49213', feed('UT News', 'https://news.utexas.edu/feed/', dated)],
   ['Q457281', feed('Illinois News Bureau', 'https://news.illinois.edu/feed/', slug)],
+  ['Q49115', feed('Cornell Chronicle', 'https://news.cornell.edu/rss/all/feed.xml', /^\/stories\/\d{4}\/\d\d\/[\w-]+$/)],
   ['Q174710', feed('UCLA Newsroom', 'https://newsroom.ucla.edu/rss.xml', /^\/(?:releases|stories)\/[\w-]+$/)],
   ['Q21578', feed('Princeton University News', 'https://www.princeton.edu/feed', /^\/news\/\d{4}\/\d\d\/\d\d\/[\w-]+$/)],
   ['Q161562', feed('Caltech News', 'https://www.caltech.edu/about/news/rss', /^\/about\/news\/[\w-]+$/)],
