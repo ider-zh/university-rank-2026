@@ -9,12 +9,14 @@ const check = new Ajv().compile(json('schemas/status-v1.json'));
 test('v1 typed event, rejects extra fields and mixed kinds', () => {
   const base = {v:1,at:100,module:'wiki',id:'a'.repeat(64)};
   for (const e of [{kind:'heartbeat',active:1,backlog:2},{kind:'task',ok:false},
-    {kind:'usage',tokens:75},{kind:'output',action:'added'}]) {
+    {kind:'usage',tokens:75},{kind:'output',action:'added'},
+    {kind:'output',action:'updated',count:17496}]) {
     assert(check({...base,...e}));
     assert(!check({...base,...e,detail:'x'}));
     assert(!check({...base,...e,v:2}));
   }
   assert(!check({...base,kind:'heartbeat',tokens:1}));
+  assert(!check({...base,kind:'output',action:'added',count:0}));
 });
 
 test('each new module has a monitoring registration', () => {

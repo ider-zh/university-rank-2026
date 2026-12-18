@@ -26,6 +26,8 @@ STATUS_SSH 使用已有受信采集机 SSH 别名。只为已授权作业配置�
 - `event(module, "usage", call_id, at=finished_s, tokens=n)` 仅上报计量明确的调用，合计输入与输出。模块独立展示，网关汇总只使用网关记录。
 - `event(module, "output", change_id, at=written_s, action="added")` 每次新增或修改一条记录上报一笔，修改用 updated。稳定 ID 为业务主键和变更版本的组合。
 
+批量写入推荐按北京时间自然日、不可变导入批次、稳定分区、action 聚合。示例 `event(module, "output", f"{day}:{batch}:{partition}:{action}", at=commit_s, action=action, count=affected)`。count 为该分区实际变更去重行数，范围 1 至 1000000，省略为 1。无变更跳过。跨日拆分，多个分区互斥。重试沿用原分区，逐条和聚合二选一。无用量来源省略 usage。建议每模块串行每秒最多一次，失败指数退避，优先心跳。由调用方以 STATUS_ENABLED=1 显式开启，未配置时跳过，隔离业务失败。接收端使用 SSH 已有权限，无独立速率保证。两端校时，拒绝未来时间。
+
 ## 上线检查
 
 wiki-extract/ 与 scripts/wiki 使用同一 wiki 注册和业务 ID。上报后将同一份 JSON 再交给 `python3 ~/project/unirank-status/metrics.py --verify`，只读比对已提交对象，核对通过输出 verified。首次写入返回 accepted，重复返回 duplicate。使用隔离 HOME 做模拟测试，线上只发送真实事件。

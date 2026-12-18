@@ -19,6 +19,10 @@ def validate(e, now):
     fields = {"heartbeat": {"backlog", "active"}, "task": {"ok"},
               "usage": {"tokens"}, "output": {"action"}}
     kind = e["kind"]
+    if kind == "output" and "count" in e:
+        fields[kind].add("count")
+        if type(e["count"]) is not int or not 1 <= e["count"] <= 1000000:
+            raise ValueError()
     if (modules[e["module"]]["mode"] != "events"
             or set(e) != {"v", "module", "kind", "id", "at"} | fields[kind]
             or type(e["v"]) is not int or e["v"] != 1
