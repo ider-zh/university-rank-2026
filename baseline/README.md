@@ -4,7 +4,7 @@
 
 放行标准（任务原文）：「重现当前千校及来源分数，说明所有差异。核实旧学科版本、历史估算和师资异常。」
 
-> 设计计划附件 `UniRank-design-v2-20261218.md` 未在本机或常见附件目录中检出，故以任务中给出的第 7 节阶段 0 放行标准原文为依据执行；文中 `sourceScore/siteRank` 口径与仓库现有代码/docs 交叉核对一致。
+> 设计计划附件已读取：`G:/Users/ider/AppData/Roaming/orca/agent-session-attachments/ddbe58fe-896f-459a-a1a1-550636f65636/UniRank-design-v2-20261218.md`，第 7 节阶段 0 行（交付四项 / 放行标准）与第 2 节「现有资料还在哪里」已对照；`sourceScore/siteRank` 口径与仓库现有代码/docs 交叉核对一致。
 
 ## 输入（冻结版本）
 
@@ -40,7 +40,16 @@ $PY baseline/tools/verify_baseline.py \
   --out-dir baseline/reports
 ```
 
-输出：`baseline/reports/baseline_diff.json`（结构化，含冻结元数据）、`baseline_diff.csv`（扁平差异行）、`baseline_diff.md`（可读清单）。
+输出：`baseline/reports/baseline_diff.json`（结构化，含冻结元数据）、`baseline_diff.csv`（扁平差异行）、`baseline_diff.md`（可读清单）、`institution_mapping.csv`（机构映射台账，1,105 行）。
+
+## 四项交付对照（设计计划书第 7 节阶段 0）
+
+| 阶段 0 交付 | 成文位置 | 状态 |
+| --- | --- | --- |
+| 数据来源台账 | `docs/source_ledger.md`；哈希/字节/字段口径明细见 `FROZEN.md` | 已补齐：含路径、版本、SHA256、字段口径，并对照第 2 节逐来源登记 |
+| 评分依赖 | `docs/scoring_dependencies.md` | 已覆盖：可复算列口径/权重版本/依赖字段 + 四类缺口 |
+| 机构映射 | `docs/institution_mapping.md`；机器可读 `reports/institution_mapping.csv` | 已补齐：QID↔来源名次↔12 组折叠重复↔Q859363 冲突排除↔师生缺口 79 条 |
+| 冻结当前版本 | `FROZEN.md`；冻结副本 `frozen/` | 已覆盖：release/日期/快照/6 份文件哈希与口径 |
 
 ## 实测结果摘要
 
@@ -65,4 +74,4 @@ $PY baseline/tools/verify_baseline.py \
 
 - 工具仅校验冻结数据内部一致性与可复算列，不评价业务准入规则本身的正确性。
 - 版本指针命名 `sample-` 与数据目录 `catalog-` 前缀不一致（日期一致）；本次以数据目录 release id 为准。
-- 设计计划附件未在本地检出；如有附件全文，可据其第 7 节补充更细的放行条目。
+- 设计计划书第 2 节中 OpenAlex/Nature Index、NCES、THE/HESA、国内数据、官网与新闻等来源只登记位置与边界，未离线核对、未参与本次复算；按第 7 节末段「实施前逐项登记」处理。

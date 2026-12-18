@@ -8,9 +8,12 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import sys
+import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -149,7 +152,25 @@ class VerifierFixtureTests(unittest.TestCase):
                 self.assertIn("pointer", f["evidence"])
                 self.assertIn(f["severity"], ("error", "warning", "info"))
 
-    # 8. 真实冻结基线：对全部冻结输入离线复核，应为 0 错误
+    # 8. 机构映射台账导出：四类记录齐全且可离线复现
+    def test_institution_mapping_export(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = vb.write_mapping_outputs(
+                fixture("ranking_good.json"),
+                fixture("quality_good.json"),
+                [{"id": "Q9", "name": "X", "fields": ["faculty"],
+                  "reason": "no-direct-count", "hasSameSourceTHEEstimate": False}],
+                d,
+            )
+            with open(path, encoding="utf-8-sig", newline="") as fh:
+                rows = list(csv.DictReader(fh))
+            types = Counter(r["record_type"] for r in rows)
+            self.assertEqual(types["selected"], 5)
+            self.assertEqual(types["gap"], 1)
+            self.assertEqual(rows[0]["qid"], "Q1")
+            self.assertEqual(rows[0]["source_rank"], "1")
+
+    # 9. 真实冻结基线：对全部冻结输入离线复核，应为 0 错误
     def test_real_frozen_baseline_is_clean(self):
         results = vb.run_checks(
             frozen("ranking.json"),

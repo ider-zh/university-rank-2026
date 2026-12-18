@@ -772,6 +772,67 @@ def write_outputs(results, out_dir):
 
 
 # --------------------------------------------------------------------------- #
+# 机构映射导出
+# --------------------------------------------------------------------------- #
+def write_mapping_outputs(ranking, quality, population_unresolved, out_dir):
+    """导出机器可读的机构映射台账（阶段 0 交付之一）。
+
+    单一 CSV 含四类记录，便于按 record_type 过滤：
+      selected  : 收录千校 QID ↔ 来源名次 ↔ 本站名次 ↔ 来源分数
+      collapsed : 12 组折叠重复中被合并掉的来源名次（指向保留名次）
+      excluded  : 分数冲突隔离记录（Q859363）
+      gap       : 师生缺口 79 条
+    """
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    collapsed = quality.get("collapsedDuplicates", [])
+    excluded = quality.get("excluded", [])
+    unresolved = population_unresolved or []
+
+    path = out_dir / "institution_mapping.csv"
+    with open(path, "w", encoding="utf-8-sig", newline="") as fh:
+        writer = csv.writer(fh)
+        writer.writerow([
+            "record_type", "qid", "source_rank", "site_rank", "source_score",
+            "fields", "reason", "the_estimate", "retained_rank", "note",
+        ])
+        for u in sorted(ranking.get("universities", []),
+                        key=lambda r: r.get("sourceRank", 0)):
+            writer.writerow([
+                "selected", u.get("id"), u.get("sourceRank"), u.get("siteRank"),
+                u.get("sourceScore"), "", "", "", "",
+                "eligible-quality-passed-top-1000",
+            ])
+        for g in collapsed:
+            retained = g.get("retainedSourceRank")
+            for rank in sorted(g.get("sourceRanks", [])):
+                if rank != retained:
+                    writer.writerow([
+                        "collapsed", g.get("id"), rank, "", "", "", "",
+                        "", retained, "identical-metrics-collapsed",
+                    ])
+                else:
+                    writer.writerow([
+                        "collapsed", g.get("id"), rank, "", "", "", "",
+                        "", retained, "retained-minimum-source-rank",
+                    ])
+        for e in excluded:
+            ranks = sorted({row.get("rank") for row in e.get("rows", [])
+                            if isinstance(row.get("rank"), int)})
+            writer.writerow([
+                "excluded", e.get("id"), ";".join(str(r) for r in ranks), "", "",
+                "", e.get("reason"), "", "", "conflicting-or-invalid-scores",
+            ])
+        for rec in unresolved:
+            writer.writerow([
+                "gap", rec.get("id"), "", "", "",
+                ";".join(rec.get("fields", [])), rec.get("reason"),
+                rec.get("hasSameSourceTHEEstimate"), "", rec.get("name", ""),
+            ])
+    return path
+
+
+# --------------------------------------------------------------------------- #
 # CLI
 # --------------------------------------------------------------------------- #
 def main(argv=None):
@@ -816,6 +877,9 @@ def main(argv=None):
         population_unresolved=population_unresolved,
     )
     doc = write_outputs(results, args.out_dir)
+    mapping_path = write_mapping_outputs(
+        ranking, quality, population_unresolved, args.out_dir
+    )
 
     s = results.summary()
     print("release={} 学校数={}".format(results.meta.get("release"), results.meta.get("actualUniversityCount")))
@@ -825,6 +889,7 @@ def main(argv=None):
         if f["severity"] == SEV_ERROR:
             print("  ERROR {}: {}".format(f["code"], f["message"]))
     print("输出目录:", args.out_dir)
+    print("机构映射台账:", mapping_path)
     return 1 if s["errors"] else 0
 
 
