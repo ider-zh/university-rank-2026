@@ -22,19 +22,21 @@ function field(value, max) {
 
 function normalize(item) {
   const url = new URL(field(item.url, 4096));
-  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) throw Error('Invalid URL');
+  if (url.protocol !== 'https:' || url.username || url.password) throw Error('Invalid URL');
   url.hash = '';
   for (const key of [...url.searchParams.keys()]) {
     if (/^(utm_.*|fbclid|gclid)$/i.test(key)) url.searchParams.delete(key);
   }
   if (!['official', 'media'].includes(item.sourceType)) throw Error('Invalid source type');
   const date = field(item.publishedAt, 40);
-  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(date)) {
+  if (!/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(date)
+    || new Date(date.slice(0, 10)).toISOString().slice(0, 10) !== date.slice(0, 10)) {
     throw Error('Expected ISO timestamp with time zone');
   }
   return {
     title: field(item.title, 1024), url: url.href, publishedAt: new Date(date).toISOString(),
-    source: field(item.source, 256), language: field(item.language, 40), sourceType: item.sourceType,
+    source: field(item.source, 256), language: Intl.getCanonicalLocales(field(item.language, 40))[0],
+    sourceType: item.sourceType,
   };
 }
 

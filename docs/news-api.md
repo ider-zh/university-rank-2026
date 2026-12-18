@@ -57,15 +57,23 @@ node backend/news/refresh.mjs review Q13371 https://example.org/article approved
 
 ## 227 内网部署
 
-部署目录为 `~/project/unirank-news`。按仓库结构放置后端源码、当前目录指针和 ranking 文件，以及采集器及其依赖。只部署所需文件，勿复制凭据、测试数据、Git 目录或本地数据库。在该目录执行以下命令，运行用户 UID/GID 均为 1000。
+部署目录为 `~/project/unirank-news`，按仓库结构放置下列文件。勿复制凭据、测试数据、Git 目录或本地数据库。
+
+- `backend/news/` 下的三个 mjs 文件及 compose.yaml、`scripts/news/` 下的采集器与来源配置
+- `src/data/catalog.json`、其指向的 `public/data/<release>/ranking.json` 和同级的 `universities/` 院校身份数据
+- 根目录 `npm ci` 后的 `node_modules/sax`、`node_modules/ultrahtml` 和 `node_modules/entities` 三个纯 JS 包。更新锁文件后重新检查这三项与其依赖。
+
+在部署目录执行以下命令，运行用户 UID/GID 均为 1000。`NEWS_QIDS` 和 `NEWS_ORIGINS` 可持久化在部署目录 `backend/news/.env`，保持每行一项。
 
 ```sh
 cd backend/news
 mkdir -p data
+export NEWS_ORIGINS=http://127.0.0.1:4323,http://localhost:4323
+export NEWS_QIDS=Q13371,Q49108,Q16955,Q16952,Q738236,Q49112
 docker compose up -d api
 curl http://127.0.0.1:18787/api/v1/schools/Q13371/news
 docker compose exec -T api node backend/news/refresh.mjs once Q13371
-NEWS_QIDS=Q13371 docker compose --profile collect up -d collector
+docker compose --profile collect up -d collector
 ```
 
 SQLite 使用 WAL，宿主机目录 `backend/news/data/` 必须持久保留。备份时使用 SQLite 在线备份或停掉写入进程后完整备份目录。更新源码后执行 `docker compose restart api`，同时重启使用中的 collector。关闭采集可用 `docker compose --profile collect stop collector`，不会中断读取。
@@ -75,3 +83,13 @@ SQLite 使用 WAL，宿主机目录 `backend/news/data/` 必须持久保留。�
 ```sh
 ssh -N -L 127.0.0.1:18787:127.0.0.1:18787 192.168.1.227
 ```
+
+保持转发连接，另开本机 PowerShell 终端，从仓库根目录运行以下命令。此构建仅用于本地预览，正式发布前须移除本地地址并重新构建。
+
+```powershell
+$env:PUBLIC_NEWS_API_BASE = 'http://127.0.0.1:18787'
+npx --no-install astro build
+python -m http.server 4323 --bind 127.0.0.1 --directory dist
+```
+
+可直接访问 [哈佛大学](http://127.0.0.1:4323/zh/university/Q13371/#news)、[MIT](http://127.0.0.1:4323/en/university/?id=Q49108#news) 和 [耶鲁大学](http://127.0.0.1:4323/en/university/?id=Q49112#news) 的新闻区。新闻从转发端口实时读取，不在 dist 中生成快照。

@@ -82,6 +82,9 @@ test('refresh checks QIDs before collection, skips fresh schools, retains old da
     async () => { throw Error('network'); }, async () => [],
     async () => [{ ...article, title: 'should not leak' }, { ...article, url: 'javascript:alert(1)' }],
     async () => [{ ...article, publishedAt: '2026-10-03' }],
+    async () => [{ ...article, publishedAt: '2026-02-31T00:00:00Z' }],
+    async () => [{ ...article, url: 'http://example.org/story' }],
+    async () => [{ ...article, language: 'en_US' }],
   ]) {
     assert.deepEqual(await refresh(store, [id], { fetchItems: fail }), [id]);
     assert.deepEqual(store.list(id), before);

@@ -13,10 +13,13 @@ if (!isMainThread) {
 function collect(qid) {
   const worker = new Worker(new URL(import.meta.url), { workerData: qid });
   return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(Error('Collector timeout')), 120_000);
     worker.once('message', resolve);
     worker.once('error', reject);
-    worker.once('exit', () => reject(Error('Collector exited')));
-    AbortSignal.timeout(120_000).addEventListener('abort', () => reject(Error('Collector timeout')));
+    worker.once('exit', () => {
+      clearTimeout(timer);
+      reject(Error('Collector exited'));
+    });
   }).finally(() => worker.terminate());
 }
 
