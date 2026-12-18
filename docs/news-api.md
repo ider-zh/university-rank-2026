@@ -55,7 +55,7 @@ NEWS_QIDS=Q13371 node backend/news/refresh.mjs loop
 node backend/news/refresh.mjs review Q13371 https://example.org/article approved
 ```
 
-## 227 内网部署
+## 227 部署
 
 部署目录为 `~/project/unirank-news`，按仓库结构放置下列文件。勿复制凭据、测试数据、Git 目录或本地数据库。
 
@@ -78,7 +78,17 @@ docker compose --profile collect up -d collector
 
 SQLite 使用 WAL，宿主机目录 `backend/news/data/` 必须持久保留。备份时使用 SQLite 在线备份或停掉写入进程后完整备份目录。更新源码后执行 `docker compose restart api`，同时重启使用中的 collector。关闭采集可用 `docker compose --profile collect stop collector`，不会中断读取。
 
-服务只映射到 227 的回环地址，Compose 使用独立网络。开发机可通过 SSH 本地转发访问，无需开放公网或局域网端口。
+宿主机只映射回环地址。生产机还将 `compose.tunnel.yaml` 放在 `compose.yaml` 旁并命名为 `compose.override.yaml`，让 Compose 在重建时自动将 API 加入现有的 `cloudflared-tunnel_default` 网络。collector 保持在独立网络。部署前可用 `docker compose config --quiet` 校验，再用 `docker compose up -d --no-deps api` 更新 API，无需重启隧道。
+
+生产入口 [api.unirank.net](https://api.unirank.net/api/v1/schools/Q13371/news) 通过代理 CNAME 指向已有隧道，专用主机名规则转发到 `http://unirank-news-api:8787`。规则放在兜底 404 前，保留其他规则及顺序。更新后用 `curl -i -H "Origin: https://www.unirank.net" https://api.unirank.net/api/v1/schools/Q13371/news` 核对状态码、跨域响应、来源和时间。
+
+生产构建使用 `PUBLIC_NEWS_API_BASE=https://api.unirank.net`，从干净的 LF 源码构建，检查输出不含本地地址。只将构建后的 dist 部署至现有 university-rank-2026 Pages 项目，保留前一生产部署。由于项目仍连接 Git，下一次推送到生产分支前须确认该分支包含新闻功能，以免自动构建覆盖本次直接部署。
+
+如需回滚，先在 Pages 的部署列表恢复前一成功生产版本。仅回滚前端时无需改动 API。撤销 API 时先核对 DNS 记录 ID 和目标，删除此次新增的专用记录，再从最新隧道配置中仅移除对应规则，核对其他设置保持不变。保留数据库及备份，不要覆盖期间他人新增的规则。
+
+## 本地预览
+
+开发机可通过 SSH 本地转发访问，无需开放额外的公网或局域网端口。
 
 ```sh
 ssh -N -L 127.0.0.1:18787:127.0.0.1:18787 192.168.1.227
