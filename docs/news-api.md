@@ -1,0 +1,77 @@
+# 院校新闻 API
+
+Astro 继续生成静态页面。新闻只从独立的 Node 24 服务读取，SQLite 数据库放在站点目录之外。服务启动时根据 `src/data/catalog.json` 对应的 `ranking.json` 加载全部学校 QID。切换目录版本时同步文件并重启服务。
+
+## 本机验证
+
+在仓库根目录执行，使用 Node 24 内置的 `node:sqlite`，后端本身无 npm 依赖。
+
+```sh
+node --test tests/news-api.test.mjs
+node backend/news/server.mjs
+```
+
+另开终端执行以下命令。导入文件是一个新闻条目数组，只在内网或本机使用。
+
+```sh
+node backend/news/refresh.mjs import Q13371 /path/to/items.json
+curl http://127.0.0.1:8787/api/v1/schools/Q13371/news
+```
+
+默认本地数据库为 `backend/news/news.sqlite`。服务端和命令行须指向同一个 `NEWS_DB`。可设 `HOST`、`PORT` 及逗号分隔的 `NEWS_ORIGINS` 扩充允许跨域读取的来源。默认允许 HTTPS 的 www.unirank.net、unirank.net 和 university-rank-2026.pages.dev。接口只支持 GET 和 HEAD，未收录学校返回 404，禁止通过 URL、参数或 POST 触发采集。成功响应允许缓存 60 秒。
+
+```json
+{
+  "schemaVersion": 1,
+  "entityId": "Q13371",
+  "updatedAt": "2026-12-01T00:00:00.000Z",
+  "items": [
+    {
+      "title": "示例新闻",
+      "url": "https://example.org/article",
+      "publishedAt": "2026-11-29T12:00:00.000Z",
+      "source": "示例大学",
+      "language": "zh",
+      "sourceType": "official"
+    }
+  ]
+}
+```
+
+无成功导入时 `updatedAt` 为 null、`items` 为空。成功导入时记录 UTC 时间，按学校和去除追踪参数及片段的 URL 去重，增量更新，按发布时间倒序返回最新 20 条已发布记录。来源类型仅接受 official 或 media。整批先校验再事务写入，遇空数组、格式错误、采集超时或异常会保留上次内容及更新时间。
+
+## 后台刷新与审核
+
+采集进程调用 `scripts/news/collect.mjs` 导出的 `collectNews(qid)`。可一次更新多个 QID，或在独立进程中周期运行。指定 QID 必须属于当前目录。只启动一个循环实例，同批去重并串行处理，每校上限 120 秒。每轮结束等待 30 分钟，跳过 6 小时内成功的学校，失败项下轮重试。单次更新忽略过期时间，部分失败时退出码为 1。
+
+```sh
+node backend/news/refresh.mjs once Q13371
+NEWS_QIDS=Q13371 node backend/news/refresh.mjs loop
+```
+
+默认自动发布。设 `NEWS_REVIEW=pending` 让新条目待审，已存在的记录保持不变。可用 SQLite 查询 `SELECT qid,url,title FROM news WHERE status='pending'`，用以下命令调整单条状态。状态可选 approved、rejected 或 pending，后两种不会被后续自动采集重新发布。
+
+```sh
+node backend/news/refresh.mjs review Q13371 https://example.org/article approved
+```
+
+## 227 内网部署
+
+部署目录为 `~/project/unirank-news`。按仓库结构放置后端源码、当前目录指针和 ranking 文件，以及采集器及其依赖。只部署所需文件，勿复制凭据、测试数据、Git 目录或本地数据库。在该目录执行以下命令，运行用户 UID/GID 均为 1000。
+
+```sh
+cd backend/news
+mkdir -p data
+docker compose up -d api
+curl http://127.0.0.1:18787/api/v1/schools/Q13371/news
+docker compose exec -T api node backend/news/refresh.mjs once Q13371
+NEWS_QIDS=Q13371 docker compose --profile collect up -d collector
+```
+
+SQLite 使用 WAL，宿主机目录 `backend/news/data/` 必须持久保留。备份时使用 SQLite 在线备份或停掉写入进程后完整备份目录。更新源码后执行 `docker compose restart api`，同时重启使用中的 collector。关闭采集可用 `docker compose --profile collect stop collector`，不会中断读取。
+
+服务只映射到 227 的回环地址，Compose 使用独立网络。开发机可通过 SSH 本地转发访问，无需开放公网或局域网端口。
+
+```sh
+ssh -N -L 127.0.0.1:18787:127.0.0.1:18787 192.168.1.227
+```

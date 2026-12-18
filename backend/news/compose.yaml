@@ -1,0 +1,36 @@
+name: unirank-news
+
+x-app: &app
+  image: node:24-bookworm-slim
+  user: "1000:1000"
+  working_dir: /app
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  volumes:
+    - ../..:/app:ro
+    - ./data:/data
+  environment: &env
+    NEWS_DB: /data/news.sqlite
+
+services:
+  api:
+    <<: *app
+    container_name: unirank-news-api
+    command: ["node", "backend/news/server.mjs"]
+    environment:
+      <<: *env
+      HOST: 0.0.0.0
+      NEWS_ORIGINS: ${NEWS_ORIGINS:-}
+    ports:
+      - "127.0.0.1:18787:8787"
+
+  collector:
+    <<: *app
+    profiles: ["collect"]
+    command: ["node", "backend/news/refresh.mjs", "loop"]
+    environment:
+      <<: *env
+      NEWS_QIDS: ${NEWS_QIDS:-}
+      NEWS_REVIEW: ${NEWS_REVIEW:-approved}
