@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { collectNews, identity, selectItems } from './collect.mjs';
 import { parseFeed, parseList, sources, futurity } from './sources.mjs';
 
+process.env.NEWS_STATE_DB = ':memory:';
+
 const now = Date.parse('2026-12-18T06:00:00Z');
 const mit = sources.get('Q49108');
 const yale = 'Q49112';

@@ -6,6 +6,7 @@ import { collectNews } from './collect.mjs';
 import { sources, secondary } from './sources.mjs';
 import { openState } from './state.mjs';
 import { downloader } from './network.mjs';
+import { inspectCandidates } from './discover.mjs';
 
 export function inventory(state) {
   return [...schools.values()].map(({ id, names, countryCode, continent }) => {
@@ -41,15 +42,23 @@ export function report(rows) {
 export async function check(row, state, options = {}) {
   const attempts = [];
   const items = await collectNews(row.id, { ...options, state, onAttempt: event => attempts.push(event) });
+  if (!items.length && !row.configs.length && options.inspect) {
+    try {
+      const candidates = await inspectCandidates(row.id, options.load?.discovered || options.load || downloader(state).discovered);
+      attempts.push({ stage: 'inspect', url: row.website, candidates: candidates.length });
+    } catch (error) {
+      attempts.push({ stage: 'inspect', url: row.website, error: error.message, code: error.status });
+    }
+  }
   const status = items.length ? 'fresh' : attempts.some(a => a.error) ? 'restricted'
-    : attempts.some(a => ['feed', 'list', 'discovered'].includes(a.stage) && a.count === 0) ? 'empty' : 'pending';
+    : attempts.some(a => a.stale) ? 'empty' : 'pending';
   return { ...row, status, attempts, checkedAt: new Date().toISOString(), count: items.length, sample: items[0] };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     out: { type: 'string' }, configured: { type: 'boolean' }, offset: { type: 'string' },
-    limit: { type: 'string' }, ids: { type: 'boolean' }, resume: { type: 'boolean' },
+    limit: { type: 'string' }, ids: { type: 'boolean' }, resume: { type: 'boolean' }, inspect: { type: 'boolean' },
   } });
   const offset = Number(values.offset || 0), limit = Number(values.limit || 20);
   if (!Number.isInteger(offset) || offset < 0 || !Number.isInteger(limit) || limit < 1 || limit > 100
@@ -82,7 +91,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       renameSync(path + '.tmp', path);
     };
     for (const row of selected) {
-      Object.assign(row, await check(row, state, { load: downloader(state) }));
+      Object.assign(row, await check(row, state, { load: downloader(state), inspect: values.inspect }));
       console.error(row.id, row.status, row.count, row.sample?.url || '');
       persist();
     }
@@ -92,4 +101,3 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   state.close();
 }
-

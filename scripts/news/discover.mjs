@@ -124,14 +124,23 @@ async function discoverOne(qid, state, { now, load, openCodeJSON, model, rank })
       if (reply?.model !== allowedModel) throw Error('Disallowed model');
       picks = proposals(reply.value, candidates);
       reason = 'insufficient-evidence';
+      let failure;
       for (const source of picks) {
-        const items = await verifiedItems(source, school, load, now);
+        let items;
+        try {
+          items = await verifiedItems(source, school, load, now);
+        } catch (error) {
+          if (error.status === 429) throw error;
+          failure = error;
+          continue;
+        }
         if (items.length < 2) continue;
         selected = { ...source, model: actual, verifiedAt: now, evidence: items.slice(0, 2) };
         status = 'active';
         reason = 'verified';
         break;
       }
+      if (failure && !selected) throw failure;
     }
   } catch (error) {
     status = 'deferred';
@@ -144,7 +153,8 @@ async function discoverOne(qid, state, { now, load, openCodeJSON, model, rank })
     return {
       status, reason, model: actual ?? null, candidates, picks, failures, attemptedAt: now,
       leaseUntil: 0, nextRetry: now + delay,
-      ...(selected && { active: selected, lastSuccess: now, sourceFailures: 0, emptySince: null,
+      ...(selected && { active: selected, previous: data.active?.url === selected.url ? data.previous : data.active,
+        lastSuccess: now, sourceFailures: 0, emptySince: null,
         latestPublished: Date.parse(selected.evidence[0].publishedAt) }),
     };
   });
@@ -163,7 +173,7 @@ export async function discoverBatch(qids, options = {}) {
       if (!schools.has(qid) || !needsDiscovery(qid, store.read(qid), now)) continue;
       const claim = store.update(qid, data => needsDiscovery(qid, data, now) ? { leaseUntil: now + 10 * 60000 } : null);
       if (!claim) continue;
-      const load = options.load || downloader(store, 12);
+      const load = options.load || downloader(store, 14).discovered;
       const result = await discoverOne(qid, store, { ...options, now, load });
       results.push(result);
       if (results.length >= limit || result.reason === 'rate-limit') break;
@@ -177,14 +187,35 @@ export async function discoverBatch(qids, options = {}) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [, , mode, ...ids] = process.argv;
   if (!ids.length || !ids.every(id => schools.has(id)) || ids.length > 20) throw Error('Supply 1..20 catalog QIDs');
-  if (mode === '--inspect') {
+  if (mode === '--inspect' || mode === '--verify') {
     const state = openState();
     try {
-      for (const id of ids) console.log(JSON.stringify({ id, candidates: await inspectCandidates(id, downloader(state)) }));
+      for (const id of ids) {
+        const load = downloader(state).discovered;
+        try {
+          const candidates = await inspectCandidates(id, load);
+          const checks = [];
+          if (mode === '--verify') {
+            for (const source of candidates.slice(0, 3)) {
+              try {
+                const items = await verifiedItems(source, identity(id), load, Date.now());
+                checks.push({ id: source.id, items });
+                if (items.length >= 2) break;
+              } catch (error) {
+                checks.push({ id: source.id, error: error.message });
+                if (error.status === 429) break;
+              }
+            }
+          }
+          console.log(JSON.stringify({ id, candidates, checks }));
+        } catch (error) {
+          console.log(JSON.stringify({ id, error: error.message, status: error.status }));
+          process.exitCode = 1;
+        }
+      }
     } finally { state.close(); }
   } else if (mode === '--run') {
     const { openCodeJSON } = await import('../../backend/news/opencode.mjs');
     console.log(JSON.stringify(await discoverBatch(ids, { openCodeJSON })));
-  } else throw Error('Use --inspect or --run');
+  } else throw Error('Use --inspect, --verify or --run');
 }
-

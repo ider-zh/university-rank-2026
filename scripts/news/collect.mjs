@@ -38,20 +38,24 @@ export async function collectNews(qid, options = {}) {
   const load = options.load || downloader(store, 12);
   try {
     const school = identity(qid);
-    const active = store.read(qid).active;
+    const { active, previous } = store.read(qid);
     const steps = [];
     for (const profile of [sources.get(qid), secondary.get(qid)].filter(Boolean)) {
-      if (profile.feed) steps.push(['feed', profile.feed, async () =>
-        selectItems(parseFeed(await load(profile.feed)), profile, now)]);
-      if (profile.rows) steps.push(['list', profile.list, async () =>
-        selectItems(parseList(await load(profile.list), profile), profile, now)]);
+      if (profile.feed) steps.push(['feed', profile.feed, async () => parseFeed(await load(profile.feed)), profile]);
+      if (profile.rows) steps.push(['list', profile.list, async () => parseList(await load(profile.list), profile), profile]);
     }
-    if (school && active) steps.push(['discovered', active.url, () => verifiedItems(active, school, load, now)]);
+    // An activated replacement gets the next refresh even if the former feed still has old stories.
+    for (const entry of [previous, active]) {
+      if (school && entry) steps.unshift(['discovered', entry.url, () =>
+        verifiedItems(entry, school, load.discovered || load, now)]);
+    }
     let failed = false;
-    for (const [stage, url, read] of steps) {
+    for (const [stage, url, read, profile] of steps) {
       try {
-        const items = await read();
-        onAttempt({ stage, url, count: items.length });
+        const rows = await read();
+        const items = profile ? selectItems(rows, profile, now) : rows;
+        const stale = !items.length && !!profile && selectItems(rows, profile, now, { maxAgeMs: Infinity }).length > 0;
+        onAttempt({ stage, url, count: items.length, ...(stale && { stale }) });
         if (!items.length) continue;
         store.update(qid, () => ({ lastSuccess: now, lastSource: url, sourceFailures: 0,
           latestPublished: Date.parse(items[0].publishedAt), emptySince: null, checkedAt: now }));

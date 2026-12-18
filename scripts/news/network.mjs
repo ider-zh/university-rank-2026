@@ -61,14 +61,51 @@ async function request(url) {
   return body;
 }
 
+// Conservative handling of public robots rules for dynamically discovered paths.
+// Do not turn arbitrary server strings into regular expressions.
+export function crawlRules(body, path) {
+  let applies = false, directives = false, delay = 1200;
+  for (const raw of body.split(/\r?\n/)) {
+    const line = raw.split('#')[0].trim();
+    const index = line.indexOf(':');
+    if (index < 1) continue;
+    const key = line.slice(0, index).toLowerCase();
+    const value = line.slice(index + 1).trim();
+    if (key === 'user-agent') {
+      if (directives) applies = false;
+      applies ||= value === '*' || /^universityranknews$/i.test(value);
+      directives = false;
+    } else {
+      directives = true;
+      if (!applies) continue;
+      if (key === 'crawl-delay' && Number(value) > 0) delay = Math.max(delay, Number(value) * 1000);
+      if (key !== 'disallow' || !value) continue;
+      const exact = value.endsWith('$');
+      const parts = value.replace(/\$$/, '').split('*');
+      if (!path.startsWith(parts[0])) continue;
+      let pos = parts[0].length;
+      for (const part of parts.slice(1)) {
+        const at = path.indexOf(part, pos);
+        if (at < 0) { pos = -1; break; }
+        pos = at + part.length;
+      }
+      if (pos >= 0 && (!exact || pos === path.length || (parts.length > 1 && path.endsWith(parts.at(-1))))) {
+        throw Object.assign(Error('Disallowed by robots.txt'), { status: 403 });
+      }
+    }
+  }
+  if (delay > 10000) throw Error('Crawl delay exceeds budget');
+  return delay;
+}
+
 export function downloader(state, budget = 14) {
-  return async url => {
+  async function load(url, delay = 1200) {
     const u = safeURL(url);
     if (!u) throw Error('Unsafe URL');
     const cached = state.cached(url);
     if (cached !== undefined) return cached;
     if (--budget < 0) throw Error('Request budget exhausted');
-    await sleep(state.reserve(u.hostname, Date.now()));
+    await sleep(state.reserve(u.hostname, Date.now(), delay));
     let body;
     try {
       body = await request(u);
@@ -79,6 +116,25 @@ export function downloader(state, budget = 14) {
     }
     state.remember(url, body);
     return body;
+  }
+  async function robots(u) {
+    const file = new URL('/robots.txt', u);
+    try {
+      return await load(file.href);
+    } catch (error) {
+      if (error.status === 404) return '';
+      const next = safeURL(error.location, file);
+      if (next && [301, 302, 307, 308].includes(error.status) && !next.search && next.pathname === file.pathname
+        && next.hostname.replace(/^www\./, '') === u.hostname.replace(/^www\./, '')) return load(next.href);
+      throw Object.assign(Error('Robots check failed'), { status: error.status });
+    }
+  }
+  load.discovered = async url => {
+    const u = safeURL(url);
+    if (!u) throw Error('Unsafe URL');
+    const rules = await robots(u);
+    if (u.pathname === '/robots.txt') return rules;
+    return load(url, crawlRules(rules, decodeURIComponent(u.pathname)));
   };
+  return load;
 }
-
