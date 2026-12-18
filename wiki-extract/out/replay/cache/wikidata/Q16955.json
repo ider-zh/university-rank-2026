@@ -1,0 +1,47 @@
+{
+  "claims": {
+    "P17": [
+      {
+        "id": "Q16955$cd001",
+        "mainsnak": {
+          "datavalue": {
+            "value": {
+              "id": "Q145"
+            }
+          },
+          "snaktype": "value"
+        }
+      }
+    ],
+    "P37": [
+      {
+        "id": "Q16955$cd002",
+        "mainsnak": {
+          "datavalue": {
+            "value": {
+              "id": "Q7850"
+            }
+          },
+          "snaktype": "value"
+        }
+      }
+    ]
+  },
+  "id": "Q16955",
+  "labels": {
+    "en": "Tsinghua University",
+    "zh": "清华大学"
+  },
+  "lastrevid": 2100000002,
+  "retrieved_at": "2026-12-18T11:00:00Z",
+  "sitelinks": {
+    "enwiki": {
+      "site": "enwiki",
+      "title": "Tsinghua University"
+    },
+    "zhwiki": {
+      "site": "zhwiki",
+      "title": "清华大学"
+    }
+  }
+}

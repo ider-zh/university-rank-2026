@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.0.0-draft.3-item101",
+  "deduped": [],
+  "en_sitelink": "Example University (old)",
+  "evidence": [
+    "Q888888$cd001"
+  ],
+  "primary_language": "zh",
+  "qid": "Q888888",
+  "reason": "official_language_claim: zh chosen from available sitelinks",
+  "redirects": [
+    "en:Example University (old)->Example University"
+  ],
+  "status": "resolved",
+  "supplemental_languages": []
+}

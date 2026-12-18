@@ -1,0 +1,508 @@
+{
+  "cases": [
+    {
+      "case_id": "POS-IVY-HARVARD-01",
+      "evidence_origin": "real_wikidata",
+      "evidence_status": "single_source",
+      "expected": "supported",
+      "fixture": false,
+      "label": "ivy_league",
+      "outcome": "supported",
+      "period_from": "1954",
+      "period_to": null,
+      "period_verified": false,
+      "qid": "Q13371",
+      "relation_type": "league_membership",
+      "scenario": "positive_single_source_then_dual",
+      "stable_id": "label:ivy_league:v1",
+      "wikidata": {
+        "asserted": true,
+        "claim_id": "23 P463 claims total; one is Q49113, no P580/P582",
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "wbgetentities live 2026-12-18"
+      },
+      "wikipedia": {
+        "language": "en",
+        "quote": null,
+        "reason": "no extracted quote",
+        "revision_id": null,
+        "status": "unknown"
+      }
+    },
+    {
+      "case_id": "POS-985-PKU-01",
+      "evidence_origin": "real_wikidata",
+      "evidence_status": "single_source",
+      "expected": "supported",
+      "fixture": false,
+      "label": "project_985",
+      "outcome": "supported",
+      "period_from": "1998",
+      "period_to": "2016",
+      "period_verified": false,
+      "qid": "Q16952",
+      "relation_type": "historical_program_selection",
+      "scenario": "positive_historical_program_period",
+      "stable_id": "label:project_985:v1",
+      "wikidata": {
+        "asserted": true,
+        "claim_id": "P1416 affiliation, not P463; claim id Q16952$074b3965-40c2-ebb3-6a00-13729549b662",
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "wbgetentities live 2026-12-18"
+      },
+      "wikipedia": {
+        "language": "zh",
+        "quote": null,
+        "reason": "no extracted quote",
+        "revision_id": null,
+        "status": "unknown"
+      }
+    },
+    {
+      "case_id": "POS-211-PKU-02",
+      "evidence_origin": "real_wikidata",
+      "evidence_status": "single_source",
+      "expected": "supported",
+      "fixture": false,
+      "label": "project_211",
+      "outcome": "supported",
+      "period_from": "1995",
+      "period_to": "2016",
+      "period_verified": false,
+      "qid": "Q16952",
+      "relation_type": "historical_program_selection",
+      "scenario": "positive_independent_of_985",
+      "stable_id": "label:project_211:v1",
+      "wikidata": {
+        "asserted": true,
+        "claim_id": "claim id Q16952$E47A301E-1496-4E84-A453-11D77F2EC11B",
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "wbgetentities live 2026-12-18"
+      },
+      "wikipedia": {
+        "language": "zh",
+        "quote": null,
+        "reason": "no extracted quote",
+        "revision_id": null,
+        "status": "unknown"
+      }
+    },
+    {
+      "case_id": "NEG-IVY-MIT-01",
+      "evidence_origin": "real_wikidata_absence",
+      "evidence_status": "unknown",
+      "expected": "not_supported",
+      "fixture": false,
+      "label": "ivy_league",
+      "outcome": "unknown",
+      "period_from": "1954",
+      "period_to": null,
+      "period_verified": false,
+      "qid": "Q49108",
+      "relation_type": "league_membership",
+      "scenario": "negative_no_direct_evidence",
+      "stable_id": "label:ivy_league:v1",
+      "wikidata": {
+        "asserted": false,
+        "claim_id": null,
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "wbgetentities live 2026-12-18"
+      },
+      "wikipedia": {
+        "language": "en",
+        "quote": null,
+        "reason": "no extracted quote",
+        "revision_id": null,
+        "status": "unknown"
+      }
+    },
+    {
+      "case_id": "UNK-IVY-TSINGHUA-01",
+      "evidence_origin": "rate_limited",
+      "evidence_status": "unknown",
+      "expected": "not_supported",
+      "fixture": false,
+      "label": "ivy_league",
+      "outcome": "unknown",
+      "period_from": "1954",
+      "period_to": null,
+      "period_verified": false,
+      "qid": "Q16955",
+      "relation_type": "league_membership",
+      "scenario": "rate_limit_429_backoff",
+      "stable_id": "label:ivy_league:v1",
+      "wikidata": {
+        "asserted": false,
+        "claim_id": null,
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "Wikimedia HTTP 429 2026-12-18"
+      },
+      "wikipedia": {
+        "language": "en",
+        "quote": null,
+        "reason": "no extracted quote",
+        "revision_id": null,
+        "status": "unknown"
+      }
+    },
+    {
+      "case_id": "SYN-NEGATION-IVY-01",
+      "evidence_origin": "synthetic",
+      "evidence_status": "unknown",
+      "expected": "not_supported",
+      "fixture": true,
+      "label": "ivy_league",
+      "outcome": "unknown",
+      "period_from": "1954",
+      "period_to": null,
+      "period_verified": false,
+      "qid": "Q0000000",
+      "relation_type": "league_membership",
+      "scenario": "negation_must_not_infer_membership",
+      "stable_id": "label:ivy_league:v1",
+      "wikidata": {
+        "asserted": false,
+        "claim_id": null,
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "synthetic statement"
+      },
+      "wikipedia": {
+        "extraction_status": "fixture",
+        "language": "en",
+        "quote": "Synthetic University is not a member of the Ivy League.",
+        "revision_id": "SREV-NEG-001",
+        "status": "negative",
+        "subject": "Synthetic University is not a member of the Ivy League"
+      }
+    },
+    {
+      "case_id": "SYN-COMPARISON-IVY-02",
+      "evidence_origin": "synthetic",
+      "evidence_status": "unknown",
+      "expected": "not_supported",
+      "fixture": true,
+      "label": "ivy_league",
+      "outcome": "unknown",
+      "period_from": "1954",
+      "period_to": null,
+      "period_verified": false,
+      "qid": "Q0000001",
+      "relation_type": "league_membership",
+      "scenario": "comparison_must_not_infer_membership",
+      "stable_id": "label:ivy_league:v1",
+      "wikidata": {
+        "asserted": false,
+        "claim_id": null,
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "synthetic"
+      },
+      "wikipedia": {
+        "extraction_status": "fixture",
+        "language": "en",
+        "quote": "Unlike Harvard, Synthetic College is not in the Ivy League.",
+        "revision_id": "SREV-CMP-001",
+        "status": "ambiguous",
+        "subject": "Unlike Harvard, Synthetic College is not in the Ivy League"
+      }
+    },
+    {
+      "case_id": "SYN-MENTION-985-03",
+      "evidence_origin": "synthetic",
+      "evidence_status": "unknown",
+      "expected": "unknown",
+      "fixture": true,
+      "label": "project_985",
+      "outcome": "unknown",
+      "period_from": "1998",
+      "period_to": "2016",
+      "period_verified": false,
+      "qid": "Q0000002",
+      "relation_type": "historical_program_selection",
+      "scenario": "mention_only_is_unknown",
+      "stable_id": "label:project_985:v1",
+      "wikidata": {
+        "asserted": false,
+        "claim_id": null,
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "synthetic"
+      },
+      "wikipedia": {
+        "extraction_status": "fixture",
+        "language": "zh",
+        "quote": "985 工程的评审标准在报告中被讨论。",
+        "revision_id": "SREV-MEN-001",
+        "status": "unknown",
+        "subject": "985 工程的评审标准在报告中被讨论。"
+      }
+    },
+    {
+      "case_id": "SYN-BRANCH-IVY-04",
+      "evidence_origin": "synthetic",
+      "evidence_status": "unknown",
+      "expected": "not_supported",
+      "fixture": true,
+      "label": "ivy_league",
+      "outcome": "unknown",
+      "period_from": "1954",
+      "period_to": null,
+      "period_verified": false,
+      "qid": "Q1061104",
+      "relation_type": "league_membership",
+      "scenario": "branch_campus_subject_ambiguity",
+      "stable_id": "label:ivy_league:v1",
+      "wikidata": {
+        "asserted": false,
+        "claim_id": null,
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "synthetic"
+      },
+      "wikipedia": {
+        "extraction_status": "fixture",
+        "language": "en",
+        "quote": "UCSF is a graduate health sciences campus of the University of California.",
+        "revision_id": "SREV-BRN-001",
+        "status": "ambiguous",
+        "subject": "UCSF is a graduate health sciences campus of the University of California"
+      }
+    },
+    {
+      "case_id": "SYN-ONLY211-05",
+      "evidence_origin": "synthetic",
+      "evidence_status": "dual_source",
+      "expected": "supported",
+      "fixture": true,
+      "label": "project_211",
+      "outcome": "supported",
+      "period_from": "1995",
+      "period_to": "2016",
+      "period_verified": false,
+      "qid": "Q0000003",
+      "relation_type": "historical_program_selection",
+      "scenario": "only_211_not_985",
+      "stable_id": "label:project_211:v1",
+      "wikidata": {
+        "asserted": true,
+        "claim_id": "构造：仅 211 声明",
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "synthetic statement"
+      },
+      "wikipedia": {
+        "extraction_status": "fixture",
+        "language": "zh",
+        "quote": "该校是 211 工程高校。",
+        "revision_id": "SREV-211-001",
+        "status": "positive",
+        "subject": "该校是 211 工程高校。"
+      }
+    },
+    {
+      "case_id": "SYN-ONLY211-06",
+      "evidence_origin": "synthetic",
+      "evidence_status": "unknown",
+      "expected": "not_supported",
+      "fixture": true,
+      "label": "project_985",
+      "outcome": "unknown",
+      "period_from": "1998",
+      "period_to": "2016",
+      "period_verified": false,
+      "qid": "Q0000003",
+      "relation_type": "historical_program_selection",
+      "scenario": "only_211_not_985",
+      "stable_id": "label:project_985:v1",
+      "wikidata": {
+        "asserted": false,
+        "claim_id": null,
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "synthetic absence"
+      },
+      "wikipedia": {
+        "extraction_status": "fixture",
+        "language": "zh",
+        "quote": "该校是 211 工程高校。",
+        "revision_id": "SREV-211-001",
+        "status": "unknown",
+        "subject": "该校是 211 工程高校。"
+      }
+    },
+    {
+      "case_id": "SYN-CONFLICT-985-07",
+      "evidence_origin": "synthetic",
+      "evidence_status": "review",
+      "expected": "review",
+      "fixture": true,
+      "label": "project_985",
+      "outcome": "conflict",
+      "period_from": "1998",
+      "period_to": "2016",
+      "period_verified": false,
+      "qid": "Q0000004",
+      "relation_type": "historical_program_selection",
+      "scenario": "two_source_conflict_goes_to_review",
+      "stable_id": "label:project_985:v1",
+      "wikidata": {
+        "asserted": true,
+        "claim_id": "构造：Wikidata 声明入选",
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "synthetic statement"
+      },
+      "wikipedia": {
+        "extraction_status": "fixture",
+        "language": "zh",
+        "quote": "该校并未入选 985 工程。",
+        "revision_id": "SREV-CFL-001",
+        "status": "negative",
+        "subject": "该校并未入选 985 工程。"
+      }
+    },
+    {
+      "case_id": "SYN-DUAL-985-08",
+      "evidence_origin": "synthetic",
+      "evidence_status": "dual_source",
+      "expected": "supported",
+      "fixture": true,
+      "label": "project_985",
+      "outcome": "supported",
+      "period_from": "1998",
+      "period_to": "2016",
+      "period_verified": false,
+      "qid": "Q0000005",
+      "relation_type": "historical_program_selection",
+      "scenario": "two_source_agreement_dual_source",
+      "stable_id": "label:project_985:v1",
+      "wikidata": {
+        "asserted": true,
+        "claim_id": "构造：两路一致",
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "synthetic statement"
+      },
+      "wikipedia": {
+        "extraction_status": "fixture",
+        "language": "zh",
+        "quote": "该校入选 985 工程。",
+        "revision_id": "SREV-DUAL-001",
+        "status": "positive",
+        "subject": "该校入选 985 工程。"
+      }
+    },
+    {
+      "case_id": "SYN-RERUN-09",
+      "evidence_origin": "synthetic",
+      "evidence_status": "dual_source",
+      "expected": "supported",
+      "fixture": true,
+      "label": "project_211",
+      "outcome": "supported",
+      "period_from": "1995",
+      "period_to": "2016",
+      "period_verified": false,
+      "qid": "Q0000006",
+      "relation_type": "historical_program_selection",
+      "scenario": "idempotent_rerun",
+      "stable_id": "label:project_211:v1",
+      "wikidata": {
+        "asserted": true,
+        "claim_id": "构造：重跑输入",
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "synthetic statement"
+      },
+      "wikipedia": {
+        "extraction_status": "fixture",
+        "language": "zh",
+        "quote": "该校是 211 工程高校。",
+        "revision_id": "SREV-RERUN-001",
+        "status": "positive",
+        "subject": "该校是 211 工程高校。"
+      }
+    },
+    {
+      "case_id": "SYN-NOEVIDENCE-10",
+      "evidence_origin": "synthetic",
+      "evidence_status": "unknown",
+      "expected": "unknown",
+      "fixture": true,
+      "label": "ivy_league",
+      "outcome": "unknown",
+      "period_from": "1954",
+      "period_to": null,
+      "period_verified": false,
+      "qid": "Q0000007",
+      "relation_type": "league_membership",
+      "scenario": "missing_is_unknown_not_negative",
+      "stable_id": "label:ivy_league:v1",
+      "wikidata": {
+        "asserted": false,
+        "claim_id": null,
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "synthetic absence"
+      },
+      "wikipedia": {
+        "extraction_status": "fixture",
+        "language": "en",
+        "quote": "Synthetic Empty University is a university.",
+        "revision_id": "SREV-EMPTY-001",
+        "status": "unknown",
+        "subject": "Synthetic Empty University is a university"
+      }
+    }
+  ],
+  "contract_version": "1.0.0-draft.3-item101",
+  "coverage_gaps": [
+    "Wikipedia quotes for the five real cases are pending 227 extraction; live model returned no text payload",
+    "MIT absence is not exhaustive proof; outcome stays unknown",
+    "Tsinghua Q16955 blocked_429 in the supplied set",
+    "211-only real sample absent; synthetic cases are marked fixture",
+    "validity periods are verified:false (no P580/P582 qualifiers)"
+  ],
+  "dictionary_schema": "1.0.0",
+  "fixture": {
+    "count": 10,
+    "origins": {
+      "synthetic": 10
+    },
+    "outcomes": {
+      "conflict": 1,
+      "supported": 3,
+      "unknown": 6
+    },
+    "statuses": {
+      "dual_source": 3,
+      "review": 1,
+      "unknown": 6
+    }
+  },
+  "real": {
+    "count": 5,
+    "origins": {
+      "rate_limited": 1,
+      "real_wikidata": 3,
+      "real_wikidata_absence": 1
+    },
+    "outcomes": {
+      "supported": 3,
+      "unknown": 2
+    },
+    "statuses": {
+      "single_source": 3,
+      "unknown": 2
+    }
+  },
+  "snapshot_gap": "20261207 scan incomplete; claim ids from live verification, not snapshot-bound",
+  "snapshot_version": "20261207-incomplete",
+  "total": 15
+}

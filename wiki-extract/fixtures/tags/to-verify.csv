@@ -1,0 +1,31 @@
+﻿序号,QID,校名,国家,ivy_league,project_985,project_211,Wikidata状态,Wikipedia状态,场景,缺口
+1,Q16952,北京大学,CN,not_applicable,single_source,single_source,"P1416→Q2502602/Q1970502 已实时核实（claim 074b3965…/E47A301E…）","待 227 抽取中文正文原句+修订号",985/211 双正例,"历史项目年份来自实体描述非限定符；快照 lastrevid 待核"
+2,Q16955,清华大学,CN,blocked_429,unknown,unknown,"HTTP 429 未取得声明；未重试","同受限流",429 退避,"按 Retry-After 退避后补取，不得并发重试"
+3,Q1074103,中国科学技术大学,CN,not_applicable,unknown,unknown,待快照核对,待抽取,985/211 待判,"中科大通常属 985/211，但本轮无证据，不能推断"
+4,Q495015,复旦大学,CN,not_applicable,unknown,unknown,待快照核对,待抽取,985/211 待判,需快照 P1416 声明
+5,Q178972,中山大学,CN,not_applicable,unknown,unknown,待快照核对,待抽取,校区歧义,广州/珠海/深圳三校区共用 QID，主体须归并
+6,Q604470,山东大学,CN,not_applicable,unknown,unknown,待快照核对,待抽取,分校歧义,威海分校是否独立主体待判
+7,Q1432030,吉林大学,CN,not_applicable,unknown,unknown,待快照核对,待抽取,多校区合并,并入院校旧域名归属待判
+8,Q13371,哈佛大学,US,single_source,not_applicable,not_applicable,"P463→Q49113 已实时核实，normal rank，无限定符","待 227 抽取英文正文原句+修订号",常春藤正例," Harvard 有 23 条 P463，仅一条指向 Q49113"
+9,Q49108,麻省理工学院,US,unknown,not_applicable,not_applicable,"17 条可见 P463 未检出 Q49113（非穷尽）","待抽取否定/中性证据",常春藤反例,"缺失只能记 unknown，需快照与正文双确认"
+10,Q41506,斯坦福大学,US,unknown,not_applicable,not_applicable,未核对,未抽取,非藤校待判,无证据不推断
+11,Q161562,加州理工学院,US,unknown,not_applicable,not_applicable,未核对,未抽取,非藤校待判,无证据不推断
+12,Q190080,卡内基梅隆大学,US,unknown,not_applicable,not_applicable,未核对,未抽取,非藤校待判,无证据不推断
+13,Q864855,佐治亚理工学院,US,unknown,not_applicable,not_applicable,未核对,未抽取,非藤校待判,无证据不推断
+14,Q193727,约翰·霍普金斯大学,US,unknown,not_applicable,not_applicable,未核对,未抽取,非藤校待判,无证据不推断
+15,Q168756,加州大学伯克利分校,US,unknown,not_applicable,not_applicable,未核对,未抽取,系统分校,系统级与分校主体须区分
+16,Q174710,加州大学洛杉矶分校,US,unknown,not_applicable,not_applicable,未核对,未抽取,系统分校,系统公告不归分校
+17,Q622664,圣迭戈加利福尼亚大学,US,unknown,not_applicable,not_applicable,未核对,未抽取,系统分校,与相邻研究机构边界待判
+18,Q1061104,加州大学旧金山分校医学院,US,unknown,not_applicable,not_applicable,未核对,未抽取,强分校歧义,UCSF 仅医学/研究生，勿当综合分校
+19,Q49213,得克萨斯大学奥斯汀分校,US,unknown,not_applicable,not_applicable,未核对,未抽取,系统分校,UT System 与 UT Austin 区分
+20,Q739627,宾夕法尼亚州立大学,US,unknown,not_applicable,not_applicable,未核对,未抽取,系统/多校区,University Park 与 branch campus 区分
+21,Q457281,伊利诺伊大学厄巴纳-香槟分校,US,unknown,not_applicable,not_applicable,未核对,未抽取,系统旗舰,UIUC/UIS/UIC 命名混淆
+22,Q955764,伊利诺大学芝加哥分校,US,unknown,not_applicable,not_applicable,未核对,未抽取,分校,UIC vs UIUC 主体确认
+23,Q15142,马萨诸塞州立大学艾莫斯特分校,US,unknown,not_applicable,not_applicable,未核对,未抽取,系统分校,UMass 多分校去重
+24,Q34433,牛津大学,GB,unknown,not_applicable,not_applicable,未核对,未抽取,学院制,学院与大学主体区分
+25,Q35794,剑桥大学,GB,unknown,not_applicable,not_applicable,未核对,未抽取,学院制,学院新闻归属
+26,Q193196,伦敦大学学院,GB,unknown,not_applicable,not_applicable,未核对,未抽取,联邦成员,UCL 与 University of London 区分
+27,Q189022,伦敦帝国学院,GB,unknown,not_applicable,not_applicable,未核对,未抽取,专业院校,医院主体区分
+28,Q174570,伦敦政治经济学院,GB,unknown,not_applicable,not_applicable,未核对,未抽取,联邦成员,联邦公告去重
+29,Q170027,伦敦大学,GB,unknown,not_applicable,not_applicable,未核对,未抽取,联邦系统,联邦与成员校新闻判重
+30,Q160302,爱丁堡大学,GB,unknown,not_applicable,not_applicable,未核对,未抽取,旗舰综合,主校区与生物医学村区分

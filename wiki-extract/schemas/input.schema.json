@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unirank.local/schemas/wikiextract-input-1.0.0-draft.3-item101.json",
+  "title": "UniRank 227 Wikipedia body extraction input (item 101)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "run_id", "created_at", "primary_language_policy", "items"],
+  "properties": {
+    "contract_version": { "const": "1.0.0-draft.3-item101" },
+    "run_id": { "type": "string", "pattern": "^run-[A-Za-z0-9_.-]+$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "wikipedia": { "$ref": "#/$defs/WikipediaConfig" },
+    "primary_language_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "evidence_priority"],
+      "properties": {
+        "version": { "type": "string", "minLength": 1 },
+        "evidence_priority": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["official_language_claim", "operator_override", "zh_sitelink", "fixed_priority"]
+          }
+        },
+        "fixed_priority": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,19}$" }
+        }
+      }
+    },
+    "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Item" } }
+  },
+  "$defs": {
+    "WikipediaConfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "body_format": { "const": "wikitext" },
+        "cache_key": { "type": "array", "const": ["language", "title", "oldid"] },
+        "transport_proxy_source": { "const": "env" },
+        "allowed_host_suffixes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["wikipedia.org", "www.wikidata.org"]
+        },
+        "user_agent": { "type": "string", "minLength": 1 },
+        "rate_limit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min_interval_seconds": { "type": "number", "minimum": 0 },
+            "max_retries": { "type": "integer", "minimum": 0, "maximum": 1 },
+            "single_queue": { "const": true }
+          }
+        }
+      }
+    },
+    "Item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["qid"],
+      "properties": {
+        "qid": { "type": "string", "pattern": "^Q[1-9][0-9]*$" },
+        "expected_name": { "type": "string", "minLength": 1 },
+        "forced_primary_language": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,19}$" },
+        "reason": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

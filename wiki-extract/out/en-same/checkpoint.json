@@ -1,0 +1,19 @@
+{
+  "contract_version": "1.0.0-draft.3-item101",
+  "done": {
+    "Q13371": {
+      "ids": [
+        "evi.cb54e9c7241875f19160c6b2",
+        "idn.daf4e82f3e0c3d6a254fc18d",
+        "nam.1904cf414655f8930cf9bc27",
+        "obs.fb7ba0a3c963b415a9732fe6",
+        "rev.56794c6b84d5b5273984a6a2",
+        "obs.50a5b2619db216d910f12939",
+        "rev.f2265243ca2c98b5a207a5f9"
+      ],
+      "status": "resolved"
+    }
+  },
+  "failed": {},
+  "run_id": "run-fixture-en-same"
+}

@@ -1,0 +1,15 @@
+{
+  "out": "out\\replay",
+  "rows": 47,
+  "errors": 5,
+  "resolved": 7,
+  "isolated": 0,
+  "validation_ok": true,
+  "validation": {
+    "ok": true,
+    "issues": [],
+    "records": 47,
+    "errors": 5
+  },
+  "replay_consistent": true
+}

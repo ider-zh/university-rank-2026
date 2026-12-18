@@ -1,0 +1,47 @@
+{
+  "claims": {
+    "P17": [
+      {
+        "id": "Q172713$cd001",
+        "mainsnak": {
+          "datavalue": {
+            "value": {
+              "id": "Q183"
+            }
+          },
+          "snaktype": "value"
+        }
+      }
+    ],
+    "P37": [
+      {
+        "id": "Q172713$cd002",
+        "mainsnak": {
+          "datavalue": {
+            "value": {
+              "id": "Q188"
+            }
+          },
+          "snaktype": "value"
+        }
+      }
+    ]
+  },
+  "id": "Q172713",
+  "labels": {
+    "de": "Ludwig-Maximilians-Universität München",
+    "en": "Ludwig Maximilian University of Munich"
+  },
+  "lastrevid": 2100000003,
+  "retrieved_at": "2026-12-18T11:00:00Z",
+  "sitelinks": {
+    "dewiki": {
+      "site": "dewiki",
+      "title": "Ludwig-Maximilians-Universität München"
+    },
+    "enwiki": {
+      "site": "enwiki",
+      "title": "Ludwig Maximilian University of Munich"
+    }
+  }
+}

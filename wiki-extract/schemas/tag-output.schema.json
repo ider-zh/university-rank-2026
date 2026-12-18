@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unirank.local/schemas/wikiextract-tag-output-1.0.0-draft.3-item101.json",
+  "title": "Tag evaluation output (item 101 increment)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "dictionary_schema", "snapshot_version", "total", "real", "fixture", "cases", "coverage_gaps"],
+  "properties": {
+    "contract_version": { "const": "1.0.0-draft.3-item101" },
+    "dictionary_schema": { "type": "string" },
+    "snapshot_version": { "type": "string" },
+    "snapshot_gap": { "type": "string" },
+    "total": { "type": "integer", "minimum": 0 },
+    "real": { "$ref": "#/$defs/Stats" },
+    "fixture": { "$ref": "#/$defs/Stats" },
+    "cases": { "type": "array", "items": { "$ref": "#/$defs/Case" } },
+    "coverage_gaps": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "Stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "outcomes", "statuses", "origins"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "outcomes": { "type": "object" },
+        "statuses": { "type": "object" },
+        "origins": { "type": "object" }
+      }
+    },
+    "Case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "qid", "label", "stable_id", "relation_type", "outcome", "evidence_status", "fixture", "evidence_origin", "wikidata", "wikipedia"],
+      "properties": {
+        "case_id": { "type": "string" },
+        "qid": { "type": "string" },
+        "label": { "type": "string" },
+        "stable_id": { "type": "string" },
+        "relation_type": { "type": "string" },
+        "period_from": { "type": ["string", "null"] },
+        "period_to": { "type": ["string", "null"] },
+        "period_verified": { "type": "boolean" },
+        "expected": { "type": "string" },
+        "outcome": { "type": "string", "enum": ["supported", "unknown", "conflict"] },
+        "evidence_status": { "type": "string", "enum": ["single_source", "dual_source", "unknown", "review"] },
+        "fixture": { "type": "boolean" },
+        "evidence_origin": { "type": "string" },
+        "scenario": { "type": "string" },
+        "wikidata": { "type": "object" },
+        "wikipedia": { "type": "object" }
+      }
+    }
+  }
+}

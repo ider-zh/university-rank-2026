@@ -1,0 +1,51 @@
+{
+  "claims": {
+    "P17": [
+      {
+        "id": "Q13371$cd001",
+        "mainsnak": {
+          "datavalue": {
+            "value": {
+              "id": "Q30"
+            }
+          },
+          "snaktype": "value"
+        }
+      }
+    ],
+    "P37": [
+      {
+        "id": "Q13371$cd002",
+        "mainsnak": {
+          "datavalue": {
+            "value": {
+              "id": "Q1860"
+            }
+          },
+          "snaktype": "value"
+        }
+      }
+    ]
+  },
+  "id": "Q13371",
+  "labels": {
+    "en": "Harvard University",
+    "zh": "哈佛大学"
+  },
+  "lastrevid": 2100000001,
+  "retrieved_at": "2026-12-18T11:00:00Z",
+  "sitelinks": {
+    "commonswiki": {
+      "site": "commonswiki",
+      "title": "Category:Harvard University"
+    },
+    "enwiki": {
+      "site": "enwiki",
+      "title": "Harvard University"
+    },
+    "zhwiki": {
+      "site": "zhwiki",
+      "title": "哈佛大学"
+    }
+  }
+}

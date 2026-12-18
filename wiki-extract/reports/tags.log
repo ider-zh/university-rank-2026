@@ -1,0 +1,179 @@
+{
+  "total": 15,
+  "real": {
+    "count": 5,
+    "outcomes": {
+      "supported": 3,
+      "unknown": 2
+    },
+    "statuses": {
+      "single_source": 3,
+      "unknown": 2
+    },
+    "origins": {
+      "real_wikidata": 3,
+      "real_wikidata_absence": 1,
+      "rate_limited": 1
+    }
+  },
+  "fixture": {
+    "count": 10,
+    "outcomes": {
+      "unknown": 6,
+      "supported": 3,
+      "conflict": 1
+    },
+    "statuses": {
+      "unknown": 6,
+      "dual_source": 3,
+      "review": 1
+    },
+    "origins": {
+      "synthetic": 10
+    }
+  },
+  "cases": [
+    {
+      "case_id": "POS-IVY-HARVARD-01",
+      "label": "ivy_league",
+      "expected": "supported",
+      "outcome": "supported",
+      "evidence_status": "single_source",
+      "fixture": false,
+      "evidence_origin": "real_wikidata"
+    },
+    {
+      "case_id": "POS-985-PKU-01",
+      "label": "project_985",
+      "expected": "supported",
+      "outcome": "supported",
+      "evidence_status": "single_source",
+      "fixture": false,
+      "evidence_origin": "real_wikidata"
+    },
+    {
+      "case_id": "POS-211-PKU-02",
+      "label": "project_211",
+      "expected": "supported",
+      "outcome": "supported",
+      "evidence_status": "single_source",
+      "fixture": false,
+      "evidence_origin": "real_wikidata"
+    },
+    {
+      "case_id": "NEG-IVY-MIT-01",
+      "label": "ivy_league",
+      "expected": "not_supported",
+      "outcome": "unknown",
+      "evidence_status": "unknown",
+      "fixture": false,
+      "evidence_origin": "real_wikidata_absence"
+    },
+    {
+      "case_id": "UNK-IVY-TSINGHUA-01",
+      "label": "ivy_league",
+      "expected": "not_supported",
+      "outcome": "unknown",
+      "evidence_status": "unknown",
+      "fixture": false,
+      "evidence_origin": "rate_limited"
+    },
+    {
+      "case_id": "SYN-NEGATION-IVY-01",
+      "label": "ivy_league",
+      "expected": "not_supported",
+      "outcome": "unknown",
+      "evidence_status": "unknown",
+      "fixture": true,
+      "evidence_origin": "synthetic"
+    },
+    {
+      "case_id": "SYN-COMPARISON-IVY-02",
+      "label": "ivy_league",
+      "expected": "not_supported",
+      "outcome": "unknown",
+      "evidence_status": "unknown",
+      "fixture": true,
+      "evidence_origin": "synthetic"
+    },
+    {
+      "case_id": "SYN-MENTION-985-03",
+      "label": "project_985",
+      "expected": "unknown",
+      "outcome": "unknown",
+      "evidence_status": "unknown",
+      "fixture": true,
+      "evidence_origin": "synthetic"
+    },
+    {
+      "case_id": "SYN-BRANCH-IVY-04",
+      "label": "ivy_league",
+      "expected": "not_supported",
+      "outcome": "unknown",
+      "evidence_status": "unknown",
+      "fixture": true,
+      "evidence_origin": "synthetic"
+    },
+    {
+      "case_id": "SYN-ONLY211-05",
+      "label": "project_211",
+      "expected": "supported",
+      "outcome": "supported",
+      "evidence_status": "dual_source",
+      "fixture": true,
+      "evidence_origin": "synthetic"
+    },
+    {
+      "case_id": "SYN-ONLY211-06",
+      "label": "project_985",
+      "expected": "not_supported",
+      "outcome": "unknown",
+      "evidence_status": "unknown",
+      "fixture": true,
+      "evidence_origin": "synthetic"
+    },
+    {
+      "case_id": "SYN-CONFLICT-985-07",
+      "label": "project_985",
+      "expected": "review",
+      "outcome": "conflict",
+      "evidence_status": "review",
+      "fixture": true,
+      "evidence_origin": "synthetic"
+    },
+    {
+      "case_id": "SYN-DUAL-985-08",
+      "label": "project_985",
+      "expected": "supported",
+      "outcome": "supported",
+      "evidence_status": "dual_source",
+      "fixture": true,
+      "evidence_origin": "synthetic"
+    },
+    {
+      "case_id": "SYN-RERUN-09",
+      "label": "project_211",
+      "expected": "supported",
+      "outcome": "supported",
+      "evidence_status": "dual_source",
+      "fixture": true,
+      "evidence_origin": "synthetic"
+    },
+    {
+      "case_id": "SYN-NOEVIDENCE-10",
+      "label": "ivy_league",
+      "expected": "unknown",
+      "outcome": "unknown",
+      "evidence_status": "unknown",
+      "fixture": true,
+      "evidence_origin": "synthetic"
+    }
+  ],
+  "coverage_gaps": [
+    "Wikipedia quotes for the five real cases are pending 227 extraction; live model returned no text payload",
+    "MIT absence is not exhaustive proof; outcome stays unknown",
+    "Tsinghua Q16955 blocked_429 in the supplied set",
+    "211-only real sample absent; synthetic cases are marked fixture",
+    "validity periods are verified:false (no P580/P582 qualifiers)"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "out": "out\\missing",
+  "rows": 0,
+  "errors": 1,
+  "resolved": 1,
+  "isolated": 0,
+  "validation_ok": true,
+  "validation": {
+    "ok": true,
+    "issues": [],
+    "records": 0,
+    "errors": 1
+  }
+}

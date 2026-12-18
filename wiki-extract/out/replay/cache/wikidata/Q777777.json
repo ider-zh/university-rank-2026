@@ -1,0 +1,29 @@
+{
+  "claims": {
+    "P37": [
+      {
+        "id": "Q777777$cd001",
+        "mainsnak": {
+          "datavalue": {
+            "value": {
+              "id": "Q1860"
+            }
+          },
+          "snaktype": "value"
+        }
+      }
+    ]
+  },
+  "id": "Q777777",
+  "labels": {
+    "en": "QID Mismatch University (fixture)"
+  },
+  "lastrevid": 2100000006,
+  "retrieved_at": "2026-12-18T11:00:00Z",
+  "sitelinks": {
+    "enwiki": {
+      "site": "enwiki",
+      "title": "QID Mismatch University (fixture)"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "contract_version": "1.0.0-draft.3-item101",
+  "done": {
+    "Q172713": {
+      "ids": [
+        "evi.f51480ea10f6ef1b68d86e71",
+        "evi.1025b947c266ad1e74486429",
+        "idn.73d492b277373a3965e9c013",
+        "nam.88186e573d5de3492101efc9",
+        "nam.2f0d2a8f6e2d6732cf8f1d3c",
+        "obs.752f16f1a52b3efdddc569ff",
+        "rev.771ee1b1dd26e373d07d8e6c",
+        "obs.37aa82df76e457376c26b47c",
+        "rev.d53a9801246de488ba7f3989",
+        "obs.364a5ddada84125de86e6b5b",
+        "rev.dee7223d0cf57a7153a935fb"
+      ],
+      "status": "resolved"
+    }
+  },
+  "failed": {},
+  "run_id": "run-fixture-other-lang"
+}
