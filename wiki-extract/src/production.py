@@ -21,6 +21,11 @@ Design guarantees
 * **Usage** counts only the model call ids newly produced by ``src.model.select``
   during this school's run (never the whole cache); **output** counts only
   changes accepted against the baseline at merge time.
+* **A version upgrade under the same revisions and primary language only
+  backfills**: the historical validated candidates are re-verified against this
+  run's evidence and retained, the model is asked for the missing field names
+  alone (never called when nothing is missing), and out-of-scope selections are
+  dropped. A revision or primary-language change is a normal full extraction.
 
 No credential, token, environment value or raw roster payload is ever logged.
 """
@@ -55,7 +60,7 @@ from .adapters import (
 )
 from .batch import validate_profiles
 from .consumer import DEFAULT_POLICY, build_input
-from .fields import EXTRACTION_VERSION
+from .fields import EXTRACTION_VERSION, FIELD_BY_KEY, FIELD_KEYS
 from .importer import import_ranking, resolve_ranking_path
 from .locks import BatchLock, LockError
 from .pipeline import VERSION, canonical_bytes, now_iso, run_pipeline, sha256_bytes, write_json
@@ -549,6 +554,79 @@ def _prior_school_dir(ctx: Context, qid: str, current: Path) -> Path | None:
     return best[1] if best else None
 
 
+def _prior_meta(prior: Path) -> dict[str, Any]:
+    try:
+        return json.loads((prior / "run-meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _has_value(value: Any) -> bool:
+    return value not in (None, "", [], {})
+
+
+def _rebind_prior_candidates(qid: str, candidates: list[dict[str, Any]],
+                             blocks: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """Verify a validated prior run's candidates against this run's evidence.
+
+    A prior candidate is kept only when it still has a value, its excerpt is
+    verbatim in the same-language page of this run, and its evidence resolves
+    in this run; evidence ids are rebound to this run (they are stable per
+    qid+language, so a same-revision upgrade stays byte-identical). Anything
+    that cannot be re-verified is dropped and its field becomes missing.
+    """
+    by_language = {block.get("language"): block for block in blocks}
+    current_evidence = {lang: block.get("evidence_id") for lang, block in by_language.items()}
+    resolvable = {eid for eid in current_evidence.values() if eid}
+    kept: list[dict[str, Any]] = []
+    covered: list[str] = []
+    for row in candidates:
+        field = row.get("field")
+        if row.get("qid") != qid or field not in FIELD_BY_KEY or not _has_value(row.get("value")):
+            continue
+        block = by_language.get(row.get("language"))
+        excerpt = row.get("excerpt") or ""
+        if block is None or not excerpt or excerpt not in (block.get("body") or ""):
+            continue
+        evidence_ids = [eid for eid in row.get("evidence_ids") or [] if eid in resolvable]
+        if not evidence_ids:
+            evidence_ids = [current_evidence[lang]
+                            for lang in sorted(row.get("source_languages") or [])
+                            if current_evidence.get(lang)]
+        if not evidence_ids:
+            continue
+        bound = dict(row)
+        bound["evidence_ids"] = evidence_ids
+        bound["revision_id"] = block.get("revision_id")
+        kept.append(bound)
+        covered.append(field)
+    return kept, covered
+
+
+def _profile_supplement(prior: Path | None, disc: dict[str, Any],
+                        blocks: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]] | None:
+    """Plan a same-revision, same-primary-language version upgrade.
+
+    Returns ``(kept_candidates, missing_fields)`` when a historically validated
+    run covers exactly the same qid, languages/revisions and primary language;
+    ``None`` means "extract normally" (first run, revision or primary-language
+    change, or nothing verifiable to keep).
+    """
+    if prior is None:
+        return None
+    meta = _prior_meta(prior)
+    if meta.get("revisions") != disc["revisions"]:
+        return None
+    if meta.get("primary_language") != disc["primary"]:
+        return None
+    kept, covered = _rebind_prior_candidates(
+        meta.get("qid") or "", ProfileStore(prior).load_candidates(), blocks)
+    if not covered:
+        return None
+    seen = set(covered)
+    return kept, [key for key in FIELD_KEYS if key not in seen]
+
+
 def _report_output(ctx: Context, qid: str, school: Path, fp: str) -> None:
     """Report real added/updated items for this school against what is already known.
 
@@ -601,6 +679,7 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
     resolved = False
     profile_counts = {"kept": 0, "added": 0, "replaced": 0}
     profile_ok = False
+    profile_mode = "none"
     tag_count = 0
     candidate_count = 0
     observation_count = 0
@@ -662,8 +741,33 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
 
         if resolved:
             blocks = _blocks(ctx, school, qid)
-            profile = ctx.profile.extract_profile(qid, blocks)
-            profile_counts = ProfileStore(school).merge(qid, profile["candidates"], profile["gaps"])
+            supplement = _profile_supplement(_prior_school_dir(ctx, qid, school), disc, blocks)
+            if supplement is None:
+                # First run, or a revision/primary-language change: full extract.
+                profile = ctx.profile.extract_profile(qid, blocks)
+                profile_counts = ProfileStore(school).merge(qid, profile["candidates"],
+                                                            profile["gaps"])
+                profile_mode = "full"
+            else:
+                # Same revisions and primary language, only the versions moved:
+                # keep the verified old candidates and ask the model for the
+                # missing field names alone. No missing field means no call.
+                kept, missing = supplement
+                store = ProfileStore(school)
+                if kept:
+                    store.merge(qid, kept, [])
+                profile_counts = {"kept": len(kept), "added": 0, "replaced": 0}
+                profile_mode = "reuse" if not missing else "supplement"
+                if missing:
+                    wanted = set(missing)
+                    profile = ctx.profile.extract_profile(qid, blocks, fields=list(missing))
+                    fresh = [row for row in profile.get("candidates", [])
+                             if row.get("field") in wanted]
+                    gaps = [row for row in profile.get("gaps", [])
+                            if row.get("field") in wanted]
+                    merged = store.merge(qid, fresh, gaps)
+                    profile_counts = {"kept": len(kept), "added": merged["added"],
+                                      "replaced": merged["replaced"]}
             profile_ok = validate_profiles(school)["ok"]
             candidate_count = len(ProfileStore(school).load_candidates())
             try:
@@ -683,8 +787,8 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
         if school is not None and meta_path is not None and meta:
             meta.update(status="failed", ended_at=now_iso(),
                         error=f"{type(exc).__name__}: {exc}", validation=validation,
-                        profile=profile_counts, tags=tag_count, resolved=resolved,
-                        pipeline=result)
+                        profile=profile_counts, profile_mode=profile_mode,
+                        tags=tag_count, resolved=resolved, pipeline=result)
             write_json(meta_path, meta)
         # Actual new calls are still counted even when the school failed midway.
         for call in _persisted_calls(ctx, before):
@@ -695,8 +799,8 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
         raise
 
     meta.update(status="complete" if ok else "failed", ended_at=now_iso(),
-                validation=validation, profile=profile_counts, tags=tag_count,
-                resolved=resolved, pipeline=result)
+                validation=validation, profile=profile_counts, profile_mode=profile_mode,
+                tags=tag_count, resolved=resolved, pipeline=result)
     write_json(meta_path, meta)
 
     calls = _persisted_calls(ctx, before)
@@ -723,6 +827,7 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
         ctx.queue.nack(qid, detail, owner=ctx.owner)
     return {"qid": qid, "ok": ok, "fingerprint": fp, "reused": False,
             "records": validation.get("records", 0), "candidates": profile_counts,
+            "profile_mode": profile_mode,
             "tags": tag_count, "observations": observation_count,
             "candidate_rows": candidate_count, "calls": len(calls),
             "errors": validation.get("errors", 0)}

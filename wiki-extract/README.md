@@ -177,6 +177,13 @@ python -m src.production rollback --batch runs/227 --scope queue
   `qid|field`、标签用 `record_id`，与基线及本校上一轮完整运行对比，只有真正新增发 `added`、
   真正变化发 `updated`，未变不发；修订升级只报增量，不会把全部条目当成 `added`。`merge` 只做
   归并，不再重报 `output`。
+- **同修订号版本升级只补缺**：同一 QID、各语言修订与主语言都与本校上一轮已验证完成的运行
+  完全一致时，只把缺失的字段名（`FIELD_KEYS` 减去已有有效候选）送进新的画像抽取请求；模型
+  返回的越界字段直接丢弃。已有且值有效、原句仍逐字存在于本轮同语言正文、证据可解析的旧候选
+  原样保留，证据 ID 重新绑定本轮（同 QID+语言稳定，故内容逐字不变、不会误报 `updated`）；
+  无法复核的候选按其字段记为缺失。无缺项时不调用画像模型；主语言或任一修订变化，以及首次
+  抽取，仍走完整抽取，`fields=None` 的提示词与缓存键不变。事实与标签照常复用缓存。
+  离线回归：`tests/test_profile_supplement.py`。
 - usage 只统计本次运行 `src.model.select` 新产生的 `provenance.call_id` 及其 input+output。
 - systemd 用户单元：`WorkingDirectory=%h/.local/share/unirank/wiki-extract/thousand-a0e30d/current`，
   `python3 -B -m src.production consume --batch ../live --adapter http --facts-extractor opencode
