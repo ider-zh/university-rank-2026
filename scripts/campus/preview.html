@@ -171,17 +171,6 @@
         border-radius: 2px;
         pointer-events: none;
       }
-      .flag {
-        top: auto;
-        bottom: 8px;
-        left: 8px;
-        right: auto;
-        background: #8a3523;
-        font-family: inherit;
-        font-size: 12px;
-        line-height: 1.2;
-        padding: 4px 6px;
-      }
       .expand {
         top: auto;
         bottom: 15px;
@@ -461,11 +450,21 @@
       </div>
       <div class="actions">
         <h2 id="album"></h2>
-        <button id="toggle"></button>
+        <div class="switch">
+          <button id="credits-btn" class="credit"></button>
+          <button id="toggle"></button>
+        </div>
       </div>
       <div id="tiles" class="strip"></div>
-      <footer><span>UniRank</span><button id="licenses" class="credit"></button></footer>
+      <footer><span>UniRank</span></footer>
     </main>
+    <dialog id="credits" aria-labelledby="credits-title">
+      <div class="head">
+        <h2 id="credits-title"></h2>
+        <button class="close"></button>
+      </div>
+      <ol id="credit-list"></ol>
+    </dialog>
     <dialog id="light" aria-labelledby="detail">
       <div class="head">
         <div class="switch">
@@ -476,13 +475,6 @@
       <img id="full" alt="" />
       <p class="bar" id="detail" aria-live="polite"></p>
     </dialog>
-    <dialog id="credits" aria-labelledby="legal">
-      <div class="head">
-        <h2 id="legal"></h2>
-        <button class="close"></button>
-      </div>
-      <ol></ol>
-    </dialog>
     <script>
       const photos = ALBUM_DATA;
       const labels = [
@@ -491,7 +483,6 @@
           '校园相册',
           '全部照片',
           '收起',
-          '图片来源与授权',
           '上一张',
           '下一张',
           '关闭',
@@ -499,19 +490,16 @@
           '技术',
           '构图',
           '多样性',
-          '待评',
-          '小图',
-          '低分',
           '查看大图',
           '评分',
-          '图片经调整',
+          '署名与授权',
+          '作品',
         ],
         [
           'Harvard University',
           'Campus gallery',
           'View all',
           'Collapse',
-          'Image credits and licenses',
           'Previous',
           'Next',
           'Close',
@@ -519,19 +507,16 @@
           'Quality',
           'Composition',
           'Diversity',
-          'Pending',
-          'Small',
-          'Low score',
           'Enlarge',
           'Score',
-          'Adapted image',
+          'Credits and licenses',
+          'Work',
         ],
         [
           'ハーバード大学',
           'キャンパス写真',
           'すべて表示',
           '折りたたむ',
-          '画像の出典とライセンス',
           '前へ',
           '次へ',
           '閉じる',
@@ -539,18 +524,15 @@
           '画質',
           '構図',
           '多様性',
-          '未採点',
-          '小画像',
-          '低得点',
           '拡大',
           'スコア',
-          '画像を加工',
+          'クレジットとライセンス',
+          '作品',
         ],
       ];
       const $ = (q) => document.querySelector(q),
         tiles = $('#tiles'),
-        light = $('#light'),
-        credits = $('#credits');
+        light = $('#light');
       let i = 0,
         lang = 0,
         t,
@@ -563,10 +545,10 @@
         return e;
       }
       function rating(p) {
-        return p.total === null ? t[12] : p.total + ' / 100';
+        return p.total === null ? '' : p.total + ' / 100';
       }
       function alt(p) {
-        return p.caption[lang] + ' · ' + t[16] + ' ' + rating(p);
+        return p.total === null ? p.caption[lang] : p.caption[lang] + ' · ' + t[12] + ' ' + rating(p);
       }
       function show(n) {
         i = (n + photos.length) % photos.length;
@@ -579,10 +561,10 @@
         $('#caption').textContent = p.caption[lang];
         $('#detail').textContent = alt(p);
         $('#score').textContent = rating(p);
-        $('#open').setAttribute('aria-label', t[15] + ' · ' + alt(p));
+        $('#open').setAttribute('aria-label', t[11] + ' · ' + alt(p));
         $('#parts').replaceChildren(
           ...(p.parts || []).map((v, k) => {
-            const e = el('span', t[k + 8]);
+            const e = el('span', t[k + 7]);
             e.append(el('b', v), '/' + [35, 30, 20, 15][k]);
             return e;
           }),
@@ -613,48 +595,69 @@
         $('#title').textContent = t[0];
         $('.eyebrow').textContent = lang === 1 ? 'Cambridge, Massachusetts' : 'Harvard University';
         $('#album').textContent = t[1] + '  /  ' + photos.length;
-        $('#licenses').textContent = $('#legal').textContent = t[4];
         for (const [cls, index, d] of [
-          ['prev', 5, 'M15 5l-7 7 7 7'],
-          ['next', 6, 'M9 5l7 7-7 7'],
-          ['close', 7, 'M6 6l12 12M18 6L6 18'],
+          ['prev', 4, 'M15 5l-7 7 7 7'],
+          ['next', 5, 'M9 5l7 7-7 7'],
+          ['close', 6, 'M6 6l12 12M18 6L6 18'],
         ]) {
           document.querySelectorAll('.' + cls).forEach((b) => {
             b.innerHTML = icon(d);
             b.setAttribute('aria-label', t[index]);
-            b.onclick = () => (index === 7 ? b.closest('dialog').close() : show(i + (index === 5 ? -1 : 1)));
+            b.onclick = () => (index === 6 ? b.closest('dialog').close() : show(i + (index === 4 ? -1 : 1)));
           });
         }
+        $('#credits-btn').textContent = t[13];
+        const creditList = $('#credit-list');
+        creditList.replaceChildren();
+        photos.forEach((p, k) => {
+          const li = el('li');
+          li.append(el('p', p.caption[lang]));
+          for (const c of (p.credits || [])) {
+            const work = el('p');
+            work.append(document.createTextNode(t[14] + ': ' + (c.title || '')));
+            const authorLabel = lang === 1 ? 'Author: ' : lang === 2 ? '著者：' : '作者：';
+            const author = el('p');
+            author.textContent = authorLabel + (c.author || '');
+            const license = el('p');
+            const licenseLabel = lang === 1 ? 'License: ' : lang === 2 ? 'ライセンス：' : '授权：';
+            if (c.licenseUrl) {
+              const link = el('a', c.license || '');
+              link.href = c.licenseUrl;
+              link.target = '_blank';
+              link.rel = 'noreferrer';
+              license.append(el('span', licenseLabel), link);
+            } else {
+              license.textContent = licenseLabel + (c.license || '');
+            }
+            const source = el('p');
+            const sourceLabel = lang === 1 ? 'Original source' : lang === 2 ? '元の情報源' : '原始来源';
+            const src = el('a', sourceLabel);
+            src.href = c.source;
+            src.target = '_blank';
+            src.rel = 'noreferrer';
+            source.append(src);
+            li.append(work, author, license, source);
+          }
+          creditList.append(li);
+        });
         tiles.replaceChildren();
-        $('ol').replaceChildren();
         photos.forEach((p, k) => {
           const b = el('button', '', 'tile'),
             img = document.createElement('img');
           img.src = p.image;
           img.alt = alt(p);
-          const badge = el('span', p.total ?? t[12], 'badge');
-          badge.setAttribute('aria-hidden', 'true');
-          b.append(img, badge);
-          if (p.small || p.low)
-            b.append(el('span', [p.small && t[13], p.low && t[14]].filter(Boolean).join(' · '), 'flag'));
+          if (p.total !== null) {
+            const badge = el('span', rating(p), 'badge');
+            badge.setAttribute('aria-hidden', 'true');
+            b.append(img, badge);
+          } else {
+            b.append(img);
+          }
           b.onclick = () => {
             show(k);
             if (expanded) light.showModal();
           };
           tiles.append(b);
-          const li = el('li', '');
-          for (const c of p.credits) {
-            const a = el('a', c.title),
-              l = el('a', c.license);
-            a.href = c.source;
-            l.href = c.licenseUrl;
-            for (const link of [a, l]) {
-              link.target = '_blank';
-              link.rel = 'noreferrer';
-            }
-            li.append(a, ' · ' + c.author + ' · ', l, ' · ' + t[17], el('br', ''));
-          }
-          $('ol').append(li);
         });
         layout();
       }
@@ -663,13 +666,13 @@
         layout();
       };
       $('#open').onclick = () => light.showModal();
-      $('#licenses').onclick = () => credits.showModal();
+      $('#credits-btn').onclick = () => $('#credits').showModal();
       $('#language').onchange = (e) => {
         lang = e.target.selectedIndex;
         render();
       };
       document.addEventListener('keydown', (e) => {
-        if (credits.open || e.target.tagName === 'SELECT') return;
+        if (e.target.tagName === 'SELECT') return;
         if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
           e.preventDefault();
           show(i + (e.key === 'ArrowLeft' ? -1 : 1));

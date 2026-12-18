@@ -72,3 +72,11 @@ button, summary { cursor: pointer; }
 .alumni-card a { text-decoration: none; }
 .alumni-card a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+dialog.gallery-dialog {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  background: #192c3c;
+}
+dialog.gallery-dialog::backdrop { background: rgb(25 44 60 / 72%); }

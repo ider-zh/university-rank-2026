@@ -7,6 +7,7 @@ import SchoolHeader from '../../../components/SchoolHeader';
 import { introductionFor } from '../../../lib/content';
 import SchoolOverview, { overviewTeaser } from '../../../components/SchoolOverview';
 import SchoolNews from '../../../components/SchoolNews';
+import SchoolGallery from '../../../components/SchoolGallery';
 import UsSupplement from '../../../components/UsSupplement';
 import { overviewFor } from '../../../lib/supplements';
 import { catalogRelease } from '../../../lib/catalog';
@@ -32,6 +33,7 @@ const teaser=overviewTeaser(overview,locale);
   <SchoolOverview value={overview} locale={locale} sourceUrl={overview?.paragraphs[locale]?.length?profile.wikiUrl:catalogDetail.profiles.en.wikiUrl} />
   {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={locale} client:visible />}
   <Infobox profile={catalogDetail.profiles[locale]} locale={locale} snapshot={catalogDetail.sourceSnapshot} />
+  <SchoolGallery id={university.id} locale={locale} release={catalogRelease} client:load />
   <SchoolNews id={university.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} client:load />
   <section class="border-t border-line py-9">
     <div class="mb-7 flex flex-wrap items-center justify-between gap-3">

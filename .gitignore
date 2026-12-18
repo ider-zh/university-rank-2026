@@ -8,4 +8,5 @@ __pycache__/
 .export-staging-*/
 test-results/
 archives/
+public/media/*/campus/
 scripts/content.config.json
