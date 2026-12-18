@@ -1,0 +1,33 @@
+test_cache_hit_skips_inner_fetch (test_adapters.AdapterTests.test_cache_hit_skips_inner_fetch) ... ok
+test_cache_key_binds_oldid (test_adapters.AdapterTests.test_cache_key_binds_oldid) ... ok
+test_no_backoff_when_disabled (test_adapters.AdapterTests.test_no_backoff_when_disabled) ... ok
+test_rate_limit_backoff_is_single_and_bounded (test_adapters.AdapterTests.test_rate_limit_backoff_is_single_and_bounded) ... ok
+test_gate_pins_and_cache_no_metadata_fetch (test_live.Gate.test_gate_pins_and_cache_no_metadata_fetch) ... ok
+test_one_retry_then_defer_queue (test_live.Gate.test_one_retry_then_defer_queue) ... ok
+test_reject_wrong_gate_and_revision (test_live.Gate.test_reject_wrong_gate_and_revision) ... ok
+test_no_inference_from_mentions (test_live.Labels.test_no_inference_from_mentions) ... ok
+test_snapshot_gate_and_claim_subject (test_live.Labels.test_snapshot_gate_and_claim_subject) ... ok
+test_export_requires_same_prompt_session_model_and_answer (test_live.Model.test_export_requires_same_prompt_session_model_and_answer) ... ok
+test_offline_and_numeric_verification (test_live.Model.test_offline_and_numeric_verification) ... ok
+test_checkpoint_resume (test_pipeline.PipelineTests.test_checkpoint_resume) ... /usr/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 429: ''>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_idempotency (test_pipeline.PipelineTests.test_idempotency) ... ok
+test_main_run_contract_and_isolation (test_pipeline.PipelineTests.test_main_run_contract_and_isolation) ... ok
+test_model_pin_rejects_other_model (test_pipeline.PipelineTests.test_model_pin_rejects_other_model) ... ok
+test_offline_replay (test_pipeline.PipelineTests.test_offline_replay) ... ok
+test_scenario_runs (test_pipeline.PipelineTests.test_scenario_runs) ... ok
+test_commons_is_not_a_language (test_pipeline.SitelinkTests.test_commons_is_not_a_language) ... ok
+test_english_same_language_is_deduplicated (test_pipeline.SitelinkTests.test_english_same_language_is_deduplicated) ... ok
+test_forced_language_needs_sitelink (test_pipeline.SitelinkTests.test_forced_language_needs_sitelink) ... ok
+test_no_primary_is_isolated (test_pipeline.SitelinkTests.test_no_primary_is_isolated) ... ok
+test_other_primary_language (test_pipeline.SitelinkTests.test_other_primary_language) ... ok
+test_primary_zh_from_p37 (test_pipeline.SitelinkTests.test_primary_zh_from_p37) ... ok
+test_idempotent_rerun_and_query (test_tags.TagTests.test_idempotent_rerun_and_query) ... ok
+test_report_schema_and_split_stats (test_tags.TagTests.test_report_schema_and_split_stats) ... ok
+test_small_samples_and_rules (test_tags.TagTests.test_small_samples_and_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.738s
+
+OK

@@ -36,6 +36,30 @@ VOCABULARY = {
         "evidence_status": "evidence_state",
         "deprecated": "outcome / evidence_status are no longer produced; read decision / evidence_state instead",
     },
+    "period_forms": {
+        "object": {
+            "key": "period",
+            "fields": ["start", "end", "verified"],
+            "maps_to": ["period_from", "period_to", "period_verified"],
+            "note": "record-level period object used by the integration live tag-records and by this branch's aggregate(); the normalizer expands it to the flat canonical fields",
+        },
+        "flat": {
+            "keys": ["period_from", "period_to", "period_verified"],
+            "note": "case-level flat period fields used by judge()/decide(); already canonical",
+        },
+        "canonical": ["period_from", "period_to", "period_verified"],
+    },
+    "integration_vocabulary": {
+        "branch": "jack/wiki-gate-integration",
+        "commit": "018269352cbc9ce4c0ff6521094d061fcc4ef8cd",
+        "contract_version": "1.0.0-draft.4-item101",
+        "snapshot_version": "20261026",
+        "snapshot_verified": True,
+        "publication_allowed": False,
+        "stats_rename": {"outcomes": "decisions", "statuses": "evidence_states"},
+        "period_form": "object {start, end, verified}",
+        "note": "integration live run writes outcome/evidence_status (see field_rename) and the period object; the normalizer maps both to decision/evidence_state and flat period fields",
+    },
     "axes": {
         "decision": {
             "key": "decision",

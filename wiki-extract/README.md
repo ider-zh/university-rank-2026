@@ -75,6 +75,7 @@ python -m src.cli validate --out out/main
 - **旧名不再产出**：`tag-records.jsonl`、`tag-report.json`、`tag-query.json` 现在只写 `decision` / `evidence_state`，不再写 `outcome` / `evidence_status`；消费方请直接改读新名。
 - **两轴的 `unknown` 语义不同**：`decision=unknown` 是「结论未成立」（绝非已证实不成立）；`evidence_state=unknown` 是「无证据」。二者分属不同键，不得跨轴混用。
 - **与验收集对齐**：`decision` 与 `validation-examples.jsonl` 的 `expected` 对应关系、两轴交叉组合表，机器可读地写在 `tag-report.json` 的 `vocabulary` 段与 `CONTRACT.md` 第 6 节。
+- **接口兼容层**：`src/tag_normalize.py` 读取外部标签记录时同时接受两套词表（本分支 `decision`/`evidence_state` 与联调分支 `outcome`/`evidence_status`）与两种 period 形态（`period` 对象 vs 扁平 `period_from`/`period_to`/`period_verified`），统一输出到本分支规范轴；联调词表见 `VOCABULARY` 的 `period_forms`/`integration_vocabulary` 段。五例 live 记录在 `out/tags/live-cases.jsonl`（`python -m src.cli live-cases --out out/tags/live-cases.jsonl`），与 15 例样例分开统计。
 
 ## 220 适配器与配置
 

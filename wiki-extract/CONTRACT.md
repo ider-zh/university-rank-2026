@@ -80,3 +80,26 @@
 | `conflict` | `review` | Wikidata 声明与 Wikipedia 否定/歧义冲突 |
 
 其余 8 种 `decision × evidence_state` 组合（如 `supported×review`、`conflict×single_source`、`unknown×single_source`）当前判定规则不产生。`unknown` 一词在两轴上各自是合法取值，但语义分属不同键，不得跨轴混用。
+
+### 6.3 联调分支词表与接口兼容层
+
+227 联调分支 `jack/wiki-gate-integration`（提交 `018269352cbc9ce4c0ff6521094d061fcc4ef8cd`，契约 `1.0.0-draft.4-item101`）的标签记录使用旧词表，本分支在 `afd83f7` 已将其改为无歧义新名。读取外部标签记录时，`src/tag_normalize.py` 同时接受两套词表与两种 period 形态，统一输出到本分支规范轴（机器可读映射见 `src/tags.py` 的 `VOCABULARY`，并镜像于 `tag-report.json` 的 `vocabulary` 段与 `schemas/tag-output.schema.json`）：
+
+| 本分支规范名 | 联调旧名 | 取值（不变） | 语义 |
+| --- | --- | --- | --- |
+| `decision` | `outcome` | `supported` / `unknown` / `conflict` | 结论轴 |
+| `evidence_state` | `evidence_status` | `single_source` / `dual_source` / `review` / `unknown` | 证据轴 |
+| 统计键 `decisions` / `evidence_states` | `outcomes` / `statuses` | 同名计数 | report 内 `real`/`fixture` 的分布统计 |
+
+period 两种形态：
+
+| 形态 | 字段 | 出现位置 |
+| --- | --- | --- |
+| `period` 对象 | `{start, end, verified}` | 联调 live `tag-records.jsonl`、本分支 `aggregate()` 的记录级 |
+| 扁平字段 | `period_from` / `period_to` / `period_verified` | `judge()`/`decide()` 的案例级 |
+
+正规化器把 `period` 对象展开为 `period_from`/`period_to`/`period_verified`，两轴字段改写为规范名，其余字段（`qid`、`label`、`stable_id`、`relation_type`、`wikidata_evidence`、`wikipedia_evidence`、`record_id` 等）原样保留。快照字段差异见 6.4。
+
+### 6.4 快照字段与发布口径（20261026）
+
+联调分支 live 记录的 Wikidata 通道来自 229 已审计投影快照 `20261026`（`snapshot_verified=true`），`lastrevid`/`target_lastrevid`/`claim_id`/`property`/`object`/`qualifiers`/`rank` 均已对齐；本分支历史规则集仍用 `20261207-incomplete`（`snapshot_verified=false`）。二者分属不同来源：`20261026` 的 `publication_allowed=false`，仅供内部核验，不进入发布；`20261207` 当时 `scan_complete=false`，未读取其批次。`period_verified=false`（无 P580/P582），`20261026` 与 Wikipedia 修订时间不同，`dual_source` 只表示关系吻合，不证明同一日期状态。
