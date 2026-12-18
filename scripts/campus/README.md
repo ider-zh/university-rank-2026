@@ -34,7 +34,7 @@ python3 vision.py score
 python3 vision.py review 4442c02adaa01d47c0c16436a734d945c083e2c113b6e978934eda49cdc59eb3.jpg
 ```
 
-score 仅补充审核清单中缺失的分项，按图片和提示哈希复用 ratings.jsonl 的成功记录，异常时停止下一次请求。核对输出与画面后按 inputHash 回填 rating，重新生成离线文件。单次审计用 `python3 vision.py 1.19.6:input.jpg direct:input.jpg 1.19.6: direct:`，空文件名专供对照。图像 CLI 会复制为随机目录内的 input.jpg，逐次检查会话模型和附件。直连固定 220 内网地址，拒绝重定向，禁用环境代理。请求只使用现有校园配置，不修改新闻配置，也不读取新闻数据库。
+score 仅补充审核清单中缺失的分项，按图片和提示哈希复用 ratings.jsonl 的成功记录，每批最多 3 张并行，异常时保存本批结果并暂停后续批次。使用文件锁避免重复运行同一目录的评分。227 上所有识图和复核请求均与新闻共用 8 路租约库，路径见 docs/news-api.md。隔离测试可用 UNIRANK_POOL 指向临时 SQLite 文件。核对输出与画面后按 inputHash 回填 rating，重新生成离线文件。单次审计用 `python3 vision.py 1.19.6:input.jpg direct:input.jpg 1.19.6: direct:`，空文件名专供对照。图像 CLI 会复制为随机目录内的 input.jpg，逐次检查会话模型和附件。直连固定 220 内网地址，拒绝重定向，禁用环境代理。请求只使用现有校园配置，不修改新闻配置，也不读取新闻数据库。
 
 ## 回退
 

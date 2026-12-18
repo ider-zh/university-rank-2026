@@ -41,12 +41,12 @@ services:
     profiles: ["translate"]
     environment:
       <<: *env
-      NEWS_DISCOVERY_CONCURRENCY: ${NEWS_DISCOVERY_CONCURRENCY:-3}
-      NEWS_DISCOVERY_INTERVAL_MS: ${NEWS_DISCOVERY_INTERVAL_MS:-2500}
+      NEWS_DISCOVERY_CONCURRENCY: ${NEWS_DISCOVERY_CONCURRENCY:-12}
+      NEWS_DISCOVERY_INTERVAL_MS: ${NEWS_DISCOVERY_INTERVAL_MS:-1000}
     working_dir: /tmp
     command: ["node", "/app/backend/news/translate.mjs"]
     tmpfs:
-      - /tmp:size=512m,mode=1777
+      - /tmp:size=1024m,mode=1777
     volumes:
       - ./translate.mjs:/app/backend/news/translate.mjs:ro
       - ./opencode.mjs:/app/backend/news/opencode.mjs:ro

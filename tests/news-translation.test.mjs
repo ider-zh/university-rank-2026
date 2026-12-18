@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { openStore } from '../backend/news/store.mjs';
 import { modelQueue, discoveryOrder, translateNext } from '../backend/news/translate.mjs';
-import { decodeEvents, model, openCodeJSON } from '../backend/news/opencode.mjs';
+import { claimSlot, decodeEvents, model, openCodeJSON } from '../backend/news/opencode.mjs';
 
 const qid = 'Q49112';
 const item = {
@@ -146,4 +146,41 @@ test('a timed-out batch retries individual headlines after one minute', async t=
     assert.ok(!prompt.includes(item.title)||!prompt.includes('A second article'));
     return {model,value:{zh:'新图书馆开放',ja:'新しい図書館が開館'}};
   },61000),'saved');
+});
+
+test('eight leases include vision and expire independently', t => {
+  const db = new DatabaseSync(':memory:');
+  t.after(() => db.close());
+  const old = claimSlot(db, 'vision', 0);
+  for (let i=0;i<7;i++) assert.ok(claimSlot(db,'title',10));
+  assert.equal(claimSlot(db,'discovery',20),null);
+  assert.ok(claimSlot(db,'discovery',150000));
+  assert.equal(db.prepare('DELETE FROM slots WHERE token=?').run(old).changes,0);
+  assert.equal(claimSlot(db,'title',150001),null);
+});
+
+test('parallel workers skip claimed titles and release on error', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'news-parallel-'));
+  const path = join(dir,'test.sqlite');
+  const store = openStore(path,new Set([qid]));
+  const db = new DatabaseSync(path);
+  t.after(() => {db.close(); store.close(); rmSync(dir,{recursive:true});});
+  store.ingest(qid,[item]);
+  let release;
+  const first = translateNext(db,()=>new Promise(resolve=>{release=resolve;}));
+  assert.equal(await translateNext(db,assert.fail),'idle');
+  release({model:'unapproved', value:{}});
+  await assert.rejects(first,/Unapproved/);
+  assert.equal(await translateNext(db,()=>({model,value:{zh:'\u5927\u5b66',ja:'\u3042'}})),'saved');
+});
+
+test('parallel queue can lend eight slots to either producer', async () => {
+  let active=0, peak=0;
+  const submit=modelQueue(async () => {
+    peak=Math.max(++active,peak);
+    await new Promise(resolve=>setImmediate(resolve));
+    active--;
+  },async()=>{},()=>{},8);
+  await Promise.all(Array.from({length:24},(_,i)=>submit(i<16?'discovery':'title')('test')));
+  assert.equal(peak,8);
 });

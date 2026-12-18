@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+import { join, dirname } from 'node:path';
 import { execFile } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
@@ -55,7 +57,7 @@ async function isolated(prompt) {
     OPENCODE_DISABLE_EXTERNAL_SKILLS: 'true', OPENCODE_DISABLE_SHARE: 'true',
     OPENCODE_DISABLE_FILETIME: 'true', OPENCODE_DISABLE_LSP_DOWNLOAD: 'true',
   };
-  const options = { cwd, env, timeout: 75000, killSignal: 'SIGKILL', maxBuffer: 256 * 1024 };
+  const options = { cwd, env, timeout: 120000, killSignal: 'SIGKILL', maxBuffer: 256 * 1024 };
   try {
     const task = run(binary, ['run', '--pure', '--title', 'news', '--format', 'json',
       '--model', model, '--', prompt], options);
@@ -88,32 +90,51 @@ async function isolated(prompt) {
   }
 }
 
-// Shared by translation and discovery. Never hold a write transaction during network I/O.
-export async function openCodeJSON(prompt) {
+// Same local SQLite file as campus/vision.py. Hold locks only while claiming.
+export function claimSlot(db, kind, now = Date.now()) {
+  db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS slots (token TEXT PRIMARY KEY, kind TEXT, expires INTEGER); BEGIN IMMEDIATE');
+  try {
+    db.prepare('DELETE FROM slots WHERE expires<=?').run(now);
+    const token = randomUUID();
+    const result = db.prepare('INSERT INTO slots SELECT ?,?,? WHERE (SELECT count(*) FROM slots)<8')
+      .run(token,kind,now+150000);
+    db.exec('COMMIT');
+    return result.changes ? token : null;
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
+export async function openCodeJSON(prompt, kind = 'discovery') {
   if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 8000) throw fault('invalid-prompt');
   const db = new DatabaseSync(process.env.NEWS_DB);
+  let pool;
   try {
     db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS news_local_inference (' +
       'id INTEGER PRIMARY KEY, next INTEGER, failures INTEGER);' +
       'INSERT OR IGNORE INTO news_local_inference VALUES(1,0,0)');
-    const now = Date.now();
-    const state = db.prepare('UPDATE news_local_inference SET next=? WHERE id=1 AND next<=? RETURNING *')
-      .get(now + 100000, now);
-    if (!state) {
-      const { next, failures } = db.prepare('SELECT next,failures FROM news_local_inference WHERE id=1').get();
-      const reason = failures ? 'model-backoff' : next-now > 2000 ? 'model-lease' : 'model-spacing';
-      throw Object.assign(fault(reason, 'Cooldown'), { retryAfterMs: Math.max(1, next-now) });
-    }
+    const { next } = db.prepare('SELECT next FROM news_local_inference WHERE id=1').get();
+    if (next > Date.now()) throw Object.assign(fault('model-backoff', 'Cooldown'), {retryAfterMs: next-Date.now()});
+    pool = new DatabaseSync(join(dirname(process.env.NEWS_DB), 'inference.sqlite'));
+    const token = claimSlot(pool,kind);
+    if (!token) throw Object.assign(fault('model-lease', 'Cooldown'), {retryAfterMs: 400});
     try {
       const value = await isolated(prompt);
-      db.prepare('UPDATE news_local_inference SET next=?, failures=0 WHERE id=1').run(Date.now() + 2000);
+      db.prepare('UPDATE news_local_inference SET failures=0 WHERE id=1 AND next<=? AND failures>0').run(Date.now());
       return { model, value };
     } catch (error) {
-      const backoff = Math.min(900000, 15000 * 2 ** Math.min(state.failures, 6));
-      db.prepare('UPDATE news_local_inference SET next=?, failures=failures+1 WHERE id=1').run(Date.now() + backoff);
-      throw Object.assign(fault(error.category || 'cli-local'), { retryAfterMs: backoff });
+      // Only gateway-wide failures pause other jobs. Count a burst once.
+      if (/^gateway-(401|403|429|5..)$|^cli-missing$/.test(error.category)) {
+        const now = Date.now();
+        db.prepare('UPDATE news_local_inference SET next=?+min(900000,15000*(1 << min(failures,6))), failures=failures+1 WHERE id=1 AND next<=?').run(now,now);
+      }
+      throw error;
+    } finally {
+      pool.prepare('DELETE FROM slots WHERE token=?').run(token);
     }
   } finally {
+    pool?.close();
     db.close();
   }
 }

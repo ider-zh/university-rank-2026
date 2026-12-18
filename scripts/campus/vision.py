@@ -1,4 +1,7 @@
-"""Offline OpenCode / private gateway comparison on 227, one local request at a time."""
+"""Offline OpenCode / private gateway comparison on 227, shared local inference slots."""
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager, closing
+from uuid import uuid4
 import base64
 import hashlib
 import json
@@ -85,6 +88,36 @@ def direct(data):
             raise InvalidResult('model_mismatch')
         return choice['message']['content'],obj['model'],None
 
+@contextmanager
+def vision_slot():
+    # Same local file as /data/inference.sqlite in the news translator.
+    pool = Path(os.getenv('UNIRANK_POOL', Path.home() / 'project/unirank-news/backend/news/data/inference.sqlite'))
+    token = uuid4().hex
+    deadline = time.monotonic() + 300
+    with closing(sqlite3.connect(pool, timeout=5)) as db:
+        db.execute('CREATE TABLE IF NOT EXISTS slots (token TEXT PRIMARY KEY, kind TEXT, expires INTEGER)')
+        while True:
+            with db:
+                db.execute('BEGIN IMMEDIATE')
+                now = time.time_ns() // 1000000
+                db.execute('DELETE FROM slots WHERE expires<=?', (now,))
+                # A short waiting reservation gets priority over subsequent news
+                # jobs when all eight slots are occupied.
+                db.execute("INSERT OR REPLACE INTO slots VALUES(?, 'waiting', ?)", (token, now+5000))
+                active, images = db.execute("SELECT count(*),sum(kind='vision') FROM slots WHERE kind!='waiting'").fetchone()
+                if active < 8 and (images or 0) < 3:
+                    db.execute("UPDATE slots SET kind='vision', expires=? WHERE token=?", (now+300000,token))
+                    break
+            if time.monotonic() >= deadline:
+                raise InvalidResult('pool_timeout')
+            time.sleep(0.25)
+        try:
+            yield
+        finally:
+            with db:
+                db.execute('DELETE FROM slots WHERE token=?', (token,))
+
+
 def call(route, path=None, text=prompt):
     data = path.read_bytes() if path else None
     if path and (not data.startswith(b'\xff\xd8\xff') or not data.endswith(b'\xff\xd9')):
@@ -93,7 +126,8 @@ def call(route, path=None, text=prompt):
                 promptHash=hashlib.sha256(text.encode()).hexdigest(),started=time.strftime('%FT%T%z'))
     start=time.monotonic()
     try:
-        raw,ident,parts = direct(data) if route=='direct' else run_cli(text,data,route)
+        with vision_slot():
+            raw,ident,parts = direct(data) if route=='direct' else run_cli(text,data,route)
         record.update(model=ident,files=parts)
         value=json.loads(raw.strip().removeprefix('```json').removeprefix('```').removesuffix('```'))
         if text.startswith(discovery):
@@ -122,11 +156,19 @@ def call(route, path=None, text=prompt):
     return record
 
 def score_catalog():
+    import fcntl
+    with open('.score.lock', 'a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        score_locked()
+
+
+def score_locked():
     # Only reviewed, hash-pinned inputs. Reuse successes across retries and duplicates.
     cache = Path('ratings.jsonl')
     items=json.loads(Path('harvard.json').read_text())
     known={r['sha256'] for r in map(json.loads,cache.read_text().splitlines()) if r.get('result')
            and r.get('route')=='direct' and r.get('promptHash')==hashlib.sha256(prompt.encode()).hexdigest()} if cache.exists() else set()
+    jobs = []
     for item in items:
         digest=item['inputHash']
         if not item.get('reviewed') or digest in known or item.get('rating'):
@@ -136,13 +178,18 @@ def score_catalog():
         path=Path(digest+'.jpg')
         if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
             raise InvalidResult('input_mismatch')
-        result=call('direct',path)
-        with cache.open('a') as output:
-            output.write(json.dumps(result)+'\n')
-        if 'error' in result:
-            break
         known.add(digest)
-        time.sleep(3)
+        jobs.append(path)
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        for offset in range(0, len(jobs), 3):
+            batch = jobs[offset:offset+3]
+            results = list(workers.map(lambda path: call('direct', path), batch))
+            with cache.open('a') as output:
+                for result in results:
+                    output.write(json.dumps(result)+'\n')
+            if any('error' in result for result in results):
+                break
+
 
 if __name__=='__main__':
     os.umask(0o077)
@@ -155,7 +202,8 @@ if __name__=='__main__':
         links=json.loads(Path('links.json').read_text())
         call('1.19.6',text=discovery+json.dumps(dict(enumerate(links))))
     else:
-        for arg in sys.argv[1:]:
+        def evaluate(arg):
             route,filename=arg.split(':')
-            call(route,Path(filename) if filename else None)
-            time.sleep(3)
+            return call(route,Path(filename) if filename else None)
+        with ThreadPoolExecutor(max_workers=3) as workers:
+            list(workers.map(evaluate, dict.fromkeys(sys.argv[1:])))
