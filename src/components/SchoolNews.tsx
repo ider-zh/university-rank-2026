@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Locale } from '../lib/catalog-types';
 
+type NewsLocale = Locale | 'ja';
 type NewsItem = {
   title: string;
   url: string;
@@ -8,6 +9,10 @@ type NewsItem = {
   source: string;
   language: string;
   sourceType: 'official' | 'media';
+  translations?: Partial<Record<NewsLocale, {
+    title: string; language: string; source: 'machine'; model: string; translatedAt: string;
+  }>>;
+  image?: { path: string; source: string; credit: string; license: string };
 };
 
 function utcTime(value: unknown): value is string {
@@ -57,48 +62,99 @@ export async function loadNews(id: string, apiBase: string, signal: AbortSignal)
   }
 }
 
-export function NewsList({ items, locale }: { items: NewsItem[]; locale: Locale }) {
+const labels = {
+  zh: { heading: '最新新闻', official: '校方', media: '媒体', machine: '机器翻译', open: '在新标签页打开原文' },
+  en: { heading: 'Latest news', official: 'Official', media: 'Media', machine: 'Machine translated', open: 'Open original in a new tab' },
+  ja: { heading: '最新ニュース', official: '大学公式', media: 'メディア', machine: '機械翻訳', open: '原文を新しいタブで開く' },
+};
+
+function licensed(item: NewsItem) {
+  const image = item.image;
+  return image?.license === 'Public domain'
+    && typeof image.credit === 'string' && image.credit.trim()
+    && /^\/news\/[a-z0-9_-]+\.(png|jpe?g|webp)$/.test(image.path)
+    && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s]+$/.test(image.source);
+}
+
+export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLocale }) {
   const section = useRef<HTMLElement>(null);
+  const candidate = items.find(licensed);
+  const [loaded, setLoaded] = useState('');
+  const path = candidate?.image?.path;
   useEffect(() => {
-    // The browser's initial fragment lookup runs before the API response.
+    if (!path) return;
+    const preview = new Image();
+    preview.onload = () => { if (preview.naturalWidth > 0) setLoaded(path); };
+    preview.src = path;
+    return () => { preview.onload = null; };
+  }, [path]);
+  useEffect(() => {
+    if (!items.length) return;
     if (location.hash === '#news') section.current?.scrollIntoView({ behavior: 'instant' });
+    const link = document.querySelector<HTMLAnchorElement>('[data-locale-switch]');
+    const sync = () => { if (link) link.hash = location.hash === '#news' ? 'news' : ''; };
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
   }, [items]);
   if (!items.length) return null;
-  const zh = locale === 'zh';
-  const heading = zh ? '最新新闻' : 'Latest news';
+  const lead = path && loaded === path ? candidate : undefined;
+  const copy = labels[locale];
   const dates = new Intl.DateTimeFormat(locale, {
     timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric',
   });
   const languages = new Intl.DisplayNames([locale], { type: 'language' });
-  const types = zh ? { official: '校方', media: '媒体' } : { official: 'Official', media: 'Media' };
+
+  function story(item: NewsItem, featured = false) {
+    const entry = item.translations?.[locale];
+    const translated = entry?.source === 'machine' && typeof entry.title === 'string'
+      && entry.title.trim() && entry.language === (locale === 'zh' ? 'zh-Hans' : locale);
+    return (
+      <a href={item.url} target="_blank" rel="noopener noreferrer" hrefLang={item.language}
+        className="group block min-w-0 wrap-anywhere">
+        {featured && <img src={path} alt="" onError={() => setLoaded('')}
+          className="mb-4 aspect-[2/1] w-full bg-black object-contain" />}
+        <span lang={translated ? entry.language : item.language} dir="auto"
+          className={'display block font-semibold leading-snug underline-offset-4 group-hover:text-accent group-hover:underline ' +
+            (featured ? 'text-xl md:text-2xl' : 'text-lg')}>
+          {translated ? entry.title : item.title} <span aria-hidden="true" className="text-sm text-accent">↗</span>
+        </span>
+        <span className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs leading-5 text-muted">
+          <time dateTime={item.publishedAt} className="tabular-nums">{dates.format(new Date(item.publishedAt))}</time>
+          <span className="font-semibold text-accent">{copy[item.sourceType]}</span>
+          <bdi>{item.source}</bdi>
+          <span>{languages.of(new Intl.Locale(item.language).baseName) || item.language}</span>
+          {translated && <span>{copy.machine}</span>}
+        </span>
+        <span className="sr-only">{copy.open}</span>
+      </a>
+    );
+  }
+
+  const rest = items.filter(item => item !== lead);
   return (
-    <section id="news" ref={section} className="border-t border-line py-9" aria-label={heading}>
-      <h2 className="mb-3 text-lg font-semibold">{heading}</h2>
-      <ul className="divide-y divide-line">
-        {items.map(item => (
-          <li key={item.url}>
-            <a href={item.url} target="_blank" rel="noopener noreferrer" hrefLang={item.language}
-              className="group grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 py-4 sm:grid-cols-[8rem_1fr_auto] sm:gap-x-6">
-              <time dateTime={item.publishedAt} className="text-xs leading-6 text-muted tabular-nums">
-                {dates.format(new Date(item.publishedAt))}
-              </time>
-              <span className="col-start-1 min-w-0 wrap-anywhere sm:col-start-2">
-                <span lang={item.language} dir="auto"
-                  className="display block text-lg leading-snug font-semibold underline-offset-4 group-hover:text-accent group-hover:underline">
-                  {item.title}
-                </span>
-                <span className="mt-1 flex flex-wrap items-baseline gap-x-3 text-xs leading-6 text-muted">
-                  <span className="font-semibold text-accent">{types[item.sourceType]}</span>
-                  <bdi>{item.source}</bdi>
-                  <span>{languages.of(new Intl.Locale(item.language).baseName) || item.language}</span>
-                </span>
-              </span>
-              <span aria-hidden="true" className="col-start-2 row-start-1 text-lg text-accent sm:col-start-3">↗</span>
-              <span className="sr-only">{zh ? '在新标签页打开原文' : 'Open original in a new tab'}</span>
+    <section id="news" ref={section} className="border-t border-line py-9" aria-label={copy.heading}
+      data-layout={lead ? 'feature' : 'digest'}>
+      <h2 className="mb-5 border-b-2 border-ink pb-4 text-lg font-semibold">{copy.heading}</h2>
+      <div className={lead && rest.length ? 'grid gap-6 md:grid-cols-2 md:gap-10' : ''}>
+        {lead?.image && <figure className="min-w-0 max-w-2xl">
+          {story(lead, true)}
+          <figcaption className="mt-2 text-[11px] leading-5 text-muted">
+            <a href={lead.image.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              {lead.image.credit} · {lead.image.license}
             </a>
-          </li>
-        ))}
-      </ul>
+          </figcaption>
+        </figure>}
+        {!!rest.length && <ul className={lead ? 'divide-y divide-line' :
+          'grid gap-x-10 ' + (rest.length > 1 ? 'md:grid-cols-2' : '')}>
+          {rest.map((item, index) => (
+            <li key={item.url} className={'min-w-0 pb-4 ' + (index ? 'border-line border-t pt-4 ' : '') +
+              (!lead && index === 1 ? 'md:border-0 md:pt-0' : '')}>
+              {story(item)}
+            </li>
+          ))}
+        </ul>}
+      </div>
     </section>
   );
 }

@@ -29,10 +29,10 @@ const teaser=overviewTeaser(overview,locale);
     country={countryName(university.countryCode, locale) || ''} locale={locale}
     description={teaser.text||profile.description} descriptionLanguage={teaser.text?teaser.language:profile.descriptionLanguage}
     website={profile.website} wikiUrl={profile.wikiUrl} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined} client:load />
-  <SchoolNews id={university.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} client:load />
   <SchoolOverview value={overview} locale={locale} sourceUrl={overview?.paragraphs[locale]?.length?profile.wikiUrl:catalogDetail.profiles.en.wikiUrl} />
   {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={locale} client:visible />}
   <Infobox profile={catalogDetail.profiles[locale]} locale={locale} snapshot={catalogDetail.sourceSnapshot} />
+  <SchoolNews id={university.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} client:load />
   <section class="border-t border-line py-9">
     <div class="mb-7 flex flex-wrap items-center justify-between gap-3">
       <h2 class="text-lg font-semibold">{zh ? '五维表现' : 'Academic profile'}</h2>
