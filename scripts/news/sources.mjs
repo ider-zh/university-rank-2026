@@ -56,6 +56,24 @@ export const sources = new Map([
   ['Q168756', feed('Berkeley News', 'https://news.berkeley.edu/feed/', dated)],
   ['Q391028', feed('UBC News', 'https://news.ubc.ca/feed/', /^\/\d{4}\/\d\d\/[\w-]+\/$/)],
   ['Q230492', feed('University of Michigan News', 'https://news.umich.edu/feed/', slug)],
+  ['Q49213', feed('UT News', 'https://news.utexas.edu/feed/', dated)],
+  ['Q457281', feed('Illinois News Bureau', 'https://news.illinois.edu/feed/', slug)],
+  ['Q174710', feed('UCLA Newsroom', 'https://newsroom.ucla.edu/rss.xml', /^\/(?:releases|stories)\/[\w-]+$/)],
+  ['Q21578', feed('Princeton University News', 'https://www.princeton.edu/feed', /^\/news\/\d{4}\/\d\d\/\d\d\/[\w-]+$/)],
+  ['Q161562', feed('Caltech News', 'https://www.caltech.edu/about/news/rss', /^\/about\/news\/[\w-]+$/)],
+  ['Q29052', feed('Vanderbilt University News', 'https://news.vanderbilt.edu/feed/', dated)],
+  ['Q632891', feed('McMaster News', 'https://news.mcmaster.ca/feed/', slug)],
+  ['Q230899', feed('University of Manchester', 'https://www.manchester.ac.uk/about/news/feed/', /^\/about\/news\/[\w-]+\/$/)],
+  ['Q149990', feed('Rochester News Center', 'https://www.rochester.edu/newscenter/feed/', /^\/newscenter\/[\w-]+-\d+\/$/)],
+  ['Q1057199', feed('北海道大学', 'https://www.hokudai.ac.jp/atom.xml', /^\/pr\/[\w-]+\/[\w-]+\.html$/, 'ja')],
+  ['Q180865', {
+    name: 'University of Toronto', list: 'https://www.utoronto.ca/news',
+    path: /^\/news\/[\w-]+$/, rows: 'a.news-grid-item', title: '.headline',
+    date(row) {
+      const [month, day, year] = text(one(row, '.date')).trim().split(/,?\s+/);
+      return calendar(day, month.slice(0, 3), year);
+    },
+  }],
   ['Q838330', feed('UW–Madison News', 'https://news.wisc.edu/feed/', slug)],
   ['Q219563', feed('UW News', 'https://www.washington.edu/news/feed/', /^\/news\/\d{4}\/\d\d\/\d\d\/[\w-]+\/$/)],
   ['Q835960', feed('Jornal da USP', 'https://jornal.usp.br/feed/', /^\/(?:[\w-]+\/){1,3}[\w-]+\/$/, 'pt-BR')],
@@ -99,8 +117,31 @@ export const secondary = new Map([
 ]);
 
 export const futurity = {
-  name: 'Futurity', list: 'https://www.futurity.org/', path: /^\/[a-z0-9-]+-\d+\/$/,
+  name: 'Futurity', media: true, list: 'https://www.futurity.org/', path: /^\/[a-z0-9-]+-\d+\/$/,
 };
+
+export const eureka = {
+  name: 'EurekAlert!', media: true, list: 'https://www.eurekalert.org/news-releases/browse',
+  path: /^\/news-releases\/\d+$/,
+};
+
+export function releases(html, school) {
+  return all(parse(html), 'article.post').filter(card => school.matches(text(one(card, '.author'))))
+    .map(card => one(card, 'a')?.attributes.href);
+}
+
+export function readRelease(html, url, school) {
+  const doc = parse(html);
+  if (!school.matches(text(one(doc, '.meta_institute')))) return;
+  const contact = all(doc, '.contact-info a').some(a => {
+    const host = /^mailto:[^@\s?]+@([a-z0-9.-]+)$/i.exec(a.attributes.href)?.[1]?.toLowerCase();
+    if (!host) return false;
+    // Lund's English site is lunduniversity.lu.se. The university contact uses med.lu.se.
+    return school.owns('https://' + host) || (school.host === 'lunduniversity.lu.se' && host.endsWith('.lu.se'));
+  });
+  const date = text(one(doc, '.release_date time')).trim().split('-');
+  if (contact && date.length === 3) return { url, title: text(one(doc, 'h1.page_title')), date: calendar(...date) };
+}
 
 const pad = value => String(value).padStart(2, '0');
 export function text(node) {

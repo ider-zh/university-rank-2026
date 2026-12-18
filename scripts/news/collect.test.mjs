@@ -146,7 +146,7 @@ test('even a configured school reaches media after official failures, and declin
       if (!url.startsWith(futurity.list)) throw new Error('blocked');
       return url === article ? story(label, host, date) : searchCard('Harvard University');
     } });
-    assert.equal(calls.length, 4);
+    assert.equal(calls.length, count ? 4 : 5);
     assert.equal(items.length, count);
   }
 });
@@ -157,5 +157,5 @@ test('unknown IDs never trigger requests and total failure returns no replacemen
   assert.deepEqual(await collectNews('../Q49108', { load }), []);
   assert.equal(count, 0);
   assert.deepEqual(await collectNews('Q13371', { load }), []);
-  assert.equal(count, 3);
+  assert.equal(count, 4);
 });

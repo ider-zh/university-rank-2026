@@ -1,0 +1,168 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { discoverBatch, allowedModel, needsDiscovery, inspectCandidates } from './discover.mjs';
+import { collectNews, identity } from './collect.mjs';
+import { openState } from './state.mjs';
+import { publicIP, safeURL } from './network.mjs';
+import { verifiedItems } from './verified.mjs';
+import { inventory, report } from './coverage.mjs';
+import { readRelease, releases } from './sources.mjs';
+
+const qid = 'Q49112';
+const now = Date.parse('2026-12-18T01:00:00Z');
+const day = 86400_000;
+const home = 'https://yale.edu/';
+const list = home + 'news/';
+const feed = list + 'feed/';
+const map = home + 'news-sitemap.xml';
+const urls = [list + 'first-paper', list + 'second-paper'];
+const titles = ['Research on fish', 'Research on plants'];
+const published = '2026-12-15T12:00:00Z';
+const model = 'newapi/qwen4-35b-a3b';
+const picks = [{ id: 1, kind: 'feed' }];
+
+function fixture() {
+  const pages = new Map([
+    [home, '<link type="application/rss+xml" href="/news/feed/" />'
+      + '<a href="/news/">大学新闻</a><a href="//yale.edu.evil.org/news/">News</a>'
+      + '<a href="/news/?token=secret">News</a><script>untrusted body</script>'],
+    [home + 'robots.txt', 'Sitemap: ' + map],
+    [feed, '<rss><channel>' + urls.map((url, i) => '<item><title>' + titles[i] + '</title><link>' + url
+      + '</link><pubDate>' + published + '</pubDate></item>').join('') + '</channel></rss>'],
+    [list, urls.map(url => '<a href="' + url + '">Link</a>').join('')],
+    [map, '<urlset>' + urls.map(url => '<url><loc>' + url + '</loc><lastmod>2026-12-18</lastmod></url>').join('') + '</urlset>'],
+    ...urls.map((url, i) => [url, '<html lang="en"><link rel="canonical" href="' + url + '">'
+      + '<meta property="article:published_time" content="' + published + '">'
+      + '<meta property="og:title" content="' + titles[i] + '"><h1>' + titles[i] + '</h1></html>']),
+  ]);
+  return { pages, load: async url => {
+    if (!pages.has(url)) throw Error('Unexpected request');
+    return pages.get(url);
+  } };
+}
+
+test('local Qwen discovery persists evidence and collectNews revalidates after restart without a model', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'news-test-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const dbPath = join(dir, 'test.sqlite');
+  const { load, pages } = fixture();
+  let calls = 0;
+  const openCodeJSON = async prompt => {
+    calls++;
+    assert.doesNotMatch(prompt, /secret|evil|untrusted body|https:/);
+    assert.match(prompt, /大学新闻/);
+    return { model, value: { picks } };
+  };
+  const result = await discoverBatch([qid, qid, 'Q999999999999', 'Q41506'], { dbPath, load, now, openCodeJSON });
+  assert.equal(result[0].status, 'active');
+  assert.equal(calls, 1);
+  const state = openState(dbPath);
+  const data = state.read(qid);
+  assert.equal(data.active.evidence.length, 2);
+  assert.equal(data.active.model, model);
+  assert.equal(data.lastSuccess, now);
+  assert.equal(data.candidates.length, 3);
+  state.close();
+  const items = await collectNews(qid, { dbPath, load, now, media: false });
+  assert.deepEqual(items.map(i => i.title), titles);
+  pages.delete(urls[1]);
+  assert.equal((await collectNews(qid, { dbPath, load, now, media: false })).length, 1);
+  assert.equal(calls, 1);
+});
+
+test('sitemap and list require canonical and dated recent articles, ignoring modification time', async () => {
+  const { load, pages } = fixture();
+  for (const source of [{ kind: 'sitemap', url: map }, { kind: 'list', url: list }]) {
+    assert.equal((await verifiedItems(source, identity(qid), load, now)).length, 2);
+  }
+  pages.set(urls[0], pages.get(urls[0]).replace(published, '2024-12-12'));
+  pages.set(urls[1], pages.get(urls[1]).replace(urls[1], 'https://other.edu/news/second-paper'));
+  assert.deepEqual(await verifiedItems({ kind: 'sitemap', url: map }, identity(qid), load, now), []);
+});
+
+test('reject other models, URLs, extra keys, kind changes and invented candidate numbers', async () => {
+  assert.equal(allowedModel, model);
+  for (const reply of [
+    { model: 'other/model', value: { picks } }, { model, value: { picks: [{ id: 1, kind: 'list' }] } },
+    { model, value: { picks: [{ ...picks[0], url: feed }] } }, { model, value: { picks: [{ id: 7, kind: 'feed' }] } },
+    { model, value: { picks: [...picks, ...picks] } }, { model, value: 'bad json' },
+  ]) {
+    const state = openState(':memory:');
+    const [result] = await discoverBatch([qid], { state, now, ...fixture(), openCodeJSON: async () => reply });
+    assert.equal(result.status, 'deferred');
+    assert.equal(state.read(qid).active, undefined);
+    assert.ok(result.nextRetry > now);
+    state.close();
+  }
+});
+
+test('rate limit stops a batch, persists cooldown, and keeps the previous source', async () => {
+  const state = openState(':memory:');
+  const active = { kind: 'list', url: list, model };
+  state.update(qid, () => ({ active, sourceFailures: 3 }));
+  const options = { state, now, ...fixture(), openCodeJSON: async () => {
+    throw Object.assign(Error('quota'), { status: 429, retryAfterMs: day });
+  } };
+  const results = await discoverBatch([qid, 'Q218506'], options);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].nextRetry, now + day);
+  assert.equal(state.read(qid).failures, 1);
+  assert.deepEqual(state.read(qid).active, active);
+  assert.deepEqual(await discoverBatch([qid], options), []);
+  assert.equal((await collectNews(qid, options)).length, 2);
+  state.close();
+});
+
+test('one sample quarantines and stale or failing sources become eligible', async () => {
+  const state = openState(':memory:');
+  const { load, pages } = fixture();
+  pages.delete(urls[1]);
+  const [result] = await discoverBatch([qid], { state, now, load, model, rank: async () => JSON.stringify({ picks }) });
+  assert.equal(result.status, 'quarantined');
+  assert.equal(state.read(qid).active, undefined);
+  assert.equal(needsDiscovery('Q41506', {}, now), false);
+  assert.ok(needsDiscovery('Q41506', { latestPublished: now - 15 * day }, now));
+  assert.ok(needsDiscovery('Q41506', { emptySince: now - 8 * day }, now));
+  assert.ok(needsDiscovery('Q41506', { sourceFailures: 3 }, now));
+  state.close();
+});
+
+test('reject private IPs, suspicious paths and redirects before following them', async () => {
+  for (const address of ['127.0.0.1', '10.0.0.1', '169.254.169.254', '172.20.1.1', '192.168.0.1', '::1', '::ffff:127.0.0.1']) {
+    assert.equal(publicIP(address), false);
+  }
+  for (const url of ['https://127.1/news', 'https://[::1]/news', 'http://yale.edu', 'https://x@yale.edu',
+    'https://yale.edu/news%2fsecret', 'https://yale.edu:8443/news']) assert.equal(safeURL(url), undefined);
+  let calls = 0;
+  await assert.rejects(inspectCandidates(qid, async () => {
+    calls++;
+    throw Object.assign(Error('redirect'), { status: 301, location: 'https://evil.org/' });
+  }));
+  assert.equal(calls, 1);
+});
+
+test('EurekAlert cards require both exact institute and school contact domain', () => {
+  const school = identity(qid);
+  const card = '<article class="post"><a href="/news-releases/123"><span class="author">Yale University</span></a></article>';
+  const article = '<h1 class="page_title">Research</h1><p class="meta_institute">Yale University</p>'
+    + '<div class="release_date"><time>15-Dec-2026</time></div><div class="contact-info"><a href="mailto:press@yale.edu">Email</a></div>';
+  assert.deepEqual(releases(card, school), ['/news-releases/123']);
+  assert.equal(readRelease(article, 'url', school).date, '2026-12-15');
+  assert.equal(readRelease(article.replace('yale.edu', 'yale.edu.evil.org'), 'url', school), undefined);
+  assert.equal(readRelease(article.replace('Yale University', 'Yale'), 'url', school), undefined);
+});
+
+test('all catalog rows including unchecked and unavailable schools stay in the denominator', () => {
+  const summary = report(inventory());
+  assert.equal(summary.total, 1000);
+  assert.equal(summary.unchecked, 1000);
+  assert.equal(summary.coverage, '0/1000');
+  assert.equal(Object.values(summary.byStatus).reduce((a, b) => a + b), 1000);
+  for (const row of summary.rows) {
+    for (const config of row.configs) assert.ok(identity(row.id)?.owns(config.url), row.id);
+  }
+});
+
