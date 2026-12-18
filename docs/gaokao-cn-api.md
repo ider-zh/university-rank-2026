@@ -39,6 +39,7 @@ https://api.zjzw.cn/web/api/?page=1&school_id=140&size=20&uri=apidata%2Fapi%2Fgk
 - 但“无排序一定稳定”不成立：2026 院校 50、51、53、54、55、58 实测跨页重复；51 `numFound=311` 只有 304 唯一，按 `id` 236、默认排序 310 也不齐。这类分区只能标 `unstable`，不能宣称完整；可在 `--resume` 上加 `--repair-unstable` 按 31 个 `local_province_id` 重取并严格对总。
 - 专业默认排序 `zslx_rank,min desc,desc` 在 140/2026 为 179 行但只有 140 唯一，39 条重复；`min_id` 169 唯一、`id` 115、`year_min` 175，均不适合全量。
 - 逐页必须满足：`numFound` 全分区恒定、页号连续、累计 `items` 等于 `numFound`、并集唯一键等于 `numFound`；否则 `partition.json` 记 `unstable`/`partial`，不得写最终聚合成功。
+- 严格区分两个省字段：`province_id` 是**学校所在地**，按源值允许内地 31 省码，以及香港 `81`、澳门 `82`（仅当 `school_province` 分别为“香港/香港特别行政区”“澳门/澳门特别行政区”时接受）；`admission_province_id` 是**招生省**，仍只允许原 31 省。`81/82` 不加入 `PROVINCES`，不参与 `--repair-unstable` 的 31 省修复，也不能作招生省。专业记录的学校所在地仍必须为空。
 - `code=1090` 表示单页响应超过 30000 字符（个别长专业名）。仅此错误可按 `size=10`、再 `size=5` 重组同一个逻辑 20 行页；每个小页独立缓存，校验 `numFound` 一致；补不齐标缺，不混用旧缓存。
 - `1064/1070`、HTTP 401/403/404/451：立即停止，不绕过。
 - 2020 在 140 校实测两类均 `numFound=0`，分区 `empty`；不是分页漏抓。
@@ -151,7 +152,9 @@ python scripts\gaokao_cn_full.py `
 - 省与省的 `numFound` 可以不同（含空省 0）；校验只在省内比较，省间只比较合计，不能把不同省的 `numFound` 当成全国分页变化。
 - 首次运行中新发现 `unstable` 且启用 `--repair-unstable` 时立即修复，不必等下一轮 `--resume`；修复成功才计入完成。
 - 原全国页、原缓存、原 `partition.json` 不覆盖；`repair/province-<pid>/` 与 `repair/rows.jsonl` 单独保存。
-- 1090 小页使用实际 `page_size` 推进；修复缓存带 `.prov<pid>` 后缀，不与全国缓存混用。
+- 分省重取仍有重复时，只有在全国原始页和该省页都完页、`numFound` 各自稳定、同键原值一致，且按 `row_key` 合并唯一数严格等于该省 `numFound` 时，才写 `repair/province-<pid>/secondary/rows.jsonl` + 逐行 `evidence.jsonl`（来源页/行号/文件 sha256/原值 sha256）；不写伪造 API 页。31 省最终仍须严格对总。
+- 1090 小页按逻辑页 20 行推进，不能用小页 `size=10` 计算停止页；最后一页不得多取空页。修复缓存带 `.prov<pid>` 后缀，不与全国缓存混用。
+- 单分区入口（仅限已落盘 `unstable`、且主进程不再访问该分区时）：`--repair-one --school-id 1986 --year 2026 --dataset province`；只写 repair，不写 summary、不改原分区/原分片，未采省份仍按原公开分页请求。
 
 ### 5.3 离线验收（可在全量进行中运行）
 

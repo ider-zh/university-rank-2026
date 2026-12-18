@@ -303,8 +303,20 @@ def _fallback_smaller(client: Client, root: Path, dataset: str, school_id: int,
                     if num_found is not None and int(nf) != num_found:
                         raise ApiError(f"numFound changed inside size={size} fallback")
                     num_found = int(nf)
-                items.extend(data.get("item") or [])
+                chunk = data.get("item") or []
+                items.extend(chunk)
                 urls.append(rec.get("url"))
+                # Do not fetch an empty trailing subpage after the logical
+                # page already covers numFound. The logical page is always 20
+                # rows even when the server is queried in 10/5-row chunks.
+                # Stop only once this chunk has supplied the remaining rows
+                # of the logical 20-row page. This keeps a short but complete
+                # final chunk from triggering an empty trailing request; a
+                # short API chunk with rows still due is fetched further.
+                if num_found is not None:
+                    remaining = num_found - (start + i - 1) * size
+                    if remaining <= 0 or len(chunk) >= remaining:
+                        break
         except ApiCodeError as e:
             if e.code == "1090":
                 continue
@@ -321,6 +333,7 @@ def _fallback_smaller(client: Client, root: Path, dataset: str, school_id: int,
             "body": body,
             "items": len(items),
             "page_size": size,
+            "logical_page_size": PAGE_SIZE,
             "local_province_id": local_province_id,
             "fallback_from": 1090,
             "fetched_at_utc": utc_now(),
@@ -664,6 +677,37 @@ def pages_consistent(pages: dict[int, dict]) -> bool:
     return nf is not None and items == nf and len(seen) == nf and dupes == 0
 
 
+def pages_layout_complete(pages: dict[int, dict]) -> bool:
+    """A source can be complete even when it has duplicate rows.
+
+    This is intentionally weaker than pages_consistent: it checks contiguous
+    pages, stable numFound, page lengths/keys, no empty interior page, and that
+    the total item count equals numFound. Duplicate row keys are allowed only
+    for secondary repair, where they are merged with another immutable source.
+    """
+    if not pages:
+        return False
+    nums = sorted(pages)
+    if nums != list(range(1, max(nums) + 1)):
+        return False
+    nf = None
+    items = 0
+    for pg in nums:
+        m = pages[pg]
+        if nf is None and m.get("num_found") is not None:
+            nf = int(m["num_found"])
+        elif m.get("num_found") is not None and int(m["num_found"]) != nf:
+            return False
+        if int(m.get("items") or 0) != len(m.get("keys") or []):
+            return False
+        if int(m.get("unique") or 0) != len(set(m.get("keys") or [])):
+            return False
+        if int(m.get("items") or 0) == 0:
+            return False
+        items += int(m.get("items") or 0)
+    return nf is not None and nf > 0 and items == nf
+
+
 def write_partition_summary(pdir: Path, dataset: str, school_id: int, year: int,
                             pages: dict[int, dict], status: str, error: str | None = None) -> dict:
     num_found = None
@@ -729,8 +773,242 @@ def _repair_clear_province(ppdir: Path) -> None:
                 pass
 
 
-def _repair_province_ok(ppdir: Path, dataset: str, school_id: int, year: int,
-                        province_id: int) -> tuple[bool, dict | None, str | None]:
+def secondary_repair_dir(ppdir: Path) -> Path:
+    return ppdir / "secondary"
+
+
+def _source_value(row: dict) -> str:
+    raw = row.get("raw")
+    if isinstance(raw, dict):
+        return canon(raw)
+    # Normalization without a school title must not turn the same API row into
+    # a conflict. Only raw source values matter for duplicate equality.
+    return canon({k: v for k, v in row.items() if k != "school_title"})
+
+
+def _page_file_sha(shard: Path) -> str:
+    return hashlib.sha256(shard.read_bytes()).hexdigest()
+
+
+def _page_rows_for_repair(base: Path, dataset: str, school_id: int, year: int,
+                          province_id: int, which: str,
+                          filter_province: bool) -> tuple[list[tuple[dict, dict]] | None,
+                                                         int, int, str | None]:
+    """Read one immutable page set without changing any shard.
+
+    National pages are filtered to rows whose complete school/year/admission
+    province key matches; province pages must contain only that province.
+    Duplicate keys are allowed here and checked by the merge step.
+    """
+    pages = load_pages(base)
+    if not pages_layout_complete(pages):
+        return None, 0, 0, f"{which} pages are not complete"
+    nf = None
+    out = []
+    for pg in sorted(pages):
+        meta = pages[pg]
+        if nf is None:
+            nf = int(meta.get("num_found") or 0)
+        if int(meta.get("num_found") or 0) != nf:
+            return None, 0, 0, f"{which} numFound changed at page {pg}"
+        shard = page_shard(base, pg)
+        if not shard.exists():
+            return None, 0, 0, f"{which} page {pg} missing"
+        fsha = _page_file_sha(shard)
+        for idx, row in enumerate(read_partition_page_rows(base, pg)):
+            if row.get("dataset") != dataset or iid(row.get("school_id")) != school_id \
+                    or iid(row.get("year")) != year:
+                return None, 0, 0, f"{which} page {pg} identity mismatch"
+            aid = iid(row.get("admission_province_id"))
+            if filter_province:
+                if aid != province_id:
+                    return None, 0, 0, f"{which} page {pg} admission province mismatch"
+            elif aid != province_id:
+                continue
+            if row.get("province_source") != "name":
+                return None, 0, 0, f"{which} page {pg} province_source is not name"
+            if dataset == "special" and row.get("province_id") is not None:
+                return None, 0, 0, f"{which} page {pg} special has province_id"
+            key = row.get("dedup_key") or row.get("source_record_id") or sha256(canon(row))
+            ref = {
+                "which": which, "page": pg, "row_index": idx,
+                "file_sha256": fsha, "row_key": key,
+                "raw_sha256": sha256(_source_value(row)),
+                "num_found": nf,
+            }
+            out.append((row, ref))
+    return out, int(nf or 0), len(pages), None
+
+
+def pdir_for_secondary(sdir: Path) -> Path:
+    # sdir = pdir/repair/province-<pid>/secondary
+    return sdir.parent.parent.parent
+
+
+def is_temp_path(path: Path) -> bool:
+    return path.name.endswith(".tmp") or ".tmp." in path.name
+
+
+def _secondary_province_ok(sdir: Path, dataset: str, school_id: int,
+                           year: int, province_id: int) -> tuple[bool, dict | None, str | None]:
+    ps = read_json(sdir / "partition.json")
+    if not ps or ps.get("status") != "complete":
+        return False, ps, "secondary partition not complete"
+    if ps.get("source") != "national+province-pages" \
+            or ps.get("dataset") != dataset or iid(ps.get("school_id")) != school_id \
+            or iid(ps.get("year")) != year or iid(ps.get("province_id")) != province_id:
+        return False, ps, "secondary identity/source mismatch"
+    rows_path = sdir / "rows.jsonl"
+    ev_path = sdir / "evidence.jsonl"
+    if not rows_path.exists() or not ev_path.exists():
+        return False, ps, "secondary rows/evidence missing"
+    if ps.get("rows_sha256") != _page_file_sha(rows_path) \
+            or ps.get("evidence_sha256") != _page_file_sha(ev_path):
+        return False, ps, "secondary rows/evidence hash mismatch"
+    pdir = pdir_for_secondary(sdir)
+    if not pages_layout_complete(load_pages(pdir)) \
+            or not pages_layout_complete(load_pages(sdir.parent)):
+        return False, ps, "secondary source pages incomplete"
+    rows = list(read_jsonl(rows_path))
+    ev = list(read_jsonl(ev_path))
+    if len(rows) != int(ps.get("items") or 0) or len(ev) != len(rows):
+        return False, ps, "secondary rows/evidence length mismatch"
+    if int(ps.get("unique") or 0) != len(rows) \
+            or int(ps.get("province_num_found") or 0) != len(rows) \
+            or int(ps.get("num_found") or 0) != len(rows):
+        return False, ps, "secondary unique/count mismatch"
+    ev_by_key = {}
+    for item in ev:
+        key = item.get("dedup_key")
+        if not key or key in ev_by_key:
+            return False, ps, "secondary evidence duplicate/missing key"
+        ev_by_key[key] = item
+    seen = set()
+    for row in rows:
+        key = row.get("dedup_key") or row.get("source_record_id") or sha256(canon(row))
+        if key in seen or key not in ev_by_key:
+            return False, ps, "secondary row/evidence key mismatch"
+        seen.add(key)
+        if iid(row.get("school_id")) != school_id or iid(row.get("year")) != year \
+                or iid(row.get("admission_province_id")) != province_id \
+                or row.get("province_source") != "name" \
+                or (dataset == "special" and row.get("province_id") is not None):
+            return False, ps, "secondary row identity/province mismatch"
+        item = ev_by_key[key]
+        if item.get("row_sha256") != sha256(canon(row)):
+            return False, ps, "secondary evidence row hash mismatch"
+        sources = item.get("sources") or []
+        if not sources:
+            return False, ps, "secondary evidence has no source"
+        for src in sources:
+            which = src.get("which")
+            pg = iid(src.get("page"))
+            idx = iid(src.get("row_index"))
+            if which not in ("national", "province") or pg is None or idx is None:
+                return False, ps, "secondary evidence source malformed"
+            base = pdir_for_secondary(sdir) if which == "national" else sdir.parent
+            shard = page_shard(base, pg)
+            if not shard.exists() or is_temp_path(shard):
+                return False, ps, f"secondary source page {which}:{pg} missing"
+            if src.get("file_sha256") != _page_file_sha(shard):
+                return False, ps, f"secondary source page {which}:{pg} sha mismatch"
+            page_rows = read_partition_page_rows(base, pg)
+            if idx < 0 or idx >= len(page_rows):
+                return False, ps, f"secondary source row {which}:{pg}:{idx} out of range"
+            source_row = page_rows[idx]
+            if (source_row.get("dedup_key") or source_row.get("source_record_id")
+                    or sha256(canon(source_row))) != src.get("row_key"):
+                return False, ps, f"secondary source row {which}:{pg}:{idx} key mismatch"
+            if _source_value(source_row) != _source_value(row):
+                return False, ps, "secondary same key has different values"
+            if src.get("raw_sha256") and src["raw_sha256"] != sha256(_source_value(source_row)):
+                return False, ps, "secondary source raw hash mismatch"
+            meta = read_json(page_meta(base, pg))
+            if not meta or int(meta.get("num_found") or -1) != int(src.get("num_found") or -1):
+                return False, ps, f"secondary source page {which}:{pg} numFound mismatch"
+    if len(seen) != len(rows):
+        return False, ps, "secondary row keys not unique"
+    return True, ps, None
+
+
+def build_secondary_repair(ppdir: Path, dataset: str, school_id: int,
+                           year: int, province_id: int) -> tuple[bool, dict | None, str | None]:
+    """Merge one unstable province's pages with matching national pages.
+
+    This never writes a fake API page. Derivation is stored separately in
+    repair/province-<pid>/secondary/ with one evidence record per merged row,
+    pointing back to the exact immutable source page, row index and file hash.
+    It succeeds only when both sources have complete page layouts, duplicate
+    keys are value-identical, and merged unique count equals province numFound.
+    """
+    pdir = ppdir.parent.parent
+    p_records, p_nf, p_pages, perr = _page_rows_for_repair(
+        ppdir, dataset, school_id, year, province_id, "province", True)
+    if perr:
+        return False, None, perr
+    n_records, n_nf, n_pages, nerr = _page_rows_for_repair(
+        pdir, dataset, school_id, year, province_id, "national", False)
+    if nerr:
+        return False, None, nerr
+    if p_nf <= 0 or n_nf <= 0:
+        return False, None, "secondary repair requires positive numFound"
+    merged: OrderedDict[str, dict] = OrderedDict()
+    evidence: OrderedDict[str, dict] = OrderedDict()
+    for row, ref in p_records + n_records:
+        key = ref["row_key"]
+        if key in merged:
+            if _source_value(merged[key]) != _source_value(row):
+                return False, None, f"same key {key} has different values"
+            sources = evidence[key]["sources"]
+            marker = (ref["which"], ref["page"], ref["row_index"])
+            if marker not in {(s["which"], s["page"], s["row_index"]) for s in sources}:
+                sources.append(ref)
+        else:
+            merged[key] = row
+            evidence[key] = {
+                "dedup_key": key,
+                "row_sha256": sha256(canon(row)),
+                "sources": [ref],
+            }
+    if len(merged) != p_nf:
+        return False, None, f"secondary unique {len(merged)} != province numFound {p_nf}"
+    rows = list(merged.values())
+    evidence_rows = list(evidence.values())
+    sdir = secondary_repair_dir(ppdir)
+    sdir.mkdir(parents=True, exist_ok=True)
+    atomic_jsonl(sdir / "rows.jsonl", rows)
+    atomic_jsonl(sdir / "evidence.jsonl", evidence_rows)
+    meta = {
+        "dataset": dataset, "school_id": school_id, "year": year,
+        "province_id": province_id,
+        "status": "complete",
+        "source": "national+province-pages",
+        "num_found": p_nf,
+        "province_num_found": p_nf,
+        "national_num_found": n_nf,
+        "items": len(rows), "unique": len(rows),
+        "pages": p_pages + n_pages,
+        "province_pages": p_pages, "national_pages": n_pages,
+        "rows_sha256": _page_file_sha(sdir / "rows.jsonl"),
+        "evidence_sha256": _page_file_sha(sdir / "evidence.jsonl"),
+        "updated_at_utc": utc_now(),
+    }
+    atomic_json(sdir / "partition.json", meta)
+    ok, meta2, err = _secondary_province_ok(sdir, dataset, school_id, year, province_id)
+    if not ok:
+        return False, meta2, err
+    return True, meta2, None
+
+
+def repair_province_rows_path(pdir: Path, province_id: int, psum: dict | None) -> Path:
+    ppdir = repair_province_dir(pdir, province_id)
+    if psum and psum.get("source") == "national+province-pages":
+        return secondary_repair_dir(ppdir) / "rows.jsonl"
+    return ppdir / "rows.jsonl"
+
+
+def _normal_repair_province_ok(ppdir: Path, dataset: str, school_id: int, year: int,
+                               province_id: int) -> tuple[bool, dict | None, str | None]:
     psum = read_json(ppdir / "partition.json")
     if not psum or psum.get("status") not in ("complete", "empty"):
         return False, psum, "province partition not complete/empty"
@@ -765,6 +1043,17 @@ def _repair_province_ok(ppdir: Path, dataset: str, school_id: int, year: int,
     if len(keys) != int(psum.get("unique") or 0):
         return False, psum, "province unique mismatch"
     return True, psum, None
+
+
+def _repair_province_ok(ppdir: Path, dataset: str, school_id: int, year: int,
+                        province_id: int) -> tuple[bool, dict | None, str | None]:
+    ok, psum, err = _normal_repair_province_ok(ppdir, dataset, school_id, year, province_id)
+    if ok:
+        return True, psum, None
+    sdir = secondary_repair_dir(ppdir)
+    if sdir.exists():
+        return _secondary_province_ok(sdir, dataset, school_id, year, province_id)
+    return False, psum, err
 
 
 def _fetch_repair_province(client: Client, root: Path, pdir: Path, dataset: str,
@@ -807,16 +1096,26 @@ def _fetch_repair_province(client: Client, root: Path, pdir: Path, dataset: str,
                        rec.get("source_urls") or [], repair_province_id=province_id)
             if not items:
                 break
-            size_used = int(rec.get("page_size") or PAGE_SIZE)
+            size_used = int(rec.get("logical_page_size") or PAGE_SIZE)
             if last_num and page * size_used >= last_num:
                 break
             page += 1
         psum = write_partition_summary(ppdir, dataset, school_id, year,
                                         load_pages(ppdir), "complete")
         if psum["status"] not in ("complete", "empty"):
-            return False, psum, f"province partition {psum['status']}"
+            ok2, ssum, serr = build_secondary_repair(
+                ppdir, dataset, school_id, year, province_id)
+            if ok2:
+                return True, ssum, None
+            return False, psum, f"province partition {psum['status']}: {serr or ''}".strip()
         build_rows_file(ppdir, load_pages(ppdir))
         ok, psum, err = _repair_province_ok(ppdir, dataset, school_id, year, province_id)
+        if not ok:
+            ok2, ssum, serr = build_secondary_repair(
+                ppdir, dataset, school_id, year, province_id)
+            if ok2:
+                return True, ssum, None
+            return False, psum, f"{err}; secondary: {serr or 'not built'}"
         return ok, psum, err
     except AccessDenied:
         raise
@@ -847,7 +1146,7 @@ def validate_repair_set(pdir: Path, dataset: str, school_id: int, year: int,
         ok, psum, err = _repair_province_ok(ppdir, dataset, school_id, year, pid)
         if not ok:
             return False, rmeta, f"province {pid}: {err}"
-        rows = list(read_jsonl(ppdir / "rows.jsonl"))
+        rows = list(read_jsonl(repair_province_rows_path(pdir, pid, psum)))
         for row in rows:
             all_keys.add(row.get("dedup_key") or row.get("source_record_id") or sha256(canon(row)))
         sum_unique += int(psum.get("unique") or 0)
@@ -865,7 +1164,9 @@ def validate_repair_set(pdir: Path, dataset: str, school_id: int, year: int,
     # The combined rows must be exactly the province rows in code order.
     expected = bytearray()
     for pid in pids:
-        rp = repair_province_dir(pdir, pid) / "rows.jsonl"
+        ppdir = repair_province_dir(pdir, pid)
+        _ok, psum, _err = _repair_province_ok(ppdir, dataset, school_id, year, pid)
+        rp = repair_province_rows_path(pdir, pid, psum)
         if not rp.exists():
             return False, rmeta, f"province {pid} rows missing"
         expected.extend(rp.read_bytes())
@@ -888,6 +1189,13 @@ def repair_partition(client: Client, root: Path, pdir: Path, dataset: str,
         return False, None, "national numFound is zero/unknown"
     rdir = repair_dir(pdir)
     rdir.mkdir(parents=True, exist_ok=True)
+    # A completed repair is immutable: resume must not rewrite it or hit the
+    # network again.
+    ok0, rmeta0, _err0 = validate_repair_set(
+        pdir, dataset, school_id, year, national_num_found)
+    if ok0:
+        return True, rmeta0, None
+    province_ps = {}
     for pid in sorted(PROVINCES):
         ok, psum, err = _fetch_repair_province(client, root, pdir, dataset,
                                                school_id, year, pid, args)
@@ -897,16 +1205,20 @@ def repair_partition(client: Client, root: Path, pdir: Path, dataset: str,
                 "status": "unstable", "source": "local_province_id",
                 "original_num_found": national_num_found,
                 "failed_province_id": pid, "error": err,
+                "secondary_provinces": sorted(
+                    p for p, s in province_ps.items()
+                    if (s or {}).get("source") == "national+province-pages"),
                 "updated_at_utc": utc_now(),
             }
             atomic_json(rdir / "repair.json", meta)
             return False, meta, err
+        province_ps[pid] = psum
     # concatenate only after all 31 province partitions are stable
     tmp = rdir / "rows.jsonl.tmp"
     n = 0
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         for pid in sorted(PROVINCES):
-            rp = repair_province_dir(pdir, pid) / "rows.jsonl"
+            rp = repair_province_rows_path(pdir, pid, province_ps.get(pid))
             with open(rp, "r", encoding="utf-8") as src:
                 for line in src:
                     f.write(line)
@@ -914,11 +1226,14 @@ def repair_partition(client: Client, root: Path, pdir: Path, dataset: str,
         f.flush()
         os.fsync(f.fileno())
     os.replace(tmp, rdir / "rows.jsonl")
+    secondary = sorted(p for p, s in province_ps.items()
+                       if (s or {}).get("source") == "national+province-pages")
     meta = {
         "dataset": dataset, "school_id": school_id, "year": year,
         "status": "complete", "source": "local_province_id",
         "original_num_found": national_num_found,
         "province_count": len(PROVINCES),
+        "secondary_provinces": secondary,
         "unique": n, "items": n,
         "updated_at_utc": utc_now(),
     }
@@ -1228,7 +1543,7 @@ def run_full(args) -> int:
                         })
                         if not items:
                             break
-                        size_used = int(rec.get("page_size") or PAGE_SIZE)
+                        size_used = int(rec.get("logical_page_size") or PAGE_SIZE)
                         if last_num and page * size_used >= last_num:
                             break
                         page += 1
@@ -1336,10 +1651,51 @@ def run_full(args) -> int:
     return 0 if final_status == "complete" else 2
 
 
+def run_repair_one(args) -> int:
+    """Repair one already-persisted unstable partition, without summary writes.
+
+    The caller must ensure the long-running full process will not touch this
+    partition. Only repair evidence/cache is written; the original partition
+    shards and the batch summary are left untouched.
+    """
+    if args.school_id is None or args.repair_year is None or not args.one_dataset:
+        print("repair-one requires --school-id, --year and --dataset")
+        return 2
+    root = Path(args.root).resolve()
+    batch_dir = root / "batches" / args.batch
+    pdir = partition_dir(batch_dir, args.one_dataset, int(args.school_id),
+                         int(args.repair_year))
+    psum = read_json(pdir / "partition.json")
+    if not psum or psum.get("status") != "unstable":
+        print(json.dumps({"status": "not_unstable", "partition": str(pdir)},
+                         ensure_ascii=False))
+        return 2
+    national_nf = int(psum.get("num_found") or 0)
+    ok, rmeta, err = validate_repair_set(
+        pdir, args.one_dataset, int(args.school_id), int(args.repair_year), national_nf)
+    if ok:
+        print(json.dumps({"status": "already_complete", "partition": str(pdir),
+                          "repair": rmeta}, ensure_ascii=False))
+        return 0
+    args.resume = True
+    client = Client(args.delay, args.jitter, args.timeout, args.retry)
+    try:
+        ok, rmeta, err = repair_partition(
+            client, root, pdir, args.one_dataset, int(args.school_id),
+            int(args.repair_year), national_nf, args)
+    except AccessDenied as e:
+        print(json.dumps({"status": "blocked", "error": str(e)}, ensure_ascii=False))
+        return 2
+    print(json.dumps({"status": "complete" if ok else "unstable",
+                      "partition": str(pdir), "requests": client.requests,
+                      "repair": rmeta, "error": err}, ensure_ascii=False, indent=2))
+    return 0 if ok else 2
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", required=True, help="external independent data/cache/report root")
-    ap.add_argument("--school-csv", required=True, help="UTF-8 BOM CSV: school_id,title")
+    ap.add_argument("--school-csv", help="UTF-8 BOM CSV: school_id,title")
     ap.add_argument("--batch", required=True)
     ap.add_argument("--years", default=YEARS_DEFAULT)
     ap.add_argument("--datasets", choices=["province", "special", "both"], default="both")
@@ -1348,12 +1704,21 @@ def main() -> int:
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--repair-unstable", action="store_true",
                     help="repair a national unstable partition via 31 local_province_id shards")
+    ap.add_argument("--repair-one", action="store_true",
+                    help="repair one persisted unstable partition; no summary writes")
+    ap.add_argument("--school-id", type=int)
+    ap.add_argument("--year", dest="repair_year", type=int)
+    ap.add_argument("--dataset", dest="one_dataset", choices=["province", "special"])
     ap.add_argument("--delay", type=float, default=1.0)
     ap.add_argument("--jitter", type=float, default=0.3)
     ap.add_argument("--timeout", type=int, default=30)
     ap.add_argument("--retry", type=int, default=4)
     ap.add_argument("--max-pages", type=int, default=2000)
     args = ap.parse_args()
+    if args.repair_one:
+        return run_repair_one(args)
+    if not args.school_csv:
+        raise SystemExit("--school-csv is required for full collection")
     return run_full(args)
 
 

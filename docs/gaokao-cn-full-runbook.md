@@ -82,6 +82,13 @@ python scripts\gaokao_cn_full.py `
 - 任一省失败、省名不匹配、总唯一数不等，写 `repair.json(status=unstable)`，原全国 `partition.json`、原页、原缓存都不改；该分区标缺并排除最终聚合，不猜、不拿部分省拼成完整。
 - 原 `partition.json=unstable` 但已有通过校验的 `repair/` 时，`--resume` 可直接识别，不重取；首次运行刚发现并写成 `unstable` 的分区也会在同一次运行内立即尝试修复，不必等下一轮；修复成功后 `done_parts` 才增加，`task` 才可能 `complete`。
 - 断点允许此前已标记 `unstable` 的分区进入修复；修复失败的省份下次只重取该省，不同省页不混用。`repair.json` 是当前尝试状态，原始全国页是证据，不覆盖。
+- 若分省重取后仍有重复，脚本会进入严格的二次补救：只从该校/年/招生省完全匹配的不可变全国原始页取出同省行，与该省全部已缓存页按 `row_key` 合并；两边都必须页号连续、页内 `items/unique/keys/sha256` 一致、各自 `numFound` 稳定，同键内容必须完全相同。只有合并唯一数严格等于该省 `numFound`，且最终 31 省并集仍等于全国 `numFound`，才在 `repair/province-<pid>/secondary/` 写 `rows.jsonl` 和逐行 `evidence.jsonl`（来源页、行号、文件 sha256、原值 sha256）；不伪造 `page-*.jsonl`，不覆盖任一原始分片或缓存。任一条件不满足仍标缺。
+- 全量进程仍在运行时，**不要**对同一分区另起修复。对已落盘 `partition.json(status=unstable)` 且尚无已完成 repair 的单分区，可在调度者确认主进程不会再访问该分区后，单独执行（不写 `summary.json`，不改原分区和原分片）：
+  ```powershell
+  python scripts\gaokao_cn_full.py --root $ROOT --batch full-2026-2020-v1 `
+    --repair-one --school-id 1986 --year 2026 --dataset province
+  ```
+  该入口仍会在未采到的省份走原 `local_province_id` 公开请求，遵守原有缓存、限速、退避和访问限制。
 
 ## 接口与稳定排序
 
@@ -191,10 +198,10 @@ python scripts\gaokao_cn_verify.py `
 - 全量完成门禁：只有 manifest 的 `school_count×years×datasets` 组合全部落盘（每个 dataset/year 的唯一校数等于 `school_count`，无多余/遗漏）、`summary.status=complete` 且无 pending/hard error 时，才输出 `report.status=complete`。`summary.status=running` 即使当前分区全部通过，也只能是 `in_progress`；`summary.status=blocked` 或 `complete` 但计划未齐时判 `failed`。
 - `ok` 只表示**本次已验收范围**是否通过；进行中的健康批次可以 `ok=true` 但 `status=in_progress`，同时给出 `pending.planned_total/accepted_total/missing_total/by_year_dataset`。不要把 `ok=true` 当成全量完成。
 - 没有 `summary.json` 的合成小样保持向前兼容：无 manifest 时按已观察分区判断；有 manifest 时仍要求其规划组合齐全，不能借小样冒充全量。
-- 若原 `partition.json=unstable` 且 `repair/repair.json=complete`，验收脚本会把修复当作已核验分区（`partitions.repaired`）：逐省核 31 个 `repair/province-*` 的 `partition.json`、页号、`repair_province_id`、省名→省码、校/年、`rows.jsonl` 和总唯一数；必须与原始全国 `numFound` 严格一致，且 `repair/rows.jsonl` 是省 rows 的按省码拼接。任一条件不满足，分区仍算缺，状态不会是 `complete`。
+- 若原 `partition.json=unstable` 且 `repair/repair.json=complete`，验收脚本会把修复当作已核验分区（`partitions.repaired`）：普通省逐省核 31 个 `repair/province-*` 的 `partition.json`、页号、`repair_province_id`、省名→省码、校/年、`rows.jsonl` 和总唯一数；二次补救省还会逐行核 `secondary/evidence.jsonl` 的来源页、行号、文件/原值 sha256 和同键等值。必须与原始全国 `numFound` 严格一致，且 `repair/rows.jsonl` 是按省码顺序的省 rows 拼接；任一条不满足仍算缺。
 - 只打开完成的 `page-*.jsonl` / `page-*.meta.json`，跳过 `*.tmp`；`summary.json`/meta 读取遇到 Windows `WinError 5` 会有限重试。
 - 逐页核对 `numFound` 恒定、页号连续、meta 的 `items/unique/keys/sha256` 与页文件一致、累计长度/并集唯一数等于 `numFound`；分区 `rows.jsonl` 必须等于按页序拼接的字节。
-- 字段核对：`province_id` 是院校省，`admission_province_id` 仅由 `local_province_name` 映射；专业 `province_id=null`；31 省码合法；`special_group != major_name`；状态枚举合法。
+- 字段核对：`province_id` 是院校所在地，按源值允许 31 个内地省码，以及香港 81、澳门 82（仅当 `school_province` 名称分别为香港/香港特别行政区、澳门/澳门特别行政区时）；`admission_province_id` 是招生省，仍只允许 31 省码，`81/82` 不得作招生省；专业 `province_id=null`；`special_group != major_name`；状态枚举合法。`81/82` 不进入 31 省修复集合。
 - 缓存抽查 20 条（可用 `--max-cache-samples` 调整，或 `--no-cache-check` 关闭），按专业 `raw.id`、院校整行 hash 回到 `cache/<dataset>/school-<id>/year-<year>/page-*.json`（含 `fallback-sizeN`）比对原始值；缓存缺失如实计数。
 - 支持可选 `--baseline-jsonl`（UTF-8 BOM；旧扁平 `ranking_dev_v1.gaokao_cn_entities` 表，每校 `school_id,title,school_province_score[],school_special_score[]`）与 `--legacy-jsonl`（UTF-8 BOM；另一份 dev 分省年嵌套表，每校 `id,name,data_version,data_schoolprovincescore,data_schoolspecialscore`）。只按 `(school_id,year,province)` 做聚合对照；专业缺 `year` 一律进 `year_missing`，绝不补猜、不继承。baseline 优先用 `admission_province_id`/`local_province_name`；没有时，旧院校用 `province_id`、旧专业用 `province` 的数字串恢复招生省。该回退只在 `load_baseline` 读取旧扁平表时启用，不用于新采集数据或现接口记录。legacy 的旧 `province_id`/专业 `province` 数字串仍只在 legacy 读取时映射。
 - 需要旁路实体文件时默认写 `<out>.entities.jsonl`，可用 `--entities-out` 指定；字段保留 `gaokao_cn_entities` 的 `entity_id,school_id,title` 口径，另附 `source/data_version` 与两类来源数组计数；未提供 baseline/legacy 时不生成该文件。
@@ -203,7 +210,7 @@ python scripts\gaokao_cn_verify.py `
 ## 1090 长页回退
 
 - API 对个别长专业名分区返回 `code=1090`（单页响应超过 30000 字符）。仅在 1090 时按 `size=10`，再按 `size=5` 重组同一个逻辑 20 行页；每个小页独立缓存为 `page-XXXX.sizeN.json`，逻辑页另存 `page-XXXX.fallback-sizeN.json`。
-- 学校 34 专业已核验：第 5 页 `size=10` 有 10 行，整体 `numFound=132`。分页推进必须使用实际返回的 `page_size`，不能用固定的 20 计算 `page * 20`，否则会在第 7 页左右提前停止、漏掉后续小页。修复分省路径同样使用该规则，缓存名带 `.prov<pid>`（如 `page-0001.prov11.size10.json`）。
+- 学校 34 专业已核验：第 5 页 `size=10` 有 10 行，整体 `numFound=132`。分页推进必须按逻辑页 20 行计算，不能在停止条件里用实际小页 `size=10`；否则会过早停止、漏页，或在最后一页后多取空页。小页只在同一逻辑页内合并，合并结果仍是一页；修复分省路径同样使用该规则，缓存名带 `.prov<pid>`（如 `page-0001.prov11.size10.json`）。
 - 所有小页必须 `numFound` 一致；不使用/不混用超长页缓存；补不齐则分区保持 `partial`，不写最终聚合成功。
 - 1064/1070、401/403/404/451 仍立即停止；不会因为 1090 回退而绕过访问控制。
 

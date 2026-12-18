@@ -36,6 +36,25 @@ PROVINCES = {
     54: "西藏", 61: "陕西", 62: "甘肃", 63: "青海", 64: "宁夏", 65: "新疆",
 }
 PROVINCE_BY_NAME = {v: k for k, v in PROVINCES.items()}
+SCHOOL_LOCATION_NAMES = {
+    81: {"香港", "香港特别行政区"},
+    82: {"澳门", "澳门特别行政区"},
+}
+
+
+def school_location_ok(province_id, school_province):
+    """School location is source metadata, not an admission province.
+
+    Hong Kong (81) and Macao (82) are accepted only when the recorded school
+    province name matches the code. They must never enter PROVINCES, the
+    admission-province checks, or the 31-province repair path.
+    """
+    pid = as_int(province_id)
+    if pid in PROVINCES:
+        return True
+    name = str(school_province).strip() if school_province is not None else ""
+    return pid in SCHOOL_LOCATION_NAMES and name in SCHOOL_LOCATION_NAMES[pid]
+
 PROVINCE_ALIASES = {
     "北京市": "北京", "天津市": "天津", "上海市": "上海", "重庆市": "重庆",
     "内蒙古自治区": "内蒙古", "广西壮族自治区": "广西", "西藏自治区": "西藏",
@@ -151,91 +170,235 @@ def partition_ids(pdir):
     return (int(m.group(1)) if m else None, int(y.group(1)) if y else None)
 
 
+def _source_value(row):
+    raw = row.get("raw")
+    if isinstance(raw, dict):
+        return canon(raw)
+    return canon({k: v for k, v in row.items() if k != "school_title"})
+
+
+def source_pages_complete(base):
+    metas, shards = page_files(base)
+    if not metas or len(metas) != len(shards):
+        return False
+    pnos = sorted(page_num(mp) for mp in metas)
+    if any(p is None for p in pnos) or pnos != list(range(1, max(pnos) + 1)):
+        return False
+    nf = None
+    total = 0
+    for mp in metas:
+        m, merr = read_json_retry(mp)
+        pno = page_num(mp)
+        if merr or not isinstance(m, dict) or pno is None:
+            return False
+        if nf is None:
+            nf = as_int(m.get("num_found"))
+        elif as_int(m.get("num_found")) != nf:
+            return False
+        shard = base / f"page-{pno:04d}.jsonl"
+        if not shard.exists() or is_temp(shard):
+            return False
+        raw = shard.read_bytes()
+        lines = [json.loads(x) for x in raw.decode("utf-8").splitlines() if x.strip()]
+        keys = [row_dedup(x) for x in lines]
+        if int(m.get("items", -1)) != len(lines) \
+                or int(m.get("unique", -1)) != len(set(keys)) \
+                or (m.get("sha256") and m["sha256"] != sha256_bytes(raw)) \
+                or (m.get("keys") and set(m["keys"]) != set(keys)):
+            return False
+        if not lines:
+            return False
+        total += len(lines)
+    return nf is not None and nf > 0 and total == nf
+
+
+def secondary_province_layout(pdir, pp, dataset, sid, year, pid):
+    sdir = pp / "secondary"
+    sp, serr = read_json_retry(sdir / "partition.json")
+    if serr or not isinstance(sp, dict):
+        return False, f"partition {serr or 'invalid'}", None
+    if sp.get("source") != "national+province-pages" or sp.get("status") != "complete":
+        return False, "source/status", None
+    if (sp.get("dataset") != dataset or as_int(sp.get("school_id")) != sid
+            or as_int(sp.get("year")) != year or as_int(sp.get("province_id")) != pid):
+        return False, "identity", None
+    rows_path = sdir / "rows.jsonl"
+    ev_path = sdir / "evidence.jsonl"
+    if not rows_path.exists() or not ev_path.exists():
+        return False, "rows/evidence missing", None
+    if (sp.get("rows_sha256") != sha256_bytes(rows_path.read_bytes())
+            or sp.get("evidence_sha256") != sha256_bytes(ev_path.read_bytes())):
+        return False, "rows/evidence hash", None
+    rows = list(iter_jsonl(rows_path))
+    evidence = list(iter_jsonl(ev_path))
+    if len(rows) != int(sp.get("items") or 0) or len(evidence) != len(rows):
+        return False, "rows/evidence length", None
+    if int(sp.get("unique") or 0) != len(rows) \
+            or int(sp.get("province_num_found") or 0) != len(rows) \
+            or int(sp.get("num_found") or 0) != len(rows):
+        return False, "unique/count", None
+    if not source_pages_complete(pdir) or not source_pages_complete(pp):
+        return False, "source pages incomplete", None
+    ev_by_key = {}
+    for item in evidence:
+        key = item.get("dedup_key")
+        if not key or key in ev_by_key:
+            return False, "evidence key", None
+        ev_by_key[key] = item
+    seen = set()
+    for row in rows:
+        key = row_dedup(row)
+        if key in seen or key not in ev_by_key:
+            return False, "row/evidence key", None
+        seen.add(key)
+        if as_int(row.get("school_id")) != sid or as_int(row.get("year")) != year \
+                or as_int(row.get("admission_province_id")) != pid:
+            return False, "row identity", None
+        item = ev_by_key[key]
+        if item.get("row_sha256") != sha256(canon(row)):
+            return False, "row hash", None
+        sources = item.get("sources") or []
+        if not sources:
+            return False, "no source", None
+        for src in sources:
+            which = src.get("which")
+            pno = as_int(src.get("page"))
+            idx = as_int(src.get("row_index"))
+            if which not in ("national", "province") or pno is None or idx is None:
+                return False, "source malformed", None
+            base = pdir if which == "national" else pp
+            shard = base / f"page-{pno:04d}.jsonl"
+            if not shard.exists() or is_temp(shard):
+                return False, "source page missing", None
+            if src.get("file_sha256") != sha256_bytes(shard.read_bytes()):
+                return False, "source page hash", None
+            m, merr = read_json_retry(base / f"page-{pno:04d}.meta.json")
+            expected_nf = int(sp.get("national_num_found") or 0) if which == "national" \
+                else int(sp.get("province_num_found") or 0)
+            if merr or not isinstance(m, dict) or as_int(m.get("num_found")) != expected_nf \
+                    or int(src.get("num_found") or -1) != expected_nf:
+                return False, "source numFound", None
+            page_rows = [json.loads(x) for x in shard.read_text(
+                encoding="utf-8").splitlines() if x.strip()]
+            if idx < 0 or idx >= len(page_rows):
+                return False, "source row range", None
+            source_row = page_rows[idx]
+            if row_dedup(source_row) != src.get("row_key"):
+                return False, "source row key", None
+            if _source_value(source_row) != _source_value(row):
+                return False, "source row value", None
+            if src.get("raw_sha256") and src["raw_sha256"] != sha256(_source_value(source_row)):
+                return False, "source raw hash", None
+    if len(seen) != len(rows):
+        return False, "row keys not unique", None
+    return True, "", rows_path
+
+
 def repair_layout(pdir, dataset, sid, year, psum):
     """Read-only validation of a repaired national-unstable partition.
 
-    Returns (ok, reason, rows_path, entries), where entries is a list of
-    (province_id, meta_path, shard_path). A repair is accepted only when every
-    one of the 31 province shards is stable, the province name maps to the
-    requested pid in every row, and the total unique count exactly matches the
-    original national numFound. No guessing or partial province set is allowed.
+    Returns (ok, reason, rows_path, entries, secondary). A secondary repair is
+    accepted only when its per-row evidence resolves to immutable national or
+    province pages and every source row is value-identical. Normal province
+    shards keep the original strict checks. No guessing or partial province set
+    is allowed.
     """
     rdir = pdir / "repair"
     rmeta, err = read_json_retry(rdir / "repair.json")
     if err or not isinstance(rmeta, dict):
-        return False, f"repair.json {err or 'invalid'}", None, []
+        return False, f"repair.json {err or 'invalid'}", None, [], False
     if rmeta.get("status") != "complete":
-        return False, f"repair status {rmeta.get('status')}", None, []
+        return False, f"repair status {rmeta.get('status')}", None, [], False
     if (rmeta.get("dataset") != dataset or as_int(rmeta.get("school_id")) != sid
             or as_int(rmeta.get("year")) != year):
-        return False, "repair identity mismatch", None, []
+        return False, "repair identity mismatch", None, [], False
     national_nf = int(psum.get("num_found") or 0)
     if int(rmeta.get("original_num_found") or -1) != national_nf:
-        return False, "repair original_num_found mismatch", None, []
+        return False, "repair original_num_found mismatch", None, [], False
 
     entries = []
     unique_sum = 0
     items_sum = 0
     all_keys = set()
+    any_secondary = False
     for pid in PROVINCES:
         pp = rdir / f"province-{pid}"
         ps, perr = read_json_retry(pp / "partition.json")
         if perr or not isinstance(ps, dict):
-            return False, f"repair province {pid} partition {perr or 'invalid'}", None, []
-        if ps.get("status") not in ("complete", "empty"):
-            return False, f"repair province {pid} {ps.get('status')}", None, []
-        if (ps.get("dataset") != dataset or as_int(ps.get("school_id")) != sid
-                or as_int(ps.get("year")) != year):
-            return False, f"repair province {pid} identity", None, []
-        rp = pp / "rows.jsonl"
-        if not rp.exists() or is_temp(rp):
-            return False, f"repair province {pid} rows missing", None, []
-        metas, _shards = page_files(pp)
-        if not metas:
-            return False, f"repair province {pid} no pages", None, []
-        pnos = [page_num(mp) for mp in metas]
-        if any(p is None for p in pnos) or sorted(pnos) != list(range(1, max(pnos) + 1)):
-            return False, f"repair province {pid} page gap", None, []
-        for mp in metas:
-            m, merr = read_json_retry(mp)
-            if merr or not isinstance(m, dict):
-                return False, f"repair province {pid} meta {merr or 'invalid'}", None, []
-            if (as_int(m.get("repair_province_id")) != pid
-                    or m.get("dataset") != dataset
-                    or as_int(m.get("school_id")) != sid
-                    or as_int(m.get("year")) != year
-                    or as_int(m.get("num_found")) != as_int(ps.get("num_found"))):
-                return False, f"repair province {pid} page identity", None, []
-            shard = pp / f"page-{page_num(mp):04d}.jsonl" if page_num(mp) is not None else None
-            if shard is None or not shard.exists() or is_temp(shard):
-                return False, f"repair province {pid} shard missing", None, []
-            entries.append((pid, mp, shard))
+            return False, f"repair province {pid} partition {perr or 'invalid'}", None, [], False
+        sps, _sperr = read_json_retry(pp / "secondary" / "partition.json")
+        if isinstance(sps, dict) and sps.get("source") == "national+province-pages":
+            any_secondary = True
+            ok, reason, sub_rows = secondary_province_layout(
+                pdir, pp, dataset, sid, year, pid)
+            if not ok:
+                return False, f"repair province {pid} secondary: {reason}", None, [], False
+            rows_path = sub_rows
+            ps = sps
+        elif ps.get("status") not in ("complete", "empty"):
+            return False, f"repair province {pid} {ps.get('status')}", None, [], False
+        else:
+            if (ps.get("dataset") != dataset or as_int(ps.get("school_id")) != sid
+                    or as_int(ps.get("year")) != year):
+                return False, f"repair province {pid} identity", None, [], False
+            rp = pp / "rows.jsonl"
+            if not rp.exists() or is_temp(rp):
+                return False, f"repair province {pid} rows missing", None, [], False
+            metas, _shards = page_files(pp)
+            if not metas:
+                return False, f"repair province {pid} no pages", None, [], False
+            pnos = [page_num(mp) for mp in metas]
+            if any(p is None for p in pnos) or sorted(pnos) != list(range(1, max(pnos) + 1)):
+                return False, f"repair province {pid} page gap", None, [], False
+            for mp in metas:
+                m, merr = read_json_retry(mp)
+                if merr or not isinstance(m, dict):
+                    return False, f"repair province {pid} meta {merr or 'invalid'}", None, [], False
+                if (as_int(m.get("repair_province_id")) != pid
+                        or m.get("dataset") != dataset
+                        or as_int(m.get("school_id")) != sid
+                        or as_int(m.get("year")) != year
+                        or as_int(m.get("num_found")) != as_int(ps.get("num_found"))):
+                    return False, f"repair province {pid} page identity", None, [], False
+                shard = pp / f"page-{page_num(mp):04d}.jsonl" if page_num(mp) is not None else None
+                if shard is None or not shard.exists() or is_temp(shard):
+                    return False, f"repair province {pid} shard missing", None, [], False
+                raw = shard.read_bytes()
+                lines = [json.loads(x) for x in raw.decode("utf-8").splitlines() if x.strip()]
+                keys = [row_dedup(x) for x in lines]
+                if int(m.get("items", -1)) != len(lines) \
+                        or int(m.get("unique", -1)) != len(set(keys)) \
+                        or (m.get("sha256") and m["sha256"] != sha256_bytes(raw)) \
+                        or (m.get("keys") and set(m["keys"]) != set(keys)):
+                    return False, f"repair province {pid} shard/meta mismatch", None, [], False
+                entries.append((pid, mp, shard))
+            rows_path = rp
         prov_seen = set()
         prov_count = 0
-        for row in iter_jsonl(rp):
+        for row in iter_jsonl(rows_path):
             prov_count += 1
             if as_int(row.get("school_id")) != sid or as_int(row.get("year")) != year:
-                return False, f"repair province {pid} row identity", None, []
+                return False, f"repair province {pid} row identity", None, [], False
             if as_int(row.get("admission_province_id")) != pid:
-                return False, f"repair province {pid} admission province", None, []
+                return False, f"repair province {pid} admission province", None, [], False
             key = row_dedup(row)
             prov_seen.add(key)
             all_keys.add(key)
         if prov_count != int(ps.get("items") or 0) or len(prov_seen) != int(ps.get("unique") or 0):
-            return False, f"repair province {pid} rows count", None, []
+            return False, f"repair province {pid} rows count", None, [], False
         unique_sum += int(ps.get("unique") or 0)
         items_sum += int(ps.get("items") or 0)
     if int(rmeta.get("province_count") or -1) != len(PROVINCES):
-        return False, "repair province_count mismatch", None, []
+        return False, "repair province_count mismatch", None, [], False
     if len(all_keys) != national_nf:
-        return False, f"repair union unique {len(all_keys)} != national {national_nf}", None, []
+        return False, f"repair union unique {len(all_keys)} != national {national_nf}", None, [], False
     if unique_sum != national_nf:
-        return False, f"repair unique sum {unique_sum} != national {national_nf}", None, []
+        return False, f"repair unique sum {unique_sum} != national {national_nf}", None, [], False
     if int(rmeta.get("unique") or -1) != national_nf:
-        return False, "repair.json unique mismatch", None, []
+        return False, "repair.json unique mismatch", None, [], False
     if int(rmeta.get("items") or -1) != items_sum:
-        return False, "repair.json items mismatch", None, []
-    return True, "", rdir / "rows.jsonl", entries
+        return False, "repair.json items mismatch", None, [], False
+    return True, "", rdir / "rows.jsonl", ([] if any_secondary else entries), any_secondary
 
 
 def add_issue(bucket, item, limit):
@@ -301,7 +464,7 @@ def check_row_fields(row, dataset, sid, year):
     pid = row.get("province_id")
     aid = row.get("admission_province_id")
     if dataset == "province":
-        if pid not in PROVINCES:
+        if not school_location_ok(pid, row.get("school_province")):
             errors.append("province_id")
         if row.get("major_name") not in (None, ""):
             errors.append("province_has_major")
@@ -552,9 +715,10 @@ def verify(root, batch, years, max_issues, max_cache_samples, do_cache):
                     continue
                 status = psum.get("status")
                 repair_entries = None
+                secondary = False
                 rmeta = None
                 if status == "unstable":
-                    ok, reason, rows_path, repair_entries = repair_layout(
+                    ok, reason, rows_path, repair_entries, secondary = repair_layout(
                         pdir, dataset, sid, year, psum)
                     if not ok:
                         report["partitions"]["skipped_in_progress"] += 1
@@ -593,7 +757,7 @@ def verify(root, batch, years, max_issues, max_cache_samples, do_cache):
 
                 effective = rmeta if status == "repaired" else psum
                 repair_groups = {}
-                if status == "repaired":
+                if status == "repaired" and not secondary:
                     for pid in PROVINCES:
                         ps, pserr = read_json_retry(
                             pdir / "repair" / f"province-{pid}" / "partition.json")
@@ -604,7 +768,12 @@ def verify(root, batch, years, max_issues, max_cache_samples, do_cache):
                             continue
                         repair_groups[pid] = {"ps": ps, "items": 0,
                                               "keys": set(), "nums": set()}
-                if repair_entries is None:
+                if secondary:
+                    secondary_rows = list(iter_jsonl(rows_path))
+                    page_entries = []
+                    page_rows_total = len(secondary_rows)
+                    page_keys = {row_dedup(r) for r in secondary_rows}
+                elif repair_entries is None:
                     metas, _shards = page_files(pdir)
                     page_entries = []
                     for mp in metas:
@@ -614,8 +783,9 @@ def verify(root, batch, years, max_issues, max_cache_samples, do_cache):
                 else:
                     page_entries = repair_entries
                 meta_nums = []
-                page_rows_total = 0
-                page_keys = set()
+                if not secondary:
+                    page_rows_total = 0
+                    page_keys = set()
                 page_meta_by_num = {}
                 for pkey, mp, shard in page_entries:
                     m, merr = read_json_retry(mp)
@@ -742,18 +912,34 @@ def verify(root, batch, years, max_issues, max_cache_samples, do_cache):
                         if j < max_cache_samples:
                             selected[j] = row
 
-                # idempotence: rows.jsonl must be the exact page concatenation
-                page_concat = b"".join(
-                    shard.read_bytes()
-                    for _pkey, _mp, shard in page_entries
-                    if shard.exists() and not is_temp(shard)
-                )
+                # idempotence: rows.jsonl must be the exact canonical
+                # concatenation. Secondary repairs are merged rows, not page
+                # concatenation; their evidence is checked above.
+                if secondary:
+                    parts = []
+                    for pid in PROVINCES:
+                        pp = pdir / "repair" / f"province-{pid}"
+                        ps, _perr = read_json_retry(pp / "partition.json")
+                        sps, _sperr = read_json_retry(pp / "secondary" / "partition.json")
+                        if isinstance(sps, dict) and sps.get("source") == "national+province-pages":
+                            rp = pp / "secondary" / "rows.jsonl"
+                        else:
+                            rp = pp / "rows.jsonl"
+                        if rp.exists():
+                            parts.append(rp.read_bytes())
+                    page_concat = b"".join(parts)
+                else:
+                    page_concat = b"".join(
+                        shard.read_bytes()
+                        for _pkey, _mp, shard in page_entries
+                        if shard.exists() and not is_temp(shard)
+                    )
                 rows_bytes = rows_path.read_bytes()
                 report["idempotence"]["partitions_checked"] += 1
                 if page_concat == rows_bytes:
                     report["idempotence"]["byte_equal"] += 1
                 else:
-                    add_issue(idem_bad, {"partition": str(pdir), "error": "rows.jsonl != page concat"}, max_issues)
+                    add_issue(idem_bad, {"partition": str(pdir), "error": "rows.jsonl != canonical concat"}, max_issues)
 
                 if row_count != int(effective.get("items", -1)):
                     add_issue(issues, {"partition": str(pdir), "rows": row_count,

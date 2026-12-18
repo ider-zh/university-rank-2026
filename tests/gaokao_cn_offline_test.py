@@ -126,6 +126,43 @@ class CollectorOfflineTest(unittest.TestCase):
             self.assertTrue(page2.get("from_cache"))
             self.assertEqual(page2["items"], 10)
 
+    def test_1090_logical_pages_are_20_rows_without_empty_tail(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            page = full.fetch_page(Fallback132Fake(), root, "special", 34, 2026, 7, False)
+            self.assertEqual(page["logical_page_size"], 20)
+            self.assertEqual(page["page_size"], 10)
+            self.assertEqual(page["items"], 12)
+            self.assertEqual(page["num_found"], 132)
+            self.assertTrue((root / "cache/special/school-34/year-2026/page-0007.fallback-size10.json").exists())
+            # The old code advanced by the fallback size (10), fetching page 8
+            # and writing an empty logical page. Logical pages must stop at 7.
+            self.assertFalse((root / "cache/special/school-34/year-2026/page-0008.fallback-size10.json").exists())
+
+    def test_school_location_hk_macau_only_by_name(self):
+        row = make_row("province", sid=1220, prov=46)
+        row["province_id"] = 81
+        row["school_province"] = "香港"
+        self.assertEqual([], verify.check_row_fields(row, "province", 1220, 2026))
+        row["province_id"] = 82
+        row["school_province"] = "澳门"
+        self.assertEqual([], verify.check_row_fields(row, "province", 1220, 2026))
+        # 81/82 are school locations, never admission provinces.
+        row["province_id"] = 81
+        row["school_province"] = "北京"
+        self.assertIn("province_id", verify.check_row_fields(row, "province", 1220, 2026))
+        row["province_id"] = 11
+        row["school_province"] = "北京"
+        row["admission_province_id"] = 81
+        self.assertIn("admission_province_id",
+                      verify.check_row_fields(row, "province", 1220, 2026))
+        # Special rows still require an empty school-location province_id.
+        special = make_row("special", sid=1220, prov=46)
+        self.assertEqual([], verify.check_row_fields(special, "special", 1220, 2026))
+        special["province_id"] = 81
+        self.assertIn("special_has_province_id",
+                      verify.check_row_fields(special, "special", 1220, 2026))
+
     def test_status_contract_and_dedup(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "status-events.jsonl"
@@ -189,6 +226,26 @@ class FakeClient:
             for i in range(5)
         ]
         return {"code": "0000", "data": {"numFound": 10, "item": items}}
+
+
+class Fallback132Fake:
+    """size=20 rejected; 10-row pages, last logical page has 12 rows."""
+    def __init__(self):
+        self.requests = 0
+
+    def get(self, url):
+        self.requests += 1
+        if "size=20" in url:
+            raise full.ApiCodeError("1090", "page too large")
+        page = int(url.split("page=")[1].split("&")[0])
+        start = (page - 1) * 10
+        count = max(0, min(10, 132 - start))
+        items = [
+            {"id": f"p{page}-{i}", "spname": "计算机", "local_batch_name": "本科批",
+             "local_province_name": "浙江", "year": 2026, "min": 600, "min_section": 1000}
+            for i in range(count)
+        ]
+        return {"code": "0000", "data": {"numFound": 132, "item": items}}
 
 
 class ProvinceRepairFake:
@@ -262,7 +319,129 @@ class MultiProvinceRepairFake:
         return {"code": "0000", "data": {"numFound": total, "item": items}}
 
 
+class SecondaryRepairFake:
+    """Province 11 has 87 rows / 86 unique; national has the other duplicate.
+
+    Province: ids 1..85 plus id 87 twice => 87 items, unique 86.
+    National: ids 1..86 plus id 1 twice => 87 items, unique 86.
+    Their union has exactly 87 unique ids.
+    """
+    def __init__(self):
+        self.requests = 0
+
+    @staticmethod
+    def item(i):
+        return {
+            "school_id": 1, "year": 2026, "province_id": 11,
+            "local_province_name": "北京", "min": 600 + i,
+            "min_section": 1000 + i, "local_batch_name": "本科批",
+            "name": "测试大学",
+        }
+
+    def get(self, url):
+        self.requests += 1
+        pid = int(url.split("local_province_id=")[1].split("&")[0])
+        page = int(url.split("page=")[1].split("&")[0])
+        if pid != 11:
+            return {"code": "0000", "data": {"numFound": 0, "item": []}}
+        if page <= 4:
+            ids = list(range((page - 1) * 20 + 1, page * 20 + 1))
+        elif page == 5:
+            ids = [81, 82, 83, 84, 85, 87, 87]
+        else:
+            ids = []
+        return {"code": "0000", "data": {"numFound": 87,
+                                          "item": [self.item(i) for i in ids]}}
+
+
 class RepairTest(unittest.TestCase):
+    def test_secondary_merge_national_and_province_duplicates(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            batch = root / "batches" / "b1"
+            pdir = batch / "parts" / "province" / "school-1" / "year-2026"
+            pdir.mkdir(parents=True)
+            # National original pages: 1..86 plus duplicate 1, 87 items,
+            # 86 unique. This is deliberately left unstable.
+            for page in range(1, 6):
+                if page <= 4:
+                    ids = list(range((page - 1) * 20 + 1, page * 20 + 1))
+                else:
+                    ids = [81, 82, 83, 84, 85, 86, 1]
+                rows = [full.normalize("province", SecondaryRepairFake.item(i),
+                                       "b1", "测试大学") for i in ids]
+                write_page_files(pdir, page, rows, "province", 1, 2026, 87)
+            full.write_partition_summary(
+                pdir, "province", 1, 2026, full.load_pages(pdir), "complete")
+            self.assertEqual(json.loads((pdir / "partition.json").read_text(
+                encoding="utf-8"))["status"], "unstable")
+            args = type("Args", (), {"batch": "b1", "resume": True, "max_pages": 10})()
+            fake = SecondaryRepairFake()
+            ok, meta, err = full.repair_partition(
+                fake, root, pdir, "province", 1, 2026, 87, args)
+            self.assertTrue(ok, err)
+            self.assertEqual(meta["unique"], 87)
+            self.assertEqual(meta["secondary_provinces"], [11])
+            sdir = pdir / "repair" / "province-11" / "secondary"
+            self.assertTrue((sdir / "rows.jsonl").exists())
+            self.assertTrue((sdir / "evidence.jsonl").exists())
+            self.assertEqual(len(list((sdir / "evidence.jsonl").read_text(
+                encoding="utf-8").splitlines())), 87)
+            # Original province page and national shard remain untouched.
+            self.assertTrue((pdir / "repair" / "province-11" / "page-0005.jsonl").exists())
+            self.assertTrue((pdir / "page-0005.jsonl").exists())
+            # A completed repair is a no-network no-op.
+            before = fake.requests
+            ok2, _meta2, err2 = full.repair_partition(
+                fake, root, pdir, "province", 1, 2026, 87, args)
+            self.assertTrue(ok2, err2)
+            self.assertEqual(fake.requests, before)
+            write_json(batch / "manifest.json", {
+                "school_count": 1, "years": [2026], "datasets": ["province"]})
+            report, *_ = verify.verify(root, "b1", [2026], 20, 0, False)
+            self.assertEqual(report["partitions"]["repaired"], 1)
+            self.assertTrue(report["ok"], report["partition_issues"])
+            self.assertEqual(report["idempotence"]["byte_equal"], 1)
+            # Evidence is not optional: a missing per-row source must fail.
+            ev = sdir / "evidence.jsonl"
+            lines = ev.read_text(encoding="utf-8").splitlines()
+            broken = json.loads(lines[0])
+            broken["sources"] = []
+            lines[0] = json.dumps(broken, ensure_ascii=False)
+            ev.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            report2, *_ = verify.verify(root, "b1", [2026], 20, 0, False)
+            self.assertEqual(report2["partitions"]["repaired"], 0)
+            self.assertGreaterEqual(report2["partitions"]["hard_error"], 1)
+
+    def test_repair_one_writes_no_summary_or_original_state(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pdir = root / "batches" / "b1" / "parts" / "province" / "school-1" / "year-2026"
+            pdir.mkdir(parents=True)
+            write_json(pdir / "partition.json", {
+                "dataset": "province", "school_id": 1, "year": 2026,
+                "status": "unstable", "num_found": 3, "items": 4, "unique": 3,
+            })
+            fake = ProvinceRepairFake()
+            args = type("Args", (), {
+                "root": str(root), "batch": "b1", "school_id": 1,
+                "repair_year": 2026, "one_dataset": "province",
+                "delay": 0, "jitter": 0, "timeout": 1, "retry": 0,
+                "resume": False, "max_pages": 10,
+            })()
+            old_client = full.Client
+            full.Client = lambda *_a, **_k: fake
+            try:
+                rc = full.run_repair_one(args)
+            finally:
+                full.Client = old_client
+            self.assertEqual(rc, 0)
+            self.assertFalse((root / "batches" / "b1" / "summary.json").exists())
+            self.assertEqual(json.loads((pdir / "partition.json").read_text(
+                encoding="utf-8"))["status"], "unstable")
+            self.assertEqual(json.loads((pdir / "repair" / "repair.json").read_text(
+                encoding="utf-8"))["status"], "complete")
+
     def test_31_province_repair_and_strict_total(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

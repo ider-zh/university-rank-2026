@@ -25,7 +25,7 @@
 
 ## 离线回归
 
-`python tests/gaokao_cn_offline_test.py -v`：**30 项通过，0 失败**。新增覆盖：
+`python tests/gaokao_cn_offline_test.py -v`：**34 项通过，0 失败**。新增覆盖：
 
 - 31 省 `--repair-unstable`：北京 2 行 + 浙江 1 行 + 其余空，总数 3 严格对上；原 `partition.json` 保持 `unstable` 证据；
 - 多省不同 `numFound`（5/3/2/4）且 27 省空：验收逐省核，不做跨省 `numFound` 一致性比较，总唯一数 14 对上；
@@ -33,7 +33,12 @@
 - 全量状态门禁：`summary.status=running` 时即使已落盘分区全部通过，也只报 `in_progress`；`summary.status=complete` 但 manifest 的 `school_count×years×datasets` 未全部落盘时判 `failed`；`blocked`、`partial` 或未修复 `unstable` 分区令 `ok=false`，running 时仍保持 `in_progress`，最终 complete 后判 `failed`；无 summary 的合成小样继续按已观察分区兼容；
 - 旧扁平 baseline 与 legacy 省码：baseline（`ranking_dev_v1.gaokao_cn_entities`）优先 `admission_province_id`/`local_province_name`，缺失时旧院校 `province_id`、旧专业 `province` 数字串恢复招生省；该回退仅限 `load_baseline`，不用于新采集数据。legacy 是另一份嵌套表，数字省码映射仅限 legacy。缺 `year` 不猜测、不参与校年省 join。
 - 总唯一数不等于原全国 `numFound` 时拒绝，`repair.json` 写 `unstable`；
-- 1090 分省修复缓存后缀 `.prov11.size10`，实际 `page_size` 推进，不再用固定 20 提前停止；
+- 二次补救：全国与省页各有 87 行/86 唯一且重复内容不同，按 `row_key` 合并为 87 唯一；写 `secondary/rows.jsonl` + 逐行 `evidence.jsonl`，原省页/全国页保留；验收可核证据并保持字节幂等；
+- 破坏二次补救证据的 `sources` 后，验收不再计 `repaired`，并报 hard error；
+- 单分区 `--repair-one` 只写 repair，不写 summary、不改原 `partition.json`；
+- 学校所在地港澳：院校 `province_id=81/82` 仅在 `school_province` 名称匹配香港/澳门时通过；81/82 仍不能作招生省，专业 `province_id` 仍必须为空；31 省修复集合不变；
+- 现场 1986/2026 湖南警察学院已用 `--repair-one` 补齐，复跑返回 `already_complete`，31 省 87 行/87 唯一；
+- 1090 分省修复缓存后缀 `.prov11.size10`，逻辑页按 20 行推进，不再按小页 `size=10` 提前停止或多取空页；
 - 验收脚本把通过校验的 repair 计为 `partitions.repaired`，并将被改坏的省分片判为缺、不返回 `complete`。
 
 原有覆盖：

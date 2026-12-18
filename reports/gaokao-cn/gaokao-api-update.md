@@ -17,7 +17,7 @@
 ```text
 scripts/gaokao_cn_full.py        # 分页采集、断点续跑、1090 回退、原子分片、最终聚合
 scripts/gaokao_cn_verify.py      # 离线只读验收
-tests/gaokao_cn_offline_test.py  # 30 项离线回归（含 31 省 repair）
+tests/gaokao_cn_offline_test.py  # 34 项离线回归（含 31 省 repair、二次补救、单分区入口、港澳所在地）
 schemas/gaokao-cn-score-v2.json  # 现行口径
 docs/gaokao-cn-api.md            # 校正后的接口契约
 docs/gaokao-cn-full-runbook.md   # 全量启动 / 断点 / 离线验收
@@ -40,6 +40,10 @@ python scripts\gaokao_cn_full.py ... --resume
 
 # 对有跨页重复/不稳定的分区按 31 省严格修复（可选；不覆盖原全国页）
 python scripts\gaokao_cn_full.py ... --resume --repair-unstable
+
+# 仅修复一个已落盘 unstable 分区；不写 summary、不改原分区/原分片
+python scripts\gaokao_cn_full.py --root <外部 root> --batch <batch> `
+  --repair-one --school-id 1986 --year 2026 --dataset province
 
 # 离线验收（可对进行中批次运行；--out 在 root 外）
 python scripts\gaokao_cn_verify.py `
