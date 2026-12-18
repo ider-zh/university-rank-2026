@@ -1,0 +1,594 @@
+[
+  {
+    "id": 21,
+    "author": "Bestbudbrian",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Annenberg_Hall_in_Memorial_Hall,_Harvard.jpg",
+    "title": "Annenberg Hall in Memorial Hall, Harvard.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Annenberg_Hall_in_Memorial_Hall%2C_Harvard.jpg/1920px-Annenberg_Hall_in_Memorial_Hall%2C_Harvard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "b200d4e081e841e4f4c40bf809dfc424eb47c672f67715de30924e1f33df2787",
+    "hash": "d81f7b345c6ba940e5735e08b39a8d7b1518735b51ca88a9546eee26e0e91e01",
+    "inputHash": "e9d913d1e1eb8602de679be948fdc8683fa5f845f25f9f2705f192a34ab3b196",
+    "features": [
+      "hall",
+      "interior",
+      "warm"
+    ],
+    "caption": [
+      "安嫩伯格大厅的木拱架、吊灯与彩窗",
+      "Timber arches, chandeliers and stained glass in Annenberg Hall",
+      "アネンバーグホールの木造アーチとシャンデリア、ステンドグラス"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "室内高大厅堂，暖橙色木质拱形桁架屋顶，远端有彩色玻璃玫瑰窗，两侧高窗为彩色玻璃，多盏黄铜吊灯悬挂，下方排列木椅，墙边有半身雕像与木质护墙板，光线温暖清晰，构图对称居中。",
+      "en": "A large interior hall with a warm orange-brown timber arched truss ceiling, a stained-glass rose window at the far end, tall stained-glass side windows, several brass chandeliers hanging, rows of wooden chairs below, wood paneling and bust statues along the walls, warm clear light, symmetrical centered framing.",
+      "ja": "暖色系のオレンジ茶色の木製アーチトラス天井を持つ大きな屋内ホール、奥側にステンドグラスのバラ窓、両側に縦長のステンドグラス窓、複数の真鍮シャンデリアが吊り下がり、下には木製椅子が並び、壁には木製パネルと胸像が置かれ、温かく明瞭な光、対称的な中央構図。",
+      "theme": 29,
+      "technical": 27,
+      "composition": 18,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "author": "Tim Sackton from Somerville, MA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Autumn_Days_in_Harvard_Yard_(4092139642).jpg",
+    "title": "Autumn Days in Harvard Yard (4092139642).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Autumn_Days_in_Harvard_Yard_%284092139642%29.jpg/1920px-Autumn_Days_in_Harvard_Yard_%284092139642%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "67c50255c8277344a3710a5b4b2b32005e90ee3afb6e9d458141241eddb69648",
+    "hash": "6d5108918598dff20257afd9db5db7fc4486e4a7dba12839b95d2b2ccdcd35c4",
+    "inputHash": "b85d117df492f74f8e4bb4ee0715eb33bf4f5ddec766ab57d1d52317320e8c7a",
+    "features": [
+      "yard",
+      "detail",
+      "autumn"
+    ],
+    "caption": [
+      "哈佛庭院秋日草坪上的彩色座椅",
+      "Colorful chairs on the autumn lawn in Harvard Yard",
+      "秋のハーバードヤードの芝生に並ぶ色とりどりの椅子"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "草坪上摆放着多把彩色金属椅，包括黄色、橙红色、米白和绿色，地面散落枯叶。背景为红砖白窗的多层建筑与带黄叶的树木，左侧有一根挂绿色横幅的灯柱，阳光在草地投下阴影。",
+      "en": "Several colorful metal chairs in yellow, orange-red, cream and green sit on a grass lawn scattered with fallen leaves. Behind them is a multi-storey red-brick building with white-framed windows and trees with yellow autumn foliage; a lamp post with a green banner stands at left, and sunlight casts shadows on the grass.",
+      "ja": "芝生の上に黄色、オレンジ赤、クリーム、緑の金属椅子が複数置かれ、地面には落ち葉が散る。背景には白い窓枠の赤レンガ造りの多層建物と黄葉した木々があり、左側に緑の横断幕を掛けた灯柱がある。日光が芝生に影を落としている。",
+      "theme": 28,
+      "technical": 24,
+      "composition": 16,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "author": "Chris Rycroft",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Widener_Library_in_Harvard_Yard_during_a_snowstorm_(51306825311).jpg",
+    "title": "Widener Library in Harvard Yard during a snowstorm (51306825311).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Widener_Library_in_Harvard_Yard_during_a_snowstorm_%2851306825311%29.jpg/1920px-Widener_Library_in_Harvard_Yard_during_a_snowstorm_%2851306825311%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "35da571d63cb9ee8d0573241adeeecb03d42982c76feeb9893ce2a1307a453f2",
+    "hash": "0f42813d622ad628823bd0d27c8d917fbc67c27d05f8da05fb69b0f72c8530e5",
+    "inputHash": "71d3c7328f729dd58cb2d0fc9289320ff0403e17094cf6c9d9bf786003a49c86",
+    "features": [
+      "library",
+      "exterior",
+      "snow"
+    ],
+    "caption": [
+      "雪夜里亮灯的怀德纳图书馆柱廊",
+      "The illuminated colonnade of Widener Library on a snowy night",
+      "雪の夜に照らされたワイドナー図書館の列柱"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "黄昏或夜间拍摄的一座红砖古典建筑，正面有多根浅色立柱和点亮的窗户，中央有宽台阶通向入口，门廊内有暖色灯光。前景为覆雪的地面与一条小径，左右两侧各有一棵无叶的树，枝干伸入画面上方，天空呈灰蓝色。",
+      "en": "A red-brick classical building photographed at dusk or night, with a row of pale columns and lit windows on its facade, a wide central staircase leading to a warmly lit entrance. Snow covers the foreground ground and a path, while leafless trees frame the left and right edges, their bare branches reaching into the grey-blue sky.",
+      "ja": "夕暮れまたは夜間に撮影された赤レンガの古典様式建物。正面には淡色の柱が並び、窓は灯されている。中央の広い階段が暖色照明の入口へ続いており、手前の地面と小道は雪でおおわれる。左右に葉を落とした木が写り、裸の枝が灰色がかった青い空へ伸びている。",
+      "theme": 30,
+      "technical": 24,
+      "composition": 16,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "author": "Ethan Long",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_University_from_the_Charles_River_(53224288242).jpg",
+    "title": "Harvard University from the Charles River (53224288242).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Harvard_University_from_the_Charles_River_%2853224288242%29.jpg/1920px-Harvard_University_from_the_Charles_River_%2853224288242%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "095af4a8ded409bea619b24a9393ffd80bd7940e23d92f87513c2710610ba462",
+    "hash": "f81b8508a97541b2913a3f70414fbe6316bd720455df0d5e3be5047bbf242bcd",
+    "inputHash": "a4aad99ef7ba84cb88f737757f5072c88f6445b4029a4daba81921af907bc94a",
+    "features": [
+      "river",
+      "landscape",
+      "summer"
+    ],
+    "caption": [
+      "查尔斯河两岸的绿树与水中倒影",
+      "Green banks and reflections on the Charles River",
+      "チャールズ川の両岸の緑と水面に映る景色"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "一条宽阔的蓝色河流贯穿画面，水面平静并倒映天空与右侧一栋灰色高层建筑。两岸绿树茂密，中景有一座石拱桥，远处地平线可见城市楼群与一座红顶塔。天空晴朗呈蓝色，带有稀薄卷云，左侧水面有一艘小船。画面上下有黑色边框。",
+      "en": "A wide calm blue river fills the frame, reflecting the sky and a tall grey high-rise on the right. Dense green trees line both banks, a stone arch bridge sits in the middle distance, and city buildings with a reddish-topped tower appear on the horizon. The sky is clear blue with thin wispy clouds, and a small boat is on the left water. Black letterbox bars frame the top and bottom.",
+      "ja": "青く穏やかな川が画面を横切り、空と右側の灰色の高層ビルを映している。両岸は緑豊かな木々に覆われ、中景に石のアーチ橋、地平線には都市の建物と赤い頂の塔が見える。空は晴れて青く、薄い巻雲がある。左側の水面に小さなボートがある。上下に黒い帯がある。",
+      "theme": 14,
+      "technical": 24,
+      "composition": 15,
+      "evidence": [
+        "wide river with reflective water, trees on both banks, stone arch bridge, tall grey building on right, distant city skyline",
+        "clear blue sky with wispy clouds, bright daylight, sharp detail, black letterbox bars",
+        "centered river leading line, horizon near middle, balanced banks framing the scene"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "author": "Z3lvs",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Matthews_Hall_in_Harvard_Yard,_Harvard_University,_Cambridge,_Massachusetts.jpg",
+    "title": "Matthews Hall in Harvard Yard, Harvard University, Cambridge, Massachusetts.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Matthews_Hall_in_Harvard_Yard%2C_Harvard_University%2C_Cambridge%2C_Massachusetts.jpg/1920px-Matthews_Hall_in_Harvard_Yard%2C_Harvard_University%2C_Cambridge%2C_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "823f544c4829dac32fbfa5ed974dc44e8d44b90b4936ecc632dbf158a92d6e1f",
+    "hash": "012b8b7847244da403a70025d0f1398d81ef8b18c543fe4c3015567fbded1ff6",
+    "inputHash": "0aeff4f7d50f188545aaa27d005f3d56b7a7961baa41963ce6533eb07b35d7a4",
+    "features": [
+      "matthews",
+      "exterior",
+      "summer"
+    ],
+    "caption": [
+      "马修斯楼的红砖山墙与拱窗",
+      "Red brick gables and arched windows of Matthews Hall",
+      "マシューズホールの赤れんがの切妻とアーチ窓"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "画面主体为一栋红砖多层建筑，带多个尖顶山墙、老虎窗与拱形窗，中央有一座较高的尖顶塔楼结构；前景为一排绿色矮灌木丛，左侧有一棵树的树干与枝叶，顶部为蓝天与白云；光线为白天自然光，建筑立面清晰。",
+      "en": "A multi-story red brick building with several pointed gables, dormer windows and arched windows dominates the frame, with a taller central gabled tower; a row of green hedges fills the foreground, a tree trunk and leaves appear on the left, and blue sky with white clouds is at the top; daylight lighting renders the facade clearly.",
+      "ja": "多層構造の赤レンガ建物が画面の中心を占め、複数の尖った山壁、 Dormer 窓、アーチ窓があり、中央には背の高い尖塔状の構造がある。手前には緑の低木の列、左側には木の幹と葉、上部には青空と白い雲が見え、昼間の自然光で外壁が鮮明に写っている。",
+      "theme": 30,
+      "technical": 24,
+      "composition": 16,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "author": "Nick Allen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_University_main_campus_aerial.JPG",
+    "title": "Harvard University main campus aerial.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Harvard_University_main_campus_aerial.JPG/1920px-Harvard_University_main_campus_aerial.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "b90b3b2fe88bd72521daac2abd4c9a8380855d95925a3467282144264f76aa2f",
+    "hash": "45f4d158488ee16604c402ec526a47d97f00078398cfc0251a4c49ff4ee66234",
+    "inputHash": "4928e51152aa3dce4a635738a637942e0e6b9bce4806b23df643c9dd1afc9fb1",
+    "features": [
+      "campus",
+      "aerial",
+      "autumn"
+    ],
+    "caption": [
+      "俯瞰校园红砖楼群与秋色中的树木",
+      "An aerial view of brick buildings and autumn foliage on campus",
+      "上空から見た赤れんがの校舎と紅葉"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "航拍视角的密集城市街区，可见大量红砖与浅色多层建筑、纵横的道路与铁轨、零星的秋季变色树木，左下角有一条河流沿岸线延伸，整体在明亮日光下拍摄。",
+      "en": "A high-angle aerial view of a dense urban block with many red-brick and light-colored multi-story buildings, intersecting roads and rail tracks, scattered trees with autumn foliage, and a river along the lower-left edge, captured in bright daylight.",
+      "ja": "高角度空撮で捉えた密集した市街地。赤レンガや淡色の多層建物が多数立ち並び、道路や鉄道が交差し、秋色の木々が点在する。左下には川が岸線に沿って伸び、明るい日光下で撮影されている。",
+      "theme": 28,
+      "technical": 24,
+      "composition": 15,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "author": "Joseph Williams",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_University_Widener_Library.jpg",
+    "title": "Harvard University Widener Library.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Harvard_University_Widener_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "originalHash": "863b964ad8baa54d6c14da04a313b38f8f3480d82fcd261cc6ad34979c2c57ed",
+    "hash": "4db7e1fcc204a6d7ea3721f9699ea7779216471f31fb6ca1080b0ff2bcf2e780",
+    "inputHash": "eb7495ceedcc058f73ad0425319352d8232fc5901afcfe851fd3eac8cbc100e7",
+    "features": [
+      "library",
+      "exterior",
+      "summer"
+    ],
+    "caption": [
+      "怀德纳图书馆石阶上方的红色盾徽旗",
+      "Crimson banners above the steps of Widener Library",
+      "ワイドナー図書館の階段の上に掲げられた深紅の旗"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "一座带白色多柱廊的红砖古典建筑，柱间悬挂多面红色盾徽旗帜，宽阔石阶上有许多行人走动，左右两侧有绿树遮挡，天空呈灰白色。",
+      "en": "A red-brick classical building with a white colonnade, several red shield-emblem banners hanging between the columns, many people walking on the wide stone steps, green trees framing both sides, and an overcast pale sky.",
+      "ja": "白い柱廊を持つ赤レンガの古典的建物、柱間に赤い盾章の旗が複数掲げられ、広い石段を多くの人が行き交い、左右に緑の木々が写り、空は灰色がかった白である。",
+      "theme": 32,
+      "technical": 22,
+      "composition": 15,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "author": "Rizka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Memorial_Church,_Harvard_Campus,_Cambridge,_Massachusetts.jpg",
+    "title": "Memorial Church, Harvard Campus, Cambridge, Massachusetts.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Memorial_Church%2C_Harvard_Campus%2C_Cambridge%2C_Massachusetts.jpg/1920px-Memorial_Church%2C_Harvard_Campus%2C_Cambridge%2C_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "9af9bf4fc773ad3cc9d0128221624648a0a3e30b4aeab18825366776ede20202",
+    "hash": "8a419b0309dc8276eadd71b022fdcd0297c1740ffbee1d681e1868e632653ba4",
+    "inputHash": "6dd76584e491145d4f044eb5ee79d0f2835ee3b5ce04d196994be98123019abb",
+    "features": [
+      "church",
+      "exterior",
+      "snow"
+    ],
+    "caption": [
+      "雪地与蓝天之间的纪念教堂白色尖塔",
+      "The white spire of Memorial Church above the snow",
+      "雪景色と青空の間にそびえるメモリアル教会の白い尖塔"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "画面中央是一座红砖建筑，顶部有白色多层塔楼与尖顶，屋顶覆雪。前景地面积雪，两侧光秃树枝形成框景，背景为蓝天与少量白云，入口处可见柱廊。",
+      "en": "A red-brick building with a white multi-tier tower and spire stands at the center, its roof covered in snow. Snow blankets the foreground ground, bare tree branches frame both sides, and a blue sky with a few white clouds forms the background; a columned portico is visible at the entrance.",
+      "ja": "画面中央は赤レンガ造りの建物で、上部に白い多層の塔と尖塔があり、屋根は雪に覆われている。手前の地面は積雪し、両側に葉を落とした枝が額縁のように配置され、背景は青空と薄い雲。入口には柱のあるポルティコが見える。",
+      "theme": 28,
+      "technical": 26,
+      "composition": 17,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "author": "Chris Rycroft",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pathways_in_Harvard_Yard.jpg",
+    "title": "Pathways in Harvard Yard.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Pathways_in_Harvard_Yard.jpg/1920px-Pathways_in_Harvard_Yard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "f45f653c7b5d09ff423ce22df96f2333d052c8c5af106522d30870b466dbba68",
+    "hash": "3b9e12b004aca8285ecf0f3ac603468a56216dbd28de7c910ed522ea712ffabb",
+    "inputHash": "4bf5883d76dc43481e50bc7164855c29cf2c55682495278c998487112b30a8c6",
+    "features": [
+      "yard",
+      "landscape",
+      "summer"
+    ],
+    "caption": [
+      "哈佛庭院里穿过草坪的林荫小径",
+      "Tree-lined paths across the lawns of Harvard Yard",
+      "ハーバードヤードの芝生を横切る木立の小道"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "画面中央一条灰色铺装小路分叉成Y形，两侧为绿色草坪与茂密大树，右侧前景有一根粗壮树干，远处可见红砖建筑与零星行人，左前景有绿色立柱与细绳围栏，天空多云发白。",
+      "en": "A gray paved path forks into a Y-shape at the center, flanked by green lawns and leafy trees; a thick tree trunk stands in the right foreground, red brick buildings and a few distant pedestrians appear in the background, a green post with a thin rope fence sits at the left foreground, under a bright cloudy sky.",
+      "ja": "中央でY字に分かれる灰色の舗装路の両側に緑の芝生と茂る木々があり、右前景に太い幹、奥に赤レンガの建物と数人の歩行者が見え、左前景には緑の支柱と細い紐のフェンスがある、曇りの明るい空。",
+      "theme": 30,
+      "technical": 24,
+      "composition": 16,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "author": "jerem43",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Loker_Reading_Room.jpg",
+    "title": "Loker Reading Room.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Loker_Reading_Room.jpg/1920px-Loker_Reading_Room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "dd867e288a1ca36aecc34ab7d4c9aac46403cd20fb1af269d3bde4821f4cf3d1",
+    "hash": "251bff0e310ce1e45094697fac77c3d0dd8a30085b5cccf3d871fd06292e4b1e",
+    "inputHash": "61095ca1947bea1ef738f71f59bda900cd0e622487b462c6a93f3beaefa5dade",
+    "features": [
+      "library",
+      "interior",
+      "daylight"
+    ],
+    "caption": [
+      "洛克阅览室的高窗、长桌和台灯",
+      "Tall windows, long tables and lamps in Loker Reading Room",
+      "ローカー閲覧室の高窓と長机、卓上ランプ"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "宽敞的室内阅览大厅，高拱顶带青绿色装饰格，多扇白框高窗透光。成排深色木桌配木椅，桌上放着绿色灯罩台灯。左右边缘有深色书架，右前景白色半身雕像立于柱座，浅色抛光地面反射光线。",
+      "en": "A spacious indoor reading hall with high arched ceilings and teal decorative panels, tall white-framed windows letting in light. Rows of dark wooden tables with chairs, each topped with a green-shaded desk lamp. Dark bookshelves line the left and right edges, a white bust on a pedestal stands in the right foreground, and a polished light floor reflects the light.",
+      "ja": "高いアーチ天井と青緑色の装飾パネル、白い枠の縦長窓から光が入る広々とした室内閲覧ホール。濃色木製テーブルと椅子が並び、各卓に緑のシェード台灯が置かれる。左右端に濃色本棚、右手前に台座付きの白い胸像、磨かれた淡色床が光を反射する。",
+      "theme": 30,
+      "technical": 24,
+      "composition": 16,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "author": "Vegasjon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bicycles_on_the_campus_of_Harvard_University.JPG",
+    "title": "Bicycles on the campus of Harvard University.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Bicycles_on_the_campus_of_Harvard_University.JPG/1920px-Bicycles_on_the_campus_of_Harvard_University.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "17ff4042694f9effe820b38ed58812f449e89fef745984f8f48a8ea42d5b149f",
+    "hash": "29f56e0aa44ea2696a81d1ff13c23115874027eaae5723897585534019ebc3ca",
+    "inputHash": "4442c02adaa01d47c0c16436a734d945c083e2c113b6e978934eda49cdc59eb3",
+    "features": [
+      "bicycle",
+      "detail",
+      "daylight"
+    ],
+    "caption": [
+      "自行车后轮、变速器和红色车架",
+      "Rear bicycle wheel, gears and red frame",
+      "自転車の後輪と変速機、赤いフレーム"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "自行车后轮特写，红色车架管与黑色飞轮、链条、辐条清晰可见，前景右侧一根银色轮圈斜穿画面，背景为虚化的其他车轮，除红色外整体呈灰阶。",
+      "en": "Close-up of a bicycle rear wheel: red frame tubes, black cassette, chain and spokes in sharp focus, a silver rim cutting diagonally across the right foreground, blurred wheels behind, grayscale except the red frame.",
+      "ja": "自転車の後輪のクローズアップ。赤いフレームチューブと黒いカセット、チェーン、スポークが鮮明で、右側の手前に銀色のリムが斜めに写り、背景の車輪はボケており、赤以外はモノクロ。",
+      "theme": 15,
+      "technical": 24,
+      "composition": 14,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "author": "Bestbudbrian",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Details_of_Memorial_Hall_tower,_Harvard.jpg",
+    "title": "Details of Memorial Hall tower, Harvard.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Details_of_Memorial_Hall_tower%2C_Harvard.jpg/1920px-Details_of_Memorial_Hall_tower%2C_Harvard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "388db401c8a8ee7e4ac0f4d8553a43dba1ecec24cdd4bff6e22b6d1695b74757",
+    "hash": "062c969dbd3df95523a93d8e4a750fdd6b78f84106bad17aaf5b7168528874da",
+    "inputHash": "bf9d9f7062455a91238dc8a3c25e2d47c5b234766dab2318138339d72a3b5b20",
+    "features": [
+      "hall",
+      "detail",
+      "daylight"
+    ],
+    "caption": [
+      "蓝天下纪念堂塔楼的尖拱与砖饰",
+      "Pointed arches and brickwork on the Memorial Hall tower",
+      "青空に映えるメモリアルホールの尖頭アーチとれんが装飾"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "画面主体为一座红砖哥特式塔楼的上部，墙面有连续的尖拱券饰与浅色石雕齿状装饰，顶部为带红灰条纹瓦面的陡峭屋顶，四角立有浅色尖顶小塔；右侧可见另一处灰瓦屋顶及黑色金属风向饰件；背景为无云的纯蓝天空，暖色阳光照射砖墙，整体清晰锐利。",
+      "en": "The frame shows the upper part of a red-brick Gothic tower with a row of pointed-arch arcades and pale stone tooth ornament, topped by a steep roof of red-and-grey striped tiles and small pale spires at the corners; a second grey-tiled roof with a black metal weathervane ornament appears at the right; the background is a cloudless pure blue sky, warm sunlight lights the brickwork, and the image is sharp and clear.",
+      "ja": "画面は赤レンガ造りのゴシック様式塔の上層部を捉えており、尖りアーチの連続装飾と淡い石の歯状装飾が見え、頂部は赤と灰色の縞模様の瓦を持つ急な屋根と四隅の淡い尖塔からなる；右側には別の灰色瓦屋根と黒い金属製の風見飾りが写る；背景は雲のない青空で、暖かい日光がレンガを照らし、画像は鮮明でクリアである。",
+      "theme": 28,
+      "technical": 26,
+      "composition": 16,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 0,
+    "author": "M2545",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2020_Harvard_University_October_snow.jpg",
+    "title": "2020 Harvard University October snow.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/2020_Harvard_University_October_snow.jpg/1920px-2020_Harvard_University_October_snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "cda48c249c87b9b7f723a06443e6edbfba92364e31d0359d9cc473c19ed03772",
+    "hash": "64101f4ac0b0d8b0f8495005ea415ef5d41e30265428db7212464fa2c1d71bbe",
+    "inputHash": "ef40e415924d1ea388d7c734479236c5eacfdb1bff64a5580af28af484ec5d94",
+    "features": [
+      "campus",
+      "landscape",
+      "snow"
+    ],
+    "caption": [
+      "十月积雪覆盖的校园草地与树枝",
+      "October snow on the campus lawn and branches",
+      "十月の雪に覆われた芝生と木の枝"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "雪覆盖的空地占据前景，呈白色；画面上方与右侧有积雪的树枝垂下；左侧一排树木覆雪，远处中央隐约可见一座圆顶塔楼；天空灰白阴沉。",
+      "en": "A snow-covered open field fills the foreground in white; snow-laden tree branches hang from the top and right; a row of snow-covered trees stands on the left; a faint domed tower is visible in the distant center; the sky is overcast and pale.",
+      "ja": "手前に雪に覆われた広場が白く広がる；上部と右側に雪を帯びた枝が垂れ下がる；左側に雪を被った木々の列があり、遠景中央にかすかな円頂の塔が見える；空は曇って灰色がかった白。",
+      "theme": 22,
+      "technical": 20,
+      "composition": 15,
+      "evidence": [
+        "snow-covered open field with snow-laden branches framing top and right, row of snowy trees left, faint domed tower center",
+        "flat overcast pale light with low contrast and slight haze",
+        "natural branch framing at top with centered distant subject and open foreground"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "author": "Rizka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Science_Center_from_the_Yard.jpg",
+    "title": "Harvard Science Center from the Yard.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Harvard_Science_Center_from_the_Yard.jpg/1920px-Harvard_Science_Center_from_the_Yard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "e17d4a9f789fb17e004095890881264da65a9433d44801234368b12c4cde524d",
+    "hash": "ba0089592afcf132db771ddcd7a1511e3a703ec70912c39b4706c5097cfdded9",
+    "inputHash": "7e917bf0837fbc3f7701c15d34ce8e2ebdbfa6ac400fe0b8939aef996eacc28c",
+    "features": [
+      "science",
+      "exterior",
+      "summer"
+    ],
+    "caption": [
+      "从树荫下的砖门望向科学中心",
+      "The Science Center seen through a shaded brick gateway",
+      "木陰のれんが門越しに見えるサイエンスセンター"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "户外白天场景，前景左侧有一根粗壮树干，中部为红砖门墙与石柱，柱顶有瓮形装饰和铁艺。门后可见一栋多层建筑，顶部呈阶梯状并有两个圆顶结构，背景为晴朗蓝天。右侧有黑色金属围栏、绿树和一块棕色矩形板，门洞附近地面立着白色A字告示牌。光线明亮，有清晰阴影。",
+      "en": "Outdoor daylight scene with a thick tree trunk in the left foreground and a red-brick gate wall with stone pillars topped by urn ornaments and ironwork in the center. Behind the gate stands a multi-story building with a stepped top and two dome-like structures under a clear blue sky. On the right are a black metal fence, green trees, and a brown rectangular panel; a white A-frame sign stands on the ground near the gate opening. Bright light with distinct shadows.",
+      "ja": "屋外の昼間の風景。手前左に太い樹幹があり、中央は赤レンガの門壁と石柱、柱上には壺形の装飾と鉄細工がある。門の奥には多層の建物が見え、屋上は階段状で二つの円頂構造がある。背景は晴れた青空。右側には黒い金属フェンス、緑の木、茶色の長方形の板があり、門の開口部付近の地面に白いA字看板が立つ。明るい光とはっきりした影。",
+      "theme": 30,
+      "technical": 24,
+      "composition": 16,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "author": "Vegasjon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Studying_in_Harvard_Yard.JPG",
+    "title": "Studying in Harvard Yard.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Studying_in_Harvard_Yard.JPG/1920px-Studying_in_Harvard_Yard.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "4d4a8d21319c25819b8319395c6a964f48f95cef52c906d4d45b4e6976042adb",
+    "hash": "4999083043ee3f29b4a63c9cc5fde827a92ac239df58da6ece5ca4d87df3e3b4",
+    "inputHash": "48fcaa69adb53a3acde620daa904163336fc479725e65fb3b3a1648b8c58418a",
+    "features": [
+      "yard",
+      "activity",
+      "summer"
+    ],
+    "caption": [
+      "树荫下坐在草坪椅上阅读的人",
+      "A reader seated in the shade on the lawn",
+      "芝生の木陰で椅子に座って読書する人"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "一名男子赤脚坐在草地上的深绿色椅子上，一只脚搭在黄色小凳上，低头看着手中的物品，身穿灰色T恤和浅蓝短裤。椅下有一个黑色背包，旁边草地上放着一杯带吸管的饮料。背景是一栋多窗的红砖建筑和大树，草坪上散落着红、绿、橙、黄等彩色椅子，右侧小路上有数名行人，其中一人推着婴儿车。光线为白天自然光。",
+      "en": "A barefoot man sits on a dark green chair on the grass, one foot resting on a yellow stool, looking down at an object in his hands, wearing a gray t-shirt and light blue shorts. A black backpack lies under the chair and a cup with a straw sits on the lawn nearby. Behind him is a red brick building with many windows and large trees; colorful chairs in red, green, orange and yellow are scattered on the lawn, and several pedestrians walk on a path to the right, one pushing a stroller. Daylight illumination.",
+      "ja": "裸足の男が芝生の濃緑色の椅子に座り、片足を黄色いスツールに載せ、手元の物を見下ろしている。灰色のTシャツと薄い青の短裤を着用。椅子の下に黒いバックパック、近くの芝生にストロー付きのコップがある。背景には多くの窓を持つ赤レンガの建物と大きな木があり、芝生には赤・緑・オレンジ・黄色の椅子が点在する。右側の小道では数人の通行人が歩き、その一人がベビーカーを押している。昼間の自然光。",
+      "theme": 30,
+      "technical": 24,
+      "composition": 16,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "author": "Ario Barzan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Stadium_at_sundown.jpg",
+    "title": "Harvard Stadium at sundown.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harvard_Stadium_at_sundown.jpg/1920px-Harvard_Stadium_at_sundown.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "originalHash": "928030928508ef3773817a35e5de50812b29deec55d3ae9f12e2473e785ea701",
+    "hash": "a66475647f014189bfcbdbb59291f01a6b5104cac55ea8b152c138634a7847ae",
+    "inputHash": "2c3bf9af5e5c06a8cd73451e666381961dcffec2e6450bd12c5d71b752ec0b3f",
+    "features": [
+      "stadium",
+      "landscape",
+      "dusk"
+    ],
+    "caption": [
+      "暮色中树影后的哈佛体育场拱廊",
+      "The arches of Harvard Stadium behind trees at dusk",
+      "夕暮れの木々の向こうに見えるハーバードスタジアムのアーチ"
+    ],
+    "reviewed": true,
+    "rating": {
+      "image": true,
+      "zh": "前景为一片绿色草地，中景有一排树木，树后是一栋带拱形窗洞的长条形低层建筑。天空占画面上半部，左侧有暖色夕阳光晕，右侧地平线处有白云。整体逆光、对比度较低。",
+      "en": "A green grass field fills the foreground, a row of trees stands in the middle ground, and behind them is a long low building with arched window openings. The sky occupies the upper half, with a warm sunset glow on the left and white clouds near the right horizon. The scene is backlit and low in contrast.",
+      "ja": "手前に緑の芝生、中景に木々の列、その奥にアーチ状の窓 openings を持つ長い低層建物がある。空は上半分を占め、左に夕日の暖色光、右の地平線付近に白い雲がある。逆光でコントラストは低め。",
+      "theme": 28,
+      "technical": 22,
+      "composition": 14,
+      "evidence": [
+        "visible subject",
+        "clarity and light",
+        "framing"
+      ]
+    }
+  }
+]

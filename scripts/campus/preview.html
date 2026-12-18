@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>哈佛大学 · 校园相册 | UniRank</title>
+    <style>
+      :root {
+        --ink: #192c3c;
+        --red: #a3332b;
+        --line: #d5d8d9;
+        --muted: #59636b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fafaf8;
+        color: var(--ink);
+        font:
+          15px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Noto Sans SC',
+          'Microsoft YaHei',
+          sans-serif;
+      }
+      header {
+        background: white;
+        border-top: 5px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+      }
+      main,
+      header > div {
+        width: min(1200px, 92%);
+        margin: auto;
+      }
+      header > div,
+      section,
+      .bar,
+      footer,
+      .switch,
+      .head,
+      .actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      header > div {
+        height: 76px;
+      }
+      header img {
+        width: 157px;
+        display: block;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        padding: 0;
+        background: none;
+        border: 0;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #d36c42;
+        outline-offset: 3px;
+      }
+      select {
+        font-size: 13px;
+        padding: 7px;
+      }
+      section {
+        margin: 24px 0 17px;
+        align-items: end;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          600 clamp(25px, 3vw, 40px)/1.25 Georgia,
+          'Songti SC',
+          serif;
+        letter-spacing: -0.025em;
+      }
+      .eyebrow {
+        display: block;
+        color: var(--red);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .switch {
+        font-size: 14px;
+        gap: 12px;
+        flex: none;
+      }
+      #count {
+        font:
+          19px Georgia,
+          serif;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      #count span {
+        color: #777;
+      }
+      .arrow,
+      .close {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid #bcc3c8;
+        border-radius: 50%;
+      }
+      .arrow:hover,
+      .close:hover {
+        background: var(--ink);
+        color: white;
+      }
+      svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #stage {
+        position: relative;
+        height: clamp(335px, 50vh, 620px);
+        background: var(--ink);
+        border-bottom: 4px solid var(--red);
+      }
+      #open {
+        width: 100%;
+        height: 100%;
+        cursor: zoom-in;
+      }
+      #stage img,
+      .tile img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .badge,
+      .expand,
+      .flag {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: #142637e8;
+        color: white;
+        font:
+          600 14px/1.3 Georgia,
+          serif;
+        padding: 8px 12px;
+        letter-spacing: 0.03em;
+        border-radius: 2px;
+        pointer-events: none;
+      }
+      .flag {
+        top: auto;
+        bottom: 8px;
+        left: 8px;
+        right: auto;
+        background: #8a3523;
+        font-family: inherit;
+        font-size: 12px;
+        line-height: 1.2;
+        padding: 4px 6px;
+      }
+      .expand {
+        top: auto;
+        bottom: 15px;
+        padding: 10px;
+      }
+      .bar {
+        margin: 14px 0 20px;
+      }
+      #caption {
+        font-size: 16px;
+        font-weight: 500;
+      }
+      #parts {
+        display: flex;
+        gap: 17px;
+        font-size: 12px;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+      #parts b {
+        font: 600 16px Georgia;
+        color: var(--ink);
+        margin-left: 5px;
+      }
+      #parts span {
+        white-space: nowrap;
+      }
+      .actions {
+        padding: 14px 0;
+        border-top: 1px solid var(--ink);
+      }
+      h2 {
+        font-size: 19px;
+        font-weight: 600;
+      }
+      #toggle,
+      .credit {
+        font-size: 13px;
+        color: var(--red);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      #tiles {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+      #tiles.strip {
+        display: flex;
+        overflow-x: auto;
+        padding: 4px;
+        gap: 12px;
+        scrollbar-width: thin;
+        scrollbar-color: #b0b7ba transparent;
+      }
+      .tile {
+        position: relative;
+        aspect-ratio: 1.55;
+        overflow: hidden;
+        min-width: 0;
+      }
+      .strip .tile {
+        flex: 0 0 calc((100% - 60px) / 6);
+      }
+      .tile img {
+        transition: transform 0.25s ease;
+      }
+      .tile:hover img {
+        transform: scale(1.05);
+      }
+      .tile[aria-current='true'] {
+        outline: 3px solid var(--red);
+        outline-offset: 1px;
+      }
+      .tile .badge {
+        font-size: 13px;
+        top: 7px;
+        right: 7px;
+        padding: 4px 8px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin: 22px 0 36px;
+        padding-top: 15px;
+        color: var(--muted);
+        font:
+          15px Georgia,
+          serif;
+      }
+      dialog {
+        color: inherit;
+        padding: 24px;
+        border: 0;
+        width: min(820px, 94vw);
+        max-height: 90dvh;
+      }
+      dialog::backdrop {
+        background: #071422e8;
+      }
+      .head {
+        margin-bottom: 15px;
+      }
+      ol {
+        padding-left: 28px;
+      }
+      li {
+        font-size: 14px;
+        margin: 14px 0;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: var(--red);
+        text-underline-offset: 3px;
+      }
+      #light {
+        width: 100vw;
+        max-width: 100%;
+        height: 100dvh;
+        max-height: none;
+        background: #0b1824;
+        color: white;
+      }
+      #light[open] {
+        display: flex;
+        flex-direction: column;
+      }
+      #light img {
+        min-height: 0;
+        width: 100%;
+        flex: 1;
+        object-fit: contain;
+        touch-action: pan-y;
+      }
+      #light .bar {
+        justify-content: center;
+        margin-bottom: 0;
+      }
+      #light button:hover {
+        background: #fff3;
+      }
+      @media (max-width: 850px) {
+        .bar {
+          align-items: start;
+          flex-direction: column;
+          gap: 6px;
+        }
+        #tiles {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .strip .tile {
+          flex-basis: 27%;
+        }
+        #stage {
+          height: 43vh;
+        }
+        #light .bar {
+          align-items: center;
+        }
+      }
+      @media (max-width: 600px) {
+        main,
+        header > div {
+          width: 91%;
+        }
+        header > div {
+          height: 60px;
+        }
+        header img {
+          width: 125px;
+        }
+        section {
+          margin: 20px 0 14px;
+          align-items: center;
+        }
+        .eyebrow {
+          font-size: 10px;
+          letter-spacing: 0.08em;
+        }
+        .switch {
+          gap: 7px;
+        }
+        #count {
+          font-size: 15px;
+        }
+        .arrow,
+        .close {
+          width: 34px;
+          height: 34px;
+        }
+        #stage {
+          height: auto;
+          aspect-ratio: 1.26;
+        }
+        #parts {
+          gap: 5px 12px;
+          font-size: 11px;
+        }
+        #parts b {
+          margin-left: 3px;
+          font-size: 14px;
+        }
+        #caption {
+          font-size: 15px;
+        }
+        .bar {
+          margin: 10px 0 15px;
+          gap: 9px;
+        }
+        #tiles {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .strip .tile {
+          flex-basis: 41%;
+        }
+        .actions {
+          padding: 11px 0;
+        }
+        h2 {
+          font-size: 17px;
+        }
+        dialog {
+          padding: 15px;
+        }
+        .badge {
+          top: 10px;
+          right: 10px;
+          padding: 6px 9px;
+        }
+        .expand {
+          bottom: 10px;
+          right: 10px;
+          padding: 7px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tile img {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <img src="data:image/svg+xml;base64,LOGO_DATA" alt="UniRank" /><select
+          id="language"
+          aria-label="Language"
+        >
+          <option>简体中文</option>
+          <option>English</option>
+          <option>日本語</option>
+        </select>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div>
+          <span class="eyebrow">Harvard University</span>
+          <h1 id="title"></h1>
+        </div>
+        <div class="switch">
+          <span id="count"></span><button class="arrow prev"></button><button class="arrow next"></button>
+        </div>
+      </section>
+      <div id="stage">
+        <button id="open">
+          <img id="hero" alt="" /><span class="expand"
+            ><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></svg
+          ></span></button
+        ><span id="score" class="badge"></span>
+      </div>
+      <div class="bar">
+        <p id="caption" aria-live="polite"></p>
+        <div id="parts"></div>
+      </div>
+      <div class="actions">
+        <h2 id="album"></h2>
+        <button id="toggle"></button>
+      </div>
+      <div id="tiles" class="strip"></div>
+      <footer><span>UniRank</span><button id="licenses" class="credit"></button></footer>
+    </main>
+    <dialog id="light" aria-labelledby="detail">
+      <div class="head">
+        <div class="switch">
+          <button class="arrow prev"></button><span id="position"></span><button class="arrow next"></button>
+        </div>
+        <button class="close"></button>
+      </div>
+      <img id="full" alt="" />
+      <p class="bar" id="detail" aria-live="polite"></p>
+    </dialog>
+    <dialog id="credits" aria-labelledby="legal">
+      <div class="head">
+        <h2 id="legal"></h2>
+        <button class="close"></button>
+      </div>
+      <ol></ol>
+    </dialog>
+    <script>
+      const photos = ALBUM_DATA;
+      const labels = [
+        [
+          '哈佛大学',
+          '校园相册',
+          '全部照片',
+          '收起',
+          '图片来源与授权',
+          '上一张',
+          '下一张',
+          '关闭',
+          '主题',
+          '技术',
+          '构图',
+          '多样性',
+          '待评',
+          '小图',
+          '低分',
+          '查看大图',
+          '评分',
+          '图片经调整',
+        ],
+        [
+          'Harvard University',
+          'Campus gallery',
+          'View all',
+          'Collapse',
+          'Image credits and licenses',
+          'Previous',
+          'Next',
+          'Close',
+          'Subject',
+          'Quality',
+          'Composition',
+          'Diversity',
+          'Pending',
+          'Small',
+          'Low score',
+          'Enlarge',
+          'Score',
+          'Adapted image',
+        ],
+        [
+          'ハーバード大学',
+          'キャンパス写真',
+          'すべて表示',
+          '折りたたむ',
+          '画像の出典とライセンス',
+          '前へ',
+          '次へ',
+          '閉じる',
+          '主題',
+          '画質',
+          '構図',
+          '多様性',
+          '未採点',
+          '小画像',
+          '低得点',
+          '拡大',
+          'スコア',
+          '画像を加工',
+        ],
+      ];
+      const $ = (q) => document.querySelector(q),
+        tiles = $('#tiles'),
+        light = $('#light'),
+        credits = $('#credits');
+      let i = 0,
+        lang = 0,
+        t,
+        expanded = false;
+      const icon = (d) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + d + '"/></svg>';
+      function el(tag, text, cls) {
+        const e = document.createElement(tag);
+        e.textContent = text;
+        if (cls) e.className = cls;
+        return e;
+      }
+      function rating(p) {
+        return p.total === null ? t[12] : p.total + ' / 100';
+      }
+      function alt(p) {
+        return p.caption[lang] + ' · ' + t[16] + ' ' + rating(p);
+      }
+      function show(n) {
+        i = (n + photos.length) % photos.length;
+        const p = photos[i];
+        for (const e of [$('#hero'), $('#full')]) {
+          e.src = p.image;
+          e.alt = alt(p);
+        }
+        $('#hero').style.objectPosition = i === 0 ? 'center 78%' : 'center';
+        $('#caption').textContent = p.caption[lang];
+        $('#detail').textContent = alt(p);
+        $('#score').textContent = rating(p);
+        $('#open').setAttribute('aria-label', t[15] + ' · ' + alt(p));
+        $('#parts').replaceChildren(
+          ...(p.parts || []).map((v, k) => {
+            const e = el('span', t[k + 8]);
+            e.append(el('b', v), '/' + [35, 30, 20, 15][k]);
+            return e;
+          }),
+        );
+        $('#count').replaceChildren(String(i + 1).padStart(2, '0'), el('span', ' / ' + photos.length));
+        $('#position').textContent = $('#count').textContent;
+        Array.from(tiles.children).forEach((e, k) => e.setAttribute('aria-current', String(k === i)));
+        if (!expanded) {
+          const e = tiles.children[i];
+          tiles.scrollLeft +=
+            e.getBoundingClientRect().left -
+            tiles.getBoundingClientRect().left -
+            (tiles.clientWidth - e.offsetWidth) / 2;
+        }
+      }
+      function layout() {
+        tiles.classList.toggle('strip', !expanded);
+        $('#toggle').setAttribute('aria-expanded', String(expanded));
+        $('#toggle').innerHTML =
+          icon(expanded ? 'M4 7h16M4 12h16M4 17h16' : 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z') +
+          t[expanded ? 3 : 2];
+        show(i);
+      }
+      function render() {
+        t = labels[lang];
+        document.documentElement.lang = ['zh-CN', 'en', 'ja'][lang];
+        document.title = t[0] + ' · ' + t[1] + ' | UniRank';
+        $('#title').textContent = t[0];
+        $('.eyebrow').textContent = lang === 1 ? 'Cambridge, Massachusetts' : 'Harvard University';
+        $('#album').textContent = t[1] + '  /  ' + photos.length;
+        $('#licenses').textContent = $('#legal').textContent = t[4];
+        for (const [cls, index, d] of [
+          ['prev', 5, 'M15 5l-7 7 7 7'],
+          ['next', 6, 'M9 5l7 7-7 7'],
+          ['close', 7, 'M6 6l12 12M18 6L6 18'],
+        ]) {
+          document.querySelectorAll('.' + cls).forEach((b) => {
+            b.innerHTML = icon(d);
+            b.setAttribute('aria-label', t[index]);
+            b.onclick = () => (index === 7 ? b.closest('dialog').close() : show(i + (index === 5 ? -1 : 1)));
+          });
+        }
+        tiles.replaceChildren();
+        $('ol').replaceChildren();
+        photos.forEach((p, k) => {
+          const b = el('button', '', 'tile'),
+            img = document.createElement('img');
+          img.src = p.image;
+          img.alt = alt(p);
+          const badge = el('span', p.total ?? t[12], 'badge');
+          badge.setAttribute('aria-hidden', 'true');
+          b.append(img, badge);
+          if (p.small || p.low)
+            b.append(el('span', [p.small && t[13], p.low && t[14]].filter(Boolean).join(' · '), 'flag'));
+          b.onclick = () => {
+            show(k);
+            if (expanded) light.showModal();
+          };
+          tiles.append(b);
+          const li = el('li', '');
+          for (const c of p.credits) {
+            const a = el('a', c.title),
+              l = el('a', c.license);
+            a.href = c.source;
+            l.href = c.licenseUrl;
+            for (const link of [a, l]) {
+              link.target = '_blank';
+              link.rel = 'noreferrer';
+            }
+            li.append(a, ' · ' + c.author + ' · ', l, ' · ' + t[17], el('br', ''));
+          }
+          $('ol').append(li);
+        });
+        layout();
+      }
+      $('#toggle').onclick = () => {
+        expanded = !expanded;
+        layout();
+      };
+      $('#open').onclick = () => light.showModal();
+      $('#licenses').onclick = () => credits.showModal();
+      $('#language').onchange = (e) => {
+        lang = e.target.selectedIndex;
+        render();
+      };
+      document.addEventListener('keydown', (e) => {
+        if (credits.open || e.target.tagName === 'SELECT') return;
+        if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+          e.preventDefault();
+          show(i + (e.key === 'ArrowLeft' ? -1 : 1));
+        }
+      });
+      let start;
+      for (const e of [$('#full'), $('#hero')]) {
+        e.ontouchstart = (event) => (start = event.touches[0].clientX);
+        e.ontouchend = (event) => {
+          const dx = event.changedTouches[0].clientX - start;
+          if (Math.abs(dx) > 50) {
+            event.preventDefault();
+            show(i + (dx > 0 ? -1 : 1));
+          }
+        };
+      }
+      render();
+    </script>
+  </body>
+</html>
