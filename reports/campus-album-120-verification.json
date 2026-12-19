@@ -4,6 +4,7 @@
   "production": "https://www.unirank.net",
   "release": "catalog-20260913T072051Z",
   "commit": "f00f189",
+  "evidenceCommit": "e87ab92",
   "schools": 30,
   "photos": 48,
   "manifest302": {
@@ -24,6 +25,13 @@
   "publicCampusFiles": 0,
   "signedPhotos": 0,
   "pendingPhotos": 48,
+  "evidenceItems": [121, 129, 130],
+  "visual": {
+    "passed": 47,
+    "conflict": 0,
+    "insufficient": 1,
+    "insufficientId": "Q13371/29f56e0aa44e"
+  },
   "cdn": {
     "deleteStatus": 403,
     "list": "reports/campus-cdn-retained.csv",
@@ -35,8 +43,8 @@
     "passed": 43
   },
   "blockers": [
-    "reviewer/reviewedAt/affiliationVerified missing for 48 photos",
-    "Harvard 16 CDN objects remain publicly readable; no storage write permission",
-    "item 121 artifact link unverified"
+    "reviewer/reviewedAt/affiliationVerified missing for 48 photos; items 129/130 are evidence only",
+    "Q13371/29f56e0aa44e visual affiliation evidence insufficient",
+    "Harvard 16 CDN objects remain publicly readable; no storage write permission"
   ]
 }
