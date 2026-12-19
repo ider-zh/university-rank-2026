@@ -11,3 +11,6 @@ archives/*
 !archives/campus-release/
 public/media/*/campus/
 scripts/content.config.json
+
+# 趋势联调生成物：体积大，可复跑生成
+reports/gaokao-trend-2025/*.jsonl

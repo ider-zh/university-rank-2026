@@ -1,0 +1,581 @@
+{
+  "generatedAt": "2026-12-19T04:58:05.335Z",
+  "source": {
+    "manifestSha256": "37c2bc7fc898ee81268ad2ac241c2ac48e5734c506b612ca637222c5b895876e",
+    "manifestOk": true,
+    "files": 3056,
+    "filesSha256Checked": 2844,
+    "shaMismatches": [],
+    "rows": 777901,
+    "provinces": 31,
+    "emptyFiles": 212,
+    "expected": {
+      "files": 3056,
+      "rows": 777901,
+      "provinces": 31,
+      "emptyFiles": 212
+    }
+  },
+  "y2026": {
+    "majors": 406027,
+    "provinces": 31
+  },
+  "result": {
+    "comparable": 71438,
+    "comparableRate": 17.59,
+    "notComparable": 159491,
+    "tier2Reasons": {
+      "major-code-changed": 151752,
+      "type-one-sided": 7739
+    },
+    "excluded": 175098,
+    "reasons": {
+      "no-2025-record": 83721,
+      "campus-mismatch": 35764,
+      "ambiguous-multiple-scores": 31227,
+      "missing-major-code": 2787,
+      "type-mismatch": 3765,
+      "batch-mismatch": 12815,
+      "no-2025-school": 943,
+      "subject-mismatch": 4076
+    }
+  },
+  "perProvince": [
+    {
+      "id": 11,
+      "name": "北京",
+      "majors": 3040,
+      "matched": 451,
+      "tier2": 727,
+      "excluded": 1862,
+      "rate": 14.84
+    },
+    {
+      "id": 12,
+      "name": "天津",
+      "majors": 4073,
+      "matched": 518,
+      "tier2": 1893,
+      "excluded": 1662,
+      "rate": 12.72
+    },
+    {
+      "id": 13,
+      "name": "河北",
+      "majors": 50371,
+      "matched": 9695,
+      "tier2": 22631,
+      "excluded": 18045,
+      "rate": 19.25
+    },
+    {
+      "id": 14,
+      "name": "山西",
+      "majors": 9747,
+      "matched": 1726,
+      "tier2": 3493,
+      "excluded": 4528,
+      "rate": 17.71
+    },
+    {
+      "id": 15,
+      "name": "内蒙古",
+      "majors": 21600,
+      "matched": 4377,
+      "tier2": 6803,
+      "excluded": 10420,
+      "rate": 20.26
+    },
+    {
+      "id": 21,
+      "name": "辽宁",
+      "majors": 21420,
+      "matched": 5862,
+      "tier2": 8334,
+      "excluded": 7224,
+      "rate": 27.37
+    },
+    {
+      "id": 22,
+      "name": "吉林",
+      "majors": 17897,
+      "matched": 3734,
+      "tier2": 6602,
+      "excluded": 7561,
+      "rate": 20.86
+    },
+    {
+      "id": 23,
+      "name": "黑龙江",
+      "majors": 7437,
+      "matched": 1393,
+      "tier2": 3302,
+      "excluded": 2742,
+      "rate": 18.73
+    },
+    {
+      "id": 31,
+      "name": "上海",
+      "majors": 2098,
+      "matched": 419,
+      "tier2": 1017,
+      "excluded": 662,
+      "rate": 19.97
+    },
+    {
+      "id": 32,
+      "name": "江苏",
+      "majors": 7749,
+      "matched": 1089,
+      "tier2": 3300,
+      "excluded": 3360,
+      "rate": 14.05
+    },
+    {
+      "id": 33,
+      "name": "浙江",
+      "majors": 25743,
+      "matched": 5049,
+      "tier2": 10739,
+      "excluded": 9955,
+      "rate": 19.61
+    },
+    {
+      "id": 34,
+      "name": "安徽",
+      "majors": 10311,
+      "matched": 992,
+      "tier2": 5892,
+      "excluded": 3427,
+      "rate": 9.62
+    },
+    {
+      "id": 35,
+      "name": "福建",
+      "majors": 12335,
+      "matched": 2865,
+      "tier2": 5087,
+      "excluded": 4383,
+      "rate": 23.23
+    },
+    {
+      "id": 36,
+      "name": "江西",
+      "majors": 9843,
+      "matched": 2247,
+      "tier2": 4169,
+      "excluded": 3427,
+      "rate": 22.83
+    },
+    {
+      "id": 37,
+      "name": "山东",
+      "majors": 38812,
+      "matched": 8796,
+      "tier2": 14263,
+      "excluded": 15753,
+      "rate": 22.66
+    },
+    {
+      "id": 41,
+      "name": "河南",
+      "majors": 15277,
+      "matched": 2226,
+      "tier2": 6566,
+      "excluded": 6485,
+      "rate": 14.57
+    },
+    {
+      "id": 42,
+      "name": "湖北",
+      "majors": 7365,
+      "matched": 1196,
+      "tier2": 2819,
+      "excluded": 3350,
+      "rate": 16.24
+    },
+    {
+      "id": 43,
+      "name": "湖南",
+      "majors": 9916,
+      "matched": 1248,
+      "tier2": 4429,
+      "excluded": 4239,
+      "rate": 12.59
+    },
+    {
+      "id": 44,
+      "name": "广东",
+      "majors": 9000,
+      "matched": 1435,
+      "tier2": 3341,
+      "excluded": 4224,
+      "rate": 15.94
+    },
+    {
+      "id": 45,
+      "name": "广西",
+      "majors": 9966,
+      "matched": 1130,
+      "tier2": 4500,
+      "excluded": 4336,
+      "rate": 11.34
+    },
+    {
+      "id": 46,
+      "name": "海南",
+      "majors": 4197,
+      "matched": 666,
+      "tier2": 2251,
+      "excluded": 1280,
+      "rate": 15.87
+    },
+    {
+      "id": 50,
+      "name": "重庆",
+      "majors": 26387,
+      "matched": 4440,
+      "tier2": 9812,
+      "excluded": 12135,
+      "rate": 16.83
+    },
+    {
+      "id": 51,
+      "name": "四川",
+      "majors": 11418,
+      "matched": 2516,
+      "tier2": 3898,
+      "excluded": 5004,
+      "rate": 22.04
+    },
+    {
+      "id": 52,
+      "name": "贵州",
+      "majors": 36273,
+      "matched": 4306,
+      "tier2": 15674,
+      "excluded": 16293,
+      "rate": 11.87
+    },
+    {
+      "id": 53,
+      "name": "云南",
+      "majors": 8313,
+      "matched": 107,
+      "tier2": 538,
+      "excluded": 7668,
+      "rate": 1.29
+    },
+    {
+      "id": 54,
+      "name": "西藏",
+      "majors": 206,
+      "matched": 0,
+      "tier2": 15,
+      "excluded": 191,
+      "rate": 0
+    },
+    {
+      "id": 61,
+      "name": "陕西",
+      "majors": 6752,
+      "matched": 1783,
+      "tier2": 2796,
+      "excluded": 2173,
+      "rate": 26.41
+    },
+    {
+      "id": 62,
+      "name": "甘肃",
+      "majors": 7358,
+      "matched": 0,
+      "tier2": 0,
+      "excluded": 7358,
+      "rate": 0
+    },
+    {
+      "id": 63,
+      "name": "青海",
+      "majors": 2647,
+      "matched": 295,
+      "tier2": 790,
+      "excluded": 1562,
+      "rate": 11.14
+    },
+    {
+      "id": 64,
+      "name": "宁夏",
+      "majors": 3560,
+      "matched": 367,
+      "tier2": 1944,
+      "excluded": 1249,
+      "rate": 10.31
+    },
+    {
+      "id": 65,
+      "name": "新疆",
+      "majors": 4916,
+      "matched": 510,
+      "tier2": 1866,
+      "excluded": 2540,
+      "rate": 10.37
+    }
+  ],
+  "examples": {
+    "matched": [
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "建筑学",
+        "code": "10",
+        "campus": "",
+        "score_2025": 605,
+        "rank_2025": 10753,
+        "score_2026": 611,
+        "rank_2026": 10063
+      },
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "行政管理",
+        "code": "12",
+        "campus": "",
+        "score_2025": 605,
+        "rank_2025": 10753,
+        "score_2026": 597,
+        "rank_2026": 13399
+      },
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "英语",
+        "code": "11",
+        "campus": "",
+        "score_2025": 606,
+        "rank_2025": 10538,
+        "score_2026": 597,
+        "rank_2026": 13399
+      },
+      {
+        "school": 1019,
+        "province": "北京",
+        "major": "刑事执行",
+        "code": "12",
+        "campus": "",
+        "score_2025": 229,
+        "rank_2025": 3736,
+        "score_2026": 245,
+        "rank_2026": 2176
+      },
+      {
+        "school": 1019,
+        "province": "北京",
+        "major": "司法警务",
+        "code": "13",
+        "campus": "",
+        "score_2025": 226,
+        "rank_2025": 4013,
+        "score_2026": 236,
+        "rank_2026": 2973
+      },
+      {
+        "school": 1019,
+        "province": "北京",
+        "major": "无人机应用技术",
+        "code": "11",
+        "campus": "",
+        "score_2025": 218,
+        "rank_2025": 4700,
+        "score_2026": 220,
+        "rank_2026": 4346
+      },
+      {
+        "school": 1021,
+        "province": "北京",
+        "major": "针灸推拿学",
+        "code": "10",
+        "campus": "旗山校区",
+        "score_2025": 567,
+        "rank_2025": 19705,
+        "score_2026": 568,
+        "rank_2026": 21326
+      },
+      {
+        "school": 1062,
+        "province": "北京",
+        "major": "汉语言文学",
+        "code": "10",
+        "campus": "",
+        "score_2025": 545,
+        "rank_2025": 25410,
+        "score_2026": 549,
+        "rank_2026": 27079
+      }
+    ],
+    "tier2": [
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "电气工程及其自动化",
+        "reason": "major-code-changed",
+        "code_2025": "37",
+        "code_2026": "36",
+        "score_2025": 610,
+        "score_2026": 613
+      },
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "计算机科学与技术",
+        "reason": "major-code-changed",
+        "code_2025": "36",
+        "code_2026": "39",
+        "score_2025": 604,
+        "score_2026": 611
+      },
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "人工智能",
+        "reason": "major-code-changed",
+        "code_2025": "38",
+        "code_2026": "3A",
+        "score_2025": 600,
+        "score_2026": 609
+      },
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "智能制造工程",
+        "reason": "major-code-changed",
+        "code_2025": "3A",
+        "code_2026": "38",
+        "score_2025": 598,
+        "score_2026": 609
+      },
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "新能源科学与工程",
+        "reason": "major-code-changed",
+        "code_2025": "32",
+        "code_2026": "30",
+        "score_2025": 602,
+        "score_2026": 609
+      },
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "数学类",
+        "reason": "major-code-changed",
+        "code_2025": "3D",
+        "code_2026": "3E",
+        "score_2025": 596,
+        "score_2026": 608
+      },
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "碳储科学与工程",
+        "reason": "major-code-changed",
+        "code_2025": "35",
+        "code_2026": "34",
+        "score_2025": 601,
+        "score_2026": 608
+      },
+      {
+        "school": 1006,
+        "province": "北京",
+        "major": "安全科学与工程类",
+        "reason": "major-code-changed",
+        "code_2025": "33",
+        "code_2026": "31",
+        "score_2025": 599,
+        "score_2026": 608
+      }
+    ],
+    "excluded": {
+      "no-2025-record": {
+        "school": 1006,
+        "province": "北京",
+        "major": "机器人工程",
+        "code": "37",
+        "batch": "本科批",
+        "subject": "综合",
+        "type": "",
+        "campus": ""
+      },
+      "campus-mismatch": {
+        "school": 102,
+        "province": "北京",
+        "major": "理科试验班",
+        "code": "31",
+        "batch": "本科批",
+        "subject": "综合",
+        "type": "",
+        "campus": "思明校区"
+      },
+      "ambiguous-multiple-scores": {
+        "school": 1217,
+        "province": "北京",
+        "major": "口腔医学",
+        "code": "32",
+        "batch": "本科批",
+        "subject": "综合",
+        "type": "",
+        "campus": ""
+      },
+      "missing-major-code": {
+        "school": 217,
+        "province": "北京",
+        "major": "计算机科学与技术",
+        "code": "",
+        "batch": "本科批",
+        "subject": "综合",
+        "type": "",
+        "campus": ""
+      },
+      "type-mismatch": {
+        "school": 2292,
+        "province": "北京",
+        "major": "现代物流管理",
+        "code": "19",
+        "batch": "专科批",
+        "subject": "综合",
+        "type": "中外合作办学",
+        "campus": ""
+      },
+      "batch-mismatch": {
+        "school": 30,
+        "province": "北京",
+        "major": "新能源科学与工程",
+        "code": "BC",
+        "batch": "本科提前批B段",
+        "subject": "综合",
+        "type": "",
+        "campus": ""
+      },
+      "no-2025-school": {
+        "school": 604,
+        "province": "北京",
+        "major": "应急技术与管理",
+        "code": "40",
+        "batch": "本科批",
+        "subject": "综合",
+        "type": "",
+        "campus": ""
+      },
+      "subject-mismatch": {
+        "school": 1011,
+        "province": "河北",
+        "major": "应用心理学",
+        "code": "17",
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "",
+        "campus": ""
+      }
+    }
+  },
+  "elapsedMs": 64958
+}
