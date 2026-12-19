@@ -83,6 +83,9 @@ python scripts\gaokao_cn_full.py `
 - 原 `partition.json=unstable` 但已有通过校验的 `repair/` 时，`--resume` 可直接识别，不重取；首次运行刚发现并写成 `unstable` 的分区也会在同一次运行内立即尝试修复，不必等下一轮；修复成功后 `done_parts` 才增加，`task` 才可能 `complete`。
 - 断点允许此前已标记 `unstable` 的分区进入修复；修复失败的省份下次只重取该省，不同省页不混用。`repair.json` 是当前尝试状态，原始全国页是证据，不覆盖。
 - 若分省重取后仍有重复，脚本会进入严格的二次补救：只从该校/年/招生省完全匹配的不可变全国原始页取出同省行，与该省全部已缓存页按 `row_key` 合并；两边都必须页号连续、页内 `items/unique/keys/sha256` 一致、各自 `numFound` 稳定，同键内容必须完全相同。只有合并唯一数严格等于该省 `numFound`，且最终 31 省并集仍等于全国 `numFound`，才在 `repair/province-<pid>/secondary/` 写 `rows.jsonl` 和逐行 `evidence.jsonl`（来源页、行号、文件 sha256、原值 sha256）；不伪造 `page-*.jsonl`，不覆盖任一原始分片或缓存。任一条件不满足仍标缺。
+- `--repair-one` 还会在“省内有重复且唯一数不足、与已有全国/省证据并集仍不足”时做有界第三层重取：同一公开 GET、同一 `local_province_id` 和参数且无排序，先按 `size=10` 从第 1 页重取整省；若 `size=10` 自身仍有重复且并集未满，再每种一次尝试 `size=19`，必要时 `size=17`，绝不超过 20。只有 API 1090 小页才按原规则改用 `size=5`，其他错误立即停止。分页以该层实际 `size` 停止，逐页严查页号、页长、校/年/招生省、`numFound` 恒定；每个 size 的原始响应、规范化页、meta 和缓存都独立放在 `repair/province-<pid>/extra/size10|19|17|5/`，绝不覆盖原全国页、原省页或 secondary 证据。复跑只读取已有不可变证据，不重发已完成请求。
+- 第三层的完整性门槛不是“单个页序自身唯一”，而是全国、原省、已完成的 size10 和 size19/17 等全部证据按 `row_key` 合并后同键同值、无遗漏，且并集唯一数恰好等于该省 `numFound`；允许某个页序自身重复，缺页、长度不符、另有键、同键异值或差一都失败，不凑数。
+- 第三层成功时 `extra/partition.json` 记录 `source=province-extra-size10+size19`（必要时含 `+size17` 和短页 size）及 `sizes`；每行 evidence 带来源类型、相对路径、页号、行号、文件哈希、原始响应哈希和原值哈希。所有路径统一相对 `year-YYYY` 分区根（全国 `page-*`、省 `repair/province-<pid>/page-*`、额外 `repair/province-<pid>/extra/sizeN/*`），验收器只在该根内解析。`national` 来源核全国分区及全国页 meta 的全国 `num_found`（如 290），省/额外来源核目标省 `num_found`（如 206）；扫描来源页时按目标招生省过滤，允许同页混有其他省。旧版单 `size10|size5` 结果仍兼容；旧版主进程不认识 `extra/` 证据时可能继续把该分区当 `unstable`，但不会删除/覆盖它。待旧进程结束或确认不再访问后，新版 `--resume`/`--repair-one` 读取已有证据重新聚合，不重抓。
 - 全量进程仍在运行时，**不要**对同一分区另起修复。对已落盘 `partition.json(status=unstable)` 且尚无已完成 repair 的单分区，可在调度者确认主进程不会再访问该分区后，单独执行（不写 `summary.json`，不改原分区和原分片）：
   ```powershell
   python scripts\gaokao_cn_full.py --root $ROOT --batch full-2026-2020-v1 `
@@ -136,6 +139,8 @@ https://api.zjzw.cn/web/api/?page=1&school_id=140&size=20&uri=apidata%2Fapi%2Fgk
         province-11/ ... province-65/
           page-*.jsonl / page-*.meta.json   # meta 带 repair_province_id
           rows.jsonl / partition.json
+          secondary/        # 全国+省页严格合并，逐行 evidence
+          extra/            # 有界 size=10/19/17（1090 时 5）重取，独立 raw/evidence
         rows.jsonl             # 31 省按省码顺序拼接，通过校验才写
         repair.json            # complete/unstable + original_num_found
     state/pages.jsonl          # 每页追加状态
@@ -198,7 +203,7 @@ python scripts\gaokao_cn_verify.py `
 - 全量完成门禁：只有 manifest 的 `school_count×years×datasets` 组合全部落盘（每个 dataset/year 的唯一校数等于 `school_count`，无多余/遗漏）、`summary.status=complete` 且无 pending/hard error 时，才输出 `report.status=complete`。`summary.status=running` 即使当前分区全部通过，也只能是 `in_progress`；`summary.status=blocked` 或 `complete` 但计划未齐时判 `failed`。
 - `ok` 只表示**本次已验收范围**是否通过；进行中的健康批次可以 `ok=true` 但 `status=in_progress`，同时给出 `pending.planned_total/accepted_total/missing_total/by_year_dataset`。不要把 `ok=true` 当成全量完成。
 - 没有 `summary.json` 的合成小样保持向前兼容：无 manifest 时按已观察分区判断；有 manifest 时仍要求其规划组合齐全，不能借小样冒充全量。
-- 若原 `partition.json=unstable` 且 `repair/repair.json=complete`，验收脚本会把修复当作已核验分区（`partitions.repaired`）：普通省逐省核 31 个 `repair/province-*` 的 `partition.json`、页号、`repair_province_id`、省名→省码、校/年、`rows.jsonl` 和总唯一数；二次补救省还会逐行核 `secondary/evidence.jsonl` 的来源页、行号、文件/原值 sha256 和同键等值。必须与原始全国 `numFound` 严格一致，且 `repair/rows.jsonl` 是按省码顺序的省 rows 拼接；任一条不满足仍算缺。
+- 若原 `partition.json=unstable` 且 `repair/repair.json=complete`，验收脚本会把修复当作已核验分区（`partitions.repaired`）：普通省逐省核 31 个 `repair/province-*` 的 `partition.json`、页号、`repair_province_id`、省名→省码、校/年、`rows.jsonl` 和总唯一数；二次补救省逐行核 `secondary/evidence.jsonl` 的来源页、行号、文件/原值 sha256 和同键等值；第三层省核 `extra/partition.json` 中每个 size 的 raw（URL 的 page/size/省码）、页元数据、页号、页长、逐行 evidence 的来源路径/页号/行号/文件与原值哈希，并按全国、省、size10、size19/17 全部证据合并复核 rows/evidence 哈希、遗漏和同键异值。必须与原始全国 `numFound` 严格一致，且 `repair/rows.jsonl` 是按省码顺序的省 rows 拼接；任一条不满足仍算缺。
 - 只打开完成的 `page-*.jsonl` / `page-*.meta.json`，跳过 `*.tmp`；`summary.json`/meta 读取遇到 Windows `WinError 5` 会有限重试。
 - 逐页核对 `numFound` 恒定、页号连续、meta 的 `items/unique/keys/sha256` 与页文件一致、累计长度/并集唯一数等于 `numFound`；分区 `rows.jsonl` 必须等于按页序拼接的字节。
 - 字段核对：`province_id` 是院校所在地，按源值允许 31 个内地省码，以及香港 81、澳门 82（仅当 `school_province` 名称分别为香港/香港特别行政区、澳门/澳门特别行政区时）；`admission_province_id` 是招生省，仍只允许 31 省码，`81/82` 不得作招生省；专业 `province_id=null`；`special_group != major_name`；状态枚举合法。`81/82` 不进入 31 省修复集合。

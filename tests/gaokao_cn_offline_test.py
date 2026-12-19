@@ -354,6 +354,132 @@ class SecondaryRepairFake:
                                           "item": [self.item(i) for i in ids]}}
 
 
+class Extra206RepairFake:
+    """Province 11: size20 union 205/206; extra size10 returns 206 unique.
+
+    The existing province pages contain 206 rows but one duplicate, so the
+    ordinary and secondary paths cannot reach numFound=206. The bounded third
+    layer re-fetches the same province at size=10 from page 1.
+    """
+    def __init__(self, drop_extra_page=False, force_1090=False):
+        self.requests = 0
+        self.drop_extra_page = drop_extra_page
+        self.force_1090 = force_1090
+
+    @staticmethod
+    def item(i):
+        return {
+            "school_id": 1, "year": 2026, "province_id": 11,
+            "local_province_name": "北京", "min": 600 + i,
+            "min_section": 1000 + i, "local_batch_name": "本科批",
+            "name": "测试大学",
+        }
+
+    def get(self, url):
+        self.requests += 1
+        pid = int(url.split("local_province_id=")[1].split("&")[0])
+        page = int(url.split("page=")[1].split("&")[0])
+        size = int(url.split("size=")[1].split("&")[0])
+        if pid != 11:
+            return {"code": "0000", "data": {"numFound": 0, "item": []}}
+        if size == 20:
+            if page <= 10:
+                ids = list(range((page - 1) * 20 + 1, page * 20 + 1))
+            elif page == 11:
+                ids = [201, 202, 203, 204, 205, 1]  # 206 items, 205 unique
+            else:
+                ids = []
+            return {"code": "0000", "data": {"numFound": 206,
+                                              "item": [self.item(i) for i in ids]}}
+        if size == 10:
+            if self.force_1090:
+                raise full.ApiCodeError("1090", "page too large")
+            if self.drop_extra_page and page == 21:
+                return {"code": "0000", "data": {"numFound": 206, "item": []}}
+            start = (page - 1) * 10
+            count = max(0, min(10, 206 - start))
+            return {"code": "0000", "data": {"numFound": 206,
+                                              "item": [self.item(i) for i in range(start + 1, start + count + 1)]}}
+        if size == 5:
+            start = (page - 1) * 5
+            count = max(0, min(5, 206 - start))
+            return {"code": "0000", "data": {"numFound": 206,
+                                              "item": [self.item(i) for i in range(start + 1, start + count + 1)]}}
+        raise AssertionError(f"unexpected size {size}")
+
+
+class ExtraBoundaryFake:
+    """size10 returns 206 items/200 unique; size19/17 can close the gap."""
+
+    def __init__(self, size19="full", size17="full", drop19=False, conflict=False):
+        self.requests = 0
+        self.urls = []
+        self.size19 = size19
+        self.size17 = size17
+        self.drop19 = drop19
+        self.conflict = conflict
+
+    @staticmethod
+    def item(i, val=None):
+        return {
+            "school_id": 1, "year": 2026, "province_id": 11,
+            "local_province_name": "北京", "min": (600 + i) if val is None else val,
+            "min_section": 1000 + i, "local_batch_name": "本科批",
+            "name": "测试大学",
+        }
+
+    def get(self, url):
+        self.requests += 1
+        pid = int(url.split("local_province_id=")[1].split("&")[0])
+        page = int(url.split("page=")[1].split("&")[0])
+        size = int(url.split("size=")[1].split("&")[0])
+        if pid != 11:
+            return {"code": "0000", "data": {"numFound": 0, "item": []}}
+        if size == 20:
+            if page <= 10:
+                ids = list(range((page - 1) * 20 + 1, page * 20 + 1))
+            elif page == 11:
+                ids = [201, 202, 203, 204, 205, 1]
+            else:
+                ids = []
+            return {"code": "0000", "data": {"numFound": 206,
+                                              "item": [self.item(i) for i in ids]}}
+        if size == 10:
+            if page <= 20:
+                ids = list(range((page - 1) * 10 + 1, page * 10 + 1))
+            elif page == 21:
+                ids = [201, 202, 203, 204, 205, 1]
+            else:
+                ids = []
+            return {"code": "0000", "data": {"numFound": 206,
+                                              "item": [self.item(i) for i in ids]}}
+        if size == 19:
+            if self.drop19 and page == 5:
+                return {"code": "0000", "data": {"numFound": 206, "item": []}}
+            if self.size19 == "short":
+                ids = (list(range((page - 1) * 19 + 1, page * 19 + 1))
+                       if page <= 10 else [201, 202, 203, 204, 205] + [1] * 11)
+            else:
+                ids = list(range((page - 1) * 19 + 1, min(page * 19, 206) + 1))
+            val = 999 if self.conflict else None
+            return {"code": "0000", "data": {"numFound": 206,
+                                              "item": [self.item(i, val if i == 100 else None)
+                                                       for i in ids]}}
+        if size == 17:
+            if self.size17 == "short":
+                ids = (list(range((page - 1) * 17 + 1, page * 17 + 1))
+                       if page <= 12 else [205, 1])
+            else:
+                ids = list(range((page - 1) * 17 + 1, min(page * 17, 206) + 1))
+            return {"code": "0000", "data": {"numFound": 206,
+                                              "item": [self.item(i) for i in ids]}}
+        if size == 5:
+            ids = list(range((page - 1) * 5 + 1, min(page * 5, 206) + 1))
+            return {"code": "0000", "data": {"numFound": 206,
+                                              "item": [self.item(i) for i in ids]}}
+        raise AssertionError(f"unexpected size {size}")
+
+
 class RepairTest(unittest.TestCase):
     def test_secondary_merge_national_and_province_duplicates(self):
         with tempfile.TemporaryDirectory() as td:
@@ -621,7 +747,416 @@ class RepairTest(unittest.TestCase):
             self.assertEqual(report["pages"]["num_found_changed"], 0)
             self.assertTrue(report["ok"], report["partition_issues"])
 
-    def test_verifier_rejects_single_unstable_shard(self):
+    def test_extra_206_repair_and_verify(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            batch = root / "batches" / "b1"
+            pdir = batch / "parts" / "province" / "school-1" / "year-2026"
+            pdir.mkdir(parents=True)
+            write_json(pdir / "partition.json", {
+                "dataset": "province", "school_id": 1, "year": 2026,
+                "status": "unstable", "num_found": 206, "items": 206,
+                "unique": 205, "dupes": 1,
+            })
+            write_json(batch / "manifest.json", {"school_count": 1, "years": [2026],
+                                                  "datasets": ["province"]})
+            args = type("Args", (), {"batch": "b1", "resume": True,
+                                     "repair_one": True, "max_pages": 100})()
+            fake = Extra206RepairFake()
+            ok, meta, err = full.repair_partition(
+                fake, root, pdir, "province", 1, 2026, 206, args)
+            self.assertTrue(ok, err)
+            self.assertEqual(meta["extra_provinces"], [11])
+            ep = pdir / "repair" / "province-11" / "extra" / "partition.json"
+            extra = json.loads(ep.read_text(encoding="utf-8"))
+            self.assertEqual(extra["source"], "province-extra-size10")
+            self.assertEqual(extra["unique"], 206)
+            rows = list((pdir / "repair" / "province-11" / "extra" / "rows.jsonl")
+                        .read_text(encoding="utf-8").splitlines())
+            self.assertEqual(len(rows), 206)
+            ok2, _psum, err2 = full._repair_province_ok(
+                pdir / "repair" / "province-11", "province", 1, 2026, 11)
+            self.assertTrue(ok2, err2)
+            report, *_ = verify.verify(root, "b1", [2026], 20, 0, False)
+            self.assertEqual(report["partitions"]["repaired"], 1)
+            out0 = Path(str(root) + "-report0.json")
+            rc0 = verify.main(["--root", str(root), "--batch", "b1", "--out", str(out0),
+                               "--years", "2026", "--no-cache-check"])
+            report0 = json.loads(out0.read_text(encoding="utf-8"))
+            self.assertEqual(rc0, 0, json.dumps(report0, ensure_ascii=False))
+            self.assertTrue(report0["ok"], json.dumps(report0, ensure_ascii=False))
+            out0.unlink()
+
+            # A missing extra raw/page must make the verifier reject the
+            # derived repair, even though rows/evidence themselves still parse.
+            (pdir / "repair" / "province-11" / "extra" / "size10" / "raw"
+             / "page-0021.json").unlink()
+            ok3, _ep3, err3 = full._extra_province_ok(
+                pdir / "repair" / "province-11", "province", 1, 2026, 11)
+            self.assertFalse(ok3, err3)
+            out = Path(str(root) + "-report2.json")
+            rc = verify.main(["--root", str(root), "--batch", "b1", "--out", str(out),
+                              "--years", "2026", "--no-cache-check"])
+            self.assertEqual(rc, 2)
+            report2 = json.loads(out.read_text(encoding="utf-8"))
+            self.assertFalse(report2["ok"])
+            out.unlink()
+
+    def test_extra_206_rejects_short_page(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            batch = root / "batches" / "b1"
+            pdir = batch / "parts" / "province" / "school-1" / "year-2026"
+            pdir.mkdir(parents=True)
+            write_json(pdir / "partition.json", {
+                "dataset": "province", "school_id": 1, "year": 2026,
+                "status": "unstable", "num_found": 206,
+                "items": 206, "unique": 205, "dupes": 1,
+            })
+            args = type("Args", (), {"repair_one": True, "resume": True,
+                                     "batch": "b1", "max_pages": 100})()
+            fake = Extra206RepairFake(drop_extra_page=True)
+            ok, meta, err = full.repair_partition(
+                fake, root, pdir, "province", 1, 2026, 206, args)
+            self.assertFalse(ok)
+            self.assertIn("length", err or "")
+            self.assertFalse((pdir / "repair" / "province-11" / "extra"
+                              / "partition.json").exists())
+
+    def test_extra_boundary_206_fills_with_size19_and_idempotent(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            batch = root / "batches" / "b1"
+            pdir = batch / "parts" / "province" / "school-1" / "year-2026"
+            pdir.mkdir(parents=True)
+            write_json(pdir / "partition.json", {
+                "dataset": "province", "school_id": 1, "year": 2026,
+                "status": "unstable", "num_found": 206, "items": 206,
+                "unique": 205, "dupes": 1,
+            })
+            write_json(batch / "manifest.json", {"school_count": 1, "years": [2026],
+                                                  "datasets": ["province"]})
+            args = type("Args", (), {"batch": "b1", "resume": True,
+                                     "repair_one": True, "max_pages": 100})()
+            fake = ExtraBoundaryFake()
+            ok, meta, err = full.repair_partition(
+                fake, root, pdir, "province", 1, 2026, 206, args)
+            self.assertTrue(ok, err)
+            ep = pdir / "repair" / "province-11" / "extra" / "partition.json"
+            extra = json.loads(ep.read_text(encoding="utf-8"))
+            self.assertEqual(extra["source"], "province-extra-size10+size19")
+            self.assertEqual(extra["sizes"], [10, 19])
+            self.assertEqual(extra["unique"], 206)
+            pp = pdir / "repair" / "province-11"
+            self.assertTrue(full._extra_union_ok(pp, "province", 1, 2026, 11)[0])
+            report, *_ = verify.verify(root, "b1", [2026], 20, 0, False)
+            self.assertEqual(report["partitions"]["repaired"], 1)
+            self.assertTrue(report["ok"], report["partition_issues"])
+            paths = [ep, pp / "extra" / "rows.jsonl", pp / "extra" / "evidence.jsonl"]
+            hashes = [p.read_bytes() for p in paths]
+            requests = fake.requests
+            ok2, _meta2, err2 = full.repair_partition(
+                fake, root, pdir, "province", 1, 2026, 206, args)
+            self.assertTrue(ok2, err2)
+            self.assertEqual(fake.requests, requests)
+            for p, data in zip(paths, hashes):
+                self.assertEqual(p.read_bytes(), data)
+
+    def test_extra_boundary_real_layout_keeps_national_province_and_190_cache(self):
+        """National pages live under year-YYYY; all evidence paths must be
+        relative to that root. size10 has 190 cached rows; only its last two
+        pages plus the size19 boundary may be requested."""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pdir = root / "batches" / "b1" / "parts" / "province" / "school-1" / "year-2026"
+            pp = pdir / "repair" / "province-11"
+            pdir.mkdir(parents=True)
+            pp.mkdir(parents=True)
+            fake = ExtraBoundaryFake()
+
+            def page_ids(page, size=20):
+                if page <= 10:
+                    return list(range((page - 1) * size + 1, page * size + 1))
+                return [201, 202, 203, 204, 205, 1]
+
+            for page in range(1, 12):
+                rows = [full.normalize("province", fake.item(i), "b1", "测试大学")
+                        for i in page_ids(page)]
+                write_page_files(pdir, page, rows, "province", 1, 2026, 206)
+                keys = [r["dedup_key"] for r in rows]
+                full.write_page(pp, page, rows, 206, keys, "province", 1, 2026,
+                                False, 20, [], repair_province_id=11)
+            full.write_partition_summary(pdir, "province", 1, 2026,
+                                         full.load_pages(pdir), "complete")
+
+            # Prime 19 complete size10 pages (190 rows), then stop as if the
+            # previous attempt hit its page budget. No final extra result exists.
+            ok, _bundle, _err, _is1090 = full._try_extra_size(
+                fake, pp, "province", 1, 2026, 11, 10, 19)
+            self.assertFalse(ok)
+            self.assertEqual(fake.requests, 19)
+            fake.requests = 0
+
+            ok, meta, err = full.build_extra_repair(
+                fake, pp, "province", 1, 2026, 11, 100, "b1")
+            self.assertTrue(ok, err)
+            self.assertEqual(meta["source"], "province-extra-size10+size19")
+            self.assertEqual(meta["sizes"], [10, 19])
+            # size10 pages 20-21 plus all 11 size19 pages; the 190 cached
+            # pages are not requested again.
+            self.assertEqual(fake.requests, 13)
+
+            ok, _psum, err = full._extra_union_ok(pp, "province", 1, 2026, 11)
+            self.assertTrue(ok, err)
+            ok, reason, _rows = verify.extra_union_layout(
+                pp, "province", 1, 2026, 11, meta)
+            self.assertTrue(ok, reason)
+
+            ev = [json.loads(line) for line in
+                  (pp / "extra" / "evidence.jsonl").read_text(encoding="utf-8")
+                  .splitlines() if line]
+            paths = {src["path"] for item in ev for src in item["sources"]}
+            self.assertTrue(any(p.startswith("page-") for p in paths))
+            self.assertTrue(any(p.startswith("repair/province-11/page-")
+                                for p in paths))
+            self.assertTrue(any("repair/province-11/extra/size10/" in p
+                                for p in paths))
+            self.assertTrue(any("repair/province-11/extra/size19/" in p
+                                for p in paths))
+
+            bytes_before = [(pp / "extra" / "partition.json").read_bytes(),
+                            (pp / "extra" / "rows.jsonl").read_bytes(),
+                            (pp / "extra" / "evidence.jsonl").read_bytes()]
+            fake.requests = 0
+            ok, _meta2, err2 = full.build_extra_repair(
+                fake, pp, "province", 1, 2026, 11, 100, "b1")
+            self.assertTrue(ok, err2)
+            self.assertEqual(fake.requests, 0)
+            self.assertEqual(bytes_before,
+                             [(pp / "extra" / "partition.json").read_bytes(),
+                              (pp / "extra" / "rows.jsonl").read_bytes(),
+                              (pp / "extra" / "evidence.jsonl").read_bytes()])
+
+    def test_extra_union_national_290_province_206_mixed_page_tamper(self):
+        """National evidence has its own numFound, and national pages may mix
+        other admission provinces; only target-province rows are evidence."""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pdir = root / "batches" / "b1" / "parts" / "province" / "school-1" / "year-2026"
+            pp = pdir / "repair" / "province-11"
+            pdir.mkdir(parents=True)
+            pp.mkdir(parents=True)
+            fake = ExtraBoundaryFake()
+
+            def target_item(i, val=None):
+                return fake.item(i, val)
+
+            def other_item(i):
+                item = fake.item(i)
+                item.update({"province_id": 12, "local_province_name": "天津",
+                             "school_id": 1, "year": 2026})
+                return item
+
+            # National total 290: 206 target-province rows (one duplicate) plus
+            # 84 rows from another admission province. The last two pages mix
+            # provinces, which is legal for national evidence.
+            national_ids = []
+            for page in range(1, 16):
+                if page <= 10:
+                    items = [target_item(i) for i in
+                             range((page - 1) * 20 + 1, page * 20 + 1)]
+                elif page == 11:
+                    items = [target_item(i) for i in [201, 202, 203, 204, 205, 1]]
+                    items += [other_item(1000 + i) for i in range(14)]
+                elif page <= 14:
+                    start = 1000 + 14 + (page - 12) * 20
+                    items = [other_item(i) for i in range(start, start + 20)]
+                else:
+                    start = 1000 + 14 + 3 * 20
+                    items = [other_item(i) for i in range(start, start + 10)]
+                rows = [full.normalize("province", x, "b1", "测试大学")
+                        for x in items]
+                write_page_files(pdir, page, rows, "province", 1, 2026, 290)
+                national_ids.extend(ids for ids in [len(rows)])
+            self.assertEqual(sum(national_ids), 290)
+            full.write_partition_summary(pdir, "province", 1, 2026,
+                                         full.load_pages(pdir), "complete")
+            self.assertEqual(json.loads((pdir / "partition.json").read_text(
+                encoding="utf-8"))["num_found"], 290)
+
+            for page in range(1, 12):
+                ids = ([201, 202, 203, 204, 205, 1] if page == 11 else
+                       list(range((page - 1) * 20 + 1, page * 20 + 1)))
+                rows = [full.normalize("province", target_item(i), "b1", "测试大学")
+                        for i in ids]
+                keys = [r["dedup_key"] for r in rows]
+                full.write_page(pp, page, rows, 206, keys, "province", 1, 2026,
+                                False, 20, [], repair_province_id=11)
+
+            ok, meta, err = full.build_extra_repair(
+                fake, pp, "province", 1, 2026, 11, 100, "b1")
+            self.assertTrue(ok, err)
+            self.assertEqual(meta["num_found"], 206)
+            self.assertEqual(meta["unique"], 206)
+            ok, _psum, err = full._extra_union_ok(pp, "province", 1, 2026, 11)
+            self.assertTrue(ok, err)
+            ok, reason, _rows = verify.extra_union_layout(
+                pp, "province", 1, 2026, 11, meta)
+            self.assertTrue(ok, reason)
+
+            fake.requests = 0
+            ok, _meta2, err2 = full.build_extra_repair(
+                fake, pp, "province", 1, 2026, 11, 100, "b1")
+            self.assertTrue(ok, err2)
+            self.assertEqual(fake.requests, 0)
+
+            ev = [json.loads(line) for line in
+                  (pp / "extra" / "evidence.jsonl").read_text(encoding="utf-8")
+                  .splitlines() if line]
+            national_refs = [src for item in ev for src in item["sources"]
+                             if src["which"] == "national"]
+            self.assertTrue(national_refs)
+            self.assertTrue(all(src["num_found"] == 290 for src in national_refs))
+
+            npart = pdir / "partition.json"
+            nbytes = npart.read_bytes()
+            tampered = json.loads(nbytes.decode("utf-8"))
+            tampered["num_found"] = 291
+            npart.write_text(json.dumps(tampered, ensure_ascii=False),
+                             encoding="utf-8")
+            self.assertFalse(full._extra_union_ok(
+                pp, "province", 1, 2026, 11)[0])
+            self.assertFalse(verify.extra_union_layout(
+                pp, "province", 1, 2026, 11, meta)[0])
+            npart.write_bytes(nbytes)
+
+            meta_path = pdir / "page-0011.meta.json"
+            mbytes = meta_path.read_bytes()
+            m = json.loads(mbytes.decode("utf-8"))
+            m["num_found"] = 289
+            meta_path.write_text(json.dumps(m, ensure_ascii=False),
+                                 encoding="utf-8")
+            self.assertFalse(full._extra_union_ok(
+                pp, "province", 1, 2026, 11)[0])
+            self.assertFalse(verify.extra_union_layout(
+                pp, "province", 1, 2026, 11, meta)[0])
+            meta_path.write_bytes(mbytes)
+
+    def test_extra_boundary_falls_to_size17_when_size19_short(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pdir = root / "batches" / "b1" / "parts" / "province" / "school-1" / "year-2026"
+            pp = pdir / "repair" / "province-11"
+            pp.mkdir(parents=True)
+            rows = [full.normalize("province", Extra206RepairFake.item(i), None, None)
+                    for i in list(range(1, 206)) + [1]]
+            full.write_page(pp, 1, rows, 206, [r["dedup_key"] for r in rows],
+                            "province", 1, 2026, False, 20,
+                            repair_province_id=11)
+            full.write_partition_summary(pp, "province", 1, 2026,
+                                         full.load_pages(pp), "complete")
+            full.build_rows_file(pp, full.load_pages(pp))
+            fake = ExtraBoundaryFake(size19="short", size17="full")
+            ok, meta, err = full.build_extra_repair(
+                fake, pp, "province", 1, 2026, 11, 100)
+            self.assertTrue(ok, err)
+            self.assertEqual(meta["source"], "province-extra-size10+size17+size19")
+            self.assertEqual(meta["sizes"], [10, 17, 19])
+            self.assertEqual(meta["unique"], 206)
+            self.assertTrue(full._extra_union_ok(pp, "province", 1, 2026, 11)[0])
+
+    def test_extra_boundary_still_missing_does_not_write_success(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pdir = root / "batches" / "b1" / "parts" / "province" / "school-1" / "year-2026"
+            pdir.mkdir(parents=True)
+            write_json(pdir / "partition.json", {
+                "dataset": "province", "school_id": 1, "year": 2026,
+                "status": "unstable", "num_found": 206, "items": 206,
+                "unique": 205, "dupes": 1,
+            })
+            args = type("Args", (), {"batch": "b1", "resume": True,
+                                     "repair_one": True, "max_pages": 100})()
+            ok, _meta, _err = full.repair_partition(
+                ExtraBoundaryFake(size19="short", size17="short"),
+                root, pdir, "province", 1, 2026, 206, args)
+            self.assertFalse(ok)
+            self.assertFalse((pdir / "repair" / "province-11" / "extra"
+                              / "partition.json").exists())
+
+    def test_extra_boundary_conflict_and_missing_page_rejected(self):
+        for kwargs in ({"conflict": True}, {"drop19": True}):
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                pdir = root / "batches" / "b1" / "parts" / "province" / "school-1" / "year-2026"
+                pdir.mkdir(parents=True)
+                write_json(pdir / "partition.json", {
+                    "dataset": "province", "school_id": 1, "year": 2026,
+                    "status": "unstable", "num_found": 206, "items": 206,
+                    "unique": 205, "dupes": 1,
+                })
+                args = type("Args", (), {"batch": "b1", "resume": True,
+                                         "repair_one": True, "max_pages": 100})()
+                ok, _meta, _err = full.repair_partition(
+                    ExtraBoundaryFake(**kwargs), root, pdir, "province", 1, 2026, 206, args)
+                self.assertFalse(ok)
+                self.assertFalse((pdir / "repair" / "province-11" / "extra"
+                                  / "partition.json").exists())
+
+    def test_extra_boundary_evidence_tamper_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            pdir = root / "batches" / "b1" / "parts" / "province" / "school-1" / "year-2026"
+            pdir.mkdir(parents=True)
+            write_json(pdir / "partition.json", {
+                "dataset": "province", "school_id": 1, "year": 2026,
+                "status": "unstable", "num_found": 206, "items": 206,
+                "unique": 205, "dupes": 1,
+            })
+            args = type("Args", (), {"batch": "b1", "resume": True,
+                                     "repair_one": True, "max_pages": 100})()
+            ok, _meta, err = full.repair_partition(
+                ExtraBoundaryFake(), root, pdir, "province", 1, 2026, 206, args)
+            self.assertTrue(ok, err)
+            pp = pdir / "repair" / "province-11"
+            (pp / "extra" / "size19" / "page-0005.jsonl").write_text("{}\n",
+                                                                     encoding="utf-8")
+            self.assertFalse(full._extra_union_ok(pp, "province", 1, 2026, 11)[0])
+            report, *_ = verify.verify(root, "b1", [2026], 20, 0, False)
+            self.assertGreater(report["partitions"]["hard_error"], 0)
+
+    def test_extra_206_falls_back_to_size5_on_1090(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            batch = root / "batches" / "b1"
+            pdir = batch / "parts" / "province" / "school-1" / "year-2026"
+            pdir.mkdir(parents=True)
+            write_json(pdir / "partition.json", {
+                "dataset": "province", "school_id": 1, "year": 2026,
+                "status": "unstable", "num_found": 206, "items": 206,
+                "unique": 205, "dupes": 1,
+            })
+            args = type("Args", (), {"repair_one": True, "batch": "b1",
+                                     "max_pages": 100})()
+            # Build the two immutable source page sets directly; the extra
+            # builder is what must choose size=5 after a simulated 1090.
+            pp = pdir / "repair" / "province-11"
+            pp.mkdir(parents=True)
+            rows = [full.normalize("province", Extra206RepairFake.item(i), None, None)
+                    for i in list(range(1, 206)) + [1]]
+            full.write_page(pp, 1, rows, 206, [r["dedup_key"] for r in rows],
+                            "province", 1, 2026, False, 20,
+                            repair_province_id=11)
+            full.write_partition_summary(pp, "province", 1, 2026,
+                                         full.load_pages(pp), "complete")
+            full.build_rows_file(pp, full.load_pages(pp))
+            fake = Extra206RepairFake(force_1090=True)
+            ok, meta, err = full.build_extra_repair(
+                fake, pp, "province", 1, 2026, 11, 100)
+            self.assertTrue(ok, err)
+            self.assertEqual(meta["source"], "province-extra-size5")
+            self.assertEqual(meta["unique"], 206)
+
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             batch = root / "batches" / "b1"

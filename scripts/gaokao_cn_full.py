@@ -1000,10 +1000,665 @@ def build_secondary_repair(ppdir: Path, dataset: str, school_id: int,
     return True, meta2, None
 
 
+def extra_repair_dir(ppdir: Path) -> Path:
+    return ppdir / "extra"
+
+
+def _extra_size_dir(ppdir: Path, size: int) -> Path:
+    return extra_repair_dir(ppdir) / f"size{size}"
+
+
+def _extra_raw_path(size_dir: Path, page: int) -> Path:
+    return size_dir / "raw" / f"page-{page:04d}.json"
+
+
+def _extra_page_path(size_dir: Path, page: int) -> Path:
+    return size_dir / f"page-{page:04d}.jsonl"
+
+
+def extra_repair_eligible(ppdir: Path, dataset: str, school_id: int,
+                          year: int, province_id: int) -> bool:
+    """Only a province page set with duplicates AND a unique shortfall is
+    eligible for the bounded extra re-fetch."""
+    records, nf, _pages, err = _page_rows_for_repair(
+        ppdir, dataset, school_id, year, province_id, "province", True)
+    if err or not records:
+        return False
+    keys = {r.get("dedup_key") or r.get("source_record_id") or sha256(canon(r))
+            for r, _ref in records}
+    return len(keys) < nf and len(records) > len(keys)
+
+
+def _write_extra_raw(size_dir: Path, page: int, rec: dict) -> tuple[bool, str | None]:
+    path = _extra_raw_path(size_dir, page)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        old = read_json(path)
+        if not old or sha256(canon(old.get("body"))) != sha256(canon(rec.get("body"))):
+            return False, f"extra raw page {page} already exists with different body"
+        return True, None
+    atomic_json(path, rec)
+    return True, None
+
+
+def _write_extra_page(size_dir: Path, page: int, rows: list[dict], nf: int,
+                      keys: list[str], dataset: str, school_id: int,
+                      year: int, size: int, province_id: int) -> tuple[bool, str | None]:
+    path = _extra_page_path(size_dir, page)
+    if path.exists():
+        meta = read_json(page_meta(size_dir, page))
+        if not meta or int(meta.get("page", -1)) != page \
+                or int(meta.get("items", -1)) != len(rows) \
+                or int(meta.get("unique", -1)) != len(set(keys)) \
+                or int(meta.get("num_found", -1)) != nf \
+                or meta.get("repair_province_id") != province_id \
+                or int(meta.get("page_size", -1)) != size \
+                or meta.get("sha256") != _page_file_sha(path):
+            return False, f"extra page {page} already exists but is invalid"
+        return True, None
+    write_page(size_dir, page, rows, nf, keys, dataset, school_id, year,
+               False, size, [], repair_province_id=province_id)
+    return True, None
+
+
+def _extra_pages_rows(ppdir: Path, size_dir: Path, dataset: str, school_id: int,
+                      year: int, province_id: int, size: int
+                      ) -> tuple[list[dict] | None, list[dict] | None, int, int, str | None]:
+    """Read a complete sizeN page set without requiring it to be unique.
+
+    A single page sequence may contain duplicate keys; duplicates are merged
+    across the national, province and every extra size later. This function
+    only proves that every immutable raw/page/meta is present and consistent.
+    """
+    metas = [p for p in size_dir.glob("page-*.meta.json")
+             if not is_temp_path(p)] if size_dir.exists() else []
+    if not metas:
+        return None, None, 0, 0, "extra pages missing"
+    pnos = []
+    for mp in metas:
+        try:
+            pno = iid(mp.name.split("-")[1].split(".")[0])
+        except (IndexError, AttributeError):
+            pno = None
+        if pno is None:
+            return None, None, 0, 0, "extra page number invalid"
+        pnos.append(pno)
+    if sorted(pnos) != list(range(1, max(pnos) + 1)):
+        return None, None, 0, 0, "extra page gap"
+    nf = None
+    rows_all = []
+    refs = []
+    for pg in range(1, max(pnos) + 1):
+        page_rows = read_partition_page_rows(size_dir, pg)
+        meta = read_json(page_meta(size_dir, pg))
+        if not meta:
+            return None, None, 0, 0, f"extra page {pg} meta missing"
+        this_nf = iid(meta.get("num_found"))
+        if this_nf is None or this_nf <= 0:
+            return None, None, 0, 0, f"extra page {pg} numFound invalid"
+        if nf is None:
+            nf = this_nf
+        elif this_nf != nf:
+            return None, None, 0, 0, f"extra numFound changed at page {pg}"
+        expected_len = min(size, nf - (pg - 1) * size)
+        if expected_len <= 0 or len(page_rows) != expected_len:
+            return None, None, 0, 0, f"extra page {pg} length mismatch"
+        keys = [r.get("dedup_key") or r.get("source_record_id") or sha256(canon(r))
+                for r in page_rows]
+        if iid(meta.get("page")) != pg or iid(meta.get("page_size")) != size \
+                or iid(meta.get("items")) != len(page_rows) \
+                or iid(meta.get("unique")) != len(set(keys)) \
+                or meta.get("sha256") != _page_file_sha(_extra_page_path(size_dir, pg)) \
+                or iid(meta.get("repair_province_id")) != province_id:
+            return None, None, 0, 0, f"extra page {pg} meta mismatch"
+        raw = read_json(_extra_raw_path(size_dir, pg))
+        if not raw or raw.get("code") != "0000" \
+                or iid(raw.get("page_size")) != size \
+                or iid(raw.get("local_province_id")) != province_id \
+                or f"page={pg}&" not in str(raw.get("url") or "") \
+                or (raw.get("body") or {}).get("data", {}).get("numFound") != nf:
+            return None, None, 0, 0, f"extra raw page {pg} missing/mismatched"
+        raw_items = ((raw.get("body") or {}).get("data") or {}).get("item") or []
+        if len(raw_items) != len(page_rows):
+            return None, None, 0, 0, f"extra raw page {pg} item count mismatch"
+        file_sha = _page_file_sha(_extra_page_path(size_dir, pg))
+        raw_file_sha = _page_file_sha(_extra_raw_path(size_dir, pg))
+        for idx, row in enumerate(page_rows):
+            if iid(row.get("school_id")) != school_id or iid(row.get("year")) != year \
+                    or iid(row.get("admission_province_id")) != province_id \
+                    or row.get("province_source") != "name" \
+                    or (dataset == "special" and row.get("province_id") is not None):
+                return None, None, 0, 0, f"extra page {pg} row identity/province"
+            key = keys[idx]
+            if key != (row.get("dedup_key") or row.get("source_record_id")
+                       or sha256(canon(row))):
+                return None, None, 0, 0, f"extra page {pg} row key"
+            raw_sha = sha256(_source_value(row))
+            if sha256(canon(raw_items[idx])) != raw_sha:
+                return None, None, 0, 0, f"extra page {pg} raw item hash"
+            refs.append({
+                "which": "extra", "size": size,
+                "path": _extra_page_path(size_dir, pg).relative_to(
+                    ppdir.parent.parent).as_posix(),
+                "raw_path": _extra_raw_path(size_dir, pg).relative_to(
+                    ppdir.parent.parent).as_posix(),
+                "page": pg, "row_index": idx, "file_sha256": file_sha,
+                "raw_file_sha256": raw_file_sha, "row_key": key,
+                "raw_sha256": raw_sha, "num_found": nf,
+            })
+            rows_all.append(row)
+    if len(rows_all) != nf:
+        return None, None, 0, 0, f"extra items {len(rows_all)} != numFound {nf}"
+    return rows_all, refs, nf, max(pnos), None
+
+
+
+def _try_extra_size(client: Client, ppdir: Path, dataset: str, school_id: int,
+                    year: int, province_id: int, size: int,
+                    max_pages: int,
+                    collection_batch: str | None = None) -> tuple[bool, dict | None, str | None, bool]:
+    """Read or fetch one complete province at an explicit server page size.
+
+    A page sequence may contain duplicate keys; it is returned as evidence even
+    when its own unique count is below numFound. Completeness is decided later
+    by the national/province/sizeN union. Existing raw pages are read directly
+    and are never re-requested or overwritten.
+    """
+    edir = extra_repair_dir(ppdir)
+    sdir = _extra_size_dir(ppdir, size)
+    sdir.mkdir(parents=True, exist_ok=True)
+    rows, refs, nf, pages, err = _extra_pages_rows(
+        ppdir, sdir, dataset, school_id, year, province_id, size)
+    if rows is not None:
+        return True, {"rows": rows, "refs": refs, "nf": nf,
+                      "pages": pages, "size": size}, None, False
+    marker = sdir / "1090.json"
+    if marker.exists():
+        return False, None, "API 1090 at extra size", True
+    page = 1
+    total_items = 0
+    nf = None
+    raw_cache_root = edir / "cache"
+    while True:
+        if page > max_pages:
+            return False, None, "extra page limit reached", False
+        raw_path = _extra_raw_path(sdir, page)
+        rec = read_json(raw_path) if raw_path.exists() else None
+        if rec is None:
+            try:
+                rec = _raw_page(client, raw_cache_root, dataset, school_id, year,
+                                page, size, province_id)
+            except ApiCodeError as e:
+                if e.code == "1090":
+                    atomic_json(marker, {"code": "1090", "size": size,
+                                          "page": page,
+                                          "written_at_utc": utc_now()})
+                    return False, None, "API 1090 at extra size", True
+                raise
+        if rec.get("code") != "0000" or not isinstance(rec.get("body"), dict):
+            return False, None, f"extra page {page} business code {rec.get('code')}", False
+        data = (rec.get("body") or {}).get("data") or {}
+        this_nf = data.get("numFound")
+        if this_nf is None:
+            return False, None, f"extra page {page} missing numFound", False
+        if nf is None:
+            nf = int(this_nf)
+        elif int(this_nf) != nf:
+            return False, None, f"extra numFound changed at page {page}", False
+        items = data.get("item") or []
+        expected_pages = (nf + size - 1) // size
+        if page > expected_pages:
+            return False, None, f"extra page {page} beyond expected {expected_pages}", False
+        expected_len = min(size, nf - (page - 1) * size)
+        if len(items) != expected_len:
+            return False, None, f"extra page {page} length {len(items)} != {expected_len}", False
+        ok, err = _write_extra_raw(sdir, page, rec)
+        if not ok:
+            return False, None, err, False
+        page_rows = []
+        page_keys = []
+        for item in items:
+            if province_id_from_name(item.get("local_province_name")) != province_id:
+                return False, None, f"extra page {page} admission province mismatch", False
+            if iid(item.get("school_id")) != school_id or iid(item.get("year")) != year:
+                return False, None, f"extra page {page} school/year mismatch", False
+            row = normalize(dataset, item, collection_batch, None)
+            if row.get("province_source") != "name":
+                return False, None, f"extra page {page} province_source is not name", False
+            if dataset == "special" and row.get("province_id") is not None:
+                return False, None, f"extra page {page} special has province_id", False
+            key = row.get("dedup_key") or row.get("source_record_id") or sha256(canon(row))
+            page_rows.append(row)
+            page_keys.append(key)
+        ok, err = _write_extra_page(sdir, page, page_rows, nf, page_keys,
+                                    dataset, school_id, year, size, province_id)
+        if not ok:
+            return False, None, err, False
+        total_items += len(page_rows)
+        if total_items > nf:
+            return False, None, "extra items exceed numFound", False
+        if total_items == nf:
+            break
+        page += 1
+    rows, refs, nf2, pages, err = _extra_pages_rows(
+        ppdir, sdir, dataset, school_id, year, province_id, size)
+    if rows is None:
+        return False, None, err or "extra pages incomplete", False
+    return True, {"rows": rows, "refs": refs, "nf": nf2,
+                  "pages": pages, "size": size}, None, False
+
+def _extra_single_ok(ppdir: Path, dataset: str, school_id: int,
+                     year: int, province_id: int) -> tuple[bool, dict | None, str | None]:
+    edir = extra_repair_dir(ppdir)
+    ps = read_json(edir / "partition.json")
+    if not ps or ps.get("status") != "complete":
+        return False, ps, "extra partition not complete"
+    if not str(ps.get("source") or "").startswith("province-extra-size") \
+            or ps.get("dataset") != dataset or iid(ps.get("school_id")) != school_id \
+            or iid(ps.get("year")) != year or iid(ps.get("province_id")) != province_id:
+        return False, ps, "extra identity/source mismatch"
+    size = iid(ps.get("size"))
+    if size not in (10, 5):
+        return False, ps, "extra size invalid"
+    nf = iid(ps.get("num_found"))
+    if nf is None or nf <= 0:
+        return False, ps, "extra numFound invalid"
+    rows_path = edir / "rows.jsonl"
+    ev_path = edir / "evidence.jsonl"
+    if not rows_path.exists() or not ev_path.exists():
+        return False, ps, "extra rows/evidence missing"
+    if ps.get("rows_sha256") != _page_file_sha(rows_path) \
+            or ps.get("evidence_sha256") != _page_file_sha(ev_path):
+        return False, ps, "extra rows/evidence hash mismatch"
+    rows = list(read_jsonl(rows_path))
+    ev = list(read_jsonl(ev_path))
+    if len(rows) != int(ps.get("items") or 0) or len(rows) != nf \
+            or len(ev) != len(rows) or int(ps.get("unique") or 0) != len(rows):
+        return False, ps, "extra count/unique mismatch"
+    size_dir = _extra_size_dir(ppdir, size)
+    pages = (nf + size - 1) // size
+    if int(ps.get("pages") or 0) != pages:
+        return False, ps, "extra page count mismatch"
+    raw_items_by_page = {}
+    for pg in range(1, pages + 1):
+        page_rows = read_partition_page_rows(size_dir, pg)
+        meta = read_json(page_meta(size_dir, pg))
+        expected_len = min(size, nf - (pg - 1) * size)
+        if len(page_rows) != expected_len:
+            return False, ps, f"extra page {pg} length mismatch"
+        if not meta or int(meta.get("page", -1)) != pg \
+                or int(meta.get("page_size", -1)) != size \
+                or int(meta.get("num_found", -1)) != nf \
+                or int(meta.get("items", -1)) != len(page_rows) \
+                or int(meta.get("unique", -1)) != len({r.get("dedup_key") or r.get("source_record_id")
+                                                         or sha256(canon(r)) for r in page_rows}) \
+                or meta.get("repair_province_id") != province_id:
+            return False, ps, f"extra page {pg} meta mismatch"
+        raw = read_json(_extra_raw_path(size_dir, pg))
+        if not raw or raw.get("code") != "0000" \
+                or iid(raw.get("page_size")) != size \
+                or iid(raw.get("local_province_id")) != province_id \
+                or f"page={pg}&" not in str(raw.get("url") or "") \
+                or (raw.get("body") or {}).get("data", {}).get("numFound") != nf:
+            return False, ps, f"extra raw page {pg} missing/mismatched"
+        raw_items = ((raw.get("body") or {}).get("data") or {}).get("item") or []
+        if len(raw_items) != len(page_rows):
+            return False, ps, f"extra raw page {pg} item count mismatch"
+        raw_items_by_page[pg] = raw_items
+    ev_by_key = {}
+    for item in ev:
+        key = item.get("dedup_key")
+        if not key or key in ev_by_key:
+            return False, ps, "extra evidence duplicate/missing key"
+        ev_by_key[key] = item
+    seen = set()
+    for row in rows:
+        key = row.get("dedup_key") or row.get("source_record_id") or sha256(canon(row))
+        if key in seen or key not in ev_by_key:
+            return False, ps, "extra row/evidence key mismatch"
+        seen.add(key)
+        if iid(row.get("school_id")) != school_id or iid(row.get("year")) != year \
+                or iid(row.get("admission_province_id")) != province_id \
+                or row.get("province_source") != "name" \
+                or (dataset == "special" and row.get("province_id") is not None):
+            return False, ps, "extra row identity/province mismatch"
+        item = ev_by_key[key]
+        if item.get("row_sha256") != sha256(canon(row)):
+            return False, ps, "extra evidence row hash mismatch"
+        sources = item.get("sources") or []
+        if not sources:
+            return False, ps, "extra evidence has no source"
+        for src in sources:
+            if src.get("which") != "extra" or iid(src.get("size")) != size:
+                return False, ps, "extra evidence source malformed"
+            pg = iid(src.get("page"))
+            idx = iid(src.get("row_index"))
+            if pg is None or idx is None:
+                return False, ps, "extra evidence source malformed"
+            page_rows = read_partition_page_rows(size_dir, pg)
+            if idx < 0 or idx >= len(page_rows):
+                return False, ps, "extra source row range"
+            source_row = page_rows[idx]
+            if (source_row.get("dedup_key") or source_row.get("source_record_id")
+                    or sha256(canon(source_row))) != src.get("row_key"):
+                return False, ps, "extra source row key"
+            if _source_value(source_row) != _source_value(row):
+                return False, ps, "extra source row value"
+            if src.get("file_sha256") != _page_file_sha(_extra_page_path(size_dir, pg)):
+                return False, ps, "extra source page hash"
+            if src.get("raw_file_sha256") != _page_file_sha(_extra_raw_path(size_dir, pg)):
+                return False, ps, "extra source raw hash"
+            if src.get("raw_sha256") != sha256(_source_value(source_row)):
+                return False, ps, "extra source raw value hash"
+            raw_items = raw_items_by_page.get(pg) or []
+            if idx >= len(raw_items) \
+                    or src.get("raw_sha256") != sha256(canon(raw_items[idx])):
+                return False, ps, "extra source raw item hash"
+            if int(src.get("num_found") or -1) != nf:
+                return False, ps, "extra source numFound"
+    return True, ps, None
+
+
+def _source_ref_with_path(root: Path, base: Path, ref: dict) -> dict:
+    out = dict(ref)
+    shard = page_shard(base, int(ref["page"]))
+    out["path"] = shard.relative_to(root).as_posix()
+    return out
+
+
+def _extra_source_groups(ppdir: Path, dataset: str, school_id: int, year: int,
+                         province_id: int, bundles: dict[int, dict]
+                         ) -> tuple[list[tuple[dict, dict]] | None, str | None]:
+    groups = []
+    year_root = ppdir.parent.parent
+    nat, _nnf, _npages, nerr = _page_rows_for_repair(
+        year_root, dataset, school_id, year, province_id, "national", False)
+    if nerr and any(year_root.glob("page-*.jsonl")):
+        return None, f"national evidence: {nerr}"
+    if not nerr:
+        groups.extend((r, _source_ref_with_path(year_root, year_root, ref))
+                      for r, ref in nat)
+    prov, _pnf, _ppages, perr = _page_rows_for_repair(
+        ppdir, dataset, school_id, year, province_id, "province", True)
+    if perr:
+        if any(ppdir.glob("page-*.jsonl")):
+            return None, f"province evidence: {perr}"
+    else:
+        groups.extend((r, _source_ref_with_path(year_root, ppdir, ref))
+                      for r, ref in prov)
+    for size in sorted(bundles):
+        b = bundles[size]
+        groups.extend(zip(b["rows"], b["refs"]))
+    return groups, None
+
+
+def _merge_extra_sources(ppdir: Path, dataset: str, school_id: int, year: int,
+                         province_id: int, bundles: dict[int, dict]
+                         ) -> tuple[list[dict] | None, list[dict] | None, str | None]:
+    groups, err = _extra_source_groups(ppdir, dataset, school_id, year,
+                                       province_id, bundles)
+    if err:
+        return None, None, err
+    by_key = {}
+    for row, ref in groups:
+        key = row.get("dedup_key") or row.get("source_record_id") or sha256(canon(row))
+        if not key:
+            return None, None, "source row has no key"
+        if key in by_key:
+            if _source_value(by_key[key]["row"]) != _source_value(row):
+                return None, None, f"source key {key} has different values"
+            by_key[key]["refs"].append(ref)
+        else:
+            by_key[key] = {"row": row, "refs": [ref]}
+    rows = [by_key[k]["row"] for k in sorted(by_key)]
+    refs = [by_key[k]["refs"] for k in sorted(by_key)]
+    evidence = []
+    for row, sources in zip(rows, refs):
+        evidence.append({"dedup_key": row.get("dedup_key") or row.get("source_record_id")
+                         or sha256(canon(row)),
+                         "row_sha256": sha256(canon(row)), "sources": sources})
+    return rows, evidence, None
+
+
+def _finalize_extra_union(ppdir: Path, dataset: str, school_id: int, year: int,
+                          province_id: int, rows: list[dict], evidence: list[dict],
+                          nf: int, sizes: list[int], old: dict | None = None) -> dict:
+    edir = extra_repair_dir(ppdir)
+    atomic_jsonl(edir / "rows.jsonl", rows)
+    atomic_jsonl(edir / "evidence.jsonl", evidence)
+    if old is not None:
+        source = f"province-extra-size{old['size']}"
+        meta = {
+            "dataset": dataset, "school_id": school_id, "year": year,
+            "province_id": province_id, "status": "complete", "source": source,
+            "size": old["size"], "sizes": [old["size"]],
+            "num_found": nf, "items": len(rows), "unique": len(rows),
+            "pages": old["pages"],
+            "rows_sha256": _page_file_sha(edir / "rows.jsonl"),
+            "evidence_sha256": _page_file_sha(edir / "evidence.jsonl"),
+            "updated_at_utc": utc_now(),
+        }
+    else:
+        source = "province-extra-" + "+".join(f"size{s}" for s in sizes)
+        if len(sizes) == 1:
+            source += "+union"
+        meta = {
+            "dataset": dataset, "school_id": school_id, "year": year,
+            "province_id": province_id, "status": "complete", "source": source,
+            "sizes": sizes, "num_found": nf, "items": len(rows), "unique": len(rows),
+            "rows_sha256": _page_file_sha(edir / "rows.jsonl"),
+            "evidence_sha256": _page_file_sha(edir / "evidence.jsonl"),
+            "updated_at_utc": utc_now(),
+        }
+    atomic_json(edir / "partition.json", meta)
+    return meta
+
+
+def _extra_union_ok(ppdir: Path, dataset: str, school_id: int, year: int,
+                    province_id: int) -> tuple[bool, dict | None, str | None]:
+    edir = extra_repair_dir(ppdir)
+    ps = read_json(edir / "partition.json")
+    if not ps or ps.get("status") != "complete":
+        return False, ps, "extra union not complete"
+    sizes = ps.get("sizes") or []
+    if not isinstance(sizes, list) or not sizes             or any(iid(s) not in (5, 10, 17, 19) for s in sizes)             or ps.get("dataset") != dataset or iid(ps.get("school_id")) != school_id             or iid(ps.get("year")) != year or iid(ps.get("province_id")) != province_id:
+        return False, ps, "extra union identity/sizes"
+    nf = iid(ps.get("num_found"))
+    if nf is None or nf <= 0:
+        return False, ps, "extra union numFound"
+    rows_path = edir / "rows.jsonl"
+    ev_path = edir / "evidence.jsonl"
+    if not rows_path.exists() or not ev_path.exists():
+        return False, ps, "extra union rows/evidence missing"
+    if ps.get("rows_sha256") != _page_file_sha(rows_path)             or ps.get("evidence_sha256") != _page_file_sha(ev_path):
+        return False, ps, "extra union rows/evidence hash"
+    rows = list(read_jsonl(rows_path))
+    evidence = list(read_jsonl(ev_path))
+    if len(rows) != nf or len(evidence) != nf             or int(ps.get("items") or 0) != nf or int(ps.get("unique") or 0) != nf:
+        return False, ps, "extra union count/unique"
+    ev_by_key = {}
+    for item in evidence:
+        key = item.get("dedup_key")
+        if not key or key in ev_by_key:
+            return False, ps, "extra union evidence key"
+        ev_by_key[key] = item
+    seen = set()
+    final_values = {}
+    used_pages = {}
+    year_root = ppdir.parent.parent
+    national_nf = None
+    for row in rows:
+        key = row.get("dedup_key") or row.get("source_record_id") or sha256(canon(row))
+        if key in seen or key not in ev_by_key:
+            return False, ps, "extra union row/evidence key"
+        seen.add(key)
+        final_values[key] = _source_value(row)
+        if iid(row.get("school_id")) != school_id or iid(row.get("year")) != year                 or iid(row.get("admission_province_id")) != province_id                 or row.get("province_source") != "name"                 or (dataset == "special" and row.get("province_id") is not None):
+            return False, ps, "extra union row identity"
+        item = ev_by_key[key]
+        if item.get("row_sha256") != sha256(canon(row)):
+            return False, ps, "extra union row hash"
+        sources = item.get("sources") or []
+        if not sources:
+            return False, ps, "extra union source missing"
+        for src in sources:
+            which = src.get("which")
+            path = str(src.get("path") or "")
+            if which not in ("national", "province", "extra") or not path:
+                return False, ps, "extra union source path"
+            target = (year_root / path).resolve()
+            if not target.is_relative_to(year_root.resolve()) \
+                    or not target.exists() or is_temp_path(target):
+                return False, ps, "extra union source missing"
+            page_rows = list(read_jsonl(target))
+            pg = iid(src.get("page"))
+            idx = iid(src.get("row_index"))
+            if pg is None or idx is None or idx < 0 or idx >= len(page_rows):
+                return False, ps, "extra union source page/index"
+            if src.get("file_sha256") != _page_file_sha(target):
+                return False, ps, "extra union source page hash"
+            expected_nf = nf
+            if which == "national":
+                if national_nf is None:
+                    national_ps = read_json(year_root / "partition.json")
+                    national_nf = iid((national_ps or {}).get("num_found"))
+                    if national_nf is None or national_nf <= 0:
+                        return False, ps, "extra union national numFound"
+                expected_nf = national_nf
+            meta = read_json(target.parent / f"page-{pg:04d}.meta.json")
+            if not meta or iid(meta.get("num_found")) != expected_nf:
+                return False, ps, "extra union source page meta numFound"
+            source_row = page_rows[idx]
+            if (source_row.get("dedup_key") or source_row.get("source_record_id")
+                    or sha256(canon(source_row))) != src.get("row_key"):
+                return False, ps, "extra union source row key"
+            if _source_value(source_row) != _source_value(row):
+                return False, ps, "extra union source row value"
+            if src.get("raw_sha256") != sha256(_source_value(source_row)):
+                return False, ps, "extra union source raw value"
+            if which == "extra":
+                if iid(src.get("size")) not in sizes:
+                    return False, ps, "extra union size"
+                raw_path = str(src.get("raw_path") or "")
+                if not raw_path:
+                    return False, ps, "extra union raw path"
+                raw_target = (year_root / raw_path).resolve()
+                if not raw_target.is_relative_to(year_root.resolve()) \
+                        or not raw_target.exists() or is_temp_path(raw_target):
+                    return False, ps, "extra union raw missing"
+                if src.get("raw_file_sha256") != _page_file_sha(raw_target):
+                    return False, ps, "extra union raw hash"
+                raw = read_json(raw_target)
+                raw_items = ((raw or {}).get("body") or {}).get("data", {}).get("item") or []
+                raw_data = ((raw or {}).get("body") or {}).get("data") or {}
+                if iid(raw_data.get("numFound")) != expected_nf:
+                    return False, ps, "extra union raw numFound"
+                if idx >= len(raw_items)                         or src.get("raw_sha256") != sha256(canon(raw_items[idx])):
+                    return False, ps, "extra union raw item"
+            if int(src.get("num_found") or -1) != expected_nf:
+                return False, ps, "extra union source numFound"
+            used_pages[(which, target, pg)] = which
+    # Every row in each evidence page that belongs to this province must be
+    # represented; this detects omissions even when the count happens to fit.
+    for which, target, _pg in used_pages:
+        for source_row in read_jsonl(target):
+            aid = iid(source_row.get("admission_province_id"))
+            if aid != province_id:
+                continue
+            key = source_row.get("dedup_key") or source_row.get("source_record_id")                 or sha256(canon(source_row))
+            if key not in seen:
+                return False, ps, "extra union omission"
+            if final_values.get(key) != _source_value(source_row):
+                return False, ps, "extra union omission value"
+    return True, ps, None
+
+
+def _extra_province_ok(ppdir: Path, dataset: str, school_id: int,
+                       year: int, province_id: int) -> tuple[bool, dict | None, str | None]:
+    ps = read_json(extra_repair_dir(ppdir) / "partition.json")
+    if isinstance(ps, dict) and "+" in str(ps.get("source") or ""):
+        return _extra_union_ok(ppdir, dataset, school_id, year, province_id)
+    return _extra_single_ok(ppdir, dataset, school_id, year, province_id)
+
+
+def build_extra_repair(client: Client, ppdir: Path, dataset: str, school_id: int,
+                       year: int, province_id: int,
+                       max_pages: int,
+                       collection_batch: str | None = None) -> tuple[bool, dict | None, str | None]:
+    """Bounded extra evidence: size10, then size19, then size17 if needed.
+
+    Each page sequence is kept even when it contains duplicates. A final union
+    of national + province + all sizeN evidence is accepted only when every
+    shared key has one value and the union is exactly numFound. Existing raw
+    pages are reused, never re-requested; 1090 falls back to the original size5.
+    """
+    ok, meta, err = _extra_province_ok(ppdir, dataset, school_id, year, province_id)
+    if ok:
+        return True, meta, None
+    nf = None
+    bundles: dict[int, dict] = {}
+    last_err = None
+    for size in (10, 19, 17):
+        ok, bundle, err, is_1090 = _try_extra_size(
+            client, ppdir, dataset, school_id, year, province_id, size,
+            max_pages, collection_batch)
+        if is_1090:
+            last_err = err
+            if 5 not in bundles:
+                ok5, b5, e5, is5 = _try_extra_size(
+                    client, ppdir, dataset, school_id, year, province_id, 5,
+                    max_pages, collection_batch)
+                if not ok5:
+                    return False, b5, e5 or "API 1090 persists at size=5"
+                bundles[5] = b5
+        elif not ok:
+            return False, bundle, err
+        else:
+            bundles[size] = bundle
+            nf = int(bundle.get("nf") or nf or 0)
+        if not bundles:
+            return False, None, last_err or "extra evidence unavailable"
+        rows, evidence, merr = _merge_extra_sources(
+            ppdir, dataset, school_id, year, province_id, bundles)
+        if merr:
+            return False, None, merr
+        nf = int(nf or (bundles[sorted(bundles)[0]].get("nf") or 0))
+        if len(rows) > nf:
+            return False, None, f"extra union has {len(rows)} keys > numFound {nf}"
+        if len(rows) == nf:
+            # Preserve the old single-size layout/evidence exactly when one
+            # page sequence is independently complete and consistent.
+            if len(bundles) == 1:
+                only_size = next(iter(bundles))
+                only = bundles[only_size]
+                if len({(r.get("dedup_key") or r.get("source_record_id")
+                         or sha256(canon(r))) for r in only["rows"]}) == nf:
+                    only_ev = []
+                    for row, sources in zip(only["rows"], only["refs"]):
+                        only_ev.append({
+                            "dedup_key": row.get("dedup_key") or row.get("source_record_id")
+                            or sha256(canon(row)),
+                            "row_sha256": sha256(canon(row)), "sources": [sources],
+                        })
+                    old = {"size": only_size, "pages": only["pages"]}
+                    return True, _finalize_extra_union(
+                        ppdir, dataset, school_id, year, province_id,
+                        only["rows"], only_ev, nf, [only_size], old), None
+            return True, _finalize_extra_union(
+                ppdir, dataset, school_id, year, province_id, rows, evidence, nf,
+                sorted(bundles)), None
+        # Still missing: try the next boundary only when the current page set
+        # was complete (1090 is handled by size5 above).
+    return False, None, last_err or (
+        f"extra union unique {len(rows) if 'rows' in locals() else 0} < numFound {nf or 0}")
+
+
 def repair_province_rows_path(pdir: Path, province_id: int, psum: dict | None) -> Path:
     ppdir = repair_province_dir(pdir, province_id)
     if psum and psum.get("source") == "national+province-pages":
         return secondary_repair_dir(ppdir) / "rows.jsonl"
+    if psum and str(psum.get("source") or "").startswith("province-extra-size"):
+        return extra_repair_dir(ppdir) / "rows.jsonl"
     return ppdir / "rows.jsonl"
 
 
@@ -1052,7 +1707,14 @@ def _repair_province_ok(ppdir: Path, dataset: str, school_id: int, year: int,
         return True, psum, None
     sdir = secondary_repair_dir(ppdir)
     if sdir.exists():
-        return _secondary_province_ok(sdir, dataset, school_id, year, province_id)
+        ok2, ssum, serr = _secondary_province_ok(sdir, dataset, school_id, year, province_id)
+        if ok2:
+            return True, ssum, None
+        if extra_repair_dir(ppdir).exists():
+            return _extra_province_ok(ppdir, dataset, school_id, year, province_id)
+        return False, ssum, serr
+    if extra_repair_dir(ppdir).exists():
+        return _extra_province_ok(ppdir, dataset, school_id, year, province_id)
     return False, psum, err
 
 
@@ -1107,6 +1769,14 @@ def _fetch_repair_province(client: Client, root: Path, pdir: Path, dataset: str,
                 ppdir, dataset, school_id, year, province_id)
             if ok2:
                 return True, ssum, None
+            if getattr(args, "repair_one", False) and extra_repair_eligible(
+                    ppdir, dataset, school_id, year, province_id):
+                ok3, esum, eerr = build_extra_repair(
+                    client, ppdir, dataset, school_id, year, province_id,
+                    args.max_pages, getattr(args, "batch", None))
+                if ok3:
+                    return True, esum, None
+                return False, psum, f"province partition {psum['status']}: {serr or ''}; extra: {eerr or ''}".strip()
             return False, psum, f"province partition {psum['status']}: {serr or ''}".strip()
         build_rows_file(ppdir, load_pages(ppdir))
         ok, psum, err = _repair_province_ok(ppdir, dataset, school_id, year, province_id)
@@ -1115,6 +1785,14 @@ def _fetch_repair_province(client: Client, root: Path, pdir: Path, dataset: str,
                 ppdir, dataset, school_id, year, province_id)
             if ok2:
                 return True, ssum, None
+            if getattr(args, "repair_one", False) and extra_repair_eligible(
+                    ppdir, dataset, school_id, year, province_id):
+                ok3, esum, eerr = build_extra_repair(
+                    client, ppdir, dataset, school_id, year, province_id,
+                    args.max_pages, getattr(args, "batch", None))
+                if ok3:
+                    return True, esum, None
+                return False, psum, f"{err}; secondary: {serr or 'not built'}; extra: {eerr or ''}"
             return False, psum, f"{err}; secondary: {serr or 'not built'}"
         return ok, psum, err
     except AccessDenied:
@@ -1208,6 +1886,9 @@ def repair_partition(client: Client, root: Path, pdir: Path, dataset: str,
                 "secondary_provinces": sorted(
                     p for p, s in province_ps.items()
                     if (s or {}).get("source") == "national+province-pages"),
+                "extra_provinces": sorted(
+                    p for p, s in province_ps.items()
+                    if str((s or {}).get("source") or "").startswith("province-extra-size")),
                 "updated_at_utc": utc_now(),
             }
             atomic_json(rdir / "repair.json", meta)
@@ -1228,12 +1909,15 @@ def repair_partition(client: Client, root: Path, pdir: Path, dataset: str,
     os.replace(tmp, rdir / "rows.jsonl")
     secondary = sorted(p for p, s in province_ps.items()
                        if (s or {}).get("source") == "national+province-pages")
+    extra = sorted(p for p, s in province_ps.items()
+                   if str((s or {}).get("source") or "").startswith("province-extra-size"))
     meta = {
         "dataset": dataset, "school_id": school_id, "year": year,
         "status": "complete", "source": "local_province_id",
         "original_num_found": national_num_found,
         "province_count": len(PROVINCES),
         "secondary_provinces": secondary,
+        "extra_provinces": extra,
         "unique": n, "items": n,
         "updated_at_utc": utc_now(),
     }

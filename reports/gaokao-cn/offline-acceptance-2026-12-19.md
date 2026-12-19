@@ -25,7 +25,7 @@
 
 ## 离线回归
 
-`python tests/gaokao_cn_offline_test.py -v`：**34 项通过，0 失败**。新增覆盖：
+`python tests/gaokao_cn_offline_test.py -v`：**43 项通过，0 失败**。新增覆盖：
 
 - 31 省 `--repair-unstable`：北京 2 行 + 浙江 1 行 + 其余空，总数 3 严格对上；原 `partition.json` 保持 `unstable` 证据；
 - 多省不同 `numFound`（5/3/2/4）且 27 省空：验收逐省核，不做跨省 `numFound` 一致性比较，总唯一数 14 对上；
@@ -34,6 +34,11 @@
 - 旧扁平 baseline 与 legacy 省码：baseline（`ranking_dev_v1.gaokao_cn_entities`）优先 `admission_province_id`/`local_province_name`，缺失时旧院校 `province_id`、旧专业 `province` 数字串恢复招生省；该回退仅限 `load_baseline`，不用于新采集数据。legacy 是另一份嵌套表，数字省码映射仅限 legacy。缺 `year` 不猜测、不参与校年省 join。
 - 总唯一数不等于原全国 `numFound` 时拒绝，`repair.json` 写 `unstable`；
 - 二次补救：全国与省页各有 87 行/86 唯一且重复内容不同，按 `row_key` 合并为 87 唯一；写 `secondary/rows.jsonl` + 逐行 `evidence.jsonl`，原省页/全国页保留；验收可核证据并保持字节幂等；
+- 第三层真实目录：全国页在 `year-2026/page-*.jsonl`、省页在 `year-2026/repair/province-11/page-*.jsonl`；所有 evidence 路径统一相对 `year-2026` 根，national/province/size10/size19 均被计入并通过独立验收；预置 190 行 size10 缓存后只补 size10 最后 2 页和 size19 的 11 页（13 次请求），复跑 0 请求且结果字节不变；
+- 全国/省 numFound 区分与多省页：全国 290（含 84 行其他招生省，且来源页混省）、省 206，national evidence `num_found=290`、省/额外为 206；合法证据可由主程序与独立验收重验，`build_extra_repair` 再跑 0 请求；篡改全国分区 `num_found` 或全国页 meta 均被双方拒绝；
+- 第三层有界重取：省页 206 行/205 唯一，`size=10` 完整取回 206 行但仅 200 唯一；再按 `size=19` 改变边界后与全国/省/size10 四类证据按 `row_key` 合并，恰好 206 唯一才接受，`extra/partition.json` 记录 `province-extra-size10+size19`；复跑请求数不变、结果字节幂等；删除任一 raw 页、漏页、同键异值或篡改证据均验收失败；
+- 第三层边界回退：`size=19` 仍只有 205 唯一时，再每种一次尝试 `size=17`；`size17` 补齐后 `sizes` 保留 `[10,17,19]`（含短页 19）并验收通过；`size19`、`size17` 都不足时不写成功分区；
+- 第三层 1090：`size=10` 被拒后自动从第 1 页改用 `size=5`，仍要求 206 唯一；其他 API 错误直接失败；
 - 破坏二次补救证据的 `sources` 后，验收不再计 `repaired`，并报 hard error；
 - 单分区 `--repair-one` 只写 repair，不写 summary、不改原 `partition.json`；
 - 学校所在地港澳：院校 `province_id=81/82` 仅在 `school_province` 名称匹配香港/澳门时通过；81/82 仍不能作招生省，专业 `province_id` 仍必须为空；31 省修复集合不变；

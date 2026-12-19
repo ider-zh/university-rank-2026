@@ -153,8 +153,10 @@ python scripts\gaokao_cn_full.py `
 - 首次运行中新发现 `unstable` 且启用 `--repair-unstable` 时立即修复，不必等下一轮 `--resume`；修复成功才计入完成。
 - 原全国页、原缓存、原 `partition.json` 不覆盖；`repair/province-<pid>/` 与 `repair/rows.jsonl` 单独保存。
 - 分省重取仍有重复时，只有在全国原始页和该省页都完页、`numFound` 各自稳定、同键原值一致，且按 `row_key` 合并唯一数严格等于该省 `numFound` 时，才写 `repair/province-<pid>/secondary/rows.jsonl` + 逐行 `evidence.jsonl`（来源页/行号/文件 sha256/原值 sha256）；不写伪造 API 页。31 省最终仍须严格对总。
-- 1090 小页按逻辑页 20 行推进，不能用小页 `size=10` 计算停止页；最后一页不得多取空页。修复缓存带 `.prov<pid>` 后缀，不与全国缓存混用。
-- 单分区入口（仅限已落盘 `unstable`、且主进程不再访问该分区时）：`--repair-one --school-id 1986 --year 2026 --dataset province`；只写 repair，不写 summary、不改原分区/原分片，未采省份仍按原公开分页请求。
+- `--repair-one` 第三层只在“省内有重复且唯一数不足、与已有全国/省证据并集仍不足”时启动。先按同一 URL/参数/`local_province_id`、无排序，从第 1 页以 `size=10` 重取整省；仍不足且 `size=10` 自身有重复时，额外每种一次尝试 `size=19`，必要时 `size=17`（绝不超过 20）。只有 API 1090 小页才按原逻辑改用 `size=5`，其余错误立即失败。每个 size 有独立缓存与不可覆盖的 `raw/`、`page-*.jsonl`、meta 证据，复跑先读证据、不重发已有请求。完整性不看单个页序是否自身唯一，而看全国页、原省页、已完成的 size10 以及 size19/17 等全部证据按 `row_key` 合并后同键同值、无遗漏，且并集唯一数恰好等于该省 `numFound`；差一也标缺，不凑数。
+- 第三层成功时 `extra/partition.json` 记录 `source=province-extra-size10+size19`（必要时再加 `+size17` 和短页 size）与 `sizes`，每行 `evidence` 带来源类型、相对路径、页号、行号、文件 sha256、原始响应 sha256 和原值 sha256。所有来源路径统一相对 `parts/province/school-<sid>/year-YYYY` 分区根：全国 `page-XXXX.jsonl`、省 `repair/province-<pid>/page-XXXX.jsonl`、额外 `repair/province-<pid>/extra/sizeN/...`；验收器只在该根内解析并拒绝越界路径。`national` 来源的 `num_found` 必须等于全国分区及全国来源页 meta 的全国总数（如 290），省/额外来源必须等于目标省 `numFound`（如 206）；校验来源页时按目标招生省过滤，允许全国页混有其他省。旧版单 `size10|size5` 结果仍兼容；旧版主进程不认识 `extra/` 时只会继续报 `unstable`，不会删除它，结束后新版 `--resume` 可直接重新聚合、不重抓。
+- 1090 小页按逻辑页 20 行推进，不能用小页 `size=10` 计算停止页；最后一页不得多取空页。修复缓存带 `.prov<pid>` 后缀，不与全国缓存混用。第三层重取的停止条件以该层实际 `size` 为准，和普通逻辑页 20 行规则分开。
+- 单分区入口（仅限已落盘 `unstable`、且主进程不再访问该分区时）：`--repair-one --school-id 1986 --year 2026 --dataset province`；只写 repair，不写 summary、不改原分区/原分片，未采省份仍按原公开分页请求。旧版主进程不认识 `extra/` 时不会删除它；待其结束或确认不再访问后，新版 `--resume` 会直接读取并重新聚合，不重抓。
 
 ### 5.3 离线验收（可在全量进行中运行）
 
@@ -169,7 +171,7 @@ python scripts\gaokao_cn_verify.py `
 - 只读已完成的 `complete/empty/repaired` 分区；`running` 计入 `skipped_in_progress` 和 `pending`；`未修复 unstable`、`partial`、`blocked`、`failed`、`error` 计入 `hard_error`：running 时仍 `in_progress` 但 `ok=false`，summary 最终 complete 后判 `failed`。
 - `summary.status=running` 时始终 `in_progress`；只有 manifest 全部 `school_count×years×datasets` 组合落盘且 `summary.status=complete` 才 `complete`；`blocked` 或完成但计划未齐判 `failed`。
 - `ok` 只反映已验收范围是否通过，可与 `in_progress` 同时出现；必须看 `pending`，不能把 `ok=true` 当全量完成。无 summary 的合成小样保持兼容，但不能冒充全量。
-- 逐页核 `numFound`、长度、唯一 ID、分区身份；核字段口径、缓存原始值、幂等、覆盖/缺口。
+- 逐页核 `numFound`、长度、唯一 ID、分区身份；核字段口径、缓存原始值、幂等、覆盖/缺口。第三层省还核 `extra/` 下每个 size 的原始响应、页元数据、逐行 `evidence`、来源路径/页号/行号和 rows/evidence 哈希，按四类证据合并复核；缺一页、页面遗漏或同键异值即拒绝。
 - 可选 `--baseline-jsonl` / `--legacy-jsonl`；旁路实体默认 `<out>.entities.jsonl`。baseline 是旧扁平 `ranking_dev_v1.gaokao_cn_entities`：优先 `admission_province_id`/`local_province_name`，没有再按旧院校 `province_id`、旧专业 `province` 数字串恢复招生省；该回退仅限 `load_baseline`，不用于新采集数据。legacy 是另一份分省年嵌套表，其数字省码映射也仅限 legacy。
 - 退出码 0 = 无硬错误；2 = 缺页/重复/meta/幂等/缓存不一致或完成门禁不满足。
 

@@ -17,7 +17,7 @@
 ```text
 scripts/gaokao_cn_full.py        # 分页采集、断点续跑、1090 回退、原子分片、最终聚合
 scripts/gaokao_cn_verify.py      # 离线只读验收
-tests/gaokao_cn_offline_test.py  # 34 项离线回归（含 31 省 repair、二次补救、单分区入口、港澳所在地）
+tests/gaokao_cn_offline_test.py  # 43 项离线回归（含 31 省 repair、二次补救、第三层 size10/19/17/5 四类证据 union、全国/省 numFound 区分与混省页、真实 year 根路径、单分区入口、港澳所在地）
 schemas/gaokao-cn-score-v2.json  # 现行口径
 docs/gaokao-cn-api.md            # 校正后的接口契约
 docs/gaokao-cn-full-runbook.md   # 全量启动 / 断点 / 离线验收
@@ -42,6 +42,8 @@ python scripts\gaokao_cn_full.py ... --resume
 python scripts\gaokao_cn_full.py ... --resume --repair-unstable
 
 # 仅修复一个已落盘 unstable 分区；不写 summary、不改原分区/原分片
+# 若省页 206 行仅 205 唯一，会按同一 local_province_id 用 size=10 整省重取；仍不足时
+# 每种一次尝试 size=19、必要时 size=17（1090 才用 size=5），全部证据同键同值且并集恰好 numFound 才成功
 python scripts\gaokao_cn_full.py --root <外部 root> --batch <batch> `
   --repair-one --school-id 1986 --year 2026 --dataset province
 
@@ -62,6 +64,7 @@ python scripts\gaokao_cn_verify.py `
 - 校区：`campus` 有原字段则保留，`campus_text` 保留 `info/remark`；不按名称猜。
 - 分数/位次/人数：数值 + `*_status` + `*_display` + 整条 `raw`；0、缺失、`-` 分开。
 - 去重：专业用来源 `id`，院校用完整行 sha256；`business_key` 不用于丢弃来源行。
+- 第三层 union 的 `national` 来源核全国分区/全国页 meta 的全国 `num_found`（可大于目标省），省与额外来源核目标省 `num_found`；来源页按目标招生省过滤，允许同页混有其他省。
 - 第三方聚合不是官方投档线；未改官方批次、线上数据或排名。
 
 ## 状态与缺口

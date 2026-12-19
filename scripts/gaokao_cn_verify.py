@@ -252,7 +252,9 @@ def secondary_province_layout(pdir, pp, dataset, sid, year, pid):
             return False, "row/evidence key", None
         seen.add(key)
         if as_int(row.get("school_id")) != sid or as_int(row.get("year")) != year \
-                or as_int(row.get("admission_province_id")) != pid:
+                or as_int(row.get("admission_province_id")) != pid \
+                or row.get("province_source") != "name" \
+                or (dataset == "special" and row.get("province_id") is not None):
             return False, "row identity", None
         item = ev_by_key[key]
         if item.get("row_sha256") != sha256(canon(row)):
@@ -294,6 +296,263 @@ def secondary_province_layout(pdir, pp, dataset, sid, year, pid):
     return True, "", rows_path
 
 
+def extra_union_layout(pp, dataset, sid, year, pid, ep):
+    """Validate the multi-size union layout while keeping old single-size
+    evidence readable. Every row carries explicit page/row/hash evidence."""
+    edir = pp / "extra"
+    year_root = pp.parent.parent
+    sizes = ep.get("sizes") or []
+    if ep.get("status") != "complete" or not isinstance(sizes, list) or not sizes \
+            or any(as_int(s) not in (5, 10, 17, 19) for s in sizes) \
+            or ep.get("dataset") != dataset or as_int(ep.get("school_id")) != sid \
+            or as_int(ep.get("year")) != year or as_int(ep.get("province_id")) != pid:
+        return False, "union identity/sizes", None
+    nf = as_int(ep.get("num_found"))
+    if nf is None or nf <= 0:
+        return False, "union numFound", None
+    rows_path = edir / "rows.jsonl"
+    ev_path = edir / "evidence.jsonl"
+    if not rows_path.exists() or not ev_path.exists():
+        return False, "union rows/evidence missing", None
+    if ep.get("rows_sha256") != sha256_bytes(rows_path.read_bytes()) \
+            or ep.get("evidence_sha256") != sha256_bytes(ev_path.read_bytes()):
+        return False, "union rows/evidence hash", None
+    rows = list(iter_jsonl(rows_path))
+    evidence = list(iter_jsonl(ev_path))
+    if len(rows) != nf or len(evidence) != nf \
+            or int(ep.get("items") or 0) != nf or int(ep.get("unique") or 0) != nf:
+        return False, "union count/unique", None
+    ev_by_key = {}
+    for item in evidence:
+        key = item.get("dedup_key")
+        if not key or key in ev_by_key:
+            return False, "union evidence key", None
+        ev_by_key[key] = item
+    seen = set()
+    final_values = {}
+    used_pages = {}
+    national_nf = None
+    for row in rows:
+        key = row_dedup(row)
+        if key in seen or key not in ev_by_key:
+            return False, "union row/evidence key", None
+        seen.add(key)
+        final_values[key] = _source_value(row)
+        if as_int(row.get("school_id")) != sid or as_int(row.get("year")) != year \
+                or as_int(row.get("admission_province_id")) != pid \
+                or row.get("province_source") != "name" \
+                or (dataset == "special" and row.get("province_id") is not None):
+            return False, "union row identity", None
+        item = ev_by_key[key]
+        if item.get("row_sha256") != sha256(canon(row)):
+            return False, "union row hash", None
+        sources = item.get("sources") or []
+        if not sources:
+            return False, "union source missing", None
+        for src in sources:
+            which = src.get("which")
+            path = str(src.get("path") or "")
+            if which not in ("national", "province", "extra") or not path:
+                return False, "union source path", None
+            target = (year_root / path).resolve()
+            if not target.is_relative_to(year_root.resolve()) \
+                    or not target.exists() or is_temp(target):
+                return False, "union source missing", None
+            page_rows = list(iter_jsonl(target))
+            pg = as_int(src.get("page"))
+            idx = as_int(src.get("row_index"))
+            if pg is None or idx is None or idx < 0 or idx >= len(page_rows):
+                return False, "union source page/index", None
+            if src.get("file_sha256") != sha256_bytes(target.read_bytes()):
+                return False, "union source page hash", None
+            expected_nf = nf
+            if which == "national":
+                if national_nf is None:
+                    nps, nperr = read_json_retry(year_root / "partition.json")
+                    national_nf = as_int((nps or {}).get("num_found"))
+                    if nperr or national_nf is None or national_nf <= 0:
+                        return False, "union national numFound", None
+                expected_nf = national_nf
+            mpath = target.parent / f"page-{pg:04d}.meta.json"
+            m, merr = read_json_retry(mpath)
+            if merr or not isinstance(m, dict) \
+                    or as_int(m.get("num_found")) != expected_nf:
+                return False, "union source page meta numFound", None
+            source_row = page_rows[idx]
+            if row_dedup(source_row) != src.get("row_key"):
+                return False, "union source row key", None
+            if _source_value(source_row) != _source_value(row):
+                return False, "union source row value", None
+            if src.get("raw_sha256") != sha256(_source_value(source_row)):
+                return False, "union source raw value", None
+            if which == "extra":
+                if as_int(src.get("size")) not in sizes:
+                    return False, "union source size", None
+                raw_path = str(src.get("raw_path") or "")
+                if not raw_path:
+                    return False, "union raw path", None
+                raw_target = (year_root / raw_path).resolve()
+                if not raw_target.is_relative_to(year_root.resolve()) \
+                        or not raw_target.exists() or is_temp(raw_target):
+                    return False, "union raw missing", None
+                if src.get("raw_file_sha256") != sha256_bytes(raw_target.read_bytes()):
+                    return False, "union raw hash", None
+                rp, rerr = read_json_retry(raw_target)
+                raw_data = ((rp or {}).get("body") or {}).get("data") or {}
+                raw_items = raw_data.get("item") or []
+                if rerr or as_int(raw_data.get("numFound")) != expected_nf:
+                    return False, "union raw numFound", None
+                if idx >= len(raw_items) \
+                        or src.get("raw_sha256") != sha256(canon(raw_items[idx])):
+                    return False, "union raw item", None
+            if as_int(src.get("num_found")) != expected_nf:
+                return False, "union source numFound", None
+            used_pages[(which, target, pg)] = which
+    for which, target, _pg in used_pages:
+        for source_row in iter_jsonl(target):
+            aid = as_int(source_row.get("admission_province_id"))
+            if aid != pid:
+                continue
+            if row_dedup(source_row) not in seen:
+                return False, "union omission", None
+            if final_values.get(row_dedup(source_row)) != _source_value(source_row):
+                return False, "union omission value", None
+    return True, "", rows_path
+
+
+def extra_province_layout(pp, dataset, sid, year, pid, ep=None):
+    """Validate an independent size=10/5 province re-fetch.
+
+    Extra evidence lives only under repair/province-<pid>/extra/. It never
+    reads or rewrites the unstable national/province pages. Every source page,
+    meta and raw response must still be present and hash-consistent.
+    """
+    edir = pp / "extra"
+    if ep is None:
+        ep, eerr = read_json_retry(edir / "partition.json")
+        if eerr or not isinstance(ep, dict):
+            return False, f"partition {eerr or 'invalid'}", None
+    if "+" in str(ep.get("source") or ""):
+        return extra_union_layout(pp, dataset, sid, year, pid, ep)
+    if ep.get("status") != "complete" \
+            or not str(ep.get("source") or "").startswith("province-extra-size"):
+        return False, "source/status", None
+    if (ep.get("dataset") != dataset or as_int(ep.get("school_id")) != sid
+            or as_int(ep.get("year")) != year or as_int(ep.get("province_id")) != pid):
+        return False, "identity", None
+    size = as_int(ep.get("size"))
+    if size not in (10, 5):
+        return False, "size", None
+    nf = as_int(ep.get("num_found"))
+    if nf is None or nf <= 0:
+        return False, "numFound", None
+    rows_path = edir / "rows.jsonl"
+    ev_path = edir / "evidence.jsonl"
+    if not rows_path.exists() or not ev_path.exists():
+        return False, "rows/evidence missing", None
+    if (ep.get("rows_sha256") != sha256_bytes(rows_path.read_bytes())
+            or ep.get("evidence_sha256") != sha256_bytes(ev_path.read_bytes())):
+        return False, "rows/evidence hash", None
+    rows = list(iter_jsonl(rows_path))
+    evidence = list(iter_jsonl(ev_path))
+    if len(rows) != int(ep.get("items") or 0) or len(rows) != nf \
+            or len(evidence) != len(rows) or int(ep.get("unique") or 0) != len(rows):
+        return False, "count/unique", None
+    sdir = edir / f"size{size}"
+    pages = (nf + size - 1) // size
+    if int(ep.get("pages") or 0) != pages:
+        return False, "page count", None
+    raw_items_by_page = {}
+    for pno in range(1, pages + 1):
+        shard = sdir / f"page-{pno:04d}.jsonl"
+        mp = sdir / f"page-{pno:04d}.meta.json"
+        raw_path = sdir / "raw" / f"page-{pno:04d}.json"
+        m, merr = read_json_retry(mp)
+        if not shard.exists() or is_temp(shard) or merr or not isinstance(m, dict):
+            return False, f"page {pno} missing", None
+        raw = shard.read_bytes()
+        page_rows = [json.loads(x) for x in raw.decode("utf-8").splitlines() if x.strip()]
+        expected_len = min(size, nf - (pno - 1) * size)
+        if len(page_rows) != expected_len:
+            return False, f"page {pno} length", None
+        if as_int(m.get("page")) != pno \
+                or as_int(m.get("page_size")) != size or as_int(m.get("num_found")) != nf \
+                or int(m.get("items", -1)) != len(page_rows) \
+                or int(m.get("unique", -1)) != len({row_dedup(r) for r in page_rows}) \
+                or as_int(m.get("repair_province_id")) != pid \
+                or (m.get("sha256") and m["sha256"] != sha256_bytes(raw)):
+            return False, f"page {pno} meta", None
+        rp, rerr = read_json_retry(raw_path)
+        if rerr or not isinstance(rp, dict) \
+                or rp.get("code") != "0000" \
+                or as_int(rp.get("page_size")) != size \
+                or as_int(rp.get("local_province_id")) != pid \
+                or f"page={pno}&" not in str(rp.get("url") or "") \
+                or (rp.get("body") or {}).get("data", {}).get("numFound") != nf:
+            return False, f"raw page {pno}", None
+        raw_items = ((rp.get("body") or {}).get("data") or {}).get("item") or []
+        if len(raw_items) != len(page_rows):
+            return False, f"raw page {pno} item count", None
+        raw_items_by_page[pno] = raw_items
+    ev_by_key = {}
+    for item in evidence:
+        key = item.get("dedup_key")
+        if not key or key in ev_by_key:
+            return False, "evidence key", None
+        ev_by_key[key] = item
+    seen = set()
+    for row in rows:
+        key = row_dedup(row)
+        if key in seen or key not in ev_by_key:
+            return False, "row/evidence key", None
+        seen.add(key)
+        if as_int(row.get("school_id")) != sid or as_int(row.get("year")) != year \
+                or as_int(row.get("admission_province_id")) != pid \
+                or row.get("province_source") != "name" \
+                or (dataset == "special" and row.get("province_id") is not None):
+            return False, "row identity", None
+        item = ev_by_key[key]
+        if item.get("row_sha256") != sha256(canon(row)):
+            return False, "row hash", None
+        sources = item.get("sources") or []
+        if not sources:
+            return False, "no source", None
+        for src in sources:
+            if src.get("which") != "extra" or as_int(src.get("size")) != size:
+                return False, "source malformed", None
+            pno = as_int(src.get("page"))
+            idx = as_int(src.get("row_index"))
+            if pno is None or idx is None or pno < 1 or pno > pages:
+                return False, "source page", None
+            shard = sdir / f"page-{pno:04d}.jsonl"
+            if not shard.exists() or is_temp(shard):
+                return False, "source page missing", None
+            if src.get("file_sha256") != sha256_bytes(shard.read_bytes()):
+                return False, "source page hash", None
+            raw_path = sdir / "raw" / f"page-{pno:04d}.json"
+            if not raw_path.exists() or is_temp(raw_path):
+                return False, "source raw missing", None
+            if src.get("raw_file_sha256") != sha256_bytes(raw_path.read_bytes()):
+                return False, "source raw hash", None
+            page_rows = [json.loads(x) for x in shard.read_text(
+                encoding="utf-8").splitlines() if x.strip()]
+            if idx < 0 or idx >= len(page_rows):
+                return False, "source row range", None
+            source_row = page_rows[idx]
+            if row_dedup(source_row) != src.get("row_key"):
+                return False, "source row key", None
+            if _source_value(source_row) != _source_value(row):
+                return False, "source row value", None
+            raw_item = raw_items_by_page.get(pno) or []
+            if idx >= len(raw_item) or sha256(canon(raw_item[idx])) != src.get("raw_sha256"):
+                return False, "source raw item", None
+            if as_int(src.get("num_found")) != nf:
+                return False, "source numFound", None
+    if len(seen) != len(rows):
+        return False, "row keys not unique", None
+    return True, "", rows_path
+
+
 def repair_layout(pdir, dataset, sid, year, psum):
     """Read-only validation of a repaired national-unstable partition.
 
@@ -323,21 +582,46 @@ def repair_layout(pdir, dataset, sid, year, psum):
     any_secondary = False
     for pid in PROVINCES:
         pp = rdir / f"province-{pid}"
+        rows_path = None
         ps, perr = read_json_retry(pp / "partition.json")
         if perr or not isinstance(ps, dict):
             return False, f"repair province {pid} partition {perr or 'invalid'}", None, [], False
         sps, _sperr = read_json_retry(pp / "secondary" / "partition.json")
-        if isinstance(sps, dict) and sps.get("source") == "national+province-pages":
+        eps, _eperr = read_json_retry(pp / "extra" / "partition.json")
+        secondary_ok = isinstance(sps, dict) and sps.get("source") == "national+province-pages"
+        extra_ok = isinstance(eps, dict) and str(
+            eps.get("source") or "").startswith("province-extra-size")
+        if ps.get("status") in ("complete", "empty"):
+            pass
+        elif secondary_ok:
             any_secondary = True
             ok, reason, sub_rows = secondary_province_layout(
                 pdir, pp, dataset, sid, year, pid)
-            if not ok:
+            if ok:
+                rows_path = sub_rows
+                ps = sps
+            elif extra_ok:
+                ok, reason, sub_rows = extra_province_layout(
+                    pp, dataset, sid, year, pid, eps)
+                if not ok:
+                    return False, f"repair province {pid} extra: {reason}", None, [], False
+                rows_path = sub_rows
+                ps = eps
+            else:
                 return False, f"repair province {pid} secondary: {reason}", None, [], False
+        elif extra_ok:
+            any_secondary = True
+            ok, reason, sub_rows = extra_province_layout(
+                pp, dataset, sid, year, pid, eps)
+            if not ok:
+                return False, f"repair province {pid} extra: {reason}", None, [], False
             rows_path = sub_rows
-            ps = sps
-        elif ps.get("status") not in ("complete", "empty"):
-            return False, f"repair province {pid} {ps.get('status')}", None, [], False
+            ps = eps
         else:
+            return False, f"repair province {pid} {ps.get('status')}", None, [], False
+        if ps.get("status") not in ("complete", "empty"):
+            return False, f"repair province {pid} derived status", None, [], False
+        if rows_path is None:
             if (ps.get("dataset") != dataset or as_int(ps.get("school_id")) != sid
                     or as_int(ps.get("year")) != year):
                 return False, f"repair province {pid} identity", None, [], False
@@ -921,8 +1205,12 @@ def verify(root, batch, years, max_issues, max_cache_samples, do_cache):
                         pp = pdir / "repair" / f"province-{pid}"
                         ps, _perr = read_json_retry(pp / "partition.json")
                         sps, _sperr = read_json_retry(pp / "secondary" / "partition.json")
+                        eps, _eperr = read_json_retry(pp / "extra" / "partition.json")
                         if isinstance(sps, dict) and sps.get("source") == "national+province-pages":
                             rp = pp / "secondary" / "rows.jsonl"
+                        elif isinstance(eps, dict) and str(
+                                eps.get("source") or "").startswith("province-extra-size"):
+                            rp = pp / "extra" / "rows.jsonl"
                         else:
                             rp = pp / "rows.jsonl"
                         if rp.exists():
