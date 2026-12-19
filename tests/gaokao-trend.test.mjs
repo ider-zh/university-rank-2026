@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   buildTrend, classify, index2025, normalize2025, normalize2026, parseName, MANIFEST_SHA256, EXPECTED,
 } from '../scripts/gaokao/trend-2025.mjs';
+import { normalizeCampus } from '../scripts/gaokao/trend-labels.mjs';
 
 const r = (over = {}) => normalize2025({
   school_id: 1, admission_province_id: 11, batch_name: '本科批', subject_category: '综合',
@@ -83,6 +84,18 @@ test('trend pairs keep only two verified years and never fill a gap', () => {
   assert.equal(trend.strict[0].score_2026, 610);
   assert.equal(trend.reasons['no-2025-school'], 1);
   assert.ok(!('score_2027' in trend.strict[0]));
+});
+
+test('campus normalisation only removes generic prefixes, spacing and punctuation', () => {
+  assert.equal(normalizeCampus('在思明校区'), '思明校区');
+  assert.equal(normalizeCampus('办学地点：思明校区'), '思明校区');
+  assert.equal(normalizeCampus('第一年在江宁校区'), '江宁校区');
+  assert.equal(normalizeCampus('思 明 校 区'), '思明校区');
+  assert.equal(normalizeCampus('（翔安校区）'), '翔安校区');
+  // Different campuses must never collapse into one another.
+  assert.notEqual(normalizeCampus('翔安校区'), normalizeCampus('思明校区'));
+  assert.notEqual(normalizeCampus('大庆校区'), normalizeCampus('大庆校区学习'));
+  assert.equal(normalizeCampus(''), '');
 });
 
 test('the accepted manifest is pinned to the reviewed digest', () => {

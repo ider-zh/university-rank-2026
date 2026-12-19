@@ -1,0 +1,636 @@
+{
+  "generatedAt": "2026-12-19T05:18:21.314Z",
+  "manifestSha256": "37c2bc7fc898ee81268ad2ac241c2ac48e5734c506b612ca637222c5b895876e",
+  "y2026Rows": 406027,
+  "y2025Rows": 777901,
+  "labels2026": {
+    "major-above": 233414,
+    "group-equal": 63715,
+    "single-major": 26396,
+    "group-line-ambiguous": 80861,
+    "below-line": 715,
+    "group-line-missing": 926
+  },
+  "labels2025": {
+    "major-above": 356520,
+    "no-group": 242018,
+    "group-min-ambiguous": 116406,
+    "single-major": 51182,
+    "group-equal": 11775
+  },
+  "pairsExact": 71438,
+  "pairsNormalized": 71521,
+  "recoveredByCampus": 86,
+  "lostByCampus": 3,
+  "recoveredExamples": [
+    {
+      "school": 687,
+      "province": 12,
+      "major": "会计学",
+      "campus2026": "在固安校区",
+      "campus2025": "固安校区",
+      "score2025": 537,
+      "score2026": 530
+    },
+    {
+      "school": 1308,
+      "province": 13,
+      "major": "电子信息工程",
+      "campus2026": "广州校区",
+      "campus2025": "在广州校区",
+      "score2025": 508,
+      "score2026": 505
+    },
+    {
+      "school": 1336,
+      "province": 13,
+      "major": "通用航空航务技术",
+      "campus2026": "天台山校区",
+      "campus2025": "在天台山校区",
+      "score2025": 465,
+      "score2026": 466
+    },
+    {
+      "school": 1729,
+      "province": 13,
+      "major": "财务管理",
+      "campus2026": "在柳州校区",
+      "campus2025": "柳州校区",
+      "score2025": 541,
+      "score2026": 546
+    },
+    {
+      "school": 1729,
+      "province": 13,
+      "major": "智能制造工程",
+      "campus2026": "在柳州校区",
+      "campus2025": "柳州校区",
+      "score2025": 525,
+      "score2026": 524
+    },
+    {
+      "school": 1729,
+      "province": 13,
+      "major": "机器人工程",
+      "campus2026": "在柳州校区",
+      "campus2025": "柳州校区",
+      "score2025": 523,
+      "score2026": 522
+    },
+    {
+      "school": 1729,
+      "province": 13,
+      "major": "财务管理",
+      "campus2026": "在柳州校区",
+      "campus2025": "柳州校区",
+      "score2025": 521,
+      "score2026": 519
+    },
+    {
+      "school": 1729,
+      "province": 13,
+      "major": "汽车服务工程",
+      "campus2026": "在柳州校区",
+      "campus2025": "柳州校区",
+      "score2025": 511,
+      "score2026": 507
+    },
+    {
+      "school": 1791,
+      "province": 13,
+      "major": "公共事业管理",
+      "campus2026": "绍兴校区",
+      "campus2025": "在绍兴校区",
+      "score2025": 497,
+      "score2026": 508
+    },
+    {
+      "school": 1791,
+      "province": 13,
+      "major": "应用化学",
+      "campus2026": "杭州校区",
+      "campus2025": "在杭州校区",
+      "score2025": 482,
+      "score2026": 473
+    }
+  ],
+  "lostExamples": [
+    {
+      "school": 446,
+      "province": 32,
+      "major": "石油工程",
+      "campus2026": "在大庆校区",
+      "campus2025": "在大庆校区",
+      "score2025": 562,
+      "score2026": 563
+    },
+    {
+      "school": 533,
+      "province": 32,
+      "major": "机械设计制造及其自动化",
+      "campus2026": "在桂林雁山校区",
+      "campus2025": "在桂林雁山校区",
+      "score2025": 532,
+      "score2026": 533
+    },
+    {
+      "school": 534,
+      "province": 32,
+      "major": "计算机科学与技术",
+      "campus2026": "在长清校区",
+      "campus2025": "在长清校区",
+      "score2025": 532,
+      "score2026": 531
+    }
+  ],
+  "campusVariantGroups": [
+    {
+      "normalized": "思明校区",
+      "raw": [
+        "思明校区",
+        "办学地点思明校区",
+        "在思明校区",
+        "。思明校区"
+      ]
+    },
+    {
+      "normalized": "翔安校区",
+      "raw": [
+        "翔安校区",
+        "办学地点翔安校区",
+        "在翔安校区"
+      ]
+    },
+    {
+      "normalized": "旗山校区",
+      "raw": [
+        "旗山校区",
+        "在旗山校区",
+        "办学地点旗山校区"
+      ]
+    },
+    {
+      "normalized": "江宁校区",
+      "raw": [
+        "江宁校区",
+        "第一年在江宁校区",
+        "在江宁校区",
+        "办学地点江宁校区",
+        "第一学年在江宁校区"
+      ]
+    },
+    {
+      "normalized": "幕府校区",
+      "raw": [
+        "幕府校区",
+        "办学地点幕府校区",
+        "在幕府校区"
+      ]
+    },
+    {
+      "normalized": "杭州钱塘校区",
+      "raw": [
+        "杭州钱塘校区",
+        "办学地点杭州钱塘校区",
+        "在杭州钱塘校区"
+      ]
+    },
+    {
+      "normalized": "桐乡乌镇校区",
+      "raw": [
+        "桐乡乌镇校区",
+        "办学地点桐乡乌镇校区",
+        "在桐乡乌镇校区"
+      ]
+    },
+    {
+      "normalized": "南岸校区",
+      "raw": [
+        "南岸校区",
+        "办学地点南岸校区",
+        "在南岸校区"
+      ]
+    },
+    {
+      "normalized": "什邡校区",
+      "raw": [
+        "什邡校区",
+        "办学地点什邡校区",
+        "在什邡校区"
+      ]
+    },
+    {
+      "normalized": "少荃湖校区",
+      "raw": [
+        "少荃湖校区",
+        "在少荃湖校区"
+      ]
+    },
+    {
+      "normalized": "南岭校区",
+      "raw": [
+        "南岭校区",
+        "办学地点南岭校区",
+        "在南岭校区"
+      ]
+    },
+    {
+      "normalized": "南湖校区",
+      "raw": [
+        "南湖校区",
+        "办学地点南湖校区",
+        "在南湖校区"
+      ]
+    },
+    {
+      "normalized": "济宁校区",
+      "raw": [
+        "济宁校区",
+        "办学地点济宁校区",
+        "在济宁校区"
+      ]
+    },
+    {
+      "normalized": "杨林校区",
+      "raw": [
+        "杨林校区",
+        "办学地点杨林校区",
+        "在杨林校区"
+      ]
+    },
+    {
+      "normalized": "闵行校区",
+      "raw": [
+        "闵行校区",
+        "办学地点闵行校区",
+        "在闵行校区"
+      ]
+    },
+    {
+      "normalized": "普陀校区",
+      "raw": [
+        "普陀校区",
+        "办学地点普陀校区",
+        "在普陀校区"
+      ]
+    },
+    {
+      "normalized": "奉贤校区",
+      "raw": [
+        "奉贤校区",
+        "办学地点奉贤校区",
+        "在奉贤校区"
+      ]
+    },
+    {
+      "normalized": "明向校区",
+      "raw": [
+        "明向校区",
+        "办学地点明向校区",
+        "在明向校区"
+      ]
+    },
+    {
+      "normalized": "虎峪校区",
+      "raw": [
+        "虎峪校区",
+        "办学地点虎峪校区",
+        "在虎峪校区"
+      ]
+    },
+    {
+      "normalized": "人民大街校区",
+      "raw": [
+        "人民大街校区",
+        "办学地点人民大街校区",
+        "在人民大街校区"
+      ]
+    },
+    {
+      "normalized": "净月大街校区",
+      "raw": [
+        "净月大街校区",
+        "办学地点净月大街校区",
+        "在净月大街校区"
+      ]
+    },
+    {
+      "normalized": "西太湖校区",
+      "raw": [
+        "西太湖校区",
+        "办学地点西太湖校区",
+        "在西太湖校区"
+      ]
+    },
+    {
+      "normalized": "科教城校区",
+      "raw": [
+        "科教城校区",
+        "办学地点科教城校区",
+        "在科教城校区"
+      ]
+    },
+    {
+      "normalized": "南校区",
+      "raw": [
+        "南校区",
+        "办学地点南校区",
+        "在南校区"
+      ]
+    },
+    {
+      "normalized": "西校区",
+      "raw": [
+        "西校区",
+        "办学地点西校区",
+        "在西校区"
+      ]
+    },
+    {
+      "normalized": "仙林校区",
+      "raw": [
+        "仙林校区",
+        "办学地点仙林校区",
+        "在仙林校区"
+      ]
+    },
+    {
+      "normalized": "净月校区",
+      "raw": [
+        "净月校区",
+        "办学地点净月校区",
+        "在净月校区"
+      ]
+    },
+    {
+      "normalized": "江浦校区",
+      "raw": [
+        "江浦校区",
+        "办学地点江浦校区",
+        "在江浦校区"
+      ]
+    },
+    {
+      "normalized": "大学城校区",
+      "raw": [
+        "大学城校区",
+        "在大学城校区",
+        "办学地点大学城校区"
+      ]
+    },
+    {
+      "normalized": "花溪校区",
+      "raw": [
+        "花溪校区",
+        "办学地点花溪校区",
+        "在花溪校区"
+      ]
+    },
+    {
+      "normalized": "两江校区",
+      "raw": [
+        "两江校区",
+        "办学地点两江校区",
+        "在两江校区"
+      ]
+    },
+    {
+      "normalized": "虎溪校区",
+      "raw": [
+        "虎溪校区",
+        "在虎溪校区",
+        "办学地点虎溪校区"
+      ]
+    },
+    {
+      "normalized": "周村校区",
+      "raw": [
+        "周村校区",
+        "办学地点周村校区",
+        "在周村校区"
+      ]
+    },
+    {
+      "normalized": "滨海校区",
+      "raw": [
+        "滨海校区",
+        "办学地点滨海校区",
+        "在滨海校区",
+        "第一学年在滨海校区"
+      ]
+    },
+    {
+      "normalized": "西山湖校区",
+      "raw": [
+        "西山湖校区",
+        "在西山湖校区"
+      ]
+    },
+    {
+      "normalized": "黄河路校区",
+      "raw": [
+        "黄河路校区",
+        "在黄河路校区"
+      ]
+    },
+    {
+      "normalized": "武侯校区",
+      "raw": [
+        "武侯校区",
+        "办学地点武侯校区",
+        "在武侯校区"
+      ]
+    },
+    {
+      "normalized": "航空港校区",
+      "raw": [
+        "航空港校区",
+        "办学地点航空港校区",
+        "在航空港校区"
+      ]
+    },
+    {
+      "normalized": "梅山校区",
+      "raw": [
+        "梅山校区",
+        "办学地点梅山校区",
+        "在梅山校区"
+      ]
+    },
+    {
+      "normalized": "朝晖校区",
+      "raw": [
+        "朝晖校区",
+        "第一年在朝晖校区",
+        "办学地点朝晖校区",
+        "在朝晖校区",
+        "第一学年在朝晖校区"
+      ]
+    }
+  ],
+  "campusVariantCount": 418,
+  "pairLabelTotals": {
+    "group-min": 17438,
+    "unclear": 37779,
+    "major-line": 16193,
+    "anomaly": 111
+  },
+  "pairLabelDetail": {
+    "group-min|major-above|group-min-ambiguous": 3075,
+    "group-min|group-equal|group-min-ambiguous": 3339,
+    "group-min|group-equal|major-above": 3487,
+    "unclear|major-above|no-group": 23710,
+    "group-min|single-major|single-major": 3091,
+    "unclear|single-major|no-group": 779,
+    "major-line|major-above|major-above": 16193,
+    "unclear|major-above|group-equal": 208,
+    "group-min|group-equal|group-equal": 196,
+    "unclear|single-major|major-above": 463,
+    "group-min|group-equal|no-group": 3772,
+    "unclear|major-above|single-major": 215,
+    "group-min|single-major|group-min-ambiguous": 251,
+    "group-min|group-equal|single-major": 155,
+    "unclear|group-line-missing|major-above": 56,
+    "group-min|group-line-missing|group-min-ambiguous": 23,
+    "unclear|group-line-missing|no-group": 63,
+    "anomaly|below-line|major-above": 7,
+    "unclear|group-line-ambiguous|no-group": 12230,
+    "group-min|single-major|group-equal": 32,
+    "group-min|group-line-ambiguous|group-min-ambiguous": 17,
+    "anomaly|below-line|group-min-ambiguous": 8,
+    "anomaly|below-line|no-group": 96,
+    "unclear|group-line-ambiguous|major-above": 52,
+    "unclear|group-line-ambiguous|single-major": 2,
+    "unclear|group-line-ambiguous|group-equal": 1
+  },
+  "belowGroupLine": [
+    {
+      "school": 456,
+      "province": 12,
+      "major": "电气工程及其自动化",
+      "score": 450,
+      "groupLine": 459,
+      "line": 71
+    },
+    {
+      "school": 275,
+      "province": 14,
+      "major": "旅游管理",
+      "score": 529,
+      "groupLine": 535,
+      "line": 528
+    },
+    {
+      "school": 52,
+      "province": 21,
+      "major": "戏剧影视文学",
+      "score": 614,
+      "groupLine": 644,
+      "line": 126
+    },
+    {
+      "school": 456,
+      "province": 23,
+      "major": "国际经济与贸易",
+      "score": 384,
+      "groupLine": 385,
+      "line": 221
+    },
+    {
+      "school": 456,
+      "province": 23,
+      "major": "建筑学",
+      "score": 364,
+      "groupLine": 385,
+      "line": 257
+    },
+    {
+      "school": 456,
+      "province": 23,
+      "major": "保险学",
+      "score": 363,
+      "groupLine": 385,
+      "line": 260
+    },
+    {
+      "school": 456,
+      "province": 23,
+      "major": "俄语",
+      "score": 353,
+      "groupLine": 385,
+      "line": 272
+    },
+    {
+      "school": 456,
+      "province": 23,
+      "major": "商务英语",
+      "score": 350,
+      "groupLine": 385,
+      "line": 273
+    },
+    {
+      "school": 456,
+      "province": 23,
+      "major": "翻译",
+      "score": 347,
+      "groupLine": 385,
+      "line": 274
+    },
+    {
+      "school": 456,
+      "province": 23,
+      "major": "朝鲜语",
+      "score": 345,
+      "groupLine": 385,
+      "line": 278
+    },
+    {
+      "school": 456,
+      "province": 23,
+      "major": "日语",
+      "score": 345,
+      "groupLine": 385,
+      "line": 279
+    },
+    {
+      "school": 716,
+      "province": 23,
+      "major": "智慧旅游技术应用",
+      "score": 274,
+      "groupLine": 295,
+      "line": 612
+    },
+    {
+      "school": 835,
+      "province": 31,
+      "major": "康复治疗技术",
+      "score": 222,
+      "groupLine": 228,
+      "line": 438
+    },
+    {
+      "school": 61,
+      "province": 32,
+      "major": "汉语言文学",
+      "score": 620,
+      "groupLine": 622,
+      "line": 503
+    },
+    {
+      "school": 61,
+      "province": 32,
+      "major": "英语",
+      "score": 616,
+      "groupLine": 622,
+      "line": 660
+    }
+  ],
+  "verify2025": {
+    "checked": 71521,
+    "ok": 71521,
+    "scoreMismatch": 0,
+    "rankMismatch": 0
+  },
+  "verify2026": 71521,
+  "elapsedMs": 98757
+}
