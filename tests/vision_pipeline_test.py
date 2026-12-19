@@ -151,12 +151,14 @@ class VisionPipeline(unittest.TestCase):
         vision.run_cli = fake_cli
 
         # Default discover=True, no injected links_map: links load from the catalog dir.
+        # Under the 2026-12-19 decision an unreviewed but structurally valid
+        # candidate is still scheduled; review/rights gaps no longer block jobs.
         first = vision.pipeline(registry=registry, catalog_dir=self.cat_dir,
                                 cache_dir=self.cache_dir)
-        self.assertEqual(first['jobs'], 1)
+        self.assertEqual(first['jobs'], 2)
         self.assertEqual(first['errors'], 0)
-        # One hard review; two bounded discovery calls.
-        self.assertEqual(calls['direct'], 0)
+        # One direct score, one hard review; two bounded discovery calls.
+        self.assertEqual(calls['direct'], 1)
         self.assertEqual(calls['cli'], 3)
         # Discovery prompt carries the per-school name, never a fixed Harvard label.
         self.assertIn('School A', calls['prompts'][0])
@@ -164,10 +166,10 @@ class VisionPipeline(unittest.TestCase):
         self.assertFalse(any('Harvard' in p for p in calls['prompts']))
         skipped = {entry[2] for entry in first['skipped']}
         self.assertIn('not-selected', skipped)
-        self.assertIn('not-authorized', skipped)
+        self.assertNotIn('not-authorized', skipped)
 
         ratings = (vision.STATE_DIR / 'ratings.jsonl').read_text(encoding='utf-8').strip().splitlines()
-        self.assertEqual(len(ratings), 1)
+        self.assertEqual(len(ratings), 2)
 
         before = {'direct': calls['direct'], 'cli': calls['cli']}
         second = vision.pipeline(registry=registry, catalog_dir=self.cat_dir,

@@ -45,26 +45,28 @@ test('only an explicit school/hash pair can authorize a photo, independently of 
   assert.equal(validateAlbum(clone, file, true, index).items[0].reviewed, false);
 });
 
-test('release requires explicit authority and unique valid object keys', async () => {
+test('release list keeps valid unique object keys; audit header fields are informational', async () => {
   const release = JSON.parse(await readFile('archives/campus-release/release-manifest.json'));
-  for (const field of ['releaseBasis', 'releaseAuthorizedBy', 'releaseAuthorizedAt']) {
-    assert.throws(() => releaseIndex({ ...release, [field]: '' }), /E_RELEASE_BASIS/);
-  }
+  // Owner/date header records the 2026-12-19 decision but no longer gates publish.
+  assert.doesNotThrow(() => releaseIndex({
+    ...release, releaseBasis: '', releaseAuthorizedBy: '', releaseAuthorizedAt: '',
+  }));
   assert.throws(() => releaseIndex({ ...release, items: [{ qid: '../Q1', sha256: 'x' }] }), /E_RELEASE_KEY/);
   assert.throws(() => releaseIndex({ ...release, items: [...release.items, release.items[0]] }), /E_RELEASE_DUPLICATE/);
 });
 
-test('unreviewed items never enter a release even when explicitly authorized', () => {
+test('unreviewed items still enter a release when explicitly listed', () => {
   const album = signed(structuredClone(sample));
   album.items[0].reviewed = false;
+  album.items[0].status = 'pending';
   const allowed = new Map([[album.qid, new Set(album.items.map(i => i.sha256))]]);
   const result = selectReleased(album, allowed);
-  assert.equal(result.album.count, 15);
-  assert.ok(!result.album.items.some(i => i.sha256 === album.items[0].sha256));
-  assert.ok(result.excluded.includes(album.items[0].key));
+  assert.equal(result.album.count, 16);
+  assert.ok(result.album.items.some(i => i.sha256 === album.items[0].sha256));
+  assert.equal(result.excluded.length, 0);
 });
 
-test('reviewed flag without reviewer, timestamp and affiliation evidence is not signed', () => {
+test('missing reviewer, timestamp and affiliation evidence does not block release', () => {
   const album = structuredClone(sample);
   album.items[0].reviewed = true;
   album.items[0].reviewer = null;
@@ -72,8 +74,8 @@ test('reviewed flag without reviewer, timestamp and affiliation evidence is not 
   delete album.items[0].affiliationVerified;
   const allowed = new Map([[album.qid, new Set(album.items.map(i => i.sha256))]]);
   const result = selectReleased(album, allowed);
-  assert.equal(result.album.count, 0);
-  assert.equal(result.excluded.length, 16);
+  assert.equal(result.album.count, 16);
+  assert.equal(result.excluded.length, 0);
 });
 
 test('removing one authorization retires its bytes and leaves its sibling available', async () => {
@@ -114,25 +116,26 @@ test('removing one authorization retires its bytes and leaves its sibling availa
   await assert.rejects(readFile(join(output, qid + '.json')), { code: 'ENOENT' });
 });
 
-test('limit follows authorization and license checks, preserving input order beyond 16', () => {
+test('limit follows the explicit release list, preserving input order beyond 16; unclear rights do not drop items', () => {
   const base = signed({ ...sample, items: [{ ...sample.items[0] }] }).items[0];
   const items = Array.from({ length: 64 }, (_, i) => ({ ...base, sha256: sha(String(i)) }));
   const credits = items.map(({ sha256 }) => ({ ...sample.credits[0], sha256 }));
   const album = { ...sample, items, credits, count: items.length };
   const allowed = new Map([[album.qid, new Set(items.slice(1).map(i => i.sha256))]]);
+  // Unclear rights are recorded pending-rights, not excluded.
   items[1].author = ' ';
   credits[2].licenseUrl = '';
   items[3].license = '';
   const result = selectReleased(album, allowed);
-  assert.equal(result.excluded.length, 3);
-  assert.deepEqual(result.album.items, items.slice(4));
+  assert.equal(result.excluded.length, 1);
+  assert.deepEqual(result.album.items, items.slice(1, 61));
   assert.equal(result.album.count, 60);
   assert.equal(result.album.credits.length, 60);
-  assert.deepEqual(selectReleased(album, allowed, 17).album.items, items.slice(4, 21));
+  assert.deepEqual(selectReleased(album, allowed, 17).album.items, items.slice(1, 18));
   assert.throws(() => selectReleased(album, allowed, 'invalid'), /E_CAMPUS_LIMIT/);
   const complete = new Map([[album.qid, new Set(items.map(i => i.sha256))]]);
   assert.equal(selectReleased(album, complete).album.count, 60);
-  assert.equal(selectReleased(album, complete, 70).album.count, 61);
+  assert.equal(selectReleased(album, complete, 70).album.count, 64);
 });
 
 for (const [change, error] of [
@@ -185,8 +188,12 @@ test('single school, mixed QA, affiliation, small panorama, score, language fall
   assert.equal(altText(photo, 2), row.caption[1]);
   assert(valid(qa));
   assert(valid({ ...qa, photos: [] }));
+  // Empty credits are a pending-rights record and still validate; only bad
+  // hashes/urls/scores/captions/schema shapes are rejected.
+  const noCredits = { ...qa, photos: [{ ...photo, credits: [], rightsStatus: 'pending-rights' }] };
+  assert(valid(noCredits));
   for (const invalid of [null, { ...qa, id: 'Q41506' }, { ...qa, photos: [photo, photo] },
-    ...[null, { ...photo, url: '//example.invalid/a' }, { ...photo, total: 120 }, { ...photo, credits: [] },
+    ...[null, { ...photo, url: '//example.invalid/a' }, { ...photo, total: 120 },
       { ...photo, caption: ['Q41506', 'good', null] }, { ...photo, caption: [null, null, null] }]
       .map(p => ({ ...qa, photos: [p] }))]) assert.equal(valid(invalid), false);
 });

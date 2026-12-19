@@ -42,17 +42,27 @@ test('tiny and low-rated photos survive, content repeats share decoding and keep
   assert.deepEqual([photo.width, photo.height, photo.small, photo.low, photo.total], [12, 9, true, true, 21]);
 });
 
-test('unreviewed or unlicensed entries are excluded before reading, invalid hashes fail closed', async () => {
-  for (const invalid of [
-    { reviewed: false },
-    { license: 'All rights reserved' },
-    { licenseUrl: 'https://creativecommons.org.fake/' },
-    { author: '' },
-    { source: 'javascript:alert(1)' },
-    { source: 'https://commons.wikimedia.org.example/wiki/File:a.jpg' },
-  ]) {
-    assert.deepEqual(await collect([{ ...sample, ...invalid }], () => assert.fail('read called')), []);
+test('unreviewed or pending-rights entries are still collected; unsafe sources and bad bytes fail closed', async () => {
+  const bytes = await sharp({ create: { width: 12, height: 9, channels: 3, background: 'red' } })
+    .webp()
+    .toBuffer();
+  const make = overrides => ({ ...sample, ...overrides, hash: sha(bytes) });
+  // Review signatures do not gate publication. The rights label follows the
+  // license record: a valid CC credit stays licensed; a non-standard or empty
+  // author/license record is carried as pending-rights.
+  const unreviewed = await collect([make({ reviewed: false })], async () => bytes);
+  assert.equal(unreviewed.length, 1);
+  assert.equal(unreviewed[0].credits[0].rightsStatus, 'licensed');
+  for (const invalid of [{ license: 'All rights reserved' }, { author: '' }]) {
+    const entries = await collect([make(invalid)], async () => bytes);
+    assert.equal(entries.length, 1);
+    assert.equal(entries[0].credits[0].rightsStatus, 'pending-rights');
   }
+  // A non-http(s) source scheme remains fail-closed.
+  await assert.rejects(
+    collect([make({ source: 'javascript:alert(1)' })], async () => bytes),
+    /E_SOURCE_SCHEME/,
+  );
   await assert.rejects(
     collect([sample], async () => Buffer.from('wrong')),
     /hash mismatch/,

@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import { buildRecords, validateManifest, altText, buildManifest } from '../scripts/campus/manifest.mjs';
 import { exportSchool, memoryStore, fsStore } from '../scripts/campus/export-site.mjs';
 import { authorized, HASH_RE } from '../scripts/campus/album.mjs';
+import { licensed } from '../src/lib/campus.mjs';
 
 const sha = (data) => createHash('sha256').update(data).digest('hex');
 
@@ -54,25 +55,26 @@ test('eligible duplicates are merged before scoring; score stays stable', async 
   assert.equal(once[0].total, photo.total);
 });
 
-test('unreviewed entries are rejected before any byte is read', async () => {
+test('unreviewed entries are still collected and read; review flag is not a gate', async () => {
   const bytes = await webpFixture('#111111');
   const entry = entryFromBytes(bytes, { reviewed: false });
   let read = 0;
   const records = await buildRecords([entry], async () => { read += 1; return bytes; });
-  assert.equal(records.length, 0);
-  assert.equal(read, 0);
-  assert.equal(authorized(entry), false);
+  assert.equal(records.length, 1);
+  assert.equal(read, 1);
+  assert.equal(authorized(entry), true);
 });
 
-test('license URL inconsistent with the license is rejected', async () => {
+test('inconsistent license record is kept as pending-rights instead of blocking', async () => {
   const bytes = await webpFixture('#222222');
   const entry = entryFromBytes(bytes, {
     license: 'CC BY 2.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0',
   });
-  assert.equal(authorized(entry), false);
+  assert.equal(licensed(entry), false);
   const records = await buildRecords([entry], async () => bytes);
-  assert.equal(records.length, 0);
+  assert.equal(records.length, 1);
+  assert.equal(records[0].rightsStatus, 'pending-rights');
 });
 
 test('hash mismatch and non-WebP bytes throw; missing derivatives are skipped', async () => {
