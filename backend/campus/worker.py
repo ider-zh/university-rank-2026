@@ -235,18 +235,21 @@ def process_qid(qid: str, names: dict[str, str], school_name: str,
                         (f"processing failed: {exc}", str(exc), run_id, qid, candidate.source_url),
                     )
 
-    with conn.cursor() as cur:
-        cur.execute(
-            """UPDATE campus.albums SET latest_run_id=%s,
-                 publish_status = CASE WHEN EXISTS (SELECT 1 FROM campus.photos WHERE album_id=%s)
-                                       THEN 'published' ELSE publish_status END,
-                 rights_status = CASE
-                     WHEN EXISTS (SELECT 1 FROM campus.photos WHERE album_id=%s AND rights_status='pending-rights')
-                         THEN 'pending-rights'
-                     WHEN EXISTS (SELECT 1 FROM campus.photos WHERE album_id=%s) THEN 'licensed'
-                     ELSE rights_status END
-               WHERE album_id=%s""",
-            (run_id, album_id, album_id, album_id, album_id))
+    # The RW connection from the processing block above is closed by its
+    # context manager; open a fresh one for the final album status update.
+    with db.connect("rw") as status_conn:
+        with status_conn.cursor() as cur:
+            cur.execute(
+                """UPDATE campus.albums SET latest_run_id=%s,
+                     publish_status = CASE WHEN EXISTS (SELECT 1 FROM campus.photos WHERE album_id=%s)
+                                           THEN 'published' ELSE publish_status END,
+                     rights_status = CASE
+                         WHEN EXISTS (SELECT 1 FROM campus.photos WHERE album_id=%s AND rights_status='pending-rights')
+                             THEN 'pending-rights'
+                         WHEN EXISTS (SELECT 1 FROM campus.photos WHERE album_id=%s) THEN 'licensed'
+                         ELSE rights_status END
+                   WHERE album_id=%s""",
+                (run_id, album_id, album_id, album_id, album_id))
 
     if detail["selected"] == 0 and detail["duplicate"] == 0:
         status = "no_candidate" if detail["rejected"] > 0 else "failed"
