@@ -6,10 +6,10 @@ import { displayedNumber, displayText, groupName } from '../lib/gaokao.mjs';
 import { verifiedSchool } from './GaokaoLink';
 import campusCodes from '../data/gaokao-campus-codes.json';
 
-type CampusCode = { school_id: number; campus: Record<Language, string>; basis: string; source: string };
+type CampusCode = { school_id: number; note: Record<Language, string>; basis: string; source: string };
 const campusNotes = (schoolId?: number | string, locale: Language = 'zh') =>
   schoolId === undefined || schoolId === '' ? [] :
-  (campusCodes as CampusCode[]).filter(c => String(c.school_id) === String(schoolId)).map(c => c.campus[locale]);
+  (campusCodes as CampusCode[]).filter(c => String(c.school_id) === String(schoolId)).map(c => c.note[locale]);
 
 type Props = { locale: Language; provinces: Province[]; schoolView: boolean };
 type Change = (values: Record<string, string>, replace?: boolean) => void;
@@ -19,10 +19,9 @@ const region = (p: Province, locale: Language) => name(p, locale) + (locale === 
 const path = (locale: Language) => '/' + locale + '/gaokao/';
 
 function CampusNotes({ school, locale }: { school?: string; locale: Language }) {
-  const t = labels(locale);
   const notes = campusNotes(school, locale);
   if (!notes.length) return null;
-  return <div className="g-campus">{notes.map(n => <p key={n}>{t.campusCode.replace('{campus}', n)}</p>)}</div>;
+  return <div className="g-campus">{notes.map(n => <p key={n}>{n}</p>)}</div>;
 }
 
 function Directory({ locale, provinces, school, available }: Props & { school: string; available?: number[] }) {

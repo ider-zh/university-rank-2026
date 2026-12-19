@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { labels, languages } from '../src/lib/gaokao-copy.ts';
+import { languages } from '../src/lib/gaokao-copy.ts';
 
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const campus = read('../src/data/gaokao-campus-codes.json');
 const links = read('../src/data/gaokao-links.json');
+
+const CODE_WORDS = { zh: /代码/, en: /code/i, ja: /コード/ };
 
 test('campus hints only cover verified school links and never the excluded codes', () => {
   const linked = new Set(links.map(l => l.school_id));
@@ -14,26 +16,41 @@ test('campus hints only cover verified school links and never the excluded codes
   for (const entry of campus) {
     assert.ok(linked.has(entry.school_id), `school ${entry.school_id} is not on the verified link list`);
     assert.ok(!excluded.has(entry.school_id), `campus unit ${entry.school_id} must not be linked`);
-    for (const lang of languages) assert.ok(entry.campus[lang]?.trim(), `missing ${lang} campus name for ${entry.school_id}`);
-    assert.match(entry.basis, /代码|分别填报|单独招生/, 'hint needs documented admission-code evidence');
+    for (const lang of languages) assert.ok(entry.note[lang]?.trim(), `missing ${lang} note for ${entry.school_id}`);
+    assert.match(entry.basis, /章程/);
     assert.match(entry.source, /^https:\/\//);
   }
 });
 
-test('campus hint copy names the campus and mentions a separate admission code in all three languages', () => {
-  for (const lang of languages) {
-    const text = labels(lang).campusCode;
-    assert.match(text, /\{campus\}/);
-    assert.ok(text.length > 12);
+test('a hint may claim a separate code only when the cited clause quotes a code', () => {
+  for (const entry of campus) {
+    const citesCode = /代码/.test(entry.basis);
+    for (const lang of languages) {
+      const claims = CODE_WORDS[lang].test(entry.note[lang]);
+      assert.equal(claims, citesCode, `${entry.school_id} ${lang}: code claim must follow the charter wording`);
+    }
   }
-  assert.match(labels('zh').campusCode, /另有招生代码/);
-  assert.match(labels('en').campusCode, /separate admission code/);
-  assert.match(labels('ja').campusCode, /別の入学コード/);
+});
+
+test('campus wording follows each charter instead of a shared template', () => {
+  const hit = campus.filter(c => c.school_id === 34);
+  assert.equal(hit.length, 2);
+  for (const c of hit) assert.match(c.note.zh, /招生代码不同|另有招生代码/);
+  const sdu = campus.find(c => c.school_id === 126);
+  assert.match(sdu.note.zh, /单独招生/);
+  assert.match(sdu.note.zh, /分别填报、分别录取/);
+  assert.doesNotMatch(sdu.note.zh, /代码/);
+  const bnu = campus.find(c => c.school_id === 52);
+  assert.match(bnu.note.zh, /珠海校区/);
+  assert.match(bnu.note.zh, /分别填报、分别录取/);
+  assert.doesNotMatch(bnu.note.zh, /代码/);
+  const ruc = campus.find(c => c.school_id === 46);
+  assert.match(ruc.note.zh, /单独学校代码/);
 });
 
 test('historical trend placeholder copy is gone until 2025 is verified', () => {
   const copy = readFileSync(new URL('../src/lib/gaokao-copy.ts', import.meta.url), 'utf8');
-  assert.doesNotMatch(copy, /trend:|pending:/);
+  assert.doesNotMatch(copy, /trend:|pending:|campusCode:/);
   assert.doesNotMatch(copy, /历年趋势|历史年份待验收|Historical years/);
   const component = readFileSync(new URL('../src/components/Gaokao.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(component, /t\.trend|t\.pending/);

@@ -1,50 +1,50 @@
 [
   {
     "school_id": 34,
-    "campus": {
-      "zh": "哈尔滨工业大学（威海）",
-      "en": "Harbin Institute of Technology, Weihai",
-      "ja": "ハルビン工業大学（威海）"
+    "note": {
+      "zh": "哈尔滨工业大学（威海）另有招生代码，录取分数线单独查询。",
+      "en": "Harbin Institute of Technology, Weihai has a different admission code; its scores are published separately.",
+      "ja": "ハルビン工業大学（威海）は入学コードが異なるため、合格最低点も別に確認してください。"
     },
     "basis": "哈尔滨工业大学2026年本科招生章程第四条：校本部、威海、深圳的本科院校招生代码不同，考生填报志愿时分别填报，分别录取。",
     "source": "https://zsb.hit.edu.cn/2026/0528/c23836a404078/page.htm"
   },
   {
     "school_id": 34,
-    "campus": {
-      "zh": "哈尔滨工业大学（深圳）",
-      "en": "Harbin Institute of Technology, Shenzhen",
-      "ja": "ハルビン工業大学（深セン）"
+    "note": {
+      "zh": "哈尔滨工业大学（深圳）另有招生代码，录取分数线单独查询。",
+      "en": "Harbin Institute of Technology, Shenzhen has a different admission code; its scores are published separately.",
+      "ja": "ハルビン工業大学（深セン）は入学コードが異なるため、合格最低点も別に確認してください。"
     },
     "basis": "哈尔滨工业大学2026年本科招生章程第四条：校本部、威海、深圳的本科院校招生代码不同，考生填报志愿时分别填报，分别录取。",
     "source": "https://zsb.hit.edu.cn/2026/0528/c23836a404078/page.htm"
   },
   {
     "school_id": 126,
-    "campus": {
-      "zh": "山东大学（威海）",
-      "en": "Shandong University, Weihai",
-      "ja": "山東大学（威海）"
+    "note": {
+      "zh": "山东大学（威海）单独招生，填报志愿时与校本部分别填报、分别录取，录取分数线单独查询。",
+      "en": "Shandong University, Weihai recruits separately: applicants apply and are admitted separately from the main campus.",
+      "ja": "山東大学（威海）は別途募集を行い、出願と合格判定は本校と別に行われます。"
     },
     "basis": "山东大学2026年普通本科招生章程第五条：学校本部与青岛校区统一招生，威海校区单独招生，考生填报志愿时分别填报、分别录取。",
     "source": "https://www.bkzs.sdu.edu.cn/info/1028/2601.htm"
   },
   {
     "school_id": 52,
-    "campus": {
-      "zh": "北京师范大学（珠海校区）",
-      "en": "Beijing Normal University, Zhuhai",
-      "ja": "北京師範大学（珠海キャンパス）"
+    "note": {
+      "zh": "北京师范大学（珠海校区）与北京校区分别填报、分别录取，录取分数线单独查询。",
+      "en": "Beijing Normal University, Zhuhai is applied for and admitted separately from the Beijing campus.",
+      "ja": "北京師範大学（珠海キャンパス）は北京キャンパスと別に出願・合格判定が行われます。"
     },
     "basis": "北京师范大学2026年本科招生章程第四条：学校设有北京校区和珠海校区，考生填报志愿时分别填报，分别录取。",
     "source": "https://admission.bnu.edu.cn/zszc/ae38868c24064dab993597b5ab750a1b.html"
   },
   {
     "school_id": 46,
-    "campus": {
-      "zh": "中国人民大学苏州校区",
-      "en": "Renmin University of China, Suzhou",
-      "ja": "中国人民大学蘇州キャンパス"
+    "note": {
+      "zh": "中国人民大学苏州校区按单独学校代码招生，录取分数线单独查询。",
+      "en": "Renmin University of China, Suzhou is admitted under its own school code; its scores are published separately.",
+      "ja": "中国人民大学蘇州キャンパスは独自の学校コードで募集しており、合格最低点も別に確認できます。"
     },
     "basis": "中国人民大学2026年本科生招生章程第三条：中法学院与智慧治理学院办学地点均在苏州校区，按照单独学校代码（中国人民大学苏州校区）招生。",
     "source": "https://www.eol.cn/kaoshi/gaokao/gxzx/202606/t20260605_2741266.shtml"

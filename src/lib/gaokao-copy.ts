@@ -49,7 +49,6 @@ const copy = {
   reset:['重置筛选','Reset filters','条件をリセット'],
   records:['条记录','records','件'],
   help:['点选专业可查看关联的专业组线。','Select a major for the linked group score.','専攻を選ぶと対応する専攻グループの最低点を確認できます。'],
-  campusCode:['{campus}另有招生代码，录取分数线单独查询。','{campus} uses a separate admission code; its scores are published separately.','{campus}は別の入学コードを使用するため、合格最低点も別に確認してください。'],
   schoolProvinces:['该校可查询的招生省','Provinces with records for this university','この大学の記録がある地域'],
   noProvinceForSchool:['该校暂无可查询的招生省。','No province has records for this university yet.','この大学の記録がある地域はまだありません。'],
 };
