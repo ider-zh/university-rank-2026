@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-19T16:42:02.031Z",
+  "catalogSchools": 1000,
+  "albums": 723,
+  "photos": 741,
+  "initialSchools": 30,
+  "initialPhotos": 48,
+  "reusedSchools": 693,
+  "reusedPhotos": 693,
+  "gaps": 277,
+  "heroNeedsLicenseReview": 117,
+  "noHero": 160
+}

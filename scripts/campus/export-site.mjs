@@ -8,6 +8,7 @@ import { receiptRoot, readReceipts } from './receipts.mjs';
 import { readRelease, selectReleased } from './release.mjs';
 import { materialize } from './interface.mjs';
 import { buildRecords, buildManifest, validateManifest } from './manifest.mjs';
+import { readReuseQids } from './reuse-albums.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
@@ -155,7 +156,11 @@ export async function exportSite({ rootDir = root, release, baseUrl, store, prev
   // Quarantine stale files outside public when a photo or school is withdrawn.
   if (!store && !preview && existsSync(output)) {
     const retired = fsStore(join(rootDir, 'archives/campus-retired', catalogRelease));
+    const reuseQids = readReuseQids(rootDir);
     for (const name of await readdir(output, { recursive: true })) {
+      const top = String(name).split(/[\\/]/)[0];
+      const qid = top.endsWith('.json') ? top.slice(0, -5) : top;
+      if (reuseQids.has(qid)) continue;
       if (expected.has(name)) continue;
       const path = join(output, name);
       const stat = await lstat(path);
