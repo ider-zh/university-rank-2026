@@ -33,10 +33,15 @@
     "insufficientId": "Q13371/29f56e0aa44e"
   },
   "cdn": {
-    "deleteStatus": 403,
-    "list": "reports/campus-cdn-retained.csv",
     "total": 16,
-    "http200": 16
+    "http200": 16,
+    "deleteAttempts": 2,
+    "deleteSuccess": 0,
+    "deleteStatus": 403,
+    "deleteTarget": "Q13371/d81f7b345c6ba940e5735e08b39a8d7b1518735b51ca88a9546eee26e0e91e01",
+    "writeProbeStopped": true,
+    "storageHandoff": "Tom",
+    "list": "reports/campus-cdn-retained.csv"
   },
   "tests": {
     "failed": 0,
@@ -45,6 +50,6 @@
   "blockers": [
     "reviewer/reviewedAt/affiliationVerified missing for 48 photos; items 129/130 are evidence only",
     "Q13371/29f56e0aa44e visual affiliation evidence insufficient",
-    "Harvard 16 CDN objects remain publicly readable; no storage write permission"
+    "Harvard 16 CDN objects remain publicly readable; storage isolation handed to Tom, no further writes from this agent"
   ]
 }
