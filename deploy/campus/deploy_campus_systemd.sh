@@ -8,13 +8,13 @@
 #
 # Env overrides:
 #   CAMPUS_REPO_URL   repo clone URL
-#   CAMPUS_REPO_DIR   checkout path (default ~/workspace/university-rank-2026)
+#   CAMPUS_REPO_DIR   checkout path (default ~/project/unirank-campus)
 #   CAMPUS_VENV_DIR   venv path (default ~/.venvs/unirank-campus)
 #   CAMPUS_DRY_RUN=1  render units and report; do not enable/start services
 set -euo pipefail
 
 REPO_URL="${CAMPUS_REPO_URL:-https://github.com/ider-zh/university-rank-2026.git}"
-REPO_DIR="${CAMPUS_REPO_DIR:-$HOME/workspace/university-rank-2026}"
+REPO_DIR="${CAMPUS_REPO_DIR:-$HOME/project/unirank-campus}"
 VENV_DIR="${CAMPUS_VENV_DIR:-$HOME/.venvs/unirank-campus}"
 UNIT_DIR="$HOME/.config/systemd/user"
 DRY_RUN="${CAMPUS_DRY_RUN:-0}"
