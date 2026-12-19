@@ -1,0 +1,1636 @@
+{
+  "source": {
+    "path": "G:\\Users\\ider\\AppData\\Local\\gaokao-125-repro-38d5d0eb2114\\known25.json",
+    "sha256": "0013228261d8978ff10fc8c451711ed41c3268cc1b419fd5b0331bcdbd8b654b",
+    "rows": 25
+  },
+  "selected": 20,
+  "selection": "type_match=true && unique=true",
+  "identityPass": 20,
+  "identityHold": 0,
+  "trainingProvable": 0,
+  "trainingUnproven": 20,
+  "dimensions": {
+    "major_code_equal": 20,
+    "special_ids_equal": 20,
+    "major_text_equal": 0,
+    "major_base_name_equal": 20,
+    "subject_equal": 20,
+    "batch_equal": 20,
+    "requirement_set_equal": 20,
+    "group_type_equal": 20,
+    "major_type_equal": 20,
+    "campus_text_equal": 0,
+    "campus_structured_present": 0,
+    "major_level_type_present": 20,
+    "duration_explicit": 0
+  },
+  "conclusion": "20 对的专业代码、特殊专业 ids、专业基础名、科类、批次、选科集合与专业行招生类型两年一致，专业身份可判同；但 20 对均无结构化 campus 字段，campus_text 全部不同，且无一条写学制，因此不能证明校区与培养口径相同。这 20 对只能作为“专业身份与类型一致、校区与培养口径未证”的候选，不能作为专业级双年可比证据。",
+  "rows": [
+    {
+      "pair": 530,
+      "school": 142,
+      "province": 12,
+      "label": "major-line",
+      "y2025": {
+        "line": 25,
+        "shard": "public/data/gaokao-2025/12.json",
+        "shard_row": 1857,
+        "batch": "本科提前批A段",
+        "subject": "综合",
+        "type": "国家公费师范生",
+        "group": "（01）",
+        "special_group": "528369",
+        "major": "物理学（国家公费师范生，入学须签订协议，新生在校学习期间待遇及要求向院校咨询；人民大街校区）（学费免费）（国家公费师范生）",
+        "code": "03",
+        "ids": [
+          118,
+          101715
+        ],
+        "requirement": [
+          "物理、化学(2科必选)",
+          "70000,70001",
+          ""
+        ],
+        "campus": null,
+        "campus_text": "（国家公费师范生，入学须签订协议，新生在校学习期间待遇及要求向院校咨询；人民大街校区）（学费免费）",
+        "group_line_type": "国家公费师范生"
+      },
+      "y2026": {
+        "line": 30,
+        "shard": "public/data/gaokao-2026/12.json",
+        "shard_row": 522,
+        "batch": "本科提前批A段",
+        "subject": "综合",
+        "type": "国家公费师范生",
+        "group": "（01）",
+        "special_group": "803361",
+        "major": "物理学（师范类；国家公费师范生，入学须签订协议，新生在校学习期间待遇及要求请向院校咨询；人民大街校区）（国家公费师范生）",
+        "code": "03",
+        "ids": [
+          118,
+          101715
+        ],
+        "requirement": [
+          "物理、化学(2科必选)",
+          "70000,70001",
+          ""
+        ],
+        "campus": null,
+        "campus_text": "（师范类；国家公费师范生，入学须签订协议，新生在校学习期间待遇及要求请向院校咨询；人民大街校区）",
+        "group_line_type": "国家公费师范生"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 531,
+      "school": 142,
+      "province": 12,
+      "label": "major-line",
+      "y2025": {
+        "line": 12,
+        "shard": "public/data/gaokao-2025/12.json",
+        "shard_row": 1853,
+        "batch": "本科提前批A段",
+        "subject": "综合",
+        "type": "国家公费师范生",
+        "group": "（01）",
+        "special_group": "528369",
+        "major": "数学与应用数学（国家公费师范生，入学须签订协议，新生在校学习期间待遇及要求向院校咨询；人民大街校区）（学费免费）（国家公费师范生）",
+        "code": "02",
+        "ids": [
+          116,
+          7370
+        ],
+        "requirement": [
+          "物理、化学(2科必选)",
+          "70000,70001",
+          ""
+        ],
+        "campus": null,
+        "campus_text": "（国家公费师范生，入学须签订协议，新生在校学习期间待遇及要求向院校咨询；人民大街校区）（学费免费）",
+        "group_line_type": "国家公费师范生"
+      },
+      "y2026": {
+        "line": 33,
+        "shard": "public/data/gaokao-2026/12.json",
+        "shard_row": 523,
+        "batch": "本科提前批A段",
+        "subject": "综合",
+        "type": "国家公费师范生",
+        "group": "（01）",
+        "special_group": "803361",
+        "major": "数学与应用数学（师范类；国家公费师范生，入学须签订协议，新生在校学习期间待遇及要求请向院校咨询；人民大街校区）（国家公费师范生）",
+        "code": "02",
+        "ids": [
+          116,
+          7370
+        ],
+        "requirement": [
+          "物理、化学(2科必选)",
+          "70000,70001",
+          ""
+        ],
+        "campus": null,
+        "campus_text": "（师范类；国家公费师范生，入学须签订协议，新生在校学习期间待遇及要求请向院校咨询；人民大街校区）",
+        "group_line_type": "国家公费师范生"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 11122,
+      "school": 1693,
+      "province": 14,
+      "label": "major-line",
+      "y2025": {
+        "line": 178,
+        "shard": "public/data/gaokao-2025/14.json",
+        "shard_row": 6641,
+        "batch": "专科提前批",
+        "subject": "物理类",
+        "type": "定向培养军士生",
+        "group": "（301）",
+        "special_group": "536302",
+        "major": "船舶电气工程技术（武警水兵方向）（只招男生；与武警部队联合培养，水面舰艇人员）（定向培养军士生组）（定向培养军士生）",
+        "code": "01",
+        "ids": [
+          606,
+          1741533
+        ],
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（武警水兵方向）（只招男生；与武警部队联合培养，水面舰艇人员）（定向培养军士生组）",
+        "group_line_type": "定向培养军士生"
+      },
+      "y2026": {
+        "line": 210,
+        "shard": "public/data/gaokao-2026/14.json",
+        "shard_row": 2461,
+        "batch": "专科提前批",
+        "subject": "物理类",
+        "type": "定向培养军士生",
+        "group": "（301）",
+        "special_group": "798914",
+        "major": "船舶电气工程技术（武警水兵方向）（与武警部队联合培养,水面舰艇合格）（定向培养军士生）（只招男生）（定向培养军士生）",
+        "code": "01",
+        "ids": [
+          606,
+          1741533
+        ],
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（武警水兵方向）（与武警部队联合培养,水面舰艇合格）（定向培养军士生）（只招男生）",
+        "group_line_type": "定向培养军士生"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 13826,
+      "school": 2114,
+      "province": 15,
+      "label": "major-line",
+      "y2025": {
+        "line": 179,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 7228,
+        "batch": "专科提前批",
+        "subject": "物理类",
+        "type": "定向培养军士生",
+        "group": "（006）",
+        "special_group": "544131",
+        "major": "计算机网络技术（陆军，男生）（只招男生，陆勤合格）（定向培养军士生）（滨海校区）（定向培养军士生）",
+        "code": "72",
+        "ids": [
+          784,
+          71404
+        ],
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（陆军，男生）（只招男生，陆勤合格）（定向培养军士生）（滨海校区）",
+        "group_line_type": "定向培养军士生"
+      },
+      "y2026": {
+        "line": 70,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 7410,
+        "batch": "专科提前批",
+        "subject": "物理类",
+        "type": "定向培养军士生",
+        "group": "（006）",
+        "special_group": "641162",
+        "major": "计算机网络技术（定向培养军士生）（陆军，男生）（只招男生，陆勤合格，陆军）（办学地点：滨海校区）（定向培养军士生）",
+        "code": "72",
+        "ids": [
+          784,
+          71404
+        ],
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（定向培养军士生）（陆军，男生）（只招男生，陆勤合格，陆军）（办学地点：滨海校区）",
+        "group_line_type": "定向培养军士生"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 13828,
+      "school": 2114,
+      "province": 15,
+      "label": "major-line",
+      "y2025": {
+        "line": 169,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 7226,
+        "batch": "专科提前批",
+        "subject": "历史类",
+        "type": "定向培养军士生",
+        "group": "（005）",
+        "special_group": "544130",
+        "major": "计算机网络技术（陆军，男生）（只招男生，陆勤合格）（定向培养军士生）（滨海校区）（定向培养军士生）",
+        "code": "72",
+        "ids": [
+          784,
+          71404
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（陆军，男生）（只招男生，陆勤合格）（定向培养军士生）（滨海校区）",
+        "group_line_type": "定向培养军士生"
+      },
+      "y2026": {
+        "line": 90,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 7412,
+        "batch": "专科提前批",
+        "subject": "历史类",
+        "type": "定向培养军士生",
+        "group": "（005）",
+        "special_group": "641120",
+        "major": "计算机网络技术（定向培养军士生）（陆军，男生）（只招男生，陆勤合格，陆军）（办学地点：滨海校区）（定向培养军士生）",
+        "code": "72",
+        "ids": [
+          784,
+          71404
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（定向培养军士生）（陆军，男生）（只招男生，陆勤合格，陆军）（办学地点：滨海校区）",
+        "group_line_type": "定向培养军士生"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 13851,
+      "school": 213,
+      "province": 15,
+      "label": "major-line",
+      "y2025": {
+        "line": 385,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 7336,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（002）",
+        "special_group": "539730",
+        "major": "车辆工程（专项类）（办学地点：校本部）（专项类）",
+        "code": "06",
+        "ids": [
+          152,
+          10824
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）（办学地点：校本部）",
+        "group_line_type": "专项类"
+      },
+      "y2026": {
+        "line": 394,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 7525,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（002）",
+        "special_group": "635105",
+        "major": "车辆工程（专项类）（专项类）",
+        "code": "06",
+        "ids": [
+          152,
+          10824
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）",
+        "group_line_type": "专项类"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 13852,
+      "school": 213,
+      "province": 15,
+      "label": "major-line",
+      "y2025": {
+        "line": 409,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 7337,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（002）",
+        "special_group": "539730",
+        "major": "交通运输（专项类）（办学地点：校本部）（专项类）",
+        "code": "08",
+        "ids": [
+          201,
+          10839
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）（办学地点：校本部）",
+        "group_line_type": "专项类"
+      },
+      "y2026": {
+        "line": 397,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 7526,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（002）",
+        "special_group": "635105",
+        "major": "交通运输（专项类）（专项类）",
+        "code": "08",
+        "ids": [
+          201,
+          10839
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）",
+        "group_line_type": "专项类"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 14060,
+      "school": 227,
+      "province": 15,
+      "label": "major-line",
+      "y2025": {
+        "line": 588,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 8054,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "专项类",
+        "group": "（010）",
+        "special_group": "539824",
+        "major": "法学（专项类）（办学地点：校本部）（专项类）",
+        "code": "M2",
+        "ids": [
+          14,
+          11598
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）（办学地点：校本部）",
+        "group_line_type": "专项类"
+      },
+      "y2026": {
+        "line": 224,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 8234,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "专项类",
+        "group": "（010）",
+        "special_group": "635212",
+        "major": "法学（专项类）（专项类）",
+        "code": "M2",
+        "ids": [
+          14,
+          11598
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）",
+        "group_line_type": "专项类"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 15410,
+      "school": 41,
+      "province": 15,
+      "label": "major-line",
+      "y2025": {
+        "line": 729,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 13741,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（008）",
+        "special_group": "538809",
+        "major": "电气工程及其自动化（专项类）（专项类）",
+        "code": "0F",
+        "ids": [
+          164,
+          746
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）",
+        "group_line_type": "专项类"
+      },
+      "y2026": {
+        "line": 248,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 14120,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（008）",
+        "special_group": "634168",
+        "major": "电气工程及其自动化（专项类）（河北工业大学）（专项类）",
+        "code": "0F",
+        "ids": [
+          164,
+          746
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）（河北工业大学）",
+        "group_line_type": "专项类"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 15413,
+      "school": 41,
+      "province": 15,
+      "label": "major-line",
+      "y2025": {
+        "line": 771,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 13744,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（008）",
+        "special_group": "538809",
+        "major": "通信工程（专项类）（专项类）",
+        "code": "16",
+        "ids": [
+          167,
+          785
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）",
+        "group_line_type": "专项类"
+      },
+      "y2026": {
+        "line": 288,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 14127,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（008）",
+        "special_group": "634168",
+        "major": "通信工程（专项类）（河北工业大学）（专项类）",
+        "code": "16",
+        "ids": [
+          167,
+          785
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）（河北工业大学）",
+        "group_line_type": "专项类"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 15414,
+      "school": 41,
+      "province": 15,
+      "label": "major-line",
+      "y2025": {
+        "line": 773,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 13745,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（008）",
+        "special_group": "538809",
+        "major": "电子信息材料（专项类）（专项类）",
+        "code": "31",
+        "ids": [
+          9881,
+          2163338
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）",
+        "group_line_type": "专项类"
+      },
+      "y2026": {
+        "line": 289,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 14128,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（008）",
+        "special_group": "634168",
+        "major": "电子信息材料（专项类）（河北工业大学）（专项类）",
+        "code": "31",
+        "ids": [
+          9881,
+          2163338
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）（河北工业大学）",
+        "group_line_type": "专项类"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 15416,
+      "school": 41,
+      "province": 15,
+      "label": "major-line",
+      "y2025": {
+        "line": 766,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 13743,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（008）",
+        "special_group": "538809",
+        "major": "智能制造工程（专项类）（专项类）",
+        "code": "08",
+        "ids": [
+          8379,
+          169122
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）",
+        "group_line_type": "专项类"
+      },
+      "y2026": {
+        "line": 298,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 14130,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group": "（008）",
+        "special_group": "634168",
+        "major": "智能制造工程（专项类）（河北工业大学）（专项类）",
+        "code": "08",
+        "ids": [
+          8379,
+          169122
+        ],
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）（河北工业大学）",
+        "group_line_type": "专项类"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 16357,
+      "school": 692,
+      "province": 15,
+      "label": "major-line",
+      "y2025": {
+        "line": 358,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 18334,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "专项类",
+        "group": "（101）",
+        "special_group": "541999",
+        "major": "法学（专项类）（办学地点:校本部）（专项类）",
+        "code": "1F",
+        "ids": [
+          14,
+          34593
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）（办学地点:校本部）",
+        "group_line_type": "专项类"
+      },
+      "y2026": {
+        "line": 374,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 18953,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "专项类",
+        "group": "（101）",
+        "special_group": "637345",
+        "major": "法学（专项类）（专项类）",
+        "code": "1F",
+        "ids": [
+          14,
+          34593
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（专项类）",
+        "group_line_type": "专项类"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 23998,
+      "school": 2114,
+      "province": 22,
+      "label": "major-line",
+      "y2025": {
+        "line": 108,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 6099,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "定向培养军士生",
+        "group": "（002）",
+        "special_group": "482297",
+        "major": "电子信息工程技术（定向培养军士生,只招男生）（空军）（定向培养军士生）",
+        "code": "003",
+        "ids": [
+          764,
+          71402
+        ],
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（定向培养军士生,只招男生）（空军）",
+        "group_line_type": "定向培养军士生"
+      },
+      "y2026": {
+        "line": 85,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 5949,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "定向培养军士生",
+        "group": "（002）",
+        "special_group": "650028",
+        "major": "电子信息工程技术（空军）（定向培养军士生）（只招男生）（陆勤合格,专科）（定向培养军士生）",
+        "code": "003",
+        "ids": [
+          764,
+          71402
+        ],
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（空军）（定向培养军士生）（只招男生）（陆勤合格,专科）",
+        "group_line_type": "定向培养军士生"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 35182,
+      "school": 504,
+      "province": 34,
+      "label": "major-line",
+      "y2025": {
+        "line": 1520,
+        "shard": "public/data/gaokao-2025/34.json",
+        "shard_row": 32778,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "中外合作办学",
+        "group": "（003）",
+        "special_group": "556148",
+        "major": "会展经济与管理（中外合作办学）（英语单科成绩不得低于105分，非英语语种考生慎报；观澜湖校区）",
+        "code": "52",
+        "ids": [
+          323,
+          350277
+        ],
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（中外合作办学）（英语单科成绩不得低于105分，非英语语种考生慎报；观澜湖校区）",
+        "group_line_type": "中外合作办学"
+      },
+      "y2026": {
+        "line": 1408,
+        "shard": "public/data/gaokao-2026/34.json",
+        "shard_row": 7740,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "中外合作办学",
+        "group": "（003）",
+        "special_group": "773474",
+        "major": "会展经济与管理（中外合作办学）（大部分课程采用英文教材和英语授课，非英语语种考生慎报；观澜湖校区）",
+        "code": "52",
+        "ids": [
+          323,
+          350277
+        ],
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "campus": null,
+        "campus_text": "（中外合作办学）（大部分课程采用英文教材和英语授课，非英语语种考生慎报；观澜湖校区）",
+        "group_line_type": "中外合作办学"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 49305,
+      "school": 102,
+      "province": 41,
+      "label": "major-line",
+      "y2025": {
+        "line": 609,
+        "shard": "public/data/gaokao-2025/41.json",
+        "shard_row": 440,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "马来西亚分校",
+        "group": "（901）",
+        "special_group": "499347",
+        "major": "会计学（马来西亚分校）（办学地点：马来西亚分校；学费2.7万林吉特/学年。全英文授课，非英语语种考生慎报，外语单科不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习）（马来西亚分校）",
+        "code": "07",
+        "ids": [
+          299,
+          4478
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（马来西亚分校）（办学地点：马来西亚分校；学费2.7万林吉特/学年。全英文授课，非英语语种考生慎报，外语单科不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习）",
+        "group_line_type": "马来西亚分校"
+      },
+      "y2026": {
+        "line": 913,
+        "shard": "public/data/gaokao-2026/41.json",
+        "shard_row": 148,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "马来西亚分校",
+        "group": "（901）",
+        "special_group": "750163",
+        "major": "会计学（马来西亚分校）（单列专业组）（学费2.9万林吉特/学年。全英文授课，非英语语种考生慎报，要求高考外语成绩不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习。办学地点在马来西亚雪邦）（马来西亚分校）",
+        "code": "07",
+        "ids": [
+          299,
+          4478
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（马来西亚分校）（单列专业组）（学费2.9万林吉特/学年。全英文授课，非英语语种考生慎报，要求高考外语成绩不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习。办学地点在马来西亚雪邦）",
+        "group_line_type": "马来西亚分校"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 49307,
+      "school": 102,
+      "province": 41,
+      "label": "major-line",
+      "y2025": {
+        "line": 784,
+        "shard": "public/data/gaokao-2025/41.json",
+        "shard_row": 455,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "马来西亚分校",
+        "group": "（901）",
+        "special_group": "499347",
+        "major": "金融学（马来西亚分校）（办学地点：马来西亚分校；学费2.7万林吉特/学年。全英文授课，非英语语种考生慎报，外语单科不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习）（马来西亚分校）",
+        "code": "01",
+        "ids": [
+          8,
+          4467
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（马来西亚分校）（办学地点：马来西亚分校；学费2.7万林吉特/学年。全英文授课，非英语语种考生慎报，外语单科不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习）",
+        "group_line_type": "马来西亚分校"
+      },
+      "y2026": {
+        "line": 961,
+        "shard": "public/data/gaokao-2026/41.json",
+        "shard_row": 151,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "马来西亚分校",
+        "group": "（901）",
+        "special_group": "750163",
+        "major": "金融学（马来西亚分校）（单列专业组）（学费2.9万林吉特/学年。全英文授课，非英语语种考生慎报，要求高考外语成绩不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习。办学地点在马来西亚雪邦）（马来西亚分校）",
+        "code": "01",
+        "ids": [
+          8,
+          4467
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（马来西亚分校）（单列专业组）（学费2.9万林吉特/学年。全英文授课，非英语语种考生慎报，要求高考外语成绩不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习。办学地点在马来西亚雪邦）",
+        "group_line_type": "马来西亚分校"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 49308,
+      "school": 102,
+      "province": 41,
+      "label": "major-line",
+      "y2025": {
+        "line": 800,
+        "shard": "public/data/gaokao-2025/41.json",
+        "shard_row": 456,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "马来西亚分校",
+        "group": "（901）",
+        "special_group": "499347",
+        "major": "汉语言文学（马来西亚分校）（办学地点：马来西亚分校；学费2.7万林吉特/学年。授课语言主要为英语，非英语语种考生慎报，外语单科不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习）（马来西亚分校）",
+        "code": "02",
+        "ids": [
+          40,
+          4545
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（马来西亚分校）（办学地点：马来西亚分校；学费2.7万林吉特/学年。授课语言主要为英语，非英语语种考生慎报，外语单科不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习）",
+        "group_line_type": "马来西亚分校"
+      },
+      "y2026": {
+        "line": 1000,
+        "shard": "public/data/gaokao-2026/41.json",
+        "shard_row": 152,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "马来西亚分校",
+        "group": "（901）",
+        "special_group": "750163",
+        "major": "汉语言文学（马来西亚分校）（单列专业组）（学费2.9万林吉特/学年。授课语言主要为英语，非英语语种考生慎报，要求高考外语成绩不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习。办学地点在马来西亚雪邦）（马来西亚分校）",
+        "code": "02",
+        "ids": [
+          40,
+          4545
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（马来西亚分校）（单列专业组）（学费2.9万林吉特/学年。授课语言主要为英语，非英语语种考生慎报，要求高考外语成绩不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习。办学地点在马来西亚雪邦）",
+        "group_line_type": "马来西亚分校"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 49309,
+      "school": 102,
+      "province": 41,
+      "label": "major-line",
+      "y2025": {
+        "line": 816,
+        "shard": "public/data/gaokao-2025/41.json",
+        "shard_row": 459,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "马来西亚分校",
+        "group": "（901）",
+        "special_group": "499347",
+        "major": "广告学（马来西亚分校）（办学地点：马来西亚分校；学费2.8万林吉特/学年。全英文授课，非英语语种考生慎报，外语单科不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习）（马来西亚分校）",
+        "code": "05",
+        "ids": [
+          109,
+          4546
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（马来西亚分校）（办学地点：马来西亚分校；学费2.8万林吉特/学年。全英文授课，非英语语种考生慎报，外语单科不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习）",
+        "group_line_type": "马来西亚分校"
+      },
+      "y2026": {
+        "line": 1020,
+        "shard": "public/data/gaokao-2026/41.json",
+        "shard_row": 154,
+        "batch": "本科批",
+        "subject": "历史类",
+        "type": "马来西亚分校",
+        "group": "（901）",
+        "special_group": "750163",
+        "major": "广告学（马来西亚分校）（单列专业组）（学费2.9万林吉特/学年。全英文授课，非英语语种考生慎报，要求高考外语成绩不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习。办学地点在马来西亚雪邦）（马来西亚分校）",
+        "code": "05",
+        "ids": [
+          109,
+          4546
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（马来西亚分校）（单列专业组）（学费2.9万林吉特/学年。全英文授课，非英语语种考生慎报，要求高考外语成绩不低于120分。入学第一学年内获得专业要求的达标英语成绩后开始学位课程学习。办学地点在马来西亚雪邦）",
+        "group_line_type": "马来西亚分校"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    },
+    {
+      "pair": 70703,
+      "school": 142,
+      "province": 64,
+      "label": "major-line",
+      "y2025": {
+        "line": 611,
+        "shard": "public/data/gaokao-2025/64.json",
+        "shard_row": 1920,
+        "batch": "本科提前批B段",
+        "subject": "历史类",
+        "type": "国家公费师范生",
+        "group": "（002）",
+        "special_group": "605680",
+        "major": "英语（国家公费师范生）（履约任教地:银川市.吴忠市）（学费：免费）（国家公费师范生）",
+        "code": "005",
+        "ids": [
+          45,
+          101634
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（国家公费师范生）（履约任教地:银川市.吴忠市）（学费：免费）",
+        "group_line_type": "国家公费师范生"
+      },
+      "y2026": {
+        "line": 545,
+        "shard": "public/data/gaokao-2026/64.json",
+        "shard_row": 555,
+        "batch": "本科提前批B段",
+        "subject": "历史类",
+        "type": "国家公费师范生",
+        "group": "（002）",
+        "special_group": "640976",
+        "major": "英语（国家公费师范生）（履约任教地:银川市、吴忠市、固原市、中卫市）（外语语种要求：英语）（国家公费师范生）",
+        "code": "005",
+        "ids": [
+          45,
+          101634
+        ],
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "campus": null,
+        "campus_text": "（国家公费师范生）（履约任教地:银川市、吴忠市、固原市、中卫市）（外语语种要求：英语）",
+        "group_line_type": "国家公费师范生"
+      },
+      "dimensions": {
+        "major_code_equal": true,
+        "special_ids_equal": true,
+        "major_text_equal": false,
+        "major_base_name_equal": true,
+        "subject_equal": true,
+        "batch_equal": true,
+        "requirement_set_equal": true,
+        "group_name_equal": true,
+        "group_type_equal": true,
+        "major_type_equal": true,
+        "campus_text_equal": false,
+        "campus_structured_present": false,
+        "major_level_type_present": true,
+        "duration_explicit": false,
+        "duration_equal": true
+      },
+      "identityPass": true,
+      "trainingProvable": false,
+      "conclusion": "identity-pass-training-unproven",
+      "notes": [
+        "专业全名不同（括号内校区/培养说明有差异）",
+        "campus_text 不同",
+        "无结构化 campus 字段",
+        "专业名与 campus_text 均未写学制"
+      ]
+    }
+  ],
+  "outputs": {
+    "jsonl": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-gaokao-lines\\reports\\gaokao-trend-2025\\repro\\known20-audit.jsonl",
+    "jsonlSha256": "47d4d411f31ae55ec942c78cfe72c3af2acf9e17e75050cbfe3423397bca7247",
+    "json": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-gaokao-lines\\reports\\gaokao-trend-2025\\repro\\known20-audit.json"
+  }
+}
