@@ -1,0 +1,933 @@
+{
+  "generatedAt": "2026-12-19T06:00:32.031Z",
+  "y2026": {
+    "year": "2026",
+    "majors": 406027,
+    "institutions": 159818,
+    "groupRows": 125606,
+    "noGroup": 214590,
+    "singleMajorGroup": 23638,
+    "multiMajorGroup": 167799,
+    "multiUnique": 8116,
+    "multiAmbiguous": 0,
+    "multiMissing": 4664,
+    "multiValueMissing": 0,
+    "strictSameType": 8116,
+    "strictEqual": 2597,
+    "strictHigher": 5509,
+    "strictLower": 10,
+    "strictMismatch": 0,
+    "strictTypeMissing": 155019,
+    "singleUnique": 4073,
+    "singleEqual": 4068,
+    "singleHigher": 4,
+    "singleLower": 1,
+    "singleTypeMissing": 16880,
+    "singleAmbiguous": 0,
+    "singleMissing": 2685,
+    "reasons": {
+      "no-group-line": 4664
+    },
+    "examples": {
+      "equal": [
+        {
+          "school": 1006,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "745313",
+          "name": "（303）",
+          "score": 578,
+          "line": 610,
+          "groupLine": 578
+        },
+        {
+          "school": 1006,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "745315",
+          "name": "（304）",
+          "score": 558,
+          "line": 674,
+          "groupLine": 558
+        },
+        {
+          "school": 102,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "741133",
+          "name": "（305）",
+          "score": 613,
+          "line": 838,
+          "groupLine": 613
+        },
+        {
+          "school": 102,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "历史类",
+          "group": "741090",
+          "name": "（004）",
+          "score": 592,
+          "line": 1168,
+          "groupLine": 592
+        },
+        {
+          "school": 1219,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "745829",
+          "name": "（304）",
+          "score": 620,
+          "line": 125,
+          "groupLine": 620
+        }
+      ],
+      "higher": [
+        {
+          "school": 1006,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "745313",
+          "name": "（303）",
+          "score": 579,
+          "line": 601,
+          "groupLine": 578
+        },
+        {
+          "school": 1006,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "745315",
+          "name": "（304）",
+          "score": 573,
+          "line": 627,
+          "groupLine": 558
+        },
+        {
+          "school": 102,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "741133",
+          "name": "（305）",
+          "score": 625,
+          "line": 667,
+          "groupLine": 613
+        },
+        {
+          "school": 102,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "741133",
+          "name": "（305）",
+          "score": 624,
+          "line": 685,
+          "groupLine": 613
+        },
+        {
+          "school": 102,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "741133",
+          "name": "（305）",
+          "score": 620,
+          "line": 741,
+          "groupLine": 613
+        }
+      ],
+      "lower": [
+        {
+          "school": 131,
+          "province": 15,
+          "batch": "本科提前批B段",
+          "subject": "物理类",
+          "group": "641386",
+          "name": "（003）",
+          "score": 633,
+          "line": 455,
+          "groupLine": 636
+        },
+        {
+          "school": 131,
+          "province": 15,
+          "batch": "本科提前批B段",
+          "subject": "历史类",
+          "group": "641213",
+          "name": "（001）",
+          "score": 629,
+          "line": 515,
+          "groupLine": 632
+        },
+        {
+          "school": 536,
+          "province": 15,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "636914",
+          "name": "（352）",
+          "score": 357,
+          "line": 631,
+          "groupLine": 379
+        },
+        {
+          "school": 536,
+          "province": 15,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "636914",
+          "name": "（352）",
+          "score": 354,
+          "line": 632,
+          "groupLine": 379
+        },
+        {
+          "school": 171,
+          "province": 32,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "762010",
+          "name": "（15）",
+          "score": 554,
+          "line": 915,
+          "groupLine": 563
+        }
+      ],
+      "ambiguous": [],
+      "typeMissing": [
+        {
+          "school": 1006,
+          "province": 11,
+          "batch": "本科批",
+          "subject": "综合",
+          "group": "688296",
+          "name": "（03）",
+          "score": 613,
+          "line": 129
+        },
+        {
+          "school": 1006,
+          "province": 11,
+          "batch": "本科批",
+          "subject": "综合",
+          "group": "688296",
+          "name": "（03）",
+          "score": 611,
+          "line": 152
+        },
+        {
+          "school": 1006,
+          "province": 11,
+          "batch": "本科批",
+          "subject": "综合",
+          "group": "688296",
+          "name": "（03）",
+          "score": 611,
+          "line": 153
+        },
+        {
+          "school": 1006,
+          "province": 11,
+          "batch": "本科批",
+          "subject": "综合",
+          "group": "688294",
+          "name": "（01）",
+          "score": 611,
+          "line": 154
+        },
+        {
+          "school": 1006,
+          "province": 11,
+          "batch": "本科批",
+          "subject": "综合",
+          "group": "688296",
+          "name": "（03）",
+          "score": 609,
+          "line": 191
+        }
+      ]
+    },
+    "reconciled": 406027,
+    "multiReconciled": 167799,
+    "reconciledOk": true,
+    "multiOk": true
+  },
+  "y2025": {
+    "year": "2025",
+    "majors": 777901,
+    "institutions": 177096,
+    "groupRows": 137751,
+    "noGroup": 242018,
+    "singleMajorGroup": 51182,
+    "multiMajorGroup": 484701,
+    "multiUnique": 15144,
+    "multiAmbiguous": 0,
+    "multiMissing": 19652,
+    "multiValueMissing": 0,
+    "strictSameType": 15144,
+    "strictEqual": 4138,
+    "strictHigher": 10467,
+    "strictLower": 539,
+    "strictMismatch": 0,
+    "strictTypeMissing": 449905,
+    "singleUnique": 4636,
+    "singleEqual": 4613,
+    "singleHigher": 16,
+    "singleLower": 7,
+    "singleTypeMissing": 38329,
+    "singleAmbiguous": 0,
+    "singleMissing": 8217,
+    "reasons": {
+      "no-group-line": 19652
+    },
+    "examples": {
+      "equal": [
+        {
+          "school": 102,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "531166",
+          "name": "（304）",
+          "score": 604,
+          "line": 844,
+          "groupLine": 604
+        },
+        {
+          "school": 102,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "历史类",
+          "group": "531130",
+          "name": "（003）",
+          "score": 585,
+          "line": 1028,
+          "groupLine": 585
+        },
+        {
+          "school": 105,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "531170",
+          "name": "（305）",
+          "score": 601,
+          "line": 796,
+          "groupLine": 601
+        },
+        {
+          "school": 1227,
+          "province": 14,
+          "batch": "本科提前批A段",
+          "subject": "物理类",
+          "group": "535435",
+          "name": "（303）",
+          "score": 589,
+          "line": 144,
+          "groupLine": 589
+        },
+        {
+          "school": 126,
+          "province": 14,
+          "batch": "本科提前批A段",
+          "subject": "物理类",
+          "group": "531359",
+          "name": "（900）",
+          "score": 600,
+          "line": 960,
+          "groupLine": 600
+        }
+      ],
+      "higher": [
+        {
+          "school": 102,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "531166",
+          "name": "（304）",
+          "score": 610,
+          "line": 745,
+          "groupLine": 604
+        },
+        {
+          "school": 102,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "531166",
+          "name": "（304）",
+          "score": 610,
+          "line": 746,
+          "groupLine": 604
+        },
+        {
+          "school": 102,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "历史类",
+          "group": "531130",
+          "name": "（003）",
+          "score": 586,
+          "line": 1016,
+          "groupLine": 585
+        },
+        {
+          "school": 105,
+          "province": 14,
+          "batch": "本科批",
+          "subject": "物理类",
+          "group": "531170",
+          "name": "（305）",
+          "score": 608,
+          "line": 750,
+          "groupLine": 601
+        },
+        {
+          "school": 1227,
+          "province": 14,
+          "batch": "本科提前批A段",
+          "subject": "物理类",
+          "group": "535435",
+          "name": "（303）",
+          "score": 640,
+          "line": 19,
+          "groupLine": 589
+        }
+      ],
+      "lower": [
+        {
+          "school": 1219,
+          "province": 15,
+          "batch": "本科提前批C段",
+          "subject": "物理类",
+          "group": "542939",
+          "name": "（010）",
+          "score": 595,
+          "line": 282,
+          "groupLine": 612
+        },
+        {
+          "school": 2617,
+          "province": 15,
+          "batch": "本科提前批C段",
+          "subject": "物理类",
+          "group": "544795",
+          "name": "（063）",
+          "score": 468,
+          "line": 188,
+          "groupLine": 474
+        },
+        {
+          "school": 2617,
+          "province": 15,
+          "batch": "本科提前批C段",
+          "subject": "物理类",
+          "group": "544797",
+          "name": "（066）",
+          "score": 462,
+          "line": 206,
+          "groupLine": 466
+        },
+        {
+          "school": 38,
+          "province": 15,
+          "batch": "本科提前批C段",
+          "subject": "物理类",
+          "group": "538662",
+          "name": "（021）",
+          "score": 555,
+          "line": 418,
+          "groupLine": 605
+        },
+        {
+          "school": 419,
+          "province": 15,
+          "batch": "本科提前批C段",
+          "subject": "物理类",
+          "group": "540531",
+          "name": "（007）",
+          "score": 536,
+          "line": 1272,
+          "groupLine": 539
+        }
+      ],
+      "ambiguous": [],
+      "typeMissing": [
+        {
+          "school": 100,
+          "province": 11,
+          "batch": "本科批",
+          "subject": "综合",
+          "group": "476736",
+          "name": "（01）",
+          "score": 579,
+          "line": 427
+        },
+        {
+          "school": 100,
+          "province": 11,
+          "batch": "本科批",
+          "subject": "综合",
+          "group": "476736",
+          "name": "（01）",
+          "score": 572,
+          "line": 551
+        },
+        {
+          "school": 1006,
+          "province": 11,
+          "batch": "本科批",
+          "subject": "综合",
+          "group": "477891",
+          "name": "（03）",
+          "score": 610,
+          "line": 119
+        },
+        {
+          "school": 1006,
+          "province": 11,
+          "batch": "本科批",
+          "subject": "综合",
+          "group": "477887",
+          "name": "（01）",
+          "score": 606,
+          "line": 153
+        },
+        {
+          "school": 1006,
+          "province": 11,
+          "batch": "本科批",
+          "subject": "综合",
+          "group": "477887",
+          "name": "（01）",
+          "score": 605,
+          "line": 166
+        }
+      ]
+    },
+    "reconciled": 777901,
+    "multiReconciled": 484701,
+    "reconciledOk": true,
+    "multiOk": true
+  },
+  "pairs": {
+    "exact": 71438,
+    "normalized": 71521,
+    "intersection": 71435,
+    "added": 86,
+    "lost": 3,
+    "addedExamples": [
+      {
+        "school_id": 687,
+        "province": 12,
+        "source_line": 294,
+        "major_code": "03",
+        "major_name": "会计学",
+        "campus": "在固安校区",
+        "score_2025": 537,
+        "rank_2025": 29432,
+        "score_2026": 530,
+        "rank_2026": 29562,
+        "label": "major-line"
+      },
+      {
+        "school_id": 1308,
+        "province": 13,
+        "source_line": 7,
+        "major_code": "01",
+        "major_name": "电子信息工程",
+        "campus": "广州校区",
+        "score_2025": 508,
+        "rank_2025": 147056,
+        "score_2026": 505,
+        "rank_2026": 150896,
+        "label": "unclear"
+      },
+      {
+        "school_id": 1336,
+        "province": 13,
+        "source_line": 38,
+        "major_code": "04",
+        "major_name": "通用航空航务技术",
+        "campus": "天台山校区",
+        "score_2025": 465,
+        "rank_2025": 72956,
+        "score_2026": 466,
+        "rank_2026": 77709,
+        "label": "unclear"
+      },
+      {
+        "school_id": 1729,
+        "province": 13,
+        "source_line": 1,
+        "major_code": "02",
+        "major_name": "财务管理",
+        "campus": "在柳州校区",
+        "score_2025": 541,
+        "rank_2025": 26772,
+        "score_2026": 546,
+        "rank_2026": 25922,
+        "label": "unclear"
+      },
+      {
+        "school_id": 1729,
+        "province": 13,
+        "source_line": 7,
+        "major_code": "04",
+        "major_name": "智能制造工程",
+        "campus": "在柳州校区",
+        "score_2025": 525,
+        "rank_2025": 118812,
+        "score_2026": 524,
+        "rank_2026": 121914,
+        "label": "unclear"
+      },
+      {
+        "school_id": 1729,
+        "province": 13,
+        "source_line": 10,
+        "major_code": "08",
+        "major_name": "机器人工程",
+        "campus": "在柳州校区",
+        "score_2025": 523,
+        "rank_2025": 122069,
+        "score_2026": 522,
+        "rank_2026": 124922,
+        "label": "unclear"
+      },
+      {
+        "school_id": 1729,
+        "province": 13,
+        "source_line": 12,
+        "major_code": "13",
+        "major_name": "财务管理",
+        "campus": "在柳州校区",
+        "score_2025": 521,
+        "rank_2025": 125369,
+        "score_2026": 519,
+        "rank_2026": 129452,
+        "label": "unclear"
+      },
+      {
+        "school_id": 1729,
+        "province": 13,
+        "source_line": 29,
+        "major_code": "03",
+        "major_name": "汽车服务工程",
+        "campus": "在柳州校区",
+        "score_2025": 511,
+        "rank_2025": 142016,
+        "score_2026": 507,
+        "rank_2026": 147898,
+        "label": "unclear"
+      },
+      {
+        "school_id": 1791,
+        "province": 13,
+        "source_line": 38,
+        "major_code": "01",
+        "major_name": "公共事业管理",
+        "campus": "绍兴校区",
+        "score_2025": 497,
+        "rank_2025": 51705,
+        "score_2026": 508,
+        "rank_2026": 48341,
+        "label": "unclear"
+      },
+      {
+        "school_id": 1791,
+        "province": 13,
+        "source_line": 133,
+        "major_code": "02",
+        "major_name": "应用化学",
+        "campus": "杭州校区",
+        "score_2025": 482,
+        "rank_2025": 189932,
+        "score_2026": 473,
+        "rank_2026": 198397,
+        "label": "unclear"
+      }
+    ],
+    "lostExamples": [
+      {
+        "school_id": 446,
+        "province": 32,
+        "source_line": 218,
+        "major_code": "08",
+        "major_name": "石油工程",
+        "campus": "在大庆校区",
+        "score_2025": 562,
+        "rank_2025": 75838,
+        "score_2026": 563,
+        "rank_2026": 75021,
+        "school": "东北石油大学"
+      },
+      {
+        "school_id": 533,
+        "province": 32,
+        "source_line": 322,
+        "major_code": "20",
+        "major_name": "机械设计制造及其自动化",
+        "campus": "在桂林雁山校区",
+        "score_2025": 532,
+        "rank_2025": 116555,
+        "score_2026": 533,
+        "rank_2026": 116103,
+        "school": "桂林理工大学"
+      },
+      {
+        "school_id": 534,
+        "province": 32,
+        "source_line": 136,
+        "major_code": "15",
+        "major_name": "计算机科学与技术",
+        "campus": "在长清校区",
+        "score_2025": 532,
+        "rank_2025": 116555,
+        "score_2026": 531,
+        "rank_2026": 119058,
+        "school": "山东交通学院"
+      }
+    ]
+  },
+  "collisions": [
+    {
+      "school": 446,
+      "province": 32,
+      "major": "化学工程与工艺",
+      "code": "05",
+      "campus": "在大庆校区",
+      "score2025": 549,
+      "score2026": 563,
+      "label": "major-line"
+    },
+    {
+      "school": 446,
+      "province": 32,
+      "major": "电子科学与技术",
+      "code": "03",
+      "campus": "在大庆校区",
+      "score2025": 548,
+      "score2026": 553,
+      "label": "major-line"
+    },
+    {
+      "school": 446,
+      "province": 32,
+      "major": "计算机科学与技术",
+      "code": "07",
+      "campus": "在大庆校区",
+      "score2025": 560,
+      "score2026": 544,
+      "label": "major-line"
+    },
+    {
+      "school": 446,
+      "province": 32,
+      "major": "环境工程",
+      "code": "06",
+      "campus": "秦皇岛校区",
+      "score2025": 546,
+      "score2026": 544,
+      "label": "group-min"
+    },
+    {
+      "school": 446,
+      "province": 32,
+      "major": "过程装备与控制工程",
+      "code": "04",
+      "campus": "在大庆校区",
+      "score2025": 558,
+      "score2026": 543,
+      "label": "group-min"
+    },
+    {
+      "school": 533,
+      "province": 32,
+      "major": "计算机科学与技术",
+      "code": "19",
+      "campus": "在桂林雁山校区",
+      "score2025": 531,
+      "score2026": 537,
+      "label": "major-line"
+    },
+    {
+      "school": 533,
+      "province": 32,
+      "major": "英语",
+      "code": "04",
+      "campus": "在桂林雁山校区",
+      "score2025": 538,
+      "score2026": 532,
+      "label": "group-min"
+    },
+    {
+      "school": 533,
+      "province": 32,
+      "major": "酒店管理",
+      "code": "03",
+      "campus": "在桂林雁山校区",
+      "score2025": 529,
+      "score2026": 532,
+      "label": "group-min"
+    },
+    {
+      "school": 533,
+      "province": 32,
+      "major": "电子商务",
+      "code": "02",
+      "campus": "在桂林雁山校区",
+      "score2025": 530,
+      "score2026": 532,
+      "label": "group-min"
+    },
+    {
+      "school": 533,
+      "province": 32,
+      "major": "人工智能",
+      "code": "18",
+      "campus": "在桂林雁山校区",
+      "score2025": 528,
+      "score2026": 531,
+      "label": "major-line"
+    },
+    {
+      "school": 533,
+      "province": 32,
+      "major": "智能建造",
+      "code": "17",
+      "campus": "在桂林雁山校区",
+      "score2025": 523,
+      "score2026": 528,
+      "label": "major-line"
+    },
+    {
+      "school": 533,
+      "province": 32,
+      "major": "生物工程",
+      "code": "16",
+      "campus": "在桂林雁山校区",
+      "score2025": 522,
+      "score2026": 524,
+      "label": "group-min"
+    },
+    {
+      "school": 533,
+      "province": 32,
+      "major": "应用统计学",
+      "code": "25",
+      "campus": "在桂林雁山校区",
+      "score2025": 525,
+      "score2026": 523,
+      "label": "major-line"
+    },
+    {
+      "school": 533,
+      "province": 32,
+      "major": "化学工程与工艺",
+      "code": "15",
+      "campus": "在桂林雁山校区",
+      "score2025": 522,
+      "score2026": 522,
+      "label": "group-min"
+    },
+    {
+      "school": 534,
+      "province": 32,
+      "major": "轨道交通信号与控制",
+      "code": "17",
+      "campus": "在长清校区",
+      "score2025": 532,
+      "score2026": 538,
+      "label": "major-line"
+    },
+    {
+      "school": 534,
+      "province": 32,
+      "major": "金融学",
+      "code": "01",
+      "campus": "在长清校区",
+      "score2025": 546,
+      "score2026": 538,
+      "label": "major-line"
+    },
+    {
+      "school": 534,
+      "province": 32,
+      "major": "英语",
+      "code": "03",
+      "campus": "在长清校区",
+      "score2025": 544,
+      "score2026": 537,
+      "label": "group-min"
+    },
+    {
+      "school": 534,
+      "province": 32,
+      "major": "俄语",
+      "code": "02",
+      "campus": "在长清校区",
+      "score2025": 545,
+      "score2026": 535,
+      "label": "group-min"
+    },
+    {
+      "school": 534,
+      "province": 32,
+      "major": "机械工程",
+      "code": "12",
+      "campus": "在长清校区",
+      "score2025": 535,
+      "score2026": 532,
+      "label": "major-line"
+    },
+    {
+      "school": 534,
+      "province": 32,
+      "major": "无人驾驶航空器系统工程",
+      "code": "16",
+      "campus": "在长清校区",
+      "score2025": 534,
+      "score2026": 532,
+      "label": "major-line"
+    },
+    {
+      "school": 534,
+      "province": 32,
+      "major": "智能制造工程",
+      "code": "13",
+      "campus": "在长清校区",
+      "score2025": 529,
+      "score2026": 531,
+      "label": "group-min"
+    },
+    {
+      "school": 534,
+      "province": 32,
+      "major": "智能建造与智慧交通",
+      "code": "11",
+      "campus": "在长清校区",
+      "score2025": 529,
+      "score2026": 530,
+      "label": "group-min"
+    },
+    {
+      "school": 534,
+      "province": 32,
+      "major": "应用物理学",
+      "code": "18",
+      "campus": "在长清校区",
+      "score2025": 531,
+      "score2026": 530,
+      "label": "group-min"
+    }
+  ]
+}

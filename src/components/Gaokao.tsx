@@ -14,6 +14,9 @@ const campusNotes = (schoolId?: number | string, locale: Language = 'zh') =>
 type Props = { locale: Language; catalog: Catalog; schoolView: boolean };
 type Change = (values: Record<string, string>, replace?: boolean) => void;
 const years: Year[] = ['2026', '2025'];
+// The 2025->2026 trend stays off until the group-line denominator is recomputed
+// from independent group lines and accepted. Single-year lookups are unaffected.
+const trendVerified = false;
 const format = (n: number) => n.toLocaleString('en-US');
 const name = (p: Province, locale: Language) => locale === 'en' ? provinceNames[p.id] : p.name;
 const region = (p: Province, locale: Language) => name(p, locale) + (locale === 'zh' ? ' · ' : ' / ');
@@ -134,7 +137,7 @@ function ProvinceView(props: View) {
     return () => controller.abort();
   }, [province, school, attempt, year]);
   useEffect(() => {
-    if (year !== '2026') { setTrend(undefined); return; }
+    if (year !== '2026' || !trendVerified) { setTrend(undefined); return; }
     const controller = new AbortController();
     loadTrend(province.id, controller.signal).then(setTrend)
       .catch(() => { if (!controller.signal.aborted) setTrend(new Map()); });
@@ -211,7 +214,7 @@ function Results({ locale, query, change, school, province, data, major, year, t
   const showSchool = !school || !major;
   const heading = major ? t.major : t.school;
   const search = major ? t.findMajor : t.findSchool;
-  const linkedPairs = major && trend?.size ? rows.filter(r => trend.has(r.school_id + '-' + r.source_line)).length : 0;
+  const linkedPairs = trendVerified && major && trend?.size ? rows.filter(r => trend.has(r.school_id + '-' + r.source_line)).length : 0;
   return <section className="g-results" id={anchor}>
     <div className="g-section">
       <h2>{title} <small aria-live="polite">{format(rows.length)} {t.records}</small></h2>
@@ -235,7 +238,7 @@ function Results({ locale, query, change, school, province, data, major, year, t
           const id = r.school_id + '-' + r.source_line;
           const expanded = major && query.get('selected') === id;
           const linked = expanded && r.group_line && data.institutions.find(i => i.school_id === r.school_id && i.source_line === r.group_line);
-          const change2025 = major && year === '2026' ? trend?.get(id) : undefined;
+          const change2025 = trendVerified && major && year === '2026' ? trend?.get(id) : undefined;
           const diff = change2025 ? change2025[7] - change2025[5] : 0;
           const params = new URLSearchParams({ province:String(province.id), school:String(r.school_id), subject:r.subject_category, batch:r.batch_name });
           const schoolLink = school ? r.school : <a href={path(locale) + 'school/?' + params + (year === '2025' ? '&year=2025' : '')}>{r.school}</a>;
