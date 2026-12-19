@@ -56,3 +56,12 @@ node scripts/campus/export-site.mjs          # 仅导出哈希校验通过的恢
 ```
 
 清单字段：`schemaVersion/release/id/photos[]`；每条含 `hash/url/width/height/caption[zh,en,ja]/parts/total/low/small/credits`。无清单或校验失败的院校不渲染相册。监控复用 `unirank-status` 原始契约，本仓库只保留独立的 campus 快照汇总与本地验证，测试事件不写入生产状态。
+
+## 227 受限上传
+
+`upload.py` 配合 227 上的 `unirank-campus-sign` 签名服务入库：采集端不持有存储凭据，只取单对象短期 PUT 地址；仅 `QID/SHA-256` 且已审核许可的 WebP 放行，已存在对象复用不覆盖，上传后按 CDN 全字节 SHA-256 回读核对。接口、回执与无密钥样例见 `docs/campus-upload-api.md`，测试见 `tests/campus_upload_test.py`。
+
+```sh
+python3 scripts/campus/upload.py --qid Q13371 --catalog scripts/campus/harvard.json \
+  --assets archives/harvard --token-file ~/.config/unirank-campus/sign-token --apply
+```
