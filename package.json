@@ -15,7 +15,7 @@
     "data:polish": "python3 scripts/overview_polish.py",
     "campus:export": "node scripts/campus/export-site.mjs",
     "campus:dry-run": "node scripts/campus/export-site.mjs --dry-run",
-    "campus:discover": "python3 scripts/campus/vision.py dry-run",
+    "campus:discover": "node scripts/campus/run-python.mjs scripts/campus/vision.py dry-run",
     "data:population": "python3 scripts/population_backfill.py",
     "data:simplify": "python3 scripts/publish_simplified.py",
     "check": "astro check",
