@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q168756",
+  "schoolName": "University of California, Berkeley",
+  "generatedAt": "2026-12-18T23:53:51.367Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "2d468c34a5b2e6e92553b00511acb54000bd00cfa03f9cdeeda3492f7112c10d",
+      "title": "Berkeley glade afternoon.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Berkeley_glade_afternoon.jpg",
+      "author": "Gku",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q168756",
+      "id": 0,
+      "key": "Q168756/2d468c34a5b2e6e92553b00511acb54000bd00cfa03f9cdeeda3492f7112c10d.webp",
+      "sha256": "2d468c34a5b2e6e92553b00511acb54000bd00cfa03f9cdeeda3492f7112c10d",
+      "title": "Berkeley glade afternoon.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Berkeley_glade_afternoon.jpg",
+      "author": "Gku",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalHash": "714e64f40c377d380a3a2396339fa62c99e55aac5b1224a61269524d5df94a2a",
+      "inputHash": "2ea1ee4556a8df7a288a9a1e33d74a02789052581aebe05979a0afc50e973353",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/24/Berkeley_glade_afternoon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "locale": {
+        "zh": "加州大学伯克利分校纪念草坪与萨瑟塔",
+        "en": "Memorial Glade and Sather Tower at the University of California, Berkeley",
+        "ja": "カリフォルニア大学バークレー校のメモリアル・グレードとセイザー・タワー"
+      },
+      "features": [
+        "tower",
+        "lawn",
+        "day"
+      ],
+      "width": 640,
+      "height": 480,
+      "bytes": 77624,
+      "score": {
+        "total": 88,
+        "topic": 32,
+        "technical": 25,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": true
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

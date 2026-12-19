@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q864855",
+  "schoolName": "Georgia Tech",
+  "generatedAt": "2026-12-18T23:52:14.731Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "224f48796e7a4fee0f501510b07143d76476c83309f8c60046d12fa82b3858ab",
+      "title": "Atlantic Drive, Georgia Tech.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Atlantic_Drive,_Georgia_Tech.jpg",
+      "author": "JJonahJackalope",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q864855",
+      "id": 0,
+      "key": "Q864855/224f48796e7a4fee0f501510b07143d76476c83309f8c60046d12fa82b3858ab.webp",
+      "sha256": "224f48796e7a4fee0f501510b07143d76476c83309f8c60046d12fa82b3858ab",
+      "title": "Atlantic Drive, Georgia Tech.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Atlantic_Drive,_Georgia_Tech.jpg",
+      "author": "JJonahJackalope",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalHash": "3e01ebbee75699d7ce65b2559cb36849bf27a3c778c92050aa6ca38b0d26a529",
+      "inputHash": "03504276f9797ac99b99ff3de7b71ed08765b440ebc848745749eb7d0ce9d18e",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Atlantic_Drive%2C_Georgia_Tech.jpg/1280px-Atlantic_Drive%2C_Georgia_Tech.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "佐治亚理工学院大西洋路的红砖步道与绿树",
+        "en": "A red brick walkway and trees along Atlantic Drive at Georgia Tech",
+        "ja": "ジョージア工科大学のアトランティック・ドライブに続く赤れんがの歩道と木々"
+      },
+      "features": [
+        "path",
+        "street",
+        "day"
+      ],
+      "width": 1280,
+      "height": 720,
+      "bytes": 297306,
+      "score": {
+        "total": 87,
+        "topic": 30,
+        "technical": 26,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

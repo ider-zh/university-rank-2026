@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q16952",
+  "schoolName": "Peking University",
+  "generatedAt": "2026-12-18T23:49:47.459Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "1cb470496a65c29b6f266baef108d23c69403693d84b33010b6d39bb1ccbcdf7",
+      "title": "PekingUniversityPic6.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:PekingUniversityPic6.jpg",
+      "author": "galaygobi",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q16952",
+      "id": 0,
+      "key": "Q16952/1cb470496a65c29b6f266baef108d23c69403693d84b33010b6d39bb1ccbcdf7.webp",
+      "sha256": "1cb470496a65c29b6f266baef108d23c69403693d84b33010b6d39bb1ccbcdf7",
+      "title": "PekingUniversityPic6.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:PekingUniversityPic6.jpg",
+      "author": "galaygobi",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "originalHash": "21ceb580e9745cf6db75aa8cd52394d1dca77d6d755db673996c709ece0d6100",
+      "inputHash": "651e208ddba1cadd45b6747a82c063cc874926e012e7406de325ba001929bf76",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/PekingUniversityPic6.jpg/1280px-PekingUniversityPic6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "北京大学校门前的石狮与彩绘屋檐",
+        "en": "A stone lion and painted eaves at a gate of Peking University",
+        "ja": "北京大学の門前に立つ石獅子と彩色を施した軒下"
+      },
+      "features": [
+        "gate",
+        "facade",
+        "day"
+      ],
+      "width": 1280,
+      "height": 851,
+      "bytes": 308864,
+      "score": {
+        "total": 83,
+        "topic": 28,
+        "technical": 24,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

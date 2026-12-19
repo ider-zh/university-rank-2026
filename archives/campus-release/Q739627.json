@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q739627",
+  "schoolName": "Pennsylvania State University",
+  "generatedAt": "2026-12-18T23:54:59.841Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "ba485a972cd2b4cac73edc8ca476b11d41614aca8b2552b686af691f9e7c0e24",
+      "title": "Penn state old main summer.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Penn_state_old_main_summer.jpg",
+      "author": "George Chriss",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q739627",
+      "id": 0,
+      "key": "Q739627/ba485a972cd2b4cac73edc8ca476b11d41614aca8b2552b686af691f9e7c0e24.webp",
+      "sha256": "ba485a972cd2b4cac73edc8ca476b11d41614aca8b2552b686af691f9e7c0e24",
+      "title": "Penn state old main summer.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Penn_state_old_main_summer.jpg",
+      "author": "George Chriss",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "originalHash": "510d8eeb20dcc810a2e9beecac70a8ad10bfe1edc18f33422dd114584470f9d7",
+      "inputHash": "91d75633f9a3c27389a14743b30f3aa743b3fc029f5a47606c2db4e076acb4c4",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Penn_state_old_main_summer.jpg/1280px-Penn_state_old_main_summer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "宾夕法尼亚州立大学老主楼前的草坪和树木",
+        "en": "The lawn and trees in front of Old Main at Penn State",
+        "ja": "ペンシルベニア州立大学のオールド・メイン前に広がる芝生と木々"
+      },
+      "features": [
+        "hall",
+        "facade",
+        "summer"
+      ],
+      "width": 1280,
+      "height": 960,
+      "bytes": 118254,
+      "score": {
+        "total": 84,
+        "topic": 32,
+        "technical": 22,
+        "composition": 15,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

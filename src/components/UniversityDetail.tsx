@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import Infobox from "./Infobox";
 import SchoolHeader, { type Introduction } from "./SchoolHeader";
 import SchoolOverview,{overviewTeaser,type Overview} from './SchoolOverview';
+import SchoolNews from './SchoolNews';
+import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
 import GaokaoLink from './GaokaoLink';
 import {
@@ -85,7 +87,7 @@ export default function UniversityDetail({
         )
           throw new Error("invalid");
         setData(value);
-        document.title = `${value.profiles[locale].name} · University Atlas`;
+        document.title = `${value.profiles[locale].name} · UniRank`;
       })
       .catch((error) => {
         if (error.name !== "AbortError")
@@ -136,6 +138,8 @@ export default function UniversityDetail({
       <SchoolOverview value={overview} locale={locale} sourceUrl={overview?.paragraphs[locale]?.length?p.wikiUrl:data.profiles.en.wikiUrl} />
       {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={locale} />}
       <Infobox profile={p} locale={locale} snapshot={data.sourceSnapshot} />
+      <SchoolGallery id={u.id} locale={locale} release={release} />
+      <SchoolNews id={u.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} />
       <section className="border-t border-line py-9">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">

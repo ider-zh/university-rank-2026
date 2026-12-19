@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q457281",
+  "schoolName": "University of Illinois Urbana–Champaign",
+  "generatedAt": "2026-12-18T23:54:59.841Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "9803fc65a0b8cd9b7e751f466f8f50748cf1516d89cc7154e96bc506d8ed2693",
+      "title": "UIUC Illini Union and Main Quad.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:UIUC_Illini_Union_and_Main_Quad.jpg",
+      "author": "Daniel Schwen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q457281",
+      "id": 0,
+      "key": "Q457281/9803fc65a0b8cd9b7e751f466f8f50748cf1516d89cc7154e96bc506d8ed2693.webp",
+      "sha256": "9803fc65a0b8cd9b7e751f466f8f50748cf1516d89cc7154e96bc506d8ed2693",
+      "title": "UIUC Illini Union and Main Quad.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:UIUC_Illini_Union_and_Main_Quad.jpg",
+      "author": "Daniel Schwen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalHash": "68fa08284dd3204bc14710f8b6c7876ff74a752ba7e6638ed9d7380ca7d61a3a",
+      "inputHash": "ef8fce7fec743cc99e7e8a34b401b31a2f492bdfcf90b6ec1fabf0c055a289f3",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/UIUC_Illini_Union_and_Main_Quad.jpg/1280px-UIUC_Illini_Union_and_Main_Quad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "从主草坪望向秋树掩映的伊利诺伊大学厄巴纳－香槟分校学生中心",
+        "en": "The Illini Union framed by autumn trees across the Main Quad at the University of Illinois Urbana-Champaign",
+        "ja": "イリノイ大学アーバナ・シャンペーン校の中央広場から望む紅葉に囲まれたイリニ・ユニオン"
+      },
+      "features": [
+        "hall",
+        "panorama",
+        "autumn"
+      ],
+      "width": 1440,
+      "height": 508,
+      "bytes": 164950,
+      "score": {
+        "total": 85,
+        "topic": 30,
+        "technical": 24,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

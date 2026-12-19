@@ -1,0 +1,11 @@
+# On the tunnel host only, install as compose.override.yaml next to compose.yaml.
+services:
+  api:
+    networks:
+      - default
+      - tunnel
+
+networks:
+  tunnel:
+    external: true
+    name: cloudflared-tunnel_default

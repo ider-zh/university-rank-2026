@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q35794",
+  "schoolName": "University of Cambridge",
+  "generatedAt": "2026-12-18T23:56:15.235Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "f1e7acf128c624857afad30f1a6d339064e024f511200ffe21ff464193ad32fd",
+      "title": "St John's College Second Court, Cambridge, UK - Diliff.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:St_John%27s_College_Second_Court,_Cambridge,_UK_-_Diliff.jpg",
+      "author": "Diliff",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q35794",
+      "id": 0,
+      "key": "Q35794/f1e7acf128c624857afad30f1a6d339064e024f511200ffe21ff464193ad32fd.webp",
+      "sha256": "f1e7acf128c624857afad30f1a6d339064e024f511200ffe21ff464193ad32fd",
+      "title": "St John's College Second Court, Cambridge, UK - Diliff.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:St_John%27s_College_Second_Court,_Cambridge,_UK_-_Diliff.jpg",
+      "author": "Diliff",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalHash": "c487b65384b4c796f44d72dc9bd943d91a4626a7300d1e0865872aec7716e433",
+      "inputHash": "a1216c5edf1d34b71c364fe284b5236d2f5d9c5fd0edd32600c8796f1671e025",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/St_John%27s_College_Second_Court%2C_Cambridge%2C_UK_-_Diliff.jpg/1280px-St_John%27s_College_Second_Court%2C_Cambridge%2C_UK_-_Diliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "剑桥大学圣约翰学院第二庭院通往第三庭院的门楼",
+        "en": "The gatehouse leading from Second Court to Third Court at St John’s College, Cambridge",
+        "ja": "ケンブリッジ大学セント・ジョンズ・カレッジの第二中庭から第三中庭へと続く門楼"
+      },
+      "features": [
+        "gate",
+        "courtyard",
+        "day"
+      ],
+      "width": 914,
+      "height": 960,
+      "bytes": 180876,
+      "score": {
+        "total": 85,
+        "topic": 30,
+        "technical": 24,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": true
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

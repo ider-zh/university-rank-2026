@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#18382e"/><path d="M11 11v12c0 11 18 11 18 0V11h-4v12c0 6-10 6-10 0V11z" fill="#f6f5f0"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#161550">
+  <title>UniRank</title>
+  <rect width="32" height="32" rx="5" fill="white"/>
+  <path d="M1 9 16 2 31 9ZM3 10H29V12H3Z"/>
+  <path d="M4 13H10L9 15V21L10 22H4L5 21V15ZM13 13H19L18 15V22L16 24L14 22V15ZM22 13H28L27 15V21L28 22H22L23 21V15Z"/>
+  <path d="M3 24Q14 23 16 30Q11 26 1 28ZM29 24Q18 23 16 30Q21 26 31 28Z"/>
+</svg>

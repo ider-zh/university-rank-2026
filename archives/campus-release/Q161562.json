@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q161562",
+  "schoolName": "California Institute of Technology",
+  "generatedAt": "2026-12-18T23:50:43.633Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "2f016fd97c316633a9fd03ca109822c042415e1edf98bef60a0e78d11992ba06",
+      "title": "Caltech Entrance.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Caltech_Entrance.jpg",
+      "author": "Canon.vs.nikon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q161562",
+      "id": 0,
+      "key": "Q161562/2f016fd97c316633a9fd03ca109822c042415e1edf98bef60a0e78d11992ba06.webp",
+      "sha256": "2f016fd97c316633a9fd03ca109822c042415e1edf98bef60a0e78d11992ba06",
+      "title": "Caltech Entrance.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Caltech_Entrance.jpg",
+      "author": "Canon.vs.nikon",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalHash": "8ce3ff9f9dbeebf2ec2606463d034a9624c95eb98f73799a003f647abfaa97d6",
+      "inputHash": "25eb2401dd28240206d96bfe12cab59540c1ab67dc43de13c1151cdb665fcff6",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Caltech_Entrance.jpg/1280px-Caltech_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "加州理工学院入口两侧的浅色楼宇和草坪",
+        "en": "Light-colored buildings and lawns flank an entrance to Caltech",
+        "ja": "カリフォルニア工科大学の入口を挟んで並ぶ淡い色の建物と芝生"
+      },
+      "features": [
+        "entrance",
+        "panorama",
+        "day"
+      ],
+      "width": 1440,
+      "height": 429,
+      "bytes": 147552,
+      "score": {
+        "total": 85,
+        "topic": 30,
+        "technical": 24,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": true
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

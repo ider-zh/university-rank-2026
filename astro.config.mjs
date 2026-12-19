@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
+import { exportSite } from './scripts/campus/export-site.mjs';
 
 export default defineConfig({
   output: 'static',
@@ -8,6 +9,13 @@ export default defineConfig({
     host: '0.0.0.0',
     allowedHosts: ['lambdax220'],
   },
-  integrations: [react()],
-  vite: { plugins: [tailwindcss()] },
+  integrations: [react(), {
+    name: 'campus-release',
+    hooks: {
+      'astro:config:setup': async ({ command }) => {
+        if (command === 'build' || command === 'dev') await exportSite({ rootDir: process.cwd() });
+      },
+    },
+  }],
+  vite: { define: { __CAMPUS_QA__: 'false' }, plugins: [tailwindcss()] },
 });

@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q193727",
+  "schoolName": "Johns Hopkins University",
+  "generatedAt": "2026-12-19T00:00:42.106Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "ee34717689adf05a10e32ea08ebba47aa97e856ff0beb9f47a28e52fcf706a0c",
+      "title": "AMR I, JHU.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:AMR_I,_JHU.jpg",
+      "author": "Iracaz",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q193727",
+      "id": 1,
+      "key": "Q193727/ee34717689adf05a10e32ea08ebba47aa97e856ff0beb9f47a28e52fcf706a0c.webp",
+      "sha256": "ee34717689adf05a10e32ea08ebba47aa97e856ff0beb9f47a28e52fcf706a0c",
+      "title": "AMR I, JHU.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:AMR_I,_JHU.jpg",
+      "author": "Iracaz",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalHash": "6d7730dfe50af94b57f8a45abe5ef9d10f93a4c1566924f2668c150811cfc760",
+      "inputHash": "74ad6fa9a352693d7869cefabaccf678a750cf5842e6bcd1e9165e742847285b",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/AMR_I%2C_JHU.jpg/1280px-AMR_I%2C_JHU.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "约翰斯·霍普金斯大学校友纪念一号宿舍楼的红砖立面和草坪",
+        "en": "The red brick facade and lawn of Alumni Memorial Residence I at Johns Hopkins University",
+        "ja": "ジョンズ・ホプキンス大学の同窓生記念学生寮一号館の赤れんがの外壁と芝生"
+      },
+      "features": [
+        "residence",
+        "courtyard",
+        "day"
+      ],
+      "width": 1280,
+      "height": 960,
+      "bytes": 486364,
+      "score": {
+        "total": 89,
+        "topic": 31,
+        "technical": 27,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

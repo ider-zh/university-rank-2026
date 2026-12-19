@@ -1,0 +1,152 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { copyFile, mkdir, readFile, mkdtemp, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import sharp from 'sharp';
+import { convert, materialize, validateAlbum } from '../scripts/campus/interface.mjs';
+import { readRelease, selectReleased, releaseIndex } from '../scripts/campus/release.mjs';
+import { sha } from '../scripts/campus/album.mjs';
+import { exportSite, memoryStore } from '../scripts/campus/export-site.mjs';
+import { validManifest, altText } from '../src/lib/campus.mjs';
+
+const file = 'docs/examples/campus-album-v1/Q13371.json';
+const sample = JSON.parse(await readFile(file));
+const legacy = JSON.parse(await readFile('scripts/campus/harvard.json'));
+const index = await readRelease();
+
+test('v1 validates the reviewed Harvard sample against the unchanged legacy array', () => {
+  assert.equal(validateAlbum(sample, file).count, 16);
+  assert.deepEqual(sample.items.map(i => i.sha256), legacy.map(i => i.hash));
+  assert.throws(() => validateAlbum(sample, file, true), /E_ADMISSION/);
+  assert.throws(() => validateAlbum({ ...sample, count: 14 }, file), /E_COUNT/);
+  assert.throws(() => validateAlbum({ ...sample, version: 'campus-album-v2' }, file), /E_SCHEMA/);
+  assert.throws(() => validateAlbum(sample, 'harvard.json'), /E_FILENAME/);
+  assert.throws(() => validateAlbum(sample, 'Q41506.json'), /E_TOP_QID/);
+});
+
+test('only an explicit school/hash pair can authorize a photo, independently of review', () => {
+  validateAlbum(sample, file, true, index);
+  const missing = new Map([['Q41506', index.get('Q13371')]]);
+  assert.throws(() => validateAlbum(sample, file, true, missing), /E_ADMISSION/);
+  assert.equal(selectReleased(sample, missing).album.count, 0);
+  const clone = structuredClone(sample);
+  clone.items[0].reviewed = false;
+  clone.items[0].status = 'pending';
+  assert.equal(validateAlbum(clone, file, true, index).items[0].reviewed, false);
+});
+
+test('release requires explicit authority and unique valid object keys', async () => {
+  const release = JSON.parse(await readFile('archives/campus-release/release-manifest.json'));
+  for (const field of ['releaseBasis', 'releaseAuthorizedBy', 'releaseAuthorizedAt']) {
+    assert.throws(() => releaseIndex({ ...release, [field]: '' }), /E_RELEASE_BASIS/);
+  }
+  assert.throws(() => releaseIndex({ ...release, items: [{ qid: '../Q1', sha256: 'x' }] }), /E_RELEASE_KEY/);
+  assert.throws(() => releaseIndex({ ...release, items: [...release.items, release.items[0]] }), /E_RELEASE_DUPLICATE/);
+});
+
+test('removing one authorization retires its bytes and leaves its sibling available', async () => {
+  const rootDir = await mkdtemp(join(tmpdir(), 'campus-release-'));
+  const source = 'archives/campus-release';
+  const dir = join(rootDir, source);
+  const qid = 'Q49108';
+  await mkdir(join(dir, qid), { recursive: true });
+  const release = JSON.parse(await readFile(join(source, 'release-manifest.json')));
+  release.items = release.items.filter(item => item.qid === qid);
+  const update = () => writeFile(join(dir, 'release-manifest.json'), JSON.stringify(release));
+  await update();
+  await copyFile(join(source, qid + '.json'), join(dir, qid + '.json'));
+  for (const { sha256 } of release.items) {
+    const key = join(qid, sha256 + '.webp');
+    await copyFile(join(source, key), join(dir, key));
+  }
+  const opts = { rootDir, release: 'test' };
+  assert.equal((await exportSite(opts)).schools[0].photos, 2);
+  const removed = release.items.pop();
+  await update();
+  assert.equal((await exportSite(opts)).schools[0].photos, 1);
+  const output = join(rootDir, 'public/media/test/campus');
+  await assert.rejects(readFile(join(output, qid, removed.sha256 + '.webp')), { code: 'ENOENT' });
+  const manifest = JSON.parse(await readFile(join(output, qid + '.json')));
+  assert.deepEqual(manifest.photos.map(p => p.hash), [release.items[0].sha256]);
+  release.items = [];
+  await update();
+  assert.deepEqual((await exportSite(opts)).schools, []);
+  await assert.rejects(readFile(join(output, qid + '.json')), { code: 'ENOENT' });
+});
+
+test('limit follows authorization and license checks, preserving input order beyond 16', () => {
+  const items = Array.from({ length: 64 }, (_, i) => ({ ...sample.items[0], sha256: sha(String(i)) }));
+  const credits = items.map(({ sha256 }) => ({ ...sample.credits[0], sha256 }));
+  const album = { ...sample, items, credits, count: items.length };
+  const allowed = new Map([[album.qid, new Set(items.slice(1).map(i => i.sha256))]]);
+  items[1].author = ' ';
+  credits[2].licenseUrl = '';
+  items[3].license = '';
+  const result = selectReleased(album, allowed);
+  assert.equal(result.excluded.length, 3);
+  assert.deepEqual(result.album.items, items.slice(4));
+  assert.equal(result.album.count, 60);
+  assert.equal(result.album.credits.length, 60);
+  assert.deepEqual(selectReleased(album, allowed, 17).album.items, items.slice(4, 21));
+  assert.throws(() => selectReleased(album, allowed, 'invalid'), /E_CAMPUS_LIMIT/);
+  const complete = new Map([[album.qid, new Set(items.map(i => i.sha256))]]);
+  assert.equal(selectReleased(album, complete).album.count, 60);
+  assert.equal(selectReleased(album, complete, 70).album.count, 61);
+});
+
+for (const [change, error] of [
+  [{ qid: 'Q41506' }, /E_ITEM_QID/], [{ key: 'Q41506/' + sample.items[0].sha256 + '.webp' }, /E_KEY_QID/],
+  [{ key: 'Q13371/' + '0'.repeat(64) + '.webp' }, /E_KEY_HASH/],
+  [{ status: 'suppressed' }, /E_ADMISSION/], [{ author: '' }, /E_SCHEMA/],
+  [{ score: { ...sample.items[0].score, total: 0 } }, /E_SCORE/],
+]) {
+  test(`reject invalid ${Object.keys(change)[0]} (${error.source})`, () => {
+    const album = structuredClone(sample);
+    validateAlbum(album, file, true, index);
+    Object.assign(album.items[0], change);
+    assert.throws(() => validateAlbum(album, file, true, index), error);
+  });
+}
+
+test('single school, mixed QA, affiliation, small panorama, score, language fallback and invalid manifests', async () => {
+  const cache = await mkdtemp(join(tmpdir(), 'album-test-'));
+  const names = new Map([['Q13371', 'Harvard'], ['Q41506', 'Stanford'], ['Q49108', 'MIT']]);
+  const bytes = await sharp({ create: { width: 1280, height: 320, channels: 3, background: '#846' } }).webp().toBuffer();
+  const hash = sha(bytes);
+  await writeFile(join(cache, hash + '.webp'), bytes);
+  const row = { ...legacy[0], title: ' fIlE : ' + legacy[0].title, hash, rating: null };
+  await assert.rejects(convert([row], { cache, names }), /E_ITEM_QID/);
+  const [single] = await convert([row, row], { cache, names, qid: 'Q13371' });
+  assert.equal(single.count, 1);
+  assert.equal(single.items[0].title, legacy[0].title);
+  assert.equal(single.credits[0].title, legacy[0].title);
+  assert.equal(single.items[0].score, null);
+  const [mit, stanford] = await convert([
+    { ...row, qid: 'Q49108', reviewed: false, id: 4 },
+    { ...row, qid: 'Q41506', reviewed: false, id: 0, rating: { theme: 1, technical: 1, composition: 1 } },
+  ], { cache, names });
+  assert.deepEqual(stanford.items[0].flags, { smallImage: true, lowScore: true });
+  const store = memoryStore();
+  const opts = { cache, release: 'test', store };
+  await assert.rejects(materialize(mit, 'Q49108.json', opts), /E_ADMISSION/);
+  assert.deepEqual(await store.keys(), []);
+  const released = await materialize(mit, 'Q49108.json', { ...opts, index: new Map([[mit.qid, new Set([hash])]]) });
+  assert.equal(released.photos.length, 1);
+  assert.equal(released.photos[0].affiliationPending, undefined);
+  assert.equal(released.preview, undefined);
+  const qa = await materialize(mit, 'Q49108.json', { ...opts, preview: true });
+  assert.equal(qa.photos[0].affiliationPending, true);
+  assert.equal(validManifest(qa, 'Q49108', 'test'), false);
+  const valid = m => validManifest(m, 'Q49108', 'test', true);
+  assert(valid(qa));
+  const photo = qa.photos[0];
+  photo.caption[2] = null;
+  assert.equal(altText(photo, 2), row.caption[1]);
+  assert(valid(qa));
+  assert(valid({ ...qa, photos: [] }));
+  for (const invalid of [null, { ...qa, id: 'Q41506' }, { ...qa, photos: [photo, photo] },
+    ...[null, { ...photo, url: '//example.invalid/a' }, { ...photo, total: 120 }, { ...photo, credits: [] },
+      { ...photo, caption: ['Q41506', 'good', null] }, { ...photo, caption: [null, null, null] }]
+      .map(p => ({ ...qa, photos: [p] }))]) assert.equal(valid(invalid), false);
+});

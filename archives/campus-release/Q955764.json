@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q955764",
+  "schoolName": "University of Illinois at Chicago",
+  "generatedAt": "2026-12-18T23:54:59.841Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "fa88f4e228e3e416f064880b30f451fe436cb21b398e10bb7c3e1b6209a9676b",
+      "title": "University of Illinois at Chicago -1.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:University_of_Illinois_at_Chicago_-1.jpg",
+      "author": "artistmac",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q955764",
+      "id": 0,
+      "key": "Q955764/fa88f4e228e3e416f064880b30f451fe436cb21b398e10bb7c3e1b6209a9676b.webp",
+      "sha256": "fa88f4e228e3e416f064880b30f451fe436cb21b398e10bb7c3e1b6209a9676b",
+      "title": "University of Illinois at Chicago -1.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:University_of_Illinois_at_Chicago_-1.jpg",
+      "author": "artistmac",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "originalHash": "ca2852616290ec62900675fd3bdcddd14c6e509c4547afaf320879f5a31c090d",
+      "inputHash": "a63b7a1ae98347c824ac02142904673cd09ce1e35f6319babbffd850aa084066",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/University_of_Illinois_at_Chicago_-1.jpg/1280px-University_of_Illinois_at_Chicago_-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "伊利诺伊大学芝加哥分校的高层建筑与树木",
+        "en": "A high-rise building above the trees at the University of Illinois Chicago",
+        "ja": "イリノイ大学シカゴ校の木々の向こうにそびえる高層棟"
+      },
+      "features": [
+        "tower",
+        "facade",
+        "day"
+      ],
+      "width": 1280,
+      "height": 960,
+      "bytes": 445384,
+      "score": {
+        "total": 85,
+        "topic": 30,
+        "technical": 24,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

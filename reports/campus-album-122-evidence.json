@@ -1,0 +1,376 @@
+{
+  "runId": "20261218T235345670175Z-c4b762c25344",
+  "albumCount": 16,
+  "operations": {
+    "at": 1797637059,
+    "start": 1797585285,
+    "last": 1797586260,
+    "total": 14,
+    "added": 0,
+    "updated": 0
+  },
+  "assets": [
+    {
+      "name": "Rankings.dBxpkINU.js",
+      "status": 200,
+      "sha256": "4c70791053abe236f81829e5b566424022c2b551db3faa60b7df7e04a12ac03a",
+      "equalToLocalBaseline": true,
+      "hasGalleryMarker": false
+    },
+    {
+      "name": "SchoolHeader.BbHKglDy.js",
+      "status": 200,
+      "sha256": "d1c8bec6fa527398239150d3ba914837b5c7263d3093f014c1edf8088c0709e4",
+      "equalToLocalBaseline": true,
+      "hasGalleryMarker": false
+    },
+    {
+      "name": "SchoolNews.8DQtQQ3g.js",
+      "status": 200,
+      "sha256": "36905863e8b2022ba2e407d64b6811f313deecc6b869870b0b4b75f852fac0b0",
+      "equalToLocalBaseline": true,
+      "hasGalleryMarker": false
+    },
+    {
+      "name": "UniversityDetail.BYKaUUZu.js",
+      "status": 200,
+      "sha256": "9dd21689edcf838a5cba1fdca735dd430e86438208cb92898ed1e311bedf8f4c",
+      "equalToLocalBaseline": false,
+      "hasGalleryMarker": false
+    },
+    {
+      "name": "UsSupplement.zTFblG6f.js",
+      "status": 200,
+      "sha256": "c65423989f96ff3231ef75bb71cdee85abe635670d948120152a4dd33a594bc7",
+      "equalToLocalBaseline": true,
+      "hasGalleryMarker": false
+    },
+    {
+      "name": "catalog.S_0QCDrb.css",
+      "status": 200,
+      "sha256": "588092ccac803bf6d3d696c3c3abaa8f3644355f8328f639cf81662a5268fe48",
+      "equalToLocalBaseline": false,
+      "hasGalleryMarker": false
+    },
+    {
+      "name": "client.CTGXYakA.js",
+      "status": 200,
+      "sha256": "716879a25100258970491c3865902ebccaba843c7f6adb5bcd85c9fe50fe2595",
+      "equalToLocalBaseline": true,
+      "hasGalleryMarker": false
+    }
+  ],
+  "html": {
+    "zh": "3871ca4f3ffab60522839ab9f4006a20e05a216d3dd3de7bcb065c8694cdad19",
+    "en": "c9580e9d814894ca1c4d9f58511f8258442c868f93e2c8fdf8bb129309999761",
+    "spa": "75aeae83ded0059b90e2e288bd80bd95bbd416920114c9bc93009ed9c99895a8",
+    "home": "2a1a600d1410fb6eeed8ad6f9002ee4047ad3a3c4db3e13333baddc59b31924b"
+  },
+  "photos": [
+    {
+      "id": 21,
+      "key": "Q13371/d81f7b345c6ba940e5735e08b39a8d7b1518735b51ca88a9546eee26e0e91e01.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 519376,
+      "width": 1920,
+      "height": 1281,
+      "sha256": "d81f7b345c6ba940e5735e08b39a8d7b1518735b51ca88a9546eee26e0e91e01",
+      "score": 85,
+      "caption": "安嫩伯格大厅的木拱架、吊灯与彩窗",
+      "inputHash": "e9d913d1e1eb8602de679be948fdc8683fa5f845f25f9f2705f192a34ab3b196",
+      "stages": [
+        "verified",
+        "bench"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 9,
+      "key": "Q13371/6d5108918598dff20257afd9db5db7fc4486e4a7dba12839b95d2b2ccdcd35c4.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 557398,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "6d5108918598dff20257afd9db5db7fc4486e4a7dba12839b95d2b2ccdcd35c4",
+      "score": 77,
+      "caption": "哈佛庭院秋日草坪上的彩色座椅",
+      "inputHash": "b85d117df492f74f8e4bb4ee0715eb33bf4f5ddec766ab57d1d52317320e8c7a",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 19,
+      "key": "Q13371/0f42813d622ad628823bd0d27c8d917fbc67c27d05f8da05fb69b0f72c8530e5.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 606768,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "0f42813d622ad628823bd0d27c8d917fbc67c27d05f8da05fb69b0f72c8530e5",
+      "score": 78,
+      "caption": "雪夜里亮灯的怀德纳图书馆柱廊",
+      "inputHash": "71d3c7328f729dd58cb2d0fc9289320ff0403e17094cf6c9d9bf786003a49c86",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 6,
+      "key": "Q13371/f81b8508a97541b2913a3f70414fbe6316bd720455df0d5e3be5047bbf242bcd.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 427970,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "f81b8508a97541b2913a3f70414fbe6316bd720455df0d5e3be5047bbf242bcd",
+      "score": 64,
+      "caption": "查尔斯河两岸的绿树与水中倒影",
+      "inputHash": "a4aad99ef7ba84cb88f737757f5072c88f6445b4029a4daba81921af907bc94a",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 11,
+      "key": "Q13371/012b8b7847244da403a70025d0f1398d81ef8b18c543fe4c3015567fbded1ff6.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 833268,
+      "width": 1652,
+      "height": 1440,
+      "sha256": "012b8b7847244da403a70025d0f1398d81ef8b18c543fe4c3015567fbded1ff6",
+      "score": 81,
+      "caption": "马修斯楼的红砖山墙与拱窗",
+      "inputHash": "0aeff4f7d50f188545aaa27d005f3d56b7a7961baa41963ce6533eb07b35d7a4",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 7,
+      "key": "Q13371/45f4d158488ee16604c402ec526a47d97f00078398cfc0251a4c49ff4ee66234.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 1011938,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "45f4d158488ee16604c402ec526a47d97f00078398cfc0251a4c49ff4ee66234",
+      "score": 79,
+      "caption": "俯瞰校园红砖楼群与秋色中的树木",
+      "inputHash": "4928e51152aa3dce4a635738a637942e0e6b9bce4806b23df643c9dd1afc9fb1",
+      "stages": [
+        "bench"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 16,
+      "key": "Q13371/4db7e1fcc204a6d7ea3721f9699ea7779216471f31fb6ca1080b0ff2bcf2e780.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 313294,
+      "width": 1600,
+      "height": 1068,
+      "sha256": "4db7e1fcc204a6d7ea3721f9699ea7779216471f31fb6ca1080b0ff2bcf2e780",
+      "score": 77,
+      "caption": "怀德纳图书馆石阶上方的红色盾徽旗",
+      "inputHash": "eb7495ceedcc058f73ad0425319352d8232fc5901afcfe851fd3eac8cbc100e7",
+      "stages": [
+        "bench"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 12,
+      "key": "Q13371/8a419b0309dc8276eadd71b022fdcd0297c1740ffbee1d681e1868e632653ba4.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 582582,
+      "width": 1248,
+      "height": 1440,
+      "sha256": "8a419b0309dc8276eadd71b022fdcd0297c1740ffbee1d681e1868e632653ba4",
+      "score": 83,
+      "caption": "雪地与蓝天之间的纪念教堂白色尖塔",
+      "inputHash": "6dd76584e491145d4f044eb5ee79d0f2835ee3b5ce04d196994be98123019abb",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 13,
+      "key": "Q13371/3b9e12b004aca8285ecf0f3ac603468a56216dbd28de7c910ed522ea712ffabb.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 1016710,
+      "width": 1920,
+      "height": 1202,
+      "sha256": "3b9e12b004aca8285ecf0f3ac603468a56216dbd28de7c910ed522ea712ffabb",
+      "score": 78,
+      "caption": "哈佛庭院里穿过草坪的林荫小径",
+      "inputHash": "4bf5883d76dc43481e50bc7164855c29cf2c55682495278c998487112b30a8c6",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 17,
+      "key": "Q13371/251bff0e310ce1e45094697fac77c3d0dd8a30085b5cccf3d871fd06292e4b1e.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 251482,
+      "width": 1920,
+      "height": 503,
+      "sha256": "251bff0e310ce1e45094697fac77c3d0dd8a30085b5cccf3d871fd06292e4b1e",
+      "score": 79,
+      "caption": "洛克阅览室的高窗、长桌和台灯",
+      "inputHash": "61095ca1947bea1ef738f71f59bda900cd0e622487b462c6a93f3beaefa5dade",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 3,
+      "key": "Q13371/29f56e0aa44ea2696a81d1ff13c23115874027eaae5723897585534019ebc3ca.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 341570,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "29f56e0aa44ea2696a81d1ff13c23115874027eaae5723897585534019ebc3ca",
+      "score": 65,
+      "caption": "自行车后轮、变速器和红色车架",
+      "inputHash": "4442c02adaa01d47c0c16436a734d945c083e2c113b6e978934eda49cdc59eb3",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 22,
+      "key": "Q13371/062c969dbd3df95523a93d8e4a750fdd6b78f84106bad17aaf5b7168528874da.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 347002,
+      "width": 1920,
+      "height": 1274,
+      "sha256": "062c969dbd3df95523a93d8e4a750fdd6b78f84106bad17aaf5b7168528874da",
+      "score": 80,
+      "caption": "蓝天下纪念堂塔楼的尖拱与砖饰",
+      "inputHash": "bf9d9f7062455a91238dc8a3c25e2d47c5b234766dab2318138339d72a3b5b20",
+      "stages": [
+        "restored"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 0,
+      "key": "Q13371/64101f4ac0b0d8b0f8495005ea415ef5d41e30265428db7212464fa2c1d71bbe.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 1000282,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "64101f4ac0b0d8b0f8495005ea415ef5d41e30265428db7212464fa2c1d71bbe",
+      "score": 66,
+      "caption": "十月积雪覆盖的校园草地与树枝",
+      "inputHash": "ef40e415924d1ea388d7c734479236c5eacfdb1bff64a5580af28af484ec5d94",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 5,
+      "key": "Q13371/ba0089592afcf132db771ddcd7a1511e3a703ec70912c39b4706c5097cfdded9.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 650414,
+      "width": 1920,
+      "height": 1223,
+      "sha256": "ba0089592afcf132db771ddcd7a1511e3a703ec70912c39b4706c5097cfdded9",
+      "score": 81,
+      "caption": "从树荫下的砖门望向科学中心",
+      "inputHash": "7e917bf0837fbc3f7701c15d34ce8e2ebdbfa6ac400fe0b8939aef996eacc28c",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 15,
+      "key": "Q13371/4999083043ee3f29b4a63c9cc5fde827a92ac239df58da6ece5ca4d87df3e3b4.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 907500,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "4999083043ee3f29b4a63c9cc5fde827a92ac239df58da6ece5ca4d87df3e3b4",
+      "score": 80,
+      "caption": "树荫下坐在草坪椅上阅读的人",
+      "inputHash": "48fcaa69adb53a3acde620daa904163336fc479725e65fb3b3a1648b8c58418a",
+      "stages": [
+        "gallery"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    },
+    {
+      "id": 26,
+      "key": "Q13371/a66475647f014189bfcbdbb59291f01a6b5104cac55ea8b152c138634a7847ae.webp",
+      "http": 200,
+      "contentType": "image/webp",
+      "bytes": 268502,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "a66475647f014189bfcbdbb59291f01a6b5104cac55ea8b152c138634a7847ae",
+      "score": 77,
+      "caption": "暮色中树影后的哈佛体育场拱廊",
+      "inputHash": "2c3bf9af5e5c06a8cd73451e666381961dcffec2e6450bd12c5d71b752ec0b3f",
+      "stages": [
+        "restored"
+      ],
+      "intake": "success",
+      "cdn": "success",
+      "reused": true
+    }
+  ]
+}

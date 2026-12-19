@@ -1,0 +1,59 @@
+name: unirank-news
+
+x-app: &app
+  image: node:24-bookworm-slim
+  user: "1000:1000"
+  working_dir: /app
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  volumes:
+    - ../..:/app:ro
+    - ./data:/data
+  environment: &env
+    NEWS_DB: /data/news.sqlite
+    NEWS_STATE_DB: /data/discovery.sqlite
+
+services:
+  api:
+    <<: *app
+    container_name: unirank-news-api
+    command: ["node", "backend/news/server.mjs"]
+    environment:
+      <<: *env
+      HOST: 0.0.0.0
+      NEWS_ORIGINS: ${NEWS_ORIGINS:-}
+    ports:
+      - "127.0.0.1:18787:8787"
+
+  collector:
+    <<: *app
+    profiles: ["collect"]
+    command: ["node", "backend/news/refresh.mjs", "loop"]
+    environment:
+      <<: *env
+      NEWS_QIDS: ${NEWS_QIDS:-}
+      NEWS_REVIEW: ${NEWS_REVIEW:-approved}
+
+  translator:
+    <<: *app
+    profiles: ["translate"]
+    environment:
+      <<: *env
+      NEWS_DISCOVERY_CONCURRENCY: ${NEWS_DISCOVERY_CONCURRENCY:-12}
+      NEWS_DISCOVERY_INTERVAL_MS: ${NEWS_DISCOVERY_INTERVAL_MS:-1000}
+    working_dir: /tmp
+    command: ["node", "/app/backend/news/translate.mjs"]
+    tmpfs:
+      - /tmp:size=1024m,mode=1777
+    volumes:
+      - ./translate.mjs:/app/backend/news/translate.mjs:ro
+      - ./opencode.mjs:/app/backend/news/opencode.mjs:ro
+      - ../../scripts/news:/app/scripts/news:ro
+      - ../../src/data/catalog.json:/app/src/data/catalog.json:ro
+      - ../../public/data:/app/public/data:ro
+      - ../../node_modules:/app/node_modules:ro
+      - ${HOME}/.local/share/unirank-oc/1.19.6/package/bin/opencode:/usr/local/bin/opencode:ro
+      - ${HOME}/.local/share/unirank-oc/newapi.json:/run/secrets/newapi.json:ro
+      - ./data:/data

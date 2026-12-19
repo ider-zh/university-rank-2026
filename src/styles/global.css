@@ -18,9 +18,7 @@ button, summary { cursor: pointer; }
 .page-shell { width: min(100%, 1320px); margin-inline: auto; padding-inline: 40px; }
 .masthead { border-top: 5px solid var(--color-ink); border-bottom: 1px solid var(--color-ink); background: #fff; }
 .masthead-inner { min-height: 112px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.wordmark { display: flex; flex-direction: column; gap: 7px; }
-.wordmark-title { font-family: Georgia, 'Times New Roman', serif; font-size: 34px; font-weight: 700; letter-spacing: -1.6px; line-height: 1; }
-.wordmark-caption { font-size: 11px; letter-spacing: .16em; color: var(--color-muted); }
+.wordmark { width: 224px; }
 .masthead-links { display: flex; gap: 28px; align-items: center; }
 .edition { font-size: 11px; letter-spacing: .12em; border-right: 1px solid var(--color-line); padding-right: 28px; color: var(--color-muted); }
 .atlas-intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; padding-block: 48px 36px; align-items: center; }
@@ -56,8 +54,7 @@ button, summary { cursor: pointer; }
 @media (max-width: 767px) {
   .page-shell { padding-inline: 20px; }
   .masthead-inner { min-height: 95px; gap: 12px; }
-  .wordmark-title { font-size: 26px; letter-spacing: -1.2px; }
-  .wordmark-caption { font-size: 9px; letter-spacing: .08em; }
+  .wordmark { width: 168px; }
   .masthead-links { gap: 12px; }
   .masthead-links > a:first-of-type, .edition { display: none; }
   .atlas-intro { grid-template-columns: 1fr; gap: 28px; padding-block: 30px 24px; }
@@ -75,3 +72,11 @@ button, summary { cursor: pointer; }
 .alumni-card a { text-decoration: none; }
 .alumni-card a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+dialog.gallery-dialog {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  background: #192c3c;
+}
+dialog.gallery-dialog::backdrop { background: rgb(25 44 60 / 72%); }

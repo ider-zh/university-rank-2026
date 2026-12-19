@@ -1,23 +1,28 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { universities, profileFor, countryName, dataUrl, metricNames, type Locale } from '../../../lib/data';
-import { catalogProfileFor, catalogMedia } from '../../../lib/catalog';
+import { catalogProfileFor, catalogMedia, catalogUniversities, catalogRelease } from '../../../lib/catalog';
 import Infobox from '../../../components/Infobox';
 import SchoolHeader from '../../../components/SchoolHeader';
 import { introductionFor } from '../../../lib/content';
 import SchoolOverview, { overviewTeaser } from '../../../components/SchoolOverview';
+import SchoolNews from '../../../components/SchoolNews';
+import SchoolGallery from '../../../components/SchoolGallery';
 import UsSupplement from '../../../components/UsSupplement';
 import GaokaoLink from '../../../components/GaokaoLink';
 import { overviewFor } from '../../../lib/supplements';
-import { catalogRelease } from '../../../lib/catalog';
 export function getStaticPaths() {
-  return ['zh', 'en'].flatMap(locale => universities.map(university => ({ params: { locale, id: university.id }, props: { university } })));
+  // The default site links the six featured schools statically and the rest via SPA.
+  // Opt in to exercising the same static template against every catalog profile.
+  const schools = process.env.UNIRANK_STATIC_SCOPE === 'catalog' ? catalogUniversities : universities;
+  return ['zh', 'en'].flatMap(locale => schools.map(university => ({ params: { locale, id: university.id }, props: { university } })));
 }
 const locale = Astro.params.locale as Locale;
 const zh = locale === 'zh';
 const { university } = Astro.props;
-const profile = profileFor(university.id, locale);
 const catalogDetail = catalogProfileFor(university.id);
+const featured = universities.some(school => school.id === university.id);
+const profile = featured ? profileFor(university.id, locale) : catalogDetail.profiles[locale];
 const media = catalogMedia.universities[university.id];
 const introduction = introductionFor(university.id);
 const overview=overviewFor(university.id);
@@ -33,6 +38,8 @@ const teaser=overviewTeaser(overview,locale);
   <SchoolOverview value={overview} locale={locale} sourceUrl={overview?.paragraphs[locale]?.length?profile.wikiUrl:catalogDetail.profiles.en.wikiUrl} />
   {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={locale} client:visible />}
   <Infobox profile={catalogDetail.profiles[locale]} locale={locale} snapshot={catalogDetail.sourceSnapshot} />
+  <SchoolGallery id={university.id} locale={locale} release={catalogRelease} client:load />
+  <SchoolNews id={university.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} client:load />
   <section class="border-t border-line py-9">
     <div class="mb-7 flex flex-wrap items-center justify-between gap-3">
       <h2 class="text-lg font-semibold">{zh ? '五维表现' : 'Academic profile'}</h2>
@@ -49,7 +56,7 @@ const teaser=overviewTeaser(overview,locale);
     </div>
     <p class="mt-5 text-xs leading-6 text-muted">{zh ? `显示分数为原始指标 × 100；本站名次在精选大学集合内计算，原始数据名次 ${catalogDetail.university.sourceRank} 保留用于溯源。` : `Displayed scores equal source metrics × 100. Site rank applies to the selected universities; original source rank ${catalogDetail.university.sourceRank} is retained for provenance.`}</p>
   </section>
-  <section class="border-t border-line py-9">
+  {featured && <section class="border-t border-line py-9">
     <details data-alumni data-url={`${dataUrl}/universities/${university.id}/alumni.json`} data-locale={locale} data-release={dataUrl.split('/').pop()}>
       <summary class="flex items-center justify-between gap-4 py-2 text-lg font-semibold"><span>{zh ? '校友与人物' : 'Alumni & people'}</span><span class="text-sm font-normal text-muted">{zh ? '展开查看 ↓' : 'Explore ↓'}</span></summary>
       <p class="mt-3 max-w-2xl text-sm leading-7 text-muted">{zh ? '通过人物样本，探索与这所大学相关的教育经历。样本固定抽取自已有教育关联记录，涵盖学位学习、进修等经历；具体关联关系待逐项核验。' : 'Explore a sample of people with education links to this university. The fixed sample draws from existing records spanning degree study, further study, and other educational experiences; individual links await verification.'}</p>
@@ -57,7 +64,7 @@ const teaser=overviewTeaser(overview,locale);
       <button data-retry type="button" hidden class="mb-6 rounded border border-line px-4 py-2 text-sm">{zh ? '重新加载' : 'Try again'}</button>
       <div data-people class="alumni-grid mt-4"></div>
     </details>
-  </section>
+  </section>}
   <script>
     import '../../../scripts/alumni';
   </script>

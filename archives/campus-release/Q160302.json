@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q160302",
+  "schoolName": "University of Edinburgh",
+  "generatedAt": "2026-12-18T23:59:53.112Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "f3bf402e969e1818563d058ac8546c20c55691425272dd5fe41d2a437de8b5e9",
+      "title": "Old College Quad.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Old_College_Quad.jpg",
+      "author": "Theoden sA",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q160302",
+      "id": 0,
+      "key": "Q160302/f3bf402e969e1818563d058ac8546c20c55691425272dd5fe41d2a437de8b5e9.webp",
+      "sha256": "f3bf402e969e1818563d058ac8546c20c55691425272dd5fe41d2a437de8b5e9",
+      "title": "Old College Quad.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Old_College_Quad.jpg",
+      "author": "Theoden sA",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalHash": "2ce38389aac95da336b3fddf0a089048b6e2a8c29ad75fc923358903ad9bd209",
+      "inputHash": "38b719cc1ed527c898f814e4eb3af7e09e6f03a31669f226e83f71dea9fe7723",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Old_College_Quad.jpg/1280px-Old_College_Quad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "爱丁堡大学老学院中庭的草坪和穹顶",
+        "en": "The lawn and dome of the Old College quadrangle at the University of Edinburgh",
+        "ja": "エディンバラ大学オールド・カレッジの中庭に広がる芝生とその奥のドーム"
+      },
+      "features": [
+        "quad",
+        "courtyard",
+        "day"
+      ],
+      "width": 1440,
+      "height": 960,
+      "bytes": 126506,
+      "score": {
+        "total": 85,
+        "topic": 30,
+        "technical": 24,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

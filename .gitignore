@@ -7,5 +7,7 @@ __pycache__/
 !.env.example
 .export-staging-*/
 test-results/
-archives/
+archives/*
+!archives/campus-release/
+public/media/*/campus/
 scripts/content.config.json

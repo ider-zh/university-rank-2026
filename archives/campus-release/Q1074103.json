@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q1074103",
+  "schoolName": "University of Science and Technology of China",
+  "generatedAt": "2026-12-18T23:49:47.459Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "db78714754b7a914ae432b3e6b38b5b4cbbfd563e107633d968599d12c8ab67d",
+      "title": "Gate of USTC.JPG",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Gate_of_USTC.JPG",
+      "author": "Ryanli",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q1074103",
+      "id": 0,
+      "key": "Q1074103/db78714754b7a914ae432b3e6b38b5b4cbbfd563e107633d968599d12c8ab67d.webp",
+      "sha256": "db78714754b7a914ae432b3e6b38b5b4cbbfd563e107633d968599d12c8ab67d",
+      "title": "Gate of USTC.JPG",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Gate_of_USTC.JPG",
+      "author": "Ryanli",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalHash": "c59666fbea0d3b98ca86760859c8570c874eb8ff28b3275096cc1b472e591007",
+      "inputHash": "4fa2f8d955dbe878fe3b316407adf474ab604a054b9ea33b292f3464f745a7e5",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Gate_of_USTC.JPG/1280px-Gate_of_USTC.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "中国科学技术大学东校区原北门与门内的林荫道",
+        "en": "The former north gate of the University of Science and Technology of China’s East Campus and the tree-lined road beyond",
+        "ja": "中国科学技術大学東キャンパスの旧北門とその奥に延びる並木道"
+      },
+      "features": [
+        "gate",
+        "street",
+        "day"
+      ],
+      "width": 1280,
+      "height": 960,
+      "bytes": 56824,
+      "score": {
+        "total": 84,
+        "topic": 32,
+        "technical": 22,
+        "composition": 15,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}
