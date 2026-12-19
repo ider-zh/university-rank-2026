@@ -36,15 +36,15 @@ const PART_LIMITS = [35, 30, 20, 15];
 
 const labels: Record<Locale, {
   heading: string; thumbs: string; score: string; credits: string; prev: string; next: string; close: string;
-  subject: string; quality: string; composition: string; diversity: string; low: string;
+  subject: string; quality: string; composition: string; diversity: string; low: string; countUnit: string;
 }> = {
   zh: {
     heading: '校园相册', thumbs: '缩略图', score: '评分', credits: '图片来源与授权', prev: '上一张', next: '下一张', close: '关闭',
-    subject: '主题', quality: '技术', composition: '构图', diversity: '多样性', low: '评分偏低',
+    subject: '主题', quality: '技术', composition: '构图', diversity: '多样性', low: '评分偏低', countUnit: '张',
   },
   en: {
     heading: 'Campus gallery', thumbs: 'Thumbnails', score: 'Score', credits: 'Image credits and licenses', prev: 'Previous', next: 'Next', close: 'Close',
-    subject: 'Subject', quality: 'Quality', composition: 'Composition', diversity: 'Diversity', low: 'Low score',
+    subject: 'Subject', quality: 'Quality', composition: 'Composition', diversity: 'Diversity', low: 'Low score', countUnit: 'photos',
   },
 };
 
@@ -152,7 +152,7 @@ export default function SchoolGallery({ id, locale, release }: {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">{t.heading}</h2>
         <p className="text-xs text-muted">
-          {photos.length}
+          {photos.length} {t.countUnit}
           {qa && ` · ${manifest?.verified ? qa.verified : manifest?.pendingReview ? `${qa.access} · ${qa.checking}` : qa.checking}`}
         </p>
       </div>
@@ -163,7 +163,7 @@ export default function SchoolGallery({ id, locale, release }: {
         <button type="button" onClick={() => openLight(index)} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
           <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer"
             alt={altText(current, captionIndex)} decoding="async"
-            className={`aspect-[16/10] w-full object-cover ${current.low ? 'grayscale-[30%]' : ''}`} />
+            className={`aspect-[16/10] w-full max-h-[68vh] object-cover ${current.low ? 'grayscale-[30%]' : ''}`} />
         </button>
 
         <button type="button" onClick={() => go(index - 1)} aria-label={t.prev}
@@ -175,10 +175,10 @@ export default function SchoolGallery({ id, locale, release }: {
           ›
         </button>
 
-        {/* Caption card */}
-        <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-ink/65 px-4 py-3 text-white backdrop-blur-sm sm:right-auto sm:max-w-lg">
-          <p className="text-sm leading-6">{captionFor(current, captionIndex)}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+        {/* Caption card: compact in-flow block on mobile, overlay card on desktop */}
+        <div className="relative mt-3 rounded-xl bg-ink/65 px-3 py-2.5 text-white backdrop-blur-sm sm:absolute sm:bottom-3 sm:left-3 sm:right-auto sm:mt-0 sm:max-w-lg sm:px-4 sm:py-3">
+          <p className="text-xs leading-5 sm:text-sm sm:leading-6">{captionFor(current, captionIndex)}</p>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] sm:mt-2 sm:text-xs">
             {current.total !== null && (
               <span className="rounded bg-white/15 px-2 py-0.5 font-semibold">{t.score} {current.total}/100</span>
             )}
