@@ -1,0 +1,52 @@
+[
+  {
+    "school_id": 34,
+    "campus": {
+      "zh": "哈尔滨工业大学（威海）",
+      "en": "Harbin Institute of Technology, Weihai",
+      "ja": "ハルビン工業大学（威海）"
+    },
+    "basis": "哈尔滨工业大学2026年本科招生章程第四条：校本部、威海、深圳的本科院校招生代码不同，考生填报志愿时分别填报，分别录取。",
+    "source": "https://zsb.hit.edu.cn/2026/0528/c23836a404078/page.htm"
+  },
+  {
+    "school_id": 34,
+    "campus": {
+      "zh": "哈尔滨工业大学（深圳）",
+      "en": "Harbin Institute of Technology, Shenzhen",
+      "ja": "ハルビン工業大学（深セン）"
+    },
+    "basis": "哈尔滨工业大学2026年本科招生章程第四条：校本部、威海、深圳的本科院校招生代码不同，考生填报志愿时分别填报，分别录取。",
+    "source": "https://zsb.hit.edu.cn/2026/0528/c23836a404078/page.htm"
+  },
+  {
+    "school_id": 126,
+    "campus": {
+      "zh": "山东大学（威海）",
+      "en": "Shandong University, Weihai",
+      "ja": "山東大学（威海）"
+    },
+    "basis": "山东大学2026年普通本科招生章程第五条：学校本部与青岛校区统一招生，威海校区单独招生，考生填报志愿时分别填报、分别录取。",
+    "source": "https://www.bkzs.sdu.edu.cn/info/1028/2601.htm"
+  },
+  {
+    "school_id": 52,
+    "campus": {
+      "zh": "北京师范大学（珠海校区）",
+      "en": "Beijing Normal University, Zhuhai",
+      "ja": "北京師範大学（珠海キャンパス）"
+    },
+    "basis": "北京师范大学2026年本科招生章程第四条：学校设有北京校区和珠海校区，考生填报志愿时分别填报，分别录取。",
+    "source": "https://admission.bnu.edu.cn/zszc/ae38868c24064dab993597b5ab750a1b.html"
+  },
+  {
+    "school_id": 46,
+    "campus": {
+      "zh": "中国人民大学苏州校区",
+      "en": "Renmin University of China, Suzhou",
+      "ja": "中国人民大学蘇州キャンパス"
+    },
+    "basis": "中国人民大学2026年本科生招生章程第三条：中法学院与智慧治理学院办学地点均在苏州校区，按照单独学校代码（中国人民大学苏州校区）招生。",
+    "source": "https://www.eol.cn/kaoshi/gaokao/gxzx/202606/t20260605_2741266.shtml"
+  }
+]

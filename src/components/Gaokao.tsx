@@ -4,6 +4,12 @@ import { labels, provinceNames, type Language } from '../lib/gaokao-copy';
 import { loadProvince, loadSchoolProvinces, type Line, type Data, type Province } from '../lib/gaokao-data';
 import { displayedNumber, displayText, groupName } from '../lib/gaokao.mjs';
 import { verifiedSchool } from './GaokaoLink';
+import campusCodes from '../data/gaokao-campus-codes.json';
+
+type CampusCode = { school_id: number; campus: Record<Language, string>; basis: string; source: string };
+const campusNotes = (schoolId?: number | string, locale: Language = 'zh') =>
+  schoolId === undefined || schoolId === '' ? [] :
+  (campusCodes as CampusCode[]).filter(c => String(c.school_id) === String(schoolId)).map(c => c.campus[locale]);
 
 type Props = { locale: Language; provinces: Province[]; schoolView: boolean };
 type Change = (values: Record<string, string>, replace?: boolean) => void;
@@ -11,6 +17,13 @@ const format = (n: number) => n.toLocaleString('en-US');
 const name = (p: Province, locale: Language) => locale === 'en' ? provinceNames[p.id] : p.name;
 const region = (p: Province, locale: Language) => name(p, locale) + (locale === 'zh' ? ' · ' : ' / ');
 const path = (locale: Language) => '/' + locale + '/gaokao/';
+
+function CampusNotes({ school, locale }: { school?: string; locale: Language }) {
+  const t = labels(locale);
+  const notes = campusNotes(school, locale);
+  if (!notes.length) return null;
+  return <div className="g-campus">{notes.map(n => <p key={n}>{t.campusCode.replace('{campus}', n)}</p>)}</div>;
+}
 
 function Directory({ locale, provinces, school, available }: Props & { school: string; available?: number[] }) {
   const t = labels(locale);
@@ -26,6 +39,7 @@ function Directory({ locale, provinces, school, available }: Props & { school: s
       </div>}
     </div>
     <h2 className="g-heading">{pair ? t.province : t.directory}</h2>
+    <CampusNotes school={pair?.school_id ? String(pair.school_id) : undefined} locale={locale}/>
     {!list.length ? <p className="g-message">{pair ? t.noProvinceForSchool : t.noData}</p> :
     <ul className="g-places">
       {list.map(p => <li key={p.id}>
@@ -127,6 +141,7 @@ function ProvinceView(props: View) {
       {pair && <a href={`/${locale === 'ja' ? 'zh' : locale}/university/?id=${pair.qid}`}>{t.profile} ↗</a>}
       {data && <a href="#majors">{t.search} ↓</a>}
     </div>
+    <CampusNotes school={school || (pair?.school_id ? String(pair.school_id) : undefined)} locale={locale}/>
     <div className="g-filters">
       <label>{t.province}
         <select value={province.id} onChange={e => change({ ...reset, province:e.target.value, subject:'', batch:'' })}>
@@ -225,7 +240,6 @@ function Results({ locale, query, change, school, province, data, major }: View 
               <p>{t.major} · {t.requirement}　{value(r.major_subject)}</p>
               <p>{linked ? <>{t.groupLine}　{groupName(linked)} · {t.score} {number(linked,'score_min')} · {t.rank} {number(linked,'rank_min')}</> :
                 <>{t.unmatched}　{hidden}</>}</p>
-              <p><strong>{t.trend}</strong>　{t.pending}</p>
             </td></tr>}
           </tbody>;
         })}

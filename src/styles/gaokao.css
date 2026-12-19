@@ -99,3 +99,8 @@ html[data-province] .g-directory { display: none; }
   .g-section h2 { font-size:18px; }
   .g-section small { margin-left:2px; font-size:12px; }
 }
+
+.g-campus { margin: 4px 0 18px; padding: 10px 14px; border-left: 2px solid var(--color-accent); background: #f7f5f2; }
+.g-campus p { font-size: 13px; line-height: 1.7; color: var(--color-muted); }
+.g-campus p + p { margin-top: 4px; }
+@media(max-width:720px) { .g-campus { margin: 0 0 14px; } }
