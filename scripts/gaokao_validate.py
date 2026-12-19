@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/gaokao-cn"
 SCORE_STATUS = {"numeric", "suppressed", "blank", "zero", "not-applicable", "conflict"}
-RANK_STATUS = {"numeric", "blank", "zero", "not-applicable", "conflict"}
+RANK_STATUS = {"numeric", "suppressed", "blank", "zero", "not-applicable", "conflict"}
 QID_STATUS = {"not-applicable", "exact-name", "alias", "unresolved"}
 LINE_TYPES = {"投档线", "录取线", "省控线", "特殊招生"}
 
@@ -30,7 +30,7 @@ def load(version):
     return vdir, records, manifest
 
 
-def check(version, records, manifest, vdir):
+def check(version, records, manifest, vdir, allowed_provinces):
     errors, warnings = [], []
     keys = [r.get("dedup_key") for r in records]
     if len(keys) != len(set(keys)):
@@ -67,8 +67,8 @@ def check(version, records, manifest, vdir):
             errors.append(f"row {i}: missing provenance")
         if r.get("line_type") in {"省控线", "特殊招生"} and r.get("school_name_raw") is not None:
             errors.append(f"row {i}: province line attached to a school")
-        if r.get("province") not in {"北京", "上海", "江苏", "广东", "黑龙江"}:
-            errors.append(f"row {i}: province outside declared batch scope")
+        if r.get("province") not in allowed_provinces:
+            errors.append(f"row {i}: province outside declared version scope")
     if manifest.get("record_count") != len(records):
         errors.append("manifest record_count mismatch")
     for f in manifest.get("files", []):
@@ -91,10 +91,12 @@ def main():
     version = sys.argv[1] if len(sys.argv) > 1 else "v1-2026-batch1"
     rerun = "--rerun-import" in sys.argv
     vdir, records, manifest = load(version)
+    spec = json.loads((DATA / "sources" / f"{version}.json").read_text(encoding="utf-8"))
+    allowed = {s["province"] for s in spec["sources"]}
     before = {p.name: sha(p) for p in sorted(vdir.glob("*"))}
     report = {
         "version": version, "checked_at_utc": datetime.now(timezone.utc).isoformat(),
-        "record_count": len(records), **check(version, records, manifest, vdir),
+        "record_count": len(records), **check(version, records, manifest, vdir, allowed),
         "distribution": {
             "by_province": dict(Counter(r["province"] for r in records)),
             "by_line_type": dict(Counter(r["line_type"] for r in records)),

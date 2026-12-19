@@ -51,8 +51,11 @@ def main():
             sample = [recs[0], recs[len(recs) // 2], recs[-1]]
         blob = fresh_bytes(src, session)
         tmp = DATA / "raw" / version / ("_reconcile_" + sid + Path(src["url"]).suffix)
-        if tmp.suffix not in {".pdf", ".xlsx", ".html"}:
-            tmp = tmp.with_suffix(".pdf" if sid.startswith(("bj-", "sh-", "js-", "gd-")) else ".xlsx")
+        if tmp.suffix not in {".pdf", ".xlsx", ".xls", ".html"}:
+            if sid.startswith("zj-"):
+                tmp = tmp.with_suffix(".xls")
+            else:
+                tmp = tmp.with_suffix(".pdf" if sid.startswith(("bj-", "sh-", "js-", "gd-")) else ".xlsx")
         tmp.write_bytes(blob)
         try:
             for rec in sample:
@@ -64,6 +67,38 @@ def main():
                     if cand:
                         detail = cand[0]["cells"]
                         hit = (detail == rec["raw_row"])
+                elif sid.startswith(("he-", "ln-")):
+                    import openpyxl
+                    wb = openpyxl.load_workbook(tmp, read_only=True, data_only=True)
+                    ws = wb[wb.sheetnames[0]]
+                    n = 13 if sid.startswith("he-") else 12
+                    for i, row in enumerate(ws.iter_rows(values_only=True), 1):
+                        if i == rec["source_row"]:
+                            detail = [str(x) if x is not None else "" for x in row[:n]]
+                            hit = detail == rec["raw_row"]
+                            break
+                    wb.close()
+                elif sid.startswith("hi-"):
+                    import xlrd
+                    book = xlrd.open_workbook(tmp)
+                    sh = book.sheet_by_index(0)
+                    detail = [str(sh.cell_value(rec["source_row"] - 1, c)) for c in range(4)]
+                    hit = detail == rec["raw_row"]
+                    book.release_resources()
+                elif sid.startswith("sd-") and sid.endswith("-xls"):
+                    import xlrd
+                    book = xlrd.open_workbook(tmp)
+                    sh = book.sheet_by_index(0)
+                    detail = [str(sh.cell_value(rec["source_row"] - 1, c)) for c in range(4)]
+                    hit = detail == rec["raw_row"]
+                    book.release_resources()
+                elif sid.startswith("zj-"):
+                    import xlrd
+                    book = xlrd.open_workbook(tmp)
+                    sh = book.sheet_by_index(0)
+                    detail = [str(sh.cell_value(rec["source_row"] - 1, c)) for c in range(7)]
+                    hit = detail == rec["raw_row"]
+                    book.release_resources()
                 elif sid.startswith("hlj-"):
                     import openpyxl
                     wb = openpyxl.load_workbook(tmp, read_only=True, data_only=True)

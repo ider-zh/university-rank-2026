@@ -1,0 +1,3 @@
+# Raw fetched official documents must be byte-exact: their SHA256 is recorded
+# in manifest.json / fetch_evidence.json. Never apply line-ending conversion.
+data/gaokao-cn/raw/** -text -diff

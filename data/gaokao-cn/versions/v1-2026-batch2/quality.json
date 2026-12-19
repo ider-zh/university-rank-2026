@@ -1,0 +1,138 @@
+{
+  "by_line_type": {
+    "投档线": 42394
+  },
+  "by_province": {
+    "山东": 23853,
+    "浙江": 18541
+  },
+  "by_qid_status": {
+    "exact-name": 38404,
+    "unresolved": 3990
+  },
+  "by_rank_status": {
+    "blank": 1140,
+    "numeric": 41253,
+    "suppressed": 1
+  },
+  "by_score_status": {
+    "blank": 23853,
+    "numeric": 18541
+  },
+  "by_source": {
+    "sd-2026-undergrad-regular-xls": 23853,
+    "zj-2026-undergrad-seg1-xls": 18541
+  },
+  "conflict_count": 2,
+  "reconciliation_sample": [
+    {
+      "page": 1,
+      "rank_min": 216,
+      "row": 3,
+      "school_name_raw": "北京大学",
+      "score_display": null,
+      "score_min": null,
+      "source_id": "sd-2026-undergrad-regular-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 136299,
+      "row": 3530,
+      "school_name_raw": "长春工业大学",
+      "score_display": null,
+      "score_min": null,
+      "source_id": "sd-2026-undergrad-regular-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 241014,
+      "row": 7067,
+      "school_name_raw": "泉州师范学院",
+      "score_display": null,
+      "score_min": null,
+      "source_id": "sd-2026-undergrad-regular-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 41846,
+      "row": 10596,
+      "school_name_raw": "华中农业大学",
+      "score_display": null,
+      "score_min": null,
+      "source_id": "sd-2026-undergrad-regular-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 124783,
+      "row": 14131,
+      "school_name_raw": "西安科技大学",
+      "score_display": null,
+      "score_min": null,
+      "source_id": "sd-2026-undergrad-regular-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 19211,
+      "row": 17661,
+      "school_name_raw": "中国地质大学(北京)",
+      "score_display": null,
+      "score_min": null,
+      "source_id": "sd-2026-undergrad-regular-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 163525,
+      "row": 21195,
+      "school_name_raw": "合肥理工学院",
+      "score_display": null,
+      "score_min": null,
+      "source_id": "sd-2026-undergrad-regular-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 75624,
+      "row": 873,
+      "school_name_raw": "绍兴大学",
+      "score_display": null,
+      "score_min": 582,
+      "source_id": "zj-2026-undergrad-seg1-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 147568,
+      "row": 4405,
+      "school_name_raw": "河北环境工程学院",
+      "score_display": null,
+      "score_min": 525,
+      "source_id": "zj-2026-undergrad-seg1-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 26545,
+      "row": 7935,
+      "school_name_raw": "南京工业大学",
+      "score_display": null,
+      "score_min": 628,
+      "source_id": "zj-2026-undergrad-seg1-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 69518,
+      "row": 11468,
+      "school_name_raw": "山东农业大学",
+      "score_display": null,
+      "score_min": 587,
+      "source_id": "zj-2026-undergrad-seg1-xls"
+    },
+    {
+      "page": 1,
+      "rank_min": 110597,
+      "row": 15024,
+      "school_name_raw": "桂林电子科技大学",
+      "score_display": null,
+      "score_min": 554,
+      "source_id": "zj-2026-undergrad-seg1-xls"
+    }
+  ],
+  "record_count": 42394
+}

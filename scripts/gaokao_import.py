@@ -15,6 +15,7 @@ from pathlib import Path
 
 import openpyxl
 import pdfplumber
+import xlrd
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -331,6 +332,258 @@ def parse_gd_control(src, path):
     return out
 
 
+ZJ_ADMISSION_TOKENS = (
+    "高校专项计划", "国家专项计划", "地方专项计划", "中外合作办学",
+    "少数民族班", "预科班", "定向",
+)
+
+
+def zj_split_school(name):
+    """Strip trailing campus parentheses for Zhejiang school names.
+
+    Kept separate from batch1's split_name_suffix so re-importing batch1 stays
+    byte-identical; only explicit 校区/分校 parentheses are stripped.
+    """
+    remaining = (name or "").strip()
+    campus = None
+    while True:
+        m = re.search(r"[（(]([^（）()]{1,20})[）)]\s*$", remaining)
+        if not m:
+            break
+        token = m.group(1).strip()
+        if not (token.endswith("校区") or token.endswith("分校")):
+            break
+        campus = token
+        remaining = remaining[:m.start()].strip()
+    return remaining, campus
+
+
+def zj_admission(major_name):
+    for token in ZJ_ADMISSION_TOKENS:
+        if token in (major_name or ""):
+            return token
+    return "普通类"
+
+
+def parse_zj(src, path, qmap):
+    """Parse the Zhejiang official xls: one row per (school, major)投档线."""
+    book = xlrd.open_workbook(path)
+    sh = book.sheet_by_index(0)
+    out = []
+    for i in range(1, sh.nrows):
+        row = [sh.cell_value(i, c) for c in range(sh.ncols)]
+        if len(row) < 7 or not isinstance(row[5], (int, float)):
+            continue  # header and the footnote row
+        school_code = str(row[0]).strip()
+        school_name = str(row[1]).strip()
+        major_code = str(row[2]).strip()
+        major_name = str(row[3]).strip()
+        plan = int(row[4]) if isinstance(row[4], (int, float)) else None
+        score = int(row[5])
+        rank_cell = row[6]
+        if isinstance(rank_cell, (int, float)):
+            rank, rank_status = int(rank_cell), "numeric"
+        else:
+            rank, rank_status = num(str(rank_cell))
+        base, campus = zj_split_school(school_name)
+        qid, qstatus = resolve_qid(base, qmap)
+        out.append(base_record(src, "浙江", "投档线", "普通类第一段", "综合",
+            qid=qid, qid_status=qstatus, qid_method="catalog+historical-link",
+            campus=campus, school_name_raw=base or school_name, school_code_raw=school_code,
+            major_code=major_code, major_name=major_name,
+            subject_requirement=None, special_group=None,
+            admission_type=zj_admission(major_name),
+            score_min=score, score_display=None, score_status="numeric",
+            rank_min=rank, rank_status=rank_status, plan_count=plan,
+            source_page=1, source_row=i + 1,
+            raw_row=[str(x) if x is not None else "" for x in row[:7]]))
+    book.release_resources()
+    return out
+
+
+SD_ADMISSION_TOKENS = ZJ_ADMISSION_TOKENS
+
+
+def sd_split_school(name):
+    """Return (base, campus) for Shandong '院校代号及名称' values."""
+    remaining = (name or "").strip()
+    campus = None
+    while True:
+        m = re.search(r"[（(]([^（）()]{1,20})[）)]\s*$", remaining)
+        if not m:
+            break
+        token = m.group(1).strip()
+        if token.endswith("校区") or token.endswith("分校"):
+            campus = token
+        elif token in {"威海", "深圳", "珠海"}:
+            campus = token + "校区"
+        else:
+            break
+        remaining = remaining[:m.start()].strip()
+    for token in ("威海分校", "克拉玛依校区", "秦皇岛分校", "荣昌校区", "宣城校区",
+                  "盘锦校区", "沙河校区", "珠海校区", "深圳校区", "威海校区"):
+        if remaining.endswith(token):
+            campus = campus or token
+            remaining = remaining[:-len(token)].strip()
+            break
+    return remaining, campus
+
+
+def parse_sd(src, path, qmap):
+    """Parse Shandong official xls: rank + subject requirement, no score column."""
+    book = xlrd.open_workbook(path)
+    sh = book.sheet_by_index(0)
+    out = []
+    for i in range(2, sh.nrows):
+        row = [sh.cell_value(i, c) for c in range(sh.ncols)]
+        major_cell = str(row[0]).strip()
+        school_cell = str(row[1]).strip()
+        if not major_cell or not school_cell:
+            continue
+        sm = re.match(r"^([0-9A-Z]{1,3})\s+(.*)$", major_cell)
+        major_code, major_name = (sm.group(1), sm.group(2)) if sm else ("", major_cell)
+        cm = re.match(r"^([A-Z]\d{3})(.*)$", school_cell)
+        school_code, school_name = (cm.group(1), cm.group(2)) if cm else ("", school_cell)
+        rank_cell = row[3]
+        if isinstance(rank_cell, (int, float)):
+            rank, rank_status = int(rank_cell), "numeric"
+        else:
+            rank, rank_status = num(str(rank_cell))  # 前50名 -> suppressed, literal kept in raw_row
+        subject_req = str(row[2]).strip() or None
+        base, campus = sd_split_school(school_name)
+        qid, qstatus = resolve_qid(base, qmap)
+        out.append(base_record(src, "山东", "投档线", "普通类常规批第1次志愿", "综合",
+            qid=qid, qid_status=qstatus, qid_method="catalog+historical-link",
+            campus=campus, school_name_raw=base or school_name, school_code_raw=school_code,
+            major_code=major_code, major_name=major_name,
+            subject_requirement=subject_req, special_group=None,
+            admission_type=zj_admission(major_name),
+            score_min=None, score_display=None, score_status="blank",
+            rank_min=rank, rank_status=rank_status,
+            source_page=1, source_row=i + 1,
+            raw_row=[str(x) if x is not None else "" for x in row[:4]]))
+    book.release_resources()
+    return out
+
+
+HE_CAMPUS_TOKENS = {"北京", "武汉", "华东", "保定", "深圳", "威海", "燕郊", "成都"}
+
+
+def he_split_school(name):
+    """河北 names look like '河北大学(保定市)(地方专项计划)[公办]'.
+
+    Drop city and ownership qualifiers for QID resolution, but KEEP campus and
+    admission-type qualifiers so distinct official rows do not collapse.
+    Returns (base, campus, admission_type).
+    """
+    remaining = (name or "").strip()
+    remaining = re.sub(r"\[[^\]]{1,16}\]\s*$", "", remaining).strip()
+    campus = None
+    admission = None
+    while True:
+        m = re.search(r"[（(]([^（）()]{1,24})[）)]\s*$", remaining)
+        if not m:
+            break
+        token = m.group(1).strip()
+        if token.endswith(("市", "县")):
+            pass  # location qualifier only
+        elif token.endswith(("校区", "分校")):
+            campus = campus or token
+        elif token in HE_CAMPUS_TOKENS:
+            campus = campus or ({"威海": "威海校区", "深圳": "深圳校区"}.get(token, token))
+        elif any(k in token for k in ("专项", "预科", "合作", "项目", "计划", "培养", "艺术类")):
+            admission = admission or token
+        else:
+            break
+        remaining = remaining[:m.start()].strip()
+    return remaining, campus, admission
+
+
+def _cell_score(value):
+    if isinstance(value, (int, float)):
+        return int(value), "numeric"
+    return num(str(value))
+
+
+def parse_he(src, path, qmap):
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    ws = wb[wb.sheetnames[0]]
+    out = []
+    for i, row in enumerate(ws.iter_rows(values_only=True), 1):
+        if i <= 5 or not row or not re.fullmatch(r"\d{4}", str(row[0] or "").strip()):
+            continue
+        code = str(row[0]).strip()
+        name = str(row[1] or "").strip()
+        major_code = str(row[2] or "").strip()
+        major_name = str(row[3] or "").strip()
+        score, status = _cell_score(row[4])
+        base, campus, school_admission = he_split_school(name)
+        qid, qstatus = resolve_qid(base, qmap)
+        out.append(base_record(src, "河北", "投档线", "本科批", "物理",
+            qid=qid, qid_status=qstatus, qid_method="catalog+historical-link",
+            campus=campus, school_name_raw=base or name, school_code_raw=code,
+            major_code=major_code, major_name=major_name, subject_requirement=None,
+            admission_type=school_admission or zj_admission(major_name),
+            score_min=score, score_display=None if status == "numeric" else (str(row[4] or "") or None),
+            score_status=status, rank_min=None, rank_status="blank",
+            source_page=1, source_row=i, raw_row=[str(x) if x is not None else "" for x in row[:13]]))
+    wb.close()
+    return out
+
+
+def parse_ln(src, path, qmap, subject):
+    wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+    ws = wb[wb.sheetnames[0]]
+    out = []
+    for i, row in enumerate(ws.iter_rows(values_only=True), 1):
+        if i <= 5 or not row or not re.fullmatch(r"\d{4}", str(row[0] or "").strip()):
+            continue
+        code = str(row[0]).strip()
+        name = str(row[1] or "").strip()
+        major_code = str(row[2] or "").strip()
+        major_name = str(row[3] or "").strip()
+        score, status = _cell_score(row[4])
+        base, campus = sd_split_school(name)
+        qid, qstatus = resolve_qid(base, qmap)
+        out.append(base_record(src, "辽宁", "投档线", "本科批", subject,
+            qid=qid, qid_status=qstatus, qid_method="catalog+historical-link",
+            campus=campus, school_name_raw=base or name, school_code_raw=code,
+            major_code=major_code, major_name=major_name, subject_requirement=None,
+            admission_type=zj_admission(major_name),
+            score_min=score, score_display=None if status == "numeric" else (str(row[4] or "") or None),
+            score_status=status, rank_min=None, rank_status="blank",
+            source_page=1, source_row=i, raw_row=[str(x) if x is not None else "" for x in row[:12]]))
+    wb.close()
+    return out
+
+
+def parse_hi(src, path, qmap):
+    book = xlrd.open_workbook(path)
+    sh = book.sheet_by_index(0)
+    out = []
+    for i in range(2, sh.nrows):
+        row = [sh.cell_value(i, c) for c in range(sh.ncols)]
+        group_cell = str(row[0] or "").strip()
+        name = str(row[1] or "").strip()
+        if not re.fullmatch(r"\d{6}", group_cell) or not name:
+            continue  # header and the subject-code legend footnote
+        m = re.search(r"[（(](\d{2,3})[）)]\s*$", name)
+        group = m.group(1) if m else None
+        base = name[:m.start()].strip() if m else name
+        score, status = _cell_score(row[2])
+        qid, qstatus = resolve_qid(base, qmap)
+        out.append(base_record(src, "海南", "投档线", "本科批", "综合",
+            qid=qid, qid_status=qstatus, qid_method="catalog+historical-link",
+            school_name_raw=base, school_code_raw=group_cell,
+            major_code=group_cell,  # 院校专业组代码 is the record identity in 海南
+            subject_requirement=str(row[3] or "").strip() or None, special_group=group,
+            admission_type="普通类", score_min=score, score_display=None if status == "numeric" else (str(row[2] or "") or None),
+            score_status=status, rank_min=None, rank_status="blank",
+            source_page=1, source_row=i + 1, raw_row=[str(x) if x is not None else "" for x in row[:4]]))
+    book.release_resources()
+    return out
+
+
 def dedup(records):
     groups = defaultdict(list)
     for rec in records:
@@ -339,6 +592,9 @@ def dedup(records):
         key = (rec["qid"] or "raw:" + identity,
                rec["campus"] or "", rec["province"], rec["year"], rec["batch"],
                sk, rec["special_group"] or "", rec["admission_type"], rec["line_type"])
+        # Major-level sources add the major code without altering batch1 keys.
+        if rec.get("major_code"):
+            key = key + (rec["major_code"],)
         rec["dedup_key"] = "|".join(str(x) for x in key)
         groups[key].append(rec)
     result, conflicts = [], []
@@ -386,8 +642,12 @@ def write_version(version, records, conflicts, sources, fetch_evidence, qmap):
         "csv": None, "manifest": None, "quality": None,
     }
     import io
+    fields = list(FIELDS)
+    if any(r.get("major_code") for r in records):
+        pos = fields.index("special_group") + 1
+        fields[pos:pos] = ["major_code", "major_name"]
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=FIELDS, extrasaction="ignore", lineterminator="\n")
+    w = csv.DictWriter(buf, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
     w.writeheader()
     for r in records:
         row = dict(r)
@@ -410,6 +670,31 @@ def write_version(version, records, conflicts, sources, fetch_evidence, qmap):
             "record_count": sum(1 for r in records if r["source_id"] == s["source_id"]),
         })
     resolved = sum(1 for r in records if r["qid"])
+    if version == "v1-2026-batch1":
+        limitations = [
+            "本批仅含北京、上海、江苏(物理等科目类)、广东、黑龙江 2026 官方公开投档线；其余省份尚未导入",
+            "北京/上海/江苏/黑龙江官方文件未公布最低位次，rank_status=blank（不是 0）",
+            "上海部分专业组官方仅公布『580分及以上』，按抑制值存储，不推断具体分数",
+            "历史等科目类（江苏）与艺术体育类未纳入本批",
+            "高考网 229 数据库中的 school_province_score 为第三方来源且年份止于 2025，未作为官方数据导入",
+        ]
+    elif version == "v1-2026-batch2":
+        limitations = [
+            "本导入器按版本券逐批导入官方公开文件；未导入省份不代表未发布，见 coverage 表",
+            "位次为空的官方记录按 rank_status=blank 存储（如浙江注明『投档人数未满』），不改写为 0",
+            "浙江为院校+专业投档模式，每条记录对应一个专业；选科要求未在官方表格单列，subject_requirement 为空",
+            "山东官方投档情况表只公布最低位次、不公布投档最低分：score_status=blank，未据新闻报道推算分数",
+            "山东『前50名』按 rank_status=suppressed 存储，原文字留在 raw_row，不折算为 50",
+            "高考网 229 数据库分省分数（第三方、止于 2025）与高绩捐赠收入均未作为官方数据导入",
+        ]
+    else:
+        limitations = [
+            "本导入器按版本逐批导入官方公开文件；未导入省份不代表未发布，见 coverage 表",
+            "河北本批官方文件仅物理科目组合；辽宁按历史/物理分表；海南按院校专业组且选科要求为官方代码",
+            "河北/辽宁/海南官方表格未公布最低位次，rank_status=blank（不是 0）",
+            "河北部分中外合作办学专业组官方未公布投档分，按 score_status=blank 存储，不推断分数",
+            "高考网 229 数据库分省分数（第三方、止于 2025）与高绩捐赠收入均未作为官方数据导入",
+        ]
     m = {
         "dataset": "gaokao-cn-admission-lines", "version": version,
         "schema_version": SCHEMA_VERSION, "generated_by": "scripts/gaokao_import.py",
@@ -444,15 +729,14 @@ def write_version(version, records, conflicts, sources, fetch_evidence, qmap):
             "投档线与省控线、特殊招生线分表区分（line_type 字段）",
             "同一 QID 的不同校区、专业组、招生类型、科类不合并",
         ],
-        "limitations": [
-            "本批仅含北京、上海、江苏(物理等科目类)、广东、黑龙江 2026 官方公开投档线；其余省份尚未导入",
-            "北京/上海/江苏/黑龙江官方文件未公布最低位次，rank_status=blank（不是 0）",
-            "上海部分专业组官方仅公布『580分及以上』，按抑制值存储，不推断具体分数",
-            "历史等科目类（江苏）与艺术体育类未纳入本批",
-            "高考网 229 数据库中的 school_province_score 为第三方来源且年份止于 2025，未作为官方数据导入",
-        ],
+        "limitations": limitations,
         "files": [],
     }
+    if any(r.get("major_code") for r in records):
+        m["field_dictionary"]["major_code"] = "专业代号（浙江/山东院校+专业投档省份；与学校共同定位记录）"
+        m["field_dictionary"]["major_name"] = "专业名称原文（含招生类型括注，如中外合作办学）"
+        m["field_dictionary"]["rank_status"] = "numeric|suppressed|blank|zero|not-applicable|conflict"
+        m["dedup_key_fields"].append("major_code")
     generated["manifest"] = json.dumps(m, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     q = {
         "record_count": len(records),
@@ -531,6 +815,24 @@ def main():
     for sid, subject in [("hlj-2026-undergrad-physics", "物理"), ("hlj-2026-undergrad-history", "历史")]:
         if sid in by_id:
             records += parse_hlj(by_id[sid], raw / (sid + ".xlsx"), qmap, subject)
+    if "zj-2026-undergrad-seg1-xls" in by_id:
+        records += parse_zj(by_id["zj-2026-undergrad-seg1-xls"],
+                            raw / "zj-2026-undergrad-seg1-xls.xls", qmap)
+    if "sd-2026-undergrad-regular-xls" in by_id:
+        records += parse_sd(by_id["sd-2026-undergrad-regular-xls"],
+                            raw / "sd-2026-undergrad-regular-xls.xls", qmap)
+    if "he-2026-undergrad-batch" in by_id:
+        records += parse_he(by_id["he-2026-undergrad-batch"],
+                            raw / "he-2026-undergrad-batch.xlsx", qmap)
+    if "ln-2026-undergrad-history" in by_id:
+        records += parse_ln(by_id["ln-2026-undergrad-history"],
+                            raw / "ln-2026-undergrad-history.xlsx", qmap, "历史")
+    if "ln-2026-undergrad-physics" in by_id:
+        records += parse_ln(by_id["ln-2026-undergrad-physics"],
+                            raw / "ln-2026-undergrad-physics.xlsx", qmap, "物理")
+    if "hi-2026-undergrad-batch" in by_id:
+        records += parse_hi(by_id["hi-2026-undergrad-batch"],
+                            raw / "hi-2026-undergrad-batch.xls", qmap)
     if "gd-2026-province-control-line" in by_id:
         records += parse_gd_control(by_id["gd-2026-province-control-line"],
                                     raw / "gd-2026-province-control-line.html")

@@ -1,0 +1,58 @@
+{
+  "version": "v1-2026-batch3",
+  "note": "第三批来源：河北（河北省教育考试院 xlsx）、辽宁（辽宁招生考试之窗 xlsx 历史/物理）、海南（海南省考试局 xls）。均为官方公开投档最低分文件；仅 GET，遵守 robots，不登录、不绕过访问控制。",
+  "sources": [
+    {
+      "source_id": "he-2026-undergrad-batch",
+      "province": "河北",
+      "publisher": "河北省教育考试院",
+      "document": "2026年河北省普通高校招生本科批平行志愿投档情况统计",
+      "url": "https://file.hebeea.edu.cn/upload/resources/file/2026/07/22/27220.xlsx",
+      "page_url": "https://www.hebeea.edu.cn/",
+      "page_date": "2026-07-22",
+      "statistics_year": 2026,
+      "release_year": 2026,
+      "expected_ext": ".xlsx",
+      "license_note": "河北省教育考试院官方 file 域名公开的本科批投档情况统计 xlsx。"
+    },
+    {
+      "source_id": "ln-2026-undergrad-history",
+      "province": "辽宁",
+      "publisher": "辽宁省教育招生考试院",
+      "document": "辽宁省2026年普通高等学校招生录取普通类本科批(历史学科类)投档最低分",
+      "url": "https://www.lnzsks.com/lnzkbfiles/2026/2026gklubkfsz0721w.xlsx",
+      "page_url": "https://www.lnzsks.com/",
+      "page_date": "2026-07-21",
+      "statistics_year": 2026,
+      "release_year": 2026,
+      "expected_ext": ".xlsx",
+      "license_note": "辽宁招生考试之窗官网公开的本科批投档最低分 xlsx（历史学科类）。"
+    },
+    {
+      "source_id": "ln-2026-undergrad-physics",
+      "province": "辽宁",
+      "publisher": "辽宁省教育招生考试院",
+      "document": "辽宁省2026年普通高等学校招生录取普通类本科批(物理学科类)投档最低分",
+      "url": "https://www.lnzsks.com/lnzkbfiles/2026/2026gklubkfsz0721l.xlsx",
+      "page_url": "https://www.lnzsks.com/",
+      "page_date": "2026-07-21",
+      "statistics_year": 2026,
+      "release_year": 2026,
+      "expected_ext": ".xlsx",
+      "license_note": "辽宁招生考试之窗官网公开的本科批投档最低分 xlsx（物理学科类）。"
+    },
+    {
+      "source_id": "hi-2026-undergrad-batch",
+      "province": "海南",
+      "publisher": "海南省考试局",
+      "document": "2026年海南省普通高校招生录取本科普通批(含少数民族班)平行志愿院校专业组投档最低分",
+      "url": "https://ea.hainan.gov.cn/ywdt/ptgkyjszsb/202607/P020260723552145578469.xls",
+      "page_url": "https://ea.hainan.gov.cn/",
+      "page_date": "2026-07-23",
+      "statistics_year": 2026,
+      "release_year": 2026,
+      "expected_ext": ".xls",
+      "license_note": "海南省考试局官网公开的本科普通批院校专业组投档最低分 xls。"
+    }
+  ]
+}
