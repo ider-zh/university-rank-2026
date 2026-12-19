@@ -104,7 +104,7 @@ with sync_playwright() as playwright:
     row = page.locator('#majors tbody').filter(has_text='493').filter(has_text='04')
     expect(row).to_have_count(1)
     row.locator('button').click()
-    expect(page.locator('.g-detail')).to_contain_text('关联专业组线　—')
+    expect(page.locator('.g-detail')).to_contain_text('未关联专业组线　—')
     align('#majors')
     capture(page, 'ambiguous')
     visit('/zh/gaokao/school/?province=11&school=100')

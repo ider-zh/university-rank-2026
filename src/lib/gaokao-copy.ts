@@ -33,6 +33,7 @@ const copy = {
   score:['最低分','Min. score','最低点'],
   rank:['最低位次','Min. rank','最低順位'],
   groupLine:['关联专业组线','Matched group','対応グループ'],
+  unmatched:['未关联专业组线','No group line linked','グループの最低点との対応なし'],
   previous:['上一页','Previous','前へ'],
   next:['下一页','Next','次へ'],
   page:['页码','Page','ページ'],

@@ -4,8 +4,14 @@ import { readFileSync } from 'node:fs';
 import { appendRow, splitProvince, validatePartition } from '../scripts/gaokao/build-lines.mjs';
 import { assertSameRows, increment, linkGroups, majorKey } from '../scripts/gaokao/groups.mjs';
 import { decodeRows, displayedNumber, displayText, groupName } from '../src/lib/gaokao.mjs';
+import { verify } from '../scripts/gaokao/verify-lines.mjs';
 
 const fixture = JSON.parse(readFileSync(new URL('fixtures/gaokao/lines.json', import.meta.url)));
+
+test('published 2026 shards preserve field gaps, group links and unique major source rows', async () => {
+  const index = JSON.parse(readFileSync(new URL('../public/data/gaokao-2026/index.json', import.meta.url)));
+  await verify(index);
+});
 
 function build(input = fixture) {
   const provinces = new Map();

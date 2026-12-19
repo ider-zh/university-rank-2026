@@ -199,7 +199,8 @@ function Results({ locale, query, change, school, province, data, major }: View 
             <tr className="g-mobile"><td colSpan={5}>{track} · {t.group} {group}</td></tr>
             {expanded && <tr className="g-detail"><td colSpan={5}>
               <p>{t.major} · {t.requirement}　{value(r.major_subject)}</p>
-              <p>{t.groupLine}　{linked ? <>{groupName(linked)} · {t.score} {number(linked,'score_min')} · {t.rank} {number(linked,'rank_min')}</> : hidden}</p>
+              <p>{linked ? <>{t.groupLine}　{groupName(linked)} · {t.score} {number(linked,'score_min')} · {t.rank} {number(linked,'rank_min')}</> :
+                <>{t.unmatched}　{hidden}</>}</p>
               <p><strong>{t.trend}</strong>　{t.pending}</p>
             </td></tr>}
           </tbody>;
