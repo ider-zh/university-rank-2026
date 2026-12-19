@@ -71,7 +71,10 @@ button, summary { cursor: pointer; }
 .alumni-card { text-align: center; font-size: 13px; }
 .alumni-card a { text-decoration: none; }
 .alumni-card a:hover { text-decoration: underline; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #gallery button, #gallery img { transition: none !important; }
+}
 
 dialog.gallery-dialog {
   border: 0;
