@@ -66,14 +66,14 @@ export default function Gaokao(props: Props) {
   const schoolOnly = schoolView && !!school && !query?.has('province');
   const [available, setAvailable] = useState<number[] | null | undefined>(undefined);
   useEffect(() => {
-    if (!schoolOnly || !pair) { setAvailable(undefined); return; }
+    if (!schoolView || !pair) { setAvailable(undefined); return; }
     let live = true;
     setAvailable(undefined);
     loadSchoolProvinces()
       .then(map => { if (live) setAvailable(map[school] || []); })
       .catch(() => { if (live) setAvailable(null); });
     return () => { live = false; };
-  }, [schoolOnly, school, pair?.school_id]);
+  }, [schoolView, school, pair?.school_id]);
   if (!query) return <section className="gaokao"><p role="status">{t.loading}</p><p className="g-note">{t.note}</p></section>;
   if (schoolOnly) return <section className="gaokao">
     {!pair ? <p className="g-message">{t.noSchool}</p> :
