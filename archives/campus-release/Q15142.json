@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q15142",
+  "schoolName": "University of Massachusetts Amherst",
+  "generatedAt": "2026-12-18T23:56:15.235Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "9996f6bd495c1b0450ac4179492837842c95a854923dfa977d14b34eb732855d",
+      "title": "Umass Amherst Skyline.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Umass_Amherst_Skyline.jpg",
+      "author": "The original uploader was Eraboin at English Wikipedia .",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q15142",
+      "id": 0,
+      "key": "Q15142/9996f6bd495c1b0450ac4179492837842c95a854923dfa977d14b34eb732855d.webp",
+      "sha256": "9996f6bd495c1b0450ac4179492837842c95a854923dfa977d14b34eb732855d",
+      "title": "Umass Amherst Skyline.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Umass_Amherst_Skyline.jpg",
+      "author": "The original uploader was Eraboin at English Wikipedia .",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "originalHash": "03f5588905fcc3c90dc1bbe5b95e986980905444abce2b99067cf7af6802617d",
+      "inputHash": "dbf109503173ee731c7d993c63ca4491fcc9bdd792fbe8143169d4b5d65cbfa6",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Umass_Amherst_Skyline.jpg/1280px-Umass_Amherst_Skyline.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "从南侧运动场望向马萨诸塞大学阿默斯特分校的校园建筑",
+        "en": "A view of the University of Massachusetts Amherst skyline from the South Athletic Fields",
+        "ja": "南側の運動場から望むマサチューセッツ大学アマースト校の校舎群"
+      },
+      "features": [
+        "skyline",
+        "panorama",
+        "day"
+      ],
+      "width": 1440,
+      "height": 488,
+      "bytes": 56098,
+      "score": {
+        "total": 79,
+        "topic": 28,
+        "technical": 22,
+        "composition": 14,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

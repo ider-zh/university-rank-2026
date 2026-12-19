@@ -10,7 +10,7 @@ test('strip File: namespace only at the start of titles', () => {
   assert.equal(cleanTitle('Profile: campus.jpg'), 'Profile: campus.jpg');
 });
 
-test('30 schools, 48 normalized titles, 0 File: prefixes and 32 preview-only entries', async () => {
+test('30 schools, 48 normalized titles, 0 File: prefixes and the original 32 unreviewed entries', async () => {
   const rows = JSON.parse(await readFile('reports/campus-122-pilot.json'));
   const pilot = JSON.parse(await readFile('scripts/campus/pilot.json'));
   const school = qid => rows.filter(row => row.qid === qid);

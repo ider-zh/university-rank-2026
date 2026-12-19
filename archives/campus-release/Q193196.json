@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q193196",
+  "schoolName": "University College London",
+  "generatedAt": "2026-12-18T23:59:53.112Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "e40e3ca7186be6419d9a7f932d4422548eb69725c28303db45e55d14f28f0768",
+      "title": "Wilkins Building 1, UCL, London - Diliff.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Wilkins_Building_1,_UCL,_London_-_Diliff.jpg",
+      "author": "Diliff",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q193196",
+      "id": 0,
+      "key": "Q193196/e40e3ca7186be6419d9a7f932d4422548eb69725c28303db45e55d14f28f0768.webp",
+      "sha256": "e40e3ca7186be6419d9a7f932d4422548eb69725c28303db45e55d14f28f0768",
+      "title": "Wilkins Building 1, UCL, London - Diliff.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Wilkins_Building_1,_UCL,_London_-_Diliff.jpg",
+      "author": "Diliff",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalHash": "d1666e1d5c5463fa7316e25c99e8afd24578120861e67b6a4fafd5680b178fcb",
+      "inputHash": "1bdde583e3fd022a36cd365e443799a12ca56e17488725438fd5dd3993ecf2fe",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Wilkins_Building_1%2C_UCL%2C_London_-_Diliff.jpg/1280px-Wilkins_Building_1%2C_UCL%2C_London_-_Diliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "伦敦大学学院威尔金斯楼的柱廊与台阶",
+        "en": "The portico and steps of the Wilkins Building at University College London",
+        "ja": "ユニヴァーシティ・カレッジ・ロンドンのウィルキンズ棟の列柱と階段"
+      },
+      "features": [
+        "hall",
+        "facade",
+        "day"
+      ],
+      "width": 1440,
+      "height": 949,
+      "bytes": 135552,
+      "score": {
+        "total": 84,
+        "topic": 28,
+        "technical": 25,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

@@ -24,6 +24,14 @@ export function simplifyDisplay(value) {
     throw new Error('Chinese normalization did not converge');
   }
   if (Array.isArray(value)) return value.map(simplifyDisplay);
+  // Gallery captions use [zh, en, ja]. Preserve Japanese kanji and verbatim credits.
+  if (value?.schemaVersion === 1 && Array.isArray(value.photos) &&
+      value.photos.every(p => p.url?.startsWith(`/media/${value.release}/campus/${value.id}/`) &&
+        Array.isArray(p.caption) && p.caption.length === 3)) {
+    return { ...value, photos: value.photos.map(photo => ({
+      ...photo, caption: [simplifyDisplay(photo.caption[0]), photo.caption[1], photo.caption[2]],
+    })) };
+  }
   if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key,child])=>{
     const normalized=simplifyDisplay(child);
     // A fact consisting solely of extraction debris is missing, not a fact.

@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q604470",
+  "schoolName": "Shandong University",
+  "generatedAt": "2026-12-18T23:50:43.633Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "89af746e11c34226e50577202fb3e3dd8cb7995b398d1a73e4969ff570ce6593",
+      "title": "Qianfoshan Campus of Shandong University 2010-03.JPG",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Qianfoshan_Campus_of_Shandong_University_2010-03.JPG",
+      "author": "猫猫的日记本",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q604470",
+      "id": 0,
+      "key": "Q604470/89af746e11c34226e50577202fb3e3dd8cb7995b398d1a73e4969ff570ce6593.webp",
+      "sha256": "89af746e11c34226e50577202fb3e3dd8cb7995b398d1a73e4969ff570ce6593",
+      "title": "Qianfoshan Campus of Shandong University 2010-03.JPG",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Qianfoshan_Campus_of_Shandong_University_2010-03.JPG",
+      "author": "猫猫的日记本",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalHash": "a0d736c8435fce785bcc1a072eb354bca3212e063240d455f66d5d6db2d40c57",
+      "inputHash": "5fb8c914089de578dfb74111685d805d04f67841f573af91a6c580567a888200",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Qianfoshan_Campus_of_Shandong_University_2010-03.JPG/1280px-Qianfoshan_Campus_of_Shandong_University_2010-03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "山东大学千佛山校区主楼和楼前广场",
+        "en": "The main building and forecourt on Shandong University’s Qianfoshan Campus",
+        "ja": "山東大学千仏山キャンパスの本館と正面の広場"
+      },
+      "features": [
+        "main-building",
+        "facade",
+        "day"
+      ],
+      "width": 1280,
+      "height": 960,
+      "bytes": 76434,
+      "score": {
+        "total": 85,
+        "topic": 30,
+        "technical": 24,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

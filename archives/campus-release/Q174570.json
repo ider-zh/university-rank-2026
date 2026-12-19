@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q174570",
+  "schoolName": "London School of Economics and Political Science",
+  "generatedAt": "2026-12-19T00:00:42.106Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "e250881a091b3b002abf77483e839bc14e141b4b29bd889d627faf7d3957fa50",
+      "title": "LSE Campus from Above.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:LSE_Campus_from_Above.jpg",
+      "author": "Umezo KAMATA",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q174570",
+      "id": 3,
+      "key": "Q174570/e250881a091b3b002abf77483e839bc14e141b4b29bd889d627faf7d3957fa50.webp",
+      "sha256": "e250881a091b3b002abf77483e839bc14e141b4b29bd889d627faf7d3957fa50",
+      "title": "LSE Campus from Above.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:LSE_Campus_from_Above.jpg",
+      "author": "Umezo KAMATA",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalHash": "594892a7eaec20a53ce4ac490dea885292b319f198dd28a899658cde77efb9de",
+      "inputHash": "d6236dc2255df1052c4921ec3b81d37560b0d331c9a7b78c068e3f19e268745b",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/LSE_Campus_from_Above.jpg/1280px-LSE_Campus_from_Above.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "俯瞰伦敦政治经济学院楼宇间的连廊与街道",
+        "en": "An elevated view of a footbridge and street between buildings at the London School of Economics and Political Science",
+        "ja": "ロンドン・スクール・オブ・エコノミクスの校舎を結ぶ渡り廊下と通りを見下ろす景色"
+      },
+      "features": [
+        "bridge",
+        "street",
+        "day"
+      ],
+      "width": 1080,
+      "height": 1440,
+      "bytes": 337656,
+      "score": {
+        "total": 69,
+        "topic": 18,
+        "technical": 22,
+        "composition": 14,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": true,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

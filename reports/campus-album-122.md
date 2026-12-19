@@ -1,4 +1,99 @@
-# 事项 122 · 院校相册本地验收
+# 事项 122 · 30 校相册正式构建验收
+
+2026-12-19，分支 `jack/unirank-campus-album`。本次负责人授权 30 校 48 张照片进入正式构建。所有图片均保留站内副本，共 16,692,008 字节。哈佛 16 张、斯坦福 3 张、MIT 2 张，其余 27 校各 1 张。本地构建与检查均未写入生产、上传图片、推送分支或改动排名数据。
+
+## 授权、上限与署名
+
+- [发布清单](../archives/campus-release/release-manifest.json) 的 `version=1`，批次授权字段为 `releaseBasis="owner-authorized"`、`releaseAuthorizedBy="负责人"`、`releaseAuthorizedAt="2026-12-19"`。指令只提供日期，按日记录。48 个 `items` 各含 `qid` 和完整 WebP `sha256`。同目录的 30 份 `<QID>.json` 保存原始 v1 元数据，`<QID>/<sha256>.webp` 是逐图校验的本地输入。新工作树无需依赖未跟踪的预览缓存或外部回执。
+- 16 条 reviewed=true 与 32 条 reviewed=false 保留原值，48 条 reviewer、reviewedAt 均为 null，affiliationVerified 缺失。授权不修改审核状态、校属核验、存储或发布回执。构建只向浏览器提供展示字段和必要署名。
+- 未发现每校截断到 16 的原代码。原正式导出只遍历哈佛注册项，哈佛源数据共 16 张。[release.mjs](../scripts/campus/release.mjs) 的 `selectReleased` 先核对授权组合、有效状态和署名，再按原顺序取前 `CAMPUS_MAX_PHOTOS` 张，默认 60。保留原评分、排序、低分和小图标记，包括 LSE 69 分、斯坦福 1280×320 全景。合成测试覆盖默认 60、自定义 17 和 70。
+- [Astro 配置](../astro.config.mjs) 在 build 和 dev 开始时执行[正式导出](../scripts/campus/export-site.mjs)。[接口校验](../scripts/campus/interface.mjs) 对清单以外的组合拒绝准入。撤销后旧文件移至 `archives/campus-retired/`，防止构建复制残留。相册专用简体校验只转换中文槽，保留英文、日文和原始署名，支持重复构建。
+- **缺作者、许可、许可链接或原作链接的条目清单为空。** 30 校逐图核对，CC BY-SA 36、CC BY 10、CC0 2，共 48 项。双语 `/image-credits/#<QID>` 各显示 48 项，保留作者、原作、原作链接、许可链接与本地副本。各语言相册统一链接至该校署名。后续缺许可信息的图会被单独排除并打印对象键。
+
+## 分发和浏览器验证
+
+[SchoolGallery](../src/components/SchoolGallery.tsx) 的哈佛缩略图及灯箱主地址为 `https://cdn.knogen.com:10444/buckets/unirank-campus/Q13371/<sha256>.webp`。两个视图共用失败记录，onError 触发后改用同哈希站内副本并移除该处理器。其余 29 校直接使用 `/media/catalog-20260913T072051Z/campus/<QID>/<sha256>.webp`。站内清单的 url 始终指向本地副本。[响应头](../public/_headers) 为中英文大学详情及查询入口增加指定 CDN 的 img-src，状态页原规则保持原样。
+
+### 本次测试结果
+
+- `npm.cmd run build` 在本分支的独立 LF 副本 `test-results/release-lf` 中成功。Windows 的 python3 由本机 Python 3 执行，避免 CRLF 改变既有清单数据的字节数。重复构建校验了含相册的 3,444 份显示 JSON。默认中英文各 6 个静态详情页及 1 个 SPA 入口，共生成 19 个 Astro 页面，含复制的状态页共 20 个 HTML。已将成品复制到工作树 `dist/`，5,165 文件复制成功。
+- `node --test tests/campus-*.test.mjs` 在本工作树 49/49 通过。扫描 5,165 个文件，30 校 48 张逐项核对顺序、标记、图注、哈希与许可，站内相册目录恰为 30 JSON 和 48 WebP。候选与授权差集为 0，清单外哈希 0 命中、预览角标 0 命中。旧校徽分类 `Small images` 用完整单词区分于角标 `Small image`。反例覆盖撤销 MIT 单图、整校撤销，以及把未授权图片哈希放进 HTML、文件名和改名后的原图字节。
+- LF 副本全量 Node 测试 114/114，使用 `node --import ../sharp.mjs --test --test-concurrency=3 tests/*.test.mjs`，预加载文件只关闭 Sharp 缓存。Python 测试 52/52。`npm.cmd run check` 检查 105 份文件，0 错误、0 警告，新闻模块 3 条提示。
+- [浏览器验收脚本](../scripts/campus/accept-release.py) 通过。运行 `python scripts/campus/accept-release.py`，以本机回环 HTTP 服务器按成品 `_headers` 设置大学页 CSP。Chromium 逐校实测 30 个中文查询入口、五校英文查询入口及有图的五校中英文静态页。斯坦福同时有静态页和 SPA。核对标题、清单响应、图片解码、三语切换、全部 48 张的图注及 alt、灯箱翻页循环、退出与焦点恢复、手机两列与触控、双语署名页。新加坡国立大学两种路由、两种语言及模拟空清单均无相册区块。
+- 哈佛 16 个真实 CDN GET 均为 200，逐一比对响应体 SHA-256 与 WebP 文件名一致，网格和灯箱加载成功。浏览器定向模拟 CDN 请求 `internetdisconnected`，站内保持在线，16 张全部回退并成功解码，三语灯箱逐图核对同哈希本地地址。另对第 2 张同时阻断 CDN 和本地副本，切换语言后仍仅各请求一次。其余 29 校未请求 CDN。全程未改系统 hosts，未进行线上部署。逐图取证由脚本写入 `test-results/release-sources.json`。
+
+### 五校截图
+
+[截图目录](screenshots/campus-release/) 记录中文 SPA 相册区块。桌面视口 1440×1100，手机模拟视口 390×844。手机截图保留完整两列相册，长图超出单屏高度。哈佛截图取自 CDN 断连场景。
+
+|学校|张数|桌面|手机|
+|---|---:|---|---|
+|哈佛|16|[桌面](screenshots/campus-release/harvard-desktop.png)|[手机](screenshots/campus-release/harvard-mobile.png)|
+|斯坦福|3|[桌面](screenshots/campus-release/stanford-desktop.png)|[手机](screenshots/campus-release/stanford-mobile.png)|
+|MIT|2|[桌面](screenshots/campus-release/mit-desktop.png)|[手机](screenshots/campus-release/mit-mobile.png)|
+|LSE|1|[桌面](screenshots/campus-release/lse-desktop.png)|[手机](screenshots/campus-release/lse-mobile.png)|
+|JHU|1|[桌面](screenshots/campus-release/jhu-desktop.png)|[手机](screenshots/campus-release/jhu-mobile.png)|
+
+### 逐图来源
+
+下表按清单顺序列出学校、图注与 WebP 哈希前 12 位。哈希链接指向对应站内副本的源文件，完整键见发布清单。正常来源按 Chromium 的 currentSrc 记录。仅哈佛使用 CDN，最后一列记录实际阻断 CDN 后的兜底结果。
+
+|学校|序号|图注|WebP|正常来源|站内副本为兜底|断开 CDN 后使用兜底|
+|---|---:|---|---|---|---|---|
+|Harvard University (Q13371)|1|安嫩伯格大厅的木拱架、吊灯与彩窗|[d81f7b345c6b](../archives/campus-release/Q13371/d81f7b345c6ba940e5735e08b39a8d7b1518735b51ca88a9546eee26e0e91e01.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|2|哈佛庭院秋日草坪上的彩色座椅|[6d5108918598](../archives/campus-release/Q13371/6d5108918598dff20257afd9db5db7fc4486e4a7dba12839b95d2b2ccdcd35c4.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|3|雪夜里亮灯的怀德纳图书馆柱廊|[0f42813d622a](../archives/campus-release/Q13371/0f42813d622ad628823bd0d27c8d917fbc67c27d05f8da05fb69b0f72c8530e5.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|4|查尔斯河两岸的绿树与水中倒影|[f81b8508a975](../archives/campus-release/Q13371/f81b8508a97541b2913a3f70414fbe6316bd720455df0d5e3be5047bbf242bcd.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|5|马修斯楼的红砖山墙与拱窗|[012b8b784724](../archives/campus-release/Q13371/012b8b7847244da403a70025d0f1398d81ef8b18c543fe4c3015567fbded1ff6.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|6|俯瞰校园红砖楼群与秋色中的树木|[45f4d158488e](../archives/campus-release/Q13371/45f4d158488ee16604c402ec526a47d97f00078398cfc0251a4c49ff4ee66234.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|7|怀德纳图书馆石阶上方的红色盾徽旗|[4db7e1fcc204](../archives/campus-release/Q13371/4db7e1fcc204a6d7ea3721f9699ea7779216471f31fb6ca1080b0ff2bcf2e780.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|8|雪地与蓝天之间的纪念教堂白色尖塔|[8a419b0309dc](../archives/campus-release/Q13371/8a419b0309dc8276eadd71b022fdcd0297c1740ffbee1d681e1868e632653ba4.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|9|哈佛庭院里穿过草坪的林荫小径|[3b9e12b004ac](../archives/campus-release/Q13371/3b9e12b004aca8285ecf0f3ac603468a56216dbd28de7c910ed522ea712ffabb.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|10|洛克阅览室的高窗、长桌和台灯|[251bff0e310c](../archives/campus-release/Q13371/251bff0e310ce1e45094697fac77c3d0dd8a30085b5cccf3d871fd06292e4b1e.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|11|自行车后轮、变速器和红色车架|[29f56e0aa44e](../archives/campus-release/Q13371/29f56e0aa44ea2696a81d1ff13c23115874027eaae5723897585534019ebc3ca.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|12|蓝天下纪念堂塔楼的尖拱与砖饰|[062c969dbd3d](../archives/campus-release/Q13371/062c969dbd3df95523a93d8e4a750fdd6b78f84106bad17aaf5b7168528874da.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|13|十月积雪覆盖的校园草地与树枝|[64101f4ac0b0](../archives/campus-release/Q13371/64101f4ac0b0d8b0f8495005ea415ef5d41e30265428db7212464fa2c1d71bbe.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|14|从树荫下的砖门望向科学中心|[ba0089592afc](../archives/campus-release/Q13371/ba0089592afcf132db771ddcd7a1511e3a703ec70912c39b4706c5097cfdded9.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|15|树荫下坐在草坪椅上阅读的人|[4999083043ee](../archives/campus-release/Q13371/4999083043ee3f29b4a63c9cc5fde827a92ac239df58da6ece5ca4d87df3e3b4.webp)|cdn|是|是，local|
+|Harvard University (Q13371)|16|暮色中树影后的哈佛体育场拱廊|[a66475647f01](../archives/campus-release/Q13371/a66475647f014189bfcbdbb59291f01a6b5104cac55ea8b152c138634a7847ae.webp)|cdn|是|是，local|
+|Massachusetts Institute of Technology (Q49108)|1|秋树与草坪后的麻省理工学院大穹顶和柱廊|[22dbabb9f75c](../archives/campus-release/Q49108/22dbabb9f75c3664b86195a812f280dff00d8b1b664649b3a5f7cfa5ca8a9fe9.webp)|local|否|否，直接 local|
+|Massachusetts Institute of Technology (Q49108)|2|白色柱廊前的草坪与渐红的树叶|[d638b148c346](../archives/campus-release/Q49108/d638b148c3462789fe38c2f7ed7a35f7007799cb77e24d6cfc5fbe8ba801c4d4.webp)|local|否|否，直接 local|
+|Stanford University (Q41506)|1|从椭圆草坪望向斯坦福大学主庭院的红瓦屋顶和拱廊|[c636556e9921](../archives/campus-release/Q41506/c636556e99213db732500afb8a5479e05fa9c85da7fd071243aa619364feabcc.webp)|local|否|否，直接 local|
+|Stanford University (Q41506)|2|胡佛塔的红色圆顶与街边树木|[873391caa4d7](../archives/campus-release/Q41506/873391caa4d770d97ca30e227af535782055e78093afaf1d8a91853c7a8b9fcb.webp)|local|否|否，直接 local|
+|Stanford University (Q41506)|3|棕榈树之间的弗朗西斯·阿里亚加校友中心入口|[62744b12bb38](../archives/campus-release/Q41506/62744b12bb38296e0c18c2793173129c364956b88d5ac89250ddce55b473b1e2.webp)|local|否|否，直接 local|
+|University of California, San Francisco (Q1061104)|1|加州大学旧金山分校再生医学大楼旁的步道与树木|[8141f0bda121](../archives/campus-release/Q1061104/8141f0bda121beb45a0bc822c98f28d4788fbbcdf5a5a444eacdd7d5874c5724.webp)|local|否|否，直接 local|
+|University of Science and Technology of China (Q1074103)|1|中国科学技术大学东校区原北门与门内的林荫道|[db78714754b7](../archives/campus-release/Q1074103/db78714754b7a914ae432b3e6b38b5b4cbbfd563e107633d968599d12c8ab67d.webp)|local|否|否，直接 local|
+|Jilin University (Q1432030)|1|吉林大学校园内树荫下的唐敖庆星纪念碑|[a464aebfb518](../archives/campus-release/Q1432030/a464aebfb5183fe5c66a2d50985d0ae6a73072ee1d059f59e1ed885fb6b60361.webp)|local|否|否，直接 local|
+|University of Massachusetts Amherst (Q15142)|1|从南侧运动场望向马萨诸塞大学阿默斯特分校的校园建筑|[9996f6bd495c](../archives/campus-release/Q15142/9996f6bd495c1b0450ac4179492837842c95a854923dfa977d14b34eb732855d.webp)|local|否|否，直接 local|
+|University of Edinburgh (Q160302)|1|爱丁堡大学老学院中庭的草坪和穹顶|[f3bf402e969e](../archives/campus-release/Q160302/f3bf402e969e1818563d058ac8546c20c55691425272dd5fe41d2a437de8b5e9.webp)|local|否|否，直接 local|
+|California Institute of Technology (Q161562)|1|加州理工学院入口两侧的浅色楼宇和草坪|[2f016fd97c31](../archives/campus-release/Q161562/2f016fd97c316633a9fd03ca109822c042415e1edf98bef60a0e78d11992ba06.webp)|local|否|否，直接 local|
+|University of California, Berkeley (Q168756)|1|加州大学伯克利分校纪念草坪与萨瑟塔|[2d468c34a5b2](../archives/campus-release/Q168756/2d468c34a5b2e6e92553b00511acb54000bd00cfa03f9cdeeda3492f7112c10d.webp)|local|否|否，直接 local|
+|Peking University (Q16952)|1|北京大学校门前的石狮与彩绘屋檐|[1cb470496a65](../archives/campus-release/Q16952/1cb470496a65c29b6f266baef108d23c69403693d84b33010b6d39bb1ccbcdf7.webp)|local|否|否，直接 local|
+|Tsinghua University (Q16955)|1|蓝天下清华大学二校门的拱券与立柱|[e8821fc3a2b8](../archives/campus-release/Q16955/e8821fc3a2b8f957eeadfd25fd68d6546d1a4963b4ce9924073b8060fe9a7870.webp)|local|否|否，直接 local|
+|University of London (Q170027)|1|伦敦大学议政厅大楼逐层收窄的塔身|[2bde180d3862](../archives/campus-release/Q170027/2bde180d3862d53395f12bc4eec44ba023e77b9a8b53db6bc7eb0fea42e21a29.webp)|local|否|否，直接 local|
+|London School of Economics and Political Science (Q174570)|1|俯瞰伦敦政治经济学院楼宇间的连廊与街道|[e250881a091b](../archives/campus-release/Q174570/e250881a091b3b002abf77483e839bc14e141b4b29bd889d627faf7d3957fa50.webp)|local|否|否，直接 local|
+|University of California, Los Angeles (Q174710)|1|加州大学洛杉矶分校罗伊斯大厅的双塔与拱廊|[56bc4b7e4268](../archives/campus-release/Q174710/56bc4b7e42689fe2574e699e9cdbc096d0b7afddeb84cfe875883376cdec39f9.webp)|local|否|否，直接 local|
+|Sun Yat-sen University (Q178972)|1|中山大学珠海校区的水岸步道和远处的山丘|[edd23b222d2d](../archives/campus-release/Q178972/edd23b222d2d81542b7a4223bc55ef78002e94ee1a02207d67029a70c9167316.webp)|local|否|否，直接 local|
+|Imperial College London (Q189022)|1|伦敦帝国理工学院展览路正门的玻璃幕墙|[c087d760e17e](../archives/campus-release/Q189022/c087d760e17e595d9f39c30612e2338e46e124429bee0828951b5ecc0b8d778d.webp)|local|否|否，直接 local|
+|Carnegie Mellon University (Q190080)|1|卡内基梅隆大学的斯科特楼与带有塔楼的哈默施拉格楼|[53fc9a37607c](../archives/campus-release/Q190080/53fc9a37607c9b0518c6158926389bfa7ab09d9306ee8d15605aea47f1e1a348.webp)|local|否|否，直接 local|
+|University College London (Q193196)|1|伦敦大学学院威尔金斯楼的柱廊与台阶|[e40e3ca7186b](../archives/campus-release/Q193196/e40e3ca7186be6419d9a7f932d4422548eb69725c28303db45e55d14f28f0768.webp)|local|否|否，直接 local|
+|Johns Hopkins University (Q193727)|1|约翰斯·霍普金斯大学校友纪念一号宿舍楼的红砖立面和草坪|[ee34717689ad](../archives/campus-release/Q193727/ee34717689adf05a10e32ea08ebba47aa97e856ff0beb9f47a28e52fcf706a0c.webp)|local|否|否，直接 local|
+|University of Oxford (Q34433)|1|牛津大学拉德克利夫图书馆的石砌拱门与圆柱|[bdb07602ffd4](../archives/campus-release/Q34433/bdb07602ffd4cebc2eb6a37c78099a4519eaa0c9f337227b93a96f75aeba7f1c.webp)|local|否|否，直接 local|
+|University of Cambridge (Q35794)|1|剑桥大学圣约翰学院第二庭院通往第三庭院的门楼|[f1e7acf128c6](../archives/campus-release/Q35794/f1e7acf128c624857afad30f1a6d339064e024f511200ffe21ff464193ad32fd.webp)|local|否|否，直接 local|
+|University of Illinois Urbana–Champaign (Q457281)|1|从主草坪望向秋树掩映的伊利诺伊大学厄巴纳－香槟分校学生中心|[9803fc65a0b8](../archives/campus-release/Q457281/9803fc65a0b8cd9b7e751f466f8f50748cf1516d89cc7154e96bc506d8ed2693.webp)|local|否|否，直接 local|
+|University of Texas at Austin (Q49213)|1|暮色中亮灯的得克萨斯大学奥斯汀分校主楼塔|[a730b48a3701](../archives/campus-release/Q49213/a730b48a3701ebe7bf322aa87aedd8aa8ced63a2f171dd6ab0396d60b90f16b1.webp)|local|否|否，直接 local|
+|Fudan University (Q495015)|1|复旦大学校门前的街道与门后的雕像|[75bd89f8c1a8](../archives/campus-release/Q495015/75bd89f8c1a85b2aeb1e7bb1fbdbbdd50bddd90d2b8f25a0fef2cdc9aec597a3.webp)|local|否|否，直接 local|
+|Shandong University (Q604470)|1|山东大学千佛山校区主楼和楼前广场|[89af746e11c3](../archives/campus-release/Q604470/89af746e11c34226e50577202fb3e3dd8cb7995b398d1a73e4969ff570ce6593.webp)|local|否|否，直接 local|
+|University of California, San Diego (Q622664)|1|加州大学圣迭戈分校普赖斯中心广场的台阶与蓝色遮阳伞|[54fc5e5cf585](../archives/campus-release/Q622664/54fc5e5cf58591c2d7ba3cafe46c0697b5b3e9f64bfd2cb72467f6dd8bdfb55d.webp)|local|否|否，直接 local|
+|Pennsylvania State University (Q739627)|1|宾夕法尼亚州立大学老主楼前的草坪和树木|[ba485a972cd2](../archives/campus-release/Q739627/ba485a972cd2b4cac73edc8ca476b11d41614aca8b2552b686af691f9e7c0e24.webp)|local|否|否，直接 local|
+|Georgia Tech (Q864855)|1|佐治亚理工学院大西洋路的红砖步道与绿树|[224f48796e7a](../archives/campus-release/Q864855/224f48796e7a4fee0f501510b07143d76476c83309f8c60046d12fa82b3858ab.webp)|local|否|否，直接 local|
+|University of Illinois at Chicago (Q955764)|1|伊利诺伊大学芝加哥分校的高层建筑与树木|[fa88f4e228e3](../archives/campus-release/Q955764/fa88f4e228e3e416f064880b30f451fe436cb21b398e10bb7c3e1b6209a9676b.webp)|local|否|否，直接 local|
+
+---
+
+## 历史记录 · 本次负责人授权前的隔离验收
+
+以下保留前一阶段的本机 QA、回执、旧门禁和构建记录。本次准入与实测结果以上文为准。
 
 2026-12-19，北京时间。分支 `jack/unirank-campus-album`，从 `04127c5` 独立工作树开始。仅本地开发与演练。未推送、未上线、未上传对象、未修改新闻或排名数据，未写生产状态或任何外部回执。
 

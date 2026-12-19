@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q178972",
+  "schoolName": "Sun Yat-sen University",
+  "generatedAt": "2026-12-18T23:49:47.459Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "edd23b222d2d81542b7a4223bc55ef78002e94ee1a02207d67029a70c9167316",
+      "title": "Zhongda ZH3.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Zhongda_ZH3.jpg",
+      "author": "created by Daniel Berthold",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q178972",
+      "id": 0,
+      "key": "Q178972/edd23b222d2d81542b7a4223bc55ef78002e94ee1a02207d67029a70c9167316.webp",
+      "sha256": "edd23b222d2d81542b7a4223bc55ef78002e94ee1a02207d67029a70c9167316",
+      "title": "Zhongda ZH3.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Zhongda_ZH3.jpg",
+      "author": "created by Daniel Berthold",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalHash": "e23aecb6ccd27ab4a1ed88b26dc12f5301f5671ecf64e5434afc6f72c0bfb2bb",
+      "inputHash": "e0323727599b43bdbc59660f6e4ea8601b81f404fe264b590922d1de8581c2b2",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Zhongda_ZH3.jpg/1280px-Zhongda_ZH3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "中山大学珠海校区的水岸步道和远处的山丘",
+        "en": "A waterside path and distant hills on Sun Yat-sen University’s Zhuhai Campus",
+        "ja": "中山大学珠海キャンパスの水辺の遊歩道と遠くの丘"
+      },
+      "features": [
+        "pond",
+        "panorama",
+        "day"
+      ],
+      "width": 1280,
+      "height": 960,
+      "bytes": 122472,
+      "score": {
+        "total": 83,
+        "topic": 30,
+        "technical": 22,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

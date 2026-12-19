@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q49213",
+  "schoolName": "University of Texas at Austin",
+  "generatedAt": "2026-12-18T23:53:51.367Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "a730b48a3701ebe7bf322aa87aedd8aa8ced63a2f171dd6ab0396d60b90f16b1",
+      "title": "University of Texas Main Building Tower 3.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:University_of_Texas_Main_Building_Tower_3.jpg",
+      "author": "Kurt Kaiser",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q49213",
+      "id": 0,
+      "key": "Q49213/a730b48a3701ebe7bf322aa87aedd8aa8ced63a2f171dd6ab0396d60b90f16b1.webp",
+      "sha256": "a730b48a3701ebe7bf322aa87aedd8aa8ced63a2f171dd6ab0396d60b90f16b1",
+      "title": "University of Texas Main Building Tower 3.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:University_of_Texas_Main_Building_Tower_3.jpg",
+      "author": "Kurt Kaiser",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "originalHash": "4adc68e5dcc8afdaee4ff1221323126ba3e75e378e8e0ac634b2d65be5bd24b1",
+      "inputHash": "ae045917920dbeb16116553c35bf0c928188e16e2685d345f02df43e082eb98e",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/University_of_Texas_Main_Building_Tower_3.jpg/1280px-University_of_Texas_Main_Building_Tower_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "暮色中亮灯的得克萨斯大学奥斯汀分校主楼塔",
+        "en": "The illuminated Main Building tower at the University of Texas at Austin at dusk",
+        "ja": "夕暮れに照らし出されたテキサス大学オースティン校の本館の塔"
+      },
+      "features": [
+        "tower",
+        "facade",
+        "dusk"
+      ],
+      "width": 720,
+      "height": 960,
+      "bytes": 34526,
+      "score": {
+        "total": 77,
+        "topic": 28,
+        "technical": 20,
+        "composition": 14,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": true
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

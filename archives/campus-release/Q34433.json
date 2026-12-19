@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q34433",
+  "schoolName": "University of Oxford",
+  "generatedAt": "2026-12-18T23:56:15.235Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "bdb07602ffd4cebc2eb6a37c78099a4519eaa0c9f337227b93a96f75aeba7f1c",
+      "title": "1099146 I RADCLIFFE CAMERA Oxford 20250617 0001.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:1099146_I_RADCLIFFE_CAMERA_Oxford_20250617_0001.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q34433",
+      "id": 0,
+      "key": "Q34433/bdb07602ffd4cebc2eb6a37c78099a4519eaa0c9f337227b93a96f75aeba7f1c.webp",
+      "sha256": "bdb07602ffd4cebc2eb6a37c78099a4519eaa0c9f337227b93a96f75aeba7f1c",
+      "title": "1099146 I RADCLIFFE CAMERA Oxford 20250617 0001.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:1099146_I_RADCLIFFE_CAMERA_Oxford_20250617_0001.jpg",
+      "author": "Tilman2007",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalHash": "4d792b2e9f508b2b11abf4e671cde0df1f328e7a4bcee70a9d3d3cbd5539d848",
+      "inputHash": "abcedb40a35239cd1424ea4a88703c3b22f828fe553b5f0cb0da3cd06bd6368a",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/1099146_I_RADCLIFFE_CAMERA_Oxford_20250617_0001.jpg/1280px-1099146_I_RADCLIFFE_CAMERA_Oxford_20250617_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "牛津大学拉德克利夫图书馆的石砌拱门与圆柱",
+        "en": "Stone arches and columns of the Radcliffe Camera at the University of Oxford",
+        "ja": "オックスフォード大学ラドクリフ・カメラの石造りのアーチと円柱"
+      },
+      "features": [
+        "library",
+        "detail",
+        "day"
+      ],
+      "width": 1280,
+      "height": 853,
+      "bytes": 426002,
+      "score": {
+        "total": 83,
+        "topic": 28,
+        "technical": 25,
+        "composition": 15,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q41506",
+  "schoolName": "Stanford University",
+  "generatedAt": "2026-12-18T23:48:24.998Z",
+  "count": 3,
+  "credits": [
+    {
+      "sha256": "c636556e99213db732500afb8a5479e05fa9c85da7fd071243aa619364feabcc",
+      "title": "Stanford Oval May 2011 panorama.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Stanford_Oval_May_2011_panorama.jpg",
+      "author": "King of Hearts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    {
+      "sha256": "873391caa4d770d97ca30e227af535782055e78093afaf1d8a91853c7a8b9fcb",
+      "title": "Hoover Tower - panoramio (1).jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Hoover_Tower_-_panoramio_(1).jpg",
+      "author": "Thomson M",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    {
+      "sha256": "62744b12bb38296e0c18c2793173129c364956b88d5ac89250ddce55b473b1e2",
+      "title": "Frances C. Arrillaga Alumni Center.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Frances_C._Arrillaga_Alumni_Center.jpg",
+      "author": "BrokenSegue",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q41506",
+      "id": 0,
+      "key": "Q41506/c636556e99213db732500afb8a5479e05fa9c85da7fd071243aa619364feabcc.webp",
+      "sha256": "c636556e99213db732500afb8a5479e05fa9c85da7fd071243aa619364feabcc",
+      "title": "Stanford Oval May 2011 panorama.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Stanford_Oval_May_2011_panorama.jpg",
+      "author": "King of Hearts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalHash": "f0002fe50ee32a3157d4b67db099a36e58a8b3397daaa1e39c2efe8c4e65ec40",
+      "inputHash": "da9598f81241eb8f6097ca43a4ff64344054a44b3265faa241eb89fc5819c536",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Stanford_Oval_May_2011_panorama.jpg/1280px-Stanford_Oval_May_2011_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "从椭圆草坪望向斯坦福大学主庭院的红瓦屋顶和拱廊",
+        "en": "Red roofs and arches of Stanford’s Main Quad seen from the Oval",
+        "ja": "オーバルの芝生から望むスタンフォード大学のメイン・クアッドの赤い屋根とアーチ"
+      },
+      "features": [
+        "oval",
+        "panorama",
+        "day"
+      ],
+      "width": 1280,
+      "height": 320,
+      "bytes": 111208,
+      "score": {
+        "total": 87,
+        "topic": 32,
+        "technical": 25,
+        "composition": 16,
+        "diversity": 14
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": true
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    },
+    {
+      "qid": "Q41506",
+      "id": 10,
+      "key": "Q41506/873391caa4d770d97ca30e227af535782055e78093afaf1d8a91853c7a8b9fcb.webp",
+      "sha256": "873391caa4d770d97ca30e227af535782055e78093afaf1d8a91853c7a8b9fcb",
+      "title": "Hoover Tower - panoramio (1).jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Hoover_Tower_-_panoramio_(1).jpg",
+      "author": "Thomson M",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "originalHash": "6afa957fd6fe61a713475cb625fbe4fa91fda51f979455300ac271ff34f2830c",
+      "inputHash": "ae31b51ce7d66c7795110133d87d7cb8cd6362304f6ddfd97fce732b4acdbf00",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Hoover_Tower_-_panoramio_%281%29.jpg/1280px-Hoover_Tower_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "胡佛塔的红色圆顶与街边树木",
+        "en": "Hoover Tower’s red dome above the trees along the street",
+        "ja": "街路樹の上に見えるフーバータワーの赤いドーム"
+      },
+      "features": [
+        "tower",
+        "street",
+        "day"
+      ],
+      "width": 1280,
+      "height": 853,
+      "bytes": 308772,
+      "score": {
+        "total": 82,
+        "topic": 28,
+        "technical": 25,
+        "composition": 15,
+        "diversity": 14
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    },
+    {
+      "qid": "Q41506",
+      "id": 9,
+      "key": "Q41506/62744b12bb38296e0c18c2793173129c364956b88d5ac89250ddce55b473b1e2.webp",
+      "sha256": "62744b12bb38296e0c18c2793173129c364956b88d5ac89250ddce55b473b1e2",
+      "title": "Frances C. Arrillaga Alumni Center.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Frances_C._Arrillaga_Alumni_Center.jpg",
+      "author": "BrokenSegue",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalHash": "c23b14cae9d064c4e5118b911513924014d3c49c4fa593a2292b79cbec0a5f43",
+      "inputHash": "cc414ff24f3b7610f50dc7bb5174de13756c9254c23fdb2207cbfb7e354efccf",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Frances_C._Arrillaga_Alumni_Center.jpg/1280px-Frances_C._Arrillaga_Alumni_Center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "棕榈树之间的弗朗西斯·阿里亚加校友中心入口",
+        "en": "Palm trees flank the entrance to the Frances C. Arrillaga Alumni Center",
+        "ja": "ヤシの木が並ぶフランシス・C・アリアガ同窓会館の入口"
+      },
+      "features": [
+        "alumni",
+        "facade",
+        "day"
+      ],
+      "width": 1280,
+      "height": 625,
+      "bytes": 199546,
+      "score": {
+        "total": 86,
+        "topic": 32,
+        "technical": 25,
+        "composition": 15,
+        "diversity": 14
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

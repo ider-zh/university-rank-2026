@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q170027",
+  "schoolName": "University of London",
+  "generatedAt": "2026-12-18T23:59:53.112Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "2bde180d3862d53395f12bc4eec44ba023e77b9a8b53db6bc7eb0fea42e21a29",
+      "title": "Exterior of Senate House IMG 1209.JPG",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Exterior_of_Senate_House_IMG_1209.JPG",
+      "author": "Deror_avi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q170027",
+      "id": 0,
+      "key": "Q170027/2bde180d3862d53395f12bc4eec44ba023e77b9a8b53db6bc7eb0fea42e21a29.webp",
+      "sha256": "2bde180d3862d53395f12bc4eec44ba023e77b9a8b53db6bc7eb0fea42e21a29",
+      "title": "Exterior of Senate House IMG 1209.JPG",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Exterior_of_Senate_House_IMG_1209.JPG",
+      "author": "Deror_avi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalHash": "7cd9132cacc5775263c6d9bceba80b8df62408ddb54f10c43a85745ad604a611",
+      "inputHash": "f165d5dc4eea457784ddc5deff27451e40d03ffd7fc19a9cbd98977787f7f3ac",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Exterior_of_Senate_House_IMG_1209.JPG/1280px-Exterior_of_Senate_House_IMG_1209.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "伦敦大学议政厅大楼逐层收窄的塔身",
+        "en": "The stepped tower of Senate House at the University of London",
+        "ja": "ロンドン大学のセネート・ハウスにそびえる階段状の塔"
+      },
+      "features": [
+        "tower",
+        "facade",
+        "day"
+      ],
+      "width": 960,
+      "height": 1440,
+      "bytes": 199122,
+      "score": {
+        "total": 76,
+        "topic": 24,
+        "technical": 22,
+        "composition": 15,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q189022",
+  "schoolName": "Imperial College London",
+  "generatedAt": "2026-12-18T23:59:53.112Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "c087d760e17e595d9f39c30612e2338e46e124429bee0828951b5ecc0b8d778d",
+      "title": "Imperial College London down Exhibition Road.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Imperial_College_London_down_Exhibition_Road.jpg",
+      "author": "Shadowssettle",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q189022",
+      "id": 0,
+      "key": "Q189022/c087d760e17e595d9f39c30612e2338e46e124429bee0828951b5ecc0b8d778d.webp",
+      "sha256": "c087d760e17e595d9f39c30612e2338e46e124429bee0828951b5ecc0b8d778d",
+      "title": "Imperial College London down Exhibition Road.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Imperial_College_London_down_Exhibition_Road.jpg",
+      "author": "Shadowssettle",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalHash": "32cf82fc5406cb6913ada6ea242b67605a90b7e7cabee5d3dee20909222314a1",
+      "inputHash": "9ed2cfb29707c74730c07ea73d32c938a0d6201ca31d062610fac58c9e430364",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Imperial_College_London_down_Exhibition_Road.jpg/1280px-Imperial_College_London_down_Exhibition_Road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "伦敦帝国理工学院展览路正门的玻璃幕墙",
+        "en": "The glass facade at Imperial College London’s main entrance on Exhibition Road",
+        "ja": "エキシビション・ロードに面したインペリアル・カレッジ・ロンドン正門のガラス張りの外壁"
+      },
+      "features": [
+        "entrance",
+        "facade",
+        "day"
+      ],
+      "width": 1312,
+      "height": 960,
+      "bytes": 180508,
+      "score": {
+        "total": 78,
+        "topic": 24,
+        "technical": 24,
+        "composition": 15,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

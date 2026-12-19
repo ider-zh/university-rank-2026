@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q1061104",
+  "schoolName": "University of California, San Francisco",
+  "generatedAt": "2026-12-18T23:53:51.367Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "8141f0bda121beb45a0bc822c98f28d4788fbbcdf5a5a444eacdd7d5874c5724",
+      "title": "UCSF Institute for Regeneration Medicine.png",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:UCSF_Institute_for_Regeneration_Medicine.png",
+      "author": "Bruce Damonte and Rafael Viñoly Architects",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q1061104",
+      "id": 0,
+      "key": "Q1061104/8141f0bda121beb45a0bc822c98f28d4788fbbcdf5a5a444eacdd7d5874c5724.webp",
+      "sha256": "8141f0bda121beb45a0bc822c98f28d4788fbbcdf5a5a444eacdd7d5874c5724",
+      "title": "UCSF Institute for Regeneration Medicine.png",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:UCSF_Institute_for_Regeneration_Medicine.png",
+      "author": "Bruce Damonte and Rafael Viñoly Architects",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "originalHash": "787b7f59d62ceccc722830b54666cd2e73895b6fe7b51af818aeb506c21e1b16",
+      "inputHash": "14e21d27e587597b7bbd3aeb29eeedf9e37145ba5254d3746452c26890440361",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/UCSF_Institute_for_Regeneration_Medicine.png/1280px-UCSF_Institute_for_Regeneration_Medicine.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "加州大学旧金山分校再生医学大楼旁的步道与树木",
+        "en": "A walkway and trees beside the regeneration medicine building at UC San Francisco",
+        "ja": "カリフォルニア大学サンフランシスコ校の再生医療研究棟に沿う歩道と木々"
+      },
+      "features": [
+        "laboratory",
+        "path",
+        "day"
+      ],
+      "width": 1280,
+      "height": 960,
+      "bytes": 146772,
+      "score": {
+        "total": 87,
+        "topic": 30,
+        "technical": 25,
+        "composition": 17,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

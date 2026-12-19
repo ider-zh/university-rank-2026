@@ -1,0 +1,125 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q49108",
+  "schoolName": "Massachusetts Institute of Technology",
+  "generatedAt": "2026-12-18T23:48:24.998Z",
+  "count": 2,
+  "credits": [
+    {
+      "sha256": "22dbabb9f75c3664b86195a812f280dff00d8b1b664649b3a5f7cfa5ca8a9fe9",
+      "title": "MIT Main Apr09.JPG",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:MIT_Main_Apr09.JPG",
+      "author": "User:Calvinkrishy~commonswiki",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "sha256": "d638b148c3462789fe38c2f7ed7a35f7007799cb77e24d6cfc5fbe8ba801c4d4",
+      "title": "060718redtree (193104581).jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:060718redtree_(193104581).jpg",
+      "author": "Dan4th Nicholas from USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q49108",
+      "id": 0,
+      "key": "Q49108/22dbabb9f75c3664b86195a812f280dff00d8b1b664649b3a5f7cfa5ca8a9fe9.webp",
+      "sha256": "22dbabb9f75c3664b86195a812f280dff00d8b1b664649b3a5f7cfa5ca8a9fe9",
+      "title": "MIT Main Apr09.JPG",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:MIT_Main_Apr09.JPG",
+      "author": "User:Calvinkrishy~commonswiki",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalHash": "7688b40010b7e1d360701248c01526e28651bee9a86afaab6fc4980ec4199d8e",
+      "inputHash": "36ef4ca2ce2e9b1341956d014f14055dbb92fd82926e32773e0c4747b33e6c7b",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/MIT_Main_Apr09.JPG/1280px-MIT_Main_Apr09.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "秋树与草坪后的麻省理工学院大穹顶和柱廊",
+        "en": "MIT’s Great Dome and colonnade beyond the lawn and autumn trees",
+        "ja": "芝生と紅葉の奥に見えるマサチューセッツ工科大学の大ドームと列柱"
+      },
+      "features": [
+        "dome",
+        "facade",
+        "autumn"
+      ],
+      "width": 1280,
+      "height": 960,
+      "bytes": 316998,
+      "score": {
+        "total": 85,
+        "topic": 31,
+        "technical": 23,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    },
+    {
+      "qid": "Q49108",
+      "id": 4,
+      "key": "Q49108/d638b148c3462789fe38c2f7ed7a35f7007799cb77e24d6cfc5fbe8ba801c4d4.webp",
+      "sha256": "d638b148c3462789fe38c2f7ed7a35f7007799cb77e24d6cfc5fbe8ba801c4d4",
+      "title": "060718redtree (193104581).jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:060718redtree_(193104581).jpg",
+      "author": "Dan4th Nicholas from USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "originalHash": "400d5592e2b8c4b3d92e7e9df2f33f69351b22ed87bc04792dca75b5fa596672",
+      "inputHash": "df82fa8cff27ee580e561d585eef536249a92c56fa00e357ad77fb1a51fafbdb",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/060718redtree_%28193104581%29.jpg/1280px-060718redtree_%28193104581%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "白色柱廊前的草坪与渐红的树叶",
+        "en": "A lawn and leaves turning red in front of a white colonnade",
+        "ja": "白い列柱の前に広がる芝生と赤く色づき始めた木の葉"
+      },
+      "features": [
+        "lawn",
+        "tree",
+        "day"
+      ],
+      "width": 1080,
+      "height": 1440,
+      "bytes": 721782,
+      "score": {
+        "total": 79,
+        "topic": 26,
+        "technical": 23,
+        "composition": 15,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

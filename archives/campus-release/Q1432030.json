@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q1432030",
+  "schoolName": "Jilin University",
+  "generatedAt": "2026-12-18T23:50:43.633Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "a464aebfb5183fe5c66a2d50985d0ae6a73072ee1d059f59e1ed885fb6b60361",
+      "title": "唐敖慶星紀念碑.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:%E5%94%90%E6%95%96%E6%85%B6%E6%98%9F%E7%B4%80%E5%BF%B5%E7%A2%91.jpg",
+      "author": "子燮",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q1432030",
+      "id": 0,
+      "key": "Q1432030/a464aebfb5183fe5c66a2d50985d0ae6a73072ee1d059f59e1ed885fb6b60361.webp",
+      "sha256": "a464aebfb5183fe5c66a2d50985d0ae6a73072ee1d059f59e1ed885fb6b60361",
+      "title": "唐敖慶星紀念碑.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:%E5%94%90%E6%95%96%E6%85%B6%E6%98%9F%E7%B4%80%E5%BF%B5%E7%A2%91.jpg",
+      "author": "子燮",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalHash": "e10a7c931b7900ea7bdb514e016f2ba6eaf0bb875ac5e183a33a0a5b275dd4b8",
+      "inputHash": "b8287c36587f938a2aa01b002a363fcc1459689a0c1720fc4739ee18ab45770c",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/%E5%94%90%E6%95%96%E6%85%B6%E6%98%9F%E7%B4%80%E5%BF%B5%E7%A2%91.jpg/1280px-%E5%94%90%E6%95%96%E6%85%B6%E6%98%9F%E7%B4%80%E5%BF%B5%E7%A2%91.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "吉林大学校园内树荫下的唐敖庆星纪念碑",
+        "en": "The Tang Aoqing Star monument in the shade of trees at Jilin University",
+        "ja": "吉林大学の木陰に立つ唐敖慶星記念碑"
+      },
+      "features": [
+        "monument",
+        "detail",
+        "day"
+      ],
+      "width": 811,
+      "height": 1440,
+      "bytes": 586534,
+      "score": {
+        "total": 85,
+        "topic": 30,
+        "technical": 24,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q495015",
+  "schoolName": "Fudan University",
+  "generatedAt": "2026-12-18T23:49:47.459Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "75bd89f8c1a85b2aeb1e7bb1fbdbbdd50bddd90d2b8f25a0fef2cdc9aec597a3",
+      "title": "Fudan university.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Fudan_university.jpg",
+      "author": "Andrew Lih",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q495015",
+      "id": 0,
+      "key": "Q495015/75bd89f8c1a85b2aeb1e7bb1fbdbbdd50bddd90d2b8f25a0fef2cdc9aec597a3.webp",
+      "sha256": "75bd89f8c1a85b2aeb1e7bb1fbdbbdd50bddd90d2b8f25a0fef2cdc9aec597a3",
+      "title": "Fudan university.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Fudan_university.jpg",
+      "author": "Andrew Lih",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalHash": "5a4f80d8c3daac46ff63da0699427149d3451171fc53161e2fc97068d422a465",
+      "inputHash": "59dfafdf10dca9801c5a2917ec031d753c8143e5cbecbc5b081c923a99ec299e",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Fudan_university.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "locale": {
+        "zh": "复旦大学校门前的街道与门后的雕像",
+        "en": "The street outside a Fudan University gate and a statue beyond it",
+        "ja": "復旦大学の門前を通る道路と門の奥に立つ像"
+      },
+      "features": [
+        "gate",
+        "street",
+        "day"
+      ],
+      "width": 448,
+      "height": 336,
+      "bytes": 51914,
+      "score": {
+        "total": 82,
+        "topic": 30,
+        "technical": 22,
+        "composition": 15,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": true
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

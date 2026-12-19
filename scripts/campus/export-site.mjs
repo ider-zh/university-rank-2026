@@ -1,20 +1,11 @@
-/** Export reviewed campus photographs into the static site bundle.
-
-Run after `prepare.py` has restored the hash-pinned derivatives. Verified WebP
-bytes are copied under the per-school media directory and a per-school manifest
-is written atomically. Missing restored bytes are reported, never fabricated;
-the site gallery simply has no photos for that school yet.
-
-Storage is behind a small store interface so local filesystem and simulated
-object-store rounds can be tested without a network. A missing object reads
-back as null (404/403 semantics); bytes are read back from disk and hash-checked.
- */
-import { readFile, writeFile, mkdir, rename, readdir } from 'node:fs/promises';
+/** Export only owner-authorized, license-checked, hash-pinned campus photos. */
+import { readFile, writeFile, mkdir, rename, readdir, lstat, unlink } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { receiptRoot, readReceipts } from './receipts.mjs';
+import { readRelease, selectReleased } from './release.mjs';
 import { materialize } from './interface.mjs';
 import { buildRecords, buildManifest, validateManifest } from './manifest.mjs';
 
@@ -125,31 +116,52 @@ export async function exportSchool({ qid, catalog, release, baseUrl, rootDir, st
   return { qid, manifest, missing: missing.map((entry) => entry.hash), photos: records.length };
 }
 
-/** Export every school in the registry. Returns a summary suitable for reports. */
-export async function exportSite({ rootDir = root, release, baseUrl, store, preview = false } = {}) {
-  const registry = readRegistry(rootDir);
+/** QA reads local intake data. Production always starts from the explicit release. */
+export async function exportSite({ rootDir = root, release, baseUrl, store, preview = false, limit } = {}) {
   const catalogRelease = release
     ?? JSON.parse(readFileSync(join(rootDir, 'src/data/catalog.json'), 'utf8')).release;
   const siteBase = baseUrl ?? `/media/${catalogRelease}/campus`;
-  const target = store ?? fsStore(preview ? join(rootDir, 'archives/campus-preview')
-    : join(rootDir, 'public/media', catalogRelease, 'campus'));
+  const directory = join(rootDir, preview ? 'archives/campus-v1' : 'archives/campus-release');
+  const output = preview ? join(rootDir, 'archives/campus-preview')
+    : join(rootDir, 'public/media', catalogRelease, 'campus');
+  const target = store ?? fsStore(output);
+  const index = preview ? null : await readRelease(directory);
+  const ids = preview
+    ? (await readdir(directory)).filter(name => name.endsWith('.json')).sort().map(name => name.slice(0, -5))
+    : [...index.keys()];
   const summary = [];
-  const versionDir = join(rootDir, 'archives/campus-v1');
-  const files = preview
-    ? (await readdir(versionDir)).filter(name => name.endsWith('.json')).sort()
-    : Object.keys(registry).map(id => id + '.json');
-  for (const name of files) {
-    const qid = name.slice(0, -5);
-    const file = !preview && registry[qid]?.album ? join(rootDir, registry[qid].album) : join(versionDir, name);
-    const album = JSON.parse(await readFile(file, 'utf8'));
-    if (qid !== album.qid) throw new Error(`E_REGISTRY_QID: ${qid}`);
-    const cache = cacheCandidates(rootDir, qid).find(dir => existsSync(dir)) ?? join(rootDir, 'archives/campus', qid);
-    const receipts = await readReceipts(join(receiptRoot, qid), qid, process.env.CAMPUS_RUN_ID);
-    const manifest = await materialize(album, file, { release: catalogRelease, preview, cache, store: target, receipts });
+  const expected = new Set();
+  for (const qid of ids) {
+    const file = join(directory, qid + '.json');
+    const source = JSON.parse(await readFile(file, 'utf8'));
+    if (qid !== source.qid) throw new Error(`E_REGISTRY_QID: ${qid}`);
+    const { album, excluded } = preview ? { album: source, excluded: [] } : selectReleased(source, index, limit);
+    for (const key of excluded) console.warn('E_LICENSE: excluded ' + key);
+    if (!album.items.length) continue;
+    const cache = preview ? cacheCandidates(rootDir, qid).find(dir => existsSync(dir)) : join(directory, qid);
+    const receipts = preview ? await readReceipts(join(receiptRoot, qid), qid, process.env.CAMPUS_RUN_ID) : undefined;
+    const manifest = await materialize(album, file, { release: catalogRelease, preview, cache, store: target, receipts, index });
     summary.push({ qid, manifest, photos: manifest.photos.length });
+    expected.add(qid + '.json');
+    for (const photo of manifest.photos) expected.add(join(qid, photo.hash + '.webp'));
   }
   for (const { qid, manifest } of summary) {
     await target.put(qid + '.json', Buffer.from(JSON.stringify(manifest)));
+  }
+  // Astro copies all public files, including leftovers from earlier releases.
+  // Quarantine stale files outside public when a photo or school is withdrawn.
+  if (!store && !preview && existsSync(output)) {
+    const retired = fsStore(join(rootDir, 'archives/campus-retired', catalogRelease));
+    for (const name of await readdir(output, { recursive: true })) {
+      if (expected.has(name)) continue;
+      const path = join(output, name);
+      const stat = await lstat(path);
+      if (stat.isDirectory()) continue;
+      if (!stat.isFile()) throw new Error('E_UNEXPECTED_MEDIA: ' + name);
+      const bytes = await readFile(path);
+      await retired.put(sha256(bytes), bytes);
+      await unlink(path);
+    }
   }
   return { release: catalogRelease, baseUrl: siteBase, schools: summary };
 }

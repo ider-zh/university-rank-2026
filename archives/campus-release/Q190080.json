@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q190080",
+  "schoolName": "Carnegie Mellon University",
+  "generatedAt": "2026-12-18T23:52:14.731Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "53fc9a37607c9b0518c6158926389bfa7ab09d9306ee8d15605aea47f1e1a348",
+      "title": "Carnegie Mellon Hamerschlag Hall and Scott Hall.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Carnegie_Mellon_Hamerschlag_Hall_and_Scott_Hall.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q190080",
+      "id": 0,
+      "key": "Q190080/53fc9a37607c9b0518c6158926389bfa7ab09d9306ee8d15605aea47f1e1a348.webp",
+      "sha256": "53fc9a37607c9b0518c6158926389bfa7ab09d9306ee8d15605aea47f1e1a348",
+      "title": "Carnegie Mellon Hamerschlag Hall and Scott Hall.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Carnegie_Mellon_Hamerschlag_Hall_and_Scott_Hall.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalHash": "160ec83374d3329a5b5ce0cf9c36f045bbb47313787d77b88b28eff5833d5eed",
+      "inputHash": "35cb959de5350b4669711a80a607938446443b5958b6da86358f2e91fa55e7ad",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Carnegie_Mellon_Hamerschlag_Hall_and_Scott_Hall.jpg/1280px-Carnegie_Mellon_Hamerschlag_Hall_and_Scott_Hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "卡内基梅隆大学的斯科特楼与带有塔楼的哈默施拉格楼",
+        "en": "Scott Hall and the tower of Hamerschlag Hall at Carnegie Mellon University",
+        "ja": "カーネギーメロン大学のスコット・ホールと塔のあるハマーシュラッグ・ホール"
+      },
+      "features": [
+        "tower",
+        "facade",
+        "day"
+      ],
+      "width": 1440,
+      "height": 810,
+      "bytes": 154844,
+      "score": {
+        "total": 82,
+        "topic": 28,
+        "technical": 24,
+        "composition": 15,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

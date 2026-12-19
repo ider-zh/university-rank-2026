@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q16955",
+  "schoolName": "Tsinghua University",
+  "generatedAt": "2026-12-18T23:49:47.459Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "e8821fc3a2b8f957eeadfd25fd68d6546d1a4963b4ce9924073b8060fe9a7870",
+      "title": "Thu gate.JPG",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Thu_gate.JPG",
+      "author": "User:Yaoleilei",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q16955",
+      "id": 0,
+      "key": "Q16955/e8821fc3a2b8f957eeadfd25fd68d6546d1a4963b4ce9924073b8060fe9a7870.webp",
+      "sha256": "e8821fc3a2b8f957eeadfd25fd68d6546d1a4963b4ce9924073b8060fe9a7870",
+      "title": "Thu gate.JPG",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Thu_gate.JPG",
+      "author": "User:Yaoleilei",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "originalHash": "2dd5f0840548d5df7121fa696c89e1594f204d9474092490b5d2ab42398cb6e1",
+      "inputHash": "8e9cafed968c372a1cb933442fdf2ba933254981eeebc41b690153f35992fa45",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Thu_gate.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "locale": {
+        "zh": "蓝天下清华大学二校门的拱券与立柱",
+        "en": "The arch and columns of Tsinghua University’s Second Gate under a blue sky",
+        "ja": "青空の下に立つ清華大学二校門のアーチと円柱"
+      },
+      "features": [
+        "gate",
+        "facade",
+        "day"
+      ],
+      "width": 800,
+      "height": 960,
+      "bytes": 102996,
+      "score": {
+        "total": 92,
+        "topic": 33,
+        "technical": 27,
+        "composition": 17,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": true
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

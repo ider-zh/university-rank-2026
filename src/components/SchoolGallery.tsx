@@ -65,11 +65,12 @@ export default function SchoolGallery({ id, locale, release }: {
 }) {
   const [lang, setLang] = useState<GalleryLang>(locale === 'zh' ? 'zh' : 'en');
   const [manifest, setManifest] = useState<Manifest | null>(null);
+  const [localOnly, setLocalOnly] = useState<Set<string>>(() => new Set());
   const [index, setIndex] = useState(0);
   const lightRef = useRef<HTMLDialogElement>(null);
   const touchStart = useRef<number | null>(null);
   const t = labels[lang];
-  const qa = previewLabels?.[lang];
+  const qa = manifest?.preview ? previewLabels?.[lang] : null;
   const captionIndex = lang === 'zh' ? 0 : lang === 'en' ? 1 : 2;
 
   useEffect(() => {
@@ -94,6 +95,15 @@ export default function SchoolGallery({ id, locale, release }: {
 
   const current = photos[Math.min(index, photos.length - 1)];
   const go = (next: number) => setIndex(() => (next + photos.length) % photos.length);
+
+  function imageProps(photo: Photo) {
+    if (id !== 'Q13371' || manifest?.preview || localOnly.has(photo.url)) return { src: photo.url };
+    return {
+      src: `https://cdn.knogen.com:10444/buckets/unirank-campus/Q13371/${photo.hash}.webp`,
+      // Both views switch together. The local image has no error handler.
+      onError: () => setLocalOnly(previous => new Set(previous).add(photo.url)),
+    };
+  }
 
   function openLight(photoIndex: number) {
     setIndex(photoIndex);
@@ -148,7 +158,8 @@ export default function SchoolGallery({ id, locale, release }: {
             className="group relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-white/60"
           >
             <img
-              src={photo.url}
+              {...imageProps(photo)}
+              referrerPolicy="no-referrer"
               alt={altText(photo, captionIndex)}
               loading="lazy"
               decoding="async"
@@ -183,7 +194,7 @@ export default function SchoolGallery({ id, locale, release }: {
           <button type="button" onClick={closeLight} aria-label={t.close}
             className="grid h-9 w-9 place-items-center rounded-full border border-white/30 hover:bg-white/10">✕</button>
         </div>
-        <img src={current.url} alt={altText(current, captionIndex)}
+        <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={altText(current, captionIndex)}
           className="max-h-[62dvh] w-full object-contain" />
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
           <p id="gallery-detail" className="min-w-0 text-sm leading-7">{captionFor(current, captionIndex)}</p>

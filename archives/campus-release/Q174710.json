@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q174710",
+  "schoolName": "University of California, Los Angeles",
+  "generatedAt": "2026-12-18T23:53:51.367Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "56bc4b7e42689fe2574e699e9cdbc096d0b7afddeb84cfe875883376cdec39f9",
+      "title": "Royce Hall post rain.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Royce_Hall_post_rain.jpg",
+      "author": "Alton",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q174710",
+      "id": 0,
+      "key": "Q174710/56bc4b7e42689fe2574e699e9cdbc096d0b7afddeb84cfe875883376cdec39f9.webp",
+      "sha256": "56bc4b7e42689fe2574e699e9cdbc096d0b7afddeb84cfe875883376cdec39f9",
+      "title": "Royce Hall post rain.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Royce_Hall_post_rain.jpg",
+      "author": "Alton",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalHash": "4e3e36ed6fe4d5b645427148e928ee4457c1ca88904d85720b23e5e37e131fcf",
+      "inputHash": "392254437bc26cdc08cb184cebd55aa407b19896197aa90d184248b7330e2102",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Royce_Hall_post_rain.jpg/1280px-Royce_Hall_post_rain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "locale": {
+        "zh": "加州大学洛杉矶分校罗伊斯大厅的双塔与拱廊",
+        "en": "The twin towers and arches of Royce Hall at UCLA",
+        "ja": "カリフォルニア大学ロサンゼルス校のロイス・ホールの双塔とアーチ"
+      },
+      "features": [
+        "hall",
+        "facade",
+        "day"
+      ],
+      "width": 1280,
+      "height": 960,
+      "bytes": 200132,
+      "score": {
+        "total": 87,
+        "topic": 32,
+        "technical": 24,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

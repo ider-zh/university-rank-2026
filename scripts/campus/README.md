@@ -49,7 +49,7 @@ mv -n campus.json campus.json.disabled
 
 ## 站点相册清单导出
 
-`registry.json` 登记各校复核清单；`manifest.mjs` 负责记录归并、三语图注/授权/尺寸/评分校验与 alt 文本；`export-site.mjs` 把校验通过的 WebP 与清单写入站点媒体目录。存储走文件系统接口，可换内存模拟对象存储做往返测试。
+`registry.json` 用于采集。站点构建读取 `archives/campus-release/release-manifest.json` 授权的学校与 WebP 哈希组合，每校上限 `CAMPUS_MAX_PHOTOS` 默认 60。`manifest.mjs` 负责记录归并、三语图注/授权/尺寸/评分校验与 alt 文本；`export-site.mjs` 把校验通过的 WebP 与清单写入站点媒体目录。存储走文件系统接口，可换内存模拟对象存储做往返测试。
 
 ```sh
 node scripts/campus/export-site.mjs          # 仅导出哈希校验通过的恢复图

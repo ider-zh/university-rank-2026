@@ -1,0 +1,68 @@
+{
+  "version": "campus-album-v1",
+  "qid": "Q622664",
+  "schoolName": "University of California, San Diego",
+  "generatedAt": "2026-12-18T23:53:51.367Z",
+  "count": 1,
+  "credits": [
+    {
+      "sha256": "54fc5e5cf58591c2d7ba3cafe46c0697b5b3e9f64bfd2cb72467f6dd8bdfb55d",
+      "title": "Price Center, UCSD.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Price_Center,_UCSD.jpg",
+      "author": "Alex Hansen",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
+  ],
+  "items": [
+    {
+      "qid": "Q622664",
+      "id": 0,
+      "key": "Q622664/54fc5e5cf58591c2d7ba3cafe46c0697b5b3e9f64bfd2cb72467f6dd8bdfb55d.webp",
+      "sha256": "54fc5e5cf58591c2d7ba3cafe46c0697b5b3e9f64bfd2cb72467f6dd8bdfb55d",
+      "title": "Price Center, UCSD.jpg",
+      "commonsPage": "https://commons.wikimedia.org/wiki/File:Price_Center,_UCSD.jpg",
+      "author": "Alex Hansen",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "originalHash": "4248022af786551bfd6f91305fd78dc57e7ac22683e357ff124d832e0d8fd05e",
+      "inputHash": "425ab3fb139280aeb6fad32499e10787162f30314bca38edf48ecc256aa849f8",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Price_Center%2C_UCSD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "locale": {
+        "zh": "加州大学圣迭戈分校普赖斯中心广场的台阶与蓝色遮阳伞",
+        "en": "Steps and blue parasols in Price Center Plaza at UC San Diego",
+        "ja": "カリフォルニア大学サンディエゴ校のプライス・センター前に広がる階段と青いパラソル"
+      },
+      "features": [
+        "plaza",
+        "courtyard",
+        "day"
+      ],
+      "width": 1280,
+      "height": 960,
+      "bytes": 175580,
+      "score": {
+        "total": 85,
+        "topic": 30,
+        "technical": 24,
+        "composition": 16,
+        "diversity": 15
+      },
+      "flags": {
+        "lowScore": false,
+        "smallImage": false
+      },
+      "reviewed": false,
+      "reviewedAt": null,
+      "reviewer": null,
+      "status": "pending",
+      "missing": [
+        "reviewedAt",
+        "reviewer",
+        "affiliationVerified",
+        "storageVerified",
+        "cdnVerified"
+      ]
+    }
+  ]
+}

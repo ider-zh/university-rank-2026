@@ -6,7 +6,8 @@ import { parseArgs } from 'node:util';
 import Ajv from 'ajv';
 import sharp from 'sharp';
 import { sha, score, HASH_RE } from './album.mjs';
-import { receiptRoot, readReceipts, verification, withReceipts } from './receipts.mjs';
+import { withReceipts } from './receipts.mjs';
+import { readRelease } from './release.mjs';
 import { licensed, validScore, cleanTitle } from '../../src/lib/campus.mjs';
 import { buildManifest, validateManifest } from './manifest.mjs';
 
@@ -23,20 +24,7 @@ function requireField(ok, code, detail) {
   if (!ok) throw new Error(`${code}: ${detail}`);
 }
 
-export function blockers(item, receipts) {
-  const reasons = [];
-  if (!licensed(siteCredit(item))) reasons.push('license');
-  if (item.affiliationVerified !== true) reasons.push('affiliationVerified');
-  if (item.reviewed !== true || item.status !== 'reviewed') reasons.push('reviewed');
-  if (item.storageVerified !== true) reasons.push('storageVerified');
-  if (item.cdnVerified !== true) reasons.push('cdnVerified');
-  const proof = verification(item, receipts);
-  if (!proof.storageVerified) reasons.push('intakeReceipt');
-  if (!proof.cdnVerified) reasons.push('cdnReceipt');
-  return reasons;
-}
-
-export function validateAlbum(album, file, publish = false, receipts) {
+export function validateAlbum(album, file, publish = false, index) {
   requireField(/^Q[1-9]\d*\.json$/.test(basename(file)), 'E_FILENAME', file);
   requireField(basename(file) === `${album?.qid}.json`, 'E_TOP_QID', file);
   requireField(check(album), 'E_SCHEMA', JSON.stringify(check.errors));
@@ -62,8 +50,9 @@ export function validateAlbum(album, file, publish = false, receipts) {
         item.width && item.height && item.flags.smallImage ===
         (Math.min(item.width, item.height) < 480 || Math.max(item.width, item.height) < 1024), 'E_FLAGS', at);
     }
-    const reasons = blockers(item, receipts);
-    if (publish && reasons.length) rejected.push(`${at} ${reasons.join(',')}`);
+    if (publish && (!index?.get(item.qid)?.has(item.sha256) || ['missing', 'suppressed'].includes(item.status))) {
+      rejected.push(`${at} ${item.key}`);
+    }
     requireField(album.credits.some(c => Object.entries(creditOf(item)).every(([k,v]) => c[k] === v)),
       'E_CREDITS', at);
   }
@@ -138,10 +127,9 @@ export async function convert(rows, { qid, names, cache, generatedAt = new Date(
   return output;
 }
 
-export async function materialize(album, file, { cache, release, preview = false, store, receipts }) {
-  validateAlbum(album, file);
-  album = withReceipts(album, receipts);
-  if (!preview) validateAlbum(album, file, true, receipts);
+export async function materialize(album, file, { cache, release, preview = false, store, receipts, index }) {
+  validateAlbum(album, file, !preview, index);
+  if (preview) album = withReceipts(album, receipts);
   const { qid } = album;
   const records = [];
   for (const item of album.items) {
@@ -177,17 +165,13 @@ export async function materialize(album, file, { cache, release, preview = false
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { values, positionals: [file] } = parseArgs({ allowPositionals: true, options: {
-    receipts: { type: 'string', default: receiptRoot },
     raw: { type: 'boolean' }, qid: { type: 'string' }, cache: { type: 'string' },
     out: { type: 'string', default: 'archives/campus-v1' }, publish: { type: 'boolean' },
   } });
   const data = await readJson(file);
-  async function validateInput(album, path) {
-    validateAlbum(album, path);
-    if (values.publish) {
-      const receipts = await readReceipts(join(values.receipts, album.qid), album.qid, process.env.CAMPUS_RUN_ID);
-      validateAlbum(withReceipts(album, receipts), path, true, receipts);
-    }
+  const index = values.publish ? await readRelease() : undefined;
+  function validateInput(album, path) {
+    validateAlbum(album, path, values.publish, index);
   }
   if (values.raw) {
     const { release } = await readJson('src/data/catalog.json');
@@ -197,12 +181,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     await mkdir(values.out, { recursive: true });
     for (const album of albums) {
       const path = join(values.out, album.qid + '.json');
-      await validateInput(album, path);
+      validateInput(album, path);
       await writeFile(path, JSON.stringify(album, null, 2) + '\n');
       console.log(path, album.count, 'missing:', [...new Set(album.items.flatMap(i => i.missing))]);
     }
   } else {
-    await validateInput(data, file);
+    validateInput(data, file);
     console.log(file, data.count, 'OK');
   }
 }
