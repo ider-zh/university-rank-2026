@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T05:18:21.314Z",
+  "generatedAt": "2026-12-19T05:31:49.013Z",
   "manifestSha256": "37c2bc7fc898ee81268ad2ac241c2ac48e5734c506b612ca637222c5b895876e",
   "y2026Rows": 406027,
   "y2025Rows": 777901,
@@ -632,5 +632,5 @@
     "rankMismatch": 0
   },
   "verify2026": 71521,
-  "elapsedMs": 98757
+  "elapsedMs": 108506
 }

@@ -49,6 +49,10 @@ html[data-province] .g-directory { display: none; }
 .g-row [aria-expanded=true] svg { transform: rotate(180deg); }
 .g-table small { display:block; margin-top:3px; }
 .g-score { font-size:17px; font-weight:600; color:var(--color-accent); }
+.g-trend { font-size:11px !important; font-weight:600; letter-spacing:.01em; }
+.g-trend.up { color:#a33; }
+.g-trend.down { color:#1a6b4a; }
+.g-trend.same { color:var(--color-muted); }
 .g-mobile { display:none; }
 .g-detail { background:#edf1f2; line-height:2; border-left:3px solid var(--color-accent); }
 .g-pages { justify-content:flex-end; font-size:13px; margin-top:18px; gap:12px; }

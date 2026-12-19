@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ArrowLeft, ChevronDown, Search } from 'lucide-react';
 import { labels, provinceNames, type Language } from '../lib/gaokao-copy';
-import { loadProvince, loadSchoolProvinces, type Line, type Data, type Province } from '../lib/gaokao-data';
+import { loadProvince, loadSchoolProvinces, loadTrend, type Line, type Data, type Province, type Catalog, type Year, type TrendPair } from '../lib/gaokao-data';
 import { displayedNumber, displayText, groupName } from '../lib/gaokao.mjs';
 import { verifiedSchool } from './GaokaoLink';
 import campusCodes from '../data/gaokao-campus-codes.json';
@@ -11,8 +11,9 @@ const campusNotes = (schoolId?: number | string, locale: Language = 'zh') =>
   schoolId === undefined || schoolId === '' ? [] :
   (campusCodes as CampusCode[]).filter(c => String(c.school_id) === String(schoolId)).map(c => c.note[locale]);
 
-type Props = { locale: Language; provinces: Province[]; schoolView: boolean };
+type Props = { locale: Language; catalog: Catalog; schoolView: boolean };
 type Change = (values: Record<string, string>, replace?: boolean) => void;
+const years: Year[] = ['2026', '2025'];
 const format = (n: number) => n.toLocaleString('en-US');
 const name = (p: Province, locale: Language) => locale === 'en' ? provinceNames[p.id] : p.name;
 const region = (p: Province, locale: Language) => name(p, locale) + (locale === 'zh' ? ' · ' : ' / ');
@@ -24,13 +25,15 @@ function CampusNotes({ school, locale }: { school?: string; locale: Language }) 
   return <div className="g-campus">{notes.map(n => <p key={n}>{n}</p>)}</div>;
 }
 
-function Directory({ locale, provinces, school, available }: Props & { school: string; available?: number[] }) {
+function Directory({ locale, catalog, school, available, year }: Props & { school: string; available?: number[]; year: Year }) {
   const t = labels(locale);
+  const provinces = catalog[year];
   const pair = verifiedSchool(school);
   const list = available ? provinces.filter(p => available.includes(p.id)) : provinces;
+  const suffix = year === '2025' ? '&year=2025' : '';
   return <div className="g-directory">
     <div className="g-intro">
-      <div><p className="eyebrow">GAOKAO / 2026</p><h1 className="display">{pair ? pair.title + ' · ' : ''}{t.title}</h1>
+      <div><p className="eyebrow">GAOKAO / {year}</p><h1 className="display">{pair ? pair.title + ' · ' : ''}{t.title}</h1>
         <p className="text-muted">{pair ? t.schoolProvinces : t.intro}</p></div>
       {!pair && <div className="g-figures">
         {[[provinces.length, t.province], [provinces.reduce((sum,p) => sum+p.majors,0), t.majors]].map(([n,label]) =>
@@ -42,7 +45,7 @@ function Directory({ locale, provinces, school, available }: Props & { school: s
     {!list.length ? <p className="g-message">{pair ? t.noProvinceForSchool : t.noData}</p> :
     <ul className="g-places">
       {list.map(p => <li key={p.id}>
-        <a href={path(locale) + (pair ? 'school/?province=' + p.id + '&school=' + pair.school_id : '?province=' + p.id)}>
+        <a href={path(locale) + (pair ? 'school/?province=' + p.id + '&school=' + pair.school_id + suffix : '?province=' + p.id + suffix)}>
           <strong>{name(p,locale)}</strong><ArrowRight size={16} aria-hidden />
           {!pair && <span>{t.schools} {format(p.schools)}　{t.majors} {format(p.majors)}</span>}
         </a>
@@ -52,7 +55,7 @@ function Directory({ locale, provinces, school, available }: Props & { school: s
 }
 
 export default function Gaokao(props: Props) {
-  const { locale, provinces, schoolView } = props;
+  const { locale, catalog, schoolView } = props;
   const t = labels(locale);
   const [query,setQuery] = useState<URLSearchParams | null>(null);
   useEffect(() => {
@@ -73,6 +76,8 @@ export default function Gaokao(props: Props) {
     history[replace ? 'replaceState' : 'pushState'](null,'','?' + next);
     setQuery(next);
   };
+  const year: Year = query?.get('year') === '2025' ? '2025' : '2026';
+  const provinces = catalog[year];
   const province = provinces.find(p => String(p.id) === query?.get('province'));
   const school = schoolView ? query?.get('school') || '' : '';
   const pair = schoolView ? verifiedSchool(school) : undefined;
@@ -82,50 +87,59 @@ export default function Gaokao(props: Props) {
     if (!schoolView || !pair) { setAvailable(undefined); return; }
     let live = true;
     setAvailable(undefined);
-    loadSchoolProvinces()
+    loadSchoolProvinces(year)
       .then(map => { if (live) setAvailable(map[school] || []); })
       .catch(() => { if (live) setAvailable(null); });
     return () => { live = false; };
-  }, [schoolView, school, pair?.school_id]);
+  }, [schoolView, school, pair?.school_id, year]);
   if (!query) return <section className="gaokao"><p role="status">{t.loading}</p><p className="g-note">{t.note}</p></section>;
   if (schoolOnly) return <section className="gaokao">
     {!pair ? <p className="g-message">{t.noSchool}</p> :
       available === undefined ? <p role="status">{t.loading}</p> :
-      <Directory {...props} school={school} available={available ?? undefined}/>}
+      <Directory {...props} school={school} available={available ?? undefined} year={year}/>}
     <p className="g-note">{t.note}</p>
   </section>;
   return <section className="gaokao">
-    {!query.has('province') ? <Directory {...props} school={school}/> :
+    {!query.has('province') ? <Directory {...props} school={school} year={year}/> :
       <>
         <nav className="g-crumbs">
           <a href={path(locale)}><ArrowLeft size={15} aria-hidden/>{t.directory}</a>
-          {pair && <a href={path(locale) + 'school/?school=' + school}>{pair.title}</a>}
-          {school && province && <a href={path(locale) + '?province=' + province.id}>{name(province,locale)}</a>}
+          {pair && <a href={path(locale) + 'school/?school=' + school + (year === '2025' ? '&year=2025' : '')}>{pair.title}</a>}
+          {school && province && <a href={path(locale) + '?province=' + province.id + (year === '2025' ? '&year=2025' : '')}>{name(province,locale)}</a>}
         </nav>
         {!province || (schoolView && !/^[1-9]\d*$/.test(school)) ?
           <p className="g-message">{!province ? t.noData : t.noSchool}</p> :
-          <ProvinceView {...props} key={province.id + '-' + school} {...{ province, query, school, change, available }}/>}
+          <ProvinceView {...props} key={province.id + '-' + school + '-' + year} {...{ province, query, school, change, available, year }}/>}
       </>}
     <p className="g-note">{t.note}</p>
   </section>;
 }
 
-type View = Props & { province: Province; query: URLSearchParams; school: string; change: Change; available?: number[] | null };
+type View = Props & { province: Province; query: URLSearchParams; school: string; change: Change; available?: number[] | null; year: Year };
 function ProvinceView(props: View) {
-  const { locale, provinces, province, school, query, change, available } = props;
+  const { locale, catalog, province, school, query, change, available, year } = props;
   const t = labels(locale);
+  const provinces = catalog[year];
   const choices = school && available
     ? provinces.filter(p => available.includes(p.id) || p.id === province.id)
     : provinces;
   const [data, setData] = useState<Data>();
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
+  const [trend, setTrend] = useState<Map<string, TrendPair>>();
   useEffect(() => {
     const controller = new AbortController();
-    loadProvince(province, school, controller.signal).then(setData)
+    loadProvince(year, province, school, controller.signal).then(setData)
       .catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
-  }, [province, school, attempt]);
+  }, [province, school, attempt, year]);
+  useEffect(() => {
+    if (year !== '2026') { setTrend(undefined); return; }
+    const controller = new AbortController();
+    loadTrend(province.id, controller.signal).then(setTrend)
+      .catch(() => { if (!controller.signal.aborted) setTrend(new Map()); });
+    return () => controller.abort();
+  }, [province.id, year]);
   const title = school ? (data?.institutions[0] || data?.majors[0])?.school : t.title;
   const pair = verifiedSchool(school);
   const options = useMemo(() => {
@@ -147,7 +161,9 @@ function ProvinceView(props: View) {
           {choices.map(p => <option key={p.id} value={p.id}>{name(p,locale)}</option>)}
         </select>
       </label>
-      <label>{t.year}<select value="2026" disabled><option>2026</option></select></label>
+      <label>{t.year}<select value={year} onChange={e => change({ ...reset, subject:'', batch:'', year:e.target.value === '2026' ? '' : e.target.value })}>
+        {years.filter(y => catalog[y]).map(y => <option key={y} value={y}>{y}</option>)}
+      </select></label>
       {(['subject','batch'] as const).map(k => <label key={k}>{t[k]}
         <select value={query.get(k) || ''} onChange={e => change({ ...reset, [k]:e.target.value })}>
           <option value="">{t.all}</option>
@@ -156,15 +172,16 @@ function ProvinceView(props: View) {
       </label>)}
       <button onClick={() => change({ ...reset, subject:'', batch:'', q:'', university:'' })}>{t.reset}</button>
     </div>
+    {year === '2025' && <p className="g-help">{t.year2025}</p>}
     {failed ? <div className="g-message" role="alert">{t.error}
       <button className="ml-4 underline" onClick={() => { setFailed(false); retry(n => n+1); }}>{t.retry}</button></div> :
     !data ? <p className="g-message" role="status">{t.loading}</p> :
     !data.institutions.length && !data.majors.length ? <p className="g-message">{school ? t.noSchool : t.noData}</p> :
-    <><Results {...props} data={data} major={false}/><Results {...props} data={data} major/></>}
+    <><Results {...props} data={data} major={false} trend={trend}/><Results {...props} data={data} major trend={trend}/></>}
   </>;
 }
 
-function Results({ locale, query, change, school, province, data, major }: View & { data: Data; major: boolean }) {
+function Results({ locale, query, change, school, province, data, major, year, trend }: View & { data: Data; major: boolean; trend?: Map<string, TrendPair> }) {
   const t = labels(locale);
   const title = major ? t.search : t.lines;
   const anchor = major ? 'majors' : 'institutions';
@@ -194,6 +211,7 @@ function Results({ locale, query, change, school, province, data, major }: View 
   const showSchool = !school || !major;
   const heading = major ? t.major : t.school;
   const search = major ? t.findMajor : t.findSchool;
+  const linkedPairs = major && trend?.size ? rows.filter(r => trend.has(r.school_id + '-' + r.source_line)).length : 0;
   return <section className="g-results" id={anchor}>
     <div className="g-section">
       <h2>{title} <small aria-live="polite">{format(rows.length)} {t.records}</small></h2>
@@ -202,10 +220,10 @@ function Results({ locale, query, change, school, province, data, major }: View 
           onChange={e => change({ [field]:e.target.value, [pageKey]:'', ...(major ? { selected:'' } : {}) },true)}/>
       </label>}
     </div>
-    {major && rows.length > 0 && <p className="g-help">{t.help}</p>}
+    {major && year === '2026' && linkedPairs > 0 && <p className="g-help">{t.trendNote}　{t.trendCount} {format(linkedPairs)}</p>}
     {!rows.length ? <p className="g-message">{major && school && !source.length ? t.noMajor : t.noMatches}</p> :
       <table className="g-table">
-        <caption className="sr-only">{name(province,locale)} 2026 {title}</caption>
+        <caption className="sr-only">{name(province,locale)} {year} {title}</caption>
         <thead><tr>
           <th scope="col">{heading}</th>
           <th scope="col" className="g-secondary">{t.subject} / {t.batch}</th>
@@ -217,8 +235,10 @@ function Results({ locale, query, change, school, province, data, major }: View 
           const id = r.school_id + '-' + r.source_line;
           const expanded = major && query.get('selected') === id;
           const linked = expanded && r.group_line && data.institutions.find(i => i.school_id === r.school_id && i.source_line === r.group_line);
+          const change2025 = major && year === '2026' ? trend?.get(id) : undefined;
+          const diff = change2025 ? change2025[7] - change2025[5] : 0;
           const params = new URLSearchParams({ province:String(province.id), school:String(r.school_id), subject:r.subject_category, batch:r.batch_name });
-          const schoolLink = school ? r.school : <a href={path(locale) + 'school/?' + params}>{r.school}</a>;
+          const schoolLink = school ? r.school : <a href={path(locale) + 'school/?' + params + (year === '2025' ? '&year=2025' : '')}>{r.school}</a>;
           const track = <>{value(r.subject_category)} · {value(r.batch_name)}<small>{t.type} {value(r.admission_type)}</small></>;
           const group = <>{groupName(r) || hidden}<small>{value(r.group_subject)}</small></>;
           return <tbody key={id}>
@@ -231,7 +251,8 @@ function Results({ locale, query, change, school, province, data, major }: View 
               </th>
               <td className="g-secondary">{track}</td>
               <td className="g-secondary">{group}</td>
-              <td className="g-score">{number(r,'score_min')}</td>
+              <td className="g-score">{number(r,'score_min')}
+                {change2025 && <small className={'g-trend ' + (diff > 0 ? 'up' : diff < 0 ? 'down' : 'same')}>{t.trendShort} {diff > 0 ? '+' : ''}{diff}</small>}</td>
               <td>{number(r,'rank_min')}</td>
             </tr>
             <tr className="g-mobile"><td colSpan={5}>{track} · {t.group} {group}</td></tr>
@@ -239,6 +260,7 @@ function Results({ locale, query, change, school, province, data, major }: View 
               <p>{t.major} · {t.requirement}　{value(r.major_subject)}</p>
               <p>{linked ? <>{t.groupLine}　{groupName(linked)} · {t.score} {number(linked,'score_min')} · {t.rank} {number(linked,'rank_min')}</> :
                 <>{t.unmatched}　{hidden}</>}</p>
+              {change2025 && <p>{(change2025[9] === 'g' ? t.trendGroup : t.trendDetail)}　2025 {t.score} {change2025[5]} · {t.rank} {change2025[6] ?? '—'} → 2026 {t.score} {change2025[7]} · {t.rank} {change2025[8] ?? '—'}（{diff > 0 ? '+' : ''}{diff}）</p>}
             </td></tr>}
           </tbody>;
         })}

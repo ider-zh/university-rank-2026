@@ -233,12 +233,14 @@ async function main() {
   const recordMeta = new Map();
   for (let i = 0; i < y2025.length; i += 1) recordMeta.set(y2025[i], meta2025[i]);
 
+  const campusLabels = new Map();
   for (const { row, hit } of normPairs) {
     const m2026 = meta2026.get(`${row.school}|${row.province}|${row.line}`);
     const m2025 = recordMeta.get(hit);
     const a = label2026({ groupSize: m2026?.groupSize ?? 1, groupLine: m2026?.groupLine ?? null, groupLineAmbiguous: m2026?.groupLineAmbiguous ?? false, score: row.score });
     const b = m2025 ? label2025(m2025, hit.score) : 'unknown';
     const label = pairLabel(a, b);
+    campusLabels.set(row, label);
     cross[`${label}|${a}|${b}`] = (cross[`${label}|${a}|${b}`] || 0) + 1;
     if (a === 'below-line' && anomalies.length < 15) {
       anomalies.push({ school: row.school, province: row.province, major: row.name, score: row.score, groupLine: m2026.groupLine, line: row.line });
@@ -294,6 +296,14 @@ async function main() {
   };
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, 'labels.json'), JSON.stringify(out, null, 2));
+  // The published trend only shows the normalised strict pairs; keep them in a
+  // file the web build can shard by admission province.
+  fs.writeFileSync(path.join(OUT_DIR, 'pairs-normalized.jsonl'), normPairs.map(({ row, hit }) => JSON.stringify({
+    school_id: row.school, province: row.province, source_line: row.line,
+    major_code: row.code, major_name: row.name, campus: row.campus,
+    score_2025: hit.score, rank_2025: hit.rank, score_2026: row.score, rank_2026: row.rank,
+    label: campusLabels.get(row),
+  })).join('\n'));
   console.log(JSON.stringify({
     labels2026: out.labels2026, labels2025: out.labels2025,
     pairsExact: out.pairsExact, pairsNormalized: out.pairsNormalized,

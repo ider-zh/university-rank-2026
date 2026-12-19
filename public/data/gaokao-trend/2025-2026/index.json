@@ -1,0 +1,128 @@
+{
+  "from": 2025,
+  "to": 2026,
+  "total": 33631,
+  "dropped": {
+    "unclear": 37779,
+    "anomaly": 111
+  },
+  "provinces": {
+    "11": {
+      "pairs": 392,
+      "bytes": 25810
+    },
+    "12": {
+      "pairs": 484,
+      "bytes": 32880
+    },
+    "13": {
+      "pairs": 1078,
+      "bytes": 66577
+    },
+    "14": {
+      "pairs": 1651,
+      "bytes": 117528
+    },
+    "15": {
+      "pairs": 4205,
+      "bytes": 277697
+    },
+    "21": {
+      "pairs": 514,
+      "bytes": 30986
+    },
+    "22": {
+      "pairs": 3645,
+      "bytes": 227395
+    },
+    "23": {
+      "pairs": 1336,
+      "bytes": 79966
+    },
+    "31": {
+      "pairs": 387,
+      "bytes": 23739
+    },
+    "32": {
+      "pairs": 1066,
+      "bytes": 70328
+    },
+    "33": {
+      "pairs": 432,
+      "bytes": 29110
+    },
+    "34": {
+      "pairs": 951,
+      "bytes": 59368
+    },
+    "35": {
+      "pairs": 1521,
+      "bytes": 96021
+    },
+    "36": {
+      "pairs": 2155,
+      "bytes": 135053
+    },
+    "37": {
+      "pairs": 353,
+      "bytes": 22589
+    },
+    "41": {
+      "pairs": 2182,
+      "bytes": 143545
+    },
+    "42": {
+      "pairs": 1167,
+      "bytes": 76761
+    },
+    "43": {
+      "pairs": 1214,
+      "bytes": 77350
+    },
+    "44": {
+      "pairs": 1395,
+      "bytes": 97932
+    },
+    "45": {
+      "pairs": 1111,
+      "bytes": 77270
+    },
+    "46": {
+      "pairs": 613,
+      "bytes": 36208
+    },
+    "50": {
+      "pairs": 478,
+      "bytes": 31691
+    },
+    "51": {
+      "pairs": 2435,
+      "bytes": 156407
+    },
+    "52": {
+      "pairs": 515,
+      "bytes": 33833
+    },
+    "53": {
+      "pairs": 104,
+      "bytes": 7464
+    },
+    "61": {
+      "pairs": 1747,
+      "bytes": 109611
+    },
+    "63": {
+      "pairs": 63,
+      "bytes": 3954
+    },
+    "64": {
+      "pairs": 349,
+      "bytes": 21301
+    },
+    "65": {
+      "pairs": 88,
+      "bytes": 5194
+    }
+  },
+  "note": "Strict comparable majors only; group-min rows are labelled as group minimums. No interpolation, no inferred links."
+}
