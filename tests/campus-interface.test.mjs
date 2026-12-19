@@ -15,6 +15,15 @@ const sample = JSON.parse(await readFile(file));
 const legacy = JSON.parse(await readFile('scripts/campus/harvard.json'));
 const index = await readRelease();
 
+const signed = album => {
+  for (const item of album.items) {
+    item.reviewer = 'fixture-reviewer';
+    item.reviewedAt = '2026-12-19T00:00:00Z';
+    item.affiliationVerified = true;
+  }
+  return album;
+};
+
 test('v1 validates the reviewed Harvard sample against the unchanged legacy array', () => {
   assert.equal(validateAlbum(sample, file).count, 16);
   assert.deepEqual(sample.items.map(i => i.sha256), legacy.map(i => i.hash));
@@ -46,13 +55,25 @@ test('release requires explicit authority and unique valid object keys', async (
 });
 
 test('unreviewed items never enter a release even when explicitly authorized', () => {
-  const album = structuredClone(sample);
+  const album = signed(structuredClone(sample));
   album.items[0].reviewed = false;
   const allowed = new Map([[album.qid, new Set(album.items.map(i => i.sha256))]]);
   const result = selectReleased(album, allowed);
   assert.equal(result.album.count, 15);
   assert.ok(!result.album.items.some(i => i.sha256 === album.items[0].sha256));
   assert.ok(result.excluded.includes(album.items[0].key));
+});
+
+test('reviewed flag without reviewer, timestamp and affiliation evidence is not signed', () => {
+  const album = structuredClone(sample);
+  album.items[0].reviewed = true;
+  album.items[0].reviewer = null;
+  album.items[0].reviewedAt = null;
+  delete album.items[0].affiliationVerified;
+  const allowed = new Map([[album.qid, new Set(album.items.map(i => i.sha256))]]);
+  const result = selectReleased(album, allowed);
+  assert.equal(result.album.count, 0);
+  assert.equal(result.excluded.length, 16);
 });
 
 test('removing one authorization retires its bytes and leaves its sibling available', async () => {
@@ -67,7 +88,12 @@ test('removing one authorization retires its bytes and leaves its sibling availa
   await update();
   await copyFile(join(source, qid + '.json'), join(dir, qid + '.json'));
   const album = JSON.parse(await readFile(join(dir, qid + '.json')));
-  for (const item of album.items) item.reviewed = true;
+  for (const item of album.items) {
+    item.reviewed = true;
+    item.reviewer = 'fixture-reviewer';
+    item.reviewedAt = '2026-12-19T00:00:00Z';
+    item.affiliationVerified = true;
+  }
   await writeFile(join(dir, qid + '.json'), JSON.stringify(album));
   for (const { sha256 } of release.items) {
     const key = join(qid, sha256 + '.webp');
@@ -89,7 +115,8 @@ test('removing one authorization retires its bytes and leaves its sibling availa
 });
 
 test('limit follows authorization and license checks, preserving input order beyond 16', () => {
-  const items = Array.from({ length: 64 }, (_, i) => ({ ...sample.items[0], sha256: sha(String(i)) }));
+  const base = signed({ ...sample, items: [{ ...sample.items[0] }] }).items[0];
+  const items = Array.from({ length: 64 }, (_, i) => ({ ...base, sha256: sha(String(i)) }));
   const credits = items.map(({ sha256 }) => ({ ...sample.credits[0], sha256 }));
   const album = { ...sample, items, credits, count: items.length };
   const allowed = new Map([[album.qid, new Set(items.slice(1).map(i => i.sha256))]]);

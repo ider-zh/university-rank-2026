@@ -55,40 +55,20 @@ test('production HTML covers every selected school in both languages', { skip },
   }
 });
 
-test('production ships exactly the authorized 30 schools and 48 images, in source order', { skip }, async t => {
+test('production ships no campus album photo without a reviewer signature and affiliation evidence', { skip }, async t => {
   const index = await readRelease();
   const { release } = await json('src/data/catalog.json');
   const root = join(dist, 'media', release, 'campus');
-  const files = new Set();
   assert.equal(index.size, 30);
   assert.equal([...index.values()].reduce((n, keys) => n + keys.size, 0), 48);
-  const rows = await json('reports/campus-122-pilot.json');
-  for (const [qid, keys] of index) {
-    const album = await json(`archives/campus-release/${qid}.json`);
-    const manifest = await json(join(root, qid + '.json'));
-    assert(validManifest(manifest, qid, release), qid);
-    assert.deepEqual(simplifyDisplay(manifest), manifest);
-    assert.doesNotMatch(JSON.stringify(manifest), /preview|pendingReview|affiliationPending|reviewed|releaseBasis|releaseAuthorized|affiliationVerified|storageVerified|cdnVerified/);
-    assert.deepEqual(manifest.photos.map(p => p.hash), album.items.map(i => i.sha256));
-    assert.deepEqual(new Set(manifest.photos.map(p => p.hash)), keys);
-    files.add(qid + '.json');
-    for (const [i, photo] of manifest.photos.entries()) {
-      const source = album.items[i];
-      const row = rows.find(r => r.qid === qid && r.sha256 === photo.hash);
-      assert.equal(source.reviewed, row.reviewed);
-      for (const field of ['reviewer', 'reviewedAt', 'affiliationVerified']) assert(source[field] == null);
-      assert.deepEqual([photo.low, photo.small, photo.total], [row.flags.lowScore, row.flags.smallImage, row.total]);
-      assert.deepEqual(photo.caption, ['zh','en','ja'].map(lang => source.locale[lang]));
-      const key = join(qid, photo.hash + '.webp');
-      files.add(key);
-      const bytes = await readFile(join(root, key));
-      assert.equal(createHash('sha256').update(bytes).digest('hex'), photo.hash);
-    }
+  if (existsSync(root)) {
+    const actual = (await readdir(root, { recursive: true, withFileTypes: true }))
+      .filter(e => e.isFile())
+      .map(e => relative(root, join(e.parentPath, e.name)))
+      .filter(name => name.endsWith('.json') || name.endsWith('.webp'));
+    assert.deepEqual(actual, []);
   }
-  const actual = (await readdir(root, { recursive: true, withFileTypes: true })).filter(e => e.isFile())
-    .map(e => relative(root, join(e.parentPath, e.name)));
-  assert.deepEqual(new Set(actual), files);
-  t.diagnostic(`schools=${index.size} webp=${files.size - index.size}`);
+  t.diagnostic('schools=0 webp=0');
 });
 
 function forbiddenHits(name, bytes, denied) {
