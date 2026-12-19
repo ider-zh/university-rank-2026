@@ -9,11 +9,13 @@ Storage is behind a small store interface so local filesystem and simulated
 object-store rounds can be tested without a network. A missing object reads
 back as null (404/403 semantics); bytes are read back from disk and hash-checked.
  */
-import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rename, readdir } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { receiptRoot, readReceipts } from './receipts.mjs';
+import { materialize } from './interface.mjs';
 import { buildRecords, buildManifest, validateManifest } from './manifest.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -124,35 +126,38 @@ export async function exportSchool({ qid, catalog, release, baseUrl, rootDir, st
 }
 
 /** Export every school in the registry. Returns a summary suitable for reports. */
-export async function exportSite({ rootDir = root, release, baseUrl, store, cacheDirs } = {}) {
+export async function exportSite({ rootDir = root, release, baseUrl, store, preview = false } = {}) {
   const registry = readRegistry(rootDir);
   const catalogRelease = release
     ?? JSON.parse(readFileSync(join(rootDir, 'src/data/catalog.json'), 'utf8')).release;
   const siteBase = baseUrl ?? `/media/${catalogRelease}/campus`;
-  const target = store ?? fsStore(join(rootDir, 'public/media', catalogRelease, 'campus'));
+  const target = store ?? fsStore(preview ? join(rootDir, 'archives/campus-preview')
+    : join(rootDir, 'public/media', catalogRelease, 'campus'));
   const summary = [];
-  for (const [qid, spec] of Object.entries(registry)) {
-    const catalog = readCatalog(rootDir, spec.catalog);
-    summary.push(await exportSchool({
-      qid, catalog, release: catalogRelease, baseUrl: siteBase,
-      rootDir, store: target, cacheDirs,
-    }));
+  const versionDir = join(rootDir, 'archives/campus-v1');
+  const files = preview
+    ? (await readdir(versionDir)).filter(name => name.endsWith('.json')).sort()
+    : Object.keys(registry).map(id => id + '.json');
+  for (const name of files) {
+    const qid = name.slice(0, -5);
+    const file = !preview && registry[qid]?.album ? join(rootDir, registry[qid].album) : join(versionDir, name);
+    const album = JSON.parse(await readFile(file, 'utf8'));
+    if (qid !== album.qid) throw new Error(`E_REGISTRY_QID: ${qid}`);
+    const cache = cacheCandidates(rootDir, qid).find(dir => existsSync(dir)) ?? join(rootDir, 'archives/campus', qid);
+    const receipts = await readReceipts(join(receiptRoot, qid), qid, process.env.CAMPUS_RUN_ID);
+    const manifest = await materialize(album, file, { release: catalogRelease, preview, cache, store: target, receipts });
+    summary.push({ qid, manifest, photos: manifest.photos.length });
+  }
+  for (const { qid, manifest } of summary) {
+    await target.put(qid + '.json', Buffer.from(JSON.stringify(manifest)));
   }
   return { release: catalogRelease, baseUrl: siteBase, schools: summary };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const result = await exportSite({});
+  const preview = process.argv.includes('--preview');
+  const result = await exportSite({ preview });
   for (const school of result.schools) {
-    console.log(`${school.qid}: ${school.photos} photos, ${school.missing.length} missing`);
+    console.log(`${school.qid}: ${school.photos} photos (${preview ? 'local preview' : 'site'})`);
   }
-  const manifestDir = join(root, 'public/media', result.release, 'campus');
-  await mkdir(manifestDir, { recursive: true });
-  for (const school of result.schools) {
-    const manifestPath = join(manifestDir, `${school.qid}.json`);
-    const tmp = manifestPath + '.tmp';
-    await writeFile(tmp, JSON.stringify(school.manifest));
-    await rename(tmp, manifestPath);
-  }
-  console.log(`campus bundle under ${manifestDir}`);
 }

@@ -4,6 +4,8 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
+import { authorized, cleanTitle } from '../../src/lib/campus.mjs';
+export { authorized };
 
 export const sha = (data) => createHash('sha256').update(data).digest('hex');
 
@@ -11,27 +13,6 @@ export const HASH_RE = /^[a-f0-9]{64}$/;
 
 const PART_LIMITS = [35, 30, 20];
 const DIVERSITY_WEIGHTS = [8, 4, 3];
-
-/**
- * A reviewed Commons entry is eligible only when its author, license,
- * license URL and source page are internally consistent. Entries that fail
- * any check are rejected before any byte is read or scored.
- */
-export function authorized(item) {
-  const license = /^(CC BY|CC BY-SA) ([1-4]\.0|2\.5)$/.exec(item.license);
-  const path = license
-    ? 'licenses/' + (license[1] === 'CC BY' ? 'by' : 'by-sa') + '/' + license[2]
-    : item.license === 'CC0'
-      ? 'publicdomain/zero/1.0'
-      : null;
-  return (
-    item.reviewed === true &&
-    Boolean(item.author?.trim()) &&
-    Boolean(path) &&
-    /^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s]+$/u.test(item.source) &&
-    ['', '/', '/deed.en'].some((end) => item.licenseUrl === 'https://creativecommons.org/' + path + end)
-  );
-}
 
 /**
  * Score the unique eligible record set. Diversity is computed after dedupe so
@@ -78,7 +59,7 @@ export async function loadRecords(items, read) {
     const previous = uniques.get(item.hash);
     const credit = {
       author: item.author,
-      title: item.title,
+      title: cleanTitle(item.title),
       license: item.license,
       licenseUrl: item.licenseUrl,
       source: item.source,

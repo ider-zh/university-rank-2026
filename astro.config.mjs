@@ -9,5 +9,5 @@ export default defineConfig({
     allowedHosts: ['lambdax220'],
   },
   integrations: [react()],
-  vite: { plugins: [tailwindcss()] },
+  vite: { define: { __CAMPUS_QA__: 'false' }, plugins: [tailwindcss()] },
 });

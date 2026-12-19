@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#071224;--ink:#eff6ff;--muted:#a1b6d2;--line:#243b56;--aqua:#58e6d1;--blue:#77acff;--amber:#ffca78}
+body{margin:0;background:radial-gradient(ellipse at 60% 0,#0e2542,transparent 53%),var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1180px,93%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#081526}
+header div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{height:68px}
+header img{filter:brightness(0) invert(1);margin-right:auto}
+select{padding:5px 7px;border:1px solid #37506e;background:#10223a;border-radius:6px;font:inherit;font-size:13px}
+main{padding:28px 0 48px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em}
+h2{font-size:18px;margin:28px 0 12px;letter-spacing:.01em}
+h3{font-size:16px;font-weight:600}
+p,small,.muted,time{font-size:13px;color:var(--muted)}
+p{margin-top:6px}
+b{font-weight:600}
+strong{font-family:"Cascadia Mono",Consolas,monospace;font-size:clamp(26px,2.6vw,36px);font-weight:600;line-height:1.35;letter-spacing:-.04em;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card,.band{border:1px solid var(--line);border-radius:12px;background:#0e1f36;padding:19px 21px;min-width:0}
+.card{display:flex;flex-direction:column;gap:9px}
+.card .foot{margin-top:auto;padding-top:9px;border-top:1px solid var(--line)}
+.top{grid-template-columns:minmax(0,1fr) minmax(0,2.04fr);margin-top:22px}
+.lead{background:linear-gradient(130deg,#123356,#0e203a);gap:5px}
+.lead strong{color:var(--aqua);font-size:clamp(32px,3.3vw,46px)}
+.lead strong+small{margin-top:10px}
+.lead b{font:600 21px Consolas,monospace}
+.badge,#indicator{font-size:13px;color:var(--aqua);display:inline-flex;align-items:center;gap:7px}
+.badge:before,#indicator:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;flex:none}
+.warn,#indicator.warn{color:var(--amber)}
+.bad{color:#ff9696}
+.split{display:flex;gap:20px;flex-wrap:wrap}
+.split span{display:grid;gap:2px}
+.split b{font-size:19px}
+.chart{display:flex;align-items:end;gap:6px;min-height:140px;margin:5px 0 0;background:repeating-linear-gradient(0deg,#2c425d 0 1px,transparent 1px 35px)}
+.bar{flex:1;min-width:0;display:flex;align-items:end;height:140px;cursor:crosshair}
+.bar svg{width:100%;height:100%;overflow:visible}
+.bar rect{fill:#628feb}
+.bar:last-child rect,.bar:hover rect,.bar:focus rect{fill:var(--aqua)}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.axis span{flex:1;text-align:center}
+.chartInfo{color:var(--aqua);font-size:14px}
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+.band div{display:grid;gap:5px}
+.batches{margin-top:14px}
+.agent:has(>.row:only-child){align-self:start}
+.lead small,.agent p,.split small{overflow-wrap:anywhere}
+.activity{padding:5px 20px}
+.activity div{display:grid;grid-template-columns:160px 1fr auto;gap:18px;align-items:center;border-top:1px solid var(--line);padding:11px 0}
+.activity div:first-child{border:0}
+.activity time{font-family:Consolas,monospace}
+.agent p{margin-top:0}
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid>.card:last-child:nth-child(odd){grid-column:1/-1}
+.top{grid-template-columns:1fr}
+.top .lead{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.lead .foot,.lead .row{grid-column:1/-1}
+.lead strong+small{margin:0}
+.lead strong{grid-column:1;grid-row:2}
+.lead b{grid-column:2;grid-row:2}
+}
+@media(max-width:640px){
+.wrap{width:92%}
+main{padding-top:20px}
+.grid,.top .lead{display:flex;flex-direction:column;align-items:stretch}
+header img{width:86px}
+header div{height:58px;gap:8px}
+.card,.band{padding:16px}
+.band{grid-template-columns:repeat(2,minmax(0,1fr))}
+.activity div{grid-template-columns:1fr auto;gap:3px 8px}
+.activity time{grid-column:1/-1}
+.chart{gap:3px}
+.axis span:nth-child(even):not(:last-child){visibility:hidden}
+h2{margin-top:22px}
+.split{gap:10px 20px}
+.row{gap:6px}
+}
