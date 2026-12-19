@@ -1,0 +1,84 @@
+{
+  "schema": "province-lines/1",
+  "generated_at": "2026-12-19T03:21:30Z",
+  "batch": "gaokao-cn-20261219",
+  "year": 2026,
+  "whitelist": {
+    "accepted-2026.paths": "5a89ebb18ca7c65b21f2290c5deaefe3e4df6be618a764998613a57ca574aec9",
+    "accepted-2026.sha256": "7f6cfd81809d92683ea50e6220f21a5dec99fc35d6d394bd3caee24bc0bfef12",
+    "audit-2026b.json": "f0581b7a5a8aa2360200910d4381fbf13e34e2dbbe1350fd7266fa764a0cc12e",
+    "schools.csv": "a64ab9ffddd0337a47c77342ddc0aaa8ba7450ca78332323388275cbda34d332",
+    "verify-hist-final.entities.jsonl": "24de81a5c68d6a2c830de9e96a1ebf9195d2df2c395e878b651391b831d8ff38"
+  },
+  "whitelist_verified": true,
+  "files_verified": 6112,
+  "partitions": {
+    "complete": 5440,
+    "empty": 582,
+    "repaired": 90,
+    "total": 6112
+  },
+  "rows": {
+    "total": 565845,
+    "school": 34212,
+    "group": 125606,
+    "major": 406027
+  },
+  "coverage": {
+    "school_rows": 159818,
+    "school_codes": 2809,
+    "major_rows": 406027,
+    "major_codes": 2721,
+    "schools_any_line": 2810
+  },
+  "reconciliation": {
+    "ok": true,
+    "per_province_match": true,
+    "sample_rows_checked": 3858,
+    "sample_mismatches": 0,
+    "duplicate_keys": 0
+  },
+  "mapping": {
+    "key": "school_id",
+    "qid_mapped": 0,
+    "qid_unmapped": 2810,
+    "note": "entity_id 等于 school_id 且存在回填，未作为排名实体键使用"
+  },
+  "samples": [
+    {
+      "file": "school-lines.json",
+      "sha256": "c9f2e782f80f78fc0c7dcaef7b1d4ec7d0a50cdd179e311aace84c24cdf89158",
+      "bytes": 1793
+    },
+    {
+      "file": "group-lines.json",
+      "sha256": "935d85b4f502a90fc019d0cbf5297bfe4bd79ee4ec5c98faa0fd534b43521730",
+      "bytes": 10399
+    },
+    {
+      "file": "major-lines.json",
+      "sha256": "74a009a998014636d2c15b12839b7dcfcfc29c51a0bb6d46efe1f5487269607d",
+      "bytes": 4348
+    },
+    {
+      "file": "trend.json",
+      "sha256": "b6a78c8deb171ab2488dab9397b511de0200469c961829c2512ee9a184f477b7",
+      "bytes": 2500
+    },
+    {
+      "file": "coverage.json",
+      "sha256": "27facc60271efa312bda83d0612d66bd09db4e05d0894e4e016d81b830b5443f",
+      "bytes": 4485
+    },
+    {
+      "file": "unmapped-sample.json",
+      "sha256": "5c729a2e7c4cf6c95cbcc3f60520290d2f6396931e99edc56994d770b68bfdec",
+      "bytes": 734
+    },
+    {
+      "file": "reconcile.json",
+      "sha256": "3fbafcd2a21bd866b54c2a0dcb5f66ddaba98835d66b9b1d165f51db8c85b501",
+      "bytes": 4574
+    }
+  ]
+}

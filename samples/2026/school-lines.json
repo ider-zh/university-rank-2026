@@ -1,0 +1,69 @@
+{
+  "query": "/v1/school-lines?school_id=140&province=33",
+  "response": {
+    "rows": [
+      {
+        "kind": "school",
+        "major_form": null,
+        "school": {
+          "id": 140,
+          "qid": null,
+          "title": "清华大学",
+          "province": "北京",
+          "campus": null,
+          "campus_text": null
+        },
+        "admission": {
+          "province_id": 33,
+          "province": "浙江",
+          "year": 2026,
+          "batch_id": "1570",
+          "batch_name": "普通类一段",
+          "subject_category": "综合",
+          "admission_type": "普通类",
+          "group": null,
+          "group_name": "",
+          "group_subject": ""
+        },
+        "major": null,
+        "line_type": "院校录取线",
+        "score_min": {
+          "value": 700,
+          "status": "numeric",
+          "display": "700"
+        },
+        "rank_min": {
+          "value": 80,
+          "status": "numeric",
+          "display": "80"
+        },
+        "plan_count": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_max": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_average": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_proscore": {
+          "value": 494,
+          "status": "numeric"
+        },
+        "diff": {
+          "value": 206,
+          "status": "numeric"
+        },
+        "source_record_id": "row:7e0e709da3b5d91b0a3356b64dbffa80d1ff19e5244188a5509af8ba5d17ee02",
+        "match_key": "school|140||33|2026|普通类一段|综合|普通类|",
+        "compare_key": "school|140||33|普通类一段|综合|普通类|"
+      }
+    ],
+    "count": 1,
+    "total": 1,
+    "truncated": false
+  }
+}

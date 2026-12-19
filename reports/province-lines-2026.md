@@ -85,5 +85,6 @@
 | 静态导出 | `scripts/province-lines/export.py` → `dist/province-lines/` |
 | 契约测试 | `tests/province-lines/test_ingest.py`（7 项） |
 | 接口文档 | `docs/province-lines-api.md` |
+| Jack 交接（键、字段、回执、样例） | `docs/jack-handover-2026.md`、`samples/2026/` |
 
 未做：采集（不重复采集）、发布、页面实现、QID 映射、2020–2025 接入。

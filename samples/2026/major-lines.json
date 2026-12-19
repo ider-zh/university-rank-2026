@@ -1,0 +1,138 @@
+{
+  "query": "/v1/major-lines?school_id=140&province=22&limit=2",
+  "response": {
+    "rows": [
+      {
+        "kind": "major",
+        "major_form": "experimental",
+        "school": {
+          "id": 140,
+          "qid": null,
+          "title": "清华大学",
+          "province": null,
+          "campus": null,
+          "campus_text": "（经管学院、法学院、至善书院、外文实验班等）（社会学（等专业））"
+        },
+        "admission": {
+          "province_id": 22,
+          "province": "吉林",
+          "year": 2026,
+          "batch_id": null,
+          "batch_name": "本科批",
+          "subject_category": "历史类",
+          "admission_type": "-",
+          "group": "624269",
+          "group_name": "（006）",
+          "group_subject": "首选历史，再选不限"
+        },
+        "major": {
+          "code": "008",
+          "name": "文科试验班类（经管学院、法学院、至善书院、外文实验班等）（社会学（等专业））",
+          "spe_id": "2727",
+          "special_id": "95719"
+        },
+        "line_type": "专业录取线",
+        "score_min": {
+          "value": 668,
+          "status": "numeric",
+          "display": "668"
+        },
+        "rank_min": {
+          "value": 38,
+          "status": "numeric",
+          "display": "38"
+        },
+        "plan_count": {
+          "value": null,
+          "status": "blank"
+        },
+        "score_max": {
+          "value": 695,
+          "status": "numeric"
+        },
+        "score_average": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_proscore": {
+          "value": 343,
+          "status": "numeric"
+        },
+        "diff": {
+          "value": null,
+          "status": "blank"
+        },
+        "source_record_id": "id:gkspecialscore2026211356",
+        "match_key": "major|140||22|2026|本科批|历史类|-|624269|008|2727|95719|文科试验班类（经管学院、法学院、至善书院、外文实验班等）（社会学（等专业））",
+        "compare_key": "major|140||22|本科批|历史类|-|624269|008|文科试验班类（经管学院、法学院、至善书院、外文实验班等）（社会学（等专业））"
+      },
+      {
+        "kind": "major",
+        "major_form": "experimental",
+        "school": {
+          "id": 140,
+          "qid": null,
+          "title": "清华大学",
+          "province": null,
+          "campus": null,
+          "campus_text": "（外文实验班）（国家专项计划）（英语）"
+        },
+        "admission": {
+          "province_id": 22,
+          "province": "吉林",
+          "year": 2026,
+          "batch_id": null,
+          "batch_name": "本科批",
+          "subject_category": "历史类",
+          "admission_type": "-",
+          "group": "624270",
+          "group_name": "（007）",
+          "group_subject": "首选历史，再选不限"
+        },
+        "major": {
+          "code": "009",
+          "name": "文科试验班类（外文实验班）（国家专项计划）（英语）",
+          "spe_id": "2727",
+          "special_id": "95719"
+        },
+        "line_type": "专业录取线",
+        "score_min": {
+          "value": 640,
+          "status": "numeric",
+          "display": "640"
+        },
+        "rank_min": {
+          "value": 214,
+          "status": "numeric",
+          "display": "214"
+        },
+        "plan_count": {
+          "value": null,
+          "status": "blank"
+        },
+        "score_max": {
+          "value": 640,
+          "status": "numeric"
+        },
+        "score_average": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_proscore": {
+          "value": 343,
+          "status": "numeric"
+        },
+        "diff": {
+          "value": null,
+          "status": "blank"
+        },
+        "source_record_id": "id:gkspecialscore2026211355",
+        "match_key": "major|140||22|2026|本科批|历史类|-|624270|009|2727|95719|文科试验班类（外文实验班）（国家专项计划）（英语）",
+        "compare_key": "major|140||22|本科批|历史类|-|624270|009|文科试验班类（外文实验班）（国家专项计划）（英语）"
+      }
+    ],
+    "count": 2,
+    "total": 23,
+    "truncated": true
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "query": "/v1/reconcile",
+  "response": {
+    "expected": {
+      "school_rows": 159818,
+      "major_rows": 406027
+    },
+    "actual": {
+      "school_rows": 159818,
+      "major_rows": 406027,
+      "kinds": {
+        "group": 125606,
+        "major": 406027,
+        "school": 34212
+      }
+    },
+    "partitions": {
+      "complete": 5440,
+      "empty": 582,
+      "repaired": 90
+    },
+    "repair_used": 90,
+    "skipped": 0,
+    "duplicate_dedup_keys": 0,
+    "missing_score_min": 0,
+    "per_province": [
+      {
+        "province_id": 11,
+        "province": "北京",
+        "school_rows": 2005,
+        "major_rows": 3040
+      },
+      {
+        "province_id": 12,
+        "province": "天津",
+        "school_rows": 3509,
+        "major_rows": 4073
+      },
+      {
+        "province_id": 13,
+        "province": "河北",
+        "school_rows": 5772,
+        "major_rows": 50371
+      },
+      {
+        "province_id": 14,
+        "province": "山西",
+        "school_rows": 8971,
+        "major_rows": 9747
+      },
+      {
+        "province_id": 15,
+        "province": "内蒙古",
+        "school_rows": 7429,
+        "major_rows": 21600
+      },
+      {
+        "province_id": 21,
+        "province": "辽宁",
+        "school_rows": 3523,
+        "major_rows": 21420
+      },
+      {
+        "province_id": 22,
+        "province": "吉林",
+        "school_rows": 5314,
+        "major_rows": 17897
+      },
+      {
+        "province_id": 23,
+        "province": "黑龙江",
+        "school_rows": 6582,
+        "major_rows": 7437
+      },
+      {
+        "province_id": 31,
+        "province": "上海",
+        "school_rows": 1952,
+        "major_rows": 2098
+      },
+      {
+        "province_id": 32,
+        "province": "江苏",
+        "school_rows": 7062,
+        "major_rows": 7749
+      },
+      {
+        "province_id": 33,
+        "province": "浙江",
+        "school_rows": 2583,
+        "major_rows": 25743
+      },
+      {
+        "province_id": 34,
+        "province": "安徽",
+        "school_rows": 9439,
+        "major_rows": 10311
+      },
+      {
+        "province_id": 35,
+        "province": "福建",
+        "school_rows": 5745,
+        "major_rows": 12335
+      },
+      {
+        "province_id": 36,
+        "province": "江西",
+        "school_rows": 2610,
+        "major_rows": 9843
+      },
+      {
+        "province_id": 37,
+        "province": "山东",
+        "school_rows": 3459,
+        "major_rows": 38812
+      },
+      {
+        "province_id": 41,
+        "province": "河南",
+        "school_rows": 8695,
+        "major_rows": 15277
+      },
+      {
+        "province_id": 42,
+        "province": "湖北",
+        "school_rows": 7877,
+        "major_rows": 7365
+      },
+      {
+        "province_id": 43,
+        "province": "湖南",
+        "school_rows": 8716,
+        "major_rows": 9916
+      },
+      {
+        "province_id": 44,
+        "province": "广东",
+        "school_rows": 9353,
+        "major_rows": 9000
+      },
+      {
+        "province_id": 45,
+        "province": "广西",
+        "school_rows": 8216,
+        "major_rows": 9966
+      },
+      {
+        "province_id": 46,
+        "province": "海南",
+        "school_rows": 4024,
+        "major_rows": 4197
+      },
+      {
+        "province_id": 50,
+        "province": "重庆",
+        "school_rows": 4313,
+        "major_rows": 26387
+      },
+      {
+        "province_id": 51,
+        "province": "四川",
+        "school_rows": 3375,
+        "major_rows": 11418
+      },
+      {
+        "province_id": 52,
+        "province": "贵州",
+        "school_rows": 5183,
+        "major_rows": 36273
+      },
+      {
+        "province_id": 53,
+        "province": "云南",
+        "school_rows": 4890,
+        "major_rows": 8313
+      },
+      {
+        "province_id": 54,
+        "province": "西藏",
+        "school_rows": 51,
+        "major_rows": 206
+      },
+      {
+        "province_id": 61,
+        "province": "陕西",
+        "school_rows": 1947,
+        "major_rows": 6752
+      },
+      {
+        "province_id": 62,
+        "province": "甘肃",
+        "school_rows": 8290,
+        "major_rows": 7358
+      },
+      {
+        "province_id": 63,
+        "province": "青海",
+        "school_rows": 573,
+        "major_rows": 2647
+      },
+      {
+        "province_id": 64,
+        "province": "宁夏",
+        "school_rows": 1292,
+        "major_rows": 3560
+      },
+      {
+        "province_id": 65,
+        "province": "新疆",
+        "school_rows": 7068,
+        "major_rows": 4916
+      }
+    ]
+  }
+}
