@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import { buildRecords, validateManifest, altText, buildManifest } from '../scripts/campus/manifest.mjs';
 import { exportSchool, memoryStore, fsStore } from '../scripts/campus/export-site.mjs';
 import { authorized, HASH_RE } from '../scripts/campus/album.mjs';
-import { licensed } from '../src/lib/campus.mjs';
+import { licensed, readManifest } from '../src/lib/campus.mjs';
 
 const sha = (data) => createHash('sha256').update(data).digest('hex');
 
@@ -197,4 +197,40 @@ test('buildManifest keeps a per-school id and stable public URLs', async () => {
   const manifest = buildManifest('Q13371', 'catalog-test', records, '/media/catalog-test/campus');
   assert.equal(manifest.id, 'Q13371');
   assert.match(manifest.photos[0].url, /^\/media\/catalog-test\/campus\/Q13371\//);
+});
+
+const responseLike = (ok, contentType, body) => ({
+  ok,
+  headers: { get: (name) => (name === 'content-type' ? contentType : null) },
+  json: async () => body,
+});
+
+test('readManifest treats a 200 text/html SPA fallback as no gallery', async () => {
+  const htmlResponse = {
+    ok: true,
+    headers: { get: () => 'text/html; charset=utf-8' },
+    json: async () => { throw new SyntaxError('Unexpected token <'); },
+  };
+  assert.equal(await readManifest(htmlResponse, 'Q49088', 'catalog-test', false), null);
+});
+
+test('readManifest treats a 404 and a malformed JSON body as no gallery', async () => {
+  const notFound = responseLike(false, 'application/json', {});
+  assert.equal(await readManifest(notFound, 'Q49088', 'catalog-test', false), null);
+  const badJson = {
+    ok: true,
+    headers: { get: () => 'application/json; charset=utf-8' },
+    json: async () => { throw new SyntaxError('Unexpected token'); },
+  };
+  assert.equal(await readManifest(badJson, 'Q49088', 'catalog-test', false), null);
+  const wrongId = responseLike(true, 'application/json', { schemaVersion: 1, release: 'catalog-test', id: 'Q13371', photos: [] });
+  assert.equal(await readManifest(wrongId, 'Q49088', 'catalog-test', false), null);
+});
+
+test('readManifest passes through a valid manifest unchanged', async () => {
+  const bytes = await webpFixture('#8a2b2e');
+  const records = await buildRecords([entryFromBytes(bytes)], async () => bytes);
+  const manifest = buildManifest('Q13371', 'catalog-test', records, '/media/catalog-test/campus');
+  const response = responseLike(true, 'application/json', manifest);
+  assert.deepEqual(await readManifest(response, 'Q13371', 'catalog-test', false), manifest);
 });

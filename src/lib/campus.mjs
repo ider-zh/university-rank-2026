@@ -97,3 +97,25 @@ export function validManifest(value, id, release, preview = false) {
   }
   return true;
 }
+
+/**
+ * Read a campus manifest response and return the validated manifest, or null
+ * when the school has no gallery. A 404, an SPA HTML fallback (200 text/html),
+ * or a malformed body all resolve to null: the caller must never render a
+ * broken image or surface a parse error in the UI. Diagnostic details may be
+ * logged in development, but the page itself stays intact.
+ */
+export async function readManifest(response, id, release, preview = false) {
+  if (response == null || response.ok === false) return null;
+  const type = typeof response.headers?.get === 'function'
+    ? response.headers.get('content-type') ?? ''
+    : '';
+  if (!type.includes('application/json')) return null;
+  let value = null;
+  try {
+    value = await response.json();
+  } catch {
+    return null;
+  }
+  return validManifest(value, id, release, preview) ? value : null;
+}

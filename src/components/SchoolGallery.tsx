@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { validManifest, altText, captionFor } from '../lib/campus.mjs';
+import { readManifest, altText, captionFor } from '../lib/campus.mjs';
 import type { Locale } from '../lib/catalog-types';
 
 type Credit = {
@@ -38,6 +38,7 @@ const PART_LIMITS = [35, 30, 20, 15];
 const labels: Record<Locale, {
   heading: string; thumbs: string; score: string; credits: string; prev: string; next: string; close: string;
   subject: string; quality: string; composition: string; diversity: string; low: string; countUnit: string;
+  rightsPending: string;
 }> = {
   zh: {
     heading: '校园相册', thumbs: '缩略图', score: '评分', credits: '图片来源与授权', prev: '上一张', next: '下一张', close: '关闭',
@@ -72,12 +73,13 @@ export default function SchoolGallery({ id, locale, release }: {
     const controller = new AbortController();
     fetch(`/media/${release}/campus/${id}.json`, { signal: controller.signal, credentials: 'omit' })
       .then(async (response) => {
-        if (!response.ok) throw new Error('missing');
-        return response.json();
+        // 404, SPA HTML fallback and malformed bodies all resolve to null:
+        // the gallery simply stays hidden instead of showing a broken image.
+        if (controller.signal.aborted) return null;
+        return readManifest(response, id, release, previewMode);
       })
       .then((value) => {
-        if (controller.signal.aborted) return;
-        if (!validManifest(value, id, release, previewMode)) return;
+        if (!value) return;
         setManifest(value);
         try {
           const raw = sessionStorage.getItem(storageKey);
