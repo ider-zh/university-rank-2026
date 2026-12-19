@@ -1,0 +1,14 @@
+{
+  "summary": {
+    "pairs": 71521,
+    "no2026": 0,
+    "no2025": 221,
+    "noSameSubject": 0,
+    "ambiguous": 5,
+    "scoreMismatch": 0,
+    "matched": 71295,
+    "published": 33490,
+    "publishedBad": 0
+  },
+  "examples": []
+}

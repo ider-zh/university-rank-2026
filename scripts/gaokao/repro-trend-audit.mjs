@@ -26,7 +26,7 @@ function load(year) {
       const rec = { r, s, p: p.id, file: `public/data/gaokao-${year}/${f.file}`, line: r[17] };
       if (year === '2026') majors.set(`${r[0]}|${p.id}|${r[17]}`, rec);
       else {
-        const k = `${r[0]}|${p.id}|${str(s, r[19])}|${str(s, r[18])}`;
+        const k = `${r[0]}|${p.id}|${str(s, r[19])}|${str(s, r[18]).split('（')[0]}`;
         if (!majors.has(k)) majors.set(k, []);
         majors.get(k).push(rec);
       }
@@ -50,9 +50,11 @@ const pairs = fs.readFileSync(pairsPath, 'utf8').trim().split('\n').map(line => 
 const summary = { pairs: pairs.length, pairsSha256: sha(pairsPath), y2025IndexSha256: A.indexSha, y2026IndexSha256: B.indexSha, bothGrouped: 0, groupLineUnique: 0, typeEqual: 0, typeDiff: 0, nameDiff: 0, reqDiff: 0, majorTypeKnown: 0, majorTypeMissing: 0, labelMajorLine: 0, labelGroupMin: 0, labelUnclear: 0, labelAnomaly: 0 };
 const selected = [], excluded = [];
 for (const p of pairs) {
-  const aList = A.majors.get(`${p.school_id}|${p.province}|${p.major_code}|${p.major_name}`);
   const b = B.majors.get(`${p.school_id}|${p.province}|${p.source_line}`);
-  if (!aList || aList.length !== 1 || !b) continue;
+  if (!b) continue;
+  const aList = (A.majors.get(`${p.school_id}|${p.province}|${p.major_code}|${p.major_name}`) || [])
+    .filter(x => str(x.s, x.r[1]) === str(b.s, b.r[1]));
+  if (aList.length !== 1) continue;
   const a = aList[0];
   if (typeOf(a.s, a.r) && typeOf(b.s, b.r)) summary.majorTypeKnown++;
   else summary.majorTypeMissing++;
