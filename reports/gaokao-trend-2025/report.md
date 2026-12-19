@@ -287,7 +287,7 @@ node --test tests/gaokao-trend.test.mjs
 
 ## 十九、旧发布 141 条逐条核对（2026-12-19）
 
-旧 141 条按旧原因分布：same 78、name 55、noGroup 5、type 2、notUnique 1；按 `trend` 分布：none 137、multiple 4。
+旧 141 条按旧原因分布：same 78、name 55、noGroup 5、type 2、notUnique 1；按 `trend` 分布：none 137、multiple 4；按标签 group-min 74、major-line 67，即 group-min no2025 72 + ambiguous 2，major-line no2025 65 + ambiguous 2。
 
 | 对账项 | 条数 |
 | --- | ---: |

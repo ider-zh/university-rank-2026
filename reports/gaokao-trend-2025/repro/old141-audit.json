@@ -22,6 +22,10 @@
     "none": 137,
     "multiple": 4
   },
+  "old141ByLabel": {
+    "group-min": 74,
+    "major-line": 67
+  },
   "old141BothGrouped": 136,
   "old141NotBothGrouped": 5,
   "independentBothUnlocated": 141,
@@ -215,7 +219,7 @@
   },
   "outputs": {
     "jsonl": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-gaokao-lines\\reports\\gaokao-trend-2025\\repro\\old141-audit.jsonl",
-    "jsonlSha256": "0b3366c7262ecdf142cecca457f158687f07e47c3d375f6ece874695277ad895",
+    "jsonlSha256": "ed6badd0753133a43839f4d1cdce630692e93971f8e3766f45ae7c6267c3199e",
     "json": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-gaokao-lines\\reports\\gaokao-trend-2025\\repro\\old141-audit.json"
   }
 }

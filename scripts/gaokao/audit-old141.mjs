@@ -75,10 +75,13 @@ function identifier(s) {
 
 const byReason = {};
 const byTrend = {};
+const byLabel = {};
 const rows = [];
 for (const r of old) {
   byReason[r.reason] = (byReason[r.reason] || 0) + 1;
   byTrend[r.trend] = (byTrend[r.trend] || 0) + 1;
+  const label = r.original?.label ?? r.label ?? null;
+  byLabel[label] = (byLabel[label] || 0) + 1;
   const a = r.original?.source25;
   const b = r.original?.source26;
   const bothGrouped =
@@ -102,7 +105,7 @@ for (const r of old) {
     province: r.key[0],
     school: r.key[1],
     line2026: r.key[2],
-    label: r.label,
+    label: r.original?.label ?? r.label ?? null,
     oldReason: r.reason,
     oldTrend: r.trend,
     classification,
@@ -131,6 +134,7 @@ const summary = {
   },
   old141ByReason: byReason,
   old141ByTrend: byTrend,
+  old141ByLabel: byLabel,
   old141BothGrouped: bothGroupedRows.length,
   old141NotBothGrouped: rows.length - bothGroupedRows.length,
   independentBothUnlocated: bothUnlocated.length,

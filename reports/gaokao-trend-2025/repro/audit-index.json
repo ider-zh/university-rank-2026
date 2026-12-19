@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:05:47.6361409+08:00",
+  "generatedAt": "2026-12-19T15:07:10.3276707+08:00",
   "trendState": "closed",
   "note": "离线核验索引；不恢复趋势，不发布新趋势数据。",
   "artifacts": [
@@ -15,13 +15,13 @@
     },
     {
       "name": "old141-audit.jsonl",
-      "bytes": 299028,
-      "sha256": "0b3366c7262ecdf142cecca457f158687f07e47c3d375f6ece874695277ad895"
+      "bytes": 301915,
+      "sha256": "ed6badd0753133a43839f4d1cdce630692e93971f8e3766f45ae7c6267c3199e"
     },
     {
       "name": "old141-audit.json",
-      "bytes": 5946,
-      "sha256": "4fe35a004ae7a6b4c45c297f9a67d0429d7bd562a3f234f4022242f5fa9d70b1"
+      "bytes": 6014,
+      "sha256": "753f94ab2f023631e5ed73492c15be280c989aeb62da86d562c3b05bbadb2e48"
     },
     {
       "name": "known20-audit.jsonl",
