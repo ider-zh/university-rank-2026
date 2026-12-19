@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const dir = new URL('../public/data/gaokao-2025/', import.meta.url);
 const index = JSON.parse(readFileSync(new URL('index.json', dir)));
@@ -72,23 +72,7 @@ test('school 2869 has 206 Sichuan rows and 290 nationally', () => {
   assert.equal(total, 290);
 });
 
-test('trend shards ship only the strict comparable pairs with an accepted label', () => {
-  const trend = JSON.parse(readFileSync(new URL('../public/data/gaokao-trend/2025-2026/index.json', import.meta.url)));
-  assert.equal(trend.from, 2025);
-  assert.equal(trend.to, 2026);
-  assert.equal(trend.total, 33631);
-  assert.deepEqual(trend.dropped, { unclear: 37779, anomaly: 111 });
-  let count = 0, group = 0;
-  for (const id of Object.keys(trend.provinces)) {
-    const body = JSON.parse(readFileSync(new URL(`../public/data/gaokao-trend/2025-2026/${id}.json`, import.meta.url)));
-    assert.equal(body.province, Number(id));
-    for (const pair of body.pairs) {
-      assert.ok(['m', 'g'].includes(pair[9]));
-      assert.ok(Number.isInteger(pair[5]) && Number.isInteger(pair[7]));
-      if (pair[9] === 'g') group += 1;
-      count += 1;
-    }
-  }
-  assert.equal(count, trend.total);
-  assert.equal(group, 17438);
+test('2025-2026 trend stays unpublished until its denominators are verified', () => {
+  assert.equal(existsSync(new URL('../public/data/gaokao-trend/2025-2026', import.meta.url)), false);
 });
+
