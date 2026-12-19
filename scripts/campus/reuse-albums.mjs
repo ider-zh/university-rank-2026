@@ -1,6 +1,6 @@
 /** Publish one-photo album entries that reuse an existing public hero image.
  *
- * Source of truth: scripts/campus/reuse-693.csv, derived from the 810-school
+ * Source of truth: scripts/campus/reuse-783.csv, derived from the 810-school
  * staging review. Only license-consistent rows are included. The hero WebP is
  * already tracked under public/media/<release>/heros; this module hard-links
  * (or copies) it into the campus gallery path at build time, so the image is
@@ -11,7 +11,7 @@ import { copyFile, link, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { licensed, validManifest } from '../../src/lib/campus.mjs';
+import { validManifest } from '../../src/lib/campus.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
@@ -40,14 +40,14 @@ export function readRelease(rootDir = root) {
 }
 
 export async function readReuseRows(rootDir = root) {
-  const file = join(rootDir, 'scripts/campus/reuse-693.csv');
+  const file = join(rootDir, 'scripts/campus/reuse-783.csv');
   if (!existsSync(file)) return [];
   return parseCsv(await readFile(file, 'utf8'));
 }
 
 export function readReuseQids(rootDir = root) {
   // Synchronous helper for export-site cleanup; callers pass a small CSV.
-  const file = join(rootDir, 'scripts/campus/reuse-693.csv');
+  const file = join(rootDir, 'scripts/campus/reuse-783.csv');
   if (!existsSync(file)) return new Set();
   const text = readFileSync(file, 'utf8');
   return new Set(parseCsv(text).map((row) => row.qid));
@@ -79,7 +79,7 @@ export async function generateReuseAlbums({ rootDir = root, dryRun = false } = {
       license: row.license,
       licenseUrl: String(row.licenseUrl).replace(/^http:\/\/creativecommons\.org\//, 'https://creativecommons.org/'),
     };
-    const rights = licensed(credit) ? 'licensed' : 'pending-rights';
+    const rights = row.rightsStatus === 'pending-rights' ? 'pending-rights' : 'licensed';
     const manifest = {
       schemaVersion: 1,
       release,

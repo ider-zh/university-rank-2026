@@ -28,7 +28,7 @@ async function albumIndex() {
 }
 
 function reuseCount() {
-  const file = 'scripts/campus/reuse-693.csv';
+  const file = 'scripts/campus/reuse-783.csv';
   if (!existsSync(file)) return 0;
   return readFileSync(file, 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).length - 1;
 }

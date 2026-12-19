@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-19T16:42:02.031Z",
+  "generatedAt": "2026-12-19T17:00:21.978Z",
   "catalogSchools": 1000,
-  "albums": 723,
-  "photos": 741,
+  "albums": 813,
+  "photos": 831,
   "initialSchools": 30,
   "initialPhotos": 48,
-  "reusedSchools": 693,
-  "reusedPhotos": 693,
-  "gaps": 277,
-  "heroNeedsLicenseReview": 117,
-  "noHero": 160,
-  "liveAlbums": 723,
-  "livePhotos": 741
+  "reusedSchools": 783,
+  "reusedLicensed": 732,
+  "reusedPendingRights": 51,
+  "reusedPhotos": 783,
+  "gaps": 187,
+  "heroNeedsLicenseReview": 27,
+  "noHero": 160
 }
