@@ -58,7 +58,7 @@ node --test tests/campus-*.test.mjs
 |---|---|
 |`E_FILENAME / E_TOP_QID / E_ITEM_QID / E_KEY_QID / E_KEY_HASH`|文件名格式、顶层与文件名、条目与顶层、键前缀、键中文件名分别不符|
 |`E_SCHEMA / E_COUNT / E_DUPLICATE / E_DATE`|结构或字段类型错误、数量不一致、同校哈希重复、日期错误|
-|`E_LICENSE / E_CREDITS / E_SCORE / E_FLAGS`|许可不一致、署名缺失、总分不符、标记错误|
+|`E_CREDITS / E_SCORE / E_FLAGS`|署名缺失、总分不符、标记错误。许可/授权门槛不再阻断发布：缺失权利信息记为 `pending-rights`，仅展示留档，不产生 `E_LICENSE`|
 |`E_ADMISSION / E_AMBIGUOUS_RUN`|正式准入未通过，错误含条目下标和对象键，或回执有多批歧义|
 |`E_HASH / E_FORMAT / E_DIMENSIONS / E_FORBIDDEN / E_READBACK`|对象哈希、格式、尺寸或体积、访问拒绝、读回校验失败|
 
