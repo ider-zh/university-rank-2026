@@ -96,7 +96,7 @@ export async function exportSchool({ qid, catalog, release, baseUrl, rootDir, st
   const reader = readRestored ?? makeFileReader(rootDir, qid, cacheDirs);
   const records = await buildRecords(catalog, reader);
   const entryByHash = new Map(catalog.map((entry) => [entry.hash, entry]));
-  const missing = catalog.filter((entry) => entry.reviewed === true &&
+  const missing = catalog.filter((entry) =>
     !records.some((record) => record.hash === entry.hash));
   for (const record of records) {
     const key = `${qid}/${record.hash}.webp`;
@@ -135,8 +135,11 @@ export async function exportSite({ rootDir = root, release, baseUrl, store, prev
     const file = join(directory, qid + '.json');
     const source = JSON.parse(await readFile(file, 'utf8'));
     if (qid !== source.qid) throw new Error(`E_REGISTRY_QID: ${qid}`);
-    const { album, excluded } = preview ? { album: source, excluded: [] } : selectReleased(source, index, limit);
-    for (const key of excluded) console.warn('E_LICENSE: excluded ' + key);
+    const { album, excluded, unresolved } = preview
+      ? { album: source, excluded: [], unresolved: [] }
+      : selectReleased(source, index, limit);
+    for (const item of excluded) console.warn(`E_EXCLUDED: ${item.reason} ${item.key}`);
+    for (const hash of unresolved) console.warn('E_UNRESOLVED: release pair absent from album ' + qid + ' ' + hash);
     if (!album.items.length) continue;
     const cache = preview ? cacheCandidates(rootDir, qid).find(dir => existsSync(dir)) : join(directory, qid);
     const receipts = preview ? await readReceipts(join(receiptRoot, qid), qid, process.env.CAMPUS_RUN_ID) : undefined;
@@ -168,8 +171,25 @@ export async function exportSite({ rootDir = root, release, baseUrl, store, prev
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const preview = process.argv.includes('--preview');
-  const result = await exportSite({ preview });
+  const dryRun = process.argv.includes('--dry-run');
+  const store = dryRun ? memoryStore() : undefined;
+  const result = await exportSite({ preview, store });
+  const report = {
+    release: result.release,
+    baseUrl: result.baseUrl,
+    dryRun,
+    schools: result.schools.map(school => ({
+      qid: school.qid,
+      photos: school.photos,
+      rightsPending: school.manifest.photos.filter(p => p.rightsStatus === 'pending-rights').length,
+    })),
+  };
+  if (dryRun) {
+    await mkdir('reports', { recursive: true });
+    await writeFile(join('reports', `campus-dry-run-${result.release}.json`),
+      JSON.stringify(report, null, 2) + '\n');
+  }
   for (const school of result.schools) {
-    console.log(`${school.qid}: ${school.photos} photos (${preview ? 'local preview' : 'site'})`);
+    console.log(`${school.qid}: ${school.photos} photos (${preview ? 'local preview' : 'site'}${dryRun ? ', dry-run' : ''})`);
   }
 }

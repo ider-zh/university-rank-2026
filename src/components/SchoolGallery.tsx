@@ -16,6 +16,7 @@ type Photo = {
   height: number;
   caption: (string | null)[];
   affiliationPending?: boolean;
+  rightsStatus?: 'licensed' | 'pending-rights';
   parts: number[] | null;
   total: number | null;
   low: boolean;
@@ -41,10 +42,12 @@ const labels: Record<Locale, {
   zh: {
     heading: '校园相册', thumbs: '缩略图', score: '评分', credits: '图片来源与授权', prev: '上一张', next: '下一张', close: '关闭',
     subject: '主题', quality: '技术', composition: '构图', diversity: '多样性', low: '评分偏低', countUnit: '张',
+    rightsPending: '权利待补',
   },
   en: {
     heading: 'Campus gallery', thumbs: 'Thumbnails', score: 'Score', credits: 'Image credits and licenses', prev: 'Previous', next: 'Next', close: 'Close',
     subject: 'Subject', quality: 'Quality', composition: 'Composition', diversity: 'Diversity', low: 'Low score', countUnit: 'photos',
+    rightsPending: 'Rights pending',
   },
 };
 
@@ -186,6 +189,9 @@ export default function SchoolGallery({ id, locale, release }: {
               <span className="rounded bg-accent px-2 py-0.5 font-semibold">{t.low}</span>
             )}
             {qaBadges.map(label => <span key={label} className="rounded bg-white/15 px-2 py-0.5">{label}</span>)}
+            {current.rightsStatus === 'pending-rights' && (
+              <span className="rounded bg-accent/80 px-2 py-0.5">{t.rightsPending}</span>
+            )}
             <a href={`/${locale}/image-credits/#${id}`} className="underline underline-offset-4 text-white/90">{t.credits}</a>
           </div>
         </div>

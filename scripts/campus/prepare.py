@@ -1,8 +1,10 @@
-"""Restore only the reviewed Commons derivatives, with pinned input and output hashes.
+"""Restore Commons derivatives with pinned input and output hashes.
 
-The registry maps each school to its reviewed catalog. Restored WebP and JPEG
-samples stay under the per-school cache; the snapshot state dir is shared with
-vision.py and may be overridden for tests.
+Review signatures and license clearance are no longer restore gates: any
+hash-pinned, decodable derivative is restored and its unclear rights are
+recorded as pending-rights. The registry maps each school to its catalog.
+Restored WebP and JPEG samples stay under the per-school cache; the snapshot
+state dir is shared with vision.py and may be overridden for tests.
 """
 from hashlib import sha256
 from io import BytesIO
@@ -52,8 +54,8 @@ def verify(data, expected):
 
 
 def prepare(item, cache: Path):
-    if item.get('reviewed') is not True:
-        return
+    # Unreviewed or pending-rights records are still restored; hash, host and
+    # decode checks below remain fail-closed.
     for key in ('hash', 'inputHash', 'originalHash'):
         if len(item[key]) != 64 or not all(c in '0123456789abcdef' for c in item[key]):
             raise ValueError('Invalid hash')

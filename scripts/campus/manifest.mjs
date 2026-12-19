@@ -6,7 +6,7 @@ diversity weights. The public manifest carries three-language captions,
 attribution, measurements and scores; it never embeds model prompts or raw output.
  */
 import { loadRecords, score } from './album.mjs';
-import { validManifest } from '../../src/lib/campus.mjs';
+import { licensed, validManifest } from '../../src/lib/campus.mjs';
 export { altText } from '../../src/lib/campus.mjs';
 
 /**
@@ -26,6 +26,7 @@ export async function buildRecords(catalog, read) {
     low: record.low,
     small: record.small,
     credits: record.credits,
+    rightsStatus: record.rightsStatus ?? (record.credits?.every(licensed) ? 'licensed' : 'pending-rights'),
   }));
 }
 

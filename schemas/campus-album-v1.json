@@ -52,15 +52,16 @@
           "licenseUrl": {
             "type": "string",
             "pattern": "^https://creativecommons\\.org/\\S+$"
+          },
+          "rightsStatus": {
+            "enum": ["licensed", "pending-rights"]
           }
         },
         "required": [
           "sha256",
           "title",
           "commonsPage",
-          "author",
-          "license",
-          "licenseUrl"
+          "author"
         ]
       }
     },
@@ -117,6 +118,9 @@
           "licenseUrl": {
             "type": "string",
             "pattern": "^https://creativecommons\\.org/\\S+$"
+          },
+          "rightsStatus": {
+            "enum": ["licensed", "pending-rights"]
           },
           "locale": {
             "type": "object",
@@ -285,8 +289,6 @@
           "title",
           "commonsPage",
           "author",
-          "license",
-          "licenseUrl",
           "locale",
           "features",
           "reviewed",

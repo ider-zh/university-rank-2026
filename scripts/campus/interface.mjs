@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import { sha, score, HASH_RE } from './album.mjs';
 import { withReceipts } from './receipts.mjs';
 import { readRelease } from './release.mjs';
-import { licensed, validScore, cleanTitle } from '../../src/lib/campus.mjs';
+import { licensed, rightsStatus, validScore, cleanTitle } from '../../src/lib/campus.mjs';
 import { buildManifest, validateManifest } from './manifest.mjs';
 
 const schema = JSON.parse(readFileSync(new URL('../../schemas/campus-album-v1.json', import.meta.url)));
@@ -57,9 +57,18 @@ export function validateAlbum(album, file, publish = false, index) {
       'E_CREDITS', at);
   }
   for (const c of album.credits) {
-    requireField(hashes.has(c.sha256) && licensed(siteCredit(c)), 'E_LICENSE', c.title);
+    const credit = siteCredit(c);
+    requireField(hashes.has(c.sha256) &&
+      typeof credit.author === 'string' && Boolean(credit.author.trim()) &&
+      typeof credit.source === 'string' && /^https?:\/\//.test(credit.source),
+      'E_CREDITS', c.title);
   }
   requireField(!rejected.length, 'E_ADMISSION', rejected.join(' | '));
+  // Record the rights label without backfilling a license or reviewer that
+  // was never supplied.
+  for (const item of album.items) {
+    if (item.rightsStatus === undefined) item.rightsStatus = rightsStatus(item);
+  }
   return album;
 }
 
@@ -83,7 +92,7 @@ export async function convert(rows, { qid, names, cache, generatedAt = new Date(
     requireField(/^Q[1-9]\d*$/.test(id) && (!qid || id === qid), 'E_ITEM_QID', row.id);
     requireField(HASH_RE.test(row.hash), 'E_HASH', row.id);
     requireField(row.key === undefined || row.key === `${id}/${row.hash}.webp`, 'E_KEY', row.id);
-    requireField(licensed(row) && row.licenseValid !== false, 'E_LICENSE', row.id);
+    // Rights/license clearance is recorded as pending-rights, not used to drop the row.
     if (!groups.has(id)) groups.set(id, []);
     groups.get(id).push(row);
   }
@@ -117,6 +126,7 @@ export async function convert(rows, { qid, names, cache, generatedAt = new Date(
         reviewedAt: r.reviewedAt ?? null, reviewer: r.reviewer ?? null,
         status: ['missing', 'suppressed'].includes(r.status) ? r.status : r.reviewed ? 'reviewed' : 'pending',
         affiliationVerified: r.affiliationVerified, storageVerified: r.storageVerified, cdnVerified: r.cdnVerified,
+        rightsStatus: rightsStatus(r),
         missing,
       };
     });
@@ -142,10 +152,12 @@ export async function materialize(album, file, { cache, release, preview = false
     const { width, height } = size;
     const { zh, en, ja } = item.locale;
     const total = item.score?.total ?? null;
+    const credits = album.credits.filter(c => c.sha256 === item.sha256)
+      .map(c => ({ ...siteCredit(c), rightsStatus: c.rightsStatus ?? rightsStatus(siteCredit(c)) }));
     records.push({
       hash: item.sha256, width, height, caption: [zh, en, ja], total, parts: partsOf(item.score),
       low: total !== null && total < 70, small: Math.min(width, height) < 480 || Math.max(width, height) < 1024,
-      credits: album.credits.filter(c => c.sha256 === item.sha256).map(siteCredit),
+      credits, rightsStatus: credits.every(licensed) ? 'licensed' : 'pending-rights',
       ...(preview && qid === 'Q49108' && item.id === 4 && !item.affiliationVerified ? { affiliationPending: true } : {}),
     });
     const existing = await store.head(item.key);

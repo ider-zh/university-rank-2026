@@ -1,12 +1,20 @@
 // Pure checks shared by the exporter, credits page and browser.
+//
+// Rights/review model (2026-12-19 owner decision): publication no longer
+// blocks on a human review signature or a license-validity check. A record
+// that carries a readable image and a basic manifest entry is published;
+// missing review or rights information is reported as `pending-rights` for
+// display/record keeping only. Integrity checks (hash, WebP format, URL
+// scheme, dimensions, captions, scores, schema shape) still fail closed.
 export function cleanTitle(title) {
   return typeof title === 'string' ? title.replace(/^(?:\s*file\s*:\s*)+/i, '').trim() : title;
 }
 
-export function authorized(item) {
-  return item.reviewed === true && licensed(item);
-}
-
+/**
+ * Descriptive classification: does this credit carry a recognized,
+ * attribution-ready free license record. This is metadata classification
+ * only; it is never used as a publish blocker.
+ */
 export function licensed(item) {
   const license = /^(CC BY|CC BY-SA) ([1-4]\.0|2\.5)$/.exec(item.license);
   const path = license
@@ -22,6 +30,20 @@ export function licensed(item) {
   );
 }
 
+/** Rights clearance label shown on the record; never fabricated as cleared. */
+export function rightsStatus(item) {
+  return licensed(item) ? 'licensed' : 'pending-rights';
+}
+
+/**
+ * Back-compat eligibility predicate. Historically this required a review
+ * signature plus a cleared license; under the 2026-12-19 decision those are
+ * no longer publication gates, so a record with a stable hash counts as
+ * eligible. Callers still verify bytes, format and schema separately.
+ */
+export function authorized(item) {
+  return Boolean(item) && typeof item.hash === 'string' && /^[a-f0-9]{64}$/.test(item.hash);
+}
 
 const limits = [35, 30, 20, 15];
 const forbidden = /Q[1-9]\d+|UNITID|AI 辅助|生成|来源|授权|翻译|wikimedia|machine translation|機械翻訳|出典|https?:\/\/|待人工复核/i;
@@ -43,6 +65,20 @@ export function validScore(parts, total) {
     parts.reduce((sum, n) => sum + n, 0) === total;
 }
 
+// A credit needs an identifiable author and a safe source URL to be listed;
+// license text/URL are preserved as recorded but a non-standard or missing
+// license is reported as pending-rights rather than rejected here.
+const SAFE_SOURCE = /^https?:\/\/[^\s]+$/u;
+
+function validCredit(credit) {
+  if (credit == null || typeof credit !== 'object') return false;
+  return (
+    typeof credit.title === 'string' && Boolean(cleanTitle(credit.title)) &&
+    typeof credit.author === 'string' && Boolean(credit.author.trim()) &&
+    typeof credit.source === 'string' && SAFE_SOURCE.test(credit.source)
+  );
+}
+
 export function validManifest(value, id, release, preview = false) {
   if (value?.schemaVersion !== 1 || value.id !== id || value.release !== release ||
       (!preview && value.preview) || !/^Q[1-9]\d*$/.test(id) || !Array.isArray(value.photos)) return false;
@@ -55,8 +91,8 @@ export function validManifest(value, id, release, preview = false) {
         !p.caption.every(line => line === null || text(line)) ||
         !validScore(p.parts, p.total) || p.low !== (p.total !== null && p.total < 70) ||
         p.small !== (Math.max(p.width, p.height) < 1024 || Math.min(p.width, p.height) < 480) ||
-        !Array.isArray(p.credits) || !p.credits.length ||
-        !p.credits.every(c => text(cleanTitle(c?.title)) && text(c.author) && licensed(c))) return false;
+        !Array.isArray(p.credits) || !p.credits.every(validCredit)) return false;
+    if (p.rightsStatus !== undefined && p.rightsStatus !== 'licensed' && p.rightsStatus !== 'pending-rights') return false;
     hashes.add(p.hash);
   }
   return true;

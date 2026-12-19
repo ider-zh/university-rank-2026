@@ -4,7 +4,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
-import { authorized, cleanTitle } from '../../src/lib/campus.mjs';
+import { authorized, cleanTitle, rightsStatus } from '../../src/lib/campus.mjs';
 export { authorized };
 
 export const sha = (data) => createHash('sha256').update(data).digest('hex');
@@ -48,14 +48,19 @@ export function score(records) {
 }
 
 /**
- * Load eligible, hash-verified WebP bytes and dedupe by hash before scoring.
+ * Load hash-verified WebP bytes and dedupe by hash before scoring.
  * `read(entry)` resolves to raw bytes or null; missing derivatives are skipped,
  * hash or format mismatches throw instead of being fabricated.
+ *
+ * Review signatures and license clearance are no longer eligibility gates:
+ * a record with a stable hash and readable bytes is loaded; unclear rights
+ * are carried as `rightsStatus: 'pending-rights'` on the credit.
  */
 export async function loadRecords(items, read) {
   const uniques = new Map();
   for (const item of items) {
-    if (!authorized(item) || !HASH_RE.test(item.hash)) continue;
+    if (!HASH_RE.test(item.hash)) continue;
+    if (item.source != null && !/^https?:\/\//.test(item.source)) throw new Error('E_SOURCE_SCHEME: ' + item.hash);
     const previous = uniques.get(item.hash);
     const credit = {
       author: item.author,
@@ -63,6 +68,7 @@ export async function loadRecords(items, read) {
       license: item.license,
       licenseUrl: item.licenseUrl,
       source: item.source,
+      rightsStatus: rightsStatus(item),
     };
     if (previous) {
       previous.credits.push(credit);

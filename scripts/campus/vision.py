@@ -217,27 +217,14 @@ def school_cache(qid):
     return base / ('archives/harvard' if qid == 'Q13371' else f'archives/campus/{qid}')
 
 
-def authorized_input(item):
-    """Mirror album.mjs authorized(): reviewed, author, source page and license URL consistent."""
-    if item.get('reviewed') is not True:
-        return False
-    if not str(item.get('author', '')).strip():
-        return False
-    if not re.match(r'^https://commons\.wikimedia\.org/wiki/File:[^\s]+$', str(item.get('source', ''))):
-        return False
-    license = item.get('license', '')
-    match = re.match(r'^(CC BY|CC BY-SA) ([1-4]\.0|2\.5)$', license)
-    if license == 'CC0':
-        path = 'publicdomain/zero/1.0'
-    elif match:
-        path = 'licenses/' + ('by' if match[1] == 'CC BY' else 'by-sa') + '/' + match[2]
-    else:
-        return False
-    return item.get('licenseUrl', '') in (
-        'https://creativecommons.org/' + path,
-        'https://creativecommons.org/' + path + '/',
-        'https://creativecommons.org/' + path + '/deed.en',
-    )
+def basic_eligible(item):
+    """Structural eligibility for the scoring pipeline.
+
+    The 2026-12-19 decision no longer treats a review signature or a cleared
+    license as a job gate; records with unclear rights are still scored and
+    marked pending-rights. Only malformed hash-pinned inputs are excluded here.
+    """
+    return all(HEX64.match(str(item.get(key, ''))) for key in ('hash', 'inputHash', 'originalHash'))
 
 
 def hash_input(item, cdir):
@@ -341,8 +328,8 @@ def collect_jobs(registry, catalog_dir, cache_dir, selected):
             if item.get('rating'):
                 skipped.append((qid, digest, 'already-rated'))
                 continue
-            if not authorized_input(item):
-                skipped.append((qid, digest, 'not-authorized'))
+            if not basic_eligible(item):
+                skipped.append((qid, digest, 'not-structurally-eligible'))
                 continue
             path = hash_input(item, cdir)
             if path is None:
@@ -424,6 +411,24 @@ def score_catalog():
 
 if __name__=='__main__':
     os.umask(0o077)
+    if sys.argv[1]=='dry-run':
+        # Safe offline mode: resolve the candidate job list against local
+        # catalogs and caches, write a local report, and never call the gateway.
+        registry = load_registry()
+        jobs, skipped = collect_jobs(registry, CAMPUS_DIR, None, {})
+        report = {
+            'jobs': len(jobs),
+            'skipped': [{'qid': q, 'inputHash': h, 'reason': r} for q, h, r in skipped],
+            'bySchool': {q: {
+                'jobs': sum(1 for j in jobs if j['qid'] == q),
+                'skipped': sum(1 for s in skipped if s[0] == q),
+            } for q in registry},
+        }
+        STATE_DIR.mkdir(parents=True, exist_ok=True)
+        (STATE_DIR / 'campus-dry-run.json').write_text(
+            json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+        print(json.dumps(report, ensure_ascii=False))
+        sys.exit(0)
     check(json.loads(special.read_text()))
     if sys.argv[1]=='pipeline':
         _locked_pipeline(discover=True)

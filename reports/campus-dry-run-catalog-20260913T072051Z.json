@@ -1,0 +1,157 @@
+{
+  "release": "catalog-20260913T072051Z",
+  "baseUrl": "/media/catalog-20260913T072051Z/campus",
+  "dryRun": true,
+  "schools": [
+    {
+      "qid": "Q1061104",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q1074103",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q13371",
+      "photos": 16,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q1432030",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q15142",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q160302",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q161562",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q168756",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q16952",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q16955",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q170027",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q174570",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q174710",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q178972",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q189022",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q190080",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q193196",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q193727",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q34433",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q35794",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q41506",
+      "photos": 3,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q457281",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q49108",
+      "photos": 2,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q49213",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q495015",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q604470",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q622664",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q739627",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q864855",
+      "photos": 1,
+      "rightsPending": 0
+    },
+    {
+      "qid": "Q955764",
+      "photos": 1,
+      "rightsPending": 0
+    }
+  ]
+}
