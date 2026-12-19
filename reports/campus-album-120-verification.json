@@ -1,0 +1,42 @@
+{
+  "item": 120,
+  "checkedAt": "2026-12-19T16:58:43+08:00",
+  "production": "https://www.unirank.net",
+  "release": "catalog-20260913T072051Z",
+  "commit": "f00f189",
+  "schools": 30,
+  "photos": 48,
+  "manifest302": {
+    "total": 30,
+    "passed": 30
+  },
+  "image302": {
+    "total": 48,
+    "passed": 48
+  },
+  "pages200": {
+    "total": 30,
+    "passed": 30
+  },
+  "pagesWithCampusRef": 0,
+  "pagesWithGalleryText": 0,
+  "preloadCampusLinks": 0,
+  "publicCampusFiles": 0,
+  "signedPhotos": 0,
+  "pendingPhotos": 48,
+  "cdn": {
+    "deleteStatus": 403,
+    "list": "reports/campus-cdn-retained.csv",
+    "total": 16,
+    "http200": 16
+  },
+  "tests": {
+    "failed": 0,
+    "passed": 43
+  },
+  "blockers": [
+    "reviewer/reviewedAt/affiliationVerified missing for 48 photos",
+    "Harvard 16 CDN objects remain publicly readable; no storage write permission",
+    "item 121 artifact link unverified"
+  ]
+}
