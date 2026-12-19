@@ -2,6 +2,7 @@
   "news": {"path":"backend/news","mode":"snapshot"},
   "discovery": {"path":"scripts/news","mode":"snapshot"},
   "campus": {"path":"scripts/campus","mode":"snapshot"},
+  "campus-db": {"path":"backend/campus","mode":"snapshot"},
   "wiki": {"path":"scripts/wiki","aliases":["wiki-extract"],"mode":"events","label":"百科抽取"},
   "pipeline": {"path":"scripts/pipeline","mode":"events","label":"院校数据处理"},
   "gaokao": {"path":"scripts/gaokao","mode":"events","label":"高考录取线"}

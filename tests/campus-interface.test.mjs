@@ -187,7 +187,12 @@ test('single school, mixed QA, affiliation, small panorama, score, language fall
   photo.caption[2] = null;
   assert.equal(altText(photo, 2), row.caption[1]);
   assert(valid(qa));
-  assert(valid({ ...qa, photos: [] }));
+  // Bare photos:[] is rejected; only an explicit finished-run terminal marker
+  // with a known reason and run metadata validates as the empty state.
+  assert.equal(valid({ ...qa, photos: [] }), false);
+  const empty = { ...qa, photos: [], galleryStatus: 'empty', emptyReason: 'no_candidate',
+    runId: 'run-1', generatedAt: new Date().toISOString() };
+  assert(valid(empty));
   // Empty credits are a pending-rights record and still validate; only bad
   // hashes/urls/scores/captions/schema shapes are rejected.
   const noCredits = { ...qa, photos: [{ ...photo, credits: [], rightsStatus: 'pending-rights' }] };

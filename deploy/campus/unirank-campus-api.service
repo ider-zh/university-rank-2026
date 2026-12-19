@@ -1,0 +1,17 @@
+[Unit]
+Description=UniRank campus read-only API (loopback only)
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/unirank-campus/env
+WorkingDirectory=%h/workspace/university-rank-2026
+ExecStart=%h/.venvs/unirank-campus/bin/python -m backend.campus.api_server
+Restart=on-failure
+RestartSec=10
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

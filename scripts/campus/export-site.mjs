@@ -152,6 +152,18 @@ export async function exportSite({ rootDir = root, release, baseUrl, store, prev
   for (const { qid, manifest } of summary) {
     await target.put(qid + '.json', Buffer.from(JSON.stringify(manifest)));
   }
+  // DB-derived albums live in the campus schema; the exporter writes a sidecar
+  // index listing their manifests and bytes. Treat those as expected so the
+  // quarantine below never retires a record that came out of the database.
+  const dbIndexPath = join(output, '.db-export.json');
+  if (existsSync(dbIndexPath)) {
+    const dbIndex = JSON.parse(await readFile(dbIndexPath, 'utf8'));
+    expected.add('.db-export.json');
+    for (const [qid, entry] of Object.entries(dbIndex.albums || {})) {
+      expected.add(qid + '.json');
+      for (const hash of entry.hashes || []) expected.add(join(qid, hash + '.webp'));
+    }
+  }
   // Astro copies all public files, including leftovers from earlier releases.
   // Quarantine stale files outside public when a photo or school is withdrawn.
   if (!store && !preview && existsSync(output)) {
