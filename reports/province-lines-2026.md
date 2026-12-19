@@ -55,6 +55,24 @@
 
 发布前需要用 QID 做路由的部分请等一下这张表；按 `school_id` 的筛选、检索与趋势不依赖它。
 
+## 六点五、白名单锁定与覆盖核对
+
+五个摘要与 `2ee7774` 的调度记录逐字一致，本地复算全部相同：
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `accepted-2026.paths` | `5a89ebb18ca7c65b21f2290c5deaefe3e4df6be618a764998613a57ca574aec9` |
+| `accepted-2026.sha256` | `7f6cfd81809d92683ea50e6220f21a5dec99fc35d6d394bd3caee24bc0bfef12` |
+| `audit-2026b.json` | `f0581b7a5a8aa2360200910d4381fbf13e34e2dbbe1350fd7266fa764a0cc12e` |
+| `schools.csv` | `a64ab9ffddd0337a47c77342ddc0aaa8ba7450ca78332323388275cbda34d332` |
+| `verify-hist-final.entities.jsonl` | `24de81a5c68d6a2c830de9e96a1ebf9195d2df2c395e878b651391b831d8ff38` |
+
+6,112 个文件逐字节校验通过。按招生省核“最低分有值”的校码数：院校侧 159,818 行 / 2,809 校，专业侧 406,027 行 / 2,721 校，与验收口径完全一致；分省明细见 [province-lines-coverage-2026.md](province-lines-coverage-2026.md)。
+
+学校并集 2,810：两侧都有 2,720，仅院校侧 89，仅专业侧 1。**未匹配 2,810，即全部**——本地没有权威 `school_id → QID` 表。
+
+`verify-hist-final.entities.jsonl` 的 `entity_id` 本批等于 `school_id`，且生成器在缺失时会回填，**不能作为排名实体键**；本次索引只以 `school_id` 为键，`qid` 留空，等独立核实的跨库映射。
+
 ## 七、交接物
 
 | 内容 | 位置 |
