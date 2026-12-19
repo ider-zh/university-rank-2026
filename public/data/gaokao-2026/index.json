@@ -1,0 +1,464 @@
+{
+  "version": "gaokao-cn-20261219",
+  "year": 2026,
+  "generatedAt": "2026-12-19T03:02:41.332Z",
+  "whitelistSha256": "5a89ebb18ca7c65b21f2290c5deaefe3e4df6be618a764998613a57ca574aec9",
+  "hashesSha256": "7f6cfd81809d92683ea50e6220f21a5dec99fc35d6d394bd3caee24bc0bfef12",
+  "columns": {
+    "institutions": [
+      "school_id",
+      "subject_category",
+      "batch_name",
+      "batch_id",
+      "admission_type",
+      "special_group",
+      "group_status",
+      "group_name",
+      "group_subject",
+      "group_subject_codes",
+      "group_first_subject_code",
+      "score_min",
+      "score_min_status",
+      "rank_min",
+      "rank_min_status",
+      "plan_count",
+      "plan_count_status",
+      "source_line"
+    ],
+    "majors": [
+      "school_id",
+      "subject_category",
+      "batch_name",
+      "batch_id",
+      "admission_type",
+      "special_group",
+      "group_status",
+      "group_name",
+      "group_subject",
+      "group_subject_codes",
+      "group_first_subject_code",
+      "score_min",
+      "score_min_status",
+      "rank_min",
+      "rank_min_status",
+      "plan_count",
+      "plan_count_status",
+      "source_line",
+      "major_name",
+      "major_code",
+      "major_spe_id",
+      "major_special_id",
+      "major_subject",
+      "major_subject_codes",
+      "major_first_subject_code",
+      "discipline",
+      "category",
+      "group_line"
+    ]
+  },
+  "provinces": [
+    {
+      "id": 11,
+      "name": "北京",
+      "schools": 746,
+      "institutions": 2005,
+      "majors": 3040,
+      "files": [
+        {
+          "file": "11.json",
+          "bytes": 697747
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "天津",
+      "schools": 1111,
+      "institutions": 3509,
+      "majors": 4073,
+      "files": [
+        {
+          "file": "12.json",
+          "bytes": 1006784
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "河北",
+      "schools": 2264,
+      "institutions": 5772,
+      "majors": 50371,
+      "files": [
+        {
+          "file": "13.json",
+          "bytes": 6644795
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "山西",
+      "schools": 1944,
+      "institutions": 8971,
+      "majors": 9747,
+      "files": [
+        {
+          "file": "14.json",
+          "bytes": 2447631
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "内蒙古",
+      "schools": 1562,
+      "institutions": 7429,
+      "majors": 21600,
+      "files": [
+        {
+          "file": "15.json",
+          "bytes": 4419768
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "辽宁",
+      "schools": 1512,
+      "institutions": 3523,
+      "majors": 21420,
+      "files": [
+        {
+          "file": "21.json",
+          "bytes": 3003476
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "吉林",
+      "schools": 1382,
+      "institutions": 5314,
+      "majors": 17897,
+      "files": [
+        {
+          "file": "22.json",
+          "bytes": 3329436
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "黑龙江",
+      "schools": 1549,
+      "institutions": 6582,
+      "majors": 7437,
+      "files": [
+        {
+          "file": "23.json",
+          "bytes": 1638202
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "上海",
+      "schools": 718,
+      "institutions": 1952,
+      "majors": 2098,
+      "files": [
+        {
+          "file": "31.json",
+          "bytes": 464177
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "江苏",
+      "schools": 1557,
+      "institutions": 7062,
+      "majors": 7749,
+      "files": [
+        {
+          "file": "32.json",
+          "bytes": 1867661
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "浙江",
+      "schools": 1681,
+      "institutions": 2583,
+      "majors": 25743,
+      "files": [
+        {
+          "file": "33.json",
+          "bytes": 3424535
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "安徽",
+      "schools": 2277,
+      "institutions": 9439,
+      "majors": 10311,
+      "files": [
+        {
+          "file": "34.json",
+          "bytes": 2284935
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "福建",
+      "schools": 1603,
+      "institutions": 5745,
+      "majors": 12335,
+      "files": [
+        {
+          "file": "35.json",
+          "bytes": 2166061
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "江西",
+      "schools": 531,
+      "institutions": 2610,
+      "majors": 9843,
+      "files": [
+        {
+          "file": "36.json",
+          "bytes": 1713194
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "山东",
+      "schools": 2174,
+      "institutions": 3459,
+      "majors": 38812,
+      "files": [
+        {
+          "file": "37.json",
+          "bytes": 5386029
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "河南",
+      "schools": 1413,
+      "institutions": 8695,
+      "majors": 15277,
+      "files": [
+        {
+          "file": "41.json",
+          "bytes": 3106735
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "湖北",
+      "schools": 1846,
+      "institutions": 7877,
+      "majors": 7365,
+      "files": [
+        {
+          "file": "42.json",
+          "bytes": 1869858
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "湖南",
+      "schools": 1827,
+      "institutions": 8716,
+      "majors": 9916,
+      "files": [
+        {
+          "file": "43.json",
+          "bytes": 2192172
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "广东",
+      "schools": 1804,
+      "institutions": 9353,
+      "majors": 9000,
+      "files": [
+        {
+          "file": "44.json",
+          "bytes": 2598187
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "广西",
+      "schools": 1938,
+      "institutions": 8216,
+      "majors": 9966,
+      "files": [
+        {
+          "file": "45.json",
+          "bytes": 2310289
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "海南",
+      "schools": 1448,
+      "institutions": 4024,
+      "majors": 4197,
+      "files": [
+        {
+          "file": "46.json",
+          "bytes": 980030
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "重庆",
+      "schools": 1728,
+      "institutions": 4313,
+      "majors": 26387,
+      "files": [
+        {
+          "file": "50.json",
+          "bytes": 4166056
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "四川",
+      "schools": 521,
+      "institutions": 3375,
+      "majors": 11418,
+      "files": [
+        {
+          "file": "51.json",
+          "bytes": 2566167
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "name": "贵州",
+      "schools": 2098,
+      "institutions": 5183,
+      "majors": 36273,
+      "files": [
+        {
+          "file": "52.json",
+          "bytes": 5659072
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "name": "云南",
+      "schools": 1075,
+      "institutions": 4890,
+      "majors": 8313,
+      "files": [
+        {
+          "file": "53.json",
+          "bytes": 1794976
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "name": "西藏",
+      "schools": 25,
+      "institutions": 51,
+      "majors": 206,
+      "files": [
+        {
+          "file": "54.json",
+          "bytes": 32150
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "name": "陕西",
+      "schools": 433,
+      "institutions": 1947,
+      "majors": 6752,
+      "files": [
+        {
+          "file": "61.json",
+          "bytes": 1241115
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "name": "甘肃",
+      "schools": 1899,
+      "institutions": 8290,
+      "majors": 7358,
+      "files": [
+        {
+          "file": "62.json",
+          "bytes": 1784427
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "name": "青海",
+      "schools": 297,
+      "institutions": 573,
+      "majors": 2647,
+      "files": [
+        {
+          "file": "63.json",
+          "bytes": 448845
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "name": "宁夏",
+      "schools": 314,
+      "institutions": 1292,
+      "majors": 3560,
+      "files": [
+        {
+          "file": "64.json",
+          "bytes": 626587
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "name": "新疆",
+      "schools": 1667,
+      "institutions": 7068,
+      "majors": 4916,
+      "files": [
+        {
+          "file": "65.json",
+          "bytes": 1066948
+        }
+      ]
+    }
+  ]
+}

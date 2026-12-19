@@ -1,0 +1,21 @@
+---
+import { readFileSync } from 'node:fs';
+import Layout from '../../../layouts/Layout.astro';
+import Gaokao from '../../../components/Gaokao';
+import { languages, labels, type Language } from '../../../lib/gaokao-copy';
+import '../../../styles/gaokao.css';
+
+export function getStaticPaths() {
+  return languages.flatMap(locale => [undefined, 'school'].map(view => ({ params: { locale, view } })));
+}
+const locale = Astro.params.locale as Language;
+const schoolView = Astro.params.view === 'school';
+const { provinces } = JSON.parse(readFileSync('public/data/gaokao-2026/index.json', 'utf8'));
+---
+<Layout title={labels(locale).title} locale={locale} alternate={`/${locale === 'zh' ? 'en' : 'zh'}/gaokao/`}>
+  <script is:inline>
+    if (new URLSearchParams(location.search).has('province')) document.documentElement.dataset.province = 'true';
+  </script>
+  <Gaokao client:load locale={locale} provinces={provinces} schoolView={schoolView} />
+  <noscript>{locale === 'zh' ? '请启用 JavaScript 查看各省录取记录。' : locale === 'ja' ? 'JavaScript を有効にしてください。' : 'Enable JavaScript to view provincial records.'}</noscript>
+</Layout>

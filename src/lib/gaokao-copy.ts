@@ -1,0 +1,56 @@
+export type Language = 'zh' | 'en' | 'ja';
+export const languages: Language[] = ['zh','en','ja'];
+export const provinceNames: Record<number, string> = {
+  11:'Beijing',12:'Tianjin',13:'Hebei',14:'Shanxi',15:'Inner Mongolia',21:'Liaoning',22:'Jilin',23:'Heilongjiang',
+  31:'Shanghai',32:'Jiangsu',33:'Zhejiang',34:'Anhui',35:'Fujian',36:'Jiangxi',37:'Shandong',
+  41:'Henan',42:'Hubei',43:'Hunan',44:'Guangdong',45:'Guangxi',46:'Hainan',50:'Chongqing',51:'Sichuan',
+  52:'Guizhou',53:'Yunnan',54:'Tibet',61:'Shaanxi',62:'Gansu',63:'Qinghai',64:'Ningxia',65:'Xinjiang',
+};
+
+const copy = {
+  title:['高考录取分数线','Gaokao admission scores','中国大学入試の合格最低点'],
+  intro:['选择招生省，查询院校、专业组和专业录取线。','Choose the province where you applied. Browse scores by university, subject group or major.','出願した地域を選び、大学・専攻グループ・専攻別の合格最低点を調べられます。'],
+  note:['数据来自掌上高考（gaokao.cn），仅收录已验收的 2026 年录取记录。与省级考试院投档线口径不同。','Source: gaokao.cn. Only verified 2026 admissions are included. Provincial filing thresholds use a different definition. Source labels are shown in Chinese.','出典は gaokao.cn。検証済みの2026年の合格記録のみ掲載しています。省の出願基準点とは異なります。原資料の項目は中国語で表示します。'],
+  directory:['全部招生省','All provinces','地域一覧'],
+  province:['招生省','Province','出願地域'],
+  year:['年份','Year','年度'],
+  subject:['科类','Track','科類'],
+  batch:['批次','Round','募集区分'],
+  type:['招生类型','Admission type','募集種別'],
+  all:['全部','All','すべて'],
+  schools:['院校数','Universities','大学数'],
+  majors:['专业记录','Major records','専攻の記録'],
+  lines:['院校与专业组录取线','University and group scores','大学・専攻グループ別の最低点'],
+  search:['专业检索','Find a major','専攻検索'],
+  findSchool:['搜索院校名称','Search university names','大学名を検索'],
+  findMajor:['搜索专业名或专业类','Search majors or categories','専攻名・分類を検索'],
+  school:['院校','University','大学'],
+  group:['专业组','Group','専攻グループ'],
+  major:['专业','Major','専攻'],
+  category:['专业类','Category','専攻分類'],
+  code:['专业代码','Major code','専攻コード'],
+  requirement:['选科要求','Required subjects','選択科目'],
+  score:['最低分','Min. score','最低点'],
+  rank:['最低位次','Min. rank','最低順位'],
+  groupLine:['关联专业组线','Matched group','対応グループ'],
+  previous:['上一页','Previous','前へ'],
+  next:['下一页','Next','次へ'],
+  page:['页码','Page','ページ'],
+  missing:['无记录','No record','記録なし'],
+  noData:['该招生省暂无录取记录。','No records for this province.','この地域の記録はありません。'],
+  noSchool:['该校在此招生省暂无录取记录。','No records for this university in this province.','この地域にこの大学の記録はありません。'],
+  noMajor:['该校在此招生省暂无专业线记录。','No major records for this university in this province.','この地域にこの大学の専攻別の記録はありません。'],
+  noMatches:['没有符合条件的记录，请调整筛选条件。','No matches. Try changing the filters.','該当する記録がありません。条件を変更してください。'],
+  error:['暂时无法读取该省的录取数据，请检查网络后重试。','Could not retrieve provincial data. Check your connection and retry.','データを取得できません。接続を確認して再試行してください。'],
+  retry:['重试','Retry','再試行'],
+  loading:['正在读取录取数据…','Loading records…','読み込み中…'],
+  trend:['历年趋势','Score history','年度別の推移'],
+  pending:['历史年份待验收','Historical years pending verification','過年度データは検証待ちです'],
+  profile:['院校详情','University profile','大学情報'],
+  reset:['重置筛选','Reset filters','条件をリセット'],
+  records:['条记录','records','件'],
+  help:['点选专业可查看关联的专业组线与历年趋势。','Select a major for group scores and score history.','専攻を選ぶとグループの最低点と年度別の推移を確認できます。'],
+};
+export function labels(locale: Language) {
+  return Object.fromEntries(Object.entries(copy).map(([key, values]) => [key, values[languages.indexOf(locale)]])) as Record<keyof typeof copy, string>;
+}

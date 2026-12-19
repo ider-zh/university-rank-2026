@@ -3,6 +3,7 @@ import Infobox from "./Infobox";
 import SchoolHeader, { type Introduction } from "./SchoolHeader";
 import SchoolOverview,{overviewTeaser,type Overview} from './SchoolOverview';
 import UsSupplement from './UsSupplement';
+import GaokaoLink from './GaokaoLink';
 import {
   METRICS,
   metricLabels,
@@ -131,6 +132,7 @@ export default function UniversityDetail({
       <SchoolHeader name={p.name} englishName={u.names.en} id={u.id} country={country || ""}
         locale={locale} description={teaser.text||p.description} descriptionLanguage={teaser.text?teaser.language:p.descriptionLanguage}
         website={p.website} wikiUrl={p.wikiUrl} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined} />
+      <GaokaoLink qid={u.id} locale={locale} />
       <SchoolOverview value={overview} locale={locale} sourceUrl={overview?.paragraphs[locale]?.length?p.wikiUrl:data.profiles.en.wikiUrl} />
       {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={locale} />}
       <Infobox profile={p} locale={locale} snapshot={data.sourceSnapshot} />
