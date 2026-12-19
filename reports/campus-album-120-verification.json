@@ -1,5 +1,8 @@
 {
   "item": 120,
+  "supersededAt": "2026-12-19",
+  "supersededBy": "reports/campus-album-live-20261219.md",
+  "currentState": "30 schools / 48 photos public; 0 campus redirect rules",
   "checkedAt": "2026-12-19T16:58:43+08:00",
   "production": "https://www.unirank.net",
   "release": "catalog-20260913T072051Z",

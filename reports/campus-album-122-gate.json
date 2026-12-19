@@ -1,4 +1,7 @@
 {
+  "supersededAt": "2026-12-19",
+  "supersededBy": "reports/campus-album-live-20261219.md",
+  "currentState": "30 schools / 48 photos public; 0 campus redirect rules",
   "checkedAt": "2026-12-19T15:05:00+08:00",
   "before": { "schools": 30, "photos": 48, "reviewed": 16, "unreviewed": 32 },
   "after": { "schools": 1, "photos": 16, "unreviewed": 0, "manifest302": 29, "media302": 32, "withdrawnImage200": 0 },
