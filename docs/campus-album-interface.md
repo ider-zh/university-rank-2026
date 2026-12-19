@@ -93,6 +93,24 @@ node scripts/campus/dev.mjs
 - 404、请求失败、空 photos、版本/学校/发布批次不符、任一条校验失败均隐藏整个相册。换校中止旧请求，渲染时再次核对学校。部分语言槽为 null 时按当前语言、英文、中文、日文顺序取有效描述。alt 为“描述 · 总分/100”，缺分只留描述。原始交付要求三语齐全。
 - 新的破坏性改动使用 campus-album-v2 和独立目录、Schema、适配器。已有 v1 和原始数组保留并存。站点按 schemaVersion 显式读取。新增字段先同步 schema 和消费者，禁止静默改变字段含义。
 
+### 静态构建的两种覆盖范围
+
+默认构建每种语言预渲染 6 所院校。[`remote_export.py`](../scripts/remote_export.py) 的 `SAMPLE_IDS` 明确列出哈佛、斯坦福、清华、北大、牛津和新加坡国立。[样本契约](data-contract.md) 对这 6 校额外提供双语资料和校友图集。`src/data/release.json` 指向 `sample-20260913T072051Z`，`src/lib/data.ts` 成功读取 `ranking/core.json` 的 6 条记录，静态页的 `getStaticPaths()` 默认遍历这张表。首页把相同 6 校传入 Rankings 的 featured 属性，其余 994 校的链接走 SPA。独立的 `src/data/catalog.json` 指向 `catalog-20260913T072051Z`，其 `ranking.json` 有 1,000 个不同 ID，`universities/<QID>.json` 有 1,000 份详情。
+
+需要核验整份名录时，在独立构建目录显式设置 `UNIRANK_STATIC_SCOPE=catalog`。该选项扩大静态模板遍历范围，首页、榜单链接和 SPA 路由保持原样。6 校继续使用原始样本资料和校友模块，另外 994 校直接读取双语 catalog 资料并省略校友模块。两种构建都不启用相册 QA。仅在确认数据和发布权限后才可另行发布。
+
+```powershell
+# 在具有 LF 数据文件的独立副本中执行。测试与构建使用同一范围。
+$env:UNIRANK_STATIC_SCOPE = 'catalog'
+npm.cmd run build
+if ($LASTEXITCODE -eq 0) { node --test tests/campus-build.test.mjs }
+Remove-Item Env:UNIRANK_STATIC_SCOPE
+```
+
+默认构建省略上述范围变量。已有独立构建时可将 `UNIRANK_TEST_DIST` 指向该产物目录。测试按所选范围对比中英文详情路径、校友模块和两个 SPA 入口。随后逐文件搜索 [30 校快照](../reports/campus-122-pilot.json) 的 32 个 `reviewed=false` 完整哈希，检查相对路径、文件内容及文件本身的 SHA-256，并搜索预览角标。显式指定构建目录或 catalog 范围时，缺少产物会导致测试失败。
+
+2026-12-19 [两种构建实测](../reports/campus-album-122.md) 分别覆盖默认中英文各 6 个详情页和名录中英文各 1,000 个详情页。Astro 分别生成 19 页与 2,007 页，另有一个从 public 复制的状态页。扫描文件分别为 5,087 个与 7,075 个，两次预览角标和 32 个待审哈希均为 0 命中。
+
 ## 5. 计数边界
 
 哈佛相册已审清单 count=16，与本批 16 个回执键一一对应。`/api/v1/operations` 的 `data.photos.total` 是全校累计成功评审输入哈希去重数。`backend/status/collect.py` 的 photos() 合并 gallery、restored、verified、ratings，不按学校过滤，排除 bench。该数不可归给 Q13371，禁止用作任何学校图数或准入条件。

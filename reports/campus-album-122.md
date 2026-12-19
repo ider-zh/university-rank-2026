@@ -25,7 +25,29 @@
 - [交接文档](../docs/campus-album-interface.md) · [Schema](../schemas/campus-album-v1.json) · [哈佛原始交付样例](../docs/examples/campus-album-v1/Q13371.json) · [30 校逐条快照](campus-122-pilot.json)。名册 `scripts/campus/pilot.json` 与正式 registry 分离。采集工作区 `archives/campus-95/preview` 只读导入 30 份，48 图中哈佛 16 条 reviewed=true，其余 32 条 reviewed=false，全部仅用于隔离验收。27 个 File: 标题前缀已去除，30 份校验全部通过，items 和 credits 以 File: 开头的标题 0 条。保留斯坦福 1280×320 小图、LSE 69 分低分图，JHU 仅有 AMR I, JHU.jpg。MIT id 4 树木图标记校属待核。
 - 实读 `campus-upload-receipts/reports/campus-storage-20261219/Q13371/{intake,cdn,reuse}.jsonl`。三份各有 16 条 success，runId `20261218T235345670175Z-c4b762c25344`。以 runId + qid + sha256 与清单逐一相交。**已验证 16、新增写入 0、全部复用、无发布回执**。reuse 是 intake 子集。`archives/campus-verification/Q13371.json` 的 16 个 storageVerified、cdnVerified 均由同批回执设为 true。未写 published。校属审核、审核人 reviewer、审核时间 reviewedAt 保留缺失，预览验收表单列。`--publish` 返回 E_ADMISSION，16 条均缺 affiliationVerified。
 - 其他 29 校的审核、存储与 CDN 核验待补齐，入库和发布未开通。正式上线还需负责人明确授权，完成署名许可核验、回归、校属及审核资料补齐，独立记录发布回执。当前不具备上线条件。
-- 本地 QA 位于 `archives/campus-preview`、`archives/campus-qa-site`，仅专用本机预览脚本设置 loopback 与编译开关。开发角标受 previewMode 控制。常规 `astro build` 生成 19 个页面，保留原有静态状态页。正式 dist 无 campus 目录、无 QA 清单页。按 `rg -a -l '校属待核|待授权|待核实|Affiliation pending|Authorization pending|Verification pending|所属確認中' dist` 全量扫描命中文件数 0。院校 ID 原本存在于榜单、资料和路由，隔离检查针对相册路径和待审图片哈希。
+- 本地 QA 位于 `archives/campus-preview`、`archives/campus-qa-site`，仅专用本机预览脚本设置 loopback 与编译开关。开发角标受 previewMode 控制。首次检查只覆盖默认构建的 6 校中英文静态详情和该次构建的其他文件。院校 ID 原本存在于榜单、资料和路由，隔离检查针对相册路径和待审图片哈希。
+
+## 补验 · 默认六校和千校构建覆盖面
+
+`scripts/remote_export.py` 的 `SAMPLE_IDS` 固定 6 校。`src/lib/data.ts` 按 `src/data/release.json` 成功读取 `public/data/sample-20260913T072051Z/ranking/core.json`，其中只有哈佛、斯坦福、清华、北大、牛津和新加坡国立。默认 `getStaticPaths()` 遍历这 6 条记录及 zh、en 两个语言，生成 12 个详情页。首页的 featured 与该样本相同，Rankings 将其余 994 校链接到 SPA 查询页。这是样本契约的分工。千校榜单与资料由 `src/lib/catalog.ts` 另读 `catalog-20260913T072051Z`，实测 ranking.json 有 1,000 个唯一 ID，1,000 份独立详情均存在。
+
+补验在独立 LF 副本设置 `UNIRANK_STATIC_SCOPE=catalog` 后执行 `npm.cmd run build`。Windows 的 python3 由临时命令转交本机 Python 3，数据校验和 Astro 生产构建均通过。未启用 QA，也未改变默认路由、榜单或线上数据。静态模板对新增的 994 校读取 catalog 双语资料，校友区块仍仅在有校友样本的 6 校生成。
+
+|构建产物|中文详情|英文详情|Astro 生成页|目录内 HTML|扫描文件|预览角标命中|32 个待审哈希命中|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|默认 `dist/`|6|6|19|20|5,087|0|0|
+|千校 `test-results/coverage-build/dist/`|1,000|1,000|2,007|2,008|7,075|0|0|
+
+每次另有 7 个 Astro 页面，包含根首页、双语首页、双语署名页和两个 SPA 入口。目录内 HTML 还包括复制自 public 的 `system/status.html`。数量统计为本地生成文件与路径核验，未逐校执行浏览器交互。
+
+[构建回归测试](../tests/campus-build.test.mjs) 按名录逐校核对双语路径和相册、新闻挂载点，并核对校友区块实际标记。取 [30 校快照](campus-122-pilot.json) 中 reviewed=false 的 32 个不同 SHA-256，逐一检查每个文件的相对路径、原始字节和文件摘要。独立反例分别将待审哈希放入 HTML、文件名并给真实图片改名，三处全部检出，测试按预期失败。对实际构建执行结果如下。
+
+```text
+default  files=5087 html=20 pendingHashes=32 hashHits=0 badgeHits=0
+catalog  files=7075 html=2008 pendingHashes=32 hashHits=0 badgeHits=0
+```
+
+千校构建日志位于 `test-results/coverage-build.log`，测试输出位于 `test-results/coverage-full-final.log`。复跑时在仓库根设置 `UNIRANK_STATIC_SCOPE=catalog` 和 `UNIRANK_TEST_DIST=test-results/coverage-build/dist`，执行 `node --test tests/campus-build.test.mjs`。默认范围检查不设上述变量。
 
 ## 测试和演练
 
