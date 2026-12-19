@@ -1,0 +1,648 @@
+[
+  {
+    "school": 1957,
+    "province": 14,
+    "major_code": "01",
+    "major_name": "建筑室内设计",
+    "label": "major-line",
+    "y2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 189,
+      "group": "536586",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 215,
+      "group": "747071",
+      "group_name": "（301）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 24,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 274
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 27,
+      "requirement": "70008|70000",
+      "type": "普通类",
+      "score": 206
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 1957,
+    "province": 14,
+    "major_code": "02",
+    "major_name": "无人机应用技术",
+    "label": "major-line",
+    "y2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 193,
+      "group": "536586",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 217,
+      "group": "747071",
+      "group_name": "（301）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 24,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 274
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 27,
+      "requirement": "70008|70000",
+      "type": "普通类",
+      "score": 206
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 1957,
+    "province": 14,
+    "major_code": "03",
+    "major_name": "应用化工技术",
+    "label": "major-line",
+    "y2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 218,
+      "group": "536586",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 258,
+      "group": "747071",
+      "group_name": "（301）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 24,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 274
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 27,
+      "requirement": "70008|70000",
+      "type": "普通类",
+      "score": 206
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 3296,
+    "province": 14,
+    "major_code": "01",
+    "major_name": "无人机应用技术",
+    "label": "major-line",
+    "y2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 41,
+      "group": "538290",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 45,
+      "group": "748857",
+      "group_name": "（301）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 21,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 190
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 20,
+      "requirement": "70008|70000",
+      "type": "普通类",
+      "score": 169
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 3296,
+    "province": 14,
+    "major_code": "03",
+    "major_name": "婴幼儿托育服务与管理",
+    "label": "group-min",
+    "y2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 56,
+      "group": "538290",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 60,
+      "group": "748857",
+      "group_name": "（301）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 21,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 190
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 20,
+      "requirement": "70008|70000",
+      "type": "普通类",
+      "score": 169
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 3296,
+    "province": 14,
+    "major_code": "05",
+    "major_name": "人物形象设计",
+    "label": "group-min",
+    "y2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 60,
+      "group": "538290",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 61,
+      "group": "748857",
+      "group_name": "（301）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/14.json",
+      "line": 21,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 190
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/14.json",
+      "line": 20,
+      "requirement": "70008|70000",
+      "type": "普通类",
+      "score": 169
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 1312,
+    "province": 22,
+    "major_code": "007",
+    "major_name": "工程管理",
+    "label": "major-line",
+    "y2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 625,
+      "group": "481686",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 143,
+      "group": "650189",
+      "group_name": "（001不限）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 136,
+      "requirement": "70001|70000",
+      "type": "普通类",
+      "score": 524
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 110,
+      "requirement": "70008|70000",
+      "type": "定向",
+      "score": 543
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 1312,
+    "province": 22,
+    "major_code": "006",
+    "major_name": "建筑学",
+    "label": "group-min",
+    "y2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 631,
+      "group": "481686",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 145,
+      "group": "650189",
+      "group_name": "（001不限）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 136,
+      "requirement": "70001|70000",
+      "type": "普通类",
+      "score": 524
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 110,
+      "requirement": "70008|70000",
+      "type": "定向",
+      "score": 543
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 581,
+    "province": 22,
+    "major_code": "001",
+    "major_name": "法学",
+    "label": "major-line",
+    "y2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 83,
+      "group": "480652",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 73,
+      "group": "650152",
+      "group_name": "（001不限）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 81,
+      "requirement": "70003|70004",
+      "type": "普通类",
+      "score": 594
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 74,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 584
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 581,
+    "province": 22,
+    "major_code": "007",
+    "major_name": "翻译",
+    "label": "major-line",
+    "y2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 176,
+      "group": "480652",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 108,
+      "group": "650152",
+      "group_name": "（001不限）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 81,
+      "requirement": "70003|70004",
+      "type": "普通类",
+      "score": 594
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 74,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 584
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 581,
+    "province": 22,
+    "major_code": "004",
+    "major_name": "法语",
+    "label": "major-line",
+    "y2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 181,
+      "group": "480652",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 138,
+      "group": "650152",
+      "group_name": "（001不限）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 81,
+      "requirement": "70003|70004",
+      "type": "普通类",
+      "score": 594
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 74,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 584
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 581,
+    "province": 22,
+    "major_code": "005",
+    "major_name": "西班牙语",
+    "label": "major-line",
+    "y2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 180,
+      "group": "480652",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 160,
+      "group": "650152",
+      "group_name": "（001不限）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 81,
+      "requirement": "70003|70004",
+      "type": "普通类",
+      "score": 594
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 74,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 584
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 581,
+    "province": 22,
+    "major_code": "003",
+    "major_name": "英语",
+    "label": "major-line",
+    "y2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 145,
+      "group": "480652",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 162,
+      "group": "650152",
+      "group_name": "（001不限）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 81,
+      "requirement": "70003|70004",
+      "type": "普通类",
+      "score": 594
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 74,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 584
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 581,
+    "province": 22,
+    "major_code": "006",
+    "major_name": "日语",
+    "label": "group-min",
+    "y2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 190,
+      "group": "480652",
+      "group_name": "（001）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 169,
+      "group": "650152",
+      "group_name": "（001不限）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/22.json",
+      "line": 81,
+      "requirement": "70003|70004",
+      "type": "普通类",
+      "score": 594
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/22.json",
+      "line": 74,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 584
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 58,
+    "province": 51,
+    "major_code": "R0",
+    "major_name": "地理科学",
+    "label": "group-min",
+    "y2025": {
+      "path": "public/data/gaokao-2025/51-6.json",
+      "line": 365,
+      "group": "490143",
+      "group_name": "（104）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/51.json",
+      "line": 300,
+      "group": "705999",
+      "group_name": "（130）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/51-6.json",
+      "line": 68,
+      "requirement": "70005|70000",
+      "type": "普通类",
+      "score": 601
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/51.json",
+      "line": 195,
+      "requirement": "70005|70004",
+      "type": "普通类",
+      "score": 600
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 784,
+    "province": 51,
+    "major_code": "04",
+    "major_name": "思想政治教育",
+    "label": "group-min",
+    "y2025": {
+      "path": "public/data/gaokao-2025/51-f.json",
+      "line": 63,
+      "group": "493562",
+      "group_name": "（105）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/51.json",
+      "line": 22,
+      "group": "710016",
+      "group_name": "（104）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/51-f.json",
+      "line": 21,
+      "requirement": "70003|70000",
+      "type": "普通类",
+      "score": 489
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/51.json",
+      "line": 8,
+      "requirement": "70003|70004",
+      "type": "普通类",
+      "score": 524
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  },
+  {
+    "school": 880,
+    "province": 51,
+    "major_code": "09",
+    "major_name": "网络与新媒体",
+    "label": "group-min",
+    "y2025": {
+      "path": "public/data/gaokao-2025/51-5.json",
+      "line": 38,
+      "group": "493834",
+      "group_name": "（101）"
+    },
+    "y2026": {
+      "path": "public/data/gaokao-2026/51.json",
+      "line": 93,
+      "group": "710383",
+      "group_name": "（105）"
+    },
+    "group2025": {
+      "path": "public/data/gaokao-2025/51-5.json",
+      "line": 17,
+      "requirement": "70008|70004",
+      "type": "普通类",
+      "score": 526
+    },
+    "group2026": {
+      "path": "public/data/gaokao-2026/51.json",
+      "line": 47,
+      "requirement": "70008|70000",
+      "type": "普通类",
+      "score": 501
+    },
+    "campus2025": null,
+    "campus2026": null,
+    "status": "candidate",
+    "publishable": false,
+    "reason": "requirement-mismatch"
+  }
+]
