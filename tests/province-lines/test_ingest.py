@@ -184,5 +184,53 @@ class IngestTest(unittest.TestCase):
         self.assertEqual(rec["actual"]["major_rows"], 2)
 
 
+class TrendGapTest(unittest.TestCase):
+    """Cross-year comparability: gaps are reported, never interpolated."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db = os.path.join(self.tmp.name, "t.db")
+        import sqlite3
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("ingest_mod", INGEST)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        con = sqlite3.connect(self.db)
+        con.executescript(mod.SCHEMA)
+        rows = [
+            ("school", None, "province", 140, None, "清华大学", None, None, None, 33, "浙江",
+             2024, None, "本科批", "综合", "普通类", "5001", "(01)", "不限",
+             None, None, None, None, "院校录取线", 690.0, "numeric", "690"),
+            ("school", None, "province", 140, None, "清华大学", None, None, None, 33, "浙江",
+             2026, None, "本科批", "综合", "普通类", "5001", "(01)", "不限",
+             None, None, None, None, "院校录取线", 700.0, "numeric", "700"),
+        ]
+        cols = ("kind, major_form, dataset, school_id, qid, school_title, school_province, "
+                "campus, campus_text, admission_province_id, admission_province, year, batch_id, "
+                "batch_name, subject_category, admission_type, special_group, group_name, "
+                "group_subject, major_code, major_name, major_spe_id, major_special_id, line_type, "
+                "score_min, score_min_status, score_min_display")
+        con.executemany(f"INSERT INTO line ({cols}) VALUES ({','.join('?' * 27)})", rows)
+        con.execute("UPDATE line SET compare_key='school|140||33|本科批|综合|普通类|5001', "
+                    "match_key='school|140||33|'||year||'|本科批|综合|普通类|5001'")
+        con.commit()
+        con.close()
+        self.store = Store(self.db)
+
+    def tearDown(self):
+        self.store.con.close()
+        self.tmp.cleanup()
+
+    def test_gap_between_years(self):
+        out = self.store.trend({"school_id": 140})
+        self.assertEqual(out["count"], 1)
+        series = out["series"][0]
+        self.assertEqual(series["years"], [2024, 2026])
+        self.assertEqual(series["gaps"], [2025])
+        self.assertTrue(series["comparable"])
+        self.assertFalse(series["interpolated"])
+        self.assertNotIn("2025", series["points"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
