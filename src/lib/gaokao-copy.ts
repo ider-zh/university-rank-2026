@@ -51,6 +51,8 @@ const copy = {
   reset:['重置筛选','Reset filters','条件をリセット'],
   records:['条记录','records','件'],
   help:['点选专业可查看关联的专业组线与历年趋势。','Select a major for group scores and score history.','専攻を選ぶとグループの最低点と年度別の推移を確認できます。'],
+  schoolProvinces:['该校可查询的招生省','Provinces with records for this university','この大学の記録がある地域'],
+  noProvinceForSchool:['该校暂无可查询的招生省。','No province has records for this university yet.','この大学の記録がある地域はまだありません。'],
 };
 export function labels(locale: Language) {
   return Object.fromEntries(Object.entries(copy).map(([key, values]) => [key, values[languages.indexOf(locale)]])) as Record<keyof typeof copy, string>;

@@ -33,6 +33,24 @@ export interface Line {
 }
 export type Data = { institutions: Line[]; majors: Line[] };
 
+let schoolProvinces: Promise<Record<string, number[]>> | undefined;
+
+// A school only has records in some provinces. Load the side file once so the
+// school entry can offer exactly the provinces that can return rows.
+export function loadSchoolProvinces(): Promise<Record<string, number[]>> {
+  schoolProvinces ??= fetch('/data/gaokao-2026/school-provinces.json')
+    .then(response => {
+      if (!response.ok) throw Error('HTTP ' + response.status);
+      return response.json();
+    })
+    .then(body => body.schools as Record<string, number[]>)
+    .catch(error => {
+      schoolProvinces = undefined;
+      throw error;
+    });
+  return schoolProvinces;
+}
+
 export async function loadProvince(p: Province, school: string, signal: AbortSignal): Promise<Data> {
   const files = p.files.filter(f => !school || !f.schoolIds || f.schoolIds.includes(school));
   const parts = await Promise.all(files.map(async ({ file }) => {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ArrowLeft, ChevronDown, Search } from 'lucide-react';
 import { labels, provinceNames, type Language } from '../lib/gaokao-copy';
-import { loadProvince, type Line, type Data, type Province } from '../lib/gaokao-data';
+import { loadProvince, loadSchoolProvinces, type Line, type Data, type Province } from '../lib/gaokao-data';
 import { displayedNumber, displayText, groupName } from '../lib/gaokao.mjs';
 import { verifiedSchool } from './GaokaoLink';
 
@@ -12,27 +12,29 @@ const name = (p: Province, locale: Language) => locale === 'en' ? provinceNames[
 const region = (p: Province, locale: Language) => name(p, locale) + (locale === 'zh' ? ' · ' : ' / ');
 const path = (locale: Language) => '/' + locale + '/gaokao/';
 
-function Directory({ locale, provinces, school }: Props & { school: string }) {
+function Directory({ locale, provinces, school, available }: Props & { school: string; available?: number[] }) {
   const t = labels(locale);
   const pair = verifiedSchool(school);
+  const list = available ? provinces.filter(p => available.includes(p.id)) : provinces;
   return <div className="g-directory">
     <div className="g-intro">
       <div><p className="eyebrow">GAOKAO / 2026</p><h1 className="display">{pair ? pair.title + ' · ' : ''}{t.title}</h1>
-        <p className="text-muted">{t.intro}</p></div>
+        <p className="text-muted">{pair ? t.schoolProvinces : t.intro}</p></div>
       {!pair && <div className="g-figures">
         {[[provinces.length, t.province], [provinces.reduce((sum,p) => sum+p.majors,0), t.majors]].map(([n,label]) =>
           <div key={label}><strong className="display">{format(Number(n))}</strong><span>{label}</span></div>)}
       </div>}
     </div>
-    <h2 className="g-heading">{t.directory}</h2>
+    <h2 className="g-heading">{pair ? t.province : t.directory}</h2>
+    {!list.length ? <p className="g-message">{pair ? t.noProvinceForSchool : t.noData}</p> :
     <ul className="g-places">
-      {provinces.map(p => <li key={p.id}>
+      {list.map(p => <li key={p.id}>
         <a href={path(locale) + (pair ? 'school/?province=' + p.id + '&school=' + pair.school_id : '?province=' + p.id)}>
           <strong>{name(p,locale)}</strong><ArrowRight size={16} aria-hidden />
           {!pair && <span>{t.schools} {format(p.schools)}　{t.majors} {format(p.majors)}</span>}
         </a>
       </li>)}
-    </ul>
+    </ul>}
   </div>;
 }
 
@@ -60,26 +62,48 @@ export default function Gaokao(props: Props) {
   };
   const province = provinces.find(p => String(p.id) === query?.get('province'));
   const school = schoolView ? query?.get('school') || '' : '';
+  const pair = schoolView ? verifiedSchool(school) : undefined;
+  const schoolOnly = schoolView && !!school && !query?.has('province');
+  const [available, setAvailable] = useState<number[] | null | undefined>(undefined);
+  useEffect(() => {
+    if (!schoolOnly || !pair) { setAvailable(undefined); return; }
+    let live = true;
+    setAvailable(undefined);
+    loadSchoolProvinces()
+      .then(map => { if (live) setAvailable(map[school] || []); })
+      .catch(() => { if (live) setAvailable(null); });
+    return () => { live = false; };
+  }, [schoolOnly, school, pair?.school_id]);
+  if (!query) return <section className="gaokao"><p role="status">{t.loading}</p><p className="g-note">{t.note}</p></section>;
+  if (schoolOnly) return <section className="gaokao">
+    {!pair ? <p className="g-message">{t.noSchool}</p> :
+      available === undefined ? <p role="status">{t.loading}</p> :
+      <Directory {...props} school={school} available={available ?? undefined}/>}
+    <p className="g-note">{t.note}</p>
+  </section>;
   return <section className="gaokao">
-    {!query?.has('province') && (!schoolView || verifiedSchool(school)) ? <Directory {...props} school={school}/> :
-      !query ? <p role="status">{t.loading}</p> :
+    {!query.has('province') ? <Directory {...props} school={school}/> :
       <>
         <nav className="g-crumbs">
           <a href={path(locale)}><ArrowLeft size={15} aria-hidden/>{t.directory}</a>
+          {pair && <a href={path(locale) + 'school/?school=' + school}>{pair.title}</a>}
           {school && province && <a href={path(locale) + '?province=' + province.id}>{name(province,locale)}</a>}
         </nav>
         {!province || (schoolView && !/^[1-9]\d*$/.test(school)) ?
           <p className="g-message">{!province ? t.noData : t.noSchool}</p> :
-          <ProvinceView {...props} key={province.id + '-' + school} {...{ province, query, school, change }}/>}
+          <ProvinceView {...props} key={province.id + '-' + school} {...{ province, query, school, change, available }}/>}
       </>}
     <p className="g-note">{t.note}</p>
   </section>;
 }
 
-type View = Props & { province: Province; query: URLSearchParams; school: string; change: Change };
+type View = Props & { province: Province; query: URLSearchParams; school: string; change: Change; available?: number[] | null };
 function ProvinceView(props: View) {
-  const { locale, provinces, province, school, query, change } = props;
+  const { locale, provinces, province, school, query, change, available } = props;
   const t = labels(locale);
+  const choices = school && available
+    ? provinces.filter(p => available.includes(p.id) || p.id === province.id)
+    : provinces;
   const [data, setData] = useState<Data>();
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
@@ -106,7 +130,7 @@ function ProvinceView(props: View) {
     <div className="g-filters">
       <label>{t.province}
         <select value={province.id} onChange={e => change({ ...reset, province:e.target.value, subject:'', batch:'' })}>
-          {provinces.map(p => <option key={p.id} value={p.id}>{name(p,locale)}</option>)}
+          {choices.map(p => <option key={p.id} value={p.id}>{name(p,locale)}</option>)}
         </select>
       </label>
       <label>{t.year}<select value="2026" disabled><option>2026</option></select></label>

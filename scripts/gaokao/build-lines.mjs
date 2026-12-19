@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { columns, encodeRow } from '../../src/lib/gaokao.mjs';
 import { verify, output, limit } from './verify-lines.mjs';
+import { buildSchoolProvinces } from './school-provinces.mjs';
 import { increment, linkGroups } from './groups.mjs';
 import { simplifyDisplay } from '../simplify-zh.mjs';
 
@@ -147,6 +148,7 @@ async function build(root, verifyHash) {
   assert.deepEqual(matches, { exact: 12777, groupOnly: 170625, ambiguous: 745, mismatch: 6672, none: 618 });
   await verify(index, before);
   await writeFile(join(output, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+  console.log('School provinces', await buildSchoolProvinces(output));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

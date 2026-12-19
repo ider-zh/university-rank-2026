@@ -1,1 +1,127 @@
-[]
+[
+  {
+    "qid": "Q16952",
+    "school_id": 31,
+    "title": "北京大学"
+  },
+  {
+    "qid": "Q16955",
+    "school_id": 140,
+    "title": "清华大学"
+  },
+  {
+    "qid": "Q1074103",
+    "school_id": 66,
+    "title": "中国科学技术大学"
+  },
+  {
+    "qid": "Q197543",
+    "school_id": 114,
+    "title": "浙江大学"
+  },
+  {
+    "qid": "Q525169",
+    "school_id": 125,
+    "title": "上海交通大学"
+  },
+  {
+    "qid": "Q495015",
+    "school_id": 132,
+    "title": "复旦大学"
+  },
+  {
+    "qid": "Q683580",
+    "school_id": 111,
+    "title": "南京大学"
+  },
+  {
+    "qid": "Q178972",
+    "school_id": 104,
+    "title": "中山大学"
+  },
+  {
+    "qid": "Q2281517",
+    "school_id": 99,
+    "title": "四川大学"
+  },
+  {
+    "qid": "Q6544465",
+    "school_id": 3145,
+    "title": "中国科学院大学"
+  },
+  {
+    "qid": "Q1711196",
+    "school_id": 127,
+    "title": "华中科技大学"
+  },
+  {
+    "qid": "Q254204",
+    "school_id": 59,
+    "title": "南开大学"
+  },
+  {
+    "qid": "Q604470",
+    "school_id": 126,
+    "title": "山东大学"
+  },
+  {
+    "qid": "Q1432030",
+    "school_id": 122,
+    "title": "吉林大学"
+  },
+  {
+    "qid": "Q2031560",
+    "school_id": 60,
+    "title": "天津大学"
+  },
+  {
+    "qid": "Q1153539",
+    "school_id": 102,
+    "title": "厦门大学"
+  },
+  {
+    "qid": "Q16947",
+    "school_id": 73,
+    "title": "同济大学"
+  },
+  {
+    "qid": "Q632558",
+    "school_id": 34,
+    "title": "哈尔滨工业大学"
+  },
+  {
+    "qid": "Q1604022",
+    "school_id": 52,
+    "title": "北京师范大学"
+  },
+  {
+    "qid": "Q3551770",
+    "school_id": 109,
+    "title": "东南大学"
+  },
+  {
+    "qid": "Q2034790",
+    "school_id": 131,
+    "title": "华东师范大学"
+  },
+  {
+    "qid": "Q1108197",
+    "school_id": 42,
+    "title": "武汉大学"
+  },
+  {
+    "qid": "Q986087",
+    "school_id": 242,
+    "title": "浙江工业大学"
+  },
+  {
+    "qid": "Q1074117",
+    "school_id": 46,
+    "title": "中国人民大学"
+  },
+  {
+    "qid": "Q835075",
+    "school_id": 283,
+    "title": "汕头大学"
+  }
+]
