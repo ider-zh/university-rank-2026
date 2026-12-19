@@ -89,9 +89,27 @@ kind|school_id|campus|admission_province_id|year|batch_name|subject_category|adm
 | `unmapped-sample.json` | `limit=5` | 未匹配 QID 的学校样例，总数 2,810 |
 | `reconcile.json` | — | 总量、分区、逐省、抽样结果 |
 
-## 七、限制
+## 七、专业组关联（六键左连，实测）
 
-- QID 未接入：本地无权威 `school_id → QID` 表，`qid` 全空，`/v1/unmapped` 为全量。按 `school_id` 的筛选与检索不受影响；需要 QID 路由的部分等映射表。
+键：`school_id + admission_province_id + year + batch_name + subject_category + special_group(非空)`。另核 `group_name`、`group_subject`、`admission_type`。**不能只按组号**，也不做模糊推断。
+
+| 结果 | 行数 | 处理 |
+|---|---|---|
+| `linked` 严格同类型且唯一 | 12,777 | 挂组线 |
+| `group_only` 类型为横线且组唯一 | 170,625 | 只挂组，不给专业补类型 |
+| `ambiguous` 类型横线且多候选 | 745 | 不挂，保留原行 |
+| `type_mismatch` 类型不符 | 6,672 | 不挂，保留原行 |
+| `no_candidate` 有组键无组线 | 618 | 不挂 |
+| `no_group` 无组 | 214,590 | 不挂 |
+| 合计 | 406,027 | 丢行 0 |
+
+正例：`140` 吉林 2026 本科批 物理类 组 `624274`（008）组线 696/53，专业 `026` 计算机类 707/12 → `linked`。
+反例：`1047` 河南 2026 本科批 物理 组 `755569`（102）护理 486、普通 488，专业 `04` 生物技术 493 招生类型为空 → `ambiguous`/不挂，**不得**猜测挂组。
+
+## 八、限制
+
+- QID 未接入：本地无权威 `school_id → QID` 表，`qid` 全空，`/v1/unmapped` 为全量 2,810。按 `school_id` 的筛选与检索不受影响。校名完全相等不算证据，`qid_candidates.py` 只产出待核清单（`reports/qid-candidates-2026.json`），需权威标识另一端才能确认。
 - 只有 2026：2020–2025 未验收，趋势均为单点，不做插值。
-- `plan_count` 多为空，属来源缺失，不估算。
+- `plan_count` 多为空，属来源缺失，不估算；专业侧计划数全空，`raw.num` 无官方计划口径，前端不标"计划数"。
+- 校区：来源无独立 `campus` 字段，校区体现在 `school_title`/`raw.name` 文本，不做合并。
 - 未采集、未改批次目录、未发布。

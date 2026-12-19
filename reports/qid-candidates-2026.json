@@ -1,0 +1,166 @@
+{
+  "summary": {
+    "catalog": "catalog-20260913T072051Z",
+    "entities": 17,
+    "unique_candidate": 0,
+    "ambiguous": 0,
+    "missing": 17,
+    "confirmed": 0,
+    "note": "同名不是证据。确认需要学校官方标识码或站内实体与校码的权威对照。"
+  },
+  "pairs": [
+    {
+      "qid": "Q13371",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q41506",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q49088",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q49108",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q34433",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q49112",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q35794",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q174710",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q21578",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q49117",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q16952",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q131252",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q180865",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q49210",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q16955",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q838330",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    },
+    {
+      "qid": "Q738236",
+      "title": null,
+      "status": "missing",
+      "candidates": [],
+      "lines": [],
+      "confirmed": false,
+      "evidence": "仅校名完全相等；缺少权威标识，未确认"
+    }
+  ]
+}

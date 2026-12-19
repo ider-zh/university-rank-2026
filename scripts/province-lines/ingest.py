@@ -61,10 +61,17 @@ CREATE TABLE line (
     special_group         TEXT,
     group_name            TEXT,
     group_subject         TEXT,
+    group_subject_codes   TEXT,
+    group_first_subject_code TEXT,
     major_code            TEXT,
     major_name            TEXT,
     major_spe_id          TEXT,
     major_special_id      TEXT,
+    major_subject         TEXT,
+    major_subject_codes   TEXT,
+    major_first_subject_code TEXT,
+    level2_name           TEXT,
+    level3_name           TEXT,
     line_type             TEXT,
     score_min             REAL,  score_min_status      TEXT, score_min_display      TEXT,
     rank_min              REAL,  rank_min_status       TEXT, rank_min_display       TEXT,
@@ -102,8 +109,10 @@ COMMON_COLUMNS = [
     "school_province", "campus", "campus_text", "admission_province_id",
     "admission_province", "year", "batch_id", "batch_name", "subject_category",
     "admission_type", "special_group", "group_name", "group_subject",
+    "group_subject_codes", "group_first_subject_code",
     "major_code", "major_name", "major_spe_id", "major_special_id",
-    "line_type",
+    "major_subject", "major_subject_codes", "major_first_subject_code",
+    "level2_name", "level3_name", "line_type",
 ]
 NUM_COLUMNS = [c for c, _, _ in NUMERIC_FIELDS]
 NUM_STATUS_COLUMNS = [s for _, s, _ in NUMERIC_FIELDS if s]
@@ -364,6 +373,7 @@ def main() -> int:
                 continue
             kind = kind_of(row)
             row["_kind"] = kind
+            raw = row.get("raw") or {}
             batch_rows.append((
                 kind,
                 major_form(row.get("major_name")) if kind == "major" else None,
@@ -384,10 +394,17 @@ def main() -> int:
                 row.get("special_group"),
                 row.get("group_name"),
                 row.get("group_subject"),
+                row.get("group_subject_codes"),
+                row.get("group_first_subject_code"),
                 row.get("major_code"),
                 row.get("major_name"),
                 row.get("major_spe_id"),
                 row.get("major_special_id"),
+                row.get("major_subject"),
+                row.get("major_subject_codes"),
+                row.get("major_first_subject_code"),
+                raw.get("level2_name"),
+                raw.get("level3_name"),
                 row.get("line_type"),
                 *[row.get(c) for f in NUMERIC_FIELDS for c in f if c],
                 row.get("source_record_id"),
