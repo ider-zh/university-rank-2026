@@ -42,6 +42,12 @@ const index = {
   from: 2025, to: 2026, total: kept, dropped, provinces: summary,
   note: 'Strict comparable majors only; group-min rows are labelled as group minimums. No interpolation, no inferred links.',
 };
+// Provinces with no accepted pair still get an empty shard so the page does not
+// probe a missing file when a user opens their tables.
+for (const province of JSON.parse(fs.readFileSync(path.join(root, 'public/data/gaokao-2026/index.json'))).provinces) {
+  if (fs.existsSync(path.join(outDir, province.id + '.json'))) continue;
+  fs.writeFileSync(path.join(outDir, province.id + '.json'), JSON.stringify({ from: 2025, to: 2026, province: province.id, pairs: [] }));
+}
 fs.writeFileSync(path.join(outDir, 'index.json'), JSON.stringify(index, null, 2) + '\n');
 console.log(JSON.stringify({ total, kept, dropped, provinces: Object.keys(summary).length,
   major: Object.values(summary).reduce((n, s) => n, 0),
