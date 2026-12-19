@@ -220,7 +220,7 @@ function Results({ locale, query, change, school, province, data, major, year, t
           onChange={e => change({ [field]:e.target.value, [pageKey]:'', ...(major ? { selected:'' } : {}) },true)}/>
       </label>}
     </div>
-    {major && year === '2026' && linkedPairs > 0 && <p className="g-help">{t.trendNote}　{t.trendCount} {format(linkedPairs)}</p>}
+    {major && year === '2026' && linkedPairs > 0 && <p className="g-help">{t.trendNote}　{format(linkedPairs)} {t.trendCount}</p>}
     {!rows.length ? <p className="g-message">{major && school && !source.length ? t.noMajor : t.noMatches}</p> :
       <table className="g-table">
         <caption className="sr-only">{name(province,locale)} {year} {title}</caption>
@@ -252,7 +252,7 @@ function Results({ locale, query, change, school, province, data, major, year, t
               <td className="g-secondary">{track}</td>
               <td className="g-secondary">{group}</td>
               <td className="g-score">{number(r,'score_min')}
-                {change2025 && <small className={'g-trend ' + (diff > 0 ? 'up' : diff < 0 ? 'down' : 'same')}>{t.trendShort} {diff > 0 ? '+' : ''}{diff}</small>}</td>
+                {change2025 && <small className={'g-trend ' + (diff > 0 ? 'up' : diff < 0 ? 'down' : 'same')}>{change2025[9] === 'g' ? t.trendGroupShort : t.trendShort} {diff > 0 ? '+' : ''}{diff}</small>}</td>
               <td>{number(r,'rank_min')}</td>
             </tr>
             <tr className="g-mobile"><td colSpan={5}>{track} · {t.group} {group}</td></tr>
