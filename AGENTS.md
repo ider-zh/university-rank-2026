@@ -18,3 +18,7 @@
 ## 提交前检查
 
 逐一检查中、英、日三种语言的静态文案、动态数据、生成结果和回退状态，确认正文及次要位置均无上述禁例。核对指标、统计对象、年份、单位和事实，确认必要署名符合许可。
+
+## 新模块监控（UniRank v1）
+
+新增 backend 或 scripts 一级模块时，按 `docs/status-module.md` 在 `backend/status/modules.json` 注册 events 并复用 `backend/status/metrics.py` 的 `event()`；不得自建上报通道或设公网写入口。gaokao 的接入与验收见 `docs/gaokao-status-integration.md`，上报封装在 `scripts/gaokao/status.py`。默认关闭，仅 `STATUS_ENABLED=1` 且 `STATUS_SSH` 受信别名存在时发送；事件只含摘要、计数、布尔或枚举，禁带文本详情、模型输入输出、身份信息、外部标识原文、凭据或连接参数。
