@@ -92,6 +92,7 @@ with sync_playwright() as playwright:
     missing = page.locator('#institutions .g-row').filter(has_text='608').first.locator('td:last-child')
     expect(missing).to_have_text('—')
     expect(missing.locator('span')).to_have_attribute('title', '无记录')
+    align('#institutions')
     capture(page, 'missing-rank')
     visit('/zh/gaokao/?province=13')
     expect(page.locator('#majors h2')).to_contain_text('50,371')
