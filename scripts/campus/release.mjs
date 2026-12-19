@@ -34,6 +34,7 @@ export function selectReleased(album, index, limit = process.env.CAMPUS_MAX_PHOT
   const eligible = album.items.filter(item => {
     if (!allowed.has(item.sha256)) return false;
     missing.delete(item.sha256);
+    if (item.reviewed !== true) { excluded.push(item.key); return false; }
     const credits = album.credits.filter(c => c.sha256 === item.sha256);
     if (['missing', 'suppressed'].includes(item.status)) return false;
     if (hasLicense(item) && credits.length && credits.every(hasLicense)) return true;

@@ -45,6 +45,16 @@ test('release requires explicit authority and unique valid object keys', async (
   assert.throws(() => releaseIndex({ ...release, items: [...release.items, release.items[0]] }), /E_RELEASE_DUPLICATE/);
 });
 
+test('unreviewed items never enter a release even when explicitly authorized', () => {
+  const album = structuredClone(sample);
+  album.items[0].reviewed = false;
+  const allowed = new Map([[album.qid, new Set(album.items.map(i => i.sha256))]]);
+  const result = selectReleased(album, allowed);
+  assert.equal(result.album.count, 15);
+  assert.ok(!result.album.items.some(i => i.sha256 === album.items[0].sha256));
+  assert.ok(result.excluded.includes(album.items[0].key));
+});
+
 test('removing one authorization retires its bytes and leaves its sibling available', async () => {
   const rootDir = await mkdtemp(join(tmpdir(), 'campus-release-'));
   const source = 'archives/campus-release';
@@ -56,6 +66,9 @@ test('removing one authorization retires its bytes and leaves its sibling availa
   const update = () => writeFile(join(dir, 'release-manifest.json'), JSON.stringify(release));
   await update();
   await copyFile(join(source, qid + '.json'), join(dir, qid + '.json'));
+  const album = JSON.parse(await readFile(join(dir, qid + '.json')));
+  for (const item of album.items) item.reviewed = true;
+  await writeFile(join(dir, qid + '.json'), JSON.stringify(album));
   for (const { sha256 } of release.items) {
     const key = join(qid, sha256 + '.webp');
     await copyFile(join(source, key), join(dir, key));
