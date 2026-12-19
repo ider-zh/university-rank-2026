@@ -1,0 +1,36 @@
+{
+  "2025": {
+    "rows": 777901,
+    "groupLines": 177096,
+    "present": 535883,
+    "keyed": 535883,
+    "presentKeyed": 535883,
+    "presentNoKey": 0,
+    "keyNotPresent": 0,
+    "pointer": 486374,
+    "pointerMissing": 49509,
+    "pointerBadKey": 0,
+    "nameDiff": 0,
+    "subjectDiff": 0,
+    "groupLineTypeKnown": 486374,
+    "pointerUnique": 485717,
+    "pointerUniqueType": 485717
+  },
+  "2026": {
+    "rows": 406027,
+    "groupLines": 159818,
+    "present": 191437,
+    "keyed": 191437,
+    "presentKeyed": 191437,
+    "presentNoKey": 0,
+    "keyNotPresent": 0,
+    "pointer": 183402,
+    "pointerMissing": 8035,
+    "pointerBadKey": 0,
+    "nameDiff": 0,
+    "subjectDiff": 0,
+    "groupLineTypeKnown": 183402,
+    "pointerUnique": 183038,
+    "pointerUniqueType": 183038
+  }
+}

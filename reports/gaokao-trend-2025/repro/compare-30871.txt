@@ -1,0 +1,33 @@
+{
+  "reviewer": 30871,
+  "subjMismatch": 0,
+  "batchMismatch": 0,
+  "nameMismatch": 13379,
+  "bothPresent": 30871,
+  "ourCount": 30743,
+  "noRow25": 0,
+  "multi25": 128,
+  "noGroup25": 4,
+  "noGroup26": 40646,
+  "revOnly": 128,
+  "ourOnly": 0,
+  "revOnlySample": [
+    "15|106|234",
+    "15|109|93",
+    "15|113|284",
+    "15|116|230",
+    "15|116|249",
+    "15|117|103",
+    "15|117|104",
+    "15|120|515"
+  ],
+  "ourOnlySample": []
+}
+{
+  "pairs": 71521,
+  "uniqueSameSubject": 70712,
+  "scoreSame": 70712,
+  "rankSame": 70712,
+  "noSubjCandidate": 0,
+  "crossOnly": 0
+}
