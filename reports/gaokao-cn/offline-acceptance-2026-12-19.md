@@ -7,6 +7,12 @@
 - 未改 `data/gaokao-cn/api-batches/verify-140-2026/`、`data/gaokao-cn/full-root-test4/`、`schemas/`、官方数据或线上排名。
 - 已清理本轮冗余样本 `full-root-test*`（保留已验证 `full-root-test4`）、`sample-schools-3.csv`、废弃 `scripts/gaokao_cn_api.py`；未动 `verify-140-2026` 原件、`_diag.py` 和调度者文件。
 
+## 最终执行结果（2026-12-20）
+
+调度者已完成真实执行：批次 `gaokao-cn-20261219` 于 2026-12-20 12:49（CST）全量采集状态 `complete`，3056 校、2020–2026 两类共 42,784 个分区，逐年验收均为 6,112/6,112；汇总院校 810,301 行、专业 3,789,629 行。2021–2026 每年两类均覆盖 31 个招生省份。
+
+2020 两类 6,112 份缓存已逐一核实：原始响应为 `code=0000`、`data=[]`，没有 `numFound` 字段。`empty` 是落地状态，不能写成源响应 `numFound=0`，也不能据此断言该校该年无招生。最终核对以 `reports/gaokao-cn/dispatch-20261219.md` 为准。
+
 ## 实测（已有 140 / 2026 样本）
 
 | 项目 | 结果 |
@@ -46,6 +52,15 @@
 - 1090 分省修复缓存后缀 `.prov11.size10`，逻辑页按 20 行推进，不再按小页 `size=10` 提前停止或多取空页；
 - 验收脚本把通过校验的 repair 计为 `partitions.repaired`，并将被改坏的省分片判为缺、不返回 `complete`。
 
+`python tests/gaokao_cn_reconcile_status_test.py -q`：**6 项通过，0 失败**（独立离线状态补记）：
+
+- 完整批次缺 2 个 output，补记 2 条并把 `active=0,backlog=3` 更新为 `backlog=0`；summary 与两个聚合字节不变；复跑 0 新增、状态文件字节不变；
+- 已修复 `unstable` 分区按 repair 最终条数补记 output；
+- `partial` 分区拒绝且不写状态；
+- 既有 output 计数错误拒绝；
+- 聚合多一行拒绝；
+- 多校聚合按路径字典序（`school-10` 在 `school-2` 前）而非数字顺序校验。
+
 原有覆盖：
 
 - 缺页（页号不连续）、重复键、空分区；
@@ -82,8 +97,10 @@ python scripts\gaokao_cn_verify.py `
 
 ## 状态与缺口
 
-1. 3056 校 CSV 已由调度者在隔离目录提供；批次 `gaokao-cn-20261219` 于 2026-12-19 启动，长期运行，尚未完成。离线验收脚本可在外部 root 上再次运行。
-2. 2020 在 140 样本为 `empty`；2021–2025 未全量测；全量尚未完成。
-3. 专业接口无省码，`province_id=null`；招生省只由 `local_province_name` 映射，缺失不猜。
-4. 校区粒度和前端历史别名仍待提供；当前不按名称猜校区。
-5. 历史库旧院校 `province_id`/旧专业 `province` 是招生省码，旧专业缺 `year` 不可推断；已知缺口（旧院校表 2025 无天津/吉林/西藏、校 140 2024 院校 147/旧 138、专业 461/旧 669、2020 新接口空但旧库有数据）保留差异，不互相覆盖。
+1. 批次 `gaokao-cn-20261219` 已于 2026-12-20 12:49 完成：3056 校、42,784 个分区，逐年 6,112/6,112。离线验收脚本可在外部 root 上再次运行；最终核对见 `reports/gaokao-cn/dispatch-20261219.md`。
+2. 2021–2026 每年两类均覆盖 31 个招生省份。2020 两类 6,112 份缓存均为 `code=0000`、`data=[]`，无 `numFound` 字段；`empty` 只是落地标记，不能反写源响应 `numFound=0`。
+3. 完成采集不等于所有来源缺口都已解释，也不表示已上线或修改正式数据；不能由样本或覆盖省份数推断所有学校都有记录。
+4. 专业接口无省码，`province_id=null`；招生省只由 `local_province_name` 映射，缺失不猜。`plan_count` 仅映射院校 `raw.num`，无确认官方口径，不以 `admissions_display` 代替；专业门类/专业类走 `raw.level2_name`、`raw.level3_name`。
+5. 校区粒度和前端历史别名仍待提供；当前不按名称猜校区。
+6. 历史库旧院校 `province_id`/旧专业 `province` 是招生省码，旧专业缺 `year` 不可推断；已知缺口（旧院校表 2025 无天津/吉林/西藏、校 140 2024 院校 147/旧 138、专业 461/旧 669、2020 新接口空但旧库有数据）保留差异，不互相覆盖。
+7. 旧版 `summary.last_error` 为历史字段，最终以 `summary.status/counts/failures`、分区验收和逐页证据为准。
