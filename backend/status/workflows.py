@@ -1,0 +1,173 @@
+"""Read existing execution evidence. No model calls, queue writes or event replay."""
+from datetime import datetime
+from pathlib import Path
+import json
+import subprocess
+
+ROOT = Path.home()/".local/share/unirank"
+PHOTO = ROOT.parent/"unirank-campus/discovery-20261221-blind"
+
+
+def read(p):
+    return json.loads(p.read_bytes())
+
+
+def stamp(t):
+    return int(datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp())
+
+
+def active(unit):
+    return subprocess.check_output(["systemctl", "--user", "show", unit, "-p", "ActiveState",
+                                    "--value"], text=True, timeout=3).strip()
+
+
+def history(times, now):
+    bins = [0]*24
+    for t in times:
+        age = now//3600 - int(t)//3600
+        if 0 <= age < 24:
+            bins[23-age] += 1
+    return bins
+
+
+def usage(records, now):
+    calls = {}
+    for item in records:
+        usage = item["tokens"]
+        key = item["call_id"]
+        pair = (item["ended_ms"]//1000, usage["input"] + usage["output"])
+        if not key or calls.setdefault(key, pair) != pair:
+            raise ValueError("conflicting call")
+    if not calls:
+        return {}
+    bins = [0]*24
+    for t, n in calls.values():
+        age = now//3600 - t//3600
+        if 0 <= age < 24:
+            bins[23-age] += n
+    return dict(tokens=sum(bins), tokenHours=bins, calls=len(calls))
+
+
+def task(qid, at=None, result=None, **kw):
+    return dict(school=qid, at=at, result=result, **kw)
+
+
+def batch(rows, now):
+    finished = sorted((x for x in rows if x["result"] in ("done","failed","blocked")),
+                      key=lambda x:x["at"], reverse=True)
+    running = [x for x in rows if x["result"]=="running"]
+    waiting = [x for x in rows if x["result"]=="queued"]
+    failed = sum(x["result"]!="done" for x in finished)
+    return dict(state="running" if running else "queued" if waiting else "attention" if failed else "complete",
+                total=len(rows), completed=len(finished), failed=failed,
+                recent=finished[:3], current=running, active=len(running), queued=waiting[:3],
+                backlog=len(waiting), hours=history((x["at"] for x in finished), now))
+
+
+def ranking(now, readonly):
+    root = ROOT/"wiki-extract/global-20261207-r1"
+    jobs, calls = {}, []
+    for phase in ("trial","pilot"):
+        path = root/phase
+        with readonly(path/"state/queue/queue.db") as db:
+            for q, s, t, lease in db.execute("select qid,status,updated_at,lease_expires_at from messages order by first_seen,qid"):
+                state = "done" if s=="done" else "failed" if s=="dead" else (
+                    "running" if s=="leased" and (lease or 0)>now else "queued")
+                jobs[q] = task(q, int(t), state)
+        for kind in ("facts","tags","profile"):
+            calls.extend(read(p)["provenance"] for p in (path/"cache"/kind).glob("*.json"))
+    if not jobs:
+        raise ValueError()
+    for i,q in enumerate(sorted(jobs),1):
+        jobs[q]["seq"]=i
+    return dict(batch(list(jobs.values()),now), **usage(calls,now))
+
+
+def profiles(now):
+    jobs, calls = [], []
+    for path in (ROOT/"school-profile-134/state/schools").glob("*/status.json"):
+        s = read(path)
+        state = {"exported":"done","blocked":"blocked","failed":"failed",
+                 "queued":"queued","running":"running"}[s["status"]]
+        jobs.append(task(s["qid"],stamp(s["updated_at"]),state))
+        for p in path.parent.glob("turn-*.json"):
+            calls.append(read(p)["meta"])
+    if not jobs:
+        raise ValueError()
+    jobs.sort(key=lambda x:x["at"])
+    return dict(batch(jobs,now), **usage(calls,now))
+
+
+def photos(now):
+    folder = PHOTO/"fill10-20261221"
+    plan = read(folder/"plan.json")["schools"]
+    state = read(folder/"state.json")
+    progress = read(folder/"progress.json")
+    live = active("unirank-campus-fill10-20261221.service")
+    group = state.get("active") or {}
+    todo = list(group.get("qids",[]))
+    done = dict(state["done"])
+    run = group.get("id")
+    for q in todo[:]:
+        p = PHOTO/"stage/runs"/run/(q+".json")
+        if p.is_file():
+            x = read(p)
+            done[q] = dict(run=run,status=x["status"],selected=x["detail"]["selected"])
+            todo.remove(q)
+    rows = []
+    for q, d in done.items():
+        if not d.get("run"):
+            continue
+        p = PHOTO/"stage/runs"/d["run"]/(q+".json")
+        if not p.is_file():
+            p = p.parent/"report.json"
+        rows.append(task(q,int(p.stat().st_mtime),"done" if d["status"]=="succeeded"
+                         else "failed", photos=d["selected"]))
+    if live=="active" and progress["phase"]=="running" and todo:
+        rows.append(task(todo.pop(0),None,"running"))
+    rows.extend(task(q,None,"queued") for q in todo+[x["qid"] for x in plan
+                if x["qid"] not in done and x["qid"] not in group.get("qids",[])])
+    out = batch(rows,now)
+    out.update(total=len(plan),completed=len(done),photos=sum(x["selected"] for x in done.values()),
+               progressAt=stamp(progress["at"]), dailyFailed=int(active("unirank-campus-discovery.service")=="failed"))
+    if live!="active" and out["backlog"]:
+        out["state"]="stopped"
+    return out
+
+
+def translation(now, readonly, news, data):
+    with readonly(news/"news.sqlite") as db:
+        rows = db.execute("""SELECT qid,target,unixepoch(translatedAt) AS t,'title' FROM news_titles
+          UNION ALL SELECT qid,target,unixepoch(translatedAt),'summary' FROM news_summaries
+          ORDER BY t DESC""").fetchall()
+        waiting = db.execute("""WITH targets(target) AS (VALUES ('en'),('ja'),('zh'))
+          SELECT n.qid,t.target FROM news n CROSS JOIN targets t WHERE n.status='approved'
+          AND NOT (lower(substr(n.language,1,2))=t.target AND
+          (t.target!='zh' OR lower(n.language) NOT IN ('zh-hant','zh-tw','zh-hk','zh-mo')))
+          AND NOT EXISTS (SELECT 1 FROM news_titles s WHERE s.qid=n.qid AND s.original=n.title
+          AND s.language=n.language AND s.target=t.target)
+          GROUP BY n.qid,n.title,n.language,t.target ORDER BY max(n.publishedAt) DESC LIMIT 3""").fetchall()
+    with readonly(news/"inference.sqlite") as db:
+        running = [dict(kind=k,result="running") for k, in db.execute(
+            "select kind from slots where expires>? and kind in ('title','summary')",(now*1000,))]
+    backlog=data["translation"]["backlog"]
+    return dict(state="stopped" if not data["translator"]["running"] else
+                "running" if running else "queued" if backlog else "idle",
+                recent=[task(q,t,"done",target=l,kind=k) for q,l,t,k in rows[:3]],
+                active=len(running),current=running,backlog=backlog,
+                queued=[task(q,None,"queued",target=l,kind="title") for q,l in waiting],
+                hours=history((r[2] for r in rows if r[2]),now))
+
+
+def sample(now, readonly, news, data):
+    out = {}
+    for key, fn in dict(ranking=lambda:ranking(now,readonly),profile=lambda:profiles(now),
+                        translation=lambda:translation(now,readonly,news,data),
+                        campus=lambda:photos(now)).items():
+        try:
+            out[key] = dict(fn(),at=now)
+        except Exception as exc:
+            print("workflow sampler",key,type(exc).__name__)
+            out[key] = dict(state="missing",at=now)
+    out["website"] = dict(state="unconnected",at=now)
+    return out

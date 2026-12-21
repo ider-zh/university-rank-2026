@@ -79,7 +79,84 @@ function agent(key,x){
     latest(x)+start(x)+'</section>';
 }
 
+const flowNames={
+  ranking:'种子院校 · 排名参数|Ranking extraction|ランキング指標の抽出',
+  profile:'三语简介与信息框|Profiles & infoboxes|3言語の紹介と情報欄',
+  website:'官网与多源采集|Web research|公式サイト調査',
+  translation:'新闻三语翻译|News translation|ニュース翻訳',
+  campus:'校园图片发现|Campus photos|キャンパス写真'
+};
+const flowState={...states,running:'运行中|Running|実行中',queued:'排队中|Queued|待機中',
+  attention:'待处理|Review|要確認',idle:'空闲|Idle|待機',complete:'已结束|Finished|終了',
+  stopped:states.down,unconnected:states.pending,done:'已完成|Done|完了',failed:'失败|Failed|失敗',blocked:'阻塞|Blocked|保留'};
+let chosen='campus';
+const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const value=x=>number(x)?fmt(x):'—';
+function taskName(job){
+  const name=job.school?.[select.value==='0'?'zh':'en'];
+  return [safe(name || (job.seq?'#'+value(job.seq):'')),job.kind?t(job.kind==='title'?'标题|Title|見出し':'摘要|Summary|要約'):'',
+    ['en','zh','ja'].includes(job.target)?job.target.toUpperCase():'',
+    number(job.photos)?value(job.photos)+t(' 张候选| candidates| 枚の候補'):''].filter(Boolean).join(' · ')||'—';
+}
+function flowDetail(key,f){
+  const unavailable=['missing','stale','unconnected'].includes(f.state);
+  const list=(k,label)=>'<h4>'+t(label)+'</h4>'+((f[k]||[]).map(j=>
+    row('<b>'+taskName(j)+'</b>','<small>'+(number(j.at)&&k==='recent'?date(j.at).slice(5,16)+' · ':'')+t(flowState[j.result]||states.missing)+'</small>')).join('')||
+    '<small>'+(unavailable?'—':f[k==='current'?'active':k==='queued'?'backlog':'completed']?
+    t('暂无明细|Details unavailable|詳細なし'):t('暂无记录|No entries|記録なし'))+'</small>');
+  const info={
+    ranking:'全球试跑 · 两批按学校去重|Global pilot · unique schools|試行分・学校単位で集計',
+    profile:'Wikipedia 正文和信息框 · 中英日|Wikipedia · ZH / EN / JA|Wikipedia 本文・情報欄 · 中英日',
+    website:'初筛后启动深采，尚无独立上报|Deep research follows screening. No feed yet.|選考後に詳細調査。未接続',
+    translation:'标题与摘要 · 待处理仅计标题|Titles and summaries · title queue only|見出しと要約・待ち件数は見出しのみ',
+    campus:'临时补采 · 当前学校按批次顺序推断|Photo top-up · current school inferred from batch order|追加収集・現在の学校は処理順から推定'
+  };
+  return '<h3>'+t(flowNames[key])+'</h3><p>'+t(info[key])+'</p>'+
+   (number(f.total)?'<p>'+t('已结束|Finished|終了')+' '+fmt(f.completed)+' / '+fmt(f.total)+' · '+t('失败或阻塞|Failed or blocked|失敗・保留')+' '+value(f.failed)+'</p>':'')+
+   (number(f.photos)?'<p>'+fmt(f.photos)+t(' 张候选，待审核| candidates pending review| 枚の候補・審査前')+'</p>':'')+
+   list('current','正在处理|In progress|処理中')+list('recent','最近结束|Latest results|直近の結果')+list('queued','接下来|Up next|次の処理')+
+   '<h4>Token · 24 h</h4><b>'+value(f.tokens)+'</b>'+(number(f.tokens)?'':' <small>'+t('无独立计量|Not metered separately|個別集計なし')+'</small>');
+}
+function workflowView(s){
+ const w=s.workflows,m=s.data.model||{};
+ if(!w)return '<p>'+t(states.missing)+'</p>';
+ const alerts=[],keys=Object.keys(flowNames);
+ for(const k of keys){
+   const f=w[k];
+   if(f.dailyFailed)alerts.push(t('校园图片日常批次失败|Daily photo run failed|写真の日次処理失敗'));
+   if(['stopped','missing','stale','unconnected'].includes(f.state))alerts.push(t(flowNames[k])+' · '+t(flowState[f.state]));
+   if(f.failed)alerts.push(t(flowNames[k])+' '+fmt(f.failed)+t(' 项异常| issues| 件要確認'));
+ }
+ const delta=number(m.h1)&&m.h2>0?((m.h1/m.h2-1)*100).toFixed(1)+'%':'—';
+ const heat=(bins)=>!bins?'—':'<span class="heat">'+bins.map((v,i)=>{
+   const label=date(s.window.start+i*3600).slice(5,13)+':00 · '+value(v);
+   return '<i title="'+label+'" aria-label="'+label+'" class="l'+(v?Math.ceil(Math.sqrt(v/Math.max(...bins))*4):0)+'"></i>';
+ }).join('')+'</span>';
+ return '<section id="flows">'+
+ (alerts.length?'<div class="notice">'+alerts.map(a=>'<span>'+a+'</span>').join('')+'</div>':'')+
+ '<div class="kpis">'+pair('今日共享 Token|Shared tokens today|本日の共有 Token',value(m.d0))+
+ pair('上一完整小时 Token|Last full hour · tokens|直前の1時間 Token',value(m.h1))+
+ pair('较前一小时|Hourly change|前時比',delta)+pair('运行中的工作流|Running workflows|実行中のフロー',fmt(keys.filter(k=>w[k].state==='running').length)+' / '+keys.length)+'</div>'+
+ '<div class="monitor"><div class="overview">'+row('<h3>'+t('Agent 工作流|Agent workflows|Agent ワークフロー')+'</h3>','<a href="https://api.unirank.net/api/v1/operations" target="_blank" rel="noopener">API ↗</a>')+
+ '<div class="flowline titles"><span>'+t('工作流|Workflow|処理')+'</span><span>'+t('状态|State|状態')+'</span><span>'+t('执行 / 排队|Live / Queue|実行 / 待ち')+'</span><span>Token · 24 h</span><span>'+t('每小时结束数|Hourly results|毎時の終了数')+'</span></div>'+
+ keys.map(k=>{
+   const f=w[k],tone=f.state==='running'?'on':['attention','stopped','missing','stale'].includes(f.state)?'issue':'';
+   return '<button class="flowline" data-flow="'+k+'" aria-controls="detail" aria-pressed="'+(chosen===k)+'"><b>'+t(flowNames[k])+'</b><span class="'+tone+'">'+t(flowState[f.state]||states.missing)+'</span><span>'+value(f.active)+' / '+value(f.backlog)+'</span><span>'+value(f.tokens)+'</span><span>'+heat(f.hours)+'</span></button>';
+ }).join('')+'<p>'+t('选择一行查看任务。色块从左到右为近 24 个整点时段，含本小时。颜色越深，该工作流结束的任务越多。横线表示无数据。|Select a row. Darker cells mean more results within that workflow across 24 hourly bins, including this hour. A dash means unavailable.|行を選択。濃い色ほど各処理の終了数が多く、右端は進行中の時間帯です。横線は未集計です。')+'</p></div>'+
+ '<aside id="detail" tabindex="-1">'+flowDetail(chosen,w[chosen])+'</aside></div></section>';
+}
+main.addEventListener('click',event=>{
+ const b=event.target.closest('[data-flow]');
+ if(!b)return;
+ chosen=b.dataset.flow;
+ main.querySelectorAll('[data-flow]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const detail=document.querySelector('#detail');
+ detail.innerHTML=flowDetail(chosen,snapshot.workflows[chosen]);
+ if(matchMedia('(max-width: 960px)').matches)detail.focus();
+});
+
 function render(){
+  const focusKey=document.activeElement?.dataset.flow;
   document.documentElement.lang=['zh-CN','en','ja'][select.value];
   document.title=t(title)+' · UniRank';
   const d=snapshot?.data;
@@ -97,7 +174,7 @@ function render(){
   });
   const activity=Object.keys(labels).filter(k=>number(get(k).last)).sort((a,b)=>get(b).last-get(a).last)
     .map(k=>'<div><time>'+date(get(k).last)+'</time><b>'+t(labels[k])+'</b>'+badge(get(k))+'</div>');
-  main.innerHTML=intro+
+  main.innerHTML=intro+workflowView(snapshot)+
     '<div class="grid top"><section class="card lead">'+heading(labels.model,model)+
     (model.state==='ok'?'<small>'+t('今日 Token|Tokens today|本日 Token')+'</small><strong>'+fmt(model.d0)+'</strong><small>'+
       t('累计 Token|Total tokens|累計 Token')+'</small><b>'+fmt(model.total)+'</b>'+foot(start(model)+
@@ -117,6 +194,7 @@ function render(){
     '<h2>'+t('Agent 活动|Agent activity|エージェントの稼働状況')+'</h2><div class="grid">'+agentKeys.map(k=>agent(k,get(k))).join('')+'</div>'+
     '<p>'+t('成功率按当日已结束任务计算。心跳超过 120 秒标记为过期。|Success rate covers finished tasks today. Heartbeats expire after 120 seconds.|成功率は本日の終了タスクが対象です。心拍は120秒で期限切れになります。')+'</p>'+
     '<h2>'+t('最近成功记录|Latest successes|直近の成功記録')+'</h2><section class="card activity">'+(activity.join('')||t(states.missing))+'</section>';
+  if(focusKey)main.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
   for(const bar of main.querySelectorAll('.bar')){
     const inspect=()=>main.querySelector('.chartInfo').textContent=bar.getAttribute('aria-label');
     bar.onfocus=bar.onmouseenter=bar.onclick=inspect;
