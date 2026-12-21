@@ -14,6 +14,15 @@ test('static school page reads the profile and suppresses the duplicated introdu
   assert.match(page, /return \['zh', 'en', 'ja'\]\.flatMap/);
 });
 
+test('both routes title a ja page with the profile name', () => {
+  const page = read('src/pages/[locale]/university/[id].astro');
+  assert.match(page, /profileDisplayName\(schoolProfile, locale\)/);
+  assert.match(page, /<Layout title=\{heroName\}/);
+  const component = read('src/components/UniversityDetail.tsx');
+  assert.match(component, /profileDisplayName\(schoolProfile, language\)/);
+  assert.match(component, /<SchoolHeader name=\{heroName\}/);
+});
+
 test('dynamic school page fetches, validates and falls back', () => {
   const component = read('src/components/UniversityDetail.tsx');
   assert.match(component, /profileUrl\(release, id\)/);

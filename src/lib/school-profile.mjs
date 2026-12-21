@@ -60,6 +60,25 @@ export function isProfileLocale(value) {
   return PROFILE_LOCALES.includes(value);
 }
 
+/**
+ * Heading name for a school page. The catalogue only carries zh/en names, so a
+ * Japanese page would otherwise be titled with the English proper noun while
+ * its introduction and facts box read 日本語. When the catalogue has no name for
+ * the locale, fall back to the profile's own `name` fact with emphasis removed.
+ */
+export function profileDisplayName(profile, locale, catalogName) {
+  if (typeof catalogName === 'string' && catalogName.trim()) return catalogName.trim();
+  const entry = profile?.locales?.[locale];
+  const field = Array.isArray(entry?.infobox)
+    ? entry.infobox.find((item) => item && item.key === 'name')
+    : null;
+  if (!field || typeof field.valueMd !== 'string') return '';
+  return field.valueMd
+    .replace(/\*+/g, '')
+    .replace(/[ \t\u3000]+/g, ' ')
+    .trim();
+}
+
 function issue(code, path, detail) {
   return { code, path, detail };
 }

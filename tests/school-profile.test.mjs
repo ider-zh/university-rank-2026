@@ -7,6 +7,7 @@ import {
   inlineTokens,
   markdownIssues,
   parseMarkdown,
+  profileDisplayName,
   profileUrl,
   validateSchoolProfile,
 } from '../src/lib/school-profile.mjs';
@@ -176,4 +177,21 @@ test('isolated three-language fixtures satisfy the contract', () => {
     for (const locale of PROFILE_LOCALES)
       assert.match(result.profile.locales[locale].descriptionMd, /[（(][^）)]+[）)]/);
   }
+});
+
+test('page heading falls back to the profile name when the catalogue has no ja name', () => {
+  const profile = {
+    locales: {
+      zh: { infobox: [{ key: 'type', valueMd: '公立' }, { key: 'name', valueMd: '**清华大学**' }] },
+      en: { infobox: [{ key: 'type', valueMd: 'Public' }, { key: 'name', valueMd: '**Tsinghua University**' }] },
+      ja: { infobox: [{ key: 'type', valueMd: '公立' }, { key: 'name', valueMd: '**清華大学**' }] },
+    },
+  };
+  // A catalogue name always wins.
+  assert.equal(profileDisplayName(profile, 'ja', 'Tsinghua University'), 'Tsinghua University');
+  assert.equal(profileDisplayName(profile, 'zh', '清华大学'), '清华大学');
+  // Without one, the profile supplies the local name with emphasis removed.
+  assert.equal(profileDisplayName(profile, 'ja'), '清華大学');
+  assert.equal(profileDisplayName(undefined, 'ja'), '');
+  assert.equal(profileDisplayName({ locales: {} }, 'ja'), '');
 });

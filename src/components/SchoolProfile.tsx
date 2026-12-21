@@ -32,7 +32,18 @@ export default function SchoolProfileView({
     >
       <dt className="font-medium text-ink/80">{field.label}</dt>
       <dd className="min-w-0 break-words text-muted">
-        <MarkdownLines text={field.valueMd} />
+        {field.key === 'website' ? (
+          <a
+            href={field.valueMd}
+            target="_blank"
+            rel="noreferrer"
+            className="break-all underline-offset-4 hover:underline"
+          >
+            {field.valueMd}
+          </a>
+        ) : (
+          <MarkdownLines text={field.valueMd} />
+        )}
       </dd>
     </div>
   );

@@ -7,7 +7,7 @@ import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
 import Gaokao from './Gaokao';
 import SchoolProfileView from './SchoolProfile';
-import { copyFor, profileUrl, validateSchoolProfile } from '../lib/school-profile.mjs';
+import { copyFor, profileDisplayName, profileUrl, validateSchoolProfile } from '../lib/school-profile.mjs';
 import type { SchoolProfile } from '../lib/school-profile-types';
 import { schoolFor, schoolByCode, admissionSchools, profilePath } from '../lib/gaokao-schools';
 import { labels, type Language } from '../lib/gaokao-copy';
@@ -197,6 +197,12 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
   // Japanese pages keep catalog prose in English and take the introduction and
   // facts from the ja profile, so headings and metadata stay honest.
   const shown = language === 'ja' ? data.profiles.en : p;
+  // Same rule as the static page: prefer the catalogue name for the locale, then
+  // the profile's own name fact, so a ja page is not titled in English.
+  const heroName =
+    (u.names as Record<string, string | undefined>)[language] ||
+    (schoolProfile ? profileDisplayName(schoolProfile, language) : '') ||
+    shown.name;
   const country = u.countryCode
     ? new Intl.DisplayNames([language], { type: "region" }).of(u.countryCode)
     : "";
@@ -204,7 +210,7 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
   const teaser=overviewTeaser(overview,locale);
   return (
     <>
-      <SchoolHeader name={shown.name} englishName={u.names.en} country={country || ""}
+      <SchoolHeader name={heroName} englishName={u.names.en} country={country || ""}
         locale={locale} description={teaser.text||shown.description} descriptionLanguage={teaser.text?teaser.language:shown.descriptionLanguage}
         website={shown.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
         showSummary={!schoolProfile} />

@@ -17,6 +17,11 @@ export function copyFor(locale: string): {
 };
 export function profileUrl(release: string, qid: string): string;
 export function isProfileLocale(value: string): boolean;
+export function profileDisplayName(
+  profile: unknown,
+  locale: string,
+  catalogName?: string | null,
+): string;
 export function markdownIssues(text: string): string[];
 export function inlineTokens(text: string): InlineToken[];
 export function hasUnmatchedEmphasis(text: string): boolean;
