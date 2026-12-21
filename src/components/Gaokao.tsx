@@ -294,7 +294,7 @@ function Results({ locale, query, change, province, data, major, year }: View & 
         <h3>
           {title}{' '}
           <small aria-live="polite">
-            {format(rows.length)} {t.records}
+            {format(rows.length)} {locale === 'en' && rows.length === 1 ? 'record' : t.records}
           </small>
         </h3>
         {major && (

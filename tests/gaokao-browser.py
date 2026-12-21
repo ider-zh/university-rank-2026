@@ -150,6 +150,7 @@ with sync_playwright() as playwright:
         page.locator('[data-locale-switch]').click()
         expect(page.locator('.g-detail')).to_contain_text('696')
         expect(page.locator('#g-heading')).to_have_text('Gaokao admission scores')
+        expect(page.locator('#majors h3 small')).to_have_text('1 record')
         page.locator('#gaokao a[hreflang=ja]').click()
         expect(page.locator('.g-detail')).to_contain_text('696')
         expect(page.locator('#g-heading')).to_contain_text('合格最低点')

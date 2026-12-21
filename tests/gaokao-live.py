@@ -114,6 +114,7 @@ with sync_playwright() as pw:
     save('major-mobile', '#majors')
     page.locator('[data-locale-switch]').click()
     expect(page.locator('#g-heading')).to_have_text('Gaokao admission scores')
+    expect(page.locator('#majors h3 small')).to_have_text('1 record')
     expect(page.locator('.g-detail')).to_contain_text('696')
     save('english-mobile')
     visit('/en/university/?school=31&province=22', 'Q16952', 'peking-en', '北京大学', 6)
