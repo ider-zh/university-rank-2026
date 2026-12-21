@@ -1,5 +1,6 @@
 """Exercise the static site with the optional local Python Playwright installation."""
 import argparse
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -20,6 +21,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--channel')
+parser.add_argument('--matrix', action='store_true', help='Check every bound code and both profile languages')
 parser.add_argument('--dist', default='dist')
 parser.add_argument('--screenshots', type=Path)
 args = parser.parse_args()
@@ -54,6 +56,40 @@ def align(selector):
     page.locator(selector).first.evaluate("node=>node.scrollIntoView({behavior:'instant',block:'start'})")
 
 
+def check_bindings():
+    def data(path):
+        return json.loads(Path(path).read_text(encoding='utf-8'))
+
+    sample = data('src/data/release.json')['release']
+    catalog = data('src/data/catalog.json')['release']
+    directory = Path(args.dist) / 'data'
+    featured = {u['id'] for u in data(directory / sample / 'ranking/core.json')['universities']}
+    links = data('src/data/gaokao-links.json')
+    assert len(links) == 27
+    for lang in ('zh', 'en'):
+        visit(f'/{lang}/#rankings')
+        search = page.locator('.ranking-filters input')
+        for link in links:
+            qid, code = link['qid'], link['school_id']
+            target = f'/{lang}/university/' + (f'{qid}/' if qid in featured else f'?id={qid}')
+            search.fill(str(code))
+            expect(page.locator('#rankings aside a').first).to_have_attribute('href', target + '#gaokao')
+        for link in links:
+            qid, code = link['qid'], link['school_id']
+            profile = data(directory / catalog / 'universities' / f'{qid}.json')['profiles'][lang]
+            target = f'/{lang}/university/' + (f'{qid}/' if qid in featured else f'?id={qid}')
+            for entry in ('university', 'gaokao/school'):
+                page.goto(f'{base}/{lang}/{entry}/?school={code}&year=2025')
+                expect(page.locator('.school-cover h1')).to_have_text(profile['name'])
+                expect(page.locator('#infobox-heading')).to_be_visible()
+                expect(page.locator('#gaokao select[name=year]')).to_have_value('2025')
+                expect(page.locator('#gaokao .g-top small')).to_have_text(link['title'])
+                expect(page.locator('#news')).to_be_visible()
+                assert page.url == base + target + ('?' if qid in featured else '&') + 'year=2025#gaokao', page.url
+                assert page.locator('[data-alumni]').count() == int(qid in featured)
+            print('Verified search, code and legacy', lang, code, qid)
+
+
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(channel=args.channel)
     page = browser.new_page(reduced_motion='reduce')
@@ -71,6 +107,8 @@ with sync_playwright() as playwright:
                         language='en', publishedAt='2025-11-11T00:00:00Z', url='https://example.org/article')]))
 
     page.route('**/api/v1/schools/*/news', news)
+    if args.matrix:
+        check_bindings()
     for width, height in viewports:
         page.set_viewport_size(dict(width=width, height=height))
         requests.clear()
@@ -156,7 +194,10 @@ with sync_playwright() as playwright:
     expect(page.locator('#majors')).to_contain_text('707')
     expect(page.locator('#gallery')).to_be_visible()
     assert abs(page.locator('#gaokao').bounding_box()['y']) < 80
-    assert 'id=Q16955' in page.url and 'batch=' in page.url and 'subject=' in page.url
+    assert '/university/Q16955/' in page.url and 'batch=' in page.url and 'subject=' in page.url
+    expect(page.locator('[data-alumni]')).to_have_count(1)
+    visit('/zh/university/?id=Q16955&province=22')
+    expect(page.locator('#majors')).to_contain_text('707')
     page.evaluate("""() => { history.pushState(null,'','?id=Q16952'); dispatchEvent(new PopStateEvent('popstate')) }""")
     expect(page.locator('h1')).to_have_text('北京大学')
     expect(page.locator('select[name=province]')).to_have_value('')
