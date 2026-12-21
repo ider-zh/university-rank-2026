@@ -39,13 +39,16 @@ def score(c, names, plan):
         score += 6
     if SCENE.search(subject):
         score += 4
-    if DETAIL.search(subject):
+    if DETAIL.search(subject) or re.search(
+        r"\b(?:stamp|garage|parking|car park|construction sites?)\b",
+        subject + " " + c.categories.casefold(),
+    ):
         score -= 15
     if re.search(r"\b(interior|inside|innenansicht|interiör)\b|室内|内部", subject):
         score -= 4
     # Keep only one view per title series in the first pass.
     group = re.sub(
-        r"\b(?:\d+|[a-z]|img\d+|dsc\w*\d+|copy|view|front|rear|east|west|north|south)\b", " ", title
+        r"\b(?:\d+|[a-z]|p\d+|img\d+|dsc\w*\d+|copy|view|front|rear|east|west|north|south)\b", " ", title
     )
     group = re.sub(r"[\W_]+", " ", group).strip()
     return score, group or title

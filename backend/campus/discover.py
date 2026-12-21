@@ -114,6 +114,24 @@ def decide(candidate: Candidate, anchors: list[str]) -> tuple[str, str | None]:
     }
     if candidate.qid in conflicts and re.search(conflicts[candidate.qid], categorized):
         return "rejected", "other university (same-name or unrelated institution)"
+    if re.search(
+        r"\b(?:metro|subway|railway|railroad|train|tram|underground|bus) (?:stop|station|platform)|"
+        r"\b(?:campus|university|college) station\b|\bstation[- ](?:exit|hall|platform)\b|"
+        r"\b(?:u-bahnhof|bahnsteig|tunnelbanestation)\b|地铁.{0,22}站|地鐵.{0,22}站|地下鉄.{0,22}駅",
+        categorized,
+    ):
+        return "rejected", "transit facility named after a campus"
+    # The short school name can be a prefix of a different university's name.
+    if (
+        anchors
+        and anchors[0].casefold().endswith(" university")
+        and re.search(
+            re.escape(anchors[0].casefold())
+            + r" of (?:science|technology|arts|medicine|education|engineering)\b",
+            categorized,
+        )
+    ):
+        return "rejected", "different university name with shared prefix"
     number = r"\b(?:building|bldg)\.?\s*(?:no\.?\s*|#\s*)?(\d{1,3})\b"
     title_number = re.search(number, candidate.title, re.IGNORECASE)
     description_number = re.search(number, candidate.description, re.IGNORECASE)

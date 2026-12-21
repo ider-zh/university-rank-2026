@@ -3,6 +3,7 @@
 import base64
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -93,6 +94,7 @@ def invoke(root, qid, prompt="", jpeg=b"", remote=False, replay=None):
         output = subprocess.run(
             cmd,
             check=False,
+            env={k: v for k, v in os.environ.items() if not k.lower().endswith("_proxy")},
             cwd=config.REPO_ROOT / "scripts/campus",
             input=json.dumps(request).encode(),
             capture_output=True,

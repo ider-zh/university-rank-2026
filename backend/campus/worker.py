@@ -108,6 +108,7 @@ def run(args):
             (args.qids and args.qids != qids)
             or queue["isolated"] != isolated
             or queue["review"] != bool(reviews)
+            or queue.get("commons_only", False) != args.commons_220
             or queue.get("replay") != (str(args.replay_cache.resolve()) if args.replay_cache else None)
         ):
             raise ValueError("resume queue or mode mismatch")
@@ -129,6 +130,7 @@ def run(args):
                 "qids": qids,
                 "limit": args.per_qid_limit,
                 "scene_order": args.scene_order,
+                "commons_only": args.commons_220,
                 "media_limit": args.media_limit,
                 "isolated": isolated,
                 "review": bool(reviews),
@@ -138,20 +140,28 @@ def run(args):
     if journal:
         journal.begin(args, qids)
     capture = Capture(
-        root, offline=reviews is not None, concurrency=args.max_concurrency, replay=args.replay_cache
+        root,
+        offline=reviews is not None,
+        concurrency=args.max_concurrency,
+        replay=args.replay_cache,
+        commons_only=args.commons_220,
     )
     results = []
     try:
         if args.trigger == "timer" and not capture.offline:
             # A failed egress probe should not consume 31 local inference calls.
-            for url in (API, WIKI):
+            for url in (API,) if capture.commons_only else (API, WIKI):
                 try:
                     capture.probe(url)
                     break
                 except (Paused, RuntimeError, ValueError):
                     continue
             else:
-                raise Paused("both metadata endpoints unavailable")
+                raise Paused(
+                    "Commons unavailable"
+                    if capture.commons_only
+                    else "both metadata endpoints unavailable"
+                )
         for q in qids:
             checkpoint = run_dir / (q + ".json")
             if args.resume and checkpoint.exists():
@@ -200,6 +210,11 @@ def build_parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--qids", default="")
     p.add_argument(
+        "--commons-220",
+        action="store_true",
+        help="227 staging only. Restrict HTTP to Commons through the approved proxy",
+    )
+    p.add_argument(
         "--scope",
         choices=["core", "catalog", "all"],
         default="core",
@@ -237,6 +252,8 @@ def main(argv):
     parser = build_parser()
     args = parser.parse_args(argv)
     args.qids = list(dict.fromkeys(q.strip() for q in args.qids.split(",") if q.strip()))
+    if args.commons_220 and (not args.staging_dir or args.remote_227 or args.review_file):
+        parser.error("--commons-220 requires local inference and isolated staging")
     if args.replay_cache and (
         not args.staging_dir
         or args.review_file

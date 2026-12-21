@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import shlex
 import threading
 import time
 from email.utils import parsedate_to_datetime
@@ -19,6 +20,30 @@ MEDIA = {UPLOAD, "thumb.wikimedia.org"}
 LIVE = "www.unirank.net"
 API = f"https://{COMMONS}/w/api.php"
 WIKI = "https://en.wikipedia.org/w/api.php"
+
+
+def commons_proxy():
+    """Read just the authorized value. Never source the file or export it."""
+    path = Path.home() / ".config/unirank/wiki-proxy.env"
+    try:
+        for line in path.read_text(encoding="utf8").splitlines():
+            key, _, text = line.partition("=")
+            if key.strip() != "WIKI_HTTPS_PROXY":
+                continue
+            (value,) = shlex.split(text, comments=True)
+            url = urlsplit(value)
+            if (
+                url.scheme in ("http", "https")
+                and url.hostname == "192.168.1.220"
+                and url.port
+                and url.path in ("", "/")
+                and not url.query
+                and not url.fragment
+            ):
+                return value
+    except (OSError, ValueError):
+        pass
+    raise ValueError("Commons proxy unavailable or invalid")
 
 
 def sha(data):
@@ -57,8 +82,9 @@ class CacheMiss(FileNotFoundError):
 
 
 class Capture:
-    def __init__(self, root: Path, offline=False, concurrency=1, replay=None):
+    def __init__(self, root: Path, offline=False, concurrency=1, replay=None, commons_only=False):
         self.root = root
+        self.commons_only = commons_only
         self.offline = offline or replay is not None
         self.replay = replay
         self.receipts = {}
@@ -107,6 +133,8 @@ class Capture:
     def get(self, url, params=None):
         u = urlsplit(url)
         host = u.netloc
+        if self.commons_only and host not in {COMMONS, *MEDIA}:
+            raise ValueError("outside Commons scope")
         if ".." in unquote(u.path).split("/") or "/archive/" in unquote(u.path):
             raise ValueError("unsupported path")
         is_api = (
@@ -121,7 +149,14 @@ class Capture:
                 u.scheme == "https"
                 and (
                     (host in MEDIA and u.path.startswith("/wikipedia/commons/"))
-                    or (host == LIVE and u.path.startswith("/media/"))
+                    or (
+                        host == LIVE
+                        and (
+                            u.path.startswith("/media/")
+                            or u.path
+                            in {"/zh/", "/zh/image-credits/", f"/data/{config.RELEASE}/ranking.json"}
+                        )
+                    )
                 )
             )
         ):
@@ -186,6 +221,11 @@ class Capture:
             raise Paused(host)
         if host not in self.sessions:
             s = requests.Session()
+            if self.commons_only:
+                if host not in {COMMONS, *MEDIA}:
+                    raise ValueError("outside Commons scope")
+                s.trust_env = False
+                s.proxies = {"https": commons_proxy()}
             s.headers.update({"User-Agent": config.HTTP_UA, "Accept-Encoding": "gzip"})
             self.sessions[host] = s
         session = self.sessions[host]

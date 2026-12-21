@@ -78,7 +78,8 @@ def batches(capture, qid, names, plan, errors):
 
     en = names["en"]
     yield search("campus", f'"{en}" campus')
-    yield photos("wiki", generator="images", titles=en, redirects=1, gimlimit=50)
+    if not capture.commons_only:
+        yield photos("wiki", generator="images", titles=en, redirects=1, gimlimit=50)
     root = "Category:" + plan["categories"][0].removeprefix("Category:")
     aliases = [s for s in plan["aliases"] if s != en and len(s) >= 4]
     relevant = re.compile(
