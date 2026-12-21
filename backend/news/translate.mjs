@@ -10,6 +10,16 @@ import { openState } from '../../scripts/news/state.mjs';
 const pending = new Set();
 const languages = ['en', 'zh', 'ja'];
 
+// A headline that no target language can satisfy would otherwise take the whole
+// article's only retry slot forever. Validation rejections are tracked per target
+// and end in a recorded gap that is never requested again; the row is evidence, not
+// a deletion, and the site keeps falling back to the original headline.
+const titleTries = 3;
+const retrySchema = 'PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS news_retry (' +
+  'qid TEXT, original TEXT, language TEXT, tries INTEGER, next INTEGER, PRIMARY KEY(qid,original,language));' +
+  'CREATE TABLE IF NOT EXISTS news_target_retry (qid TEXT, original TEXT, language TEXT, target TEXT, ' +
+  'tries INTEGER, next INTEGER, gap INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(qid,original,language,target))';
+
 function acceptable(text, target, original, max = 1024) {
   if (typeof text !== 'string' || !text.trim() || text.trim() === original || text.length > max
     || /[\x00-\x1f<>\u202a-\u202e]|https?:\/\//i.test(text)) return false;
@@ -19,12 +29,12 @@ function acceptable(text, target, original, max = 1024) {
 }
 
 export async function translateNext(db, infer = openCodeJSON, now = Date.now()) {
-  db.exec('PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS news_retry (' +
-    'qid TEXT, original TEXT, language TEXT, tries INTEGER, next INTEGER, PRIMARY KEY(qid,original,language))');
+  db.exec(retrySchema);
   const rows = db.prepare("SELECT n.qid,n.title,n.language,r.tries FROM news n LEFT JOIN news_retry r " +
     "ON n.qid=r.qid AND n.title=r.original AND n.language=r.language WHERE n.status='approved' " +
     "AND coalesce(r.next,0)<=? GROUP BY n.qid,n.title,n.language ORDER BY max(n.publishedAt) DESC").iterate(now);
   const exists = db.prepare('SELECT target FROM news_titles WHERE qid=? AND original=? AND language=?');
+  const held = db.prepare('SELECT tries,next,gap FROM news_target_retry WHERE qid=? AND original=? AND language=? AND target=?');
   const jobs = [];
   for (const {qid, title, language, tries} of rows) {
     if (!schools.has(qid)) continue;
@@ -34,7 +44,11 @@ export async function translateNext(db, infer = openCodeJSON, now = Date.now()) 
     const done = exists.all(...key).map(row => row.target);
     const locale = new Intl.Locale(language);
     if (locale.language !== 'zh' || locale.maximize().script === 'Hans') done.push(locale.language);
-    const targets = languages.filter(lang => !done.includes(lang));
+    // A target under its own backoff, or closed by a recorded gap, never joins a batch.
+    const targets = languages.filter(lang => !done.includes(lang)).filter(lang => {
+      const state = held.get(...key, lang);
+      return !state || (!state.gap && state.next <= now);
+    });
     if (targets.length) {
       if (jobs.length && jobs.reduce((n,j) => n+j.key[1].length, title.length) > 200) break;
       jobs.push({key, targets});
@@ -65,7 +79,7 @@ export async function translateNext(db, infer = openCodeJSON, now = Date.now()) 
     const aligned = Array.isArray(values) && values.length === jobs.length;
     let count = 0;
     jobs.forEach((job, i) => {
-      count += saveTranslations(db, job, aligned ? values[i] ?? {} : {}, model, now);
+      count += saveTranslations(db, job, aligned ? values[i] ?? {} : null, model, now);
     });
     return count ? 'saved' : 'deferred';
   } finally {
@@ -75,21 +89,40 @@ export async function translateNext(db, infer = openCodeJSON, now = Date.now()) 
 
 function saveTranslations(db, {key, targets}, value, model, now) {
   const title = key[1];
+  // A misaligned reply says nothing about any single language: keep the article-level backoff.
+  if (!value || typeof value !== 'object') { console.warn('validation title alignment'); defer(db, key, now); return 0; }
   const insert = db.prepare('INSERT OR IGNORE INTO news_titles SELECT ?,?,?,?,?,?,? WHERE EXISTS (' +
     "SELECT 1 FROM news WHERE qid=? AND title=? AND language=? AND status='approved')");
   let written = 0;
   for (const target of targets) {
     if (acceptable(value[target], target, title)) {
       written += insert.run(...key, target, value[target].trim(), model, new Date().toISOString(), ...key).changes;
+      db.prepare('DELETE FROM news_target_retry WHERE qid=? AND original=? AND language=? AND target=?').run(...key, target);
+    } else {
+      deferTarget(db, key, target, now);
     }
   }
   if (written < targets.length) {
     console.warn('validation title', written ? 'partial' : 'missing-or-invalid');
-    defer(db, key, now);
-  } else {
+  }
+  if (written === targets.length) {
     db.prepare('DELETE FROM news_retry WHERE qid=? AND original=? AND language=?').run(...key);
   }
   return written;
+}
+
+function deferTarget(db, key, target, now) {
+  const previous = db.prepare('SELECT tries FROM news_target_retry WHERE qid=? AND original=? AND language=? AND target=?')
+    .get(...key, target)?.tries || 0;
+  const tries = Math.min(previous + 1, 99);
+  if (tries >= titleTries) {
+    db.prepare('INSERT OR REPLACE INTO news_target_retry VALUES(?,?,?,?,?,?,1)').run(...key, target, tries, 0);
+    console.warn('validation title gap', target, tries);
+    return true;
+  }
+  db.prepare('INSERT OR REPLACE INTO news_target_retry VALUES(?,?,?,?,?,?,0)')
+    .run(...key, target, tries, now + Math.min(86400000, 600000 * (1 << Math.min(tries - 1, 8))));
+  return false;
 }
 
 function defer(db, key, now, firstDelay = 600000) {
