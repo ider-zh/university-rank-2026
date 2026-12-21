@@ -19,6 +19,10 @@ details.translations = db.prepare(`SELECT s.target,count(*) AS total FROM news_s
   WHERE EXISTS (SELECT 1 FROM news n JOIN news_details i ON n.qid=i.qid AND n.url=i.url AND n.title=i.original
     WHERE n.status='approved' AND n.qid=s.qid AND n.language=s.language AND i.summary=s.original)
   GROUP BY s.target`).all();
+// Titles no target could satisfy: closed with a recorded gap instead of an endless retry.
+try {
+  details.gaps = db.prepare('SELECT target,count(*) AS total FROM news_target_retry WHERE gap=1 GROUP BY target').all();
+} catch { details.gaps = null; }
 const titles = db.prepare('SELECT target FROM news_titles WHERE qid=? AND original=? AND language=?');
 const available = { en:0, zh:0, ja:0 };
 let translated = 0;
