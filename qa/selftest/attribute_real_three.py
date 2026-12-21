@@ -39,15 +39,15 @@ def load(path: str) -> dict:
         return json.load(fh)
 
 
-def load_pre_fix_tool():
-    code = subprocess.check_output(["git", "show", "5ac8f12:qa/acceptance_tool.py"], cwd=ROOT)
-    fd, path = tempfile.mkstemp(prefix="pre_fix_", suffix=".py", dir=QA_DIR)
+def load_tool_from_commit(commit: str, name: str):
+    code = subprocess.check_output(["git", "show", f"{commit}:qa/acceptance_tool.py"], cwd=ROOT)
+    fd, path = tempfile.mkstemp(prefix="tool_", suffix=".py", dir=QA_DIR)
     try:
         with os.fdopen(fd, "wb") as fh:
             fh.write(code)
-        spec = importlib.util.spec_from_file_location("pre_fix_tool", path)
+        spec = importlib.util.spec_from_file_location(name, path)
         mod = importlib.util.module_from_spec(spec)
-        sys.modules[spec.name] = mod
+        sys.modules[name] = mod
         spec.loader.exec_module(mod)
         return mod
     finally:
@@ -87,7 +87,8 @@ def load_pre_fix_baseline() -> dict:
 def main() -> int:
     baseline = load(os.path.join(QA_DIR, "baseline", "baseline.json"))
     old_baseline = load_pre_fix_baseline()
-    old = load_pre_fix_tool()
+    old = load_tool_from_commit("5ac8f12", "pre_fix_tool")
+    prev = load_tool_from_commit("62ec0f1", "prev_tool")
     profiles = sorted(f[:-5] for f in os.listdir(PROFILE_DIR) if f.endswith(".json"))
     rows: list[str] = []
     total = {"原始ERROR": 0, "误报": 0, "实错": 0, "待核": 0, "缺口": 0}
@@ -178,6 +179,35 @@ def main() -> int:
             rows.append(f"| {qid} | `{f.check}` | {f.locale or '-'} | {f.message[:80]} | {verdict} | {basis} |")
     rows.append("")
     rows.append(f"9 校合计 ERROR {nine_total}（Wikipedia handoff 记 37，差异为工具本轮修正后的重新计数）。")
+    rows.append("")
+
+    # 37 -> 36 delta, as verified by Wikipedia.
+    rows.append("## 37 → 36 差额核对（62ec0f1 → 当前）")
+    rows.append("")
+    rows.append("| QID | 62ec0f1 | 当前 | 变化 |")
+    rows.append("| --- | --- | --- | --- |")
+    old_tot = new_tot = 0
+    for qid in profiles:
+        p = load(os.path.join(PROFILE_DIR, f"{qid}.json"))
+        ep = os.path.join(EVIDENCE_DIR, f"{qid}.json")
+        if not os.path.exists(ep):
+            continue
+        e = load(ep)
+        old_c = sum(1 for f in prev.Checker(p, old_baseline, qid, evidence=e).run()
+                    if f.status == prev.ERROR)
+        new_c = sum(1 for f in at.Checker(p, baseline, qid, evidence=e).run()
+                    if f.status == at.ERROR)
+        old_tot += old_c
+        new_tot += new_c
+        rows.append(f"| {qid} | {old_c} | {new_c} | {new_c - old_c:+d} |")
+    rows.append(f"| **合计** | **{old_tot}** | **{new_tot}** | **{new_tot - old_tot:+d}** |")
+    rows.append("")
+    rows.append("- 哥大 Q49088 减 3：当前修订 rev=1392619960 的 state 缓存证明 9,164/26,009 有据，"
+                "此前旧修订口径造成的 3 条误报已消除。")
+    rows.append("- Q11942 19→21：日文原 `['13000','23000']` 合并为仅 `13000`（德文限定词「约 23,000 学生 / "
+                "超过 13,000 雇员」按主体语义核对），中英文各新增 `13000` 一条，净 +2。")
+    rows.append("- Q152838 净数不变：三语 faculty 的 `no_unsupported_addition` 改为 `year_mismatch`"
+                "（Mitarbeiterzahl 13.058 为 2023-12-01 含医学不含助理的雇员数），条数不变。")
     rows.append("")
 
     lines = [

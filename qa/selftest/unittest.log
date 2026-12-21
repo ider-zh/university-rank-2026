@@ -44,9 +44,14 @@ test_snapshot_conflict_is_review (test_real_corpus.RealNumberEvidenceTests.test_
 test_unsupported_number_still_errors (test_real_corpus.RealNumberEvidenceTests.test_unsupported_number_still_errors) ... ok
 test_columbia_breakdown_is_false_positive (test_real_three.RealThreeTests.test_columbia_breakdown_is_false_positive) ... ok
 test_conflicts_stay_review (test_real_three.RealThreeTests.test_conflicts_stay_review) ... ok
+test_description_undergrad_postgrad_swap_is_error (test_real_three.RealThreeTests.test_description_undergrad_postgrad_swap_is_error) ... ok
 test_founded_established_alias (test_real_three.RealThreeTests.test_founded_established_alias) ... ok
 test_king_college_alias_for_zh_anchor (test_real_three.RealThreeTests.test_king_college_alias_for_zh_anchor) ... ok
 test_kyoto_false_positives_cleared (test_real_three.RealThreeTests.test_kyoto_false_positives_cleared) ... ok
+test_missing_source_language_binding_is_error (test_real_three.RealThreeTests.test_missing_source_language_binding_is_error) ... ok
+test_missing_source_qid_is_error (test_real_three.RealThreeTests.test_missing_source_qid_is_error) ... ok
+test_missing_source_revisions_is_error (test_real_three.RealThreeTests.test_missing_source_revisions_is_error) ... ok
+test_missing_source_sha256_is_error (test_real_three.RealThreeTests.test_missing_source_sha256_is_error) ... ok
 test_month_and_word_number_normalization (test_real_three.RealThreeTests.test_month_and_word_number_normalization) ... ok
 test_no_weakening_cross_language_drift (test_real_three.RealThreeTests.test_no_weakening_cross_language_drift) ... ok
 test_no_weakening_unsupported_number (test_real_three.RealThreeTests.test_no_weakening_unsupported_number) ... ok
@@ -59,6 +64,6 @@ test_unsupported_full_text_number_is_error (test_real_three.RealThreeTests.test_
 test_wrong_semester_year_is_error (test_real_three.RealThreeTests.test_wrong_semester_year_is_error) ... ok
 
 ----------------------------------------------------------------------
-Ran 59 tests in 1.117s
+Ran 64 tests in 1.346s
 
 OK

@@ -97,6 +97,40 @@ class RealThreeTests(unittest.TestCase):
         self.assertTrue(any(f.check == "FACT.no_unsupported_addition" and
                             ("26009" in f.message or "9164" in f.message) for f in errs))
 
+    def test_description_undergrad_postgrad_swap_is_error(self):
+        qid = "Q49088"
+        for loc in ("zh", "en", "ja"):
+            profile = copy.deepcopy(self.data[qid]["profile"])
+            text = profile["locales"][loc]["descriptionMd"]
+            swapped = text.replace("9,164", "TMP").replace("26,009", "9,164").replace("TMP", "26,009")
+            profile["locales"][loc]["descriptionMd"] = swapped
+            errs = self.errors(qid, profile)
+            self.assertTrue(any(f.check == "FACT.field_semantics" for f in errs), loc)
+
+    def test_missing_source_qid_is_error(self):
+        ev = copy.deepcopy(self.data["Q49088"]["evidence"])
+        ev["source"].pop("qid", None)
+        self.assertTrue(any(f.check == "STRUCT.evidence_binding"
+                            and "qid" in f.message for f in self.errors("Q49088", evidence=ev)))
+
+    def test_missing_source_sha256_is_error(self):
+        ev = copy.deepcopy(self.data["Q49088"]["evidence"])
+        ev["source"].pop("sha256", None)
+        self.assertTrue(any(f.check == "STRUCT.evidence_binding"
+                            and "sha256" in f.message for f in self.errors("Q49088", evidence=ev)))
+
+    def test_missing_source_revisions_is_error(self):
+        ev = copy.deepcopy(self.data["Q49088"]["evidence"])
+        ev["source"].pop("revisions", None)
+        self.assertTrue(any(f.check == "STRUCT.evidence_binding"
+                            and "revisions" in f.message for f in self.errors("Q49088", evidence=ev)))
+
+    def test_missing_source_language_binding_is_error(self):
+        ev = copy.deepcopy(self.data["Q49088"]["evidence"])
+        ev["source"]["revisions"].pop("en", None)
+        self.assertTrue(any(f.check == "STRUCT.evidence_binding"
+                            and "配套" in f.message for f in self.errors("Q49088", evidence=ev)))
+
     def test_wrong_semester_year_is_error(self):
         qid = "Q49088"
         profile = copy.deepcopy(self.data[qid]["profile"])

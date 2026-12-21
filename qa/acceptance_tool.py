@@ -134,6 +134,12 @@ TOKEN_ALIASES = {
 }
 
 
+# Labels that bind a number to a specific student-count field in prose.
+SUBJECT_FIELD_LABELS = {
+    "undergraduates": ["本科生", "本科", "学部生", "undergraduate", "undergrad"],
+    "postgraduates": ["研究生", "大学院生", "postgraduate", "postgrad", "graduate student"],
+}
+
 WORD_NUMBERS = {
     "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
     "seven": "7", "eight": "8", "nine": "9", "ten": "10", "eleven": "11",
@@ -444,11 +450,32 @@ class Checker:
             self.add("STRUCT.evidence_binding", ERROR, "evidence.source 缺失或非法")
             return
         qid = self.profile.get("qid")
-        if src.get("qid") and src["qid"] != qid:
+        if not src.get("qid"):
+            self.add("STRUCT.evidence_binding", ERROR,
+                     "evidence.source.qid 缺失：来源溯源 QID 是绑定证据的关键字段")
+        elif src["qid"] != qid:
             self.add("STRUCT.evidence_binding", ERROR,
                      f"evidence.source.qid={src['qid']} 与产出 qid={qid} 不一致")
+        revisions = src.get("revisions")
+        if not isinstance(revisions, dict) or not revisions:
+            self.add("STRUCT.evidence_binding", ERROR,
+                     "evidence.source.revisions 缺失或为空：无法绑定正文修订")
+            revisions = {}
+        shas = src.get("sha256")
+        if not isinstance(shas, dict) or not shas:
+            self.add("STRUCT.evidence_binding", ERROR,
+                     "evidence.source.sha256 缺失或为空：无法校验正文 SHA")
+            shas = {}
+        for lang in revisions:
+            if lang not in shas:
+                self.add("STRUCT.evidence_binding", ERROR,
+                         f"evidence.source.sha256 缺少 {lang} 语种（与 revisions 不配套）")
+        for lang in shas:
+            if lang not in revisions:
+                self.add("STRUCT.evidence_binding", ERROR,
+                         f"evidence.source.revisions 缺少 {lang} 语种（与 sha256 不配套）")
         binding = self.school.get("stateRevisionBinding", {}) if self.school else {}
-        for lang, rev in (src.get("revisions") or {}).items():
+        for lang, rev in revisions.items():
             b = binding.get(lang)
             if not b:
                 self.add("STRUCT.evidence_binding", ERROR,
@@ -459,7 +486,7 @@ class Checker:
                          f"evidence 修订错配：{lang}={rev}，基准 state 缓存={b['revisionId']}；"
                          f"不得用旧修订字段（如 9,761/26,888）否定当前修订（9,164/26,009）",
                          base=f"cachePath={b['cachePath']}")
-            sha = (src.get("sha256") or {}).get(lang)
+            sha = shas.get(lang)
             if sha and sha != b["bodySha256"]:
                 self.add("STRUCT.evidence_binding", ERROR,
                          f"evidence 正文 SHA 错配：{lang}={sha}，缓存={b['bodySha256']}")
@@ -634,12 +661,64 @@ class Checker:
             self._numbers(loc, desc, s)
             self._required_tokens(loc, desc, s)
 
+        self._description_field_semantics(locales)
         self._ja_not_copied(locales)
         self._infobox_numbers(s, locales)
         self._website()
         self._value_consistency(s, locales)
         self._cross_language(s, locales)
         self._currency_unit_drift(locales)
+
+    def _description_field_semantics(self, locales: dict) -> None:
+        """A number bound to undergrad/postgrad in prose must match that field.
+
+        Swapping 9,164 and 26,009 keeps the number set valid but assigns them to
+        the wrong field; that is a field-semantic error, not a clean PASS.
+        """
+        for loc in LOCALES:
+            obj = locales.get(loc)
+            if not isinstance(obj, dict) or not isinstance(obj.get("descriptionMd"), str):
+                continue
+            text = obj["descriptionMd"]
+            for field, labels in SUBJECT_FIELD_LABELS.items():
+                expected = set(self.state_evidence_by_key.get(field, set()))
+                if not expected:
+                    continue
+                other = "postgraduates" if field == "undergraduates" else "undergraduates"
+                other_nums = set(self.state_evidence_by_key.get(other, set()))
+                for label in labels:
+                    label_cjk = any("\u4e00" <= ch <= "\u9fff" or "\u3040" <= ch <= "\u30ff"
+                                    for ch in label)
+                    pattern = re.escape(label) if label_cjk else re.escape(label) + r"\b"
+                    for m in re.finditer(pattern, text, re.I):
+                        found: list[str] = []
+                        is_cjk = any("\u4e00" <= ch <= "\u9fff" or "\u3040" <= ch <= "\u30ff"
+                                     for ch in label)
+                        if is_cjk:
+                            # CJK: 「本科生9,164人」— number follows the label
+                            after = text[m.end():m.end() + 14]
+                            ma = re.match(r"[^0-9]{0,6}([\d][\d,]*)", after)
+                            if ma:
+                                found.append(ma.group(1).replace(",", ""))
+                        else:
+                            # English: 「9,164 undergraduate」— number precedes the label
+                            # Skip "undergraduate faculties/programs" (not a headcount).
+                            tail = text[m.end():m.end() + 24]
+                            if re.match(r"\s+(?:faculties|faculty|schools?|colleges?|programs?|"
+                                        r"courses?|degrees?|education|admission)", tail, re.I):
+                                continue
+                            before = text[max(0, m.start() - 16):m.start()]
+                            mb = re.search(r"([\d][\d,]*)\s*$", before)
+                            if mb:
+                                found.append(mb.group(1).replace(",", ""))
+                        for num in found:
+                            if num in expected:
+                                continue
+                            if num in other_nums or num in self.allowed_numbers:
+                                self.add("FACT.field_semantics", ERROR,
+                                         f"字段语义错配：{loc} 正文把 {num} 归于 {field}（标签 {label}），"
+                                         f"但当前修订字段证据为 {sorted(expected)[:5]}；人数互换/主体错配不放行",
+                                         locale=loc, cand=text[max(0, m.start() - 30):m.end() + 30])
 
     def _ja_not_copied(self, locales: dict) -> None:
         obj_ja = locales.get("ja")
