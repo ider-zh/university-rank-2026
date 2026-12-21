@@ -1,0 +1,223 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q49088.json + public/overviews/catalog-20260913T072051Z/Q49088.json + public/data/catalog-20260913T072051Z/universities/Q49088.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q49088",
+  "locales": {
+    "zh": {
+      "descriptionMd": "哥伦比亚大学是位于美国纽约曼哈顿的私立研究型大学。该校前身为1754年成立的国王学院，1784年更名为哥伦比亚学院，1896年迁至晨边高地并定名为哥伦比亚大学。学校设有20个学院，涵盖本科及研究生教育，是美洲大学协会创始成员及常春藤盟校之一。",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "May 25, 1754"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "皇家学院 (1754–1776)\n私立大学 (1776年-至今)"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "In lumine Tuo videbimus lumen"
+        },
+        {
+          "key": "formerNames",
+          "label": "历史名称",
+          "valueMd": "国王学院(1754–1784)\n哥伦比亚学院(1784–1896)"
+        },
+        {
+          "key": "founder",
+          "label": "创办者",
+          "valueMd": "George II of Great Britain"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "（临时）"
+        },
+        {
+          "key": "provost",
+          "label": "教务长",
+          "valueMd": "Angela Olinto"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "35,769（2024年秋季）"
+        },
+        {
+          "key": "undergraduates",
+          "label": "本科生",
+          "valueMd": "9,751"
+        },
+        {
+          "key": "postgraduates",
+          "label": "研究生",
+          "valueMd": "25,967"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "4,787"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "纽约曼哈顿"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "城区"
+        },
+        {
+          "key": "campusSize",
+          "label": "校园面积",
+          "valueMd": "299 acre"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠基金",
+          "valueMd": "$109亿 (2019)"
+        },
+        {
+          "key": "budget",
+          "label": "预算",
+          "valueMd": "$6.6 billion (2024)"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "AAU · NAICU · URA · Space-grant"
+        },
+        {
+          "key": "accreditation",
+          "label": "认证",
+          "valueMd": "MSCHE"
+        },
+        {
+          "key": "mascot",
+          "label": "吉祥物",
+          "valueMd": "咆哮的狮子 （Roaree the Lion）"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://columbia.edu"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "Columbia University is a private research university located in Manhattan, New York City. Originally established as King's College in 1754, it was renamed Columbia College in 1784 and moved to its current Morningside Heights campus in 1896. The university comprises twenty schools, including undergraduate and graduate divisions. It is a founding member of the Association of American Universities and a member of the Ivy League.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "May 25, 1754"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Private research university"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "In lumine Tuo videbimus lumen"
+        },
+        {
+          "key": "formerNames",
+          "label": "Former names",
+          "valueMd": "King's College\n(1754–1784)\nColumbia College\n(1784–1896)"
+        },
+        {
+          "key": "founder",
+          "label": "Founder",
+          "valueMd": "George II of Great Britain"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "Claire Shipman (acting)"
+        },
+        {
+          "key": "provost",
+          "label": "Provost",
+          "valueMd": "Angela Olinto"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "36,649"
+        },
+        {
+          "key": "undergraduates",
+          "label": "Undergraduates",
+          "valueMd": "9,761"
+        },
+        {
+          "key": "postgraduates",
+          "label": "Postgraduates",
+          "valueMd": "26,888"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "4,628"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "New York City"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "Large city"
+        },
+        {
+          "key": "campusSize",
+          "label": "Campus size",
+          "valueMd": "299 acre"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "$14.8 billion (2024)"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "valueMd": "$6.6 billion (2024)"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "AAU · NAICU · URA · Space-grant"
+        },
+        {
+          "key": "accreditation",
+          "label": "Accreditation",
+          "valueMd": "MSCHE"
+        },
+        {
+          "key": "mascot",
+          "label": "Mascot",
+          "valueMd": "Roar-ee the Lion"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://columbia.edu"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

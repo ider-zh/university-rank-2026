@@ -1,0 +1,173 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q738236.json + public/overviews/catalog-20260913T072051Z/Q738236.json + public/data/catalog-20260913T072051Z/universities/Q738236.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q738236",
+  "locales": {
+    "zh": {
+      "descriptionMd": "新加坡国立大学是新加坡的公立研究型大学，前身为1905年成立的海峡殖民地医学学校。1980年，新加坡大学与南洋大学合并，正式组建新加坡国立大学。学校主校区位于皇后镇肯特岗，毗邻新加坡科学园。大学提供涵盖科学、医学、工程、法律、艺术及商业等多个领域的学位课程。",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "1905年"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "国立大学"
+        },
+        {
+          "key": "formerNames",
+          "label": "历史名称",
+          "valueMd": "Straits Settlements and Federated Malay States Government Medical School (1905–1921)\nKing Edward VII College of Medicine (1921–1949)\nUniversity of Malaya, Singapore campus (1949–1962)\nUniversity of Singapore (1962–1980)\nNanyang University (1956–1980)"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "陈永财"
+        },
+        {
+          "key": "provost",
+          "label": "教务长",
+          "valueMd": "Aaron Thean"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "35,908 (2018)"
+        },
+        {
+          "key": "undergraduates",
+          "label": "本科生",
+          "valueMd": "27,975"
+        },
+        {
+          "key": "postgraduates",
+          "label": "研究生",
+          "valueMd": "9,997"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "5,550"
+        },
+        {
+          "key": "staff",
+          "label": "职工人数",
+          "valueMd": "2,668"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "Queenstown, Singapore"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "郊区"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠基金",
+          "valueMd": "S$31.20亿"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "国际研究型大学联盟 环太平洋大学联盟 Universitas 21 全球产学未来人才培养策略联盟 GEM4 AUN ASAIHL"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://nus.edu.sg"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "The National University of Singapore is a public research university in Singapore. Its origins trace back to the Straits Settlements and Federated Malay States Government Medical School, founded in 1905. The current institution was established in 1980 through the merger of the University of Singapore and Nanyang University. The main campus is located in the Kent Ridge subzone of Queenstown. The university offers degree programmes in sciences, medicine, engineering, law, arts, and business.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "July 3, 1905 (as King Edward VII College of Medicine)\nAugust 8, 1980 (as National University of Singapore)"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Public research university"
+        },
+        {
+          "key": "formerNames",
+          "label": "Former names",
+          "valueMd": "Straits Settlements and Federated Malay States Government Medical School (1905–1921)\nKing Edward VII College of Medicine (1921–1949)\nUniversity of Malaya, Singapore campus (1949–1962)\nUniversity of Singapore (1962–1980)\nNanyang University (1956–1980)"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "Tan Eng Chye"
+        },
+        {
+          "key": "provost",
+          "label": "Provost",
+          "valueMd": "Aaron Thean"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "35,908 (2018)"
+        },
+        {
+          "key": "undergraduates",
+          "label": "Undergraduates",
+          "valueMd": "27,604"
+        },
+        {
+          "key": "postgraduates",
+          "label": "Postgraduates",
+          "valueMd": "8,304"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "2,555 (2018)"
+        },
+        {
+          "key": "staff",
+          "label": "Staff",
+          "valueMd": "2,668"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Queenstown, Singapore"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "Urban, 150 ha"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "S$6.33 billion (2024) \n(US$4.9 billion)"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "ACU, IARU, APRU, Universitas 21, GEM4, AUN, ASAIHL, APSIA, UAiTED"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://nus.edu.sg"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "audit_sha256": "1c72499d820416c8821e5d9f915b25f9fa1949c4ce358d57143c7e1efca61a2b",
+  "entities": {
+    "Q13371": {
+      "checked_statements": 21,
+      "claims": [
+        {
+          "claim_id": "Q13371$047fc530-4dbd-d6c7-effe-ce3abaf2b8b8",
+          "object": "Q49113",
+          "property": "P463",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "e91148b9b2013a55319e049515c4fed7d591a093fa3ff9dbcd846fafe5050bdb",
+      "lastrevid": 2560802993,
+      "part": 1718,
+      "sitelinks": {
+        "enwiki": "Harvard University",
+        "jawiki": "\u30cf\u30fc\u30d0\u30fc\u30c9\u5927\u5b66",
+        "zhwiki": "\u54c8\u4f5b\u5927\u5b66"
+      }
+    },
+    "Q16952": {
+      "checked_statements": 12,
+      "claims": [
+        {
+          "claim_id": "Q16952$074b3965-40c2-ebb3-6a00-13729549b662",
+          "object": "Q2502602",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        },
+        {
+          "claim_id": "Q16952$E47A301E-1496-4E84-A453-11D77F2EC11B",
+          "object": "Q1970502",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "c606de6057cb43a20a7a38f28c07aff93ee978001ff3f77e9a38c66092bacd9c",
+      "lastrevid": 2547941186,
+      "part": 2148,
+      "sitelinks": {
+        "enwiki": "Peking University",
+        "jawiki": "\u5317\u4eac\u5927\u5b66",
+        "zhwiki": "\u5317\u4eac\u5927\u5b66"
+      }
+    },
+    "Q16955": {
+      "checked_statements": 14,
+      "claims": [
+        {
+          "claim_id": "Q16955$24163A6E-D5FF-4484-A880-E2D68683F7D9",
+          "object": "Q2502602",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        },
+        {
+          "claim_id": "Q16955$414A8CE3-6FD8-4361-BAE6-022045F5BA8E",
+          "object": "Q1970502",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "87948e906938886cdb9582d6947568e39dcb89be7691c0c9d180d7eba311d495",
+      "lastrevid": 2553609295,
+      "part": 430,
+      "sitelinks": {
+        "enwiki": "Tsinghua University",
+        "jawiki": "\u6e05\u83ef\u5927\u5b66",
+        "zhwiki": "\u6e05\u534e\u5927\u5b66"
+      }
+    },
+    "Q1970502": {
+      "entity_sha256": "223b5cc42d5be4e7f6924e36714409294260a8766a283575efa4c5fdc246007d",
+      "lastrevid": 2560412837,
+      "part": 1298,
+      "sitelinks": {
+        "enwiki": "Project 211",
+        "jawiki": "211\u5de5\u7a0b",
+        "zhwiki": "211\u5de5\u7a0b"
+      }
+    },
+    "Q2502602": {
+      "entity_sha256": "fcc3336df663cc820328ed973b7e64cfe69da8671bc980b300b449a242206eef",
+      "lastrevid": 2559207921,
+      "part": 441,
+      "sitelinks": {
+        "enwiki": "Project 985",
+        "jawiki": "985\u5de5\u7a0b",
+        "zhwiki": "985\u5de5\u7a0b"
+      }
+    },
+    "Q49108": {
+      "checked_statements": 18,
+      "claims": [],
+      "entity_sha256": "505234389d72028b504748346805ad7b83ded41388f3ced07640f01cc71a0718",
+      "lastrevid": 2559648461,
+      "part": 1718,
+      "sitelinks": {
+        "enwiki": "Massachusetts Institute of Technology",
+        "jawiki": "\u30de\u30b5\u30c1\u30e5\u30fc\u30bb\u30c3\u30c4\u5de5\u79d1\u5927\u5b66",
+        "zhwiki": "\u9ebb\u7701\u7406\u5de5\u5b66\u9662"
+      }
+    },
+    "Q49113": {
+      "entity_sha256": "d8f6f380a94554a8a3d5861da63d7f5aba2df90c66bc0243c9637df0350f8d15",
+      "lastrevid": 2549827129,
+      "part": 0,
+      "sitelinks": {
+        "enwiki": "Ivy League",
+        "jawiki": "\u30a2\u30a4\u30d3\u30fc\u30fb\u30ea\u30fc\u30b0",
+        "zhwiki": "\u5e38\u6625\u85e4\u806f\u76df"
+      }
+    },
+    "Q7842": {
+      "checked_statements": 8,
+      "claims": [],
+      "entity_sha256": "3872e5fcc5117c82ab0d2e6405a0d6796b768ff163c3e56dc8b8bbf03e88638a",
+      "lastrevid": 2560508188,
+      "part": 2577,
+      "sitelinks": {
+        "enwiki": "University of Tokyo",
+        "jawiki": "\u6771\u4eac\u5927\u5b66",
+        "zhwiki": "\u4e1c\u4eac\u5927\u5b66"
+      }
+    }
+  },
+  "manifest_sha256": "fbc82b886a32c567af2f2d8b87a17fbd45055d7dc13568110ebd1a3e39da33e9",
+  "publication_allowed": false,
+  "scan_complete": true,
+  "snapshot_id": "20261026"
+}

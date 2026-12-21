@@ -1,0 +1,103 @@
+==============================================================================
+自测（合成夹具，仅用于验证检查逻辑，非真实校情）
+==============================================================================
+
+[1] 错误夹具（应报 ERROR）
+==============================================================================
+合成错误夹具
+==============================================================================
+汇总：通过 5 / 错误 18 / 待核 1 / 缺口 1
+
+ERROR | STRUCT.schemaVersion | schemaVersion 必须为 school-profile-v1（实际 'wrong-version'）
+待核   | STRUCT.release | release=different-release，与基准 release=synthetic-test-release 不同；确认是否为新版本
+ERROR | STRUCT.locales_complete | 缺少语种：['ja']（三语完整为阻塞项）
+ERROR | STRUCT.valueMd_nonempty | [zh] infobox[3]（motto）valueMd 缺失或为空
+ERROR | STRUCT.locale_shape | [ja] ja 不是对象
+ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['students', 'established', 'website', 'motto']; en=['students', 'established', 'website']
+缺口   | BASELINE.ja_original | [ja] 本地缓存无 ja 导语/Infobox 原文，ja 仅做结构与跨语一致性检查；原文对照待补证据
+         回查: qa/baseline/BASELINE_NOTES.md
+ERROR | MARKDOWN.allowed_only | [zh] Markdown 违规：HTML 标签、外链、粗体标记不成对（残缺 Markdown）；仅允许段落/换行/粗体/斜体
+         产出片段: '其他大学创建于9999年，详见 <script>x</script> [链接](http://x) **未闭合'
+ERROR | FACT.subject | [zh] 错误主体：未出现本校名，却出现禁用的他校/关联机构名 ['其他大学']
+         产出片段: '其他大学创建于9999年，详见 <script>x</script> [链接](http://x) **未闭合'
+ERROR | FACT.no_unsupported_addition | [zh] 无据新增：产出含原文基准未出现的数值 ['9999']
+         产出片段: '其他大学创建于9999年，详见 <script>x</script> [链接](http://x) **未闭合'
+         原文片段: '允许数值集见 baseline.json allowedNumbers'
+ERROR | FACT.key_parenthesis | [zh] 关键括号/括注信息丢失：缺少锚点内容 ['1900', '示例大学']
+         产出片段: '其他大学创建于9999年，详见 <script>x</script> [链接](http://x) **未闭合'
+         原文片段: "['1900', '示例大学']"
+ERROR | MARKDOWN.allowed_only | [en] Markdown 违规：HTML 标签、外链；仅允许段落/换行/粗体/斜体
+         产出片段: 'Other University was founded in 8888 with <b>bold</b> and [link](http://x).'
+ERROR | FACT.subject | [en] 错误主体/身份缺失：产出未出现基准可核实的本校名
+         产出片段: 'Other University was founded in 8888 with <b>bold</b> and [link](http://x).'
+         原文片段: "{'zh': '示例大学', 'en': 'Example University'}"
+ERROR | FACT.no_unsupported_addition | [en] 无据新增：产出含原文基准未出现的数值 ['8888']
+         产出片段: 'Other University was founded in 8888 with <b>bold</b> and [link](http://x).'
+         原文片段: '允许数值集见 baseline.json allowedNumbers'
+ERROR | FACT.key_parenthesis | [en] 关键括号/括注信息丢失：缺少锚点内容 ['1900', 'Example']
+         产出片段: 'Other University was founded in 8888 with <b>bold</b> and [link](http://x).'
+         原文片段: "['1900', 'Example']"
+ERROR | WEBSITE.valid | [zh] website 必须是纯 HTTP(S) 地址，不得含空白、括注、Markdown 或 HTML
+         产出片段: 'javascript:alert(1)'
+ERROR | WEBSITE.valid | [en] website 必须是纯 HTTP(S) 地址，不得含空白、括注、Markdown 或 HTML
+         产出片段: 'not a url'
+PASS | FACT.value_consistency | [zh] established 与原文基准一致
+PASS | FACT.value_consistency | [en] established 与原文基准一致
+ERROR | FACT.value_consistency | [zh] students 与原文基准数值/单位/年份不一致：产出 ('11111',)，原文 ('10000',)
+         产出片段: '11111'
+         原文片段: '10000人'
+         回查: synthetic :: synthetic.zh.students
+ERROR | FACT.value_consistency | [en] students 与原文基准数值/单位/年份不一致：产出 ('22222',)，原文 ('10000',)
+         产出片段: '22222'
+         原文片段: '10,000'
+         回查: synthetic :: synthetic.en.students
+PASS | FACT.value_consistency | [zh] website 与原文基准一致
+PASS | FACT.value_consistency | [en] website 与原文基准一致
+PASS | FACT.cross_language_drift | established 跨语数值一致
+         产出片段: "('1900',)"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（students）：zh=('11111',); en=('22222',)
+         产出片段: "zh=('11111',); en=('22222',)"
+
+==============================================================================
+
+[2] 合规夹具（应无 ERROR）
+==============================================================================
+合成合规夹具
+==============================================================================
+汇总：通过 26 / 错误 0 / 待核 0 / 缺口 2
+
+PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
+PASS | STRUCT.release | release=synthetic-test-release
+PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+PASS | STRUCT.key_order | 三语 key 顺序一致（3 项）
+缺口   | BASELINE.ja_original | [ja] 本地缓存无 ja 导语/Infobox 原文，ja 仅做结构与跨语一致性检查；原文对照待补证据
+         回查: qa/baseline/BASELINE_NOTES.md
+PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
+PASS | FACT.subject | [zh] 主体与基准校名一致
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
+PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
+PASS | FACT.subject | [en] 主体与基准校名一致
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
+PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
+PASS | FACT.subject | [ja] 主体与基准校名一致
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
+PASS | WEBSITE.valid | [zh] website=https://example.edu
+PASS | WEBSITE.valid | [en] website=https://example.edu
+PASS | WEBSITE.valid | [ja] website=https://example.edu
+PASS | FACT.value_consistency | [zh] established 与原文基准一致
+PASS | FACT.value_consistency | [en] established 与原文基准一致
+PASS | FACT.value_consistency | [zh] students 与原文基准一致
+PASS | FACT.value_consistency | [en] students 与原文基准一致
+PASS | FACT.value_consistency | [zh] website 与原文基准一致
+PASS | FACT.value_consistency | [en] website 与原文基准一致
+PASS | FACT.cross_language_drift | established 跨语数值一致
+         产出片段: "('1900',)"
+PASS | FACT.cross_language_drift | students 跨语数值一致
+         产出片段: "('10000',)"
+
+==============================================================================
+
+自测通过：错误夹具按预期报错，合规夹具无 ERROR。

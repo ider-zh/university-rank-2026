@@ -1,0 +1,163 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q336264.json + public/overviews/catalog-20260913T072051Z/Q336264.json + public/data/catalog-20260913T072051Z/universities/Q336264.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q336264",
+  "locales": {
+    "zh": {
+      "descriptionMd": "京都大学（🇯🇵；英语译名：Kyoto University），简称京大（きょうだい），是一所位于日本京都的国立综合性研究型大学. 京大前身是日本第二所旧制帝国大学—京都帝国大学（1897年），2017年获选为首批顶尖大学「指定国立大学法人」.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "1897年"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "国立大学法人、综合大学、研究型大学"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "自由の学风"
+        },
+        {
+          "key": "formerNames",
+          "label": "历史名称",
+          "valueMd": "京都帝国大学"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "凑长博"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "22,426"
+        },
+        {
+          "key": "undergraduates",
+          "label": "本科生",
+          "valueMd": "12,852"
+        },
+        {
+          "key": "postgraduates",
+          "label": "研究生",
+          "valueMd": "9,574"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "4,062 (teaching staff)"
+        },
+        {
+          "key": "staff",
+          "label": "职工人数",
+          "valueMd": "3,658 (total staff)"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "Kyoto"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "吉田（京都府京都市左京区） 宇治（京都府宇治市） 桂（京都府京都市西京区）"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "Kansai Big Six, ASAIHL"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://www.kyoto-u.ac.jp/ja"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "Kyoto University (京都大学), or KyotoU (京大), is a national research university in Kyoto, Japan. Founded in 1897, it is one of the former Imperial Universities and the second oldest university in Japan.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "1897年"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Public (national)"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "自由の学风"
+        },
+        {
+          "key": "formerNames",
+          "label": "Former names",
+          "valueMd": "京都帝国大学"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "Nagahiro Minato"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "22,426"
+        },
+        {
+          "key": "undergraduates",
+          "label": "Undergraduates",
+          "valueMd": "12,852"
+        },
+        {
+          "key": "postgraduates",
+          "label": "Postgraduates",
+          "valueMd": "9,574"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "4,062 (teaching staff)"
+        },
+        {
+          "key": "staff",
+          "label": "Staff",
+          "valueMd": "3,658 (total staff)"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Kyoto"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "Urban,\n333 acre"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "Kansai Big Six, ASAIHL"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://www.kyoto-u.ac.jp/ja"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

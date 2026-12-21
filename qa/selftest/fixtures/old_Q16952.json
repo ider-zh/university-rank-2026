@@ -1,0 +1,153 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q16952.json + public/overviews/catalog-20260913T072051Z/Q16952.json + public/data/catalog-20260913T072051Z/universities/Q16952.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q16952",
+  "locales": {
+    "zh": {
+      "descriptionMd": "北京大学是位于北京市海淀区的公立综合性大学，隶属于教育部。学校创建于1898年，初名京师大学堂，后历经国立北京大学等名称变更。1952年院系调整后，北大迁入燕园，并整合了原燕京大学等校资源。2000年，北京医科大学并入成为医学部。目前学校设有理学、工学、医学等多个学部，涵盖多学科领域。",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "July 3, 1898\n（光绪二十四年五月十五日）"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "中央部属高校、研究型大学"
+        },
+        {
+          "key": "formerNames",
+          "label": "历史名称",
+          "valueMd": "Imperial University of Peking"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "龚旗煌"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "49,821"
+        },
+        {
+          "key": "undergraduates",
+          "label": "本科生",
+          "valueMd": "16,746"
+        },
+        {
+          "key": "postgraduates",
+          "label": "研究生",
+          "valueMd": "17,120"
+        },
+        {
+          "key": "doctoral",
+          "label": "博士生",
+          "valueMd": "15,955"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "12,683（2021年）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "中国北京市海淀区颐和园路5号\n39.98972°N, 116.30528°W"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "市区"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "中华人民共和国教育部"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://pku.edu.cn"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "Peking University is a public comprehensive university located in Haidian, Beijing, China. Founded in 1898 as the Imperial University of Peking, it was renamed Peking University in 1912. In 1952, the university merged with Yenching University and moved to its current campus in Yan Garden. The Beijing Medical University joined the institution in 2000, forming the Health Science faculty. The university comprises eight faculties covering sciences, engineering, humanities, and medicine.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "1898"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Public"
+        },
+        {
+          "key": "formerNames",
+          "label": "Former names",
+          "valueMd": "Imperial University of Peking"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "Gong Qihuang"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "49,821"
+        },
+        {
+          "key": "undergraduates",
+          "label": "Undergraduates",
+          "valueMd": "16,746"
+        },
+        {
+          "key": "postgraduates",
+          "label": "Postgraduates",
+          "valueMd": "17,120"
+        },
+        {
+          "key": "doctoral",
+          "label": "Doctoral students",
+          "valueMd": "15,955"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "13,061"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Haidian, Beijing"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "274 ha"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "C9, IARU, AALAU, AEARU, APRU, BESETOHA, BHUA"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://pku.edu.cn"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

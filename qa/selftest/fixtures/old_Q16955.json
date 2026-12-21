@@ -1,0 +1,223 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q16955.json + public/overviews/catalog-20260913T072051Z/Q16955.json + public/data/catalog-20260913T072051Z/universities/Q16955.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q16955",
+  "locales": {
+    "zh": {
+      "descriptionMd": "清华大学是位于北京市海淀区清华园的公立综合性大学，始建于1911年。其校址原为清代皇家园林，校园地处北京西北郊。学校设有涵盖理学、工学、人文、法学、医学、经济学、管理学及艺术等领域的多个学院与系部。作为教育部直属高校，清华大学在学科设置上兼顾基础研究与应用科学。",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "清宣统三年三月初一\nMarch 30, 1911"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "大学"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "自强不息 厚德载物"
+        },
+        {
+          "key": "formerNames",
+          "label": "历史名称",
+          "valueMd": "清华学堂、清华学校、国立清华大学"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "李路明"
+        },
+        {
+          "key": "provost",
+          "label": "教务长",
+          "valueMd": "彭刚"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "62496人"
+        },
+        {
+          "key": "undergraduates",
+          "label": "本科生",
+          "valueMd": "16272人"
+        },
+        {
+          "key": "postgraduates",
+          "label": "研究生",
+          "valueMd": "22605人"
+        },
+        {
+          "key": "doctoral",
+          "label": "博士生",
+          "valueMd": "23619人"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "3882人 2020年12月\n诺贝尔奖得主1名\n图灵奖得主1名\n菲尔兹奖得主2名 \n中科院院士54名\n工程院院士35名"
+        },
+        {
+          "key": "staff",
+          "label": "职工人数",
+          "valueMd": "10021人 （2024年底）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "中国北京市海淀区清华园"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "北京、深圳"
+        },
+        {
+          "key": "campusSize",
+          "label": "校园面积",
+          "valueMd": "482.84公顷 （校本部 482.84公顷，不含深圳国际研究生院、附属医院）"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠基金",
+          "valueMd": "73亿人民币"
+        },
+        {
+          "key": "budget",
+          "label": "预算",
+          "valueMd": "310.7亿人民币 （2020年）"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "C9联盟、AEARU\nAPRU、AACSB\nEQUIS、"
+        },
+        {
+          "key": "mascot",
+          "label": "吉祥物",
+          "valueMd": "小老虎“清小华”"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://www.tsinghua.edu.cn"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "Tsinghua University is a public comprehensive university located in Haidian, Beijing, China. Founded in 1911, the campus is situated in the former imperial gardens of the Qing dynasty in northwest Beijing. The institution is affiliated with the Ministry of Education and operates under the Double First-Class Construction initiative. Its academic structure includes schools and departments spanning science, engineering, humanities, law, medicine, economics, management, and art. The university maintains a broad range of faculties to support diverse fields of study.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "1911"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Public"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "自强不息、厚德载物"
+        },
+        {
+          "key": "formerNames",
+          "label": "Former names",
+          "valueMd": "清华学堂、清华学校、国立清华大学"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "Li Luming"
+        },
+        {
+          "key": "provost",
+          "label": "Provost",
+          "valueMd": "彭刚"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "62,496"
+        },
+        {
+          "key": "undergraduates",
+          "label": "Undergraduates",
+          "valueMd": "16,272"
+        },
+        {
+          "key": "postgraduates",
+          "label": "Postgraduates",
+          "valueMd": "22,605"
+        },
+        {
+          "key": "doctoral",
+          "label": "Doctoral students",
+          "valueMd": "23,619"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "3882人 2020年12月\n诺贝尔奖得主1名\n图灵奖得主1名\n菲尔兹奖得主2名 \n中科院院士54名\n工程院院士35名"
+        },
+        {
+          "key": "staff",
+          "label": "Staff",
+          "valueMd": "17,270"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Haidian, Beijing"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "Urban"
+        },
+        {
+          "key": "campusSize",
+          "label": "Campus size",
+          "valueMd": "482.84 hectare"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "~¥6 billion (2023)"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "valueMd": "310.7亿人民币 （2020年）"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "C9, AUA, AEARU, APRU, BHUA, CDIO"
+        },
+        {
+          "key": "mascot",
+          "label": "Mascot",
+          "valueMd": "小老虎“清小华”"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://www.tsinghua.edu.cn"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

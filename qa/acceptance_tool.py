@@ -1,0 +1,689 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Offline acceptance tool for school-profile-v1 trilingual outputs.
+
+Compares one QID's zh/en/ja output (descriptionMd + infobox) against the
+12-school original-text baseline in qa/baseline/baseline.json and reports
+PASS / ERROR / 待核 / 缺口 findings with locatable snippets.
+
+Hard boundaries: reads local files only. No network, no model, no writes to
+production. Findings are internal diagnostics, never web-published copy.
+
+Usage (from worktree root):
+    python qa/acceptance_tool.py --profile <path.json> [--qid Q13371] [--json] [--out report.txt]
+    python qa/acceptance_tool.py --profiles-dir <dir> [--json] [--out report.txt]
+    python qa/acceptance_tool.py --self-test
+
+Exit codes: 0 = no ERROR, 1 = at least one ERROR, 2 = usage/IO error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from dataclasses import dataclass, asdict, field
+from typing import Any
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_BASELINE = os.path.join(HERE, "baseline", "baseline.json")
+LOCALES = ("zh", "en", "ja")
+SCHEMA_VERSION = "school-profile-v1"
+
+PASS = "PASS"
+ERROR = "ERROR"
+REVIEW = "待核"
+GAP = "缺口"
+
+NUMERIC_KEYS = {
+    "students", "undergraduates", "postgraduates", "doctoral", "faculty",
+    "staff", "endowment", "budget", "campusSize",
+}
+YEARS_KEYS = {"established"}
+
+CN_DIGITS = {
+    "零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
+    "六": 6, "七": 7, "八": 8, "九": 9,
+}
+
+
+@dataclass
+class Finding:
+    check: str
+    status: str
+    locale: str | None = None
+    message: str = ""
+    candidateSnippet: str | None = None
+    baselineSnippet: str | None = None
+    sourceRef: dict | None = None
+
+    def line(self) -> str:
+        loc = f"[{self.locale}] " if self.locale else ""
+        base = f"{self.status:4s} | {self.check} | {loc}{self.message}"
+        if self.candidateSnippet:
+            base += f"\n         产出片段: {self.candidateSnippet!r}"
+        if self.baselineSnippet:
+            base += f"\n         原文片段: {self.baselineSnippet!r}"
+        if self.sourceRef:
+            ref = self.sourceRef
+            base += f"\n         回查: {ref.get('sourcePath')}"
+            if ref.get("sourceField"):
+                base += f" :: {ref['sourceField']}"
+            if ref.get("sourceSnapshot"):
+                base += f" @ {ref['sourceSnapshot']}"
+        return base
+
+
+# ---------------------------------------------------------------------------
+# text helpers
+# ---------------------------------------------------------------------------
+
+def cn_to_int(text: str) -> int | None:
+    """Convert simple Chinese numerals (up to 万) to int, or None."""
+    if not text:
+        return None
+    if text.isdigit():
+        return int(text)
+    total, section, number = 0, 0, 0
+    for ch in text:
+        if ch in CN_DIGITS:
+            number = CN_DIGITS[ch]
+        elif ch == "十":
+            section += (number or 1) * 10
+            number = 0
+        elif ch == "百":
+            section += (number or 1) * 100
+            number = 0
+        elif ch == "千":
+            section += (number or 1) * 1000
+            number = 0
+        elif ch == "万":
+            section += (number or 1)
+            total += section * 10000 if section else 10000
+            section, number = 0, 0
+        else:
+            return None
+    return total + section + number if (total + section + number) > 0 else None
+
+
+def strip_md(s: str) -> str:
+    return re.sub(r"\*\*|(?<!\*)\*(?!\*)", "", s or "")
+
+
+def extract_numbers(s: str) -> list[str]:
+    """Normalized numeric tokens (Arabic + simple Chinese numerals)."""
+    out: list[str] = []
+    for tok in re.findall(r"\d[\d,]*(?:\.\d+)?", s or ""):
+        norm = tok.replace(",", "").strip(".")
+        if norm and norm not in out:
+            out.append(norm)
+    for tok in re.findall(r"[零一二三四五六七八九十百千万]{1,6}", s or ""):
+        val = cn_to_int(tok)
+        if val is not None and str(val) not in out:
+            out.append(str(val))
+    return sorted(out, key=lambda x: (len(x), x))
+
+
+def extract_years(s: str) -> list[str]:
+    return sorted({y for y in re.findall(r"(?<!\d)(1[0-9]{3}|20[0-9]{2})(?!\d)", s or "")})
+
+
+def extract_big_numbers(s: str) -> list[str]:
+    return sorted({n.replace(",", "") for n in re.findall(r"\d[\d,]+|\d{3,}", s or "")})
+
+
+def signature(key: str, value: str) -> tuple[str, ...]:
+    if key in YEARS_KEYS:
+        return tuple(extract_years(value))
+    if key in NUMERIC_KEYS:
+        return tuple(extract_big_numbers(value))
+    return tuple(extract_numbers(value))
+
+
+def norm_text(s: str) -> str:
+    return re.sub(r"\s+", "", strip_md(s or "")).casefold()
+
+
+# ---------------------------------------------------------------------------
+# structural / markdown checks
+# ---------------------------------------------------------------------------
+
+def markdown_violations(s: str) -> list[str]:
+    v: list[str] = []
+    if re.search(r"<[A-Za-z/!][^>]*>", s):
+        v.append("HTML 标签")
+    if re.search(r"!\[[^\]]*\]\([^)]*\)", s):
+        v.append("图片嵌入")
+    if re.search(r"\[[^\]]*\]\([^)]*\)", s):
+        v.append("外链")
+    if re.search(r"javascript\s*:", s, re.I):
+        v.append("javascript: 脚本")
+    if re.search(r"^\s*#{1,6}\s", s, re.M):
+        v.append("标题语法")
+    if re.search(r"^\s*[-+]\s", s, re.M):
+        v.append("列表语法")
+    if re.search(r"^\s*>\s", s, re.M):
+        v.append("引用语法")
+    if "`" in s:
+        v.append("代码语法")
+    if "|" in s and re.search(r"\|[\s:|-]+\|", s):
+        v.append("表格语法")
+    if s.count("**") % 2:
+        v.append("粗体标记不成对（残缺 Markdown）")
+    if s.replace("**", "").count("*") % 2:
+        v.append("斜体标记不成对（残缺 Markdown）")
+    if s.count("[") != s.count("]"):
+        v.append("方括号不成对（残缺 Markdown）")
+    if s.count("(") != s.count(")"):
+        v.append("圆括号不成对（残缺 Markdown）")
+    return v
+
+
+def website_violations(s: str) -> list[str]:
+    s = (s or "").strip()
+    if not re.fullmatch(r"https?://[^\s<>()\[\]{}]+", s):
+        return ["website 必须是纯 HTTP(S) 地址，不得含空白、括注、Markdown 或 HTML"]
+    return []
+
+
+# ---------------------------------------------------------------------------
+# main checker
+# ---------------------------------------------------------------------------
+
+class Checker:
+    def __init__(self, profile: dict, baseline: dict, expected_qid: str | None = None):
+        self.profile = profile if isinstance(profile, dict) else {}
+        self.baseline = baseline
+        self.expected_qid = expected_qid
+        self.findings: list[Finding] = []
+        self.school: dict | None = None
+
+    def add(self, check: str, status: str, message: str, *, locale: str | None = None,
+            cand: str | None = None, base: str | None = None, ref: dict | None = None) -> None:
+        self.findings.append(Finding(check, status, locale, message, cand, base, ref))
+
+    def run(self) -> list[Finding]:
+        self.findings = []
+        self._structure()
+        qid = self._resolve_qid()
+        if qid is None:
+            return self.findings
+        self.school = next((s for s in self.baseline.get("schools", []) if s["qid"] == qid), None)
+        if self.school is None:
+            self.add("STRUCT.qid_in_baseline", ERROR,
+                     f"QID {qid} 不在 12 校基准内，无法逐项对照")
+            return self.findings
+        self._content()
+        return self.findings
+
+    def _resolve_qid(self) -> str | None:
+        qid = self.profile.get("qid")
+        if not isinstance(qid, str) or not re.fullmatch(r"Q[1-9][0-9]*", qid):
+            self.add("STRUCT.qid_format", ERROR, f"缺少合法 qid（实际 {qid!r}）")
+            return None
+        if self.expected_qid and qid != self.expected_qid:
+            self.add("STRUCT.qid_match", ERROR,
+                     f"qid 与请求/文件名不一致：产出 {qid}，期望 {self.expected_qid}")
+        return qid
+
+    def _structure(self) -> None:
+        p = self.profile
+        sv = p.get("schemaVersion")
+        if sv != SCHEMA_VERSION:
+            self.add("STRUCT.schemaVersion", ERROR,
+                     f"schemaVersion 必须为 {SCHEMA_VERSION}（实际 {sv!r}）")
+        else:
+            self.add("STRUCT.schemaVersion", PASS, f"schemaVersion={SCHEMA_VERSION}")
+
+        release = p.get("release")
+        if not isinstance(release, str) or not re.match(r"^[A-Za-z0-9._-]+$", release or ""):
+            self.add("STRUCT.release", ERROR, f"release 缺失或非法（实际 {release!r}）")
+        elif release != self.baseline.get("release"):
+            self.add("STRUCT.release", REVIEW,
+                     f"release={release}，与基准 release={self.baseline.get('release')} 不同；确认是否为新版本")
+        else:
+            self.add("STRUCT.release", PASS, f"release={release}")
+
+        locales = p.get("locales")
+        if not isinstance(locales, dict):
+            self.add("STRUCT.locales_shape", ERROR, "locales 必须是对象")
+            return
+        missing = [l for l in LOCALES if l not in locales]
+        if missing:
+            self.add("STRUCT.locales_complete", ERROR, f"缺少语种：{missing}（三语完整为阻塞项）")
+        else:
+            self.add("STRUCT.locales_complete", PASS, "zh/en/ja 三语齐全")
+
+        for loc in LOCALES:
+            obj = locales.get(loc)
+            if not isinstance(obj, dict):
+                self.add("STRUCT.locale_shape", ERROR, f"{loc} 不是对象", locale=loc)
+                continue
+            desc = obj.get("descriptionMd")
+            if not isinstance(desc, str) or not desc.strip():
+                self.add("STRUCT.descriptionMd_nonempty", ERROR,
+                         "descriptionMd 缺失或为空字符串", locale=loc)
+            ib = obj.get("infobox")
+            if not isinstance(ib, list) or len(ib) == 0:
+                self.add("STRUCT.infobox_present", ERROR,
+                         "infobox 缺失或为空数组（基准该校准有原始字段）", locale=loc)
+                continue
+            for i, item in enumerate(ib):
+                if not isinstance(item, dict) or not isinstance(item.get("key"), str) or not item.get("key"):
+                    self.add("STRUCT.infobox_item", ERROR, f"infobox[{i}] 缺少合法 key", locale=loc)
+                if not isinstance(item.get("valueMd"), str) or not item.get("valueMd", "").strip():
+                    self.add("STRUCT.valueMd_nonempty", ERROR,
+                             f"infobox[{i}]（{item.get('key')}）valueMd 缺失或为空", locale=loc)
+
+        # key order across locales
+        seqs: dict[str, list[str]] = {}
+        for loc in LOCALES:
+            obj = locales.get(loc)
+            if isinstance(obj, dict) and isinstance(obj.get("infobox"), list):
+                seqs[loc] = [i.get("key") for i in obj["infobox"] if isinstance(i, dict)]
+        if len(seqs) >= 2 and any(s != seqs[LOCALES[0]] for s in seqs.values()):
+            detail = "; ".join(f"{k}={v}" for k, v in seqs.items())
+            self.add("STRUCT.key_order", ERROR, f"三语 infobox key 顺序不一致：{detail}")
+        elif len(seqs) == 3:
+            self.add("STRUCT.key_order", PASS, f"三语 key 顺序一致（{len(seqs[LOCALES[0]])} 项）")
+
+    def _content(self) -> None:
+        assert self.school is not None
+        locales = self.profile.get("locales", {})
+        s = self.school
+
+        # baseline ja original gap (not a candidate error)
+        if s["lead"]["ja"]["status"] != "ok" or s["infobox"]["ja"]["status"] != "ok":
+            self.add("BASELINE.ja_original", GAP,
+                     "本地缓存无 ja 导语/Infobox 原文，ja 仅做结构与跨语一致性检查；原文对照待补证据",
+                     locale="ja", ref={"sourcePath": "qa/baseline/BASELINE_NOTES.md"})
+
+        # curated boundary / old-version reminders
+        for b in s.get("boundaries", []):
+            self.add("BASELINE.boundary", REVIEW,
+                     f"[{b['type']}/{b['key']}] {b['detail']}",
+                     cand=None, base=str(b.get("snippets", "")),
+                     ref={"sourcePath": s["qid"] + " 基准", "sourceField": b.get("source")})
+
+        for loc in LOCALES:
+            obj = locales.get(loc)
+            if not isinstance(obj, dict):
+                continue
+            desc = obj.get("descriptionMd") if isinstance(obj.get("descriptionMd"), str) else ""
+            self._markdown(loc, desc)
+            self._subject(loc, desc, s)
+            self._numbers(loc, desc, s)
+            self._required_tokens(loc, desc, s)
+
+        self._website()
+        self._value_consistency(s, locales)
+        self._cross_language(s, locales)
+
+    def _markdown(self, loc: str, desc: str) -> None:
+        v = markdown_violations(desc)
+        if v:
+            self.add("MARKDOWN.allowed_only", ERROR,
+                     f"Markdown 违规：{'、'.join(v)}；仅允许段落/换行/粗体/斜体",
+                     locale=loc, cand=desc[:160])
+        else:
+            self.add("MARKDOWN.allowed_only", PASS, "Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本", locale=loc)
+
+    def _subject(self, loc: str, desc: str, s: dict) -> None:
+        expected = [n for vals in s["expectedNames"].values() for n in vals if n]
+        forbidden = [n for n in s.get("forbiddenNames", []) if n]
+        has_expected = any(n in desc for n in expected)
+        has_forbidden = any(n in desc for n in forbidden)
+        if not expected:
+            self.add("FACT.subject", GAP, "基准无该语种可核实校名，主体检查待补证据", locale=loc)
+            return
+        if not has_expected and has_forbidden:
+            self.add("FACT.subject", ERROR,
+                     f"错误主体：未出现本校名，却出现禁用的他校/关联机构名 {[n for n in forbidden if n in desc]}",
+                     locale=loc, cand=desc[:160])
+        elif not has_expected:
+            self.add("FACT.subject", ERROR, "错误主体/身份缺失：产出未出现基准可核实的本校名",
+                     locale=loc, cand=desc[:160], base=str(s["names"]))
+        elif has_forbidden:
+            self.add("FACT.subject", REVIEW,
+                     f"出现本校名，但同时出现他校/关联机构名 {[n for n in forbidden if n in desc]}，需人工确认非主体混淆",
+                     locale=loc, cand=desc[:160])
+        else:
+            self.add("FACT.subject", PASS, "主体与基准校名一致", locale=loc)
+
+    def _numbers(self, loc: str, desc: str, s: dict) -> None:
+        allowed = set(s.get("allowedNumbers", []))
+        extra = [n for n in extract_numbers(desc) if n not in allowed]
+        if extra:
+            self.add("FACT.no_unsupported_addition", ERROR,
+                     f"无据新增：产出含原文基准未出现的数值 {extra}",
+                     locale=loc, cand=desc[:160], base="允许数值集见 baseline.json allowedNumbers")
+        else:
+            self.add("FACT.no_unsupported_addition", PASS, "产出数值均可在原文基准中回查", locale=loc)
+
+    def _required_tokens(self, loc: str, desc: str, s: dict) -> None:
+        tokens = s.get("requiredTokens", {}).get(loc, [])
+        if not tokens:
+            self.add("FACT.key_parenthesis", GAP, "该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据", locale=loc)
+            return
+        missing = [t for t in tokens if t not in desc]
+        if missing:
+            self.add("FACT.key_parenthesis", ERROR,
+                     f"关键括号/括注信息丢失：缺少锚点内容 {missing}",
+                     locale=loc, cand=desc[:160], base=str(tokens))
+        else:
+            self.add("FACT.key_parenthesis", PASS, "关键括注锚点内容齐全", locale=loc)
+
+    def _website(self) -> None:
+        locales = self.profile.get("locales", {})
+        for loc in LOCALES:
+            obj = locales.get(loc)
+            if not isinstance(obj, dict):
+                continue
+            found = False
+            for item in obj.get("infobox", []) if isinstance(obj.get("infobox"), list) else []:
+                if isinstance(item, dict) and item.get("key") == "website":
+                    found = True
+                    val = item.get("valueMd", "")
+                    v = website_violations(val)
+                    if v:
+                        self.add("WEBSITE.valid", ERROR, f"{'；'.join(v)}", locale=loc, cand=str(val))
+                    else:
+                        self.add("WEBSITE.valid", PASS, f"website={val.strip()}", locale=loc)
+            if not found:
+                base = next((f for f in self.school.get("keyFacts", []) if f["key"] == "website"), None)
+                base_val = base["values"].get(loc, {}).get("value") if base else None
+                self.add("WEBSITE.valid", REVIEW,
+                         "infobox 未提供 website 键（基准在 profile 层有官网地址）",
+                         locale=loc, base=str(base_val))
+
+    def _value_consistency(self, s: dict, locales: dict) -> None:
+        flagged = {(o["locale"], o["key"]) for o in s.get("oldVersionLost", [])}
+        for kf in s.get("keyFacts", []):
+            key = kf["key"]
+            for loc in LOCALES:
+                base_entry = kf["values"].get(loc)
+                if not base_entry:
+                    continue
+                cand_val = None
+                obj = locales.get(loc)
+                if isinstance(obj, dict):
+                    for item in obj.get("infobox", []) if isinstance(obj.get("infobox"), list) else []:
+                        if isinstance(item, dict) and item.get("key") == key:
+                            cand_val = item.get("valueMd")
+                            break
+                if cand_val is None:
+                    continue
+                ref = {
+                    "sourcePath": base_entry.get("sourcePath"),
+                    "sourceField": base_entry.get("sourceField"),
+                    "sourceSnapshot": base_entry.get("sourceSnapshot"),
+                }
+                if (loc, key) in flagged:
+                    self.add("FACT.value_consistency", REVIEW,
+                             f"{key} 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留",
+                             locale=loc, cand=str(cand_val)[:120], base=str(base_entry.get("value"))[:120], ref=ref)
+                    continue
+                csig = signature(key, str(cand_val))
+                bsig = signature(key, str(base_entry.get("value", "")))
+                if csig and bsig and csig != bsig:
+                    self.add("FACT.value_consistency", ERROR,
+                             f"{key} 与原文基准数值/单位/年份不一致：产出 {csig}，原文 {bsig}",
+                             locale=loc, cand=str(cand_val)[:120], base=str(base_entry.get("value"))[:120], ref=ref)
+                else:
+                    self.add("FACT.value_consistency", PASS, f"{key} 与原文基准一致", locale=loc)
+
+    def _cross_language(self, s: dict, locales: dict) -> None:
+        for kf in s.get("keyFacts", []):
+            key = kf["key"]
+            if key not in NUMERIC_KEYS and key not in YEARS_KEYS:
+                continue  # 文本字段（类型/所在地/校训/联盟）按语言自然不同，不参与数值漂移判定
+            vals: dict[str, str] = {}
+            for loc in LOCALES:
+                obj = locales.get(loc)
+                if not isinstance(obj, dict):
+                    continue
+                for item in obj.get("infobox", []) if isinstance(obj.get("infobox"), list) else []:
+                    if isinstance(item, dict) and item.get("key") == key and isinstance(item.get("valueMd"), str):
+                        vals[loc] = item["valueMd"]
+                        break
+            if len(vals) < 2:
+                continue
+            sigs = {loc: signature(key, val) for loc, val in vals.items()}
+            if any(not sig for sig in sigs.values()):
+                continue
+            if len(set(sigs.values())) > 1:
+                detail = "; ".join(f"{k}={v}" for k, v in sigs.items())
+                self.add("FACT.cross_language_drift", ERROR,
+                         f"跨语事实漂移（{key}）：{detail}",
+                         cand=detail)
+            else:
+                self.add("FACT.cross_language_drift", PASS, f"{key} 跨语数值一致", cand=str(sigs[LOCALES[0]]))
+
+
+# ---------------------------------------------------------------------------
+# reporting
+# ---------------------------------------------------------------------------
+
+def status_counts(findings: list[Finding]) -> dict[str, int]:
+    counts = {PASS: 0, ERROR: 0, REVIEW: 0, GAP: 0}
+    for f in findings:
+        counts[f.status] = counts.get(f.status, 0) + 1
+    return counts
+
+
+def render(findings: list[Finding], title: str) -> str:
+    c = status_counts(findings)
+    lines = [
+        "=" * 78,
+        title,
+        "=" * 78,
+        f"汇总：通过 {c[PASS]} / 错误 {c[ERROR]} / 待核 {c[REVIEW]} / 缺口 {c[GAP]}",
+        "",
+    ]
+    for f in findings:
+        lines.append(f.line())
+    lines += ["", "=" * 78, ""]
+    return "\n".join(lines)
+
+
+def load_baseline(path: str) -> dict:
+    with open(path, "r", encoding="utf-8-sig") as fh:
+        return json.load(fh)
+
+
+def check_one(profile_path: str, baseline: dict, expected_qid: str | None) -> tuple[str, list[Finding]]:
+    with open(profile_path, "r", encoding="utf-8-sig") as fh:
+        profile = json.load(fh)
+    qid = profile.get("qid") if isinstance(profile, dict) else None
+    checker = Checker(profile, baseline, expected_qid or qid)
+    findings = checker.run()
+    title = f"验收结果：{os.path.basename(profile_path)}  QID={checker._resolve_qid() or qid}"
+    return render(findings, title), findings
+
+
+# ---------------------------------------------------------------------------
+# self-test (synthetic, explicitly NOT real school facts)
+# ---------------------------------------------------------------------------
+
+def synthetic_baseline() -> dict:
+    return {
+        "release": "synthetic-test-release",
+        "schools": [{
+            "qid": "Q9999999",
+            "names": {"zh": "示例大学", "en": "Example University"},
+            "expectedNames": {"zh": ["示例大学"], "en": ["Example University"], "ja": []},
+            "forbiddenNames": ["其他大学"],
+            "sitelinks": {"jawiki": {"status": "待核/缺口"}},
+            "lead": {"ja": {"status": "待核/缺口"}},
+            "infobox": {"ja": {"status": "待核/缺口"}},
+            "keyFacts": [
+                {"key": "established", "values": {
+                    "en": {"value": "1900", "sourcePath": "synthetic", "sourceField": "synthetic.en.established"},
+                    "zh": {"value": "1900年", "sourcePath": "synthetic", "sourceField": "synthetic.zh.established"},
+                }},
+                {"key": "students", "values": {
+                    "en": {"value": "10,000", "sourcePath": "synthetic", "sourceField": "synthetic.en.students"},
+                    "zh": {"value": "10000人", "sourcePath": "synthetic", "sourceField": "synthetic.zh.students"},
+                }},
+                {"key": "website", "values": {
+                    "en": {"value": "https://example.edu", "sourcePath": "synthetic"},
+                    "zh": {"value": "https://example.edu", "sourcePath": "synthetic"},
+                }},
+            ],
+            "allowedNumbers": ["1900", "10000", "100"],
+            "requiredTokens": {"zh": ["1900", "示例大学"], "en": ["1900", "Example"], "ja": []},
+            "boundaries": [],
+            "oldVersionLost": [],
+        }],
+    }
+
+
+def synthetic_profile(good: bool) -> dict:
+    base_item = lambda key, val: {"key": key, "label": key, "valueMd": val}
+    if good:
+        return {
+            "schemaVersion": SCHEMA_VERSION, "release": "synthetic-test-release", "qid": "Q9999999",
+            "locales": {
+                loc: {
+                    "descriptionMd": (
+                        "示例大学 Example University 创建于1900年，现有10000名学生。"
+                        if loc == "zh" else "Example University 示例大学 was founded in 1900 with 10,000 students."
+                    ),
+                    "infobox": [
+                        base_item("established", "1900" if loc != "zh" else "1900年"),
+                        base_item("students", "10,000" if loc != "zh" else "10000人"),
+                        base_item("website", "https://example.edu"),
+                    ],
+                }
+                for loc in LOCALES
+            },
+        }
+    return {
+        "schemaVersion": "wrong-version", "release": "different-release", "qid": "Q9999999",
+        "locales": {
+            "zh": {
+                "descriptionMd": "其他大学创建于9999年，详见 <script>x</script> [链接](http://x) **未闭合",
+                "infobox": [
+                    base_item("students", "11111"),
+                    base_item("established", "1900年"),
+                    {"key": "website", "label": "官网", "valueMd": "javascript:alert(1)"},
+                    {"key": "motto", "label": "校训", "valueMd": "   "},
+                ],
+            },
+            "en": {
+                "descriptionMd": "Other University was founded in 8888 with <b>bold</b> and [link](http://x).",
+                "infobox": [
+                    base_item("students", "22222"),
+                    base_item("established", "1900"),
+                    base_item("website", "not a url"),
+                ],
+            },
+        },
+    }
+
+
+def self_test() -> int:
+    print("=" * 78)
+    print("自测（合成夹具，仅用于验证检查逻辑，非真实校情）")
+    print("=" * 78)
+    baseline = synthetic_baseline()
+
+    required = [
+        "STRUCT.schemaVersion", "STRUCT.locales_complete", "STRUCT.key_order",
+        "STRUCT.valueMd_nonempty", "MARKDOWN.allowed_only", "FACT.subject",
+        "FACT.no_unsupported_addition", "FACT.key_parenthesis", "WEBSITE.valid",
+        "FACT.value_consistency", "FACT.cross_language_drift",
+    ]
+    bad = Checker(synthetic_profile(False), baseline, "Q9999999").run()
+    bad_names = {f.check for f in bad}
+    print("\n[1] 错误夹具（应报 ERROR）")
+    print(render(bad, "合成错误夹具"))
+    missing = [name for name in required if name not in bad_names]
+    if missing:
+        print(f"自测失败：未触发检查 {missing}")
+        return 1
+    if not any(f.status == ERROR for f in bad):
+        print("自测失败：错误夹具未产生 ERROR")
+        return 1
+
+    mismatch = Checker(synthetic_profile(True), baseline, "Q1111111").run()
+    if not any(f.check == "STRUCT.qid_match" and f.status == ERROR for f in mismatch):
+        print("自测失败：QID 不匹配未被拦截")
+        return 1
+
+    print("[2] 合规夹具（应无 ERROR）")
+    good = Checker(synthetic_profile(True), baseline, "Q9999999").run()
+    print(render(good, "合成合规夹具"))
+    good_errors = [f for f in good if f.status == ERROR]
+    if good_errors:
+        print(f"自测失败：合规夹具误报 {[f.check for f in good_errors]}")
+        return 1
+    print("自测通过：错误夹具按预期报错，合规夹具无 ERROR。")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# CLI
+# ---------------------------------------------------------------------------
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="school-profile-v1 三语独立验收工具（离线）")
+    ap.add_argument("--profile", help="单个 school-profile-v1 JSON 产出")
+    ap.add_argument("--profiles-dir", help="目录：逐一验收其中 <QID>.json")
+    ap.add_argument("--baseline", default=DEFAULT_BASELINE, help=f"基准 JSON（默认 {DEFAULT_BASELINE}）")
+    ap.add_argument("--qid", help="强制期望 QID（与产出 qid/文件名核对）")
+    ap.add_argument("--json", action="store_true", help="以 JSON 输出 findings")
+    ap.add_argument("--out", help="将报告写入文件")
+    ap.add_argument("--self-test", action="store_true", help="运行合成夹具自测")
+    args = ap.parse_args()
+
+    if args.self_test:
+        return self_test()
+    if not args.profile and not args.profiles_dir:
+        ap.error("需提供 --profile 或 --profiles-dir（或 --self-test）")
+
+    try:
+        baseline = load_baseline(args.baseline)
+    except Exception as exc:
+        print(f"无法读取基准：{exc}", file=sys.stderr)
+        return 2
+
+    reports: list[str] = []
+    all_findings: list[Finding] = []
+    if args.profile:
+        text, findings = check_one(args.profile, baseline, args.qid)
+        reports.append(text)
+        all_findings.extend(findings)
+    if args.profiles_dir:
+        for name in sorted(os.listdir(args.profiles_dir)):
+            if not name.lower().endswith(".json"):
+                continue
+            path = os.path.join(args.profiles_dir, name)
+            if args.qid:
+                qid = args.qid
+            else:
+                m = re.search(r"Q[1-9][0-9]*", name)
+                qid = m.group(0) if m else None
+            text, findings = check_one(path, baseline, qid)
+            reports.append(text)
+            all_findings.extend(findings)
+
+    output = ""
+    if args.json:
+        output = json.dumps([asdict(f) for f in all_findings], ensure_ascii=False, indent=2) + "\n"
+    else:
+        output = "\n".join(reports)
+
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as fh:
+            fh.write(output)
+        print(f"报告已写入 {args.out}")
+    else:
+        print(output)
+    return 1 if any(f.status == ERROR for f in all_findings) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
