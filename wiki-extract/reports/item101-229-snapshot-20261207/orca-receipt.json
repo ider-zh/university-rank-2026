@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-21",
+  "trigger_event": "e1233",
+  "item_number": 101,
+  "expected_version": 38,
+  "item_version_after_write": 40,
+  "item_event_id": "e1254",
+  "status": "waiting",
+  "wait_note": "等待 Wikipedia 接入20261207投影、F1硬化或text导出修补；提交到达即复核。",
+  "wikipedia_handoff_message_id": "msg_c2482de58fdd",
+  "wikipedia_chat_id": "bot-group-member-5171457f-ee48-4d0b-a13b-b4d131e307b8",
+  "tom_commit": "ea05219",
+  "pushed": false,
+  "model_calls": 0,
+  "live_wikipedia_or_wikidata_requests": 0
+}
