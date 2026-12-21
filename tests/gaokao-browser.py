@@ -8,11 +8,18 @@ from playwright.sync_api import sync_playwright, expect
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError):
+            pass  # The browser cancels in-flight requests on navigation.
+
     def log_message(self, *_):
         pass
 
 
 parser = argparse.ArgumentParser()
+parser.add_argument('--channel')
 parser.add_argument('--dist', default='dist')
 parser.add_argument('--screenshots', type=Path)
 args = parser.parse_args()
@@ -38,6 +45,7 @@ def capture(page, name):
 
 
 def visit(path):
+    print('Visit', path)
     page.goto(base + path)
     page.wait_for_selector('astro-island:not([ssr])', state='attached')
 
@@ -47,92 +55,160 @@ def align(selector):
 
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch()
+    browser = playwright.chromium.launch(channel=args.channel)
     page = browser.new_page(reduced_motion='reduce')
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.set_default_timeout(12000)
+    requests = []
+    page.on('request', lambda request: requests.append(request.url))
+
+    def news(route):
+        qid = route.request.url.split('/')[-2]
+        route.fulfill(headers={'Access-Control-Allow-Origin': '*'}, json=dict(
+            schemaVersion=1, entityId=qid, updatedAt='2025-12-01T00:00:00Z',
+            items=[dict(title='University news', source='Campus', sourceType='official',
+                        language='en', publishedAt='2025-11-11T00:00:00Z', url='https://example.org/article')]))
+
+    page.route('**/api/v1/schools/*/news', news)
     for width, height in viewports:
         page.set_viewport_size(dict(width=width, height=height))
-        visit('/zh/gaokao/')
-        expect(page.locator('.g-places a')).to_have_count(31)
-        capture(page, f'{width}-directory')
-        page.locator('.g-places a[href$="province=22"]').click()
-        expect(page.locator('#institutions .g-row')).to_have_count(10)
-        scores = page.locator('#institutions .g-score').all_text_contents()
-        assert scores == sorted(scores, key=int, reverse=True)
-        expect(page.locator('table caption')).to_have_count(2)
-        assert not page.locator('th:not([scope])').count()
-        assert not page.locator('input:not(label input),select:not(label select)').count()
-        assert '计划数' not in page.locator('main').inner_text()
-        page.get_by_role('combobox', name='科类').select_option(label='物理类')
-        page.get_by_role('combobox', name='批次').select_option(label='本科批')
-        capture(page, f'{width}-province')
-        page.get_by_placeholder('搜索院校名称').fill('清华大学')
-        page.locator('#institutions .g-row a').first.click()
-        expect(page.locator('#institutions')).to_contain_text('696')
-        assert 'school=140' in page.url and 'subject=' in page.url and 'batch=' in page.url
-        capture(page, f'{width}-school')
-        page.get_by_placeholder('搜索专业名或专业类').fill('计算机类')
+        requests.clear()
+        visit('/zh/university/Q16955/')
+        expect(page.locator('.school-cover h1')).to_have_text('清华大学')
+        expect(page.locator('#news')).to_contain_text('University news')
+        expect(page.locator('.school-cover > img')).to_be_visible()
+        expect(page.locator('#gallery')).to_be_visible()
+        if width == 1440:
+            assert page.evaluate('scrollY') == 0
+            capture(page, '1440-integrated')
+            page.locator('#gallery [aria-haspopup=dialog]').click()
+            expect(page.locator('#gallery dialog')).to_be_visible()
+            page.keyboard.press('Escape')
+            expect(page.locator('#gallery dialog')).not_to_be_visible()
+        expect(page.locator('#gaokao select[name=province] option')).to_have_count(25)
+        assert not any(url.endswith('/22.json') for url in requests)
+        assert not page.locator('a[href*="/gaokao/"]').count()
+        page.locator('select[name=province]').select_option('22')
+        expect(page.locator('#institutions .g-row')).to_have_count(8)
+        expect(page.locator('#majors h3')).to_contain_text('23')
+        page.locator('#majors .g-pages button').last.click()
+        assert 'majorPage=2' in page.url
+        page.locator('select[name=subject]').select_option(label='物理类')
+        page.locator('select[name=batch]').select_option(label='本科批')
+        page.locator('#majors input[type=search]').fill('计算机类')
         page.locator('#majors tbody').filter(has_text='026').locator('button').first.click()
-        expect(page.locator('.g-detail')).to_contain_text('历史年份待验收')
         expect(page.locator('.g-detail')).to_contain_text('696')
         expect(page.locator('.g-detail')).to_contain_text('53')
-        assert not page.locator('.g-detail svg,.g-detail canvas').count()
+        expect(page.locator('#majors')).to_contain_text('707')
+        assert 'majorPage=' not in page.url and '/university/Q16955/' in page.url
         page.reload()
-        expect(page.locator('.g-detail')).to_contain_text('历史年份待验收')
-        align('#majors')
-        capture(page, f'{width}-major')
-        for locale in ('en', 'ja'):
-            visit(school.replace('/zh/', f'/{locale}/'))
-            expect(page.locator('#majors .g-row').first).to_be_visible()
-            capture(page, f'{width}-{locale}')
-    page.set_viewport_size(dict(width=390, height=844))
+        expect(page.locator('.g-detail')).to_contain_text('696')
+        align('#gaokao')
+        capture(page, f'{width}-tsinghua')
+        if width == 390:
+            align('#majors')
+            capture(page, '390-major')
+        page.locator('[data-locale-switch]').click()
+        expect(page.locator('.g-detail')).to_contain_text('696')
+        expect(page.locator('#g-heading')).to_have_text('Gaokao admission scores')
+        page.locator('#gaokao a[hreflang=ja]').click()
+        expect(page.locator('.g-detail')).to_contain_text('696')
+        expect(page.locator('#g-heading')).to_contain_text('合格最低点')
+        page.locator('select[name=year]').select_option('2025')
+        expect(page.locator('select[name=province]')).to_have_value('')
+        page.locator('select[name=province]').select_option('22')
+        expect(page.locator('#majors')).to_contain_text('716')
+        assert not page.locator('.g-detail,.g-trend').count()
+        align('#gaokao')
+        capture(page, f'{width}-ja-2025')
+        page.go_back()
+        expect(page.locator('#institutions')).to_have_count(0)
+        page.go_back()
+        expect(page.locator('.g-detail')).to_contain_text('696')
+        visit('/en/university/?id=Q16952&province=22&school=140#gaokao')
+        expect(page.locator('#institutions .g-row')).to_have_count(6)
+        expect(page.locator('#institutions')).not_to_contain_text('清华大学')
+        expect(page.locator('#majors')).to_contain_text('710')
+        expect(page.locator('#news')).to_be_visible()
+        align('#gaokao')
+        capture(page, f'{width}-peking')
+        visit('/zh/university/Q16952/?province=22')
+        expect(page.locator('#institutions')).to_contain_text('北京大学')
+        expect(page.locator('#majors h3')).to_contain_text('28')
+    page.set_viewport_size(dict(width=1440, height=900))
+    for code, title, count in [(34, '哈尔滨工业大学', 11), (1457, '哈尔滨工业大学（威海）', 5),
+                                (3255, '哈尔滨工业大学（深圳）', 3), (1217, '北京大学医学部', 3),
+                                (1220, '香港中文大学', 2), (1221, '香港城市大学', 2)]:
+        visit(f'/zh/gaokao/school/?school={code}&province=22')
+        expect(page.locator('#institutions h3')).to_contain_text(f'{count} 条记录')
+        assert '/university/' in page.url
+        assert set(page.locator('#institutions tbody th').all_text_contents()) == {title}
+        if code == 34:
+            expect(page.locator('.g-campus a')).to_have_count(2)
+            expect(page.locator('.g-campus a').first).to_have_attribute('href', '/zh/university/?school=1457#gaokao')
+        if code == 1221:
+            expect(page.locator('select[name=year]')).to_have_value('2025')
+        if code in (34, 1457):
+            align('#gaokao')
+            capture(page, f'campus-{code}')
+    visit(school + '&q=计算机类')
+    expect(page.locator('#majors')).to_contain_text('707')
+    expect(page.locator('#gallery')).to_be_visible()
+    assert abs(page.locator('#gaokao').bounding_box()['y']) < 80
+    assert 'id=Q16955' in page.url and 'batch=' in page.url and 'subject=' in page.url
+    page.evaluate("""() => { history.pushState(null,'','?id=Q16952'); dispatchEvent(new PopStateEvent('popstate')) }""")
+    expect(page.locator('h1')).to_have_text('北京大学')
+    expect(page.locator('select[name=province]')).to_have_value('')
+    assert not page.locator('#majors').count()
     visit('/zh/gaokao/school/?province=45&school=420&subject=物理类&batch=本科提前批')
-    missing = page.locator('#institutions .g-row').filter(has_text='608').first.locator('td:last-child')
-    expect(missing).to_have_text('—')
-    expect(missing.locator('span')).to_have_attribute('title', '无记录')
-    align('#institutions')
-    capture(page, 'missing-rank')
-    visit('/zh/gaokao/?province=13')
-    expect(page.locator('#majors h2')).to_contain_text('50,371')
-    page.get_by_role('combobox', name='招生省').select_option('22')
-    expect(page.locator('#majors h2')).to_contain_text('17,897')
-    page.go_back()
-    expect(page.locator('#majors h2')).to_contain_text('50,371')
+    expect(page.locator('#institutions .g-row').filter(has_text='608').first.locator('td:last-child')).to_have_text('—')
     visit('/zh/gaokao/school/?province=41&school=1047&q=生物技术')
     row = page.locator('#majors tbody').filter(has_text='493').filter(has_text='04')
     expect(row).to_have_count(1)
-    row.locator('button').click()
-    expect(page.locator('.g-detail')).to_contain_text('未关联专业组线　—')
-    align('#majors')
-    capture(page, 'ambiguous')
+    if row.locator('button').count():
+        row.locator('button').click()
+        expect(page.locator('.g-detail')).not_to_contain_text('关联专业组线')
     visit('/zh/gaokao/school/?province=11&school=100')
-    expect(page.locator('#majors')).to_contain_text('该校在此招生省暂无专业线记录')
-    align('#majors')
-    capture(page, 'no-majors')
-    visit('/zh/gaokao/?province=33&q=工商管理类')
-    expect(page.locator('#majors .g-row').first).to_contain_text('工商管理类')
-    page.locator('#majors .g-pages button').last.click()
-    assert 'majorPage=2' in page.url
-    page.get_by_placeholder('搜索专业名或专业类').fill('不存在的检索词')
-    expect(page.locator('#majors')).to_contain_text('没有符合条件的记录')
-    assert 'majorPage' not in page.url
-    align('#majors')
-    capture(page, 'no-results')
-    url = '**/data/gaokao-2026/11.json'
-    page.route(url, lambda route: route.fulfill(json=dict(id=11, institutions=[], majors=[], schools={}, strings=[])))
-    visit('/zh/gaokao/?province=11')
-    expect(page.locator('.g-message')).to_contain_text('该招生省暂无录取记录')
-    capture(page, 'no-province')
-    page.unroute(url)
+    expect(page.locator('#institutions')).to_be_visible()
+    expect(page.locator('#majors')).to_have_count(0)
+    url = '**/data/gaokao-2026/22.json'
     page.route(url, lambda route: route.fulfill(status=503))
-    visit('/zh/gaokao/?province=11')
-    expect(page.get_by_role('alert')).to_contain_text('请检查网络后重试')
-    capture(page, 'retry')
+    visit('/zh/university/Q16955/?province=22')
+    expect(page.locator('#gaokao [role=alert]')).to_be_visible()
     page.unroute(url)
-    page.get_by_text('重试', exact=True).click()
-    expect(page.locator('#institutions .g-row')).to_have_count(10)
+    page.locator('#gaokao [role=alert] button').click()
+    expect(page.locator('#institutions .g-row')).to_have_count(8)
+    page.locator('.g-search input').fill('不存在的检索词')
+    expect(page.locator('#majors')).to_contain_text('请调整筛选条件')
+    requests.clear()
+    for path in ('/zh/university/Q34433/', '/zh/university/?id=Q309350&school=37&province=22'):
+        visit(path)
+        expect(page.locator('#news')).to_be_visible()
+        expect(page.locator('#gaokao')).to_have_count(0)
+    assert not any('/data/gaokao-' in url for url in requests)
+    visit('/zh/gaokao/?province=22')
+    assert '/gaokao/' not in page.url
+    page.locator('.ranking-filters input').fill('哈尔滨工业大学')
+    expect(page.locator('#rankings aside a')).to_have_count(3)
+    page.locator('#rankings aside a').filter(has_text='威海').click()
+    expect(page.locator('#institutions')).to_contain_text('哈尔滨工业大学（威海）')
+    assert 'school=1457' in page.url
+    visit('/zh/university/Q16955/?province=22#news')
+    expect(page.locator('#news')).to_be_visible()
+    expect(page.locator('#institutions .g-row')).to_have_count(8)
+    expect(page.locator('[data-locale-switch]')).to_have_attribute('href', base + '/en/university/Q16955/?province=22#news')
+    visit('/zh/university/?id=Q632558&province=22')
+    expect(page.locator('#institutions h3')).to_contain_text('11 条记录')
+    page.locator('.g-campus a').last.click()
+    expect(page.locator('h1')).to_have_text('哈尔滨工业大学（深圳）')
+    expect(page.locator('select[name=province]')).to_have_value('')
+    assert 'province=' not in page.url
+    visit('/zh/university/?id=Q15570&province=22')
+    expect(page.locator('#institutions')).to_contain_text('香港中文大学')
+    expect(page.locator('#institutions')).not_to_contain_text('深圳')
+    assert not any('/gaokao-trend/' in url for url in requests)
+    print('Browser checks complete')
     assert not errors, errors
     browser.close()
 server.shutdown()

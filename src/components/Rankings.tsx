@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Slider } from "./ui/Slider";
 import { Checkbox } from "./ui/Checkbox";
+import { admissionSchools, profilePath } from "../lib/gaokao-schools";
 import SchoolLogo from "./SchoolLogo";
 import {
   DEFAULT_WEIGHTS,
@@ -68,6 +69,20 @@ export default function Rankings({
   const [attempt, setAttempt] = useState(0);
   const [search, setSearch] = useState("");
   const query = useDeferredValue(search);
+  const [admissions, setAdmissions] = useState<Record<string,string>>();
+  useEffect(() => {
+    const initialName = new URLSearchParams(location.search).get("university");
+    if (initialName) setSearch(initialName);
+  }, []);
+  useEffect(() => {
+    if (query.trim() && !admissions) admissionSchools().then(setAdmissions).catch(() => {});
+  }, [query, admissions]);
+  const matches = useMemo(() => {
+    const text = query.trim().replaceAll("(", "（").replaceAll(")", "）");
+    return !text || !admissions ? [] : Object.entries(admissions).filter(([code, name]) =>
+      name.includes(text) || code === text
+    ).sort((a, b) => a[1].length - b[1].length).slice(0, 12);
+  }, [query, admissions]);
   const [country, setCountry] = useState("");
   const [continent, setContinent] = useState("");
   const [weights, setWeights] = useState({ ...DEFAULT_WEIGHTS });
@@ -408,7 +423,7 @@ export default function Rankings({
               firstPage();
             }}
             className={`${control} w-full pl-9`}
-            placeholder={zh ? "中文 / English / QID" : "Name / QID"}
+            placeholder={zh ? "校名或校区 / English" : "University or campus"}
           />
         </label>
         <label>
@@ -475,6 +490,15 @@ export default function Rankings({
           </select>
         </label>
       </div>
+      {!!matches.length && <aside className="mb-5 border-l-2 border-accent bg-white px-4 py-3 text-sm">
+        <h3 className="mb-2 font-semibold">{zh ? "高考招生院校与校区" : "Gaokao universities and campuses"}</h3>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {matches.map(([code, title]) => <li key={code}>
+            <a lang="zh" className="text-accent hover:underline"
+              href={profilePath(locale, code, new URLSearchParams(location.search))}>{title} ↗</a>
+          </li>)}
+        </ul>
+      </aside>}
       <details
         className="weight-panel mb-5 border-y border-line p-5"
       >

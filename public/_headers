@@ -4,6 +4,9 @@
 /en/university/*
   Content-Security-Policy: img-src 'self' data: https://cdn.knogen.com:10444
 
+/ja/university/*
+  Content-Security-Policy: img-src 'self' data: https://cdn.knogen.com:10444
+
 /system/status*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store

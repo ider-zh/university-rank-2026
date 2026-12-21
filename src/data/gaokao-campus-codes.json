@@ -1,6 +1,7 @@
 [
   {
     "school_id": 34,
+    "campus_id": 1457,
     "note": {
       "zh": "哈尔滨工业大学（威海）另有招生代码，录取分数线单独查询。",
       "en": "Harbin Institute of Technology, Weihai has a different admission code; its scores are published separately.",
@@ -11,6 +12,7 @@
   },
   {
     "school_id": 34,
+    "campus_id": 3255,
     "note": {
       "zh": "哈尔滨工业大学（深圳）另有招生代码，录取分数线单独查询。",
       "en": "Harbin Institute of Technology, Shenzhen has a different admission code; its scores are published separately.",
@@ -21,6 +23,7 @@
   },
   {
     "school_id": 126,
+    "campus_id": 1219,
     "note": {
       "zh": "山东大学（威海）单独招生，填报志愿时与校本部分别填报、分别录取，录取分数线单独查询。",
       "en": "Shandong University, Weihai recruits separately: applicants apply and are admitted separately from the main campus.",
@@ -31,6 +34,7 @@
   },
   {
     "school_id": 52,
+    "campus_id": 3825,
     "note": {
       "zh": "北京师范大学（珠海校区）与北京校区分别填报、分别录取，录取分数线单独查询。",
       "en": "Beijing Normal University, Zhuhai is applied for and admitted separately from the Beijing campus.",
@@ -41,6 +45,7 @@
   },
   {
     "school_id": 46,
+    "campus_id": 3150,
     "note": {
       "zh": "中国人民大学苏州校区按单独学校代码招生，录取分数线单独查询。",
       "en": "Renmin University of China, Suzhou is admitted under its own school code; its scores are published separately.",

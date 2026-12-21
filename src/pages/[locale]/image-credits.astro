@@ -2,7 +2,7 @@
 declare const __CAMPUS_QA__: boolean;
 import { validManifest, captionFor, cleanTitle } from '../../lib/campus.mjs';
 import Layout from '../../layouts/Layout.astro';
-import { catalogMedia, catalogUniversities, catalogRelease } from '../../lib/catalog';
+import { catalogMedia, catalogUniversities, catalogRelease, catalogProfileFor } from '../../lib/catalog';
 import type { Locale } from '../../lib/catalog-types';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -50,6 +50,11 @@ for (const directory of directories) {
   }
 }
 const campusGroups = [...campusBySchool.values()];
+// Keep required text attribution alongside the existing image licenses.
+const articleCredits = catalogUniversities.map(university => {
+  const { profiles } = catalogProfileFor(university.id);
+  return { name: university.names[locale], zh: profiles.zh.wikiUrl, en: profiles.en.wikiUrl };
+});
 const campusPhotoCount = campusGroups.reduce((sum, group) => sum + group.photos.length, 0);
 ---
 <Layout title={zh ? '图片来源与授权' : 'Image credits & licenses'} locale={locale} alternate={`/${zh ? 'en' : 'zh'}/image-credits/`}>
@@ -116,4 +121,16 @@ const campusPhotoCount = campusGroups.reduce((sum, group) => sum + group.photos.
       ))}
     </section>
   )}
+  <section class="mt-10 border-t border-line py-6 text-sm leading-7">
+    <h2 class="font-semibold">{zh ? '学校介绍与资料' : 'University descriptions and facts'}</h2>
+    <p>{zh ? '维基百科贡献者 · 节选与改编' : 'Wikipedia contributors · Excerpts and adaptations'} ·
+      <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </p>
+    <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {articleCredits.map(({name, zh, en}) => (zh || en) && <li>{name}
+        {zh && <a class="ml-2 underline" href={zh}>中文</a>}
+        {en && <a class="ml-2 underline" href={en}>English</a>}
+      </li>)}
+    </ul>
+  </section>
 </Layout>

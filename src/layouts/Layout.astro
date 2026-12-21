@@ -18,27 +18,23 @@ const home = ja ? 'zh' : locale;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:p-3">{zh ? '跳到内容' : 'Skip to content'}</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:p-3">{zh ? '跳到内容' : ja ? '本文へ' : 'Skip to content'}</a>
     <header class="masthead">
-      <nav aria-label={zh ? '主导航' : 'Main navigation'} class="page-shell masthead-inner">
-        <a href={`/${locale}/`} class="wordmark" aria-label={zh ? 'UniRank 首页' : 'UniRank home'}>
+      <nav aria-label={zh ? '主导航' : ja ? 'ナビゲーション' : 'Main navigation'} class="page-shell masthead-inner">
+        <a href={`/${home}/`} class="wordmark" aria-label={zh ? 'UniRank 首页' : ja ? 'UniRank ホーム' : 'UniRank home'}>
           <img src="/unirank.svg" width="224" height="60" alt="UniRank" />
         </a>
         <div class="masthead-links">
-          <span class="edition">2026 · {zh ? '大学排名' : 'RANKINGS'}</span>
-          <a href={`/${locale}/#rankings`} class="text-sm hover:underline">{zh ? '浏览榜单' : 'Rankings'}</a>
-          {Astro.url.pathname.includes('/gaokao/') ?
-            <a data-locale-switch href={`/${ja ? 'en' : 'ja'}/gaokao/`} class="text-sm hover:underline">{ja ? 'English' : '日本語'}</a> :
-            <a href={`/${locale}/gaokao/`} class="text-sm hover:underline">{zh ? '高考分数线' : 'Gaokao'}</a>}
+          <span class="edition">2026 · {zh ? '大学排名' : ja ? '大学ランキング' : 'RANKINGS'}</span>
+          <a href={`/${home}/#rankings`} class="text-sm hover:underline">{zh ? '浏览榜单' : ja ? 'ランキング' : 'Rankings'}</a>
           <a data-locale-switch href={alternate} lang={zh ? 'en' : 'zh'} class="text-sm underline-offset-4 hover:underline">{zh ? 'English ↗' : '中文 ↗'}</a>
         </div>
       </nav>
     </header>
     <main id="main" class="page-shell"><slot /></main>
     <footer class="page-shell site-footer mt-20 flex flex-wrap justify-between gap-4 py-8 text-xs leading-6 text-muted">
-      <p>UniRank · {zh ? '探索大学，发现更多可能。' : 'Discover universities. Explore possibilities.'}</p>
-      <a href={`/${locale}/image-credits/`} class="underline underline-offset-4">{zh ? '图片来源与授权' : 'Image credits & licenses'}</a>
-      <p>{zh ? '开发预览 · 数据与排名口径持续核验' : 'Development preview · Data and ranking methodology under review'}</p>
+      <p>UniRank · {zh ? '探索大学，发现更多可能。' : ja ? '大学を探し、可能性を広げよう。' : 'Discover universities. Explore possibilities.'}</p>
+      <a href={`/${home}/image-credits/`} class="underline underline-offset-4">{zh ? '图片来源与授权' : ja ? '画像のクレジットとライセンス' : 'Image credits & licenses'}</a>
     </footer>
   </body>
 </html>

@@ -1,24 +1,25 @@
 ---
-import { readFileSync } from 'node:fs';
-import Layout from '../../../layouts/Layout.astro';
-import Gaokao from '../../../components/Gaokao';
-import { languages, labels, type Language } from '../../../lib/gaokao-copy';
-import '../../../styles/gaokao.css';
+import { languages } from '../../../lib/gaokao-copy';
 
 export function getStaticPaths() {
   return languages.flatMap(locale => [undefined, 'school'].map(view => ({ params: { locale, view } })));
 }
-const locale = Astro.params.locale as Language;
-const schoolView = Astro.params.view === 'school';
-const catalog = {
-  '2026': JSON.parse(readFileSync('public/data/gaokao-2026/index.json', 'utf8')).provinces,
-  '2025': JSON.parse(readFileSync('public/data/gaokao-2025/index.json', 'utf8')).provinces,
-};
+const locale = Astro.params.locale;
 ---
-<Layout title={labels(locale).title} locale={locale} alternate={`/${locale === 'zh' ? 'en' : 'zh'}/gaokao/`}>
-  <script is:inline>
-    if (new URLSearchParams(location.search).has('province')) document.documentElement.dataset.province = 'true';
-  </script>
-  <Gaokao client:load locale={locale} catalog={catalog} schoolView={schoolView} />
-  <noscript>{locale === 'zh' ? '请启用 JavaScript 查看各省录取记录。' : locale === 'ja' ? 'JavaScript を有効にしてください。' : 'Enable JavaScript to view provincial records.'}</noscript>
-</Layout>
+<!doctype html>
+<html lang={locale}>
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>UniRank</title></head>
+  <body>
+    <script>
+      import { profilePath } from '../../../lib/gaokao-schools';
+      import type { Language } from '../../../lib/gaokao-copy';
+      const locale = document.documentElement.lang as Language;
+      const query = new URLSearchParams(location.search);
+      const school = query.get('school') || '';
+      location.replace(/^[1-9]\d*$/.test(school)
+        ? profilePath(locale, school, query)
+        : '/' + (locale === 'ja' ? 'zh' : locale) + '/' + location.search + '#rankings');
+    </script>
+    <noscript><a href={`/${locale === 'ja' ? 'zh' : locale}/#rankings`}>UniRank</a></noscript>
+  </body>
+</html>

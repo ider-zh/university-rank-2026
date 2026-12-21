@@ -5,7 +5,9 @@ import SchoolOverview,{overviewTeaser,type Overview} from './SchoolOverview';
 import SchoolNews from './SchoolNews';
 import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
-import GaokaoLink from './GaokaoLink';
+import Gaokao from './Gaokao';
+import { schoolFor, schoolByCode, admissionSchools, profilePath } from '../lib/gaokao-schools';
+import { labels, type Language } from '../lib/gaokao-copy';
 import {
   METRICS,
   metricLabels,
@@ -15,19 +17,69 @@ import {
 } from "../lib/catalog-types";
 
 const EMPTY_INTRODUCTION_IDS: string[] = [];
-export default function UniversityDetail({
-  locale,
-  baseUrl,
-  release,
-  mediaUrl,
-  introductionIds = EMPTY_INTRODUCTION_IDS,
-}: {
-  locale: Locale;
+type Props = {
+  locale: Language;
   baseUrl: string;
   release: string;
   mediaUrl: string;
   introductionIds?: string[];
-}) {
+};
+
+export default function UniversityDetail(props: Props) {
+  const [route, setRoute] = useState<{id:string; code:string}>();
+  useEffect(() => {
+    const read = () => {
+      const query = new URLSearchParams(location.search);
+      const id = query.get('id') || '';
+      const code = id ? '' : query.get('school') || '';
+      if (schoolByCode(code)) {
+        location.replace(profilePath(props.locale, code, query));
+        return;
+      }
+      const alternate = document.querySelector<HTMLAnchorElement>('[data-locale-switch]');
+      if (alternate) alternate.search = location.search;
+      setRoute({ id, code });
+    };
+    read();
+    window.addEventListener('popstate', read);
+    return () => window.removeEventListener('popstate', read);
+  }, [props.locale]);
+  if (!route) return null;
+  if (route.code) return <AdmissionProfile key={route.code} code={route.code} locale={props.locale} />;
+  return <CatalogProfile key={route.id} {...props} id={route.id} />;
+}
+
+function AdmissionProfile({ code, locale }: { code:string; locale:Language }) {
+  const t = labels(locale);
+  const [title,setTitle] = useState('');
+  const [failed,setFailed] = useState(false);
+  const [attempt,retry] = useState(0);
+  useEffect(() => {
+    let active = true;
+    admissionSchools().then(schools => {
+      if (!active) return;
+      if (!/^[1-9]\d*$/.test(code) || !schools[code]) {
+        location.replace('/' + (locale === 'ja' ? 'zh' : locale) + '/#rankings');
+        return;
+      }
+      document.title = schools[code] + ' · UniRank';
+      setTitle(schools[code]);
+    }).catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [code, locale, attempt]);
+  if (failed) return <button className="block py-10 underline" onClick={() => { setFailed(false); retry(i => i+1); }}>{t.retry}</button>;
+  if (!title) return <p role="status" className="py-10">{t.loading}</p>;
+  return <>
+    <header className="my-8 border-b-4 border-accent bg-ink p-8 text-white">
+      <p className="mb-4 text-sm">{t.profile}</p>
+      <h1 className="display text-4xl" lang="zh">{title}</h1>
+    </header>
+    <Gaokao school={{school_id:Number(code),title}} locale={locale} />
+  </>;
+}
+
+function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, introductionIds = EMPTY_INTRODUCTION_IDS }: Props & {id:string}) {
+  const locale: Locale = language === 'ja' ? 'zh' : language;
   const zh = locale === "zh";
   const [data, setData] = useState<CatalogDetail | null>(null);
   const [error, setError] = useState("");
@@ -36,12 +88,6 @@ export default function UniversityDetail({
   const [introduction, setIntroduction] = useState<Introduction | null>(null);
   const [overview,setOverview]=useState<Overview|null>(null);
   useEffect(() => {
-    const id = new URLSearchParams(location.search).get("id") || "";
-    const alternate = document.querySelector<HTMLAnchorElement>(
-      "[data-locale-switch]",
-    );
-    if (alternate && /^Q[1-9]\d*$/.test(id))
-      alternate.href = `/${zh ? "en" : "zh"}/university/?id=${id}`;
     if (!/^Q[1-9]\d*$/.test(id)) {
       setError(
         zh
@@ -102,7 +148,7 @@ export default function UniversityDetail({
           );
       });
     return () => controller.abort();
-  }, [locale, baseUrl, mediaUrl, release, attempt, zh, introductionIds]);
+  }, [id, locale, baseUrl, mediaUrl, release, attempt, zh, introductionIds]);
   if (error)
     return (
       <section className="py-16">
@@ -128,16 +174,17 @@ export default function UniversityDetail({
   const country = u.countryCode
     ? new Intl.DisplayNames([locale], { type: "region" }).of(u.countryCode)
     : "";
+  const school = schoolFor(u.id);
   const teaser=overviewTeaser(overview,locale);
   return (
     <>
-      <SchoolHeader name={p.name} englishName={u.names.en} id={u.id} country={country || ""}
+      <SchoolHeader name={p.name} englishName={u.names.en} country={country || ""}
         locale={locale} description={teaser.text||p.description} descriptionLanguage={teaser.text?teaser.language:p.descriptionLanguage}
-        website={p.website} wikiUrl={p.wikiUrl} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined} />
-      <GaokaoLink qid={u.id} locale={locale} />
-      <SchoolOverview value={overview} locale={locale} sourceUrl={overview?.paragraphs[locale]?.length?p.wikiUrl:data.profiles.en.wikiUrl} />
+        website={p.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined} />
+      {school && <Gaokao school={school} locale={language} />}
+      <SchoolOverview value={overview} locale={locale} />
       {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={locale} />}
-      <Infobox profile={p} locale={locale} snapshot={data.sourceSnapshot} />
+      <Infobox profile={p} locale={locale} />
       <SchoolGallery id={u.id} locale={locale} release={release} />
       <SchoolNews id={u.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} />
       <section className="border-t border-line py-9">
@@ -163,11 +210,6 @@ export default function UniversityDetail({
             </div>
           ))}
         </div>
-        <p className="mt-5 text-xs leading-6 text-muted">
-          {zh
-            ? `本站名次在精选大学集合内计算；原始数据名次 ${u.sourceRank} 保留用于溯源。`
-            : `Site rank is calculated within the selected universities. Original source rank ${u.sourceRank} is retained for provenance.`}
-        </p>
       </section>
     </>
   );

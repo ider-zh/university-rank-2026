@@ -130,7 +130,7 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
     if (!items.length) return;
     if (location.hash === '#news') section.current?.scrollIntoView({ behavior: 'instant' });
     const link = document.querySelector<HTMLAnchorElement>('[data-locale-switch]');
-    const sync = () => { if (link) link.hash = location.hash === '#news' ? 'news' : ''; };
+    const sync = () => { if (link) link.hash = location.hash; };
     sync();
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);

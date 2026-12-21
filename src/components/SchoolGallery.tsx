@@ -107,7 +107,11 @@ export default function SchoolGallery({ id, locale, release }: {
     const node = thumbRefs.current[index];
     if (!node) return;
     const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    node.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    // Scrolling ancestors here steals the initial page position and deep links.
+    const strip = node.parentElement;
+    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+    const offset = node.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    strip.scrollBy({ left: offset + (node.offsetWidth - strip.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
   }, [index, photos.length]);
 
   if (!photos.length) return null;

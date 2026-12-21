@@ -9,7 +9,8 @@ import SchoolOverview, { overviewTeaser } from '../../../components/SchoolOvervi
 import SchoolNews from '../../../components/SchoolNews';
 import SchoolGallery from '../../../components/SchoolGallery';
 import UsSupplement from '../../../components/UsSupplement';
-import GaokaoLink from '../../../components/GaokaoLink';
+import Gaokao from '../../../components/Gaokao';
+import { schoolFor } from '../../../lib/gaokao-schools';
 import { overviewFor } from '../../../lib/supplements';
 export function getStaticPaths() {
   // The default site links the six featured schools statically and the rest via SPA.
@@ -20,6 +21,7 @@ export function getStaticPaths() {
 const locale = Astro.params.locale as Locale;
 const zh = locale === 'zh';
 const { university } = Astro.props;
+const school = schoolFor(university.id);
 const catalogDetail = catalogProfileFor(university.id);
 const featured = universities.some(school => school.id === university.id);
 const profile = featured ? profileFor(university.id, locale) : catalogDetail.profiles[locale];
@@ -30,14 +32,14 @@ const teaser=overviewTeaser(overview,locale);
 ---
 <Layout title={profile.name} locale={locale} alternate={`/${zh ? 'en' : 'zh'}/university/${university.id}/`}>
   <a href={`/${locale}/#rankings`} class="mt-10 inline-block text-sm text-muted underline-offset-4 hover:underline">← {zh ? '大学排名' : 'University rankings'}</a>
-  <SchoolHeader name={profile.name} englishName={university.names.en} id={university.id}
+  <SchoolHeader name={profile.name} englishName={university.names.en}
     country={countryName(university.countryCode, locale) || ''} locale={locale}
     description={teaser.text||profile.description} descriptionLanguage={teaser.text?teaser.language:profile.descriptionLanguage}
-    website={profile.website} wikiUrl={profile.wikiUrl} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined} client:load />
-  <GaokaoLink qid={university.id} locale={locale} />
-  <SchoolOverview value={overview} locale={locale} sourceUrl={overview?.paragraphs[locale]?.length?profile.wikiUrl:catalogDetail.profiles.en.wikiUrl} />
+    website={profile.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined} client:load />
+  {school && <Gaokao school={school} locale={locale} client:load />}
+  <SchoolOverview value={overview} locale={locale} />
   {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={locale} client:visible />}
-  <Infobox profile={catalogDetail.profiles[locale]} locale={locale} snapshot={catalogDetail.sourceSnapshot} />
+  <Infobox profile={catalogDetail.profiles[locale]} locale={locale} />
   <SchoolGallery id={university.id} locale={locale} release={catalogRelease} client:load />
   <SchoolNews id={university.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} client:load />
   <section class="border-t border-line py-9">
@@ -54,12 +56,10 @@ const teaser=overviewTeaser(overview,locale);
         </div>
       ))}
     </div>
-    <p class="mt-5 text-xs leading-6 text-muted">{zh ? `显示分数为原始指标 × 100；本站名次在精选大学集合内计算，原始数据名次 ${catalogDetail.university.sourceRank} 保留用于溯源。` : `Displayed scores equal source metrics × 100. Site rank applies to the selected universities; original source rank ${catalogDetail.university.sourceRank} is retained for provenance.`}</p>
   </section>
   {featured && <section class="border-t border-line py-9">
     <details data-alumni data-url={`${dataUrl}/universities/${university.id}/alumni.json`} data-locale={locale} data-release={dataUrl.split('/').pop()}>
       <summary class="flex items-center justify-between gap-4 py-2 text-lg font-semibold"><span>{zh ? '校友与人物' : 'Alumni & people'}</span><span class="text-sm font-normal text-muted">{zh ? '展开查看 ↓' : 'Explore ↓'}</span></summary>
-      <p class="mt-3 max-w-2xl text-sm leading-7 text-muted">{zh ? '通过人物样本，探索与这所大学相关的教育经历。样本固定抽取自已有教育关联记录，涵盖学位学习、进修等经历；具体关联关系待逐项核验。' : 'Explore a sample of people with education links to this university. The fixed sample draws from existing records spanning degree study, further study, and other educational experiences; individual links await verification.'}</p>
       <div data-status role="status" aria-live="polite" class="py-6 text-sm text-muted"></div>
       <button data-retry type="button" hidden class="mb-6 rounded border border-line px-4 py-2 text-sm">{zh ? '重新加载' : 'Try again'}</button>
       <div data-people class="alumni-grid mt-4"></div>
