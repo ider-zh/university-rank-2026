@@ -4,32 +4,20 @@ Searches Commons for campus photographs of a target university and returns
 structured candidate records. Relevance and exclusion rules are explicit and
 recorded per candidate; nothing here is a publish decision by itself.
 
-Network: requests honors HTTP(S)_PROXY from the environment. Retries respect
-Retry-After; downloads are bounded by config.HTTP_MAX_BYTES.
+Requests are routed through fetch.Capture by sources.batches.
 """
+
 from __future__ import annotations
 
 import re
-import time
 from dataclasses import dataclass, field
+from html import unescape
 from typing import Any
 
-import requests
-
-from . import config
-
-API = "https://commons.wikimedia.org/w/api.php"
 MIN_WIDTH = 800
 MIN_HEIGHT = 400
 
-# Target-affiliation anchors (Columbia University, Morningside Heights).
-AFFILIATION_TERMS = [
-    "columbia university", "morningside heights", "manhattanville", "butler library",
-    "low memorial", "earl hall", "kent hall", "hamilton hall", "st. paul's chapel",
-    "john jay hall", "furnald hall", "south field", "alma mater",
-]
-
-UNSUPPORTED_EXT = re.compile(r"\.(tif|tiff|gif|svg|xcf|pdf)$", re.I)
+UNSUPPORTED_EXT = re.compile(r"\.(tif|tiff|gif|svg|xcf|pdf)$", re.IGNORECASE)
 
 PLAIN_RE = re.compile(r"<[^>]*>")
 
@@ -38,7 +26,7 @@ def _plain(value: Any) -> str:
     if value is None:
         return ""
     text = str(value)
-    text = PLAIN_RE.sub(" ", text)
+    text = unescape(PLAIN_RE.sub(" ", text))
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -64,19 +52,6 @@ class Candidate:
     decision_reason: str | None = None
 
 
-def _session() -> requests.Session:
-    session = requests.Session()
-    session.headers.update({"User-Agent": config.HTTP_UA, "Accept": "application/json"})
-    return session
-
-
-# Per-QID Commons category hints (campus categories). Extensible as the
-# catalog grows; unknown qids fall back to full-text search only.
-CATEGORY_HINTS: dict[str, str] = {
-    "Q49088": "Category:Columbia University Morningside Heights campus",
-}
-
-
 def _page_to_candidate(qid: str, page: dict[str, Any]) -> Candidate | None:
     info = (page.get("imageinfo") or [None])[0]
     if not info:
@@ -85,10 +60,16 @@ def _page_to_candidate(qid: str, page: dict[str, Any]) -> Candidate | None:
     artist = _plain(meta.get("Artist", {}).get("value")) or None
     license_name = _plain(meta.get("LicenseShortName", {}).get("value")) or None
     license_url = _plain(meta.get("LicenseUrl", {}).get("value")) or None
-    upload_time = _plain(meta.get("DateTime", {}).get("value")) or None
+    upload_time = info.get("timestamp")
     description = _plain(meta.get("ImageDescription", {}).get("value"))
     categories = _plain(meta.get("Categories", {}).get("value"))
     title = page.get("title", "")
+    # enwiki generator=images has no local pageid for shared Commons files.
+    short = re.fullmatch(
+        r"https://commons\.wikimedia\.org/wiki/Special:Redirect/page/(\d+)",
+        info.get("descriptionshorturl", ""),
+    )
+    pageid = int(short[1]) if short else page.get("pageid")
     return Candidate(
         qid=qid,
         provider="commons-wikimedia",
@@ -105,138 +86,51 @@ def _page_to_candidate(qid: str, page: dict[str, Any]) -> Candidate | None:
         upload_time=upload_time,
         description=description,
         categories=categories,
-        metadata={"pageid": page.get("pageid")},
+        metadata={
+            "pageid": pageid if (pageid or 0) > 0 else None,
+            "sha1": info.get("sha1"),
+            "thumb": info.get("thumburl"),
+            "restrictions": _plain(meta.get("Restrictions", {}).get("value")),
+            "attribution": _plain(meta.get("Attribution", {}).get("value")),
+            "credit": _plain(meta.get("Credit", {}).get("value")),
+        },
     )
 
 
-def category_members(qid: str, category: str, session: requests.Session,
-                     limit: int = 50) -> list[Candidate]:
-    params = {
-        "action": "query",
-        "format": "json",
-        "generator": "categorymembers",
-        "gcmtitle": category,
-        "gcmtype": "file",
-        "gcmlimit": str(limit),
-        "prop": "imageinfo",
-        "iiprop": "url|size|extmetadata|timestamp",
-    }
-    response = session.get(API, params=params, timeout=config.HTTP_TIMEOUT)
-    response.raise_for_status()
-    payload = response.json()
-    if payload.get("error"):
-        raise requests.RequestException(f"Commons category error: {payload['error'].get('code')}")
-    pages = payload.get("query", {}).get("pages", {})
-    candidates: list[Candidate] = []
-    for page in pages.values():
-        candidate = _page_to_candidate(qid, page)
-        if candidate:
-            candidate.metadata["category"] = category
-            candidates.append(candidate)
-    return candidates
-
-
-def discover_candidates(qid: str, school_name: str, limit: int = 20,
-                        session: requests.Session | None = None,
-                        errors: list[str] | None = None) -> list[Candidate]:
-    """Combine full-text search and category members; dedupe by source URL."""
-    session = session or _session()
-    errors = errors if errors is not None else []
-    candidates: list[Candidate] = []
-    seen: set[str] = set()
-    try:
-        for candidate in search_commons(qid, school_name, limit=limit, session=session):
-            if candidate.source_url not in seen:
-                seen.add(candidate.source_url)
-                candidates.append(candidate)
-    except Exception as exc:  # network, JSON or adapter failure recorded, not fatal
-        errors.append(f"search: {type(exc).__name__}: {exc}")
-    category = CATEGORY_HINTS.get(qid)
-    if category:
-        try:
-            members = category_members(qid, category, session, limit=50)
-            if not members:  # transient empty response: one retry with a fresh session
-                members = category_members(qid, category, _session(), limit=50)
-            for candidate in members:
-                if candidate.source_url not in seen:
-                    seen.add(candidate.source_url)
-                    candidates.append(candidate)
-        except Exception as exc:
-            errors.append(f"category: {type(exc).__name__}: {exc}")
-    return candidates
-
-
-def search_commons(qid: str, school_name: str, limit: int = 20,
-                   session: requests.Session | None = None) -> list[Candidate]:
-    """Run a Commons search and shape candidate records (pre-decision)."""
-    session = session or _session()
-    query = f'"{school_name}" campus' if school_name else qid
-    params = {
-        "action": "query",
-        "format": "json",
-        "generator": "search",
-        "gsrsearch": query,
-        "gsrnamespace": "6",
-        "gsrlimit": str(limit),
-        "prop": "imageinfo",
-        "iiprop": "url|size|extmetadata|timestamp",
-        "iiurlwidth": "1280",
-    }
-    last_error: Exception | None = None
-    for attempt in range(config.HTTP_RETRIES + 1):
-        try:
-            response = session.get(API, params=params, timeout=config.HTTP_TIMEOUT)
-            if response.status_code in (429, 500, 502, 503, 504):
-                retry_after = response.headers.get("Retry-After")
-                time.sleep(float(retry_after) if retry_after and retry_after.isdigit() else 2)
-                continue
-            response.raise_for_status()
-            payload = response.json()
-            if payload.get("error"):
-                raise requests.RequestException(
-                    f"Commons search error: {payload['error'].get('code')}")
-            break
-        except requests.RequestException as exc:
-            last_error = exc
-            if attempt == config.HTTP_RETRIES:
-                raise
-            time.sleep(2 ** attempt)
-    else:
-        raise RuntimeError(f"Commons search failed: {last_error}")
-
-    pages = payload.get("query", {}).get("pages", {})
-    candidates: list[Candidate] = []
-    for page in pages.values():
-        candidate = _page_to_candidate(qid, page)
-        if candidate:
-            candidate.metadata["query"] = query
-            candidates.append(candidate)
-    return candidates
-
-
-def decide(candidate: Candidate) -> tuple[str, str | None]:
+def decide(candidate: Candidate, anchors: list[str]) -> tuple[str, str | None]:
     """Apply relevance/exclusion rules. Returns (decision, reason).
 
     Decision vocabulary: selected / rejected / duplicate / failed.
     Title/description and categories are scored separately so building years in
     Commons categories do not turn modern photos into "historical archive" hits.
     """
-    body = " ".join([candidate.title, candidate.description]).lower()
-    categorized = " ".join([candidate.title, candidate.description, candidate.categories]).lower()
-
-    if re.search(r"south carolina|university of south carolina|udc|district of columbia", body):
+    body = f"{candidate.title} {candidate.description}".lower()
+    categorized = f"{body} {candidate.categories}".lower()
+    conflicts = {
+        "Q336264": r"kyoto (city )?university of (the )?arts|京都芸術大学|京都市立芸術大学",
+        "Q16955": r"national tsing hua university|國立清華大學|hsinchu",
+        "Q49088": r"british columbia|columbia university of paraguay|district of columbia",
+        "Q738236": r"nus high school",
+    }
+    if candidate.qid in conflicts and re.search(conflicts[candidate.qid], categorized):
         return "rejected", "other university (same-name or unrelated institution)"
-    if re.search(r"\b(portrait|portraits|logo|seal|shield|coat of arms|emblem|map|maps|"
-                 r"diagram|painting|drawing|lithograph|watercolour|watercolor|tunnel)\b", categorized):
+    if re.search(
+        r"\b(portrait|portraits|logo|seal|shield|coat of arms|emblem|map|maps|"
+        r"diagram|painting|drawing|lithograph|watercolour|watercolor|tunnel)\b",
+        categorized,
+    ):
         return "rejected", "non-photographic or schematic subject"
     if re.search(r"\b(protest|protests|rally|demonstration|strike|occupation|stickers)\b", categorized):
         return "rejected", "protest / social scene, not a campus album subject"
     if re.search(r"daniel radcliffe|kill your darlings|film still|\bactor\b|movie still", body):
         return "rejected", "film still / non-campus portrait subject"
     title_only = candidate.title.lower()
-    if re.search(r"\bNARA\b|\bLOC\b|library of congress|detroit photographic|cornerstone|"
-                 r"bird'?s-eye|bird'?s eye|engraving", body, re.I) or \
-       re.search(r"\b19[0-4]\d\b", title_only):
+    if re.search(
+        r"\bNARA\b|\bLOC\b|library of congress|detroit photographic|cornerstone|"
+        r"bird'?s-eye|bird'?s eye|engraving",
+        body,
+        re.IGNORECASE,
+    ) or re.search(r"\b19[0-4]\d\b", title_only):
         return "rejected", "historical archive scan / old print, not a modern campus photo"
     if re.search(r"ambulance|ferry|book drop|hillel|sundial ceremony", body):
         return "rejected", "off-topic scene unrelated to campus album"
@@ -249,10 +143,29 @@ def decide(candidate: Candidate) -> tuple[str, str | None]:
     if candidate.mime and candidate.mime not in ("image/jpeg", "image/png", "image/webp"):
         return "rejected", f"unsupported mime {candidate.mime}"
 
-    if not any(term in body for term in AFFILIATION_TERMS):
+    if not any(len(t) >= 4 and t.casefold() in categorized.casefold() for t in anchors):
         return "rejected", "no affiliation anchor to the target university"
 
-    if not candidate.author:
-        return "rejected", "attribution author missing from source record"
+    reason = rights_issue(candidate)
+    if reason:
+        return "rejected", reason
+    return "selected", "campus and rights evidence"
 
-    return "selected", "matches campus affiliation and reusable record"
+
+def rights_issue(c: Candidate) -> str | None:
+    """Whitelist matching label + legal URL, keep specified credit intact."""
+    if not c.author or re.search(
+        r"assumed|unknown|no machine-readable|anonymous", c.author, re.IGNORECASE
+    ):
+        return "missing or inferred author"
+    if c.metadata.get("restrictions"):
+        return "additional restrictions"
+    if not c.source_url.startswith("https://commons.wikimedia.org/wiki/File:"):
+        return "missing file page"
+    url = re.sub(r"^http:", "https:", c.license_url or "").rstrip("/").removesuffix("/deed.en")
+    if c.license in ("CC0", "CC0 1.0") and url == "https://creativecommons.org/publicdomain/zero/1.0":
+        return None
+    match = re.fullmatch(r"CC (BY(?:-SA)?) (1\.0|2\.0|2\.5|3\.0|4\.0)", c.license or "")
+    if match and url == f"https://creativecommons.org/licenses/{match[1].lower()}/{match[2]}":
+        return None
+    return "unsupported or conflicting license"

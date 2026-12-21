@@ -1,372 +1,231 @@
-"""Unified campus discovery worker.
+"""Campus discovery, with durable checkpoints and an isolated capture mode."""
 
-Every school goes through a collection_run -> run_item -> candidate decision ->
-download/process -> source/photo record flow. The worker never writes a final
-manifest directly: manifests are exported from the DB (see export_manifest.py).
-
-CLI:
-    python -m backend.campus.worker --qids Q49088 --limit 6 --max-concurrency 1
-    python -m backend.campus.worker --scope core --dry-run
-    python -m backend.campus.worker --run-id discovery-20261219-Q49088 --resume
-
-Scope:
-    core     - the 30 backfilled schools (DB albums)
-    catalog  - eligible schools in the site ranking snapshot (bounded by --limit)
-    all      - same snapshot in this MVP; the 24k external dataset is not scanned
-"""
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
-from io import BytesIO
+from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
 
-import requests
-from PIL import Image, ImageOps
-
-from . import config, db, discover
-
-WEBP_MAX = (1440, 960)
-WEBP_QUALITY = 78
+from . import config, stage
+from .fetch import API, WIKI, Capture, Paused, save, sha
+from .fingerprints import Index
 
 
-def _digest(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+def load_ranking():
+    path = config.REPO_ROOT / "public" / "data" / config.RELEASE / "ranking.json"
+    return json.loads(path.read_bytes())["universities"]
 
 
-def load_ranking() -> list[dict[str, Any]]:
-    ranking = json.loads(
-        (config.REPO_ROOT / "public" / "data" / config.RELEASE / "ranking.json").read_text(encoding="utf-8")
+def rotate(qids, counts, attempts):
+    """Unvisited first, then oldest attempt. Prefer sparse albums in each round."""
+    return sorted(
+        qids, key=lambda q: (q in attempts, attempts.get(q, 0) // 86400, counts[q], attempts.get(q, 0))
     )
-    return ranking["universities"]
 
 
-def resolve_qids(scope: str, explicit: list[str]) -> list[str]:
-    if explicit:
-        return explicit
-    if scope == "core":
-        with db.connect("ro") as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT qid FROM campus.albums ORDER BY qid")
-                return [row[0] for row in cur.fetchall()]
-    universities = load_ranking()
-    return [u["id"] for u in universities if u.get("eligibility", {}).get("status") == "eligible"]
-
-
-def process_image(raw: bytes) -> dict[str, Any]:
-    """Decode, normalize orientation, downscale inside bounds, encode WebP."""
-    original_hash = _digest(raw)
-    with Image.open(BytesIO(raw)) as source:
-        image = ImageOps.exif_transpose(source).convert("RGB")
-    image.thumbnail(WEBP_MAX, Image.Resampling.LANCZOS)
-    buffer = BytesIO()
-    image.save(buffer, format="WEBP", quality=WEBP_QUALITY)
-    webp = buffer.getvalue()
+def summarize(run_id, results, started):
+    totals = {
+        k: sum(r["detail"][k] for r in results)
+        for k in ("candidates", "selected", "rejected", "duplicate", "failed")
+    }
+    totals.update(
+        items=len(results),
+        failed_schools=sum(r["status"] == "failed" for r in results),
+        no_candidate=sum(r["status"] == "no_candidate" for r in results),
+        errors=sum(len(r["detail"]["errors"]) for r in results),
+    )
+    status = "succeeded"
+    if not results or totals["failed_schools"] == len(results):
+        status = "failed"
+    elif totals["failed_schools"] or totals["failed"]:
+        status = "partial"
+    elif totals["no_candidate"] == len(results):
+        status = "no_candidate"
+    errors = [f"{r['qid']}: {err}" for r in results for err in r["detail"]["errors"]]
     return {
-        "webp": webp,
-        "sha256": _digest(webp),
-        "original_hash": original_hash,
-        "width": image.width,
-        "height": image.height,
-        "bytes": len(webp),
+        "run_id": run_id,
+        "status": status,
+        "totals": totals,
+        "results": results,
+        "error": " | ".join(errors[:3]) or None,
+        "duration_ms": round((time.monotonic() - started) * 1000),
     }
 
 
-def _licensed_predicate(author: str | None, license_name: str | None,
-                        source: str | None, license_url: str | None) -> bool:
-    if not author or not source or not license_name:
-        return False
-    if not source.startswith("https://commons.wikimedia.org/wiki/File:"):
-        return False
-    prefix = license_url or ""
-    accepted = (
-        prefix.startswith("https://creativecommons.org/licenses/by/")
-        or prefix.startswith("https://creativecommons.org/licenses/by-sa/")
-        or prefix == "https://creativecommons.org/publicdomain/zero/1.0"
+def run(args):
+    started = time.monotonic()
+    isolated = args.dry_run or args.staging_dir is not None
+    journal = None
+    root = args.staging_dir or config.REPO_ROOT / "archives" / (
+        "campus-dry" if isolated else "discovery"
     )
-    return accepted
+    root.mkdir(parents=True, exist_ok=True)
+    if not isolated:
+        from . import journal
 
-
-def _upsert_album(conn, qid: str, names: dict[str, str], school_name: str) -> int:
-    with conn.cursor() as cur:
-        cur.execute(
-            """INSERT INTO campus.albums (qid, names, school_name, publish_status, rights_status, latest_run_id)
-               VALUES (%s,%s,%s,'draft','unknown',%s)
-               ON CONFLICT (qid) DO UPDATE SET names=excluded.names, school_name=excluded.school_name""",
-            (qid, json.dumps(names), school_name, None),
+        config.load_dotenv()
+    reviews = json.loads(args.review_file.read_bytes()) if args.review_file else None
+    ranking = {
+        row["id"]: row["names"]
+        for row in load_ranking()
+        if row.get("eligibility", {}).get("status") == "eligible"
+    }
+    baseline_path = args.baseline or root / "baseline.json"
+    baseline = json.loads(baseline_path.read_bytes()) if args.baseline or baseline_path.exists() else []
+    if journal:
+        baseline.extend(journal.census())
+    prior = {}
+    for path in (root / "accepted").glob("Q*/*.json"):
+        p = json.loads(path.read_bytes())
+        webp = root / "webp" / p["qid"] / (p["hash"] + ".webp")
+        if sha(webp.read_bytes()) != p["hash"]:
+            raise ValueError("checkpoint hash mismatch")
+        baseline.append(p)
+        if args.resume and p["run"] == args.run_id:
+            prior.setdefault(p["qid"], []).append(p)
+    index = Index(baseline)
+    counts = Counter(
+        q
+        for q, h in {
+            (p.get("qid"), p.get("hash"))
+            for p in baseline
+            if p.get("set") in (None, "live-f65cfe6", "current") and p.get("hash")
+        }
+    )
+    rotation = root / "rotation.json"
+    attempts = json.loads(rotation.read_bytes()) if rotation.exists() else {}
+    run_dir = root / "runs" / args.run_id
+    state = run_dir / "queue.json"
+    if args.resume:
+        queue = json.loads(state.read_bytes())
+        qids = queue["qids"]
+        if (
+            (args.qids and args.qids != qids)
+            or queue["isolated"] != isolated
+            or queue["review"] != bool(reviews)
+        ):
+            raise ValueError("resume queue or mode mismatch")
+        args.per_qid_limit = queue["limit"]
+    else:
+        if state.exists():
+            raise ValueError("existing run requires --resume")
+        qids = args.qids or (
+            list(reviews) if reviews is not None else rotate(list(ranking), counts, attempts)
         )
-        cur.execute("SELECT album_id FROM campus.albums WHERE qid=%s", (qid,))
-        return cur.fetchone()[0]
-
-
-def process_qid(qid: str, names: dict[str, str], school_name: str,
-                per_qid_limit: int, session: requests.Session, dry_run: bool,
-                run_id: str) -> dict[str, Any]:
-    detail: dict[str, Any] = {"candidates": 0, "selected": 0, "rejected": 0, "duplicate": 0,
-                              "failed": 0, "photos": [], "rejections": []}
-    discovery_errors: list[str] = []
+        qids = qids[: args.limit or None]
+        if not qids or set(qids) - ranking.keys():
+            raise ValueError("expected eligible ranking QIDs")
+        save(
+            state,
+            {"qids": qids, "limit": args.per_qid_limit, "isolated": isolated, "review": bool(reviews)},
+        )
+    if journal:
+        journal.begin(args, qids)
+    capture = Capture(root, offline=reviews is not None, concurrency=args.max_concurrency)
+    results = []
     try:
-        candidates = discover.discover_candidates(qid, school_name, limit=20, session=session,
-                                                  errors=discovery_errors)
-    except requests.RequestException as exc:
-        detail["error"] = f"discovery request failed: {exc}"
-        return {"qid": qid, "status": "failed", "detail": detail}
-    if discovery_errors:
-        detail["discovery_errors"] = discovery_errors
-
-    selected: list[discover.Candidate] = []
-    with db.connect("rw") as conn:
-        album_id = _upsert_album(conn, qid, names, school_name)
-        existing = set()
-        with conn.cursor() as cur:
-            cur.execute("SELECT sha256 FROM campus.photos WHERE qid=%s", (qid,))
-            existing = {row[0] for row in cur.fetchall()}
-
-        for candidate in candidates:
-            decision, reason = discover.decide(candidate)
-            detail["candidates"] += 1
-            with conn.cursor() as cur:
-                cur.execute(
-                    """INSERT INTO campus.candidates
-                       (run_id, qid, provider, source_url, title, metadata, decision, decision_reason,
-                        sha256, http_status, error, selected_at)
-                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s,NULL,NULL,NULL,
-                         CASE WHEN %s='selected' THEN now() ELSE NULL END)
-                       ON CONFLICT (run_id, qid, source_url) DO UPDATE SET
-                         decision=excluded.decision, decision_reason=excluded.decision_reason,
-                         sha256=excluded.sha256, http_status=excluded.http_status, error=excluded.error""",
-                    (run_id, qid, candidate.provider, candidate.source_url, candidate.title,
-                     json.dumps(candidate.metadata), decision, reason, decision),
-                )
-            if decision == "rejected":
-                detail["rejected"] += 1
-                detail["rejections"].append({"source": candidate.source_url, "reason": reason})
-                continue
-            selected.append(candidate)
-            if len(selected) >= per_qid_limit:
-                break
-
-        for candidate in selected:
-            if dry_run:
-                detail["selected"] += 1
-                continue
-            try:
-                resp = session.get(candidate.url, timeout=config.HTTP_TIMEOUT, stream=True)
-                if resp.status_code != 200:
-                    raise RuntimeError(f"HTTP {resp.status_code}")
-                raw = bytearray()
-                for chunk in resp.iter_content(65536):
-                    raw.extend(chunk)
-                    if len(raw) > config.HTTP_MAX_BYTES:
-                        raise ValueError("download safety limit exceeded")
-                processed = process_image(bytes(raw))
-                if processed["sha256"] in existing:
-                    detail["duplicate"] += 1
+        if args.trigger == "timer" and reviews is None:
+            # A failed egress probe should not consume 31 local inference calls.
+            for url in (API, WIKI):
+                try:
+                    capture.probe(url)
+                    break
+                except (Paused, RuntimeError, ValueError):
                     continue
-                rights = "licensed" if _licensed_predicate(
-                    candidate.author, candidate.license, candidate.source_url, candidate.license_url
-                ) else "pending-rights"
-                publish_status = "publishable" if rights == "licensed" else "rights_pending"
-
-                cache_dir = config.REPO_ROOT / "archives" / "campus" / qid
-                cache_dir.mkdir(parents=True, exist_ok=True)
-                (cache_dir / f"{processed['sha256']}.webp").write_bytes(processed["webp"])
-
-                clean_title = re.sub(r"^File:\s*", "", candidate.title or "").replace("_", " ").strip()
-                caption = {"zh": names.get("zh") or school_name, "en": clean_title, "ja": None}
-                with conn.cursor() as cur:
-                    cur.execute(
-                        """INSERT INTO campus.photos
-                           (album_id, qid, sha256, original_format, processed_format, width, height, bytes,
-                            storage_backend, storage_key, cdn_url, caption, features, score,
-                            rights_status, publish_status, title, commons_page, source_url, author,
-                            license, license_url, run_id, evidence)
-                           VALUES (%s,%s,%s,%s,'webp',%s,%s,%s,'local-cache',%s,NULL,%s,%s,NULL,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                           ON CONFLICT (sha256) DO UPDATE SET album_id=excluded.album_id,
-                             width=excluded.width, height=excluded.height, bytes=excluded.bytes,
-                             rights_status=excluded.rights_status, publish_status=excluded.publish_status,
-                             evidence=excluded.evidence""",
-                        (album_id, qid, processed["sha256"], "jpeg", processed["width"], processed["height"],
-                         processed["bytes"], f"{config.RELEASE}/campus/{qid}/{processed['sha256']}.webp",
-                         json.dumps(caption), json.dumps([]), rights, publish_status, candidate.title,
-                         candidate.source_url, candidate.url, candidate.author, candidate.license,
-                         candidate.license_url, run_id,
-                         json.dumps({"originalHash": processed["original_hash"],
-                                     "uploadTime": candidate.upload_time,
-                                     "source": "commons discovery run"})),
-                    )
-                    cur.execute("SELECT photo_id FROM campus.photos WHERE sha256=%s",
-                                (processed["sha256"],))
-                    photo_id = cur.fetchone()[0]
-                    cur.execute(
-                        """SELECT 1 FROM campus.sources WHERE photo_id=%s AND source_url=%s""",
-                        (photo_id, candidate.source_url),
-                    )
-                    if not cur.fetchone():
-                        cur.execute(
-                            """INSERT INTO campus.sources
-                               (photo_id, provider, source_url, commons_page, author, license, license_url,
-                                upload_time, original_url, metadata, note)
-                               VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)""",
-                            (photo_id, candidate.provider, candidate.source_url, candidate.source_url,
-                             candidate.author, candidate.license, candidate.license_url,
-                             candidate.upload_time, candidate.url,
-                             json.dumps({"originalHash": processed["original_hash"]}), None),
-                        )
-                existing.add(processed["sha256"])
-                detail["selected"] += 1
-                detail["photos"].append({"sha256": processed["sha256"], "width": processed["width"],
-                                         "height": processed["height"], "bytes": processed["bytes"],
-                                         "title": candidate.title})
-            except Exception as exc:  # per-photo failure recorded, run continues
-                detail["failed"] += 1
-                detail["rejections"].append({"source": candidate.source_url, "reason": f"processing failed: {exc}"})
-                with conn.cursor() as cur:
-                    cur.execute(
-                        """UPDATE campus.candidates SET decision='failed', decision_reason=%s, error=%s
-                           WHERE run_id=%s AND qid=%s AND source_url=%s""",
-                        (f"processing failed: {exc}", str(exc), run_id, qid, candidate.source_url),
-                    )
-
-    # The RW connection from the processing block above is closed by its
-    # context manager; open a fresh one for the final album status update.
-    with db.connect("rw") as status_conn:
-        with status_conn.cursor() as cur:
-            cur.execute(
-                """UPDATE campus.albums SET latest_run_id=%s,
-                     publish_status = CASE WHEN EXISTS (SELECT 1 FROM campus.photos WHERE album_id=%s)
-                                           THEN 'published' ELSE publish_status END,
-                     rights_status = CASE
-                         WHEN EXISTS (SELECT 1 FROM campus.photos WHERE album_id=%s AND rights_status='pending-rights')
-                             THEN 'pending-rights'
-                         WHEN EXISTS (SELECT 1 FROM campus.photos WHERE album_id=%s) THEN 'licensed'
-                         ELSE rights_status END
-                   WHERE album_id=%s""",
-                (run_id, album_id, album_id, album_id, album_id))
-
-    if detail["selected"] == 0 and detail["duplicate"] == 0:
-        status = "no_candidate" if detail["rejected"] > 0 else "failed"
-    elif detail["failed"] > 0:
-        status = "succeeded"
-    else:
-        status = "succeeded"
-    return {"qid": qid, "status": status, "detail": detail}
+            else:
+                raise Paused("both metadata endpoints unavailable")
+        for q in qids:
+            checkpoint = run_dir / (q + ".json")
+            if args.resume and checkpoint.exists():
+                result = json.loads(checkpoint.read_bytes())
+                if result["status"] in ("succeeded", "no_candidate"):
+                    results.append(result)
+                    continue
+            result = stage.school(capture, index, q, ranking[q], args, reviews, prior.get(q, ()))
+            if journal:
+                journal.record(args.run_id, result, ranking[q])
+            save(checkpoint, result)
+            results.append(result)
+            attempts[q] = time.time()
+            save(rotation, attempts)
+            # Keep the rest of the saved queue pending during an outage.
+            if reviews is None and result["status"] == "failed" and capture.stopped:
+                break
+        report = summarize(args.run_id, results, started)
+        if len(results) < len(qids):
+            report["pending"] = qids[len(results) :]
+            report["status"] = "partial" if report["totals"]["selected"] else "failed"
+    except Exception as exc:  # noqa: BLE001 - persist interrupted queue before returning failure
+        report = summarize(args.run_id, results, started)
+        report.update(
+            status="failed",
+            error=str(exc) if isinstance(exc, Paused) else type(exc).__name__,
+            pending=qids[len(results) :],
+        )
+    save(run_dir / "report.json", report)
+    if journal:
+        journal.finish(report)
+    return report
 
 
-def run(args: argparse.Namespace) -> dict[str, Any]:
-    config.load_dotenv()
-    qids = resolve_qids(args.scope, args.qids)
-    if args.limit:
-        qids = qids[:args.limit]
-    run_id = args.run_id or f"discovery-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
-    started = time.time()
-
-    with db.connect("rw") as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """INSERT INTO campus.collection_runs
-                   (run_id, trigger_kind, scope, qids, limit_count, max_concurrency, status, stats,
-                    params, evidence, started_at)
-                   VALUES (%s,%s,%s,%s,%s,%s,'running',%s,%s,%s,now())
-                   ON CONFLICT (run_id) DO UPDATE SET status='running', params=excluded.params,
-                     evidence=excluded.evidence""",
-                (run_id, args.trigger, args.scope, json.dumps(qids), args.per_qid_limit,
-                 args.max_concurrency, json.dumps({"candidates": 0, "selected": 0}),
-                 json.dumps({"dry_run": args.dry_run}),
-                 json.dumps({"cli": "backend.campus.worker"})),
-            )
-            for qid in qids:
-                cur.execute(
-                    """INSERT INTO campus.run_items (run_id, qid, status, attempts, detail)
-                       VALUES (%s,%s,'pending',0,%s)
-                       ON CONFLICT (run_id, qid) DO UPDATE SET status=
-                         CASE WHEN campus.run_items.status IN ('succeeded','no_candidate')
-                              THEN campus.run_items.status ELSE 'pending' END""",
-                    (run_id, qid, json.dumps({})),
-                )
-
-    session = requests.Session()
-    session.headers.update({"User-Agent": config.HTTP_UA})
-    results: list[dict[str, Any]] = []
-
-    def work(qid: str) -> dict[str, Any]:
-        names = next((u.get("names", {}) for u in load_ranking() if u["id"] == qid), {})
-        school_name = names.get("en") or qid
-        result = process_qid(qid, names, school_name, args.per_qid_limit, session, args.dry_run, run_id)
-        with db.connect("rw") as conn:
-            with conn.cursor() as cur:
-                cur.execute(
-                    """UPDATE campus.run_items SET status=%s, attempts=attempts+1, detail=%s,
-                         finished_at=now() WHERE run_id=%s AND qid=%s""",
-                    (result["status"], json.dumps(result["detail"]), run_id, qid),
-                )
-        return result
-
-    with ThreadPoolExecutor(max_workers=args.max_concurrency) as pool:
-        futures = {pool.submit(work, qid): qid for qid in qids}
-        for future in as_completed(futures):
-            results.append(future.result())
-
-    succeeded = sum(r["status"] == "succeeded" for r in results)
-    no_candidate = sum(r["status"] == "no_candidate" for r in results)
-    failed = sum(r["status"] == "failed" for r in results)
-    if failed == len(results):
-        run_status = "failed"
-    elif succeeded == len(results):
-        run_status = "succeeded"
-    else:
-        run_status = "partial"
-
-    totals = {"candidates": sum(r["detail"]["candidates"] for r in results),
-              "selected": sum(r["detail"]["selected"] for r in results),
-              "rejected": sum(r["detail"]["rejected"] for r in results),
-              "duplicate": sum(r["detail"]["duplicate"] for r in results),
-              "failed": sum(r["detail"]["failed"] for r in results)}
-
-    with db.connect("rw") as conn:
-        with conn.cursor() as cur:
-            cur.execute(
-                """UPDATE campus.collection_runs SET status=%s, stats=%s, finished_at=now(),
-                     duration_ms=EXTRACT(EPOCH FROM (now()-started_at))*1000 WHERE run_id=%s""",
-                (run_status, json.dumps({**totals, "items": len(results), "no_candidate": no_candidate}),
-                 run_id),
-            )
-
-    return {"run_id": run_id, "status": run_status, "totals": totals, "results": results,
-            "duration_ms": round((time.time() - started) * 1000, 1)}
+def build_parser():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--qids", default="")
+    p.add_argument(
+        "--scope",
+        choices=["core", "catalog", "all"],
+        default="core",
+        help="Eligible ranking schools. core defaults to a rotating batch of 31.",
+    )
+    p.add_argument("--limit", type=int)
+    p.add_argument("--per-qid-limit", type=int, default=6)
+    p.add_argument("--max-concurrency", type=int, choices=(1, 2), default=1)
+    p.add_argument("--dry-run", action="store_true", help="No DB. Collect in archives/campus-dry.")
+    p.add_argument("--staging-dir", type=Path, help="Isolated collection directory. No DB.")
+    p.add_argument("--baseline", type=Path, help="JSON array of existing photo fingerprints")
+    p.add_argument(
+        "--review-file", type=Path, help="Replay reviewed captures from staging, network disabled"
+    )
+    p.add_argument(
+        "--remote-227", action="store_true", help="Use 227 inference over SSH from capture host"
+    )
+    p.add_argument("--run-id")
+    p.add_argument("--resume", action="store_true")
+    p.add_argument("--trigger", choices=["manual", "timer", "retry"], default="manual")
+    p.add_argument("--report", type=Path)
+    return p
 
 
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Unified campus discovery worker")
-    parser.add_argument("--qids", default="", help="Comma-separated QIDs; overrides --scope")
-    parser.add_argument("--scope", choices=["core", "catalog", "all"], default="core")
-    parser.add_argument("--limit", type=int, default=0, help="Cap number of QIDs processed")
-    parser.add_argument("--per-qid-limit", type=int, default=6, help="Max selected photos per school")
-    parser.add_argument("--max-concurrency", type=int, default=1)
-    parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--run-id", default=None, help="Reuse/resume an existing run id")
-    parser.add_argument("--trigger", choices=["manual", "timer", "retry"], default="manual")
-    parser.add_argument("--report", default=None, help="Write JSON report to this path")
-    return parser
-
-
-def main(argv: list[str]) -> int:
-    args = build_parser().parse_args(argv)
-    args.qids = [q.strip() for q in args.qids.split(",") if q.strip()]
-    result = run(args)
-    text = json.dumps(result, ensure_ascii=False, indent=2)
+def main(argv):
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    args.qids = list(dict.fromkeys(q.strip() for q in args.qids.split(",") if q.strip()))
+    if args.review_file and args.trigger == "timer":
+        parser.error("review input is only supported for manual offline runs")
+    if args.resume and not args.run_id:
+        parser.error("--resume requires --run-id")
+    args.run_id = args.run_id or datetime.now(UTC).strftime("discovery-%Y%m%dT%H%M%S%fZ")
+    if not re.fullmatch("[A-Za-z0-9_-]{1,96}", args.run_id):
+        parser.error("invalid run ID")
+    if args.review_file and not (args.staging_dir and args.baseline):
+        parser.error("review replay requires --staging-dir and --baseline")
+    if args.limit is None and not args.qids and not args.review_file and args.scope == "core":
+        args.limit = 31
+    if (args.limit is not None and args.limit < 1) or args.per_qid_limit < 1:
+        parser.error("limits must be positive")
+    try:
+        report = run(args)
+    except Exception as exc:  # noqa: BLE001 - avoid printing secrets from transport exceptions
+        report = {"run_id": args.run_id, "status": "failed", "error": type(exc).__name__}
     if args.report:
-        Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.report).write_text(text, encoding="utf-8")
-    print(text)
-    return 0
+        save(args.report, report)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if report["status"] in ("succeeded", "no_candidate") else 1
 
 
 if __name__ == "__main__":
