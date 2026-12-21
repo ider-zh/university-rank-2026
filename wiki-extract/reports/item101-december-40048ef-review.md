@@ -55,6 +55,14 @@ text provenance 明确区分三类来源：
 4. 历史 session export 恢复不等同于原始 CLI text 事件；报告已保留来源差异。
 5. 分支未 push，榜单、正式库、站点与发布指针未改动。
 
+## 补充全量引文与正规化比对
+
+按 Wikipedia 后续 handoff 再做两项核验，证据见 `reports/item101-december-40048ef-review/`：
+
+- normalize-compare：5 条 live 样例 matched=5，differences/conflicts/only_in_a 均为 0；`only_in_b=88` 是 pilot31 覆盖增量。
+- 227 封存缓存全量核验：59 条引文（positive 21、mention 32、ambiguous 6；19 个唯一修订）全部在记录 offset 精确命中，body SHA-256 全部一致，失败 0。
+- 93 条 decision/evidence_state/period/Wikipedia evidence 与 Wikidata claim 语义字段零漂移；revision 随 20261207 快照推进。
+
 ## 建议
 
 tom 侧接受 `40048ef` 作为 item101 内部联调/审计增量。是否推送、开 PR、继续扩大语料或补时期结构化证据，需负责人另行授权；在授权前保持本地与内部证据状态。
