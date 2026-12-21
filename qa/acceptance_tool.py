@@ -127,8 +127,8 @@ RELATED_KEYS = {
 # Equivalent forms for a few baseline anchor tokens; all matches are case-insensitive.
 NAME_ALIASES = {
     "ETH Zurich": ["ETH Zurich", "ETH Zürich", "Eidgenössische Technische Hochschule"],
-    "Georg-August-Universität Göttingen": ["Georg-August-Universität Göttingen",
-                                            "Göttingen", "哥廷根大学"],
+    "University of Göttingen": ["University of Göttingen", "Göttingen",
+                                "ゲッティンゲン大学", "哥廷根大学"],
 }
 
 TOKEN_ALIASES = {
@@ -150,6 +150,8 @@ WORD_NUMBERS = {
     "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
     "seven": "7", "eight": "8", "nine": "9", "ten": "10", "eleven": "11",
     "twelve": "12", "twenty": "20", "hundred": "100",
+    "eins": "1", "zwei": "2", "drei": "3", "vier": "4", "fünf": "5",
+    "sechs": "6", "sieben": "7", "acht": "8", "neun": "9", "zehn": "10",
 }
 
 
@@ -175,12 +177,35 @@ def scale_pairs(text: str) -> dict[str, str]:
     return pairs
 
 
+def qualified_years(text: str) -> set[str]:
+    """Years used as era anchors (1949年后 / after 1949) are not precise facts."""
+    out: set[str] = set()
+    t = _norm_sep(text)
+    for m in re.finditer(r"(?<!\d)((?:1[0-9]{3}|20[0-9]{2}))(?:年后|年後|年以后|年以後|年以降)", t):
+        out.add(m.group(1))
+    for m in re.finditer(r"\b(?:after|since)\s+((?:1[0-9]{3}|20[0-9]{2}))\b", t, re.I):
+        out.add(m.group(1))
+    for m in re.finditer(r"(?<!\d)((?:1[0-9]{3}|20[0-9]{2}))年代", t):
+        out.add(m.group(1))
+    for m in re.finditer(r"(?<!\d)((?:1[0-9]{3}|20[0-9]{2}))s\b", t, re.I):
+        out.add(m.group(1))
+    regnal = {"一": "1", "二": "2", "三": "3", "四": "4", "五": "5",
+              "六": "6", "七": "7", "八": "8", "九": "9", "十": "10"}
+    for m in re.finditer(r"([一二三四五六七八九十]+)世", t):
+        if m.group(1) in regnal:
+            out.add(regnal[m.group(1)])
+    return out
+
+
 def unsupported_numbers(text: str, allowed: set[str]) -> list[str]:
     """A raw number is supported if it or its scale-normalized form is in allowed."""
     pairs = scale_pairs(text)
+    era = qualified_years(text)
     extras = []
     for n in extract_numbers(month_normalized(text)):
-        if n in allowed or pairs.get(n) in allowed:
+        if n in era or n in allowed or pairs.get(n) in allowed:
+            continue
+        if re.fullmatch(r"\d{5,}", n) and f"{float(n):.8g}" in allowed:
             continue
         extras.append(n)
     return extras
@@ -214,15 +239,29 @@ def canonical_number_values(text: str) -> set[str]:
     return out
 
 
+def money_amounts(value: str) -> tuple[str, ...]:
+    """Amounts by monetary role. Adjacent compound units (20億5,100万) merge
+    only when touching; separate restatements (2.051 billion (2'051 Mio. CHF))
+    stay as separate representations and must agree."""
+    out: set[str] = set()
+    matches = list(re.finditer(
+        r"(\d[\d,]*(?:\.\d+)?)\s*(十亿|billion|million|mio\.?|mia|億|亿|万|萬)",
+        _norm_sep(value), re.I))
+    i = 0
+    while i < len(matches):
+        total = float(matches[i].group(1).replace(",", "")) * SCALE_MULT[matches[i].group(2).lower()]
+        j = i + 1
+        while j < len(matches) and matches[j].start() == matches[j - 1].end():
+            total += float(matches[j].group(1).replace(",", "")) * SCALE_MULT[matches[j].group(2).lower()]
+            j += 1
+        out.add(f"{total:.8g}")
+        i = j
+    return tuple(sorted(out))
+
+
 def money_equivalent(a: tuple[str, ...], b: tuple[str, ...]) -> bool:
-    """Two monetary signatures are equivalent if any subset sums match."""
-    def sums(items):
-        out = set()
-        for i in range(1, 1 << len(items)):
-            out.add(round(sum(float(items[j]) for j in range(len(items)) if i >> j & 1), 6))
-        return out
-    sa, sb = sums(a), sums(b)
-    return any(abs(x - y) < max(1.0, abs(x) * 1e-9) for x in sa for y in sb)
+    """Two monetary signatures agree only if their amount sets match."""
+    return set(a) == set(b)
 
 
 def load_evidence(path: str) -> dict | None:
@@ -283,8 +322,8 @@ def cn_to_int(text: str) -> int | None:
             section += (number or 1) * 1000
             number = 0
         elif ch == "万":
-            section += (number or 1)
-            total += section * 10000 if section else 10000
+            section += number
+            total += (section or 1) * 10000
             section, number = 0, 0
         else:
             return None
@@ -329,7 +368,7 @@ def signature(key: str, value: str) -> tuple[str, ...]:
     if key == "established":
         return tuple(extract_years(value))
     if key in MONETARY_KEYS:
-        return canonical_money(value)
+        return money_amounts(value)
     normalized = month_normalized(value)
     if key in NUMERIC_KEYS:
         return tuple(extract_big_numbers(normalized))
@@ -398,7 +437,9 @@ class Checker:
         self.school: dict | None = None
         self.allowed_numbers: set[str] = set()
         self.evidence_by_key: dict[str, set[str]] = {}
+        self.evidence_raw_by_key: dict[str, list[str]] = {}
         self.state_evidence_by_key: dict[str, set[str]] = {}
+        self.evidence_variants: set[str] = set()
 
     def add(self, check: str, status: str, message: str, *, locale: str | None = None,
             cand: str | None = None, base: str | None = None, ref: dict | None = None) -> None:
@@ -462,16 +503,20 @@ class Checker:
                 quotes.extend(str(v) for v in c.get("values", []))
         for variant in self.evidence.get("numeric_format_variants", []):
             if isinstance(variant, dict) and variant.get("value") is not None:
-                quotes.append(str(variant["value"]))
+                value = str(variant["value"])
+                quotes.append(value)
+                self.evidence_variants.update(canonical_number_values(value))
         for q in quotes:
             self.allowed_numbers.update(canonical_number_values(month_normalized(q)))
         for field, obj in self.evidence.get("field_evidence", {}).items():
             if not isinstance(obj, dict) or not obj.get("quote"):
                 continue
             key = canon_key(field)
+            quote = str(obj["quote"])
             self.evidence_by_key.setdefault(key, set()).update(
-                canonical_number_values(month_normalized(str(obj["quote"])))
+                canonical_number_values(month_normalized(quote))
             )
+            self.evidence_raw_by_key.setdefault(key, []).append(quote)
         # claims/variants feed description-level allowance only; field evidence
         # stays scoped to its own field to avoid cross-semantic corroboration.
 
@@ -702,6 +747,7 @@ class Checker:
             self._numbers(loc, desc, s)
             self._required_tokens(loc, desc, s)
 
+        self._subject_number_collision(locales)
         self._description_field_semantics(locales)
         self._ja_not_copied(locales)
         self._infobox_numbers(s, locales)
@@ -709,6 +755,57 @@ class Checker:
         self._value_consistency(s, locales)
         self._cross_language(s, locales)
         self._currency_unit_drift(locales)
+
+    def _subject_number_collision(self, locales: dict) -> None:
+        """The same headcount must not be bound to both students and employees."""
+        groups = {
+            "students": ["学生", "在校生", "在籍者", "students", "Studierende"],
+            "staff": ["雇员", "员工", "职工", "雇有", "雇用", "employees", "Personen", "beschäftigt"],
+        }
+        for loc in LOCALES:
+            obj = locales.get(loc)
+            if not isinstance(obj, dict) or not isinstance(obj.get("descriptionMd"), str):
+                continue
+            text = obj["descriptionMd"]
+            # Direct subject-bound patterns (qualifier 「约/以上」 preserved).
+            direct = {
+                "students": [r"(?:学生|在籍).{0,24}?([\d][\d,']*)\s*人",
+                             r"([\d][\d,']*)\s*students?\b"],
+                "staff": [r"([\d][\d,']*)\s*人以上?\s*(?:を|の)?\s*雇用",
+                          r"雇(?:有|用).{0,12}?([\d][\d,']*)",
+                          r"([\d][\d,']*)\s*employees?\b"],
+            }
+            found: dict[str, set[str]] = {}
+            for group, patterns in direct.items():
+                for pat in patterns:
+                    for m in re.finditer(pat, text, re.I):
+                        n = m.group(1).replace(",", "").replace("'", "")
+                        if len(n) >= 3:
+                            found.setdefault(group, set()).add(n)
+            for group, labels in groups.items():
+                nums: set[str] = set()
+                for label in labels:
+                    cjk = any("\u4e00" <= ch <= "\u9fff" or "\u3040" <= ch <= "\u30ff"
+                              for ch in label)
+                    for m in re.finditer(re.escape(label), text, re.I):
+                        window = text[max(0, m.start() - 35):m.end() + 45]
+                        best = None
+                        for nm in re.finditer(r"[\d][\d,']*", window):
+                            n = nm.group(0).replace(",", "").replace("'", "")
+                            if len(n) < 3:
+                                continue
+                            pos = max(0, m.start() - 35) + nm.start()
+                            dist = pos if pos < m.start() else pos - m.end()
+                            if best is None or dist < best[0]:
+                                best = (dist, n)
+                        if best:
+                            nums.add(best[1])
+                found.setdefault(group, set()).update(nums)
+            collide = found.get("students", set()) & found.get("staff", set())
+            if collide:
+                self.add("FACT.subject_number_collision", ERROR,
+                         f"主体错配：{loc} 正文把同一数值 {sorted(collide)} 同时用于学生与雇员",
+                         locale=loc, cand=text[:180])
 
     def _description_field_semantics(self, locales: dict) -> None:
         """A number bound to undergrad/postgrad in prose must match that field.
@@ -807,7 +904,7 @@ class Checker:
                     if key in vals[loc] and unit_tokens(vals[loc][key])}
             ckey = canon_key(key)
             if ckey in MONETARY_KEYS:
-                money = {loc: canonical_money(vals[loc][key]) for loc in unit}
+                money = {loc: money_amounts(vals[loc][key]) for loc in unit}
                 values = [v for v in money.values() if v]
                 if len(values) >= 2 and all(money_equivalent(values[0], v) for v in values[1:]):
                     continue  # 179亿/17.9 billion/20億5,100万：单位不同但量级同一，非漂移
@@ -900,7 +997,8 @@ class Checker:
                     continue
                 allowed = (set(evidence.get(ckey, []))
                            | set(self.state_evidence_by_key.get(ckey, set()))
-                           | set(self.school.get("stateLeadNumbers", [])))
+                           | set(self.school.get("stateLeadNumbers", []))
+                           | self.evidence_variants)
                 # A breakdown may add numbers only from a related field's evidence.
                 related = set(self.state_evidence_by_key.get(key, set()))
                 for rk in RELATED_KEYS.get(key, RELATED_KEYS.get(ckey, [])):
@@ -909,6 +1007,8 @@ class Checker:
                 # Year/semester must match the generation-time field evidence.
                 state_years = {y for y in self.state_evidence_by_key.get(ckey, set())
                                if re.fullmatch(r"\d{4}", y) and 1900 <= int(y) <= 2100}
+                for q in self.evidence_raw_by_key.get(ckey, []):
+                    state_years.update(extract_years(q))
                 cand_years = {y for y in extract_years(val) if 1900 <= int(y) <= 2100}
                 if state_years and cand_years and not (cand_years & state_years):
                     self.add("FACT.year_mismatch", ERROR,
@@ -917,19 +1017,16 @@ class Checker:
                              locale=loc, cand=val[:120])
                     continue
                 if ckey in MONETARY_KEYS:
-                    cand_money = canonical_money(val)
-                    if cand_money and not set(cand_money).issubset(allowed):
-                        # Japanese compound 20億5,100万 == 20億 + 5,100万 == 2.051e9
-                        allowed_vals = [float(x) for x in allowed if re.fullmatch(r"[\d.e+]+", x)]
-                        def _sum_ok(items):
-                            for i in range(1, 1 << len(items)):
-                                s = sum(float(items[j]) for j in range(len(items)) if i >> j & 1)
-                                if any(abs(s - a) < max(1.0, a * 1e-9) for a in allowed_vals):
-                                    return True
-                            return False
-                        if len(cand_money) <= 6 and allowed_vals and _sum_ok(cand_money):
-                            continue
-                        extra = [n for n in cand_money if n not in allowed]
+                    # Role-based: each amount representation must itself be
+                    # evidenced. No arbitrary subset-sum equivalence.
+                    allowed_amounts: set[str] = set()
+                    for a in allowed:
+                        allowed_amounts.update(money_amounts(a))
+                    for q in self.evidence_raw_by_key.get(ckey, []):
+                        allowed_amounts.update(money_amounts(q))
+                    cand_money = money_amounts(val)
+                    extra = [n for n in cand_money if n not in allowed_amounts]
+                    if extra:
                         self.add("FACT.no_unsupported_addition", ERROR,
                                  f"无据新增：{key} 含同字段证据未出现的金额量级 {extra}",
                                  locale=loc, cand=val[:120],
@@ -945,6 +1042,13 @@ class Checker:
                              base=f"字段证据见 baseline.json numberEvidenceByKey[{ckey}]")
 
     def _required_tokens(self, loc: str, desc: str, s: dict) -> None:
+        review = s.get("reviewTokens", {})
+        review_missing = [t for t in review.get(loc, [])
+                          if t.casefold() not in desc.casefold()]
+        if review_missing:
+            self.add("FACT.review_token", REVIEW,
+                     f"{review.get('detail', '历史口径/旧称缺口')}：{loc} 缺 {review_missing}",
+                     locale=loc, cand=desc[:120])
         tokens = s.get("requiredTokens", {}).get(loc, [])
         if not tokens:
             self.add("FACT.key_parenthesis", GAP, "该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据", locale=loc)

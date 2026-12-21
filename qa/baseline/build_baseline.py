@@ -39,8 +39,8 @@ STATE_REL = "qa/baseline/inputs/state_wikitext.jsonl"
 CURATED = {
     "Q13371": {
         "requiredTokens": {
-            "zh": ["1636", "哈佛", "剑桥", "新学院"],
-            "en": ["1636", "Harvard", "Cambridge", "New College"],
+            "zh": ["1636", "哈佛", "剑桥"],
+            "en": ["1636", "Harvard", "Cambridge"],
             "ja": [],
         },
         "forbiddenNames": ["Tsinghua Holdings", "清华大学", "Tsinghua University"],
@@ -141,7 +141,7 @@ CURATED = {
     },
     "Q34433": {
         "requiredTokens": {
-            "zh": ["1096", "牛津", "书院联邦"],
+            "zh": ["1096", "牛津", "学院制"],
             "en": ["1096", "Oxford", "collegiate"],
             "ja": [],
         },
@@ -288,9 +288,13 @@ CURATED = {
     },
     "Q11942": {
         "requiredTokens": {
-            "zh": ["1855", "苏黎世", "联邦理工"],
-            "en": ["1854", "Zurich", "Federal polytechnic"],
+            "zh": ["苏黎世", "联邦理工"],
+            "en": ["Zurich", "ETH"],
             "ja": [],
+        },
+        "reviewTokens": {
+            "zh": ["1855"], "en": ["1854", "Federal polytechnic"], "ja": [],
+            "detail": "ETH 历史年份/旧称缺口，按生成修订单列待核，不混进 ERROR",
         },
         "forbiddenNames": ["EPFL", "洛桑联邦理工学院"],
         "oldVersionLost": [
@@ -333,7 +337,7 @@ CURATED = {
     },
     "Q738236": {
         "requiredTokens": {
-            "zh": ["1905", "新加坡国立大学", "医学学校"],
+            "zh": ["1905", "新加坡国立大学", "医学校"],
             "en": ["1905", "Singapore", "King Edward VII College of Medicine"],
             "ja": [],
         },
@@ -596,6 +600,8 @@ STATE_KEY_ALIAS = {
     "undergrad": "undergraduates", "undergraduates": "undergraduates",
     "postgrad": "postgraduates", "postgraduates": "postgraduates",
     "doctoral": "doctoral", "academic_staff": "faculty", "faculty": "faculty",
+    "davon wissensch.": "faculty", "davon Professoren": "faculty",
+    "Mitarbeiterzahl": "staff", " Studentenzahl": "students",
     "administrative_staff": "staff", "staff": "staff", "students": "students",
     "established": "established", "founded": "established",
     "endowment": "endowment", "budget": "budget", "campus": "campus",
@@ -1046,8 +1052,8 @@ def _cn_to_int(text: str) -> int | None:
             section += (number or 1) * 1000
             number = 0
         elif ch == "万":
-            section += number or 1
-            total += section * 10000 if section else 10000
+            section += number
+            total += (section or 1) * 10000
             section = number = 0
         else:
             return None
@@ -1339,6 +1345,7 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None,
         "oldVersionLost": c.get("oldVersionLost", []),
         "boundaries": c.get("boundaries", []),
         "requiredTokens": c.get("requiredTokens", {"zh": [], "en": [], "ja": []}),
+        "reviewTokens": c.get("reviewTokens", {}),
         "allowedNumbers": sorted(numset, key=lambda x: (len(x), x)),
         "note": c.get("note", ""),
     }

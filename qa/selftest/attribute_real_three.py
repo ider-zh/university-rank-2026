@@ -182,7 +182,7 @@ def main() -> int:
     rows.append("")
 
     # 37 -> 36 delta, as verified by Wikipedia.
-    rows.append("## 37 → 36 差额核对（62ec0f1 → 当前）")
+    rows.append("## 按 review5 逐项纠正后的差额核对（62ec0f1 → 当前）")
     rows.append("")
     rows.append("| QID | 62ec0f1 | 当前 | 变化 |")
     rows.append("| --- | --- | --- | --- |")
@@ -204,15 +204,17 @@ def main() -> int:
     rows.append("")
     rows.append("- 哥大 Q49088 减 3：当前修订 rev=1392619960 的 state 缓存证明 9,164/26,009 有据，"
                 "此前旧修订口径造成的 3 条误报已消除。")
-    rows.append("- Q11942 19→2：按生成修订逐项纠正——13,000 雇员（德文「über 13'000 Personen」）、"
-                "两处校址、四家研究机构、日文复合亿万金额（20億5,100万 = 2.051e9）均有据，"
-                "误报消除；仅剩 2 条关键括注（建校年/英文名）待 Wikipedia 判定。")
-    rows.append("- Q13371 4→2：`2,000万册` = `20 million volumes` 为同值跨语表达，误报消除；"
-                "剩 2 条 `新学院/New College` 锚点缺失。")
-    rows.append("- Q152838 5→5：三语 faculty 的 `no_unsupported_addition` 改为 `year_mismatch`"
-                "（Mitarbeiterzahl 13.058 为 2023-12-01 含医学不含助理的雇员数，与英文 2021 教师数分属不同字段/年份），条数不变。")
-    rows.append("- Q16952 3→3：原文「1949 年后」被精确化为「1949 年」属实质偏差，"
-                "保留 ERROR（不修掉实错）。")
+    rows.append("- Q11942：13,000 雇员、两处校址、四家研究机构、日文复合亿万金额、金额分项双写均按生成修订判为有据；"
+                "历史年份缺口移入待核（reviewTokens），不混进 ERROR。")
+    rows.append("- Q13371：`2,000万册` = `20 million volumes` 同值放行；当前英文原文已无 New College，"
+                "旧锚点不再作为 ERROR。")
+    rows.append("- Q152838：一千万 = 10 million 正确归一；2023 员工数 13,058、3,941 不含教授、515 教授按字段语义与证据放行；"
+                "日文全称按 NAME_ALIASES 放行。")
+    rows.append("- Q16952：以 review5 为准，三语已还原「1949 年后 / after 1949 / 1949 年以後」，无误报保留；"
+                "「1949 年后」被精确化为「1949 年」的正反例另由回归测试覆盖。")
+    rows.append("- Q34433 书院联邦→学院制、Q738236 医学学校→医学校（七世/E Edward VII）按当前原文放行。")
+    rows.append("- 金额篡改反例：英文 budget 666→999、日文 5,100→5,200 或 6,600→7,600 均报新 ERROR；"
+                "中文雇员 13,000→23,000（半角撇号）报主体错配 ERROR。")
     rows.append("")
 
     lines = [

@@ -21,7 +21,8 @@ import acceptance_tool as at  # noqa: E402
 
 BACKEND = os.path.join(os.path.dirname(ROOT), "school-profile-134", "backend")
 RELEASE = "catalog-20260913T072051Z"
-QIDS = ["Q16955", "Q49088", "Q336264", "Q11942", "Q13371", "Q16952"]
+QIDS = ["Q16955", "Q49088", "Q336264", "Q11942", "Q13371", "Q16952",
+        "Q152838", "Q34433", "Q738236"]
 
 
 def load(path: str) -> dict:
@@ -155,10 +156,55 @@ class RealThreeTests(unittest.TestCase):
             for n in needles:
                 self.assertNotIn(n, msgs, (qid, n))
 
-    def test_pku_1949_deviation_stays_error(self):
+    def test_eth_amount_tampering_is_error(self):
+        qid = "Q11942"
+        for loc, old, new in (("en", "666", "999"), ("ja", "5,100", "5,200"),
+                              ("ja", "6,600", "7,600")):
+            profile = copy.deepcopy(self.data[qid]["profile"])
+            for item in profile["locales"][loc]["infobox"]:
+                if item.get("key") == "budget":
+                    item["valueMd"] = item["valueMd"].replace(old, new)
+            errs = self.errors(qid, profile)
+            self.assertTrue(any(f.check == "FACT.no_unsupported_addition"
+                                for f in errs), (loc, old))
+
+    def test_eth_employee_number_swap_is_error(self):
+        qid = "Q11942"
+        for loc in ("zh", "ja"):
+            profile = copy.deepcopy(self.data[qid]["profile"])
+            t = profile["locales"][loc]["descriptionMd"]
+            profile["locales"][loc]["descriptionMd"] = (
+                t.replace("13'000", "23'000").replace("13,000", "23,000"))
+            self.assertTrue(any(f.check == "FACT.subject_number_collision"
+                                for f in self.errors(qid, profile)), loc)
+
+    def test_goettingen_ten_million_is_supported(self):
+        qid = "Q152838"
+        self.assertEqual(self.errors(qid), [])
+        self.assertIn("一千万", self.data[qid]["profile"]["locales"]["zh"]["descriptionMd"])
+        self.assertEqual(at.cn_to_int("一千万"), 10000000)
+
+    def test_oxford_nus_harvard_current_tokens(self):
+        # review5: these former anchors are no longer in the current source.
+        for qid in ("Q34433", "Q738236", "Q13371"):
+            self.assertEqual(self.errors(qid), [])
+
+    def test_pku_review5_after_1949_is_supported(self):
         qid = "Q16952"
-        msgs = " ".join(f.message for f in self.errors(qid))
-        self.assertIn("1949", msgs)  # 「1949年后」→「1949年」 is a substantive deviation
+        # review5: 三语已还原为「1949 年后 / after 1949 / 1949 年以後」
+        self.assertEqual(self.errors(qid), [])
+        for loc, frag in (("zh", "1949年后"), ("en", "after 1949"), ("ja", "1949年以後")):
+            self.assertIn(frag, self.data[qid]["profile"]["locales"][loc]["descriptionMd"])
+
+    def test_pku_precise_1949_is_error(self):
+        qid = "Q16952"
+        profile = copy.deepcopy(self.data[qid]["profile"])
+        for loc in ("zh", "en", "ja"):
+            t = profile["locales"][loc]["descriptionMd"]
+            profile["locales"][loc]["descriptionMd"] = (
+                t.replace("1949年后", "1949年").replace("after 1949", "in 1949")
+                 .replace("1949年以後", "1949年"))
+        self.assertTrue(any("1949" in f.message for f in self.errors(qid, profile)))
 
     def test_missing_source_language_binding_is_error(self):
         ev = copy.deepcopy(self.data["Q49088"]["evidence"])

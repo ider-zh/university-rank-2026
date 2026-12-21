@@ -25,7 +25,7 @@
 - state 缓存（生成所用修订）：en=rev1389574589
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q13371.json`
 - Infobox 原始字段：zh 19 项 / en 19 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q13371.json`
-- 锚点词（跨语须保留）：zh=['1636', '哈佛', '剑桥', '新学院']；en=['1636', 'Harvard', 'Cambridge', 'New College']；ja=缺口
+- 锚点词（跨语须保留）：zh=['1636', '哈佛', '剑桥']；en=['1636', 'Harvard', 'Cambridge']；ja=缺口
 - 官网：en=https://harvard.edu, zh=https://harvard.edu
 
   可核实关键字段（值直接取自缓存原文）：
@@ -182,7 +182,7 @@
 - state 缓存（生成所用修订）：en=rev1389898892
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q34433.json`
 - Infobox 原始字段：zh 12 项 / en 12 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q34433.json`
-- 锚点词（跨语须保留）：zh=['1096', '牛津', '书院联邦']；en=['1096', 'Oxford', 'collegiate']；ja=缺口
+- 锚点词（跨语须保留）：zh=['1096', '牛津', '学院制']；en=['1096', 'Oxford', 'collegiate']；ja=缺口
 - 官网：en=https://ox.ac.uk/, zh=https://ox.ac.uk/
 
   可核实关键字段（值直接取自缓存原文）：
@@ -426,7 +426,7 @@ March 30, 1911`
 - state 缓存（生成所用修订）：en=rev1392201159, de=rev272252891
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q11942.json`
 - Infobox 原始字段：zh 16 项 / en 16 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q11942.json`
-- 锚点词（跨语须保留）：zh=['1855', '苏黎世', '联邦理工']；en=['1854', 'Zurich', 'Federal polytechnic']；ja=缺口
+- 锚点词（跨语须保留）：zh=['苏黎世', '联邦理工']；en=['Zurich', 'ETH']；ja=缺口
 - 官网：en=https://www.ethz.ch/, zh=https://www.ethz.ch/
 
   可核实关键字段（值直接取自缓存原文）：
@@ -504,7 +504,7 @@ March 30, 1911`
 - state 缓存（生成所用修订）：en=rev1388888868
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q738236.json`
 - Infobox 原始字段：zh 14 项 / en 14 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q738236.json`
-- 锚点词（跨语须保留）：zh=['1905', '新加坡国立大学', '医学学校']；en=['1905', 'Singapore', 'King Edward VII College of Medicine']；ja=缺口
+- 锚点词（跨语须保留）：zh=['1905', '新加坡国立大学', '医学校']；en=['1905', 'Singapore', 'King Edward VII College of Medicine']；ja=缺口
 - 官网：en=https://nus.edu.sg, zh=https://nus.edu.sg
 
   可核实关键字段（值直接取自缓存原文）：
