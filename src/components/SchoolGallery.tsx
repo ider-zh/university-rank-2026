@@ -35,7 +35,7 @@ const previewLabels = previewMode ? {
 const PART_LABELS = ['subject', 'quality', 'composition', 'diversity'] as const;
 const PART_LIMITS = [35, 30, 20, 15];
 
-const labels: Record<Locale, {
+const labels: Record<Locale | 'ja', {
   heading: string; thumbs: string; score: string; credits: string; prev: string; next: string; close: string;
   subject: string; quality: string; composition: string; diversity: string; low: string; countUnit: string;
   rightsPending: string;
@@ -50,10 +50,15 @@ const labels: Record<Locale, {
     subject: 'Subject', quality: 'Quality', composition: 'Composition', diversity: 'Diversity', low: 'Low score', countUnit: 'photos',
     rightsPending: 'Rights pending',
   },
+  ja: {
+    heading: 'キャンパス写真', thumbs: 'サムネイル', score: 'スコア', credits: '画像の出典とライセンス', prev: '前へ', next: '次へ', close: '閉じる',
+    subject: '主題', quality: '技術', composition: '構図', diversity: '多様性', low: 'スコア低め', countUnit: '枚',
+    rightsPending: '権利未確認',
+  },
 };
 
 export default function SchoolGallery({ id, locale, release }: {
-  id: string; locale: Locale; release: string;
+  id: string; locale: Locale | 'ja'; release: string;
 }) {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [localOnly, setLocalOnly] = useState<Set<string>>(() => new Set());
@@ -62,8 +67,8 @@ export default function SchoolGallery({ id, locale, release }: {
   const touchStart = useRef<number | null>(null);
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const t = labels[locale];
-  const qa = manifest?.preview ? previewLabels?.[locale] : null;
-  const captionIndex = locale === 'zh' ? 0 : 1;
+  const qa = manifest?.preview && locale !== 'ja' ? previewLabels?.[locale] : null;
+  const captionIndex = locale === 'zh' ? 0 : locale === 'ja' ? 2 : 1;
   const storageKey = `unirank-gallery:index:${id}`;
 
   useEffect(() => {

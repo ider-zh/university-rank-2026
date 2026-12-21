@@ -202,7 +202,7 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
 }
 
 export default function SchoolNews({ id, locale, apiBase = 'https://api.unirank.net' }: {
-  id: string; locale: Locale; apiBase?: string;
+  id: string; locale: NewsLocale; apiBase?: string;
 }) {
   const [feed, setFeed] = useState<{ id: string; items: NewsItem[] } | null>(null);
   useEffect(() => {

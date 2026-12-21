@@ -38,4 +38,5 @@ export const countryName = (code: string | null, locale: Locale) => code
 export const metricNames = {
   zh: { reputation: '声誉', academic: '学术', financial: '资金', faculty: '师资', alumnus: '校友' },
   en: { reputation: 'Reputation', academic: 'Academic', financial: 'Funding', faculty: 'Faculty', alumnus: 'Alumni' },
+  ja: { reputation: '評価', academic: '学術', financial: '資金', faculty: '教員', alumnus: '卒業生' },
 };

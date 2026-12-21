@@ -6,6 +6,9 @@ import SchoolNews from './SchoolNews';
 import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
 import Gaokao from './Gaokao';
+import SchoolProfileView from './SchoolProfile';
+import { copyFor, profileUrl, validateSchoolProfile } from '../lib/school-profile.mjs';
+import type { SchoolProfile } from '../lib/school-profile-types';
 import { schoolFor, schoolByCode, admissionSchools, profilePath } from '../lib/gaokao-schools';
 import { labels, type Language } from '../lib/gaokao-copy';
 import {
@@ -17,6 +20,8 @@ import {
 } from "../lib/catalog-types";
 
 const EMPTY_INTRODUCTION_IDS: string[] = [];
+const SAMPLE_PROFILE = import.meta.env.PUBLIC_SCHOOL_PROFILE_SAMPLE === 'true';
+type ProfileState = 'loading' | 'ok' | 'missing' | 'invalid';
 type Props = {
   locale: Language;
   baseUrl: string;
@@ -87,6 +92,12 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
   const [media, setMedia] = useState<UniversityMedia | null>(null);
   const [introduction, setIntroduction] = useState<Introduction | null>(null);
   const [overview,setOverview]=useState<Overview|null>(null);
+  const [schoolProfile,setSchoolProfile]=useState<SchoolProfile|null>(null);
+  const [profileState,setProfileState]=useState<ProfileState>('loading');
+  useEffect(()=>{
+    // Exposed for QA and the release monitor: ok | missing | invalid.
+    document.documentElement.dataset.profileLoad = profileState;
+  },[profileState]);
   useEffect(() => {
     if (!/^Q[1-9]\d*$/.test(id)) {
       setError(
@@ -101,6 +112,18 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
     setMedia(null);
     setIntroduction(null);
     setOverview(null);
+    setSchoolProfile(null);
+    setProfileState('loading');
+    fetch(profileUrl(release, id), { signal: controller.signal })
+      .then(async (response) => (response.ok ? response.json() : null))
+      .then((value) => {
+        if (controller.signal.aborted) return;
+        if (!value) { setProfileState('missing'); return; }
+        const result = validateSchoolProfile(value, { release, qid: id });
+        if (result.ok) { setSchoolProfile(result.profile); setProfileState('ok'); }
+        else { setProfileState('invalid'); console.warn('school-profile contract rejected', id, result.issues); }
+      })
+      .catch(() => { if (!controller.signal.aborted) setProfileState('missing'); });
     fetch(`/overviews/${release}/${id}.json`,{signal:controller.signal})
       .then(async r=>r.ok?r.json():null).then(value=>{if(value?.id===id&&value.release===release)setOverview(value);}).catch(()=>{});
     if (introductionIds.includes(id)) {
@@ -171,30 +194,37 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
     );
   const u = data.university,
     p = data.profiles[locale];
+  // Japanese pages keep catalog prose in English and take the introduction and
+  // facts from the ja profile, so headings and metadata stay honest.
+  const shown = language === 'ja' ? data.profiles.en : p;
   const country = u.countryCode
-    ? new Intl.DisplayNames([locale], { type: "region" }).of(u.countryCode)
+    ? new Intl.DisplayNames([language], { type: "region" }).of(u.countryCode)
     : "";
   const school = schoolFor(u.id);
   const teaser=overviewTeaser(overview,locale);
   return (
     <>
-      <SchoolHeader name={p.name} englishName={u.names.en} country={country || ""}
-        locale={locale} description={teaser.text||p.description} descriptionLanguage={teaser.text?teaser.language:p.descriptionLanguage}
-        website={p.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined} />
+      <SchoolHeader name={shown.name} englishName={u.names.en} country={country || ""}
+        locale={locale} description={teaser.text||shown.description} descriptionLanguage={teaser.text?teaser.language:shown.descriptionLanguage}
+        website={shown.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
+        showSummary={!schoolProfile} />
+      {schoolProfile
+        ? <SchoolProfileView profile={schoolProfile} locale={language} sample={SAMPLE_PROFILE} sourceUrl={shown.wikiUrl} />
+        : language === 'ja' && <p lang="ja" className="mt-6 text-sm text-muted">{copyFor('ja').pending}</p>}
       {school && <Gaokao school={school} locale={language} />}
-      <SchoolOverview value={overview} locale={locale} />
+      {!schoolProfile && <SchoolOverview value={overview} locale={locale} />}
       {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={locale} />}
-      <Infobox profile={p} locale={locale} />
-      <SchoolGallery id={u.id} locale={locale} release={release} />
-      <SchoolNews id={u.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} />
+      <Infobox profile={shown} locale={locale} mode={schoolProfile?'rankings-only':'full'} />
+      <SchoolGallery id={u.id} locale={language} release={release} />
+      <SchoolNews id={u.id} locale={language} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} />
       <section className="border-t border-line py-9">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">
-            {zh ? "五维表现" : "Academic profile"}
+            {zh ? "五维表现" : language === 'ja' ? "五つの指標" : "Academic profile"}
           </h2>
           <p className="text-xs text-muted">
-            {zh ? "本站名次" : "Site rank"} {u.siteRank ?? u.sourceRank} ·{" "}
-            {zh ? "综合分" : "Score"} {(u.sourceScore * 100).toFixed(2)}
+            {zh ? "本站名次" : language === 'ja' ? "サイト順位" : "Site rank"} {u.siteRank ?? u.sourceRank} ·{" "}
+            {zh ? "综合分" : language === 'ja' ? "総合スコア" : "Score"} {(u.sourceScore * 100).toFixed(2)}
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
@@ -203,7 +233,7 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
               key={key}
               className="rounded-lg border border-line bg-white/60 p-5"
             >
-              <p className="text-xs text-muted">{metricLabels[locale][key]}</p>
+              <p className="text-xs text-muted">{metricLabels[language][key]}</p>
               <p className="display mt-3 text-3xl">
                 {(u.metrics[key] * 100).toFixed(2)}
               </p>

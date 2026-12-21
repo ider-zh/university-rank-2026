@@ -12,11 +12,14 @@ export interface Introduction {
 
 export default function SchoolHeader({ name, englishName, country, locale,
   description, descriptionLanguage, website, media, introduction, polishedSummary,
+  showSummary = true,
 }: {
   name: string; englishName: string; country: string; locale: Locale;
   description: string; descriptionLanguage: Locale; website: string | null;
   media?: UniversityMedia | null; introduction?: Introduction | null;
   polishedSummary?: string;
+  /** Off when the school profile at the top of the page already carries the introduction. */
+  showSummary?: boolean;
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const zh = locale === "zh";
@@ -41,11 +44,11 @@ export default function SchoolHeader({ name, englishName, country, locale,
           </div>
           <div className="hidden shrink-0 sm:block"><SchoolLogo url={media?.logo?.url} name={name} locale={locale} large /></div>
         </div>
-        <div className="mt-6 max-w-2xl">
+        {showSummary && <div className="mt-6 max-w-2xl">
           <p lang={summary ? locale : descriptionLanguage} className="text-sm leading-7 text-white/95 md:text-base md:leading-8">
             {summary || description}
           </p>
-        </div>
+        </div>}
         <div className="mt-7 flex flex-wrap items-center gap-5 text-sm">
           <div className="sm:hidden"><SchoolLogo url={media?.logo?.url} name={name} locale={locale} /></div>
           {website && <a href={website} target="_blank" rel="noreferrer" className="border-b border-white/50 pb-1">{zh ? "学校官网" : "University website"} ↗</a>}

@@ -1,0 +1,46 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (path) => readFileSync(path, 'utf8');
+
+test('static school page reads the profile and suppresses the duplicated introduction', () => {
+  const page = read('src/pages/[locale]/university/[id].astro');
+  assert.match(page, /schoolProfileFor\(catalogRelease, university\.id\)/);
+  assert.match(page, /showSummary=\{!schoolProfile\}/);
+  assert.match(page, /\{!schoolProfile && <SchoolOverview/);
+  assert.match(page, /mode=\{schoolProfile\?'rankings-only':'full'\}/);
+  // Japanese route must be generated alongside zh/en.
+  assert.match(page, /return \['zh', 'en', 'ja'\]\.flatMap/);
+});
+
+test('dynamic school page fetches, validates and falls back', () => {
+  const component = read('src/components/UniversityDetail.tsx');
+  assert.match(component, /profileUrl\(release, id\)/);
+  assert.match(component, /validateSchoolProfile\(value, \{ release, qid: id \}\)/);
+  assert.match(component, /setProfileState\('invalid'\)/);
+  assert.match(component, /showSummary=\{!schoolProfile\}/);
+  assert.match(component, /mode=\{schoolProfile\?'rankings-only':'full'\}/);
+  assert.match(component, /dataset\.profileLoad/);
+});
+
+test('the markdown renderer never injects HTML', () => {
+  for (const file of ['src/components/Markdown.tsx', 'src/components/SchoolProfile.tsx']) {
+    const source = read(file);
+    assert.doesNotMatch(source, /dangerouslySetInnerHTML|innerHTML\s*=|set:html/);
+  }
+});
+
+test('the old catalogue infobox keeps its rankings when a profile supplies the facts', () => {
+  const infobox = read('src/components/Infobox.tsx');
+  assert.match(infobox, /mode\?: "full" \| "rankings-only"/);
+  assert.match(infobox, /const showFields = mode === "full"/);
+});
+
+test('no-school-profile builds leave the old introduction untouched', () => {
+  const page = read('src/pages/[locale]/university/[id].astro');
+  // Fallback branch still renders SchoolOverview with the verified catalogue text.
+  assert.match(page, /\{!schoolProfile && <SchoolOverview value=\{overview\} locale=\{catalogLocale\} \/>\}/);
+  // Japanese fallback states the gap instead of pretending the profile exists.
+  assert.match(page, /locale === 'ja' && <p lang="ja"/);
+});

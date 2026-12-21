@@ -75,7 +75,7 @@ export const METRICS: Metric[] = [
   "faculty",
   "alumnus",
 ];
-export const metricLabels: Record<Locale, Record<Metric, string>> = {
+export const metricLabels: Record<Locale | 'ja', Record<Metric, string>> = {
   zh: {
     reputation: "声誉",
     academic: "学术",
@@ -89,6 +89,13 @@ export const metricLabels: Record<Locale, Record<Metric, string>> = {
     financial: "Funding",
     faculty: "Faculty",
     alumnus: "Alumni",
+  },
+  ja: {
+    reputation: "評価",
+    academic: "学術",
+    financial: "資金",
+    faculty: "教員",
+    alumnus: "卒業生",
   },
 };
 export const subjectNames: Record<string, string> = {

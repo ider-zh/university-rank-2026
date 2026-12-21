@@ -1,13 +1,21 @@
 import type { CatalogProfile, Locale } from "../lib/catalog-types";
 
+/**
+ * `full` renders the catalog infobox fields and the recorded rankings.
+ * `rankings-only` is used when a school profile supplies the facts box, so the
+ * recorded rankings stay on the page without duplicating fields.
+ */
 export default function Infobox({
   profile,
   locale,
+  mode = "full",
 }: {
   profile: CatalogProfile;
   locale: Locale;
+  mode?: "full" | "rankings-only";
 }) {
-  if (!profile.infobox.length && !profile.externalRankings.length) return null;
+  const showFields = mode === "full" && profile.infobox.length > 0;
+  if (!showFields && !profile.externalRankings.length) return null;
   const zh = locale === "zh";
   const renderFields = (fields: CatalogProfile["infobox"]) => (
     <dl className="grid gap-x-10 md:grid-cols-2">
@@ -42,15 +50,15 @@ export default function Infobox({
   return (
     <section
       className="border-t border-line py-9"
-      aria-labelledby="infobox-heading"
+      aria-labelledby={showFields ? "infobox-heading" : "rankings-heading"}
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 id="infobox-heading" className="text-lg font-semibold">
-          {zh ? "学校与校园信息" : "University & campus facts"}
-        </h2>
-      </div>
-      {profile.infobox.length > 0 && (
+      {showFields && (
         <>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h2 id="infobox-heading" className="text-lg font-semibold">
+              {zh ? "学校与校园信息" : "University & campus facts"}
+            </h2>
+          </div>
           {renderFields(profile.infobox.slice(0, 8))}
           {profile.infobox.length > 8 && (
             <details className="mt-4">
@@ -65,10 +73,13 @@ export default function Infobox({
         </>
       )}
       {profile.externalRankings.length > 0 && (
-        <div className="mt-7">
-          <h3 className="mb-3 text-sm font-semibold">
+        <div className={showFields ? "mt-7" : undefined}>
+          <h2
+            id="rankings-heading"
+            className={showFields ? "mb-3 text-sm font-semibold" : "mb-4 text-lg font-semibold"}
+          >
             {zh ? "其他排名" : "Other rankings"}
-          </h3>
+          </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {profile.externalRankings.map((row) => (
               <div
