@@ -86,7 +86,7 @@ const flowNames={
   translation:'新闻三语翻译|News translation|ニュース翻訳',
   campus:'校园图片发现|Campus photos|キャンパス写真'
 };
-const flowState={...states,running:'运行中|Running|実行中',queued:'排队中|Queued|待機中',
+const flowState={...states,backoff:'等待重试|Retry wait|再試行待ち',running:'运行中|Running|実行中',queued:'排队中|Queued|待機中',
   attention:'待处理|Review|要確認',idle:'空闲|Idle|待機',complete:'已结束|Finished|終了',
   stopped:states.down,unconnected:states.pending,done:'已完成|Done|完了',failed:'失败|Failed|失敗',blocked:'阻塞|Blocked|保留'};
 let chosen='campus';
@@ -96,6 +96,7 @@ function taskName(job){
   const name=job.school?.[select.value==='0'?'zh':'en'];
   return [safe(name || (job.seq?'#'+value(job.seq):'')),job.kind?t(job.kind==='title'?'标题|Title|見出し':'摘要|Summary|要約'):'',
     ['en','zh','ja'].includes(job.target)?job.target.toUpperCase():'',
+    number(job.retryAt)?t('重试|Retry|再試行')+' × '+value(job.retries)+' · '+date(job.retryAt).slice(5,16):'',
     number(job.photos)?value(job.photos)+t(' 张候选| candidates| 枚の候補'):''].filter(Boolean).join(' · ')||'—';
 }
 function flowDetail(key,f){
@@ -124,7 +125,7 @@ function workflowView(s){
  for(const k of keys){
    const f=w[k];
    if(f.dailyFailed)alerts.push(t('校园图片日常批次失败|Daily photo run failed|写真の日次処理失敗'));
-   if(['stopped','missing','stale','unconnected'].includes(f.state))alerts.push(t(flowNames[k])+' · '+t(flowState[f.state]));
+   if(['backoff','stopped','missing','stale','unconnected'].includes(f.state))alerts.push(t(flowNames[k])+' · '+t(flowState[f.state]));
    if(f.failed)alerts.push(t(flowNames[k])+' '+fmt(f.failed)+t(' 项异常| issues| 件要確認'));
  }
  const delta=number(m.h1)&&m.h2>0?((m.h1/m.h2-1)*100).toFixed(1)+'%':'—';
@@ -140,7 +141,7 @@ function workflowView(s){
  '<div class="monitor"><div class="overview">'+row('<h3>'+t('Agent 工作流|Agent workflows|Agent ワークフロー')+'</h3>','<a href="https://api.unirank.net/api/v1/operations" target="_blank" rel="noopener">API ↗</a>')+
  '<div class="flowline titles"><span>'+t('工作流|Workflow|処理')+'</span><span>'+t('状态|State|状態')+'</span><span>'+t('执行 / 排队|Live / Queue|実行 / 待ち')+'</span><span>Token · 24 h</span><span>'+t('每小时结束数|Hourly results|毎時の終了数')+'</span></div>'+
  keys.map(k=>{
-   const f=w[k],tone=f.state==='running'?'on':['attention','stopped','missing','stale'].includes(f.state)?'issue':'';
+   const f=w[k],tone=f.state==='running'?'on':['backoff','attention','stopped','missing','stale'].includes(f.state)?'issue':'';
    return '<button class="flowline" data-flow="'+k+'" aria-controls="detail" aria-pressed="'+(chosen===k)+'"><b>'+t(flowNames[k])+'</b><span class="'+tone+'">'+t(flowState[f.state]||states.missing)+'</span><span>'+value(f.active)+' / '+value(f.backlog)+'</span><span>'+value(f.tokens)+'</span><span>'+heat(f.hours)+'</span></button>';
  }).join('')+'<p>'+t('选择一行查看任务。色块从左到右为近 24 个整点时段，含本小时。颜色越深，该工作流结束的任务越多。横线表示无数据。|Select a row. Darker cells mean more results within that workflow across 24 hourly bins, including this hour. A dash means unavailable.|行を選択。濃い色ほど各処理の終了数が多く、右端は進行中の時間帯です。横線は未集計です。')+'</p></div>'+
  '<aside id="detail" tabindex="-1">'+flowDetail(chosen,w[chosen])+'</aside></div></section>';

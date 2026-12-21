@@ -141,21 +141,26 @@ def translation(now, readonly, news, data):
           UNION ALL SELECT qid,target,unixepoch(translatedAt),'summary' FROM news_summaries
           ORDER BY t DESC""").fetchall()
         waiting = db.execute("""WITH targets(target) AS (VALUES ('en'),('ja'),('zh'))
-          SELECT n.qid,t.target FROM news n CROSS JOIN targets t WHERE n.status='approved'
+          SELECT n.qid,t.target,r.tries,r.next FROM news n CROSS JOIN targets t
+          LEFT JOIN news_retry r ON r.qid=n.qid AND r.original=n.title AND r.language=n.language
+          WHERE n.status='approved'
           AND NOT (lower(substr(n.language,1,2))=t.target AND
           (t.target!='zh' OR lower(n.language) NOT IN ('zh-hant','zh-tw','zh-hk','zh-mo')))
           AND NOT EXISTS (SELECT 1 FROM news_titles s WHERE s.qid=n.qid AND s.original=n.title
           AND s.language=n.language AND s.target=t.target)
-          GROUP BY n.qid,n.title,n.language,t.target ORDER BY max(n.publishedAt) DESC LIMIT 3""").fetchall()
+          GROUP BY n.qid,n.title,n.language,t.target ORDER BY
+          CASE WHEN r.next>? THEN r.next ELSE 0 END,max(n.publishedAt) DESC LIMIT 3""",(now*1000,)).fetchall()
     with readonly(news/"inference.sqlite") as db:
         running = [dict(kind=k,result="running") for k, in db.execute(
             "select kind from slots where expires>? and kind in ('title','summary')",(now*1000,))]
     backlog=data["translation"]["backlog"]
+    delayed=bool(waiting and (waiting[0][3] or 0)>now*1000)
     return dict(state="stopped" if not data["translator"]["running"] else
-                "running" if running else "queued" if backlog else "idle",
+                "running" if running else "backoff" if delayed else "queued" if backlog else "idle",
                 recent=[task(q,t,"done",target=l,kind=k) for q,l,t,k in rows[:3]],
                 active=len(running),current=running,backlog=backlog,
-                queued=[task(q,None,"queued",target=l,kind="title") for q,l in waiting],
+                queued=[task(q,None,"queued",target=l,kind="title",retries=n,
+                             retryAt=t//1000 if t and t>now*1000 else None) for q,l,n,t in waiting],
                 hours=history((r[2] for r in rows if r[2]),now))
 
 

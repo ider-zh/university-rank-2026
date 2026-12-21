@@ -63,7 +63,7 @@ def schools(path):
 
 
 def public_task(item, labels):
-    result = {k:item[k] for k in ("at","photos","seq") if valid(item.get(k))}
+    result = {k:item[k] for k in ("at","photos","seq","retries","retryAt") if valid(item.get(k))}
     for k, options in {"result":("done","failed","blocked","running","queued"),
                        "kind":("title","summary"),"target":("zh","en","ja")}.items():
         if item.get(k) in options:
@@ -80,7 +80,7 @@ def workflow(item, now, labels):
         return {"state":"missing"}
     if not -5 <= now-item["at"] <= 120 or item["at"]//3600 != now//3600:
         return {"state":"stale"}
-    if item.get("state") not in ("running","queued","idle","attention","complete","stopped","unconnected"):
+    if item.get("state") not in ("running","queued","idle","backoff","attention","complete","stopped","unconnected"):
         return {"state":"missing"}
     out = {"state":item["state"],"at":item["at"],"tokens":None}
     if item["state"]=="unconnected":
