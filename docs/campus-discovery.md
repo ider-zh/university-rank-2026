@@ -21,6 +21,16 @@ python -m backend.campus.worker --staging-dir archives/ten --review-file archive
 
 --review-file 模式只读本地证据，不调用 HTTP、SSH、模型和数据库。复跑按页码、规范化来源和原作哈希拦截，已接纳记录会检查实际 WebP 内容。计划和预览分别按提示、输入字节索引。--resume 读取原队列及单校检查点，仅处理未完成或失败学校。相同工作目录一次运行一个 worker。采集站点依据 [Wikimedia Robot policy](https://wikitech.wikimedia.org/wiki/Robot_policy) 的 Action API 和媒体接口规则，使用低频 JSON 批量元数据和标准图地址，禁止 archive 路径。外采上限 2，当前 worker 主循环串行。两次网络异常后熔断 300 秒，429 或 5xx 按域暂停至少 900 秒并取更长的 Retry-After，保存 pause-域名.json，当前进程不再访问该域。缓存可继续使用。
 
+## 正式 worker 自动发现回放
+
+[十校自动验证](../reports/campus-automatic/README.md)给出了逐校命中、漏选、参考集外照片、实际网络测试与失败退出证据。用独立输出目录运行。固定输入来自普通采集留下的 requests.jsonl、http、errors（如有）、plans 和 vision。按 URL、响应 SHA-256、规划提示及预览字节匹配。缺失请求只记录缺口，禁止联网、调用模型和读写相册库。输入包的完整性应先用其校验脚本验证。
+
+```powershell
+python -X utf8 -m backend.campus.worker --replay-cache archives/ten --baseline archives/ten/baseline.json --staging-dir archives/automatic-check --qids Q49088,Q336264,Q221653 --per-qid-limit 10 --run-id pilot
+```
+
+回放的 selected 表示该运行累计保存数量，staged_this_invocation 表示本次写入的文件组数，new_photos 恒为零。同一运行号加 --resume 会复用已完成的学校。更换运行号会排除已保存的照片，再尝试其它记录。未满配额且遇到源错误的学校会保留失败状态以便续跑。已取得部分结果时整轮为 partial，整轮无产出且所有学校失败时为 failed，两者均退出 1。
+
 ## 部署准备
 
 1. 先在隔离环境安装本分支 backend/campus 和现有 scripts/campus、排名数据、Python 依赖。沿用 227 上现有 OpenCode 1.19.6、禁止工具的校园配置和共享推理租约池。不要运行 configure.py 的安装入口，不改现有权限、凭据、数据库角色或服务。离线部署包中 baseline.json 是实测日期的指纹索引。新一轮应将新增来源和已选文件指纹一并加入基准，按当时线上相册覆盖更新 current 记录。基线数组的每条记录包含 hash、dhash，可附 source、pageid、sha1、qid 和 set。服务文件将基准固定在工作目录的 archives/discovery/baseline.json，缺失会报错。

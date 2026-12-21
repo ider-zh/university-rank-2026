@@ -52,10 +52,25 @@ class Paused(RuntimeError):
     pass
 
 
+class CacheMiss(FileNotFoundError):
+    """An input was not captured. Never fall through to the network."""
+
+
 class Capture:
-    def __init__(self, root: Path, offline=False, concurrency=1):
+    def __init__(self, root: Path, offline=False, concurrency=1, replay=None):
         self.root = root
-        self.offline = offline
+        self.offline = offline or replay is not None
+        self.replay = replay
+        self.receipts = {}
+        if replay is not None:
+            for line in (replay / "requests.jsonl").read_text(encoding="utf8").splitlines():
+                item = json.loads(line)
+                if item.get("status") == 200 or (
+                    item.get("status") == 301
+                    and item.get("url") == "https://thumb.wikimedia.org/robots.txt"
+                    and item.get("location") == "https://commons.wikimedia.org/"
+                ):
+                    self.receipts[item["key"]] = item
         self.slots = threading.BoundedSemaphore(min(concurrency, 2))
         self.locks = {h: threading.Lock() for h in [COMMONS, *MEDIA, LIVE]}
         self.locks["en.wikipedia.org"] = self.locks[COMMONS]
@@ -124,6 +139,32 @@ class Capture:
 
     def _read(self, host, url):
         key = sha(url.encode())
+        if self.replay is not None:
+            record = self.receipts.get(key)
+            if not record:
+                self.log(mode="replay", hit=False, key=key, url=url)
+                raise CacheMiss(key)
+            if record["url"] != url:
+                raise ValueError("capture URL mismatch")
+            if (
+                url == "https://thumb.wikimedia.org/robots.txt"
+                and record["status"] == 301
+                and record.get("location") == "https://commons.wikimedia.org/"
+            ):
+                data = b""
+            else:
+                path = self.replay / "http" / key
+                if isinstance(record.get("start"), (int, float)):
+                    # API responses containing errors are archived separately to
+                    # avoid poisoning live HTTP cache entries.
+                    error = self.replay / "errors" / f"{key}-{record['start']}.json"
+                    if error.is_file():
+                        path = error
+                data = path.read_bytes()
+                if sha(data) != record.get("sha256"):
+                    raise ValueError("capture body mismatch")
+            self.log(mode="replay", hit=True, key=key, url=url, sha256=sha(data))
+            return data, key
         path = self.root / "http" / key
         if path.is_file() and (
             self.offline

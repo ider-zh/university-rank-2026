@@ -1,0 +1,11 @@
+﻿qid,school,current,initialAuto,initialHits,manual,auto10,hits10,outside10,miss10,autoExpanded,hitsExpanded,outsideExpanded,missExpanded,priorExclusionsSelected,resumeAdded,nextRunDistinct,nextRunReaccepted,exhaustedAdded,expandedRepeatAdded,expandedRepeatDuplicates,expandedInputMiss,expandedSourceErrors,newPhotos
+Q49088,Columbia University,1,14,10,10,10,6,4,4,14,10,4,0,0,0,4,0,0,0,17,72,3,0
+Q336264,Kyoto University,0,14,10,10,10,7,3,3,13,10,3,0,0,0,3,0,0,0,14,17,4,0
+Q221653,Utrecht University,0,12,8,10,10,6,4,4,17,10,7,0,0,0,7,0,0,0,17,51,4,0
+Q34433,University of Oxford,1,10,8,10,10,8,2,2,13,10,3,0,0,0,3,0,0,0,14,52,5,0
+Q180865,University of Toronto,1,4,3,10,10,6,4,4,15,10,5,0,0,0,5,0,0,0,15,109,5,0
+Q16955,Tsinghua University,1,14,10,10,10,7,3,3,14,10,4,0,0,0,4,0,0,0,14,81,5,0
+Q487556,University of Sydney,0,17,10,10,10,8,2,2,17,10,7,0,0,0,7,0,0,0,18,42,6,0
+Q11942,ETH Zurich,1,16,10,10,10,8,2,2,16,10,6,0,0,0,6,0,0,0,17,58,1,0
+Q738236,National University of Singapore,1,18,10,10,10,6,4,4,17,10,7,0,0,0,7,0,0,0,18,44,2,0
+Q152838,University of Göttingen,0,10,7,10,10,7,3,3,13,10,3,0,0,0,3,0,0,0,13,77,4,0

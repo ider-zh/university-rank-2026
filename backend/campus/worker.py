@@ -40,7 +40,7 @@ def summarize(run_id, results, started):
         errors=sum(len(r["detail"]["errors"]) for r in results),
     )
     status = "succeeded"
-    if not results or totals["failed_schools"] == len(results):
+    if not results or (totals["failed_schools"] == len(results) and not totals["selected"]):
         status = "failed"
     elif totals["failed_schools"] or totals["failed"]:
         status = "partial"
@@ -108,6 +108,7 @@ def run(args):
             (args.qids and args.qids != qids)
             or queue["isolated"] != isolated
             or queue["review"] != bool(reviews)
+            or queue.get("replay") != (str(args.replay_cache.resolve()) if args.replay_cache else None)
         ):
             raise ValueError("resume queue or mode mismatch")
         args.per_qid_limit = queue["limit"]
@@ -122,14 +123,22 @@ def run(args):
             raise ValueError("expected eligible ranking QIDs")
         save(
             state,
-            {"qids": qids, "limit": args.per_qid_limit, "isolated": isolated, "review": bool(reviews)},
+            {
+                "qids": qids,
+                "limit": args.per_qid_limit,
+                "isolated": isolated,
+                "review": bool(reviews),
+                "replay": str(args.replay_cache.resolve()) if args.replay_cache else None,
+            },
         )
     if journal:
         journal.begin(args, qids)
-    capture = Capture(root, offline=reviews is not None, concurrency=args.max_concurrency)
+    capture = Capture(
+        root, offline=reviews is not None, concurrency=args.max_concurrency, replay=args.replay_cache
+    )
     results = []
     try:
-        if args.trigger == "timer" and reviews is None:
+        if args.trigger == "timer" and not capture.offline:
             # A failed egress probe should not consume 31 local inference calls.
             for url in (API, WIKI):
                 try:
@@ -167,6 +176,16 @@ def run(args):
             error=str(exc) if isinstance(exc, Paused) else type(exc).__name__,
             pending=qids[len(results) :],
         )
+    if args.replay_cache:
+        checkpoint_count = sum(len(prior.get(r["qid"], [])) for r in results)
+        report.update(
+            mode="raw-cache-replay",
+            http_requests=0,
+            model_calls=0,
+            new_photos=0,
+            staged_this_invocation=report["totals"]["selected"] - checkpoint_count,
+            uncached_attempts=sum(r["detail"]["uncached"] for r in results),
+        )
     save(run_dir / "report.json", report)
     if journal:
         journal.finish(report)
@@ -189,6 +208,9 @@ def build_parser():
     p.add_argument("--staging-dir", type=Path, help="Isolated collection directory. No DB.")
     p.add_argument("--baseline", type=Path, help="JSON array of existing photo fingerprints")
     p.add_argument(
+        "--replay-cache", type=Path, help="Read-only HTTP and inference inputs. Never fetch misses."
+    )
+    p.add_argument(
         "--review-file", type=Path, help="Replay reviewed captures from staging, network disabled"
     )
     p.add_argument(
@@ -205,6 +227,14 @@ def main(argv):
     parser = build_parser()
     args = parser.parse_args(argv)
     args.qids = list(dict.fromkeys(q.strip() for q in args.qids.split(",") if q.strip()))
+    if args.replay_cache and (
+        not args.staging_dir
+        or args.review_file
+        or args.remote_227
+        or args.staging_dir.resolve().is_relative_to(args.replay_cache.resolve())
+        or (args.report and args.report.resolve().is_relative_to(args.replay_cache.resolve()))
+    ):
+        parser.error("--replay-cache requires separate staging and cannot use review input or SSH")
     if args.review_file and args.trigger == "timer":
         parser.error("review input is only supported for manual offline runs")
     if args.resume and not args.run_id:

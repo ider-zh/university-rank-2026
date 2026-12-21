@@ -114,6 +114,19 @@ def decide(candidate: Candidate, anchors: list[str]) -> tuple[str, str | None]:
     }
     if candidate.qid in conflicts and re.search(conflicts[candidate.qid], categorized):
         return "rejected", "other university (same-name or unrelated institution)"
+    number = r"\b(?:building|bldg)\.?\s*(?:no\.?\s*|#\s*)?(\d{1,3})\b"
+    title_number = re.search(number, candidate.title, re.IGNORECASE)
+    description_number = re.search(number, candidate.description, re.IGNORECASE)
+    if title_number and description_number and title_number[1] != description_number[1]:
+        return "rejected", "conflicting building numbers"
+    # A viewpoint on campus alone does not establish the subject of a city view.
+    if re.search(
+        r"^(?:a |the )?(?:cityscape|city skyline|city panorama)\b", candidate.description, re.IGNORECASE
+    ) or (
+        re.search(r"(?:^|\|)(?:views of|panoramas of|skylines of) ", candidate.categories, re.IGNORECASE)
+        and re.search(r"\b(?:photographed from|taken from|fotografiert vo[mn])\b", body)
+    ):
+        return "rejected", "city view or ambiguous campus viewpoint"
     if re.search(
         r"\b(portrait|portraits|logo|seal|shield|coat of arms|emblem|map|maps|"
         r"diagram|painting|drawing|lithograph|watercolour|watercolor|tunnel)\b",

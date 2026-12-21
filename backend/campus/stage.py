@@ -9,10 +9,14 @@ import requests
 from PIL import Image, ImageOps
 
 from . import discover, inference, sources
-from .fetch import atomic, save, sha
+from .fetch import CacheMiss, atomic, save, sha
 from .fingerprints import signature
 
 NEAR = 6
+
+
+class Undersized(ValueError):
+    pass
 
 
 def process_image(raw):
@@ -21,7 +25,7 @@ def process_image(raw):
             raise ValueError("expected bounded JPEG")
         image = ImageOps.exif_transpose(source).convert("RGB")
     if image.width < discover.MIN_WIDTH or image.height < discover.MIN_HEIGHT:
-        raise ValueError("decoded dimensions below minimum")
+        raise Undersized("decoded dimensions below minimum")
     preview = image.copy()
     preview.thumbnail((768, 768), Image.Resampling.LANCZOS)
     jpg = BytesIO()
@@ -69,7 +73,7 @@ def review_batch(root, qid, reviews):
         yield [(page, receipt["key"], receipt["label"], (entry, receipt))]
 
 
-def screen(root, qid, c, raw, index, remote, review):
+def screen(root, qid, c, raw, index, remote, review, replay=None):
     processed = process_image(raw)
     sig = signature(processed["webp"])
     dist, closest = min(index.nearest(sig), index.nearest(signature(raw)))
@@ -79,6 +83,8 @@ def screen(root, qid, c, raw, index, remote, review):
     tag = sha(jpeg)
     if review:
         rec = json.loads((root / "vision" / f"{qid}-{tag}.json").read_bytes())
+    elif replay:
+        rec = inference.invoke(root, qid, jpeg=jpeg, replay=replay)
     else:
         rec = inference.invoke(root, qid, jpeg=jpeg, remote=remote)
     v = rec["result"]
@@ -129,14 +135,16 @@ def school(capture, index, qid, names, args, reviews, prior=()):
         "rejected": 0,
         "failed": 0,
         "duplicate": 0,
+        "uncached": 0,
         "photos": list(prior),
         "decisions": [],
         "errors": [],
     }
     errors = detail["errors"]
+    resolved = set()
     try:
         if reviews is None:
-            plan = inference.plan(root, qid, names, args.remote_227)
+            plan = inference.plan(root, qid, names, args.remote_227, replay=capture.replay)
             batches = sources.batches(capture, qid, names, plan, errors)
             anchors = [names["en"], names.get("zh", "")] + [
                 a for a in plan["aliases"] if " " in a or not a.isascii()
@@ -150,11 +158,15 @@ def school(capture, index, qid, names, args, reviews, prior=()):
                 c = discover._page_to_candidate(qid, page)
                 if c is None:
                     continue
+                if c.source_url in resolved:
+                    continue
                 review = rest[0] if rest else None
                 reason = discover.rights_issue(c)
                 action = "rejected" if reason else "selected"
                 if not review and not reason:
-                    action, reason = discover.decide(c, anchors)
+                    action, reason = discover.decide(
+                        c, anchors + list(sources.landmark_anchors(plan, names, c.categories))
+                    )
                 if index.known(c):
                     action, reason = "duplicate", "source ID or original SHA1"
                 elif c.mime != "image/jpeg" or not c.metadata["thumb"]:
@@ -174,15 +186,23 @@ def school(capture, index, qid, names, args, reviews, prior=()):
                             and hashlib.sha1(raw).hexdigest() != c.metadata["sha1"]
                         ):
                             raise ValueError("original SHA1 mismatch")
-                        action, reason, row = screen(root, qid, c, raw, index, args.remote_227, review)
+                        action, reason, row = screen(
+                            root, qid, c, raw, index, args.remote_227, review, capture.replay
+                        )
                         if row:
                             row.update(metadataKey=key, bodyKey=body, method=label, run=args.run_id)
                             save(root / "accepted" / qid / (row["hash"] + ".json"), row)
                             index.add(row)
                             detail["photos"].append(row)
+                    except CacheMiss as exc:
+                        action, reason = "uncached", str(exc)
+                    except Undersized as exc:
+                        action, reason = "rejected", str(exc)
                     except Exception as exc:  # noqa: BLE001 - isolate failed downloads and inference
                         action, reason = "failed", f"{type(exc).__name__}: {exc}"
                         errors.append(reason)
+                if action != "uncached":
+                    resolved.add(c.source_url)
                 detail["candidates"] += 1
                 detail[action] += 1
                 detail["decisions"].append(
@@ -203,7 +223,7 @@ def school(capture, index, qid, names, args, reviews, prior=()):
         errors.append(f"{type(exc).__name__}: {exc}")
     if detail["selected"] >= args.per_qid_limit:
         status = "succeeded"
-    elif errors:
+    elif errors or (detail["uncached"] and not (detail["selected"] or detail["duplicate"])):
         status = "failed"
     else:
         status = "succeeded" if detail["selected"] or detail["duplicate"] else "no_candidate"

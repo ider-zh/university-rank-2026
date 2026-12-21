@@ -211,6 +211,132 @@ def test_timer_probes_before_inference(tmp_path):
         plan.assert_not_called()
 
 
+def test_replay_requires_separate_output(tmp_path):
+    cache = str(tmp_path)
+    for flags in (
+        [],
+        ["--staging-dir", cache],
+        ["--staging-dir", str(tmp_path / "out")],
+        ["--staging-dir", str(tmp_path.parent), "--report", str(tmp_path / "requests.jsonl")],
+        ["--staging-dir", str(tmp_path.parent), "--remote-227"],
+    ):
+        with pytest.raises(SystemExit):
+            worker.main(["--replay-cache", cache, *flags])
+
+
+def test_raw_replay_no_model_or_network_fallback(tmp_path):
+    src, dest = tmp_path / "source", tmp_path / "out"
+    src.mkdir()
+    dest.mkdir()
+    qid = "Q336264"
+    names = next(r["names"] for r in worker.load_ranking() if r["id"] == qid)
+    plan = {
+        "aliases": ["Kyoto University"],
+        "landmarks": ["Clock tower"],
+        "categories": ["Kyoto University"],
+        "scenes": ["campus"],
+    }
+    with patch.object(stage.inference, "invoke") as invoke_plan:
+        stage.inference.plan(src, qid, names)
+        prompt = invoke_plan.call_args.kwargs["prompt"]
+    digest = sha(prompt.encode())
+    plan_path = src / "plans" / f"{qid}-{digest}.json"
+    record = {
+        "qid": qid,
+        "model": "newapi/qwen4-35b-a3b",
+        "route": "1.19.6",
+        "prompt": prompt,
+        "promptHash": digest,
+        "result": plan,
+    }
+    save(plan_path, record)
+    buf = io.BytesIO()
+    Image.new("RGB", (1024, 768), "blue").save(buf, "JPEG")
+    jpeg = buf.getvalue()
+    tag = sha(stage.process_image(jpeg)["preview"])
+    model_path = src / "vision" / f"{qid}-{tag}.json"
+    save(
+        model_path,
+        {
+            "qid": qid,
+            "route": "direct",
+            "model": "qwen4-35b-a3b",
+            "sha256": tag,
+            "result": {"image": True, "theme": 23, "technical": 18, "composition": 15},
+        },
+    )
+    params = {
+        "action": "query",
+        "format": "json",
+        "maxlag": 5,
+        "prop": "imageinfo",
+        "iiprop": "url|size|mime|sha1|extmetadata|timestamp",
+        "iiurlwidth": 1280,
+        "generator": "search",
+        "gsrnamespace": 6,
+        "gsrlimit": 35,
+        "gsrsearch": '"Kyoto University" campus',
+    }
+    url = requests.Request("GET", fetch.API, params=params).prepare().url
+    metadata = json.dumps({"query": {"pages": {"55": page()}}}).encode()
+    image = page()["imageinfo"][0]["thumburl"]
+    for target, body in [
+        (url, metadata),
+        ("https://thumb.wikimedia.org/robots.txt", b""),
+        (image, jpeg),
+    ]:
+        key = sha(target.encode())
+        Capture(src).log(url=target, status=200, key=key, sha256=sha(body))
+        fetch.atomic(src / "http" / key, body)
+    args = ["--replay-cache", str(src), "--qids", qid, "--per-qid-limit", "1"]
+    with (
+        patch.object(requests.Session, "get") as network,
+        patch.object(stage.inference.subprocess, "run") as model,
+    ):
+        code, r = invoke(dest, args)
+        assert code == 0 and r["totals"]["selected"] == 1 and r["new_photos"] == 0
+        assert len(list((dest / "accepted").rglob("*.json"))) == 1
+        assert not (src / "accepted").exists()
+        code, r = invoke(dest, args)
+        assert r["totals"]["selected"] == 0 and r["totals"]["duplicate"] == 1
+        with pytest.raises(fetch.CacheMiss):
+            stage.inference.invoke(dest, qid, jpeg=b"not captured", replay=src)
+        save(plan_path, dict(record, qid="Q12345"))
+        with pytest.raises(ValueError, match="identity mismatch"):
+            stage.inference.plan(dest, qid, names, replay=src)
+        fetch.atomic(src / "http" / sha(url.encode()), b"{}")
+        with pytest.raises(ValueError, match="body mismatch"):
+            Capture(dest, replay=src).get(fetch.API, params)
+        model.assert_not_called()
+        network.assert_not_called()
+
+
+def test_corroborated_landmark_and_building_conflict():
+    names = {"en": "University of Example"}
+    plan = {
+        "landmarks": ["Example Observatory", "Clock Tower", "Jones Library"],
+        "categories": ["Category:Jones Library"],
+    }
+    assert list(
+        sources.landmark_anchors(plan, names, "Clock Tower|Jones Library|Example Observatory")
+    ) == ["Jones Library", "Example Observatory"]
+    c = discover._page_to_candidate("Q336264", page())
+    c.title = "File:Kyoto University Research Bldg No 12.jpg"
+    c.description = "Research Building No. 14"
+    assert discover.decide(c, ["Kyoto University"]) == ("rejected", "conflicting building numbers")
+    c.description = "Photographed from the observation tower."
+    c.categories = "Views of the city|Kyoto University"
+    assert discover.decide(c, ["Kyoto University"])[0] == "rejected"
+
+
+def test_limited_source_failure_preserves_partial_yield():
+    detail = {k: 0 for k in ("candidates", "selected", "rejected", "duplicate", "failed")}
+    detail.update(selected=1, candidates=1, errors=["metadata timeout"])
+    report = worker.summarize("test", [{"qid": "Q1", "status": "failed", "detail": detail}], 0)
+    assert report["status"] == "partial"
+    assert report["totals"]["failed_schools"] == 1
+
+
 def test_review_replay_without_inference_or_transport(tmp_path):
     q = "Q336264"
     p = page()

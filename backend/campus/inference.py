@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from . import config
-from .fetch import save
+from .fetch import CacheMiss, save
 
 # The same program runs on the deployment host or via SSH from a capture machine.
 PROGRAM = """
@@ -32,14 +32,50 @@ with tempfile.TemporaryDirectory() as wd:
 KEYS = ("aliases", "landmarks", "scenes", "categories")
 
 
-def invoke(root, qid, prompt="", jpeg=b"", remote=False):
+def validate_plan(rec):
+    for k in KEYS:
+        values = rec["result"][k]
+        if (
+            not isinstance(values, list)
+            or not 1 <= len(values) <= 20
+            or not all(isinstance(s, str) and 2 <= len(s.strip()) <= 150 for s in values)
+        ):
+            raise ValueError("invalid plan " + k)
+
+
+def invoke(root, qid, prompt="", jpeg=b"", remote=False, replay=None):
     request = {"qid": qid, "prompt": prompt, "jpeg": base64.b64encode(jpeg).decode()}
     tag = hashlib.sha256(jpeg or prompt.encode()).hexdigest()
-    folder = root / ("vision" if jpeg else "plans")
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = (replay or root) / ("vision" if jpeg else "plans")
     path = folder / f"{qid}-{tag}.json"
     if path.exists():
-        return json.loads(path.read_text(encoding="utf8"))
+        rec = json.loads(path.read_text(encoding="utf8"))
+        if (
+            rec.get("error")
+            or rec.get("qid") != qid
+            or rec.get("sha256" if jpeg else "promptHash") != tag
+            or (
+                not jpeg
+                and (
+                    rec.get("model") != "newapi/qwen4-35b-a3b"
+                    or rec.get("route") != "1.19.6"
+                    or rec.get("prompt") != prompt
+                )
+            )
+        ):
+            raise ValueError("cached inference identity mismatch")
+        if not jpeg:
+            validate_plan(rec)
+        if replay:
+            with (root / "replayed-model.jsonl").open("a", encoding="utf8") as out:
+                print(
+                    json.dumps({"qid": qid, "key": tag, "model": rec["model"], "route": rec["route"]}),
+                    file=out,
+                )
+        return rec
+    if replay:
+        raise CacheMiss(tag)
+    folder.mkdir(parents=True, exist_ok=True)
     if remote:
         import shlex
 
@@ -74,19 +110,12 @@ def invoke(root, qid, prompt="", jpeg=b"", remote=False):
     if rec.get("error") or rec["qid"] != qid or (rec["sha256"] if jpeg else rec["promptHash"]) != tag:
         raise RuntimeError(rec.get("error", "inference identity mismatch"))
     if not jpeg:
-        for k in KEYS:
-            values = rec["result"][k]
-            if (
-                not isinstance(values, list)
-                or not 1 <= len(values) <= 20
-                or not all(isinstance(s, str) and 2 <= len(s.strip()) <= 150 for s in values)
-            ):
-                raise ValueError("invalid plan " + k)
+        validate_plan(rec)
     save(path, rec)
     return rec
 
 
-def plan(root: Path, qid, names, remote=False):
+def plan(root: Path, qid, names, remote=False, replay=None):
     prompt = (
         "Plan Wikimedia Commons photo searches for this university only. "
         "Give multilingual names (English, Chinese, local language), six specific campus "
@@ -96,4 +125,4 @@ def plan(root: Path, qid, names, remote=False):
         "with four arrays of strings keyed aliases, landmarks, scenes, categories. Data: "
         + json.dumps([qid, names], ensure_ascii=False)
     )
-    return invoke(root, qid, prompt=prompt, remote=remote)["result"]
+    return invoke(root, qid, prompt=prompt, remote=remote, replay=replay)["result"]
