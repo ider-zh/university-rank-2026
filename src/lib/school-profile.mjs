@@ -66,17 +66,25 @@ export function isProfileLocale(value) {
  * its introduction and facts box read 日本語. When the catalogue has no name for
  * the locale, fall back to the profile's own `name` fact with emphasis removed.
  */
-export function profileDisplayName(profile, locale, catalogName) {
+export function profileDisplayName(profile, locale, catalogName, englishName) {
   if (typeof catalogName === 'string' && catalogName.trim()) return catalogName.trim();
   const entry = profile?.locales?.[locale];
   const field = Array.isArray(entry?.infobox)
     ? entry.infobox.find((item) => item && item.key === 'name')
     : null;
   if (!field || typeof field.valueMd !== 'string') return '';
-  return field.valueMd
+  const name = field.valueMd
     .replace(/\*+/g, '')
     .replace(/[ \t\u3000]+/g, ' ')
     .trim();
+  // "京都大学（Kyoto University）" would repeat the English name printed right
+  // under the heading, so drop a trailing gloss that only restates it.
+  const gloss = name.match(/^(.*?)\s*[（(]([^（）()]*)[）)]$/);
+  if (gloss && typeof englishName === 'string') {
+    const letters = (text) => text.toLowerCase().replace(/[^a-z]+/g, '');
+    if (letters(gloss[2]) && letters(gloss[2]) === letters(englishName)) return gloss[1].trim();
+  }
+  return name;
 }
 
 function issue(code, path, detail) {

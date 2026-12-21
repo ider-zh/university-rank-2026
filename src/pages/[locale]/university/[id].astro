@@ -43,7 +43,7 @@ const schoolProfile = lookup.status === 'ok' ? lookup.profile : null;
 // instead of being titled with the English proper noun.
 const heroName =
   (university.names as Record<string, string | undefined>)[locale] ||
-  (schoolProfile ? profileDisplayName(schoolProfile, locale) : '') ||
+  (schoolProfile ? profileDisplayName(schoolProfile, locale, '', university.names.en) : '') ||
   profile.name;
 const profileSample = import.meta.env.PUBLIC_SCHOOL_PROFILE_SAMPLE === 'true';
 const copy = copyFor(locale);

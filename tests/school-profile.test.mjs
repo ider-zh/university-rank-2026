@@ -194,4 +194,10 @@ test('page heading falls back to the profile name when the catalogue has no ja n
   assert.equal(profileDisplayName(profile, 'ja'), '清華大学');
   assert.equal(profileDisplayName(undefined, 'ja'), '');
   assert.equal(profileDisplayName({ locales: {} }, 'ja'), '');
+  // A trailing gloss that only repeats the English name is dropped.
+  const kyoto = {
+    locales: { ja: { infobox: [{ key: 'name', valueMd: '**京都大学**（Kyoto University）' }] } },
+  };
+  assert.equal(profileDisplayName(kyoto, 'ja', '', 'Kyoto University'), '京都大学');
+  assert.equal(profileDisplayName(kyoto, 'ja', ''), '京都大学（Kyoto University）');
 });

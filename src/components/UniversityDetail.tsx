@@ -201,7 +201,7 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
   // the profile's own name fact, so a ja page is not titled in English.
   const heroName =
     (u.names as Record<string, string | undefined>)[language] ||
-    (schoolProfile ? profileDisplayName(schoolProfile, language) : '') ||
+    (schoolProfile ? profileDisplayName(schoolProfile, language, '', u.names.en) : '') ||
     shown.name;
   const country = u.countryCode
     ? new Intl.DisplayNames([language], { type: "region" }).of(u.countryCode)

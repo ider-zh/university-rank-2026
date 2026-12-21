@@ -21,6 +21,7 @@ export function profileDisplayName(
   profile: unknown,
   locale: string,
   catalogName?: string | null,
+  englishName?: string | null,
 ): string;
 export function markdownIssues(text: string): string[];
 export function inlineTokens(text: string): InlineToken[];
