@@ -42,8 +42,18 @@ test_38493_is_supported_not_unreported (test_real_corpus.RealNumberEvidenceTests
 test_current_revision_field_has_38493 (test_real_corpus.RealNumberEvidenceTests.test_current_revision_field_has_38493) ... ok
 test_snapshot_conflict_is_review (test_real_corpus.RealNumberEvidenceTests.test_snapshot_conflict_is_review) ... ok
 test_unsupported_number_still_errors (test_real_corpus.RealNumberEvidenceTests.test_unsupported_number_still_errors) ... ok
+test_columbia_unsupported_breakdown_is_real_error (test_real_three.RealThreeTests.test_columbia_unsupported_breakdown_is_real_error) ... ok
+test_conflicts_stay_review (test_real_three.RealThreeTests.test_conflicts_stay_review) ... ok
+test_founded_established_alias (test_real_three.RealThreeTests.test_founded_established_alias) ... ok
+test_king_college_alias_for_zh_anchor (test_real_three.RealThreeTests.test_king_college_alias_for_zh_anchor) ... ok
+test_kyoto_false_positives_cleared (test_real_three.RealThreeTests.test_kyoto_false_positives_cleared) ... ok
+test_month_and_word_number_normalization (test_real_three.RealThreeTests.test_month_and_word_number_normalization) ... ok
+test_no_weakening_cross_language_drift (test_real_three.RealThreeTests.test_no_weakening_cross_language_drift) ... ok
+test_no_weakening_unsupported_number (test_real_three.RealThreeTests.test_no_weakening_unsupported_number) ... ok
+test_scale_equivalence (test_real_three.RealThreeTests.test_scale_equivalence) ... ok
+test_tsinghua_false_positives_cleared (test_real_three.RealThreeTests.test_tsinghua_false_positives_cleared) ... ok
 
 ----------------------------------------------------------------------
-Ran 44 tests in 0.293s
+Ran 54 tests in 0.938s
 
 OK

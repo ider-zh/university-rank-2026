@@ -1,57 +1,53 @@
-# qa/ — 学校三语简介与信息框独立验收（事项 139 修复版）
+# qa/ — 学校三语简介与信息框独立验收（事项 142 归因版）
 
-接续事项 135/137/138（提交 `922f36d`）：Wikipedia 再验确认 34 单测、12 反例、40 条冲突可复现，但完整候选仍漏报跨语人数漂移、京都日文导语丢英文校名、港中大中文无据新增简体校名。本轮修复。本目录为内部证据，不作为网页发布物；`待核/缺口`、来源片段与修订号只用于验收，不得复制到前台文案。
+接续事项 135/137/138/139（提交 `5ac8f12`）。Wikipedia 独立复验通过，真实三校 profile 已到 backend。本轮对照真实 profile 与 evidence 做误报归因，仅修工具误判、保留实错。本目录为内部证据，不作为网页发布物；`待核/缺口`、来源片段与修订号只用于验收，不得复制到前台文案。
 
-硬边界遵守：只读复用本地 qa 缓存与 227 live 缓存（后者由只读 SSH GET 取得）；未修改 227 任何文件、未重抓网页、未调用模型；未改 `probe.py`、`result.txt`、`independent/`、`backend/`、`web/`、`public/`、线上、榜单或正式库；未推送。
+硬边界：只读复用 backend 三份 profile/evidence、本地 qa 20 份 live wikitext 与独立 probe 缓存；未修改 backend/前端/生产/线上/榜单/正式库，未重抓网页、未调用模型、未推送。
 
-## 本轮修复（事项 139）
+## 完整归因结论
 
-| 失败项 | 修复 | 落点 |
+`qa/REAL_THREE_ATTRIBUTION.md`（由 `qa/selftest/attribute_real_three.py` 生成，可复跑）：
+
+- 原始 ERROR 55 项：**误报 52 项（已修正）**、**实错 3 项（保留 ERROR）**；待核 6、缺口 4 均保留不降级。
+- 清华 Q16955：原始 12 ERROR → 0 ERROR；`12月` = `December`、`310.7亿` = `31.07 billion`、`580.68万册` = `5.8068 million volumes`、`1911年4月29日` = `April 29, 1911` 均为同值跨语表达。
+- 哥大 Q49088：原始 20 ERROR → 3 ERROR；`179亿美元` = `17.9 billion`（1.79e10）、`King's College` 为 `国王学院` 的英文原名（evidence aliases 引文），均非漂移/错译；残留 3 项为实错。
+- 京都 Q336264：原始 23 ERROR → 0 ERROR；`7.49 million` = `749万册`、`three main campuses` = `3`、`Kansai Big Six` = `6`、`former Imperial Universities` 大小写与沿革表述差异均归因。
+
+**实错（未改 backend，交 Wikipedia 判定）**：哥大三语 descriptionMd 写本科生 `9,164`、研究生 `26,009`，但 evidence `field_evidence.students` 仅 `35,173 (fall 2024)`，227 live en infobox 为 `undergrad=9,761 / postgrad=26,888`。`9,164+26,009=35,173` 属自行拆分，无字段证据，工具保留 `FACT.no_unsupported_addition` ERROR。
+
+## 误报修正（仅修工具判定）
+
+| 误报 | 修正 | 依据 |
 | --- | --- | --- |
-| Q221653 zh=39,008、en/ja=999999 漏报 | `_cross_language` 不再因「有冲突」跳过；同字段跨语数值不同一律 `FACT.cross_language_drift` ERROR | `acceptance_tool.py` |
-| 三语全 38,493 反误报 zh | 冲突字段（任一语种有冲突即按 key 处理）改为 `FACT.value_consistency` 待核，不判错 | `acceptance_tool.py` |
-| 999999 等无据新值漏报 | 新增 `_infobox_numbers`：infobox 数值只用 `numberEvidenceByKey[同字段]` 判定，跨字段数字不得互证 | `acceptance_tool.py` + `baseline.json` |
-| 1636 当人数、2023 当建校年 | 新增 `foundingYears` / `statisticalYears` 与 `FACT.field_semantics` ERROR | `acceptance_tool.py` + `baseline.json` |
-| 京都 ja 丢英文校名 | `{{Lang-en-short|Kyoto University}}` 纳入语言模板显示提取，现为 `（きょうとだいがく、Kyoto University）` | `build_baseline.py` |
-| 港中大 zh 无据新增简体校名 | `{{Chinese|t=…|s=…}}` 脚本转换模板不再作为导语文本注入，现仅保留 `香港中文大學` | `build_baseline.py` |
-| 20 份括注逐份检查 | 新增 `parentheticalIssues`（空括号、仅剩分隔符、丢语言标签/英文校名、无据新增），20/20 通过 | `LEAD_EXCERPT_TABLE.md` |
+| 同值跨语表达误判漂移/无据 | 金额量级归一：179亿/17.9 billion、310.7亿/31.07 billion；中文大单位与 million/billion 归一；月份词与英文数词归一 | evidence `numeric_format_variants` 与 `field_evidence` 引文 + 修订号 |
+| `founded` 与 `established` 不同名 | `FIELD_ALIASES` 同义映射；`aliases`/`formerNames`、`alliance`/`affiliations`、`campusSize`/`campus` 同理 | 字段语义一致 |
+| 旧快照数值当唯一基准 | `--evidence-dir` 只读合并 evidence 的 claim/field 引文、numeric variants、conflicts 为可定位证据；仅同字段证据互证，不放行全文数字 | evidence revision_id 可回查 |
+| `国王学院`/`Imperial Universities` 锚点 | `TOKEN_ALIASES` 接受英文原名与大小写/沿革等价形式 | evidence aliases 引文 |
+| 字段细分误判 | 子集 + 相关字段证据判定：students 可含 undergrad/postgrad 细分，但额外数值必须有相关字段证据 | live infobox 字段 |
+| `***` 三星号 | 前端/后端已在消毒阶段展平为 `**…**`；当前 profile 无 `***`，本轮无此项 finding | backend 复验报告 |
 
 ## 交付文件
 
 | 文件 | 用途 |
 | --- | --- |
-| `acceptance_tool.py` | 离线验收工具（跨语一致性、字段语义、同字段数值证据、冲突待核） |
-| `baseline/build_baseline.py` | 基准生成器：导语/括注解析 + 按字段语义证据生成 |
-| `baseline/fetch_live_wikitext.py` | 只读 SSH GET 227 live 20 份 wikitext（逐份 sha256 校验） |
-| `baseline/baseline.json` / `.jsonl` | 基准（12 校 + 20 份 live + `numberEvidenceByKey` + 冲突） |
-| `baseline/BASELINE_NOTES.md` | 人可读逐校基准（含括注检查结果、字段证据、冲突） |
-| `baseline/LEAD_EXCERPT_TABLE.md` | 20 份导语对照表：原句、关键括注、修订号、sha256、**括注检查** |
-| `baseline/inputs/live_wikitext.jsonl` | 20 份已验证 wikitext 本地副本（sha 全 True） |
+| `acceptance_tool.py` | 工具（evidence overlay、量级/月份归一、字段别名、同字段证据） |
+| `REAL_THREE_ATTRIBUTION.md` | **真实三校逐项归因表**（55 项，实错/待核/误报 + 依据） |
+| `selftest/attribute_real_three.py` | 归因生成脚本（对比提交 `5ac8f12` 的原判定，可复跑） |
+| `tests/test_real_three.py` | 10 项真实三校回归（含实错保留与不削弱断言） |
+| `baseline/*`、`tests/test_acceptance_tool.py`、`test_real_corpus.py`、`test_full_candidate.py` | 全部保留（12 反例、44 单测、20 份原文对照） |
 | `selftest/probe_rerun.txt` / `self-test.log` / `unittest.log` | probe、自测、单测日志 |
-| `selftest/report_all_old.txt` / `report_old_Q13371.txt` | 旧缓存候选批量/单校报告 |
-| `tests/test_acceptance_tool.py` | 25 项（保留 12 独立反例与既有回归） |
-| `tests/test_real_corpus.py` | 9 项真实语料回归 |
-| `tests/test_full_candidate.py` | 10 项完整候选真实语料回归（人数漂移/反误报/字段语义/两份括注） |
-
-## 人数漂移与字段语义逻辑（Utrecht）
-
-- `allowedNumbers`（旧快照）+ `currentRevisionFieldNumbers`（当前 live infobox 字段）用于 descriptionMd 的「无据新增」判定。
-- `numberEvidenceByKey` 按字段语义隔离：infobox 的 valueMd 只与该字段证据比对。三语全 `38,493` 时 `students` 有据；`999999` 无据 ERROR。
-- 跨语一致性不被冲突抑制：`zh=39,008 / en=ja=999999` 报 `FACT.cross_language_drift` ERROR + 无据 ERROR；`zh=39,008 / en=ja=38,493` 同样报跨语漂移 ERROR（输出必须自洽）。
-- `foundingYears`（如 `1636`）不得作为人数证据；`statisticalYears`（如 `2023`）不得作为建校年；两者误用报 `FACT.field_semantics` ERROR。`38,493 (2023)` 合法。
-- 冲突仍写入 `snapshotCurrentConflicts`（40 条）并报 `FACT.snapshot_conflict` 待核；冲突字段的 value 一致性为待核，不判错也不自动放行。括注检查另见 `LEAD_EXCERPT_TABLE.md`。
 
 ## 验收工具用法
 
 ```sh
-python -B -X utf8 qa/acceptance_tool.py --profile <候选.json> --qid Q221653
-python -B -X utf8 qa/acceptance_tool.py --profile <候选.json> --target-release <目标版本> --json --out report.json
-python -B -X utf8 qa/acceptance_tool.py --profiles-dir <目录> --out report.txt
+python -B -X utf8 qa/acceptance_tool.py --profile <候选.json> --qid Q16955 \
+  --evidence-dir ../school-profile-134/backend/evidence/catalog-20260913T072051Z
+python -B -X utf8 qa/acceptance_tool.py --profiles-dir <目录> --out report.txt --evidence-dir <目录>
 python -B -X utf8 qa/acceptance_tool.py --self-test
 python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
 ```
 
-退出码 0=无 ERROR；1=存在 ERROR（含批量中任一校）；2=用法/IO 错误。状态 `PASS / ERROR / 待核 / 缺口`，findings 带产出片段、原文片段与 `sourceRef`，可回查。
+`--evidence-dir` 只读：按 `<QID>.json` 合并可定位字段证据，不写回、不调模型。退出码 0=无 ERROR；1=存在 ERROR；2=用法/IO 错误。
 
 ## 自测与 probe 复跑结果
 
@@ -59,19 +55,19 @@ python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
 python -B -X utf8 ../school-profile-134/independent/probe.py
 python -B -X utf8 qa/acceptance_tool.py --self-test
 python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
+python -B -X utf8 qa/selftest/attribute_real_three.py
 ```
 
-- probe：`baseline sitelink revisions 9 /36`、`old profiles blocked 12`、`control` 0 ERROR；12 反例全部按预期 ERROR。
-- 合成自测：错误夹具 `错误 23`，9 项回归反例全 OK，合规夹具 `错误 0` 且 ja≠en。
-- 单测：`Ran 44 tests ... OK`（原 34 + 完整候选 10）。新增测试断言：人数漂移 ERROR / 全 38,493 无 ERROR / 冲突不抑制跨语检查 / 1636 与 2023 字段语义 ERROR / 京都 ja 保留 `Kyoto University` / 港中大 zh 无 `香港中文大学` / 20 份括注检查全通过。
-- 旧缓存候选：`--profiles-dir qa/selftest/fixtures` 12 校均阻断，退出码 1。
+- probe：`control` 0 ERROR，12 反例全部按预期 ERROR，旧样本 12 校仍阻断。
+- 合成自测：错误夹具 `错误 23`、9 项回归全 OK、合规夹具 `错误 0`。
+- 单测：`Ran 54 tests ... OK`（原 44 + 真实三校 10）。新增断言含实错保留、量级/月份等价、founded 别名、不削弱（999999 与跨语漂移仍 ERROR）。
+- 真实三校：归因后清华/京都 0 ERROR，哥大 3 ERROR（实错）；冲突仍待核、缺口仍保留。
 
 ## 缺口与待核
 
-- 其余 11 校 ja 原文仍标待核/缺口（仅 Q336264 有 ja live 原文，revision 112133968）。
-- 旧版 `public/content` 6 校无条目；旧 sitelink 修订号仍为 9/36（与新 live 20 份分列）。
-- `selftest/fixtures/old_*.json` 由旧缓存转换，仅证明工具能跑、能报错误与遗漏，不代表真实新产出。
-- 尚未对真实新三语产出验收；未做浏览器端切换验证；未推进全量或公开发布。未验证部分不声称通过。
+- 哥大 `9,164/26,009` 实错未改 backend，需后端据 evidence/live 字段修正后复验。
+- 其余 11 校 ja 原文缺口；旧 sitelink 修订号仍 9/36（与新 live 20 份分列）。
+- 未做浏览器端切换验证；未推进全量或公开发布。未验证部分不声称通过。
 
 ## 复现步骤
 
@@ -80,11 +76,10 @@ python -B -X utf8 qa/baseline/build_baseline.py
 python -B -X utf8 ../school-profile-134/independent/probe.py
 python -B -X utf8 qa/acceptance_tool.py --self-test
 python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
-python -B -X utf8 qa/acceptance_tool.py --profiles-dir qa/selftest/fixtures --out qa/selftest/report_all_old.txt
-# 后续真实产出：
-python -B -X utf8 qa/acceptance_tool.py --profile <产出.json> --qid <QID> --json --out <报告.json>
+python -B -X utf8 qa/selftest/attribute_real_three.py
+python -B -X utf8 qa/acceptance_tool.py --profile <产出.json> --qid <QID> --evidence-dir <evidence目录> --json --out <报告.json>
 ```
 
 ## 阻塞
 
-无阻塞本交付的内部依赖。后续需补其余 11 校 ja 原文证据；拿到 tom/jack 真实三语后用同一基准与 `--target-release` 复验，再交 Wikipedia 复验。
+无阻塞本交付的内部依赖。待 Wikipedia 复验哥大 3 项实错，并补其余 11 校 ja 原文证据后继续。

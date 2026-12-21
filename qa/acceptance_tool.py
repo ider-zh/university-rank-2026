@@ -93,6 +93,113 @@ def unit_tokens(s: str) -> set[str]:
     return out
 
 
+MONTHS = {
+    "january": "1", "february": "2", "march": "3", "april": "4", "may": "5",
+    "june": "6", "july": "7", "august": "8", "september": "9", "october": "10",
+    "november": "11", "december": "12", "jan": "1", "feb": "2", "mar": "3",
+    "apr": "4", "jun": "6", "jul": "7", "aug": "8", "sep": "9", "sept": "9",
+    "oct": "10", "nov": "11", "dec": "12",
+}
+MONETARY_KEYS = {"budget", "endowment"}
+SCALE_MULT = {
+    "billion": 1e9, "million": 1e6, "億": 1e8, "亿": 1e8,
+    "万": 1e4, "萬": 1e4, "十亿": 1e9,
+}
+# Canonical field names so founded/established and aliases/formerNames align.
+FIELD_ALIASES = {
+    "established": "established", "founded": "established", "founded_year": "established",
+    "formerNames": "formerNames", "aliases": "formerNames", "former_names": "formerNames",
+    "campus": "campus", "campusSize": "campus", "campus_size": "campus",
+    "affiliations": "affiliations", "affiliation": "affiliations",
+    "alliance": "affiliations", "alliances": "affiliations",
+    "students": "students", "undergrad": "undergraduates", "undergraduates": "undergraduates",
+    "postgrad": "postgraduates", "postgraduates": "postgraduates", "doctoral": "doctoral",
+    "faculty": "faculty", "staff": "faculty", "academic_staff": "faculty",
+    "budget": "budget", "endowment": "endowment", "type": "type",
+    "name": "name", "native_name": "name", "leader": "leader", "president": "leader",
+    "motto": "motto", "location": "location", "website": "website",
+}
+RELATED_KEYS = {
+    "students": ["undergraduates", "undergrad", "postgraduates", "postgrad", "doctoral"],
+    "faculty": ["staff", "academic_staff"],
+    "established": [],
+}
+# Equivalent forms for a few baseline anchor tokens; all matches are case-insensitive.
+TOKEN_ALIASES = {
+    "国王学院": ["国王学院", "英王学院", "國王學院", "king's college", "king’s college"],
+    "京都帝国大学": ["京都帝国大学", "京都帝國大學", "kyoto imperial university",
+                  "旧帝国大学", "舊帝國大學", "former imperial universities"],
+    "Imperial Universities": ["imperial universities", "旧帝国大学", "舊帝國大學",
+                              "former imperial universities"],
+}
+
+
+WORD_NUMBERS = {
+    "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
+    "seven": "7", "eight": "8", "nine": "9", "ten": "10", "eleven": "11",
+    "twelve": "12", "twenty": "20", "hundred": "100",
+}
+
+
+def canon_key(key: str) -> str:
+    return FIELD_ALIASES.get(key, key)
+
+
+def month_normalized(s: str) -> str:
+    """Normalize month names and English number words to digits for comparison."""
+    out = s or ""
+    for name, num in {**MONTHS, **WORD_NUMBERS}.items():
+        out = re.sub(r"\b" + re.escape(name) + r"\b", num, out, flags=re.I)
+    return out
+
+
+def scale_pairs(text: str) -> dict[str, str]:
+    """Map a raw number to its scale-normalized value when followed by 万/亿/million/billion."""
+    pairs: dict[str, str] = {}
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(十亿|billion|million|億|亿|万|萬)",
+                         text or "", re.I):
+        raw = m.group(1)
+        pairs[raw] = f"{float(raw) * SCALE_MULT[m.group(2).lower()]:.8g}"
+    return pairs
+
+
+def unsupported_numbers(text: str, allowed: set[str]) -> list[str]:
+    """A raw number is supported if it or its scale-normalized form is in allowed."""
+    pairs = scale_pairs(text)
+    extras = []
+    for n in extract_numbers(month_normalized(text)):
+        if n in allowed or pairs.get(n) in allowed:
+            continue
+        extras.append(n)
+    return extras
+
+
+def canonical_money(value: str) -> tuple[str, ...]:
+    """Scale-normalized monetary values: 179亿 == 17.9 billion == 1.79e10."""
+    out: set[str] = set()
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(十亿|billion|million|億|亿|万|萬)", value or "", re.I):
+        num = float(m.group(1))
+        unit = m.group(2).lower()
+        out.add(f"{num * SCALE_MULT[unit]:.8g}")
+    return tuple(sorted(out))
+
+
+def canonical_number_values(text: str) -> set[str]:
+    """Raw numbers plus scale-normalized values (749万 == 7.49 million == 7.49e6)."""
+    out: set[str] = set(extract_numbers(text or ""))
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(十亿|billion|million|億|亿|万|萬)", text or "", re.I):
+        num = float(m.group(1))
+        out.add(f"{num * SCALE_MULT[m.group(2).lower()]:.8g}")
+    return out
+
+
+def load_evidence(path: str) -> dict | None:
+    if not path or not os.path.exists(path):
+        return None
+    with open(path, "r", encoding="utf-8-sig") as fh:
+        return json.load(fh)
+
+
 @dataclass
 class Finding:
     check: str
@@ -163,7 +270,12 @@ def extract_numbers(s: str) -> list[str]:
         norm = tok.replace(",", "").strip(".")
         if norm and norm not in out:
             out.append(norm)
-    for tok in re.findall(r"[零一二三四五六七八九十百千万]{1,6}", s or ""):
+    for m in re.finditer(r"[零一二三四五六七八九十百千万]{1,6}", s or ""):
+        tok = m.group(0)
+        # 万/亿 immediately after digits are scale suffixes, not standalone numerals
+        prev = s[m.start() - 1] if m.start() > 0 else ""
+        if tok in ("万", "萬", "亿", "億") and prev.isdigit():
+            continue
         val = cn_to_int(tok)
         if val is not None and str(val) not in out:
             out.append(str(val))
@@ -175,15 +287,20 @@ def extract_years(s: str) -> list[str]:
 
 
 def extract_big_numbers(s: str) -> list[str]:
-    return sorted({n.replace(",", "") for n in re.findall(r"\d[\d,]+|\d{3,}", s or "")})
+    # 3+ digits only: month/day values such as 12 must not appear as count drift.
+    return sorted({n.replace(",", "") for n in re.findall(r"\d{1,3}(?:,\d{3})+|\d{3,}", s or "")})
 
 
 def signature(key: str, value: str) -> tuple[str, ...]:
-    if key in YEARS_KEYS:
+    key = canon_key(key)
+    if key == "established":
         return tuple(extract_years(value))
+    if key in MONETARY_KEYS:
+        return canonical_money(value)
+    normalized = month_normalized(value)
     if key in NUMERIC_KEYS:
-        return tuple(extract_big_numbers(value))
-    return tuple(extract_numbers(value))
+        return tuple(extract_big_numbers(normalized))
+    return tuple(extract_numbers(normalized))
 
 
 def norm_text(s: str) -> str:
@@ -238,13 +355,16 @@ def website_violations(s: str) -> list[str]:
 
 class Checker:
     def __init__(self, profile: dict, baseline: dict, expected_qid: str | None = None,
-                 target_release: str | None = None):
+                 target_release: str | None = None, evidence: dict | None = None):
         self.profile = profile if isinstance(profile, dict) else {}
         self.baseline = baseline
         self.expected_qid = expected_qid
         self.target_release = target_release or baseline.get("release")
+        self.evidence = evidence if isinstance(evidence, dict) else None
         self.findings: list[Finding] = []
         self.school: dict | None = None
+        self.allowed_numbers: set[str] = set()
+        self.evidence_by_key: dict[str, set[str]] = {}
 
     def add(self, check: str, status: str, message: str, *, locale: str | None = None,
             cand: str | None = None, base: str | None = None, ref: dict | None = None) -> None:
@@ -261,8 +381,56 @@ class Checker:
             self.add("STRUCT.qid_in_baseline", ERROR,
                      f"QID {qid} 不在 12 校基准内，无法逐项对照")
             return self.findings
+        self._evidence_setup()
         self._content()
         return self.findings
+
+    def _evidence_setup(self) -> None:
+        """Merge read-only backend evidence as localized, citable current-revision evidence.
+
+        Only claim/field quotes, numeric format variants and documented conflicts
+        are admitted; arbitrary full-text numbers are not whitelisted.
+        """
+        assert self.school is not None
+        self.allowed_numbers = set(self.school.get("allowedNumbers", [])) | set(
+            self.school.get("currentRevisionFieldNumbers", [])
+        )
+        self.evidence_by_key = {
+            canon_key(k): set(v) for k, v in self.school.get("numberEvidenceByKey", {}).items()
+        }
+        for related, keys in RELATED_KEYS.items():
+            target = canon_key(related)
+            for k in keys:
+                self.evidence_by_key.setdefault(target, set()).update(
+                    self.evidence_by_key.get(canon_key(k), set())
+                )
+        if not self.evidence:
+            return
+        quotes: list[str] = []
+        for obj in self.evidence.get("field_evidence", {}).values():
+            if isinstance(obj, dict) and obj.get("quote"):
+                quotes.append(str(obj["quote"]))
+        for claim in self.evidence.get("claims", []):
+            ev = claim.get("evidence", {}) if isinstance(claim, dict) else {}
+            if ev.get("quote"):
+                quotes.append(str(ev["quote"]))
+        for c in self.evidence.get("conflicts", []):
+            if isinstance(c, dict):
+                quotes.extend(str(v) for v in c.get("values", []))
+        for variant in self.evidence.get("numeric_format_variants", []):
+            if isinstance(variant, dict) and variant.get("value") is not None:
+                quotes.append(str(variant["value"]))
+        for q in quotes:
+            self.allowed_numbers.update(canonical_number_values(month_normalized(q)))
+        for field, obj in self.evidence.get("field_evidence", {}).items():
+            if not isinstance(obj, dict) or not obj.get("quote"):
+                continue
+            key = canon_key(field)
+            self.evidence_by_key.setdefault(key, set()).update(
+                canonical_number_values(month_normalized(str(obj["quote"])))
+            )
+        # claims/variants feed description-level allowance only; field evidence
+        # stays scoped to its own field to avoid cross-semantic corroboration.
 
     def _resolve_qid(self) -> str | None:
         qid = self.profile.get("qid")
@@ -474,6 +642,11 @@ class Checker:
                          f"跨语币种不一致（{key}）：{detail}", cand=detail)
             unit = {loc: unit_tokens(vals[loc][key]) for loc in LOCALES
                     if key in vals[loc] and unit_tokens(vals[loc][key])}
+            ckey = canon_key(key)
+            if ckey in MONETARY_KEYS:
+                money = {loc: canonical_money(vals[loc][key]) for loc in unit}
+                if len(money) >= 2 and len({v for v in money.values() if v}) <= 1:
+                    continue  # 179亿 == 17.9 billion：单位不同但量级同一，非漂移
             if len(unit) >= 2 and len({frozenset(v) for v in unit.values()}) > 1:
                 detail = "; ".join(f"{k}={sorted(v)}" for k, v in unit.items())
                 self.add("FACT.unit_drift", ERROR,
@@ -513,8 +686,8 @@ class Checker:
     def _numbers(self, loc: str, desc: str, s: dict) -> None:
         # 当前修订字段证据（live infobox 字段）与旧快照分开：字段中已存在的数值视为有据；
         # 旧快照与当前冲突的另报 FACT.snapshot_conflict 待核，不在此判错或放行全文数字。
-        allowed = set(s.get("allowedNumbers", [])) | set(s.get("currentRevisionFieldNumbers", []))
-        extra = [n for n in extract_numbers(desc) if n not in allowed]
+        allowed = self.allowed_numbers
+        extra = unsupported_numbers(desc, allowed)
         if extra:
             self.add("FACT.no_unsupported_addition", ERROR,
                      f"无据新增：产出含原文基准与当前修订字段证据均未出现的数值 {extra}",
@@ -530,7 +703,7 @@ class Checker:
         A founding year cannot justify a student count; a statistical year
         cannot justify a founding year; an arbitrary new number is unsupported.
         """
-        evidence = s.get("numberEvidenceByKey", {})
+        evidence = self.evidence_by_key
         founding = set(s.get("foundingYears", []))
         statistical = set(s.get("statisticalYears", []))
         for loc in LOCALES:
@@ -544,33 +717,48 @@ class Checker:
                 val = item.get("valueMd")
                 if not isinstance(key, str) or not isinstance(val, str):
                     continue
-                nums = extract_numbers(val)
+                ckey = canon_key(key)
+                nums = canonical_number_values(month_normalized(val))
                 if not nums:
                     continue
-                if key in COUNT_KEYS and nums and all(n in founding for n in nums):
+                if ckey in COUNT_KEYS and nums and all(n in founding for n in nums):
                     self.add("FACT.field_semantics", ERROR,
                              f"字段语义错误：{key} 用建校年 {nums} 当人数证据",
                              locale=loc, cand=val[:120])
                     continue
-                if key in YEARS_KEYS and nums and all(n in statistical for n in nums):
+                if ckey == "established" and nums and all(n in statistical for n in nums):
                     self.add("FACT.field_semantics", ERROR,
                              f"字段语义错误：{key} 用统计年 {nums} 当建校年",
                              locale=loc, cand=val[:120])
                     continue
-                allowed = set(evidence.get(key, []))
-                extra = [n for n in nums if n not in allowed]
+                allowed = set(evidence.get(ckey, []))
+                if ckey in MONETARY_KEYS:
+                    cand_money = canonical_money(val)
+                    if cand_money and not set(cand_money).issubset(allowed):
+                        extra = [n for n in cand_money if n not in allowed]
+                        self.add("FACT.no_unsupported_addition", ERROR,
+                                 f"无据新增：{key} 含同字段证据未出现的金额量级 {extra}",
+                                 locale=loc, cand=val[:120],
+                                 base=f"字段证据见 baseline.json numberEvidenceByKey[{ckey}]")
+                    continue
+                extra = unsupported_numbers(val, allowed)
                 if extra:
                     self.add("FACT.no_unsupported_addition", ERROR,
                              f"无据新增：{key} 含同字段证据未出现的数值 {extra}",
                              locale=loc, cand=val[:120],
-                             base=f"字段证据见 baseline.json numberEvidenceByKey[{key}]")
+                             base=f"字段证据见 baseline.json numberEvidenceByKey[{ckey}]")
 
     def _required_tokens(self, loc: str, desc: str, s: dict) -> None:
         tokens = s.get("requiredTokens", {}).get(loc, [])
         if not tokens:
             self.add("FACT.key_parenthesis", GAP, "该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据", locale=loc)
             return
-        missing = [t for t in tokens if t not in desc]
+        low = desc.casefold()
+        missing = []
+        for t in tokens:
+            forms = TOKEN_ALIASES.get(t, [t])
+            if not any(f.casefold() in low for f in forms):
+                missing.append(t)
         if missing:
             self.add("FACT.key_parenthesis", ERROR,
                      f"关键括号/括注信息丢失：缺少锚点内容 {missing}",
@@ -603,9 +791,19 @@ class Checker:
 
     def _value_consistency(self, s: dict, locales: dict) -> None:
         flagged = {(o["locale"], o["key"]) for o in s.get("oldVersionLost", [])}
-        conflicted = {c["key"] for c in s.get("snapshotCurrentConflicts", [])}
+        conflicted = {canon_key(c["key"]) for c in s.get("snapshotCurrentConflicts", [])}
+        evidence_fields = self.evidence.get("field_evidence", {}) if self.evidence else {}
         for kf in s.get("keyFacts", []):
             key = kf["key"]
+            ckey = canon_key(key)
+            ev_obj = (evidence_fields.get(key) if isinstance(evidence_fields.get(key), dict)
+                      and evidence_fields.get(key, {}).get("quote") else None)
+            if ev_obj is None:
+                ev_obj = next(
+                    (v for k, v in evidence_fields.items()
+                     if isinstance(v, dict) and canon_key(k) == ckey and v.get("quote")),
+                    None,
+                )
             for loc in LOCALES:
                 base_entry = kf["values"].get(loc)
                 if not base_entry:
@@ -614,7 +812,7 @@ class Checker:
                 obj = locales.get(loc)
                 if isinstance(obj, dict):
                     for item in obj.get("infobox", []) if isinstance(obj.get("infobox"), list) else []:
-                        if isinstance(item, dict) and item.get("key") == key:
+                        if isinstance(item, dict) and canon_key(item.get("key", "")) == ckey:
                             cand_val = item.get("valueMd")
                             break
                 if cand_val is None:
@@ -629,15 +827,27 @@ class Checker:
                              f"{key} 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留",
                              locale=loc, cand=str(cand_val)[:120], base=str(base_entry.get("value"))[:120], ref=ref)
                     continue
-                if key in conflicted:
+                if ckey in conflicted:
                     # 旧快照与当前修订冲突：统一有据新值标待核，不判错也不自动放行
                     self.add("FACT.value_consistency", REVIEW,
                              f"{key} 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核",
                              locale=loc, cand=str(cand_val)[:120], base=str(base_entry.get("value"))[:120], ref=ref)
                     continue
-                csig = signature(key, str(cand_val))
-                bsig = signature(key, str(base_entry.get("value", "")))
-                if csig and bsig and csig != bsig:
+                base_value = str(ev_obj["quote"]) if ev_obj else str(base_entry.get("value", ""))
+                if ev_obj:
+                    ref = dict(ref, sourcePath="backend evidence field_evidence",
+                               sourceField=f"{ckey} quote", sourceSnapshot=f"rev {ev_obj.get('revision_id')}")
+                csig = signature(ckey, str(cand_val))
+                bsig = signature(ckey, base_value)
+                consistent = csig == bsig
+                if not consistent and csig and bsig and set(bsig).issubset(set(csig)):
+                    # A breakdown may add sub-counts only if each extra number is
+                    # backed by a related field's evidence (never arbitrary text).
+                    related = set(self.evidence_by_key.get(ckey, set()))
+                    for rk in RELATED_KEYS.get(key, RELATED_KEYS.get(ckey, [])):
+                        related.update(self.evidence_by_key.get(rk, set()))
+                    consistent = all(n in related or n in self.allowed_numbers for n in set(csig) - set(bsig))
+                if csig and bsig and not consistent:
                     self.add("FACT.value_consistency", ERROR,
                              f"{key} 与原文基准数值/单位/年份不一致：产出 {csig}，原文 {bsig}",
                              locale=loc, cand=str(cand_val)[:120], base=str(base_entry.get("value"))[:120], ref=ref)
@@ -648,7 +858,8 @@ class Checker:
         # 冲突只影响「与哪份快照对齐」的判定，不免除三语一致性：同字段跨语数值不同一律 ERROR。
         for kf in s.get("keyFacts", []):
             key = kf["key"]
-            if key not in NUMERIC_KEYS and key not in YEARS_KEYS:
+            ckey = canon_key(key)
+            if ckey not in NUMERIC_KEYS and ckey != "established":
                 continue  # 文本字段（类型/所在地/校训/联盟）按语言自然不同，不参与数值漂移判定
             vals: dict[str, str] = {}
             for loc in LOCALES:
@@ -656,12 +867,13 @@ class Checker:
                 if not isinstance(obj, dict):
                     continue
                 for item in obj.get("infobox", []) if isinstance(obj.get("infobox"), list) else []:
-                    if isinstance(item, dict) and item.get("key") == key and isinstance(item.get("valueMd"), str):
+                    if (isinstance(item, dict) and canon_key(item.get("key", "")) == ckey
+                            and isinstance(item.get("valueMd"), str)):
                         vals[loc] = item["valueMd"]
                         break
             if len(vals) < 2:
                 continue
-            sigs = {loc: signature(key, val) for loc, val in vals.items()}
+            sigs = {loc: signature(ckey, val) for loc, val in vals.items()}
             if any(not sig for sig in sigs.values()):
                 continue
             if len(set(sigs.values())) > 1:
@@ -706,11 +918,13 @@ def load_baseline(path: str) -> dict:
 
 
 def check_one(profile_path: str, baseline: dict, expected_qid: str | None,
-              target_release: str | None = None) -> tuple[str, list[Finding]]:
+              target_release: str | None = None,
+              evidence_dir: str | None = None) -> tuple[str, list[Finding]]:
     with open(profile_path, "r", encoding="utf-8-sig") as fh:
         profile = json.load(fh)
     qid = profile.get("qid") if isinstance(profile, dict) else None
-    checker = Checker(profile, baseline, expected_qid or qid, target_release)
+    evidence = load_evidence(os.path.join(evidence_dir, f"{qid}.json")) if evidence_dir and qid else None
+    checker = Checker(profile, baseline, expected_qid or qid, target_release, evidence)
     findings = checker.run()
     title = f"验收结果：{os.path.basename(profile_path)}  QID={qid}"
     return render(findings, title), findings
@@ -918,6 +1132,7 @@ def main() -> int:
     ap.add_argument("--baseline", default=DEFAULT_BASELINE, help=f"基准 JSON（默认 {DEFAULT_BASELINE}）")
     ap.add_argument("--qid", help="强制期望 QID（与产出 qid/文件名核对）")
     ap.add_argument("--target-release", help="显式目标 release（默认取基准 release）；错配判 ERROR 阻断")
+    ap.add_argument("--evidence-dir", help="只读 evidence 目录，按 <QID>.json 合并可定位字段证据")
     ap.add_argument("--json", action="store_true", help="以 JSON 输出 findings")
     ap.add_argument("--out", help="将报告写入文件")
     ap.add_argument("--self-test", action="store_true", help="运行合成夹具自测")
@@ -940,7 +1155,7 @@ def main() -> int:
     def run_one(path: str, qid: str | None, label: str) -> None:
         # 单校异常必须被隔离：记录 ERROR 后继续处理其余学校，最后统一非零退出
         try:
-            text, findings = check_one(path, baseline, qid, args.target_release)
+            text, findings = check_one(path, baseline, qid, args.target_release, args.evidence_dir)
             reports.append(text)
             all_findings.extend(findings)
         except Exception as exc:  # noqa: BLE001 - batch isolation is intentional
