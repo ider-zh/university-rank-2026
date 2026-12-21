@@ -68,6 +68,7 @@
 
   - [en] title=`Harvard University`，revision=1389574589，sha256=078f59cee01b792bc16e3193c26972a2600083b2b4f94f3d4731a3cb6fa18c93（已校验=True），路径 `cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json`
     导语片段：Harvard University is a private Ivy League research university in Cambridge, Massachusetts, United States.
+    括注检查：通过
     Infobox 原始字段：33 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|1636|10|28|p=yes}}<ref>An app`；旧缓存 en=`October 28, 1636 An appropriation of £40` / zh=`1636年`
@@ -148,6 +149,7 @@
   - [en] title=`Columbia University`，revision=1392194294，sha256=01230956ba5cb7bffa014032f1a449fbc0fd28e9d9ea1f0bdd0bd57fa83f02f5（已校验=True），路径 `cache/wikipedia/en/7a8d9b3a91a1f28fb5ea5f64f37868c98b273502ab4467ea271c5369519ddf7d.json`
     导语片段：Columbia University in the City of New York, commonly referred to as Columbia University, is a private Ivy League research university in New York City, United States.
     关键括注：['(JTS)', '(UTS)']
+    括注检查：通过
     Infobox 原始字段：34 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{Start date and age|1754|5|25|br=y}}`；旧缓存 en=`May 25, 1754` / zh=`May 25, 1754`
@@ -214,6 +216,7 @@
   - [en] title=`University of Oxford`，revision=1389898892，sha256=a947ad4afc0e6543b7d645100147aff0bc3151c1ac706c91b47ce5135daaf4d7（已校验=True），路径 `cache/wikipedia/en/17fcf821034641cbc1a2c47d930bc3d8bd6af1de291206498c24c7018870918c.json`
     导语片段：The University of Oxford is a collegiate research university in Oxford, England.
     关键括注：['(independent bodies)', '(owned by religious organisations)', '(controlled by the university)']
+    括注检查：通过
     Infobox 原始字段：32 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{circa|{{start date and age|df=yes|1096}}}}<ref n`；旧缓存 en=`c. 1096` / zh=`1096`
@@ -287,10 +290,12 @@ G5超级精英大学
   - [en] title=`Peking University`，revision=1388081922，sha256=c3c4adf194f86d474a9295a9647b9fb0fbfe278db20363fd4a80690f5631ce22（已校验=True），路径 `cache/wikipedia/en/286d3583f48cb1f80d5cd023350b128fc277e248b27142182c7ad34d20c07a53.json`
     导语片段：Peking University (PKU) is a public university in Haidian, Beijing, China.
     关键括注：['(PKU)', '(established in 1895)']
+    括注检查：通过
     Infobox 原始字段：40 项（全文见 baseline.json liveSources）
   - [zh] title=`北京大学`，revision=95732263，sha256=c8c9f810d7f7ca891cde022e37cba7ab8189c4fdcaef1cb7a78351c83b2b8223（已校验=True），路径 `cache/wikipedia/zh/8f96a5ea2207d19e1561253149fd1e76a76f86bb232a9fda441d1a713824ab3b.json`
     导语片段：北京大学，简称北大，是位于中华人民共和国北京市海淀区燕园街道的公立大学。
     关键括注：['（燕园）']
+    括注检查：通过
     Infobox 原始字段：25 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|11 June 1898}}`；旧缓存 en=`1898` / zh=`July 3, 1898
@@ -375,9 +380,11 @@ G5超级精英大学
   - [en] title=`Tsinghua University`，revision=1391918420，sha256=28de0e48cf805500293dad518c99db85fcc37c8adcbf85d24b47561f0210f4dc（已校验=True），路径 `cache/wikipedia/en/20ed31580dbead8f787397152477b74ae6fe15f9f97f3020c63bcd4588b397e6.json`
     导语片段：Tsinghua University (清华大学; THU) is a public research university in Haidian, Beijing, China.
     关键括注：['(清华大学; THU)']
+    括注检查：通过
     Infobox 原始字段：40 项（全文见 baseline.json liveSources）
   - [zh] title=`清华大学`，revision=95732274，sha256=20959939a7f1829b3d15a5ba5b4634317acc5d151813bf9e1fb4db2b77f025d1（已校验=True），路径 `cache/wikipedia/zh/798f3a15564bfeb121387ac9a6ba6186a4781ff8973897dafc65bda168966b16.json`
     导语片段：清华大学，简称清华，是一所位于北京市海淀区的公立綜合研究型大學。
+    括注检查：通过
     Infobox 原始字段：37 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|df=y|29 April 1911}}`；旧缓存 en=`1911` / zh=`清宣统三年三月初一
@@ -453,10 +460,12 @@ March 30, 1911`
   - [en] title=`ETH Zurich`，revision=1392201159，sha256=3aacfb5e63644689820d507019a91ec6eda4a24b764c0b8d570ae5f96e28d90a（已校验=True），路径 `cache/wikipedia/en/5cf2152c53a6d48391d19d3f69b3f88f714cbd4ca989301251a31e519a736ce1.json`
     导语片段：ETH Zurich (Eidgenössische Technische Hochschule Zürich; Swiss Federal Institute of Technology Zurich) is a public university in Zurich, Switzerland.
     关键括注：['(Eidgenössische Technische Hochschule Zürich; Swiss Federal Institute of Technology Zurich)', '(STEM)', '(EPFL)', '(IARU)', '(LERU)']
+    括注检查：通过
     Infobox 原始字段：40 项（全文见 baseline.json liveSources）
   - [de] title=`ETH Zürich`，revision=272252891，sha256=0b372f30eb1d30150200d2cb1632548698b82f370cd6dc5026d95d08d044ce20（已校验=True），路径 `cache/wikipedia/de/7872d477f7ec543e1ca9ec6050a79ca9e016af7ef48b51a1a03cb1be3ffab810.json`
     导语片段：Die Eidgenössische Technische Hochschule Zürich, kurz ETH Zürich (École polytechnique fédérale de Zurich, EPFZ, Politecnico federale di Zurigo, PF di Zurigo, , SPFT), ist eine Hochschule mit technisch-naturwissenschaftlichem Fokus in Zürich.
     关键括注：['(École polytechnique fédérale de Zurich, EPFZ, Politecnico federale di Zurigo, PF di Zurigo, , SPFT)', '(EPFL)']
+    括注检查：通过
     Infobox 原始字段：14 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{Start date and age|1854|2|7}}`；旧缓存 en=`February 7, 1854` / zh=`1855年`
@@ -527,6 +536,7 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   - [en] title=`National University of Singapore`，revision=1388888868，sha256=d1b17689662631ffdc9a5f233cb2a31dd05db5881966117c7011e930da7eb110（已校验=True），路径 `cache/wikipedia/en/3e654c7322774d53533f39424b1db1aa5a5ed9a67520fccb713ca1f480379756.json`
     导语片段：The National University of Singapore (NUS) is a national public research university in Singapore.
     关键括注：['(NUS)']
+    括注检查：通过
     Infobox 原始字段：24 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|df=y|1905|7|3}} (as King Edwa`；旧缓存 en=`July 3, 1905 (as King Edward VII College` / zh=`1905年`
@@ -590,10 +600,12 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
 
   - [en] title=`Kyoto University`，revision=1383103306，sha256=c67f70fc5d0f35d644653cd55e95f90ab0f5a2920eabd87a5416bfd4f6966c47（已校验=True），路径 `cache/wikipedia/en/ba30908300da3247679ddd5bc1a6e2bb84218bc435c9084e1ed1d2391f4225ed.json`
     导语片段：Kyoto University, or KyotoU, is a national research university in Kyoto, Japan.
+    括注检查：通过
     Infobox 原始字段：25 项（全文见 baseline.json liveSources）
   - [ja] title=`京都大学`，revision=112133968，sha256=f4415c786891ac231feb3988adefe7b272c58b19d20bfce3ddced9e047dbf71c（已校验=True），路径 `cache/wikipedia/ja/6a650971d9493106df3053cc595f82333987ab51dc7a381a1cfe03122ca00fd7.json`
-    导语片段：京都大学（きょうとだいがく、）は、京都府京都市左京区吉田本町に本部を置く日本の国立大学。
-    关键括注：['（きょうとだいがく、）', '（きょうだい）']
+    导语片段：京都大学（きょうとだいがく、Kyoto University）は、京都府京都市左京区吉田本町に本部を置く日本の国立大学。
+    关键括注：['（きょうとだいがく、Kyoto University）', '（きょうだい）']
+    括注检查：通过
     Infobox 原始字段：18 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|June 18, 1897|df=y}}`；旧缓存 en=`1897年` / zh=`1897年`
@@ -656,10 +668,12 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   - [en] title=`Chinese University of Hong Kong`，revision=1388255066，sha256=4f20fce81e6af0bed2c7bc4fb483ede019062a8ac4e568207fb3bc67796962a1（已校验=True），路径 `cache/wikipedia/en/2aafca37893a91682cec4cef5b6896af127bf3c08c060a9c5e79cbab76ad6b5d.json`
     导语片段：The Chinese University of Hong Kong (CUHK) is a public research university in Sha Tin, New Territories, Hong Kong.
     关键括注：['(CUHK)', '(HKU)', '(HKUST)']
+    括注检查：通过
     Infobox 原始字段：40 项（全文见 baseline.json liveSources）
   - [zh] title=`香港中文大學`，revision=95866038，sha256=f93ae85823fc4fe87030c032f4b6b0450ca633d34bfffe0a6d41486721d44210（已校验=True），路径 `cache/wikipedia/zh/242f4cf20c8c8629e344547dd0caef42a837a1d07c96664dbee9b2f1f428ef20.json`
-    导语片段：香港中文大学 香港中文大學（The Chinese University of Hong Kong，縮寫：CUHK），簡稱「中文大學」、「中大」、「CU」，是一所香港採用書院制的公立研究型綜合大學。
+    导语片段：香港中文大學（The Chinese University of Hong Kong，縮寫：CUHK），簡稱「中文大學」、「中大」、「CU」，是一所香港採用書院制的公立研究型綜合大學。
     关键括注：['（The Chinese University of Hong Kong，縮寫：CUHK）', '（第1109章）', '（1949年）', '（1951年）', '（1956年）', '（深圳）', '（High Potential Individual, HPI）', '（據稱在亞洲僅次於日本東京大學與京都大學）', '（前1%）', '（包括夏季奧林匹克運動會）', '（中大）']
+    括注检查：通过
     Infobox 原始字段：36 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{Start date and age|df=yes|1963|10|17}}`；旧缓存 en=`October 17, 1963` / zh=`October 17, 1963 英属香港`
@@ -721,10 +735,12 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   - [en] title=`Utrecht University`，revision=1391972671，sha256=f43aea050d059536fef4ea0d7a745d4d1d5ffe54a123d4073f8440ea53424e0e（已校验=True），路径 `cache/wikipedia/en/6b5b0eea3ba7da85660ba9c588676e9c305c9fa0736a2b6f91f297757b6a8d22.json`
     导语片段：Utrecht University (UU; Universiteit Utrecht, formerly Rijksuniversiteit Utrecht) is a public research university in Utrecht, Netherlands.
     关键括注：['(UU; Universiteit Utrecht, formerly Rijksuniversiteit Utrecht)', '(income from work commissioned by third parties is 368 million euros)', '(Rector Magnificus)', '(President)', '(interim Vice President)', '(Student Assessor)', '(CG)', '(LERU)', '(EUA)']
+    括注检查：通过
     Infobox 原始字段：24 项（全文见 baseline.json liveSources）
   - [nl] title=`Universiteit Utrecht`，revision=72062415，sha256=ab6deac2666a1f35723eb5d93f74fac159e62793a9c5f7d149d26b53c04ba53d（已校验=True），路径 `cache/wikipedia/nl/4e1f38d625fd19f138883be3d529a9d835691d5e7305744b055a90b5b35c1406.json`
     导语片段：De Universiteit Utrecht (UU) is een Nederlandse universiteit in de stad Utrecht (tot 20 oktober 1992 bekend als de Rijksuniversiteit te Utrecht (RUU)).
     关键括注：['(UU)', '(RUU)', '(en een jaarlijkse instroom van 7.000 nieuwe studenten)']
+    括注检查：通过
     Infobox 原始字段：15 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|1636|03|26|df=yes|p=yes}}`；旧缓存 en=`March 26, 1636` / zh=`1636`
@@ -791,10 +807,12 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   - [en] title=`University of Göttingen`，revision=1387765306，sha256=bc3112b7bfca4ba3e1a0608b685335b95edcb6192c8f75df000fc454e7dad919（已校验=True），路径 `cache/wikipedia/en/dcfe66d88203c4d06afd4f681e06adf7ea4c8ccb883ff5e1bc44cbda046dc1d6.json`
     导语片段：The University of Göttingen, officially the Georg August University of Göttingen (Georg-August-Universität Göttingen, commonly referred to as Georgia Augusta), is a public research university in the German city of Göttingen, Lower Saxony.
     关键括注：['(Georg-August-Universität Göttingen, commonly referred to as Georgia Augusta)']
+    括注检查：通过
     Infobox 原始字段：28 项（全文见 baseline.json liveSources）
   - [de] title=`Georg-August-Universität Göttingen`，revision=272801992，sha256=2c0f82b7d5058df5d8d1c3a31c5760851c6b979adaad842a332a4754a9d26396（已校验=True），路径 `cache/wikipedia/de/2cc2c58b468b8feec38ea9468c62481dae37f6318eb023151d26f3bf468b33f7.json`
     导语片段：Die Georg-August-Universität (Georgia Augusta) in Göttingen wurde 1732/1734 vom britischen König und hannoverschen Kurfürsten Georg II.
     关键括注：['(Georgia Augusta)', '(Stand 2024)']
+    括注检查：通过
     Infobox 原始字段：16 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|7 December 1737}}`；旧缓存 en=`1734` / zh=`1734`
@@ -857,9 +875,11 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   - [en] title=`Harbin Institute of Technology`，revision=1391459772，sha256=ea47d1957c883a7e302018e865f255d35589d7acbe1369ca2c13bae1324816ad（已校验=True），路径 `cache/wikipedia/en/302220dceea4db2596f60a747d39fd6f1ac04de86c9d9a94cb7a0d3725f472eb.json`
     导语片段：The Harbin Institute of Technology (HIT) is a public science and engineering university in Nan'gang, Harbin, Heilongjiang, China.
     关键括注：['(HIT)', '(as Harbin Institute of Technology, Shenzhen)', '(as Harbin Institute of Technology, Weihai)']
+    括注检查：通过
     Infobox 原始字段：24 项（全文见 baseline.json liveSources）
   - [zh] title=`哈尔滨工业大学`，revision=94538241，sha256=5558a06afcfeb9e790c3740efc695b44eae40e62fc87e7c4630ee529019582f3（已校验=True），路径 `cache/wikipedia/zh/3037eb28758299986a05b00da4218f5de3aaa2c4a89719942e3b872c92c73614.json`
     导语片段：哈尔滨工业大学，简称哈工大，创建于1920年，隶属中华人民共和国工业和信息化部。
+    括注检查：通过
     Infobox 原始字段：17 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|df=y|7 June 1920}}`；旧缓存 en=`1920` / zh=`9年10月17日 （1920年10月17日）`

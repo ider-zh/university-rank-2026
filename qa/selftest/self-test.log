@@ -6,7 +6,7 @@
 ==============================================================================
 合成错误夹具
 ==============================================================================
-汇总：通过 6 / 错误 20 / 待核 0 / 缺口 1
+汇总：通过 6 / 错误 23 / 待核 0 / 缺口 1
 
 ERROR | STRUCT.schemaVersion | schemaVersion 必须为 school-profile-v1（实际 'wrong-version'）
 ERROR | STRUCT.release | release 版本错配：产出 different-release，目标/基准 synthetic-test-release；阻断切换正式输出
@@ -40,6 +40,15 @@ ERROR | FACT.no_unsupported_addition | [en] 无据新增：产出含原文基准
 ERROR | FACT.key_parenthesis | [en] 关键括号/括注信息丢失：缺少锚点内容 ['1900', 'Example']
          产出片段: 'Other University was founded in 8888 with <b>bold</b> and [link](http://x).'
          原文片段: "['1900', 'Example']"
+ERROR | FACT.no_unsupported_addition | [zh] 无据新增：students 含同字段证据未出现的数值 ['11111']
+         产出片段: '11111'
+         原文片段: '字段证据见 baseline.json numberEvidenceByKey[students]'
+ERROR | FACT.no_unsupported_addition | [zh] 无据新增：website 含同字段证据未出现的数值 ['1']
+         产出片段: 'javascript:alert(1)'
+         原文片段: '字段证据见 baseline.json numberEvidenceByKey[website]'
+ERROR | FACT.no_unsupported_addition | [en] 无据新增：students 含同字段证据未出现的数值 ['22222']
+         产出片段: '22222'
+         原文片段: '字段证据见 baseline.json numberEvidenceByKey[students]'
 ERROR | WEBSITE.valid | [zh] website 必须是纯 HTTP(S) 地址，不得含空白、括注、Markdown 或 HTML
          产出片段: 'javascript:alert(1)'
 ERROR | WEBSITE.valid | [en] website 必须是纯 HTTP(S) 地址，不得含空白、括注、Markdown 或 HTML

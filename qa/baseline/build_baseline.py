@@ -587,6 +587,9 @@ CURATED = {
     },
 }
 
+COUNT_KEYS = {"students", "undergraduates", "postgraduates", "doctoral", "faculty", "staff"}
+FOUNDING_KEYS = {"established", "founded"}
+
 KEY_ORDER = [
     "established", "type", "motto", "formerNames", "founder", "president", "provost",
     "students", "undergraduates", "postgraduates", "doctoral", "faculty", "staff",
@@ -700,12 +703,20 @@ def _template_display(s: str, start: int, end: int) -> str:
         i += 1
     params.append(cur)
     name = params[0].strip().casefold()
-    for p in params[1:]:
-        m = re.match(r"^\s*(?:s|text|display)\s*=\s*(.*)$", p, re.I)
-        if m and m.group(1).strip():
-            return m.group(1).strip()
+    # Script-conversion templates only add a display form of the title; they are
+    # not part of the lead sentence and must not inject a simplified name.
+    if name in {"chinese", "zh", "zh-hant", "zh-hans", "cn", "tw", "hk"}:
+        return ""
     if name in LANG_CODE_TEMPLATES and len(params) > 2:
         return params[2].strip()
+    langish = name.startswith("lang") or name == "nihongo"
+    if langish:
+        for p in params[1:]:
+            m = re.match(r"^\s*(?:s|text|display)\s*=\s*(.*)$", p, re.I)
+            if m and m.group(1).strip():
+                return m.group(1).strip()
+        if len(params) > 1:
+            return params[1].strip()
     if name in DISPLAY_TEMPLATES and len(params) > 1:
         return params[1].strip()
     return ""
@@ -810,8 +821,8 @@ def _valid_lead_sentence(sent: str) -> bool:
     return True
 
 
-def lead_full_text(wikitext: str, title: str | None = None) -> str:
-    """Cleaned lead section (before first heading), templates/refs stripped."""
+def lead_raw_section(wikitext: str) -> str:
+    """Lead section before the first heading, with leading templates stripped."""
     s = _strip_refs(wikitext or "").lstrip()
     # Strip leading templates one by one with balanced braces, including Infobox.
     while s.startswith("{{"):
@@ -826,7 +837,47 @@ def lead_full_text(wikitext: str, title: str | None = None) -> str:
     m = re.search(r"^==[^=]", s, flags=re.M)
     if m:
         s = s[:m.start()]
-    return clean_wikitext(s)
+    return s
+
+
+def lead_full_text(wikitext: str, title: str | None = None) -> str:
+    """Cleaned lead section (before first heading), templates/refs stripped."""
+    return clean_wikitext(lead_raw_section(wikitext))
+
+
+def _lang_template_displays(s: str) -> list[str]:
+    """Display names carried by lang/nihongo templates in the raw lead."""
+    out: list[str] = []
+    i = 0
+    raw = s or ""
+    while i < len(raw):
+        if raw.startswith("{{", i):
+            end = _template_end(raw, i)
+            if end < 0:
+                break
+            name = raw[i + 2:end - 2].split("|", 1)[0].strip().casefold()
+            disp = _template_display(raw, i, end)
+            if disp and (name.startswith("lang") or name == "nihongo"):
+                out.append(disp.replace("'''", "").replace("''", "").strip())
+            i = end
+            continue
+        i += 1
+    return out
+
+
+def parenthetical_issues(raw_lead: str, cleaned_lead: str) -> list[str]:
+    """Detect broken parentheticals: empty, separator-only, lost language tag/name."""
+    issues: list[str] = []
+    for p in re.findall(r"（[^（）]*）|\([^()]*\)", cleaned_lead):
+        inner = p[1:-1].strip()
+        if not inner:
+            issues.append("空括号")
+        elif re.fullmatch(r"[\s、,，;；:：|/]+", inner):
+            issues.append("仅剩分隔符")
+    for disp in _lang_template_displays(raw_lead):
+        if disp not in cleaned_lead:
+            issues.append("丢语言标签括注:" + disp[:40])
+    return issues[:10]
 
 
 def lead_excerpt(wikitext: str, title: str | None = None) -> str:
@@ -883,7 +934,8 @@ def key_parentheticals(text: str) -> list[str]:
 def parse_live_record(r: dict) -> dict:
     wt = r.get("wikitext", "")
     lead = lead_excerpt(wt, r.get("title"))
-    lead_full = lead_full_text(wt, r.get("title"))
+    lead_raw = lead_raw_section(wt)
+    lead_full = clean_wikitext(lead_raw)
     fields = infobox_fields(wt)
     return {
         "qid": r["qid"],
@@ -900,6 +952,7 @@ def parse_live_record(r: dict) -> dict:
         "source": r.get("source"),
         "leadExcerpt": lead,
         "keyParentheticals": key_parentheticals(lead_full),
+        "parentheticalIssues": parenthetical_issues(lead_raw, lead_full),
         "infoboxFields": fields,
     }
 
@@ -1135,8 +1188,35 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None) -> d
         for f in src["infoboxFields"]:
             current_field_numbers.update(f.get("fieldNumbers", []))
 
+    # Per-key number evidence: a number may only corroborate the SAME field's
+    # semantics. 1636 (founding year) must not justify a student count, and a
+    # statistical year such as 2023 must not justify a founding year.
+    number_evidence: dict[str, list[str]] = {}
+    founding_years: set[str] = set()
+    statistical_years: set[str] = set()
+    for kf in key_facts:
+        key = kf["key"]
+        ev: set[str] = set()
+        for loc in ("en", "zh"):
+            v = kf["values"].get(loc)
+            if v:
+                ev.update(numbers(str(v.get("value", ""))))
+        if key in FOUNDING_KEYS:
+            founding_years.update(y for y in ev if re.fullmatch(r"\d{4}", y) and 1500 <= int(y) <= 2100)
+        if key in COUNT_KEYS:
+            statistical_years.update(y for y in ev if re.fullmatch(r"\d{4}", y) and 1900 <= int(y) <= 2100)
+        number_evidence.setdefault(key, set()).update(ev)
+
     # Old snapshot vs current revision conflicts: keep both, mark 待核, never auto-fill.
     comparisons = live_field_comparison(live_sources, key_facts)
+    for cmp in comparisons:
+        key = cmp["key"]
+        live_nums = numbers(clean_field_value(cmp["liveValue"]))
+        number_evidence.setdefault(key, set()).update(live_nums)
+        if key in FOUNDING_KEYS:
+            founding_years.update(y for y in live_nums if re.fullmatch(r"\d{4}", y) and 1500 <= int(y) <= 2100)
+        if key in COUNT_KEYS:
+            statistical_years.update(y for y in live_nums if re.fullmatch(r"\d{4}", y) and 1900 <= int(y) <= 2100)
     snapshot_conflicts = []
     for cmp in comparisons:
         for loc in ("en", "zh"):
@@ -1164,6 +1244,10 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None) -> d
         "liveSources": live_sources,
         "liveFieldComparison": comparisons,
         "currentRevisionFieldNumbers": sorted(current_field_numbers, key=lambda x: (len(x), x)),
+        "numberEvidenceByKey": {k: sorted(v, key=lambda x: (len(x), x))
+                                for k, v in sorted(number_evidence.items())},
+        "foundingYears": sorted(founding_years),
+        "statisticalYears": sorted(statistical_years),
         "snapshotCurrentConflicts": snapshot_conflicts,
         "expectedNames": {
             "zh": [v for k, v in names.items() if k == "zh" and v],
@@ -1325,6 +1409,7 @@ def write_notes(path: str, baseline: dict) -> None:
                 lines.append(f"    导语片段：{src['leadExcerpt'][:320]}")
                 if src["keyParentheticals"]:
                     lines.append(f"    关键括注：{src['keyParentheticals']}")
+                lines.append(f"    括注检查：{src.get('parentheticalIssues') or '通过'}")
                 lines.append(f"    Infobox 原始字段：{len(src['infoboxFields'])} 项（全文见 baseline.json liveSources）")
         else:
             lines.append("  - 该缓存无 live wikitext。")
@@ -1360,15 +1445,16 @@ def write_lead_table(path: str, baseline: dict) -> None:
         "逐条来自 227 live 已验证 wikitext（sha256 校验 True），离线解析正文引导段后的完整首句（含主语），",
         "关键括注取自同一引导段。原文全文见 `inputs/live_wikitext.jsonl`；机器可读字段见 `baseline.json` 的 `liveSources`。",
         "",
-        "| QID | 语言 | revision | body_sha256 | 导语原句（含主语） | 关键括注 |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "| QID | 语言 | revision | body_sha256 | 导语原句（含主语） | 关键括注 | 括注检查 |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for s in baseline["schools"]:
         for src in s["liveSources"]:
             parens = "；".join(src.get("keyParentheticals", [])) or "—"
+            issues = "；".join(src.get("parentheticalIssues", [])) or "通过"
             lines.append(
                 f"| {s['qid']} | {src['language']} | {src['revisionId']} | "
-                f"`{src['bodySha256'][:16]}…` | {esc(src['leadExcerpt'])} | {esc(parens)} |"
+                f"`{src['bodySha256'][:16]}…` | {esc(src['leadExcerpt'])} | {esc(parens)} | {esc(issues)} |"
             )
     lines += [
         "",
@@ -1376,7 +1462,8 @@ def write_lead_table(path: str, baseline: dict) -> None:
         "",
         "- `allowedNumbers`：旧快照（overviews/content/catalog profile）数值。",
         "- `currentRevisionFieldNumbers`：当前修订 live infobox 字段数值（逐字段去引用/模板/URL 后提取）。",
-        "- 两者并集用于「无据新增」判定：字段中已有的数值视为有据；全文引用编号与任意散落数字不放行。",
+        "- `numberEvidenceByKey`：按字段语义隔离的数值证据；`foundingYears` 为建校年，`statisticalYears` 为统计年份，不得互证。",
+        "- descriptionMd 用旧快照+当前字段并集判定；infobox valueMd 只用同字段证据，跨语义数字（如 1636 当人数、2023 当建校年）判错。",
         "- 旧快照与当前修订数值冲突写入 `snapshotCurrentConflicts`，Checker 报 `FACT.snapshot_conflict` 待核，不判错也不自动放行。",
     ]
     with open(path, "w", encoding="utf-8") as fh:

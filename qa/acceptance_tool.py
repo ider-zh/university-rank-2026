@@ -41,7 +41,8 @@ NUMERIC_KEYS = {
     "students", "undergraduates", "postgraduates", "doctoral", "faculty",
     "staff", "endowment", "budget", "campusSize",
 }
-YEARS_KEYS = {"established"}
+YEARS_KEYS = {"established", "founded"}
+COUNT_KEYS = {"students", "undergraduates", "postgraduates", "doctoral", "faculty", "staff"}
 
 CN_DIGITS = {
     "零": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
@@ -425,6 +426,7 @@ class Checker:
             self._required_tokens(loc, desc, s)
 
         self._ja_not_copied(locales)
+        self._infobox_numbers(s, locales)
         self._website()
         self._value_consistency(s, locales)
         self._cross_language(s, locales)
@@ -522,6 +524,47 @@ class Checker:
             self.add("FACT.no_unsupported_addition", PASS,
                      "产出数值均可在原文基准或当前修订字段证据中回查", locale=loc)
 
+    def _infobox_numbers(self, s: dict, locales: dict) -> None:
+        """Infobox numbers must match evidence for the SAME field semantics.
+
+        A founding year cannot justify a student count; a statistical year
+        cannot justify a founding year; an arbitrary new number is unsupported.
+        """
+        evidence = s.get("numberEvidenceByKey", {})
+        founding = set(s.get("foundingYears", []))
+        statistical = set(s.get("statisticalYears", []))
+        for loc in LOCALES:
+            obj = locales.get(loc)
+            if not isinstance(obj, dict) or not isinstance(obj.get("infobox"), list):
+                continue
+            for item in obj["infobox"]:
+                if not isinstance(item, dict):
+                    continue
+                key = item.get("key")
+                val = item.get("valueMd")
+                if not isinstance(key, str) or not isinstance(val, str):
+                    continue
+                nums = extract_numbers(val)
+                if not nums:
+                    continue
+                if key in COUNT_KEYS and nums and all(n in founding for n in nums):
+                    self.add("FACT.field_semantics", ERROR,
+                             f"字段语义错误：{key} 用建校年 {nums} 当人数证据",
+                             locale=loc, cand=val[:120])
+                    continue
+                if key in YEARS_KEYS and nums and all(n in statistical for n in nums):
+                    self.add("FACT.field_semantics", ERROR,
+                             f"字段语义错误：{key} 用统计年 {nums} 当建校年",
+                             locale=loc, cand=val[:120])
+                    continue
+                allowed = set(evidence.get(key, []))
+                extra = [n for n in nums if n not in allowed]
+                if extra:
+                    self.add("FACT.no_unsupported_addition", ERROR,
+                             f"无据新增：{key} 含同字段证据未出现的数值 {extra}",
+                             locale=loc, cand=val[:120],
+                             base=f"字段证据见 baseline.json numberEvidenceByKey[{key}]")
+
     def _required_tokens(self, loc: str, desc: str, s: dict) -> None:
         tokens = s.get("requiredTokens", {}).get(loc, [])
         if not tokens:
@@ -560,7 +603,7 @@ class Checker:
 
     def _value_consistency(self, s: dict, locales: dict) -> None:
         flagged = {(o["locale"], o["key"]) for o in s.get("oldVersionLost", [])}
-        conflicted = {(c["language"], c["key"]) for c in s.get("snapshotCurrentConflicts", [])}
+        conflicted = {c["key"] for c in s.get("snapshotCurrentConflicts", [])}
         for kf in s.get("keyFacts", []):
             key = kf["key"]
             for loc in LOCALES:
@@ -586,8 +629,11 @@ class Checker:
                              f"{key} 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留",
                              locale=loc, cand=str(cand_val)[:120], base=str(base_entry.get("value"))[:120], ref=ref)
                     continue
-                if (loc, key) in conflicted:
-                    # 旧快照与当前修订冲突已由 FACT.snapshot_conflict 报待核，不重复判错
+                if key in conflicted:
+                    # 旧快照与当前修订冲突：统一有据新值标待核，不判错也不自动放行
+                    self.add("FACT.value_consistency", REVIEW,
+                             f"{key} 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核",
+                             locale=loc, cand=str(cand_val)[:120], base=str(base_entry.get("value"))[:120], ref=ref)
                     continue
                 csig = signature(key, str(cand_val))
                 bsig = signature(key, str(base_entry.get("value", "")))
@@ -599,7 +645,7 @@ class Checker:
                     self.add("FACT.value_consistency", PASS, f"{key} 与原文基准一致", locale=loc)
 
     def _cross_language(self, s: dict, locales: dict) -> None:
-        conflicted = {(c["language"], c["key"]) for c in s.get("snapshotCurrentConflicts", [])}
+        # 冲突只影响「与哪份快照对齐」的判定，不免除三语一致性：同字段跨语数值不同一律 ERROR。
         for kf in s.get("keyFacts", []):
             key = kf["key"]
             if key not in NUMERIC_KEYS and key not in YEARS_KEYS:
@@ -618,8 +664,6 @@ class Checker:
             sigs = {loc: signature(key, val) for loc, val in vals.items()}
             if any(not sig for sig in sigs.values()):
                 continue
-            if any((loc, key) in conflicted for loc in sigs):
-                continue  # 已由 FACT.snapshot_conflict 留待核
             if len(set(sigs.values())) > 1:
                 detail = "; ".join(f"{k}={v}" for k, v in sigs.items())
                 self.add("FACT.cross_language_drift", ERROR,
@@ -702,6 +746,10 @@ def synthetic_baseline() -> dict:
                 }},
             ],
             "allowedNumbers": ["1900", "10000", "100"],
+            "numberEvidenceByKey": {"established": ["1900"], "students": ["10000"],
+                                    "website": [], "budget": ["10000"]},
+            "foundingYears": ["1900"],
+            "statisticalYears": [],
             "requiredTokens": {"zh": ["1900", "示例大学"], "en": ["1900", "Example"], "ja": ["1900", "例大学"]},
             "boundaries": [],
             "oldVersionLost": [],

@@ -1,7 +1,7 @@
 ==============================================================================
 验收结果：old_Q11942.json  QID=Q11942
 ==============================================================================
-汇总：通过 41 / 错误 9 / 待核 13 / 缺口 2
+汇总：通过 41 / 错误 9 / 待核 25 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -80,13 +80,48 @@ PASS | FACT.value_consistency | [zh] president 与原文基准一致
 PASS | FACT.value_consistency | [en] president 与原文基准一致
 PASS | FACT.value_consistency | [zh] provost 与原文基准一致
 PASS | FACT.value_consistency | [en] provost 与原文基准一致
-PASS | FACT.value_consistency | [zh] students 与原文基准一致
-PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
-PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
-PASS | FACT.value_consistency | [zh] doctoral 与原文基准一致
+待核   | FACT.value_consistency | [zh] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '24,534 (headcount 2021)'
+         原文片段: '24,534 (headcount 2021)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.zh.infobox[students] @ 20251201
+待核   | FACT.value_consistency | [en] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '24,534 (headcount 2021)'
+         原文片段: '24,534 (headcount 2021)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.en.infobox[students] @ 20251201
+待核   | FACT.value_consistency | [zh] undergraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '10,642'
+         原文片段: '10,642'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.zh.infobox[undergraduates] @ 20251201
+待核   | FACT.value_consistency | [en] undergraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '10,642'
+         原文片段: '10,642'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.en.infobox[undergraduates] @ 20251201
+待核   | FACT.value_consistency | [zh] postgraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '8,299'
+         原文片段: '8,299'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.zh.infobox[postgraduates] @ 20251201
+待核   | FACT.value_consistency | [en] postgraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '8,299'
+         原文片段: '8,299'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.en.infobox[postgraduates] @ 20251201
+待核   | FACT.value_consistency | [zh] doctoral 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '4,460'
+         原文片段: '4,460'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.zh.infobox[doctoral] @ 20251201
+待核   | FACT.value_consistency | [en] doctoral 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '4,460'
+         原文片段: '4,460'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.en.infobox[doctoral] @ 20251201
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
-PASS | FACT.value_consistency | [zh] staff 与原文基准一致
+待核   | FACT.value_consistency | [zh] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '3,106 (full-time equivalents 2021)'
+         原文片段: '3,106 (full-time equivalents 2021)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.zh.infobox[staff] @ 20251201
+待核   | FACT.value_consistency | [en] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '3,106 (full-time equivalents 2021)'
+         原文片段: '3,106 (full-time equivalents 2021)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.en.infobox[staff] @ 20251201
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
@@ -96,24 +131,43 @@ PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
          产出片段: '15亿瑞士法郎'
          原文片段: '15亿瑞士法郎'
          回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.en.infobox[endowment] @ 20251201
-PASS | FACT.value_consistency | [zh] budget 与原文基准一致
+待核   | FACT.value_consistency | [zh] budget 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: 'CHF 1.896 billion (2021)'
+         原文片段: 'CHF 1.896 billion (2021)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.zh.infobox[budget] @ 20251201
+待核   | FACT.value_consistency | [en] budget 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: 'CHF 1.896 billion (2021)'
+         原文片段: 'CHF 1.896 billion (2021)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.en.infobox[budget] @ 20251201
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 ERROR | FACT.cross_language_drift | 跨语事实漂移（established）：zh=('1855',); en=('1854',)
          产出片段: "zh=('1855',); en=('1854',)"
+PASS | FACT.cross_language_drift | students 跨语数值一致
+         产出片段: "('2021', '24534')"
+PASS | FACT.cross_language_drift | undergraduates 跨语数值一致
+         产出片段: "('10642',)"
+PASS | FACT.cross_language_drift | postgraduates 跨语数值一致
+         产出片段: "('8299',)"
+PASS | FACT.cross_language_drift | doctoral 跨语数值一致
+         产出片段: "('4460',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('531',); en=('2021', '527', '6612')
          产出片段: "zh=('531',); en=('2021', '527', '6612')"
+PASS | FACT.cross_language_drift | staff 跨语数值一致
+         产出片段: "('2021', '3106')"
 PASS | FACT.cross_language_drift | endowment 跨语数值一致
          产出片段: "('15',)"
+PASS | FACT.cross_language_drift | budget 跨语数值一致
+         产出片段: "('2021', '896')"
 
 ==============================================================================
 
 ==============================================================================
 验收结果：old_Q13371.json  QID=Q13371
 ==============================================================================
-汇总：通过 51 / 错误 12 / 待核 12 / 缺口 2
+汇总：通过 48 / 错误 15 / 待核 20 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -177,7 +231,10 @@ PASS | WEBSITE.valid | [zh] website=https://harvard.edu
 PASS | WEBSITE.valid | [en] website=https://harvard.edu
 待核   | WEBSITE.valid | [ja] infobox 未提供 website 键（基准在 profile 层有官网地址）
          原文片段: 'None'
-PASS | FACT.value_consistency | [zh] established 与原文基准一致
+待核   | FACT.value_consistency | [zh] established 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '1636年'
+         原文片段: '1636年'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[established] @ 20251201
 待核   | FACT.value_consistency | [en] established 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
          产出片段: 'October 28, 1636 An appropriation of £400 toward a "school or college" was voted on October 28, 1636 (OS), at a meeting '
          原文片段: 'October 28, 1636 An appropriation of £400 toward a "school or college" was voted on October 28, 1636 (OS), at a meeting '
@@ -194,14 +251,24 @@ PASS | FACT.value_consistency | [zh] president 与原文基准一致
 PASS | FACT.value_consistency | [en] president 与原文基准一致
 PASS | FACT.value_consistency | [zh] provost 与原文基准一致
 PASS | FACT.value_consistency | [en] provost 与原文基准一致
-PASS | FACT.value_consistency | [zh] students 与原文基准一致
+待核   | FACT.value_consistency | [zh] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '25,266人'
+         原文片段: '25,266人'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[students] @ 20251201
+待核   | FACT.value_consistency | [en] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '21,189 (fall 2024)'
+         原文片段: '21,189 (fall 2024)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.en.infobox[students] @ 20251201
 PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
-PASS | FACT.value_consistency | [zh] staff 与原文基准一致
+待核   | FACT.value_consistency | [zh] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '11,000（医学）\n2,500（其他）'
+         原文片段: '11,000（医学）\n2,500（其他）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[staff] @ 20251201
 待核   | FACT.value_consistency | [en] staff 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
          产出片段: '11,000（医学）\n2,500（其他）'
          原文片段: '11,000（医学）\n2,500（其他）'
@@ -210,8 +277,22 @@ PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
-PASS | FACT.value_consistency | [zh] campusSize 与原文基准一致
-PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
+待核   | FACT.value_consistency | [zh] campusSize 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '209 acre'
+         原文片段: '209 acre'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[campusSize] @ 20251201
+待核   | FACT.value_consistency | [en] campusSize 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '209 acre'
+         原文片段: '209 acre'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.en.infobox[campusSize] @ 20251201
+待核   | FACT.value_consistency | [zh] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '532亿美元（2021年6月31日）'
+         原文片段: '532亿美元（2021年6月31日）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[endowment] @ 20251201
+待核   | FACT.value_consistency | [en] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '$53.2 billion (2024)'
+         原文片段: '$53.2 billion (2024)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.en.infobox[endowment] @ 20251201
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] accreditation 与原文基准一致
@@ -220,12 +301,22 @@ PASS | FACT.value_consistency | [zh] mascot 与原文基准一致
 PASS | FACT.value_consistency | [en] mascot 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
+ERROR | FACT.cross_language_drift | 跨语事实漂移（established）：zh=('1636',); en=('1636', '1637', '1821', '1836', '1936')
+         产出片段: "zh=('1636',); en=('1636', '1637', '1821', '1836', '1936')"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（students）：zh=('25266',); en=('2024', '21189')
+         产出片段: "zh=('25266',); en=('2024', '21189')"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（undergraduates）：zh=('7181',); en=('2024', '7038')
          产出片段: "zh=('7181',); en=('2024', '7038')"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（postgraduates）：zh=('14044',); en=('14151', '2024')
          产出片段: "zh=('14044',); en=('14151', '2024')"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('2100',); en=('10400', '2400')
          产出片段: "zh=('2100',); en=('10400', '2400')"
+PASS | FACT.cross_language_drift | staff 跨语数值一致
+         产出片段: "('11000', '2500')"
+PASS | FACT.cross_language_drift | campusSize 跨语数值一致
+         产出片段: "('209',)"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('2021', '31', '532'); en=('2024', '53')
+         产出片段: "zh=('2021', '31', '532'); en=('2024', '53')"
 ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
          产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
@@ -234,7 +325,7 @@ ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCA
 ==============================================================================
 验收结果：old_Q152838.json  QID=Q152838
 ==============================================================================
-汇总：通过 39 / 错误 7 / 待核 10 / 缺口 2
+汇总：通过 36 / 错误 9 / 待核 16 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -304,13 +395,34 @@ PASS | FACT.value_consistency | [zh] doctoral 与原文基准一致
 PASS | FACT.value_consistency | [en] doctoral 与原文基准一致
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
-PASS | FACT.value_consistency | [zh] staff 与原文基准一致
+待核   | FACT.value_consistency | [zh] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '13,062（2019）'
+         原文片段: '13,062（2019）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q152838.json :: profiles.zh.infobox[staff] @ 20251201
+待核   | FACT.value_consistency | [en] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '8,825 (2021)'
+         原文片段: '8,825 (2021)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q152838.json :: profiles.en.infobox[staff] @ 20251201
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
-PASS | FACT.value_consistency | [zh] budget 与原文基准一致
-PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
+待核   | FACT.value_consistency | [zh] budget 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '€12.9亿（2018）'
+         原文片段: '€12.9亿（2018）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q152838.json :: profiles.zh.infobox[budget] @ 20251201
+待核   | FACT.value_consistency | [en] budget 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '€1.438 billion'
+         原文片段: '€1.438 billion'
+         回查: public/data/catalog-20260913T072051Z/universities/Q152838.json :: profiles.en.infobox[budget] @ 20251201
+待核   | FACT.value_consistency | [zh] affiliations 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '德国精英大学计划\n科英布拉集团\nEUA\nU4 Network'
+         原文片段: '德国精英大学计划\n科英布拉集团\nEUA\nU4 Network'
+         回查: public/data/catalog-20260913T072051Z/universities/Q152838.json :: profiles.zh.infobox[affiliations] @ 20251201
+待核   | FACT.value_consistency | [en] affiliations 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: 'German Excellence Universities, U15, EUA, U4 Network, Guild of European Research-Intensive Universities'
+         原文片段: 'German Excellence Universities, U15, EUA, U4 Network, Guild of European Research-Intensive Universities'
+         回查: public/data/catalog-20260913T072051Z/universities/Q152838.json :: profiles.en.infobox[affiliations] @ 20251201
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 PASS | FACT.cross_language_drift | established 跨语数值一致
@@ -321,6 +433,10 @@ PASS | FACT.cross_language_drift | doctoral 跨语数值一致
          产出片段: "('2021', '713')"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('2019', '523'); en=('2021', '4551')
          产出片段: "zh=('2019', '523'); en=('2021', '4551')"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（staff）：zh=('13062', '2019'); en=('2021', '8825')
+         产出片段: "zh=('13062', '2019'); en=('2021', '8825')"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（budget）：zh=('12', '2018'); en=('438',)
+         产出片段: "zh=('12', '2018'); en=('438',)"
 ERROR | FACT.unit_drift | 跨语单位/量级不一致（budget）：zh=['SCALE_100M']; en=['SCALE_B']
          产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
@@ -329,7 +445,7 @@ ERROR | FACT.unit_drift | 跨语单位/量级不一致（budget）：zh=['SCALE_
 ==============================================================================
 验收结果：old_Q15570.json  QID=Q15570
 ==============================================================================
-汇总：通过 46 / 错误 7 / 待核 8 / 缺口 2
+汇总：通过 46 / 错误 7 / 待核 10 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -389,7 +505,14 @@ PASS | FACT.value_consistency | [zh] president 与原文基准一致
 PASS | FACT.value_consistency | [en] president 与原文基准一致
 PASS | FACT.value_consistency | [zh] provost 与原文基准一致
 PASS | FACT.value_consistency | [en] provost 与原文基准一致
-PASS | FACT.value_consistency | [en] students 与原文基准一致
+待核   | FACT.value_consistency | [zh] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '21,110 (2023)'
+         原文片段: '21,110 (2023)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q15570.json :: profiles.zh.infobox[students] @ 20251201
+待核   | FACT.value_consistency | [en] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '21,110 (2023)'
+         原文片段: '21,110 (2023)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q15570.json :: profiles.en.infobox[students] @ 20251201
 PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
@@ -410,6 +533,8 @@ PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 PASS | FACT.cross_language_drift | established 跨语数值一致
          产出片段: "('1963',)"
+PASS | FACT.cross_language_drift | students 跨语数值一致
+         产出片段: "('2023', '21110')"
 PASS | FACT.cross_language_drift | undergraduates 跨语数值一致
          产出片段: "('17780', '2023')"
 PASS | FACT.cross_language_drift | postgraduates 跨语数值一致
@@ -424,7 +549,7 @@ PASS | FACT.cross_language_drift | campusSize 跨语数值一致
 ==============================================================================
 验收结果：old_Q16952.json  QID=Q16952
 ==============================================================================
-汇总：通过 34 / 错误 8 / 待核 13 / 缺口 1
+汇总：通过 33 / 错误 8 / 待核 25 / 缺口 1
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -492,6 +617,10 @@ PASS | WEBSITE.valid | [zh] website=https://pku.edu.cn
 PASS | WEBSITE.valid | [en] website=https://pku.edu.cn
 待核   | WEBSITE.valid | [ja] infobox 未提供 website 键（基准在 profile 层有官网地址）
          原文片段: 'None'
+待核   | FACT.value_consistency | [zh] established 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: 'July 3, 1898\n（光绪二十四年五月十五日）'
+         原文片段: 'July 3, 1898\n（光绪二十四年五月十五日）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.zh.infobox[established] @ 20251201
 待核   | FACT.value_consistency | [en] established 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
          产出片段: '1898'
          原文片段: '1898'
@@ -502,22 +631,70 @@ PASS | FACT.value_consistency | [zh] formerNames 与原文基准一致
 PASS | FACT.value_consistency | [en] formerNames 与原文基准一致
 PASS | FACT.value_consistency | [zh] president 与原文基准一致
 PASS | FACT.value_consistency | [en] president 与原文基准一致
-PASS | FACT.value_consistency | [en] students 与原文基准一致
-PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
-PASS | FACT.value_consistency | [en] postgraduates 与原文基准一致
-PASS | FACT.value_consistency | [en] doctoral 与原文基准一致
+待核   | FACT.value_consistency | [zh] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '49,821'
+         原文片段: '49,821'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.zh.infobox[students] @ 20251201
+待核   | FACT.value_consistency | [en] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '49,821'
+         原文片段: '49,821'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.en.infobox[students] @ 20251201
+待核   | FACT.value_consistency | [zh] undergraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '16,746'
+         原文片段: '16,746'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.zh.infobox[undergraduates] @ 20251201
+待核   | FACT.value_consistency | [en] undergraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '16,746'
+         原文片段: '16,746'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.en.infobox[undergraduates] @ 20251201
+待核   | FACT.value_consistency | [zh] postgraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '17,120'
+         原文片段: '17,120'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.zh.infobox[postgraduates] @ 20251201
+待核   | FACT.value_consistency | [en] postgraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '17,120'
+         原文片段: '17,120'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.en.infobox[postgraduates] @ 20251201
+待核   | FACT.value_consistency | [zh] doctoral 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '15,955'
+         原文片段: '15,955'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.zh.infobox[doctoral] @ 20251201
+待核   | FACT.value_consistency | [en] doctoral 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '15,955'
+         原文片段: '15,955'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.en.infobox[doctoral] @ 20251201
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
 待核   | FACT.value_consistency | [zh] location 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
          产出片段: '中国北京市海淀区颐和园路5号\n39.98972°N, 116.30528°W'
          原文片段: '中国北京市海淀区颐和园路5号\n39.98972°N, 116.30528°W'
          回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.zh.infobox[location] @ 20251201
-PASS | FACT.value_consistency | [en] location 与原文基准一致
-PASS | FACT.value_consistency | [zh] campus 与原文基准一致
+待核   | FACT.value_consistency | [en] location 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: 'Haidian, Beijing'
+         原文片段: 'Haidian, Beijing'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.en.infobox[location] @ 20251201
+待核   | FACT.value_consistency | [zh] campus 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '市区'
+         原文片段: '市区'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.zh.infobox[campus] @ 20251201
+待核   | FACT.value_consistency | [en] campus 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '274 ha'
+         原文片段: '274 ha'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.en.infobox[campus] @ 20251201
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
+PASS | FACT.cross_language_drift | established 跨语数值一致
+         产出片段: "('1898',)"
+PASS | FACT.cross_language_drift | students 跨语数值一致
+         产出片段: "('49821',)"
+PASS | FACT.cross_language_drift | undergraduates 跨语数值一致
+         产出片段: "('16746',)"
+PASS | FACT.cross_language_drift | postgraduates 跨语数值一致
+         产出片段: "('17120',)"
+PASS | FACT.cross_language_drift | doctoral 跨语数值一致
+         产出片段: "('15955',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('12683', '2021'); en=('13061',)
          产出片段: "zh=('12683', '2021'); en=('13061',)"
 
@@ -526,7 +703,7 @@ ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('12683
 ==============================================================================
 验收结果：old_Q16955.json  QID=Q16955
 ==============================================================================
-汇总：通过 58 / 错误 12 / 待核 10 / 缺口 1
+汇总：通过 57 / 错误 14 / 待核 14 / 缺口 1
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -613,13 +790,28 @@ PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
          产出片段: '3882人 2020年12月\n诺贝尔奖得主1名\n图灵奖得主1名\n菲尔兹奖得主2名 \n中科院院士54名\n工程院院士35名'
          原文片段: '3882人 2020年12月\n诺贝尔奖得主1名\n图灵奖得主1名\n菲尔兹奖得主2名 \n中科院院士54名\n工程院院士35名'
          回查: public/data/catalog-20260913T072051Z/universities/Q16955.json :: profiles.en.infobox[faculty] @ 20251201
-PASS | FACT.value_consistency | [zh] staff 与原文基准一致
+待核   | FACT.value_consistency | [zh] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '10021人 （2024年底）'
+         原文片段: '10021人 （2024年底）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16955.json :: profiles.zh.infobox[staff] @ 20251201
+待核   | FACT.value_consistency | [en] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '17,270'
+         原文片段: '17,270'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16955.json :: profiles.en.infobox[staff] @ 20251201
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] campusSize 与原文基准一致
 PASS | FACT.value_consistency | [en] campusSize 与原文基准一致
+待核   | FACT.value_consistency | [zh] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '73亿人民币'
+         原文片段: '73亿人民币'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16955.json :: profiles.zh.infobox[endowment] @ 20251201
+待核   | FACT.value_consistency | [en] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '~¥6 billion (2023)'
+         原文片段: '~¥6 billion (2023)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q16955.json :: profiles.en.infobox[endowment] @ 20251201
 PASS | FACT.value_consistency | [zh] budget 与原文基准一致
 PASS | FACT.value_consistency | [en] budget 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
@@ -640,8 +832,12 @@ PASS | FACT.cross_language_drift | doctoral 跨语数值一致
          产出片段: "('23619',)"
 PASS | FACT.cross_language_drift | faculty 跨语数值一致
          产出片段: "('12', '2020', '35', '3882', '54')"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（staff）：zh=('10021', '2024'); en=('17270',)
+         产出片段: "zh=('10021', '2024'); en=('17270',)"
 PASS | FACT.cross_language_drift | campusSize 跨语数值一致
          产出片段: "('482', '84')"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('73',); en=('2023',)
+         产出片段: "zh=('73',); en=('2023',)"
 PASS | FACT.cross_language_drift | budget 跨语数值一致
          产出片段: "('2020', '310')"
 ERROR | FACT.currency_drift | 跨语币种不一致（endowment）：zh=['CNY']; en=['¥']
@@ -654,7 +850,7 @@ ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCA
 ==============================================================================
 验收结果：old_Q221653.json  QID=Q221653
 ==============================================================================
-汇总：通过 37 / 错误 6 / 待核 9 / 缺口 2
+汇总：通过 36 / 错误 7 / 待核 17 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -722,24 +918,60 @@ PASS | FACT.value_consistency | [zh] president 与原文基准一致
          产出片段: 'Hans Stoof'
          原文片段: 'Hans Stoof'
          回查: public/data/catalog-20260913T072051Z/universities/Q221653.json :: profiles.en.infobox[president] @ 20251201
-PASS | FACT.value_consistency | [zh] students 与原文基准一致
+待核   | FACT.value_consistency | [zh] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '39,008'
+         原文片段: '39,008'
+         回查: public/data/catalog-20260913T072051Z/universities/Q221653.json :: profiles.zh.infobox[students] @ 20251201
+待核   | FACT.value_consistency | [en] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '39,008'
+         原文片段: '39,008'
+         回查: public/data/catalog-20260913T072051Z/universities/Q221653.json :: profiles.en.infobox[students] @ 20251201
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
-PASS | FACT.value_consistency | [zh] staff 与原文基准一致
+待核   | FACT.value_consistency | [zh] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '8,614'
+         原文片段: '8,614'
+         回查: public/data/catalog-20260913T072051Z/universities/Q221653.json :: profiles.zh.infobox[staff] @ 20251201
+待核   | FACT.value_consistency | [en] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '8,929'
+         原文片段: '8,929'
+         回查: public/data/catalog-20260913T072051Z/universities/Q221653.json :: profiles.en.infobox[staff] @ 20251201
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
-PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
-PASS | FACT.value_consistency | [zh] budget 与原文基准一致
+待核   | FACT.value_consistency | [zh] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '€ 714 million (2024)'
+         原文片段: '€ 714 million (2024)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q221653.json :: profiles.zh.infobox[endowment] @ 20251201
+待核   | FACT.value_consistency | [en] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '€ 714 million (2024)'
+         原文片段: '€ 714 million (2024)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q221653.json :: profiles.en.infobox[endowment] @ 20251201
+待核   | FACT.value_consistency | [zh] budget 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '€ 2.9 billion (2024)\n* University: € 1.258 billion (2024)\n* Hospital: € 1.643 billion (2024)'
+         原文片段: '€ 2.9 billion (2024)\n* University: € 1.258 billion (2024)\n* Hospital: € 1.643 billion (2024)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q221653.json :: profiles.zh.infobox[budget] @ 20251201
+待核   | FACT.value_consistency | [en] budget 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '€ 2.9 billion (2024)\n* University: € 1.258 billion (2024)\n* Hospital: € 1.643 billion (2024)'
+         原文片段: '€ 2.9 billion (2024)\n* University: € 1.258 billion (2024)\n* Hospital: € 1.643 billion (2024)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q221653.json :: profiles.en.infobox[budget] @ 20251201
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 PASS | FACT.cross_language_drift | established 跨语数值一致
          产出片段: "('1636',)"
+PASS | FACT.cross_language_drift | students 跨语数值一致
+         产出片段: "('39008',)"
 PASS | FACT.cross_language_drift | faculty 跨语数值一致
          产出片段: "('4499',)"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（staff）：zh=('8614',); en=('8929',)
+         产出片段: "zh=('8614',); en=('8929',)"
+PASS | FACT.cross_language_drift | endowment 跨语数值一致
+         产出片段: "('2024', '714')"
+PASS | FACT.cross_language_drift | budget 跨语数值一致
+         产出片段: "('2024', '258', '643')"
 
 ==============================================================================
 
@@ -835,7 +1067,7 @@ PASS | FACT.cross_language_drift | staff 跨语数值一致
 ==============================================================================
 验收结果：old_Q34433.json  QID=Q34433
 ==============================================================================
-汇总：通过 36 / 错误 5 / 待核 11 / 缺口 2
+汇总：通过 35 / 错误 6 / 待核 21 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -895,7 +1127,14 @@ PASS | WEBSITE.valid | [zh] website=https://ox.ac.uk/
 PASS | WEBSITE.valid | [en] website=https://ox.ac.uk/
 待核   | WEBSITE.valid | [ja] infobox 未提供 website 键（基准在 profile 层有官网地址）
          原文片段: 'None'
-PASS | FACT.value_consistency | [zh] established 与原文基准一致
+待核   | FACT.value_consistency | [zh] established 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '1096'
+         原文片段: '1096'
+         回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.zh.infobox[established] @ 20251201
+待核   | FACT.value_consistency | [en] established 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: 'c. 1096'
+         原文片段: 'c. 1096'
+         回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.en.infobox[established] @ 20251201
 PASS | FACT.value_consistency | [zh] type 与原文基准一致
 PASS | FACT.value_consistency | [en] type 与原文基准一致
 PASS | FACT.value_consistency | [zh] motto 与原文基准一致
@@ -907,18 +1146,56 @@ PASS | FACT.value_consistency | [zh] students 与原文基准一致
          产出片段: 'FTE'
          原文片段: 'FTE'
          回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.en.infobox[students] @ 20251201
-PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
-PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
+待核   | FACT.value_consistency | [zh] undergraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '11,723'
+         原文片段: '11,723'
+         回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.zh.infobox[undergraduates] @ 20251201
+待核   | FACT.value_consistency | [en] undergraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '11,723'
+         原文片段: '11,723'
+         回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.en.infobox[undergraduates] @ 20251201
+待核   | FACT.value_consistency | [zh] postgraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '9,327'
+         原文片段: '9,327'
+         回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.zh.infobox[postgraduates] @ 20251201
+待核   | FACT.value_consistency | [en] postgraduates 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '9,327'
+         原文片段: '9,327'
+         回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.en.infobox[postgraduates] @ 20251201
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
-PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
-PASS | FACT.value_consistency | [zh] budget 与原文基准一致
+待核   | FACT.value_consistency | [zh] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '87.08亿英镑（包括各成员书院）'
+         原文片段: '87.08亿英镑（包括各成员书院）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.zh.infobox[endowment] @ 20251201
+待核   | FACT.value_consistency | [en] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '£8.708 billion (2024; including colleges)'
+         原文片段: '£8.708 billion (2024; including colleges)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.en.infobox[endowment] @ 20251201
+待核   | FACT.value_consistency | [zh] budget 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '£3.055\xa0billion (2023/24)'
+         原文片段: '£3.055\xa0billion (2023/24)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.zh.infobox[budget] @ 20251201
+待核   | FACT.value_consistency | [en] budget 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '£3.055\xa0billion (2023/24)'
+         原文片段: '£3.055\xa0billion (2023/24)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.en.infobox[budget] @ 20251201
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
+PASS | FACT.cross_language_drift | established 跨语数值一致
+         产出片段: "('1096',)"
+PASS | FACT.cross_language_drift | undergraduates 跨语数值一致
+         产出片段: "('11723',)"
+PASS | FACT.cross_language_drift | postgraduates 跨语数值一致
+         产出片段: "('9327',)"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('08', '87'); en=('2024', '708')
+         产出片段: "zh=('08', '87'); en=('2024', '708')"
+PASS | FACT.cross_language_drift | budget 跨语数值一致
+         产出片段: "('055', '2023', '24')"
 ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
          产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
@@ -927,7 +1204,7 @@ ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCA
 ==============================================================================
 验收结果：old_Q49088.json  QID=Q49088
 ==============================================================================
-汇总：通过 54 / 错误 11 / 待核 10 / 缺口 2
+汇总：通过 51 / 错误 14 / 待核 16 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -1003,19 +1280,40 @@ PASS | FACT.value_consistency | [en] founder 与原文基准一致
 PASS | FACT.value_consistency | [en] president 与原文基准一致
 PASS | FACT.value_consistency | [zh] provost 与原文基准一致
 PASS | FACT.value_consistency | [en] provost 与原文基准一致
-PASS | FACT.value_consistency | [zh] students 与原文基准一致
+待核   | FACT.value_consistency | [zh] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '35,769（2024年秋季）'
+         原文片段: '35,769（2024年秋季）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q49088.json :: profiles.zh.infobox[students] @ 20251201
+待核   | FACT.value_consistency | [en] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '36,649'
+         原文片段: '36,649'
+         回查: public/data/catalog-20260913T072051Z/universities/Q49088.json :: profiles.en.infobox[students] @ 20251201
 PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] postgraduates 与原文基准一致
-PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
+待核   | FACT.value_consistency | [zh] faculty 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '4,787'
+         原文片段: '4,787'
+         回查: public/data/catalog-20260913T072051Z/universities/Q49088.json :: profiles.zh.infobox[faculty] @ 20251201
+待核   | FACT.value_consistency | [en] faculty 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '4,628'
+         原文片段: '4,628'
+         回查: public/data/catalog-20260913T072051Z/universities/Q49088.json :: profiles.en.infobox[faculty] @ 20251201
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] campusSize 与原文基准一致
 PASS | FACT.value_consistency | [en] campusSize 与原文基准一致
-PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
+待核   | FACT.value_consistency | [zh] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '$109亿 (2019)'
+         原文片段: '$109亿 (2019)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q49088.json :: profiles.zh.infobox[endowment] @ 20251201
+待核   | FACT.value_consistency | [en] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '$14.8 billion (2024)'
+         原文片段: '$14.8 billion (2024)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q49088.json :: profiles.en.infobox[endowment] @ 20251201
 PASS | FACT.value_consistency | [zh] budget 与原文基准一致
 PASS | FACT.value_consistency | [en] budget 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
@@ -1028,12 +1326,18 @@ PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 PASS | FACT.cross_language_drift | established 跨语数值一致
          产出片段: "('1754',)"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（students）：zh=('2024', '35769'); en=('36649',)
+         产出片段: "zh=('2024', '35769'); en=('36649',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（undergraduates）：zh=('9751',); en=('9761',)
          产出片段: "zh=('9751',); en=('9761',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（postgraduates）：zh=('25967',); en=('26888',)
          产出片段: "zh=('25967',); en=('26888',)"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('4787',); en=('4628',)
+         产出片段: "zh=('4787',); en=('4628',)"
 PASS | FACT.cross_language_drift | campusSize 跨语数值一致
          产出片段: "('299',)"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('109', '2019'); en=('14', '2024')
+         产出片段: "zh=('109', '2019'); en=('14', '2024')"
 PASS | FACT.cross_language_drift | budget 跨语数值一致
          产出片段: "('2024',)"
 ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
@@ -1044,7 +1348,7 @@ ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCA
 ==============================================================================
 验收结果：old_Q632558.json  QID=Q632558
 ==============================================================================
-汇总：通过 38 / 错误 6 / 待核 7 / 缺口 2
+汇总：通过 37 / 错误 6 / 待核 8 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -1110,7 +1414,10 @@ PASS | FACT.value_consistency | [en] faculty 与原文基准一致
          产出片段: '本部：黑龙江省哈尔滨市南岗区西大直街92号 45.74574°N, 126.62654°W 威海校区：山东省威海市环翠区文化西路2号 深圳校区：广东省深圳市南山区夏青路'
          原文片段: '本部：黑龙江省哈尔滨市南岗区西大直街92号 45.74574°N, 126.62654°W 威海校区：山东省威海市环翠区文化西路2号 深圳校区：广东省深圳市南山区夏青路'
          回查: public/data/catalog-20260913T072051Z/universities/Q632558.json :: profiles.zh.infobox[location] @ 20251201
-PASS | FACT.value_consistency | [en] location 与原文基准一致
+待核   | FACT.value_consistency | [en] location 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: 'Harbin, Heilongjiang\n\nWeihai, Shandong\n\nShenzhen, Guangdong'
+         原文片段: 'Harbin, Heilongjiang\n\nWeihai, Shandong\n\nShenzhen, Guangdong'
+         回查: public/data/catalog-20260913T072051Z/universities/Q632558.json :: profiles.en.infobox[location] @ 20251201
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
@@ -1131,7 +1438,7 @@ PASS | FACT.cross_language_drift | faculty 跨语数值一致
 ==============================================================================
 验收结果：old_Q738236.json  QID=Q738236
 ==============================================================================
-汇总：通过 43 / 错误 13 / 待核 7 / 缺口 2
+汇总：通过 42 / 错误 13 / 待核 11 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -1201,14 +1508,28 @@ PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
-PASS | FACT.value_consistency | [zh] staff 与原文基准一致
+待核   | FACT.value_consistency | [zh] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '2,668'
+         原文片段: '2,668'
+         回查: public/data/catalog-20260913T072051Z/universities/Q738236.json :: profiles.zh.infobox[staff] @ 20251201
+待核   | FACT.value_consistency | [en] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '2,668'
+         原文片段: '2,668'
+         回查: public/data/catalog-20260913T072051Z/universities/Q738236.json :: profiles.en.infobox[staff] @ 20251201
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
 PASS | FACT.value_consistency | [en] endowment 与原文基准一致
-PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
+待核   | FACT.value_consistency | [zh] affiliations 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '国际研究型大学联盟 环太平洋大学联盟 Universitas 21 全球产学未来人才培养策略联盟 GEM4 AUN ASAIHL'
+         原文片段: '国际研究型大学联盟 环太平洋大学联盟 Universitas 21 全球产学未来人才培养策略联盟 GEM4 AUN ASAIHL'
+         回查: public/data/catalog-20260913T072051Z/universities/Q738236.json :: profiles.zh.infobox[affiliations] @ 20251201
+待核   | FACT.value_consistency | [en] affiliations 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: 'ACU, IARU, APRU, Universitas 21, GEM4, AUN, ASAIHL, APSIA, UAiTED'
+         原文片段: 'ACU, IARU, APRU, Universitas 21, GEM4, AUN, ASAIHL, APSIA, UAiTED'
+         回查: public/data/catalog-20260913T072051Z/universities/Q738236.json :: profiles.en.infobox[affiliations] @ 20251201
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 ERROR | FACT.cross_language_drift | 跨语事实漂移（established）：zh=('1905',); en=('1905', '1980')
@@ -1221,6 +1542,8 @@ ERROR | FACT.cross_language_drift | 跨语事实漂移（postgraduates）：zh=(
          产出片段: "zh=('9997',); en=('8304',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('5550',); en=('2018', '2555')
          产出片段: "zh=('5550',); en=('2018', '2555')"
+PASS | FACT.cross_language_drift | staff 跨语数值一致
+         产出片段: "('2668',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('20', '31'); en=('2024', '33')
          产出片段: "zh=('20', '31'); en=('2024', '33')"
 ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']

@@ -23,6 +23,16 @@ test_ja_copy_is_error (test_acceptance_tool.RegressionTests.test_ja_copy_is_erro
 test_missing_zh_does_not_crash (test_acceptance_tool.RegressionTests.test_missing_zh_does_not_crash) ... ok
 test_null_row_does_not_crash (test_acceptance_tool.RegressionTests.test_null_row_does_not_crash) ... ok
 test_version_mismatch_is_error (test_acceptance_tool.RegressionTests.test_version_mismatch_is_error) ... ok
+test_conflict_does_not_suppress_cross_language_check (test_full_candidate.FullCandidateTests.test_conflict_does_not_suppress_cross_language_check) ... ok
+test_count_with_statistical_year_is_valid (test_full_candidate.FullCandidateTests.test_count_with_statistical_year_is_valid) ... ok
+test_founding_year_cannot_be_student_count (test_full_candidate.FullCandidateTests.test_founding_year_cannot_be_student_count) ... ok
+test_statistical_year_cannot_be_founding_year (test_full_candidate.FullCandidateTests.test_statistical_year_cannot_be_founding_year) ... ok
+test_utrecht_cross_language_drift_is_reported (test_full_candidate.FullCandidateTests.test_utrecht_cross_language_drift_is_reported) ... ok
+test_utrecht_unified_current_value_not_false_positive (test_full_candidate.FullCandidateTests.test_utrecht_unified_current_value_not_false_positive) ... ok
+test_all_20_parenthetical_checks_pass (test_full_candidate.RealParentheticalTests.test_all_20_parenthetical_checks_pass) ... ok
+test_cuhk_zh_has_no_unsupported_simplified_name (test_full_candidate.RealParentheticalTests.test_cuhk_zh_has_no_unsupported_simplified_name) ... ok
+test_kyoto_ja_keeps_english_name (test_full_candidate.RealParentheticalTests.test_kyoto_ja_keeps_english_name) ... ok
+test_lead_excerpts_still_have_subjects (test_full_candidate.RealParentheticalTests.test_lead_excerpts_still_have_subjects) ... ok
 test_20_verified_sources_present (test_real_corpus.RealLeadExcerptTests.test_20_verified_sources_present) ... ok
 test_all_leads_are_complete_sentences_with_subject (test_real_corpus.RealLeadExcerptTests.test_all_leads_are_complete_sentences_with_subject) ... ok
 test_key_parentheticals_preserved (test_real_corpus.RealLeadExcerptTests.test_key_parentheticals_preserved) ... ok
@@ -34,6 +44,6 @@ test_snapshot_conflict_is_review (test_real_corpus.RealNumberEvidenceTests.test_
 test_unsupported_number_still_errors (test_real_corpus.RealNumberEvidenceTests.test_unsupported_number_still_errors) ... ok
 
 ----------------------------------------------------------------------
-Ran 34 tests in 0.246s
+Ran 44 tests in 0.293s
 
 OK
