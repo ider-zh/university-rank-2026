@@ -1,5 +1,7 @@
 # 校园照片采集运行与回滚
 
+**227 当前调度**以[三校盲测与 227 采集调度验收](../reports/campus-blind/README.md)为准。12 月 21 日 13:57 起，同一用户级定时器通过专用覆盖配置执行离线 cycle。仅 Commons 图片工作流读取已授权的代理配置。下文的原版部署方案和此前网络观测保留作历史记录，勿用原数据库 unit 覆盖现行离线入口。
+
 [十校验收记录](../reports/campus-discovery-ten/README.md)记录 2026-12-21 的实测范围。入口仍为 backend.campus.worker，依赖 backend/campus/requirements.txt、Python 3.11+ 和现有 scripts/campus/vision.py。代码与服务文件均以 227 运行基准 4bbadf4 为起点。
 
 ## 本机采集与离线复验
