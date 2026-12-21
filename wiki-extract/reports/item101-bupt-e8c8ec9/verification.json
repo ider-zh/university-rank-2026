@@ -1,0 +1,53 @@
+{
+  "automatic_recall": {
+    "additional_gaps": [
+      "chinese_subject does not bind a full name after a leading date clause",
+      "chinese_membership does not match 成为首批重点建设的N所211工程院校之一"
+    ],
+    "bullet_candidate_rows": 0,
+    "classifier_status_with_human_positive_verdict": "mention",
+    "date_prefixed_subject_recognized": false,
+    "enumerated_selection_membership_recognized": false,
+    "first_gap": "candidates() skips lines beginning with '*'",
+    "fixed": false
+  },
+  "commit": "e8c8ec9",
+  "isolated_audit": {
+    "candidate_evidence_state": "dual_source",
+    "committed_json_matches_replay": true,
+    "origin": "manual_sealed_revision_review",
+    "original_evidence_state": "single_source",
+    "production_december_mutated": false,
+    "unchanged_records": 92
+  },
+  "manual_vs_automatic": "e8c8ec9 is a manually located sealed-revision candidate audit; it does not mutate pilot-31-december and does not fix automatic recall.",
+  "safety_ok": true,
+  "safety_probes": {
+    "explicit_negative_211": {
+      "passed": true,
+      "status": "negative"
+    },
+    "other_school_not_positive": {
+      "passed": true,
+      "status": "ambiguous"
+    },
+    "platform_not_985": {
+      "passed": true,
+      "status": "mention"
+    }
+  },
+  "sealed_page": {
+    "body_sha256": "71f79e84ac7186fb8eba11c2f8163b09afb6681ee7fdc31399a5f34acfa824e5",
+    "bullet_line_exact": true,
+    "bullet_prefix_at_offset": true,
+    "exact_quote_at_offset": true,
+    "language": "zh",
+    "offset": 4934,
+    "page_id": 67514,
+    "qid": "Q4881210",
+    "record_sha256": "71f79e84ac7186fb8eba11c2f8163b09afb6681ee7fdc31399a5f34acfa824e5",
+    "revision_id": 94519939,
+    "title": "北京邮电大学"
+  },
+  "wiki_root": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\wiki-gate-integration\\wiki-extract"
+}
