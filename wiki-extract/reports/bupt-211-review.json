@@ -1,0 +1,92 @@
+{
+  "publication_allowed": false,
+  "origin": "manual_sealed_revision_review",
+  "original": "single_source",
+  "unchanged": 92,
+  "candidate": {
+    "qid": "Q4881210",
+    "label": "project_211",
+    "stable_id": "label:project_211:v1",
+    "relation_type": "historical_program_selection",
+    "period": {
+      "start": "1995",
+      "end": "2016",
+      "verified": false
+    },
+    "decision": "supported",
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "claims": [
+          {
+            "claim_id": "Q4881210$FB70BBE5-3956-409D-AF6C-BA9897BC0ED5",
+            "object": "Q1970502",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2576985246,
+        "checked_statements": 4,
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "property": "P1416",
+        "object": "Q1970502",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391061522,
+          "zh": 94519939
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 6146,
+            "page_id": 574730,
+            "quote": "The institute was renamed Beijing University of Posts and Telecommunications in 1993, and in 1998 it was included in the first group of Project 211 universities.",
+            "revision_id": 1391061522,
+            "sha256": "fab25aaa0f0d61a29fd007fb09a577262ee4433c2d646ed5c381e86e85473d44",
+            "status": "mention",
+            "subject": "Q4881210",
+            "title": "Beijing University of Posts and Telecommunications",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1391061522"
+          },
+          {
+            "language": "zh",
+            "offset": 2619,
+            "page_id": 67514,
+            "quote": "'''北京邮电大学'''，简称'''北邮'''，是[[中华人民共和国]]的第一所邮电高等学府，是[[中华人民共和国教育部|教育部]]直属、[[中华人民共和国工业和信息化部|工业和信息化部]]共建的[[全国重点大学]]，是一所以[[信息科技]]为特色、[[工学]]门类为主体、工管文理交叉融合的[[研究型大学]]，是[[中华人民共和国|中国]]信息科技人才的重要培养基地，是“[[世界一流大学和一流学科建设|双一流计划]]”、原“[[211工程]]”和原“[[985工程]][[优势学科创新平台]]”高校。",
+            "revision_id": 94519939,
+            "sha256": "71f79e84ac7186fb8eba11c2f8163b09afb6681ee7fdc31399a5f34acfa824e5",
+            "status": "mention",
+            "subject": "Q4881210",
+            "title": "北京邮电大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=94519939"
+          },
+          {
+            "subject": "Q4881210",
+            "language": "zh",
+            "page_id": 67514,
+            "revision_id": 94519939,
+            "title": "北京邮电大学",
+            "offset": 4934,
+            "quote": "1998年，北京邮电大学成为全国首批重点建设的61所“[[211工程]]”院校之一。",
+            "sha256": "71f79e84ac7186fb8eba11c2f8163b09afb6681ee7fdc31399a5f34acfa824e5",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=94519939",
+            "status": "positive"
+          }
+        ],
+        "status": "positive"
+      }
+    ],
+    "record_id": "tag.Q4881210.project_211.1995"
+  }
+}
