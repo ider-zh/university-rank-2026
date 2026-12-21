@@ -67,7 +67,7 @@
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`Harvard University`，revision=1389574589，sha256=078f59cee01b792bc16e3193c26972a2600083b2b4f94f3d4731a3cb6fa18c93（已校验=True），路径 `cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json`
-    导语片段：Harvard University is a private Ivy League research university in Cambridge, Massachusetts, United States. Founded in 1636, and named Harvard College in 1639 in honor of its first benefactor, Puritan clergyman John Harvard, it is the oldest institution of higher learning in the United States. Its influence, wealth, and
+    导语片段：Harvard University is a private Ivy League research university in Cambridge, Massachusetts, United States.
     Infobox 原始字段：33 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|1636|10|28|p=yes}}<ref>An app`；旧缓存 en=`October 28, 1636 An appropriation of £40` / zh=`1636年`
@@ -87,6 +87,14 @@
 本部210 acre
 医学区22 acre
 奥尔斯顿359 acre 其它`
+    当前修订字段证据数值：['0', '1', '6', '7', '8', '9', '18', '24', '28', '30', '0.7', '200', '400', '405', '586', '6.7', '978', '1100', '1300', '1636', '1637', '1821', '1836', '1860', '1936', '2015', '2024', '2025', '2026', '2400', '7038', '10016', '10400', '14151', '21189']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - established[en] 旧 `October 28, 1636 An appropriation of £400 toward a` / live `{{start date and age|1636|10|28|p=yes}}<ref>An app` @ rev 1389574589
+    - students[en] 旧 `21,189 (fall 2024)` / live `21,189 (fall 2024)<ref name=CDS-B>{{cite web |titl` @ rev 1389574589
+    - staff[en] 旧 `11,000（医学）
+2,500（其他）` / live `~2,400 faculty members (and >10,400 academic appoi` @ rev 1389574589
+    - campusSize[en] 旧 `209 acre` / live `Midsize city<ref>{{cite web|url=https://nces.ed.go` @ rev 1389574589
+    - endowment[en] 旧 `$53.2 billion (2024)` / live `[[Harvard University endowment|$68.0 billion]] (20` @ rev 1389574589
 
 ### Q49088 — 哥伦比亚大学 / Columbia University
 
@@ -138,8 +146,8 @@
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`Columbia University`，revision=1392194294，sha256=01230956ba5cb7bffa014032f1a449fbc0fd28e9d9ea1f0bdd0bd57fa83f02f5（已校验=True），路径 `cache/wikipedia/en/7a8d9b3a91a1f28fb5ea5f64f37868c98b273502ab4467ea271c5369519ddf7d.json`
-    导语片段：{{Infobox university | name = Columbia Universityin the City of New York | image = Coat of Arms of Columbia University.svg | image_upright = .7 | caption = Coat of arms | latin_name = Universitas Columbiae | motto = | motto_eng = "In Thy light shall we see light" | type = Private research university | established = | f
-    关键括注：['(2026)']
+    导语片段：Columbia University in the City of New York, commonly referred to as Columbia University, is a private Ivy League research university in New York City, United States.
+    关键括注：['(JTS)', '(UTS)']
     Infobox 原始字段：34 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{Start date and age|1754|5|25|br=y}}`；旧缓存 en=`May 25, 1754` / zh=`May 25, 1754`
@@ -155,6 +163,11 @@
     - faculty[en] live `faculty=4,628<ref>{{cite web |title=Full-time Faculty Dist`；旧缓存 en=`4,628` / zh=`4,787`
     - location[en] live `campus=[[urban area|Large city]]`；旧缓存 en=`New York City` / zh=`纽约曼哈顿`
     - campus[en] live `campus=[[urban area|Large city]]`；旧缓存 en=`Large city` / zh=`城区`
+    当前修订字段证据数值：['7', '250', '17.9', '1754', '1784', '1896', '2026', '4628', '9761', '26888', '36649']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - students[en] 旧 `36,649` / live `36,649<ref name="columbia1">{{cite web |title=Enro` @ rev 1392194294
+    - faculty[en] 旧 `4,628` / live `4,628<ref>{{cite web |title=Full-time Faculty Dist` @ rev 1392194294
+    - endowment[en] 旧 `$14.8 billion (2024)` / live `$17.9 billion (2026)<ref>{{cite web |url=https://w` @ rev 1392194294
 
 ### Q34433 — 牛津大学 / University of Oxford
 
@@ -199,7 +212,7 @@
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`University of Oxford`，revision=1389898892，sha256=a947ad4afc0e6543b7d645100147aff0bc3151c1ac706c91b47ce5135daaf4d7（已校验=True），路径 `cache/wikipedia/en/17fcf821034641cbc1a2c47d930bc3d8bd6af1de291206498c24c7018870918c.json`
-    导语片段：The University of Oxford is a collegiate research university in Oxford, England. There is evidence of teaching as early as 1096, It grew rapidly from 1167, when Henry II prohibited English students from attending the University of Paris. The two universities share many common features and are jointly referred to as Oxb
+    导语片段：The University of Oxford is a collegiate research university in Oxford, England.
     关键括注：['(independent bodies)', '(owned by religious organisations)', '(controlled by the university)']
     Infobox 原始字段：32 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
@@ -221,6 +234,13 @@ Ancient u` / zh=`公立（大学中央）、书院联邦制`
 G5超级精英大学
 `
     - website[en] live `website=University of Oxford`；旧缓存 en=`https://ox.ac.uk/` / zh=`https://ox.ac.uk/`
+    当前修订字段证据数值：['6', '17', '25', '585', '2024', '2025', '2026', '12460', '13755', '26800', '3.021', '9.278']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - established[en] 旧 `c. 1096` / live `{{circa|{{start date and age|df=yes|1096}}}}<ref n` @ rev 1389898892
+    - undergraduates[en] 旧 `11,723` / live `12,460 (2025)<ref name="Oxford student numbers"/>` @ rev 1389898892
+    - postgraduates[en] 旧 `9,327` / live `13,755 (2025)<ref name="Oxford student numbers"/>` @ rev 1389898892
+    - endowment[en] 旧 `£8.708 billion (2024; including colleges)` / live `£9.278 billion (2025; including colleges){{refn|Co` @ rev 1389898892
+    - budget[en] 旧 `£3.055 billion (2023/24)` / live `£3.021&nbsp;billion (2024/25)<ref name=OxUni2025/>` @ rev 1389898892
 
 ### Q16952 — 北京大学 / Peking University
 
@@ -265,11 +285,11 @@ G5超级精英大学
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`Peking University`，revision=1388081922，sha256=c3c4adf194f86d474a9295a9647b9fb0fbfe278db20363fd4a80690f5631ce22（已校验=True），路径 `cache/wikipedia/en/286d3583f48cb1f80d5cd023350b128fc277e248b27142182c7ad34d20c07a53.json`
-    导语片段：Peking University (PKU) is a public university in Haidian, Beijing, China. It is affiliated with and funded by the Ministry of Education. The university is part of Project 211, Project 985, and the Double First-Class Construction. It is also a member of the C9 League. Founded in 1898 as the Imperial University of Pekin
+    导语片段：Peking University (PKU) is a public university in Haidian, Beijing, China.
     关键括注：['(PKU)', '(established in 1895)']
     Infobox 原始字段：40 项（全文见 baseline.json liveSources）
   - [zh] title=`北京大学`，revision=95732263，sha256=c8c9f810d7f7ca891cde022e37cba7ab8189c4fdcaef1cb7a78351c83b2b8223（已校验=True），路径 `cache/wikipedia/zh/8f96a5ea2207d19e1561253149fd1e76a76f86bb232a9fda441d1a713824ab3b.json`
-    导语片段：，简称北大，是位于中华人民共和国北京市海淀区燕园街道的公立大学。北京大学创立于1898年，初名京师大学堂，成立之初为中国最高学府，同时也是国家最高教育行政机关，行使教育部职能，统管全国教育。中华民国建立后，校名改为北京大学校，后又改名为国立北京大学。1916年—1927年，蔡元培任北京大学校长时期，“循思想自由原则、取兼容并包之义”，推行改革，把北大办成以文、理两科为重点的综合性大学，使北京大学成为新文化运动和五四运动的策源地。1937年中華民國政府在平津作戰失守北平后，北大与清华、南开迁昆明组建新的国立西南联合大学，留守北京的學者於1939—1945年在北京成立淪陷區北京大學招收留守北京的貧寒學生，1946年北京大學由昆明回遷北平
+    导语片段：北京大学，简称北大，是位于中华人民共和国北京市海淀区燕园街道的公立大学。
     关键括注：['（燕园）']
     Infobox 原始字段：25 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
@@ -287,6 +307,17 @@ G5超级精英大学
     - undergraduates[en] live `undergrad=16,746<ref name=pdf/>`；旧缓存 en=`16,746` / zh=`16,746`
     - undergraduates[zh] live `Undergraduate=16921（2025年）<ref name="data" />`；旧缓存 en=`16,746` / zh=`16,746`
     - postgraduates[en] live `postgrad=17,120<ref name=pdf/>`；旧缓存 en=`17,120` / zh=`17,120`
+    当前修订字段证据数值：['1', '5', '6', '15', '24', '2021', '2025', '2199', '12683', '13061', '15955', '16592', '16746', '16921', '16968', '17120', '49821', '50481']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - established[zh] 旧 `July 3, 1898
+（光绪二十四年五月十五日）` / live `{{Start date and age|1898|7|3}}<br />（[[光绪]]二十四年五月` @ rev 95732263
+    - students[zh] 旧 `49,821` / live `50481（2025年）<ref name="data" />` @ rev 95732263
+    - undergraduates[zh] 旧 `16,746` / live `16921（2025年）<ref name="data" />` @ rev 95732263
+    - postgraduates[zh] 旧 `17,120` / live `16968（2025年）<ref name="data" />` @ rev 95732263
+    - doctoral[zh] 旧 `15,955` / live `16592（2025年）<ref name="data"/>` @ rev 95732263
+    - location[zh] 旧 `中国北京市海淀区颐和园路5号
+39.98972°N, 116.30528°W` / live `中国[[北京市]][[海淀区]][[燕园街道]]颐和园路5号<br />{{coord|39|59|` @ rev 95732263
+    - campus[en] 旧 `274 ha` / live `{{convert|274|ha|abbr=on}}<ref>{{cite web |url = h` @ rev 1388081922
 
 ### Q16955 — 清华大学 / Tsinghua University
 
@@ -342,11 +373,11 @@ G5超级精英大学
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`Tsinghua University`，revision=1391918420，sha256=28de0e48cf805500293dad518c99db85fcc37c8adcbf85d24b47561f0210f4dc（已校验=True），路径 `cache/wikipedia/en/20ed31580dbead8f787397152477b74ae6fe15f9f97f3020c63bcd4588b397e6.json`
-    导语片段：Tsinghua University (; THU) is a public research university in Haidian, Beijing, China. It is affiliated with and funded by the Ministry of Education of China. The university is part of the Double First-Class Construction, and was a part of its predecessor initiatives: Project 211 and Project 985. It is also a member o
-    关键括注：['(; THU)']
+    导语片段：Tsinghua University (清华大学; THU) is a public research university in Haidian, Beijing, China.
+    关键括注：['(清华大学; THU)']
     Infobox 原始字段：40 项（全文见 baseline.json liveSources）
   - [zh] title=`清华大学`，revision=95732274，sha256=20959939a7f1829b3d15a5ba5b4634317acc5d151813bf9e1fb4db2b77f025d1（已校验=True），路径 `cache/wikipedia/zh/798f3a15564bfeb121387ac9a6ba6186a4781ff8973897dafc65bda168966b16.json`
-    导语片段：清华大学，简称清华，是一所位于北京市海淀区的公立綜合研究型大學。始建于1911年，因北京西北郊清华园而得名，為常年位居全球前二十之列的亞洲頂級學府。初为清政府利用美国退还的部分庚子赔款所建“遊美学务处”及附设“遊美肄业馆”，1925年始设大学部。2006年，与北京协和医学院合作办学，培养临床医学专业学生。2012年，原中国人民银行研究生部并入，成立五道口金融学院。2013年，黑石集團捐助成立清華大學蘇世民書院及獎學金，與著名的牛津大學羅德獎學金及劍橋大學蓋茲獎學金在捐助規模及名聲上皆相當。 清華大學現屬於「QS世界百強大學」、「泰晤士高等教育世界百強大學」、「美國新聞與世界報道世界百強大學」及「軟科世界百強大學」，是「雙一流A類」和
+    导语片段：清华大学，简称清华，是一所位于北京市海淀区的公立綜合研究型大學。
     Infobox 原始字段：37 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|df=y|29 April 1911}}`；旧缓存 en=`1911` / zh=`清宣统三年三月初一
@@ -368,6 +399,11 @@ March 30, 1911`
 诺贝尔奖得主1名
 图灵奖得主1名
 菲尔兹奖得主2名`
+    当前修订字段证据数值：['1', '2', '3', '4', '5', '6', '7', '11', '12', '35', '54', '73', '200', '1911', '1914', '1937', '1947', '1953', '2002', '2020', '2025', '3882', '16272', '16526', '17270', '17382', '21752', '22605', '23619', '24854', '310.7', '62496', '100084', '482.84', '580.68']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - staff[en] 旧 `17,270` / live `17,270<ref name="tsinghua.edu.cn">{{Cite web|url=h` @ rev 1391918420
+    - endowment[en] 旧 `~¥6 billion (2023)` / live `~¥6 billion {{small|(2023)}}` @ rev 1391918420
+    - endowment[zh] 旧 `73亿人民币` / live `73億人民幣<ref>{{#invoke:Cite|web |language = zh-cn |u` @ rev 95732274
 
 ### Q11942 — 苏黎世联邦理工学院 / ETH Zurich
 
@@ -415,12 +451,12 @@ March 30, 1911`
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`ETH Zurich`，revision=1392201159，sha256=3aacfb5e63644689820d507019a91ec6eda4a24b764c0b8d570ae5f96e28d90a（已校验=True），路径 `cache/wikipedia/en/5cf2152c53a6d48391d19d3f69b3f88f714cbd4ca989301251a31e519a736ce1.json`
-    导语片段：ETH Zurich (; ) is a public university in Zurich, Switzerland. Founded by the Swiss federal government in 1854, the university primarily teaches and conducts research in science, technology, engineering, and mathematics (STEM). Like its sister institution École Polytechnique Fédérale de Lausanne (EPFL), ETH Zurich is p
-    关键括注：['(; )', '(STEM)', '(EPFL)', '(IARU)', '(LERU)']
+    导语片段：ETH Zurich (Eidgenössische Technische Hochschule Zürich; Swiss Federal Institute of Technology Zurich) is a public university in Zurich, Switzerland.
+    关键括注：['(Eidgenössische Technische Hochschule Zürich; Swiss Federal Institute of Technology Zurich)', '(STEM)', '(EPFL)', '(IARU)', '(LERU)']
     Infobox 原始字段：40 项（全文见 baseline.json liveSources）
   - [de] title=`ETH Zürich`，revision=272252891，sha256=0b372f30eb1d30150200d2cb1632548698b82f370cd6dc5026d95d08d044ce20（已校验=True），路径 `cache/wikipedia/de/7872d477f7ec543e1ca9ec6050a79ca9e016af7ef48b51a1a03cb1be3ffab810.json`
-    导语片段：{{Infobox Hochschule | Logo = ETH Zürich Logo black.svg | Logogrösse = 260px | Motto = | Gründungsdatum = 1855 | Trägerschaft = Bund | Ort = Zürich | Kanton = | Staat = Schweiz | Leitung = Joël Mesot (Präsident)Günther Dissertori (Rektor) | Studentenzahl = 26'942 33,7 % Frauen 66,3 % Männer 44,5 % Ausländische Staatsan
-    关键括注：['(Präsident)', '(Rektor)', "(10'618 VZÄ)", '(Headcount)']
+    导语片段：Die Eidgenössische Technische Hochschule Zürich, kurz ETH Zürich (École polytechnique fédérale de Zurich, EPFZ, Politecnico federale di Zurigo, PF di Zurigo, , SPFT), ist eine Hochschule mit technisch-naturwissenschaftlichem Fokus in Zürich.
+    关键括注：['(École polytechnique fédérale de Zurich, EPFZ, Politecnico federale di Zurigo, PF di Zurigo, , SPFT)', '(EPFL)']
     Infobox 原始字段：14 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{Start date and age|1854|2|7}}`；旧缓存 en=`February 7, 1854` / zh=`1855年`
@@ -435,6 +471,14 @@ March 30, 1911`
     - staff[en] live `academic_staff=6,634 (including doctoral students, excluding 516 `；旧缓存 en=`3,106 (full-time equivalents 2021)` / zh=`3,106 (full-time equivalents 2021)`
     - location[en] live `campus=Urban`；旧缓存 en=`Zurich, Switzerland` / zh=`🇨🇭苏黎世`
     - location[de] live `Ort=[[Zürich]]`；旧缓存 en=`Zurich, Switzerland` / zh=`🇨🇭苏黎世`
+    当前修订字段证据数值：['1', '2', '8', '03', '07', '10', '12', '13', '22', '26', '30', '32', '44', '47', '57', '90', '051', '101', '250', '260', '394', '516', '557', '600', '618', '666', '942', '1012', '1855', '1911', '2012', '2025', '3431', '4266', '6634', '10144', '11520', '2.051', '26942']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - students[en] 旧 `24,534 (headcount 2021)` / live `26,942 (headcount 2025)<ref name="GB25 Stud">[http` @ rev 1392201159
+    - undergraduates[en] 旧 `10,642` / live `11,520` @ rev 1392201159
+    - postgraduates[en] 旧 `8,299` / live `10,144` @ rev 1392201159
+    - doctoral[en] 旧 `4,460` / live `4,266` @ rev 1392201159
+    - staff[en] 旧 `3,106 (full-time equivalents 2021)` / live `6,634 (including doctoral students, excluding 516 ` @ rev 1392201159
+    - budget[en] 旧 `CHF 1.896 billion (2021)` / live `[[Swiss franc|CHF]] 2.051 billion (2025)` @ rev 1392201159
 
 ### Q738236 — 新加坡国立大学 / National University of Singapore
 
@@ -481,7 +525,7 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`National University of Singapore`，revision=1388888868，sha256=d1b17689662631ffdc9a5f233cb2a31dd05db5881966117c7011e930da7eb110（已校验=True），路径 `cache/wikipedia/en/3e654c7322774d53533f39424b1db1aa5a5ed9a67520fccb713ca1f480379756.json`
-    导语片段：The National University of Singapore (NUS) is a national public research university in Singapore. It was established in 1980 through a government-ordered merger of the public University of Singapore and the private Nanyang University. The university offers degree programmes in disciplines at both the undergraduate and 
+    导语片段：The National University of Singapore (NUS) is a national public research university in Singapore.
     关键括注：['(NUS)']
     Infobox 原始字段：24 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
@@ -498,6 +542,10 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
     - endowment[en] live `endowment=[[SGD|S$]]6.33 billion (2024)<ref>{{cite web |url=`；旧缓存 en=`S$6.33 billion (2024) 
 (US$4.9 billion)` / zh=`S$31.20亿`
     - affiliations[en] live `academic_affiliations=[[Association of Commonwealth Universities|ACU]], `；旧缓存 en=`ACU, IARU, APRU, Universitas 21, GEM4, A` / zh=`国际研究型大学联盟 环太平洋大学联盟 Universitas 21 全球产学未来`
+    当前修订字段证据数值：['4', '5', '7', '4.9', '1905', '1921', '1949', '1956', '1962', '1980', '2018', '2024', '2555', '6.33', '8304', '27604', '35908']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - staff[en] 旧 `2,668` / live `2,555 (2018)<ref name="nus2018">{{cite web |title=` @ rev 1388888868
+    - affiliations[en] 旧 `ACU, IARU, APRU, Universitas 21, GEM4, AUN, ASAIHL` / live `[[Association of Commonwealth Universities|ACU]], ` @ rev 1388888868
 
 ### Q336264 — 京都大学 / Kyoto University
 
@@ -541,10 +589,10 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`Kyoto University`，revision=1383103306，sha256=c67f70fc5d0f35d644653cd55e95f90ab0f5a2920eabd87a5416bfd4f6966c47（已校验=True），路径 `cache/wikipedia/en/ba30908300da3247679ddd5bc1a6e2bb84218bc435c9084e1ed1d2391f4225ed.json`
-    导语片段：, or , is a national research university in Kyoto, Japan. Founded in 1897, it is one of the former Imperial Universities and the second oldest university in Japan. The university has ten undergraduate faculties, eighteen graduate schools, and thirteen research institutes. The university's educational and research activ
+    导语片段：Kyoto University, or KyotoU, is a national research university in Kyoto, Japan.
     Infobox 原始字段：25 项（全文见 baseline.json liveSources）
   - [ja] title=`京都大学`，revision=112133968，sha256=f4415c786891ac231feb3988adefe7b272c58b19d20bfce3ddced9e047dbf71c（已校验=True），路径 `cache/wikipedia/ja/6a650971d9493106df3053cc595f82333987ab51dc7a381a1cfe03122ca00fd7.json`
-    导语片段：京都大学（きょうとだいがく、）は、京都府京都市左京区吉田本町に本部を置く日本の国立大学。略称は京大（きょうだい）。 1897年創立、1897年大学設置。国内の旧帝国大学7校の一つであり、文部科学省が実施しているスーパーグローバル大学事業のトップ型指定校ならびに指定国立大学法人に指定されている。
+    导语片段：京都大学（きょうとだいがく、）は、京都府京都市左京区吉田本町に本部を置く日本の国立大学。
     关键括注：['（きょうとだいがく、）', '（きょうだい）']
     Infobox 原始字段：18 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
@@ -560,6 +608,7 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
     - faculty[en] live `faculty=4,062 (teaching staff)<ref name="Facts">{{cite web`；旧缓存 en=`4,062 (teaching staff)` / zh=`4,062 (teaching staff)`
     - staff[en] live `administrative_staff=3,658 (total staff)<ref name="Facts"/>`；旧缓存 en=`3,658 (total staff)` / zh=`3,658 (total staff)`
     - location[en] live `campus=[[Urban area|Urban]],<br />{{convert|333|acre|ha|a`；旧缓存 en=`Kyoto` / zh=`Kyoto`
+    当前修订字段证据数值：['1', '5', '7', '34', '35', '36', '46', '48', '51', '135', '270', '3658', '4062', '9574', '12852', '22426']
 
 ### Q15570 — 香港中文大学 / The Chinese University of Hong Kong
 
@@ -605,12 +654,12 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`Chinese University of Hong Kong`，revision=1388255066，sha256=4f20fce81e6af0bed2c7bc4fb483ede019062a8ac4e568207fb3bc67796962a1（已校验=True），路径 `cache/wikipedia/en/2aafca37893a91682cec4cef5b6896af127bf3c08c060a9c5e79cbab76ad6b5d.json`
-    导语片段：(CUHK) is a public research university in Sha Tin, New Territories, Hong Kong. The Chinese University of Hong Kong (CUHK) is traditionally considered one of Hong Kong's "Big 3" universities, alongside The University of Hong Kong (HKU) and The Hong Kong University of Science and Technology (HKUST) due to their long hist
+    导语片段：The Chinese University of Hong Kong (CUHK) is a public research university in Sha Tin, New Territories, Hong Kong.
     关键括注：['(CUHK)', '(HKU)', '(HKUST)']
     Infobox 原始字段：40 项（全文见 baseline.json liveSources）
   - [zh] title=`香港中文大學`，revision=95866038，sha256=f93ae85823fc4fe87030c032f4b6b0450ca633d34bfffe0a6d41486721d44210（已校验=True），路径 `cache/wikipedia/zh/242f4cf20c8c8629e344547dd0caef42a837a1d07c96664dbee9b2f1f428ef20.json`
-    导语片段：香港中文大學（，縮寫：），簡稱「中文大學」、「中大」、「CU」，是一所香港採用書院制的公立研究型綜合大學。大學於1963年依據《香港中文大學條例》（第1109章）設立，由崇基學院、新亞書院及聯合書院合併而成，是香港第二所於境內設立的法定並由政府資助的大學。 香港中文大學之淵源可上溯至清朝中期中國大陸所設立的多所教會大學與私立學府，這些院校為中大各書院的前身。 香港中文大學是香港第一间研究型大學。中大的辦學使命為「結合傳統與現代，融會中國與西方」，由創校校長李卓敏於1967年正式提出。 大學現設九所成員書院：創校前成立的新亞書院（1949年）、崇基學院（1951年）及聯合書院（1956年）；1986年創立的逸夫書院；以及於2006至2
-    关键括注：['（，縮寫：）', '（第1109章）', '（1949年）', '（1951年）', '（1956年）', '（深圳）', '（High Potential Individual, HPI）', '（據稱在亞洲僅次於日本東京大學與京都大學）', '（前1%）', '（包括夏季奧林匹克運動會）', '（中大）']
+    导语片段：香港中文大学 香港中文大學（The Chinese University of Hong Kong，縮寫：CUHK），簡稱「中文大學」、「中大」、「CU」，是一所香港採用書院制的公立研究型綜合大學。
+    关键括注：['（The Chinese University of Hong Kong，縮寫：CUHK）', '（第1109章）', '（1949年）', '（1951年）', '（1956年）', '（深圳）', '（High Potential Individual, HPI）', '（據稱在亞洲僅次於日本東京大學與京都大學）', '（前1%）', '（包括夏季奧林匹克運動會）', '（中大）']
     Infobox 原始字段：36 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{Start date and age|df=yes|1963|10|17}}`；旧缓存 en=`October 17, 1963` / zh=`October 17, 1963 英属香港`
@@ -625,6 +674,9 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
     - provost[zh] live `t=香港中文大學`；旧缓存 en=`Poon Wai-yin, Isabella` / zh=`Poon Wai-yin, Isabella`
     - students[en] live `students=21,110 (2023)<ref name=FactsAndFigures>{{cite web|`；旧缓存 en=`21,110 (2023)` / zh=`21,110 (2023)`
     - students[zh] live `生=21,323（2023－2024年度）<ref name=profile/>`；旧缓存 en=`21,110 (2023)` / zh=`21,110 (2023)`
+    当前修订字段证据数值：['1', '2', '4', '6', '7', '180', '250', '300', '304', '364', '367', '642', '1677', '1729', '1967', '2023', '2024', '4004', '4241', '17319', '17780', '21110', '21323']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - students[zh] 旧 `21,110 (2023)` / live `21,323（2023－2024年度）<ref name=profile/>` @ rev 95866038
 
 ### Q221653 — 乌得勒支大学 / Utrecht University
 
@@ -667,12 +719,12 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`Utrecht University`，revision=1391972671，sha256=f43aea050d059536fef4ea0d7a745d4d1d5ffe54a123d4073f8440ea53424e0e（已校验=True），路径 `cache/wikipedia/en/6b5b0eea3ba7da85660ba9c588676e9c305c9fa0736a2b6f91f297757b6a8d22.json`
-    导语片段：Utrecht University (UU; , formerly Rijksuniversiteit Utrecht) is a public research university in Utrecht, Netherlands. Established , it is one of the oldest universities in the Netherlands. In 2025, it enrolled 38,493 students and employed 8,846 faculty members and staff. More than 600 PhD degrees were awarded and 9,07
-    关键括注：['(UU; , formerly Rijksuniversiteit Utrecht)', '(Rector Magnificus)', '(President)', '(interim Vice President)', '(Student Assessor)', '(CG)', '(LERU)', '(EUA)']
+    导语片段：Utrecht University (UU; Universiteit Utrecht, formerly Rijksuniversiteit Utrecht) is a public research university in Utrecht, Netherlands.
+    关键括注：['(UU; Universiteit Utrecht, formerly Rijksuniversiteit Utrecht)', '(income from work commissioned by third parties is 368 million euros)', '(Rector Magnificus)', '(President)', '(interim Vice President)', '(Student Assessor)', '(CG)', '(LERU)', '(EUA)']
     Infobox 原始字段：24 项（全文见 baseline.json liveSources）
   - [nl] title=`Universiteit Utrecht`，revision=72062415，sha256=ab6deac2666a1f35723eb5d93f74fac159e62793a9c5f7d149d26b53c04ba53d（已校验=True），路径 `cache/wikipedia/nl/4e1f38d625fd19f138883be3d529a9d835691d5e7305744b055a90b5b35c1406.json`
-    导语片段：{{Infobox universiteit | naam = Universiteit Utrecht | logo = | afbeelding = Academiegebouw Utrecht University.JPG | onderschrift = Het Academiegebouw van de Universiteit Utrecht. | latijnse naam = Universitas Rheno-Traiectina of Universitas Ultraiectina | motto = Sol Iustitiae Illustra Nos (Zonne der gerechtigheid ver
-    关键括注：['(Zonne der gerechtigheid verlicht ons)', '(2023)', '(excl. Geneeskunde)', '(2021)']
+    导语片段：De Universiteit Utrecht (UU) is een Nederlandse universiteit in de stad Utrecht (tot 20 oktober 1992 bekend als de Rijksuniversiteit te Utrecht (RUU)).
+    关键括注：['(UU)', '(RUU)', '(en een jaarlijkse instroom van 7.000 nieuwe studenten)']
     Infobox 原始字段：15 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|1636|03|26|df=yes|p=yes}}`；旧缓存 en=`March 26, 1636` / zh=`1636`
@@ -687,6 +739,13 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
     - staff[nl] live `staf=8.500+ (excl. Geneeskunde) (2021)<ref name="Cijfer`；旧缓存 en=`8,929` / zh=`8,614`
     - location[en] live `campus=Urban`；旧缓存 en=`Utrecht, Utrecht Province` / zh=`乌特勒支`
     - campus[en] live `campus=Urban`；旧缓存 en=`Urban` / zh=`Urban`
+    当前修订字段证据数值：['3', '170', '731', '1634', '1636', '2021', '2023', '2025', '4372', '4474', '8846', '38493', '8.500', '39.000']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - students[en] 旧 `39,008` / live `38,493` @ rev 1391972671
+    - staff[en] 旧 `8,929` / live `4,474` @ rev 1391972671
+    - endowment[en] 旧 `€ 714 million (2024)` / live `€ 731 million (2025)<ref name=":1" />` @ rev 1391972671
+    - budget[en] 旧 `€ 2.9 billion (2024)
+* University: € 1.258 billion` / live `€ 3 billion (2025)` @ rev 1391972671
 
 ### Q152838 — 哥廷根大学 / University of Göttingen
 
@@ -730,12 +789,12 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`University of Göttingen`，revision=1387765306，sha256=bc3112b7bfca4ba3e1a0608b685335b95edcb6192c8f75df000fc454e7dad919（已校验=True），路径 `cache/wikipedia/en/dcfe66d88203c4d06afd4f681e06adf7ea4c8ccb883ff5e1bc44cbda046dc1d6.json`
-    导语片段：The University of Göttingen, officially the Georg August University of Göttingen (, commonly referred to as Georgia Augusta), is a public research university in the German city of Göttingen, Lower Saxony. Founded in 1734 by the Electorate of Hanover's government on the orders of George II, it began admitting students i
-    关键括注：['(, commonly referred to as Georgia Augusta)']
+    导语片段：The University of Göttingen, officially the Georg August University of Göttingen (Georg-August-Universität Göttingen, commonly referred to as Georgia Augusta), is a public research university in the German city of Göttingen, Lower Saxony.
+    关键括注：['(Georg-August-Universität Göttingen, commonly referred to as Georgia Augusta)']
     Infobox 原始字段：28 项（全文见 baseline.json liveSources）
   - [de] title=`Georg-August-Universität Göttingen`，revision=272801992，sha256=2c0f82b7d5058df5d8d1c3a31c5760851c6b979adaad842a332a4754a9d26396（已校验=True），路径 `cache/wikipedia/de/2cc2c58b468b8feec38ea9468c62481dae37f6318eb023151d26f3bf468b33f7.json`
-    导语片段：mini|Siegel der Universität mini|Das Auditorium (Göttingen)|alte Auditorium hochkant=1.5|mini|Neubau der Niedersächsischen Staats- und Universitätsbibliothek Die Georg-August-Universität () in Göttingen wurde 1732/1734 vom britischen König und hannoverschen Kurfürsten Georg&nbsp;II. aus dem Haus Hannover unter Federfüh
-    关键括注：['(Göttingen)', '(Stand 2024)']
+    导语片段：Die Georg-August-Universität (Georgia Augusta) in Göttingen wurde 1732/1734 vom britischen König und hannoverschen Kurfürsten Georg II.
+    关键括注：['(Georgia Augusta)', '(Stand 2024)']
     Infobox 原始字段：16 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|7 December 1737}}`；旧缓存 en=`1734` / zh=`1734`
@@ -750,6 +809,11 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
     - staff[en] live `academic_staff=4,551 (2021)<ref name=staff>{{cite web |url=https:`；旧缓存 en=`8,825 (2021)` / zh=`13,062（2019）`
     - location[en] live `campus=[[University town]]`；旧缓存 en=`Göttingen, Lower Saxony` / zh=`哥廷根`
     - location[de] live `Ort=[[Göttingen]]`；旧缓存 en=`Göttingen, Lower Saxony` / zh=`哥廷根`
+    当前修订字段证据数值：['1', '4', '7', '11', '25', '515', '713', '1734', '1737', '2020', '2021', '2022', '2023', '2024', '4551', '8825', '1.438', '1.470', '3.941', '30200', '13.058', '27.958']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - staff[en] 旧 `8,825 (2021)` / live `4,551 (2021)<ref name=staff>{{cite web |url=https:` @ rev 1387765306
+    - budget[en] 旧 `€1.438 billion` / live `€1.438 billion<ref>{{cite web |url=https://www.uni` @ rev 1387765306
+    - affiliations[en] 旧 `German Excellence Universities, U15, EUA, U4 Netwo` / live `[[German Excellence Universities]], [[U15 (German ` @ rev 1387765306
 
 ### Q632558 — 哈尔滨工业大学 / Harbin Institute of Technology
 
@@ -791,11 +855,11 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
   live 原文片段与字段对照（227 live，sha256 已校验）：
 
   - [en] title=`Harbin Institute of Technology`，revision=1391459772，sha256=ea47d1957c883a7e302018e865f255d35589d7acbe1369ca2c13bae1324816ad（已校验=True），路径 `cache/wikipedia/en/302220dceea4db2596f60a747d39fd6f1ac04de86c9d9a94cb7a0d3725f472eb.json`
-    导语片段：The Harbin Institute of Technology (HIT) is a public science and engineering university in Nan'gang, Harbin, Heilongjiang, China. It is one of the top universities in China and is affiliated with the Ministry of Industry and Information Technology. The university is part of Project 211, Project 985, and the Double Firs
+    导语片段：The Harbin Institute of Technology (HIT) is a public science and engineering university in Nan'gang, Harbin, Heilongjiang, China.
     关键括注：['(HIT)', '(as Harbin Institute of Technology, Shenzhen)', '(as Harbin Institute of Technology, Weihai)']
     Infobox 原始字段：24 项（全文见 baseline.json liveSources）
   - [zh] title=`哈尔滨工业大学`，revision=94538241，sha256=5558a06afcfeb9e790c3740efc695b44eae40e62fc87e7c4630ee529019582f3（已校验=True），路径 `cache/wikipedia/zh/3037eb28758299986a05b00da4218f5de3aaa2c4a89719942e3b872c92c73614.json`
-    导语片段：哈尔滨工业大学，简称哈工大，创建于1920年，隶属中华人民共和国工业和信息化部。哈尔滨工业大学是中华人民共和国顶尖高校之一，是“双一流A类”和原“985工程”、原“211工程”重点建设大学，是一所以理工为主，理、工、文、管、生命相结合，多学科、开放式的研究型高校，为中国C9联盟成员之一，拥有哈尔滨、威海和深圳三大校区，已建成一校三城区的「大哈工大」格局。
+    导语片段：哈尔滨工业大学，简称哈工大，创建于1920年，隶属中华人民共和国工业和信息化部。
     Infobox 原始字段：17 项（全文见 baseline.json liveSources）
     字段对照（live vs 旧缓存）：
     - established[en] live `established={{start date and age|df=y|7 June 1920}}`；旧缓存 en=`1920` / zh=`9年10月17日 （1920年10月17日）`
@@ -810,4 +874,7 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
     - undergraduates[zh] live `Undergraduate=25002`；旧缓存 en=`25,002` / zh=`25,002`
     - postgraduates[en] live `postgrad=12,710`；旧缓存 en=`12,710` / zh=`12,710`
     - postgraduates[zh] live `Postgraduate=12710`；旧缓存 en=`12,710` / zh=`12,710`
+    当前修订字段证据数值：['2', '7', '9', '10', '17', '92', '1920', '2957', '12710', '25002', '4.375']
+    旧快照 vs 当前修订冲突（待核，不自动放行）：
+    - location[zh] 旧 `本部：黑龙江省哈尔滨市南岗区西大直街92号 45.74574°N, 126.62654°W 威海校区` / live `{{PRC}}<br>'''本部：'''[[黑龙江省]][[哈尔滨市]][[南岗区]]西大直街92号` @ rev 94538241
 

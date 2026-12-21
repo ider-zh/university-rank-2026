@@ -1,7 +1,7 @@
 ==============================================================================
 验收结果：old_Q11942.json  QID=Q11942
 ==============================================================================
-汇总：通过 53 / 错误 9 / 待核 7 / 缺口 2
+汇总：通过 41 / 错误 9 / 待核 13 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -23,21 +23,45 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [same-name-boundary/name] ETH Zürich 与洛桑联邦理工学院(EPFL)同属瑞士两所联邦理工，不得混为主体
          原文片段: "{'zh': '是瑞士的两所联邦理工学院之一，另一所是位于法语区的洛桑联邦理工学院'}"
          回查: Q11942 基准 :: overviews.paragraphs.zh[0]
+待核   | FACT.snapshot_conflict | [en] students[en] 旧快照 ['24534', '2021'] 与当前修订字段 ['26942', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '26,942 (headcount 2025)<ref name="GB25 Stud">[https://ethz.ch/content/dam/ethz/main/eth-zurich/portraet/geschaeftsberich'
+         原文片段: '24,534 (headcount 2021)'
+         回查: cache/wikipedia/en/5cf2152c53a6d48391d19d3f69b3f88f714cbd4ca989301251a31e519a736ce1.json :: live field students @ rev 1392201159
+待核   | FACT.snapshot_conflict | [en] undergraduates[en] 旧快照 ['10642'] 与当前修订字段 ['11520'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '11,520'
+         原文片段: '10,642'
+         回查: cache/wikipedia/en/5cf2152c53a6d48391d19d3f69b3f88f714cbd4ca989301251a31e519a736ce1.json :: live field undergraduates @ rev 1392201159
+待核   | FACT.snapshot_conflict | [en] postgraduates[en] 旧快照 ['8299'] 与当前修订字段 ['10144'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '10,144'
+         原文片段: '8,299'
+         回查: cache/wikipedia/en/5cf2152c53a6d48391d19d3f69b3f88f714cbd4ca989301251a31e519a736ce1.json :: live field postgraduates @ rev 1392201159
+待核   | FACT.snapshot_conflict | [en] doctoral[en] 旧快照 ['4460'] 与当前修订字段 ['4266'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '4,266'
+         原文片段: '4,460'
+         回查: cache/wikipedia/en/5cf2152c53a6d48391d19d3f69b3f88f714cbd4ca989301251a31e519a736ce1.json :: live field doctoral @ rev 1392201159
+待核   | FACT.snapshot_conflict | [en] staff[en] 旧快照 ['3106', '2021'] 与当前修订字段 ['6634', '516', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '6,634 (including doctoral students, excluding 516 professors of all ranks) (full-time equivalents end of 2025)<ref name='
+         原文片段: '3,106 (full-time equivalents 2021)'
+         回查: cache/wikipedia/en/5cf2152c53a6d48391d19d3f69b3f88f714cbd4ca989301251a31e519a736ce1.json :: live field staff @ rev 1392201159
+待核   | FACT.snapshot_conflict | [en] budget[en] 旧快照 ['1.896', '2021'] 与当前修订字段 ['2.051', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '[[Swiss franc|CHF]] 2.051 billion (2025)'
+         原文片段: 'CHF 1.896 billion (2021)'
+         回查: cache/wikipedia/en/5cf2152c53a6d48391d19d3f69b3f88f714cbd4ca989301251a31e519a736ce1.json :: live field budget @ rev 1392201159
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 待核   | FACT.subject | [zh] 出现本校名，但同时出现他校/关联机构名 ['洛桑联邦理工学院']，需人工确认非主体混淆
          产出片段: '苏黎世联邦理工学院，简称ETH或ETH Zürich，中文简称苏黎世理工 ，是瑞士的两所联邦理工学院之一，位于德语区的苏黎世，另一所是位于法语区的洛桑联邦理工学院. 苏黎世联邦理工学院创立于1855年，现有530位教授及来自于120多个国家的分布于16个系的20600多名学生，其中包括约4000名博士生. 教研领域涵盖'
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 ERROR | FACT.key_parenthesis | [en] 关键括号/括注信息丢失：缺少锚点内容 ['Federal polytechnic']
          产出片段: 'ETH Zurich is a public university in Zurich, Switzerland. Founded in 1854, the university primarily teaches and conducts research in science, technology, engine'
          原文片段: "['1854', 'Zurich', 'Federal polytechnic']"
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'ETH Zurich', 'zh': '苏黎世联邦理工学院'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
 PASS | WEBSITE.valid | [zh] website=https://www.ethz.ch/
 PASS | WEBSITE.valid | [en] website=https://www.ethz.ch/
@@ -57,17 +81,12 @@ PASS | FACT.value_consistency | [en] president 与原文基准一致
 PASS | FACT.value_consistency | [zh] provost 与原文基准一致
 PASS | FACT.value_consistency | [en] provost 与原文基准一致
 PASS | FACT.value_consistency | [zh] students 与原文基准一致
-PASS | FACT.value_consistency | [en] students 与原文基准一致
 PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
-PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
-PASS | FACT.value_consistency | [en] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] doctoral 与原文基准一致
-PASS | FACT.value_consistency | [en] doctoral 与原文基准一致
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
 PASS | FACT.value_consistency | [zh] staff 与原文基准一致
-PASS | FACT.value_consistency | [en] staff 与原文基准一致
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
@@ -78,36 +97,23 @@ PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
          原文片段: '15亿瑞士法郎'
          回查: public/data/catalog-20260913T072051Z/universities/Q11942.json :: profiles.en.infobox[endowment] @ 20251201
 PASS | FACT.value_consistency | [zh] budget 与原文基准一致
-PASS | FACT.value_consistency | [en] budget 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 ERROR | FACT.cross_language_drift | 跨语事实漂移（established）：zh=('1855',); en=('1854',)
          产出片段: "zh=('1855',); en=('1854',)"
-PASS | FACT.cross_language_drift | students 跨语数值一致
-         产出片段: "('2021', '24534')"
-PASS | FACT.cross_language_drift | undergraduates 跨语数值一致
-         产出片段: "('10642',)"
-PASS | FACT.cross_language_drift | postgraduates 跨语数值一致
-         产出片段: "('8299',)"
-PASS | FACT.cross_language_drift | doctoral 跨语数值一致
-         产出片段: "('4460',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('531',); en=('2021', '527', '6612')
          产出片段: "zh=('531',); en=('2021', '527', '6612')"
-PASS | FACT.cross_language_drift | staff 跨语数值一致
-         产出片段: "('2021', '3106')"
 PASS | FACT.cross_language_drift | endowment 跨语数值一致
          产出片段: "('15',)"
-PASS | FACT.cross_language_drift | budget 跨语数值一致
-         产出片段: "('2021', '896')"
 
 ==============================================================================
 
 ==============================================================================
 验收结果：old_Q13371.json  QID=Q13371
 ==============================================================================
-汇总：通过 56 / 错误 15 / 待核 7 / 缺口 2
+汇总：通过 51 / 错误 12 / 待核 12 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -134,18 +140,38 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [campus-boundary/campus] 主校区 Cambridge/Harvard Yard、Longwood Medical Area(Boston)、Allston 三地，不得写成单一校区
          原文片段: "{'en': 'three campuses: the main campus ... Cambridge ... Allston ... Longwood Medical Area'}"
          回查: Q13371 基准 :: overviews.paragraphs.en[2]
+待核   | FACT.snapshot_conflict | [en] established[en] 旧快照 ['28', '1636', '400', '8', '7', '1936', '18', '1836', '200', '1637', '1100', '1300', '1821', '9', '24'] 与当前修订字段 ['400', '28', '1636', '8', '7'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '{{start date and age|1636|10|28|p=yes}}<ref>An appropriation of £400 toward a "school or college" was voted on October 2'
+         原文片段: 'October 28, 1636 An appropriation of £400 toward a "school or college" was voted on October 28, 1636 (OS), at a meeting '
+         回查: cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json :: live field established @ rev 1389574589
+待核   | FACT.snapshot_conflict | [en] students[en] 旧快照 ['21189', '2024'] 与当前修订字段 ['21189', '2024', '2025', '18'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '21,189 (fall 2024)<ref name=CDS-B>{{cite web |title=Common Data Set 2024–2025 |url= https://bpb-us-e1.wpmucdn.com/sites.'
+         原文片段: '21,189 (fall 2024)'
+         回查: cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json :: live field students @ rev 1389574589
+待核   | FACT.snapshot_conflict | [en] staff[en] 旧快照 ['11000', '2500'] 与当前修订字段 ['2400', '10400'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '~2,400 faculty members (and >10,400 academic appointments in affiliated teaching hospitals)<ref name = glance>{{cite web'
+         原文片段: '11,000（医学）\n2,500（其他）'
+         回查: cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json :: live field staff @ rev 1389574589
+待核   | FACT.snapshot_conflict | [en] campusSize[en] 旧快照 ['209'] 与当前修订字段 ['28', '2022'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: 'Midsize city<ref>{{cite web|url=https://nces.ed.gov/collegenavigator/?q=Harvard&s=all&id=166027|title=IPEDS{{snd}}Harvar'
+         原文片段: '209 acre'
+         回查: cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json :: live field campusSize @ rev 1389574589
+待核   | FACT.snapshot_conflict | [en] endowment[en] 旧快照 ['53.2', '2024'] 与当前修订字段 ['2026'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '[[Harvard University endowment|$68.0 billion]] (2026)<ref>{{cite web |url=https://finance.harvard.edu/sites/g/files/omnu'
+         原文片段: '$53.2 billion (2024)'
+         回查: cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json :: live field endowment @ rev 1389574589
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [zh] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'Harvard University', 'zh': '哈佛大学', 'ja': 'ハーバード大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
 PASS | WEBSITE.valid | [zh] website=https://harvard.edu
 PASS | WEBSITE.valid | [en] website=https://harvard.edu
@@ -169,7 +195,6 @@ PASS | FACT.value_consistency | [en] president 与原文基准一致
 PASS | FACT.value_consistency | [zh] provost 与原文基准一致
 PASS | FACT.value_consistency | [en] provost 与原文基准一致
 PASS | FACT.value_consistency | [zh] students 与原文基准一致
-PASS | FACT.value_consistency | [en] students 与原文基准一致
 PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
@@ -186,9 +211,7 @@ PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] campusSize 与原文基准一致
-PASS | FACT.value_consistency | [en] campusSize 与原文基准一致
 PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
-PASS | FACT.value_consistency | [en] endowment 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] accreditation 与原文基准一致
@@ -197,22 +220,12 @@ PASS | FACT.value_consistency | [zh] mascot 与原文基准一致
 PASS | FACT.value_consistency | [en] mascot 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
-ERROR | FACT.cross_language_drift | 跨语事实漂移（established）：zh=('1636',); en=('1636', '1637', '1821', '1836', '1936')
-         产出片段: "zh=('1636',); en=('1636', '1637', '1821', '1836', '1936')"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（students）：zh=('25266',); en=('2024', '21189')
-         产出片段: "zh=('25266',); en=('2024', '21189')"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（undergraduates）：zh=('7181',); en=('2024', '7038')
          产出片段: "zh=('7181',); en=('2024', '7038')"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（postgraduates）：zh=('14044',); en=('14151', '2024')
          产出片段: "zh=('14044',); en=('14151', '2024')"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('2100',); en=('10400', '2400')
          产出片段: "zh=('2100',); en=('10400', '2400')"
-PASS | FACT.cross_language_drift | staff 跨语数值一致
-         产出片段: "('11000', '2500')"
-PASS | FACT.cross_language_drift | campusSize 跨语数值一致
-         产出片段: "('209',)"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('2021', '31', '532'); en=('2024', '53')
-         产出片段: "zh=('2021', '31', '532'); en=('2024', '53')"
 ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
          产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
@@ -221,7 +234,7 @@ ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCA
 ==============================================================================
 验收结果：old_Q152838.json  QID=Q152838
 ==============================================================================
-汇总：通过 42 / 错误 9 / 待核 7 / 缺口 2
+汇总：通过 39 / 错误 7 / 待核 10 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -244,19 +257,31 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [same-name-boundary/name] 全称 Georg August University of Göttingen / 格奥尔格·奥古斯特·哥廷根大学，与海德堡、佛莱堡、图宾根为不同大学城大学
          原文片段: "{'en': 'officially the Georg August University of Göttingen'}"
          回查: Q152838 基准 :: overviews.paragraphs.en[0]
+待核   | FACT.snapshot_conflict | [en] staff[en] 旧快照 ['8825', '2021'] 与当前修订字段 ['4551', '2021'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '4,551 (2021)<ref name=staff>{{cite web |url=https://www.uni-goettingen.de/de/document/download/5c4463004129bd269816534c4'
+         原文片段: '8,825 (2021)'
+         回查: cache/wikipedia/en/dcfe66d88203c4d06afd4f681e06adf7ea4c8ccb883ff5e1bc44cbda046dc1d6.json :: live field staff @ rev 1387765306
+待核   | FACT.snapshot_conflict | [en] budget[en] 旧快照 ['1.438'] 与当前修订字段 ['1.438', '2021', '28', '2024', '21', '2018'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '€1.438 billion<ref>{{cite web |url=https://www.uni-goettingen.de/en/24657.html |title=Basic Data 2021 |language=de |webs'
+         原文片段: '€1.438 billion'
+         回查: cache/wikipedia/en/dcfe66d88203c4d06afd4f681e06adf7ea4c8ccb883ff5e1bc44cbda046dc1d6.json :: live field budget @ rev 1387765306
+待核   | FACT.snapshot_conflict | [en] affiliations[en] 旧快照 ['15', '4'] 与当前修订字段 ['4'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '[[German Excellence Universities]], [[U15 (German Universities)|U15]], [[European University Association|EUA]], U4 Netwo'
+         原文片段: 'German Excellence Universities, U15, EUA, U4 Network, Guild of European Research-Intensive Universities'
+         回查: cache/wikipedia/en/dcfe66d88203c4d06afd4f681e06adf7ea4c8ccb883ff5e1bc44cbda046dc1d6.json :: live field affiliations @ rev 1387765306
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 待核   | FACT.subject | [zh] 出现本校名，但同时出现他校/关联机构名 ['海德堡大学']，需人工确认非主体混淆
          产出片段: '格奥尔格·奥古斯特·哥廷根大学，简称哥廷根大学，是位于德国西北部下萨克森州南端的哥廷根市的公立研究型大学，因英国国王兼德国汉诺威选帝侯格奥尔格二世创建而得名. 始建于1734年，于1737年向公众开放，是下萨克森州最古老和最大的大学. 同德国的海德堡大学、佛莱堡大学、图宾根大学相似，属于传统的大学城，是“没有校门和围墙'
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'University of Göttingen', 'zh': '哥廷根大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
 PASS | WEBSITE.valid | [zh] website=https://www.uni-goettingen.de/en/1.html
 PASS | WEBSITE.valid | [en] website=https://www.uni-goettingen.de/en/1.html
@@ -280,15 +305,12 @@ PASS | FACT.value_consistency | [en] doctoral 与原文基准一致
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
 PASS | FACT.value_consistency | [zh] staff 与原文基准一致
-PASS | FACT.value_consistency | [en] staff 与原文基准一致
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] budget 与原文基准一致
-PASS | FACT.value_consistency | [en] budget 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
-PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 PASS | FACT.cross_language_drift | established 跨语数值一致
@@ -299,10 +321,6 @@ PASS | FACT.cross_language_drift | doctoral 跨语数值一致
          产出片段: "('2021', '713')"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('2019', '523'); en=('2021', '4551')
          产出片段: "zh=('2019', '523'); en=('2021', '4551')"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（staff）：zh=('13062', '2019'); en=('2021', '8825')
-         产出片段: "zh=('13062', '2019'); en=('2021', '8825')"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（budget）：zh=('12', '2018'); en=('438',)
-         产出片段: "zh=('12', '2018'); en=('438',)"
 ERROR | FACT.unit_drift | 跨语单位/量级不一致（budget）：zh=['SCALE_100M']; en=['SCALE_B']
          产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
@@ -311,7 +329,7 @@ ERROR | FACT.unit_drift | 跨语单位/量级不一致（budget）：zh=['SCALE_
 ==============================================================================
 验收结果：old_Q15570.json  QID=Q15570
 ==============================================================================
-汇总：通过 48 / 错误 7 / 待核 7 / 缺口 2
+汇总：通过 46 / 错误 7 / 待核 8 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -333,22 +351,26 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [unit-drift/campusSize] en campus 含 137.3 ha、campusSize 138 ha，两个近似面积并存，须按字段口径呈现
          原文片段: "{'en': 'Rural\\n137.3 ha / 138 ha'}"
          回查: Q15570 基准 :: profiles.en.infobox[campus/campusSize].value
+待核   | FACT.snapshot_conflict | [zh] students[zh] 旧快照 ['21110', '2023'] 与当前修订字段 ['21323', '2023', '2024'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '21,323（2023－2024年度）<ref name=profile/>'
+         原文片段: '21,110 (2023)'
+         回查: cache/wikipedia/zh/242f4cf20c8c8629e344547dd0caef42a837a1d07c96664dbee9b2f1f428ef20.json :: live field students @ rev 95866038
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 待核   | FACT.subject | [zh] 出现本校名，但同时出现他校/关联机构名 ['University of Hong Kong']，需人工确认非主体混淆
          产出片段: '香港中文大学（The Chinese University of Hong Kong，缩写：CUHK），简称中文大学或中大，为香港一所采用书院制的公立研究型综合大学. 大学于1963年依据《香港中文大学条例》（第1109章）设立，由崇基学院、新亚书院及联合书院合并而成，是香港第二所于境内设立的法定并由政府资助的大学. '
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 待核   | FACT.subject | [en] 出现本校名，但同时出现他校/关联机构名 ['University of Hong Kong']，需人工确认非主体混淆
          产出片段: 'The Chinese University of Hong Kong (CUHK) is a public university in Sha Tin, New Territories, Hong Kong.'
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 ERROR | FACT.key_parenthesis | [en] 关键括号/括注信息丢失：缺少锚点内容 ['1963']
          产出片段: 'The Chinese University of Hong Kong (CUHK) is a public university in Sha Tin, New Territories, Hong Kong.'
          原文片段: "['1963', 'Chinese University of Hong Kong', 'Sha Tin']"
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'The Chinese University of Hong Kong', 'zh': '香港中文大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
 PASS | WEBSITE.valid | [zh] website=https://cuhk.edu.hk
 PASS | WEBSITE.valid | [en] website=https://cuhk.edu.hk
@@ -367,7 +389,6 @@ PASS | FACT.value_consistency | [zh] president 与原文基准一致
 PASS | FACT.value_consistency | [en] president 与原文基准一致
 PASS | FACT.value_consistency | [zh] provost 与原文基准一致
 PASS | FACT.value_consistency | [en] provost 与原文基准一致
-PASS | FACT.value_consistency | [zh] students 与原文基准一致
 PASS | FACT.value_consistency | [en] students 与原文基准一致
 PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
@@ -389,8 +410,6 @@ PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 PASS | FACT.cross_language_drift | established 跨语数值一致
          产出片段: "('1963',)"
-PASS | FACT.cross_language_drift | students 跨语数值一致
-         产出片段: "('2023', '21110')"
 PASS | FACT.cross_language_drift | undergraduates 跨语数值一致
          产出片段: "('17780', '2023')"
 PASS | FACT.cross_language_drift | postgraduates 跨语数值一致
@@ -405,7 +424,7 @@ PASS | FACT.cross_language_drift | campusSize 跨语数值一致
 ==============================================================================
 验收结果：old_Q16952.json  QID=Q16952
 ==============================================================================
-汇总：通过 45 / 错误 8 / 待核 6 / 缺口 1
+汇总：通过 34 / 错误 8 / 待核 13 / 缺口 1
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -427,25 +446,52 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [campus-boundary/campus] 主校区在海淀区燕园街道；1937 年曾与清华、南开迁昆明组西南联大，属历史事件非现校区
          原文片段: "{'zh': '北大与清华、南开迁昆明组建新的国立西南联合大学'}"
          回查: Q16952 基准 :: overviews.paragraphs.zh[0]
+待核   | FACT.snapshot_conflict | [zh] established[zh] 旧快照 ['3', '1898', '24', '5', '15'] 与当前修订字段 ['24', '5', '15'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '{{Start date and age|1898|7|3}}<br />（[[光绪]]二十四年五月十五日）'
+         原文片段: 'July 3, 1898\n（光绪二十四年五月十五日）'
+         回查: cache/wikipedia/zh/8f96a5ea2207d19e1561253149fd1e76a76f86bb232a9fda441d1a713824ab3b.json :: live field established @ rev 95732263
+待核   | FACT.snapshot_conflict | [zh] students[zh] 旧快照 ['49821'] 与当前修订字段 ['50481', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '50481（2025年）<ref name="data" />'
+         原文片段: '49,821'
+         回查: cache/wikipedia/zh/8f96a5ea2207d19e1561253149fd1e76a76f86bb232a9fda441d1a713824ab3b.json :: live field students @ rev 95732263
+待核   | FACT.snapshot_conflict | [zh] undergraduates[zh] 旧快照 ['16746'] 与当前修订字段 ['16921', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '16921（2025年）<ref name="data" />'
+         原文片段: '16,746'
+         回查: cache/wikipedia/zh/8f96a5ea2207d19e1561253149fd1e76a76f86bb232a9fda441d1a713824ab3b.json :: live field undergraduates @ rev 95732263
+待核   | FACT.snapshot_conflict | [zh] postgraduates[zh] 旧快照 ['17120'] 与当前修订字段 ['16968', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '16968（2025年）<ref name="data" />'
+         原文片段: '17,120'
+         回查: cache/wikipedia/zh/8f96a5ea2207d19e1561253149fd1e76a76f86bb232a9fda441d1a713824ab3b.json :: live field postgraduates @ rev 95732263
+待核   | FACT.snapshot_conflict | [zh] doctoral[zh] 旧快照 ['15955'] 与当前修订字段 ['16592', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '16592（2025年）<ref name="data"/>'
+         原文片段: '15,955'
+         回查: cache/wikipedia/zh/8f96a5ea2207d19e1561253149fd1e76a76f86bb232a9fda441d1a713824ab3b.json :: live field doctoral @ rev 95732263
+待核   | FACT.snapshot_conflict | [zh] location[zh] 旧快照 ['5', '39.98972', '116.30528'] 与当前修订字段 ['5'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '中国[[北京市]][[海淀区]][[燕园街道]]颐和园路5号<br />{{coord|39|59|23|N|116|18|19|E|region:CN-11_type:edu|display=inline,title}}'
+         原文片段: '中国北京市海淀区颐和园路5号\n39.98972°N, 116.30528°W'
+         回查: cache/wikipedia/zh/8f96a5ea2207d19e1561253149fd1e76a76f86bb232a9fda441d1a713824ab3b.json :: live field location @ rev 95732263
+待核   | FACT.snapshot_conflict | [en] campus[en] 旧快照 ['274'] 与当前修订字段 ['17', '2018'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '{{convert|274|ha|abbr=on}}<ref>{{cite web |url = http://newsen.pku.edu.cn/aboutpku/general_information/index.htm |title '
+         原文片段: '274 ha'
+         回查: cache/wikipedia/en/286d3583f48cb1f80d5cd023350b128fc277e248b27142182c7ad34d20c07a53.json :: live field campus @ rev 1388081922
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [zh] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'Peking University', 'zh': '北京大学', 'ja': '北京大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 ERROR | FACT.key_parenthesis | [ja] 关键括号/括注信息丢失：缺少锚点内容 ['1898', '北京大学']
          原文片段: "['1898', '北京大学']"
 PASS | WEBSITE.valid | [zh] website=https://pku.edu.cn
 PASS | WEBSITE.valid | [en] website=https://pku.edu.cn
 待核   | WEBSITE.valid | [ja] infobox 未提供 website 键（基准在 profile 层有官网地址）
          原文片段: 'None'
-PASS | FACT.value_consistency | [zh] established 与原文基准一致
 待核   | FACT.value_consistency | [en] established 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
          产出片段: '1898'
          原文片段: '1898'
@@ -456,13 +502,9 @@ PASS | FACT.value_consistency | [zh] formerNames 与原文基准一致
 PASS | FACT.value_consistency | [en] formerNames 与原文基准一致
 PASS | FACT.value_consistency | [zh] president 与原文基准一致
 PASS | FACT.value_consistency | [en] president 与原文基准一致
-PASS | FACT.value_consistency | [zh] students 与原文基准一致
 PASS | FACT.value_consistency | [en] students 与原文基准一致
-PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
-PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] postgraduates 与原文基准一致
-PASS | FACT.value_consistency | [zh] doctoral 与原文基准一致
 PASS | FACT.value_consistency | [en] doctoral 与原文基准一致
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
@@ -472,21 +514,10 @@ PASS | FACT.value_consistency | [en] faculty 与原文基准一致
          回查: public/data/catalog-20260913T072051Z/universities/Q16952.json :: profiles.zh.infobox[location] @ 20251201
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
-PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
-PASS | FACT.cross_language_drift | established 跨语数值一致
-         产出片段: "('1898',)"
-PASS | FACT.cross_language_drift | students 跨语数值一致
-         产出片段: "('49821',)"
-PASS | FACT.cross_language_drift | undergraduates 跨语数值一致
-         产出片段: "('16746',)"
-PASS | FACT.cross_language_drift | postgraduates 跨语数值一致
-         产出片段: "('17120',)"
-PASS | FACT.cross_language_drift | doctoral 跨语数值一致
-         产出片段: "('15955',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('12683', '2021'); en=('13061',)
          产出片段: "zh=('12683', '2021'); en=('13061',)"
 
@@ -495,7 +526,7 @@ ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('12683
 ==============================================================================
 验收结果：old_Q16955.json  QID=Q16955
 ==============================================================================
-汇总：通过 61 / 错误 14 / 待核 7 / 缺口 1
+汇总：通过 58 / 错误 12 / 待核 10 / 缺口 1
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -522,20 +553,32 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [key-parenthesis/motto] en 自强不息、厚德载物 与 zh 自强不息 厚德载物 仅标点不同，不得改字
          原文片段: "{'en': '自强不息、厚德载物', 'zh': '自强不息 厚德载物'}"
          回查: Q16955 基准 :: profiles.*.infobox[motto].value
+待核   | FACT.snapshot_conflict | [en] staff[en] 旧快照 ['17270'] 与当前修订字段 ['17270', '31', '2024', '26', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '17,270<ref name="tsinghua.edu.cn">{{Cite web|url=https://www.tsinghua.edu.cn/en/About/Facts_and_Figures.htm|title=Facts '
+         原文片段: '17,270'
+         回查: cache/wikipedia/en/20ed31580dbead8f787397152477b74ae6fe15f9f97f3020c63bcd4588b397e6.json :: live field staff @ rev 1391918420
+待核   | FACT.snapshot_conflict | [en] endowment[en] 旧快照 ['6', '2023'] 与当前修订字段 ['6'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '~¥6 billion {{small|(2023)}}'
+         原文片段: '~¥6 billion (2023)'
+         回查: cache/wikipedia/en/20ed31580dbead8f787397152477b74ae6fe15f9f97f3020c63bcd4588b397e6.json :: live field endowment @ rev 1391918420
+待核   | FACT.snapshot_conflict | [zh] endowment[zh] 旧快照 ['73'] 与当前修订字段 ['73', '2017', '2018', '08', '05', '03', '20', '06'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '73億人民幣<ref>{{#invoke:Cite|web |language = zh-cn |url = http://www.tuef.tsinghua.edu.cn/sites/pdf/infomation/2017ndgzbg.p'
+         原文片段: '73亿人民币'
+         回查: cache/wikipedia/zh/798f3a15564bfeb121387ac9a6ba6186a4781ff8973897dafc65bda168966b16.json :: live field endowment @ rev 95732274
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [zh] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 ERROR | FACT.key_parenthesis | [zh] 关键括号/括注信息丢失：缺少锚点内容 ['自强不息']
          产出片段: '清华大学是位于北京市海淀区清华园的公立综合性大学，始建于1911年。其校址原为清代皇家园林，校园地处北京西北郊。学校设有涵盖理学、工学、人文、法学、医学、经济学、管理学及艺术等领域的多个学院与系部。作为教育部直属高校，清华大学在学科设置上兼顾基础研究与应用科学。'
          原文片段: "['1911', '清华', '自强不息', '海淀']"
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'Tsinghua University', 'zh': '清华大学', 'ja': '清華大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 ERROR | FACT.key_parenthesis | [ja] 关键括号/括注信息丢失：缺少锚点内容 ['1911', '清華大学']
          原文片段: "['1911', '清華大学']"
 PASS | WEBSITE.valid | [zh] website=https://www.tsinghua.edu.cn
@@ -571,15 +614,12 @@ PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
          原文片段: '3882人 2020年12月\n诺贝尔奖得主1名\n图灵奖得主1名\n菲尔兹奖得主2名 \n中科院院士54名\n工程院院士35名'
          回查: public/data/catalog-20260913T072051Z/universities/Q16955.json :: profiles.en.infobox[faculty] @ 20251201
 PASS | FACT.value_consistency | [zh] staff 与原文基准一致
-PASS | FACT.value_consistency | [en] staff 与原文基准一致
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] campusSize 与原文基准一致
 PASS | FACT.value_consistency | [en] campusSize 与原文基准一致
-PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
-PASS | FACT.value_consistency | [en] endowment 与原文基准一致
 PASS | FACT.value_consistency | [zh] budget 与原文基准一致
 PASS | FACT.value_consistency | [en] budget 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
@@ -600,12 +640,8 @@ PASS | FACT.cross_language_drift | doctoral 跨语数值一致
          产出片段: "('23619',)"
 PASS | FACT.cross_language_drift | faculty 跨语数值一致
          产出片段: "('12', '2020', '35', '3882', '54')"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（staff）：zh=('10021', '2024'); en=('17270',)
-         产出片段: "zh=('10021', '2024'); en=('17270',)"
 PASS | FACT.cross_language_drift | campusSize 跨语数值一致
          产出片段: "('482', '84')"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('73',); en=('2023',)
-         产出片段: "zh=('73',); en=('2023',)"
 PASS | FACT.cross_language_drift | budget 跨语数值一致
          产出片段: "('2020', '310')"
 ERROR | FACT.currency_drift | 跨语币种不一致（endowment）：zh=['CNY']; en=['¥']
@@ -618,7 +654,7 @@ ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCA
 ==============================================================================
 验收结果：old_Q221653.json  QID=Q221653
 ==============================================================================
-汇总：通过 44 / 错误 7 / 待核 5 / 缺口 2
+汇总：通过 37 / 错误 6 / 待核 9 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -638,22 +674,38 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [same-name-boundary/name] Utrecht University 与 Utrecht University of Applied Sciences 不同；旧称 Rijksuniversiteit Utrecht
          原文片段: "{'en': 'formerly Rijksuniversiteit Utrecht'}"
          回查: Q221653 基准 :: overviews.paragraphs.en[0]
+待核   | FACT.snapshot_conflict | [en] students[en] 旧快照 ['39008'] 与当前修订字段 ['38493'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '38,493'
+         原文片段: '39,008'
+         回查: cache/wikipedia/en/6b5b0eea3ba7da85660ba9c588676e9c305c9fa0736a2b6f91f297757b6a8d22.json :: live field students @ rev 1391972671
+待核   | FACT.snapshot_conflict | [en] staff[en] 旧快照 ['8929'] 与当前修订字段 ['4474'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '4,474'
+         原文片段: '8,929'
+         回查: cache/wikipedia/en/6b5b0eea3ba7da85660ba9c588676e9c305c9fa0736a2b6f91f297757b6a8d22.json :: live field staff @ rev 1391972671
+待核   | FACT.snapshot_conflict | [en] endowment[en] 旧快照 ['714', '2024'] 与当前修订字段 ['731', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '€ 731 million (2025)<ref name=":1" />'
+         原文片段: '€ 714 million (2024)'
+         回查: cache/wikipedia/en/6b5b0eea3ba7da85660ba9c588676e9c305c9fa0736a2b6f91f297757b6a8d22.json :: live field endowment @ rev 1391972671
+待核   | FACT.snapshot_conflict | [en] budget[en] 旧快照 ['2.9', '2024', '1.258', '1.643'] 与当前修订字段 ['3', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '€ 3 billion (2025)'
+         原文片段: '€ 2.9 billion (2024)\n* University: € 1.258 billion (2024)\n* Hospital: € 1.643 billion (2024)'
+         回查: cache/wikipedia/en/6b5b0eea3ba7da85660ba9c588676e9c305c9fa0736a2b6f91f297757b6a8d22.json :: live field budget @ rev 1391972671
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [zh] 错误主体/身份缺失：产出未出现基准可核实的本校名
          产出片段: '乌特勒支大学，前称乌特勒支国立大学，简称乌大（UU），世界顶尖公立研究型大学和百强名校，荷兰最古老大学之一，也是欧洲规模最大的大学之一，拥有超过3万学生以及6700多名教职人员，是欧洲研究型大学联盟、科英布拉集团和乌特勒支网络成员.'
          原文片段: "{'en': 'Utrecht University', 'zh': '乌得勒支大学'}"
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 ERROR | FACT.key_parenthesis | [zh] 关键括号/括注信息丢失：缺少锚点内容 ['1636']
          产出片段: '乌特勒支大学，前称乌特勒支国立大学，简称乌大（UU），世界顶尖公立研究型大学和百强名校，荷兰最古老大学之一，也是欧洲规模最大的大学之一，拥有超过3万学生以及6700多名教职人员，是欧洲研究型大学联盟、科英布拉集团和乌特勒支网络成员.'
          原文片段: "['1636', '乌特勒支', '荷兰']"
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'Utrecht University', 'zh': '乌得勒支大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
 PASS | WEBSITE.valid | [zh] website=https://uu.nl
 PASS | WEBSITE.valid | [en] website=https://uu.nl
@@ -671,35 +723,23 @@ PASS | FACT.value_consistency | [zh] president 与原文基准一致
          原文片段: 'Hans Stoof'
          回查: public/data/catalog-20260913T072051Z/universities/Q221653.json :: profiles.en.infobox[president] @ 20251201
 PASS | FACT.value_consistency | [zh] students 与原文基准一致
-PASS | FACT.value_consistency | [en] students 与原文基准一致
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
 PASS | FACT.value_consistency | [zh] staff 与原文基准一致
-PASS | FACT.value_consistency | [en] staff 与原文基准一致
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
-PASS | FACT.value_consistency | [en] endowment 与原文基准一致
 PASS | FACT.value_consistency | [zh] budget 与原文基准一致
-PASS | FACT.value_consistency | [en] budget 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 PASS | FACT.cross_language_drift | established 跨语数值一致
          产出片段: "('1636',)"
-PASS | FACT.cross_language_drift | students 跨语数值一致
-         产出片段: "('39008',)"
 PASS | FACT.cross_language_drift | faculty 跨语数值一致
          产出片段: "('4499',)"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（staff）：zh=('8614',); en=('8929',)
-         产出片段: "zh=('8614',); en=('8929',)"
-PASS | FACT.cross_language_drift | endowment 跨语数值一致
-         产出片段: "('2024', '714')"
-PASS | FACT.cross_language_drift | budget 跨语数值一致
-         产出片段: "('2024', '258', '643')"
 
 ==============================================================================
 
@@ -730,16 +770,16 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
          回查: Q336264 基准 :: profiles.zh.infobox[campus].value
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [zh] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'Kyoto University', 'zh': '京都大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 ERROR | FACT.key_parenthesis | [ja] 关键括号/括注信息丢失：缺少锚点内容 ['1897', '京都大学']
          原文片段: "['1897', '京都大学']"
 PASS | WEBSITE.valid | [zh] website=https://www.kyoto-u.ac.jp/ja
@@ -795,7 +835,7 @@ PASS | FACT.cross_language_drift | staff 跨语数值一致
 ==============================================================================
 验收结果：old_Q34433.json  QID=Q34433
 ==============================================================================
-汇总：通过 45 / 错误 6 / 待核 6 / 缺口 2
+汇总：通过 36 / 错误 5 / 待核 11 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -818,25 +858,44 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [same-name-boundary/location] University of Oxford 与牛津市、Oxford Brookes 须区分；所在地 Oxford, England
          原文片段: "{'en': 'The University of Oxford is a collegiate research university in Oxford, England'}"
          回查: Q34433 基准 :: overviews.paragraphs.en[0]
+待核   | FACT.snapshot_conflict | [en] established[en] 旧快照 ['1096'] 与当前修订字段 ['21', '2014'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '{{circa|{{start date and age|df=yes|1096}}}}<ref name="OxHist">{{cite web |url=http://www.ox.ac.uk/about/organisation/hi'
+         原文片段: 'c. 1096'
+         回查: cache/wikipedia/en/17fcf821034641cbc1a2c47d930bc3d8bd6af1de291206498c24c7018870918c.json :: live field established @ rev 1389898892
+待核   | FACT.snapshot_conflict | [en] undergraduates[en] 旧快照 ['11723'] 与当前修订字段 ['12460', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '12,460 (2025)<ref name="Oxford student numbers"/>'
+         原文片段: '11,723'
+         回查: cache/wikipedia/en/17fcf821034641cbc1a2c47d930bc3d8bd6af1de291206498c24c7018870918c.json :: live field undergraduates @ rev 1389898892
+待核   | FACT.snapshot_conflict | [en] postgraduates[en] 旧快照 ['9327'] 与当前修订字段 ['13755', '2025'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '13,755 (2025)<ref name="Oxford student numbers"/>'
+         原文片段: '9,327'
+         回查: cache/wikipedia/en/17fcf821034641cbc1a2c47d930bc3d8bd6af1de291206498c24c7018870918c.json :: live field postgraduates @ rev 1389898892
+待核   | FACT.snapshot_conflict | [en] endowment[en] 旧快照 ['8.708', '2024'] 与当前修订字段 ['9.278', '2025', '7170.0', '31'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '£9.278 billion (2025; including colleges){{refn|Colleges (group) £7,170.0M,<ref name=OxColl2025>{{cite web|url=https://d'
+         原文片段: '£8.708 billion (2024; including colleges)'
+         回查: cache/wikipedia/en/17fcf821034641cbc1a2c47d930bc3d8bd6af1de291206498c24c7018870918c.json :: live field endowment @ rev 1389898892
+待核   | FACT.snapshot_conflict | [en] budget[en] 旧快照 ['3.055', '2023', '24'] 与当前修订字段 ['3.021', '2024', '25'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '£3.021&nbsp;billion (2024/25)<ref name=OxUni2025/>'
+         原文片段: '£3.055\xa0billion (2023/24)'
+         回查: cache/wikipedia/en/17fcf821034641cbc1a2c47d930bc3d8bd6af1de291206498c24c7018870918c.json :: live field budget @ rev 1389898892
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [zh] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'University of Oxford', 'zh': '牛津大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
 PASS | WEBSITE.valid | [zh] website=https://ox.ac.uk/
 PASS | WEBSITE.valid | [en] website=https://ox.ac.uk/
 待核   | WEBSITE.valid | [ja] infobox 未提供 website 键（基准在 profile 层有官网地址）
          原文片段: 'None'
 PASS | FACT.value_consistency | [zh] established 与原文基准一致
-PASS | FACT.value_consistency | [en] established 与原文基准一致
 PASS | FACT.value_consistency | [zh] type 与原文基准一致
 PASS | FACT.value_consistency | [en] type 与原文基准一致
 PASS | FACT.value_consistency | [zh] motto 与原文基准一致
@@ -849,31 +908,17 @@ PASS | FACT.value_consistency | [zh] students 与原文基准一致
          原文片段: 'FTE'
          回查: public/data/catalog-20260913T072051Z/universities/Q34433.json :: profiles.en.infobox[students] @ 20251201
 PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
-PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
-PASS | FACT.value_consistency | [en] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
 PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
-PASS | FACT.value_consistency | [en] endowment 与原文基准一致
 PASS | FACT.value_consistency | [zh] budget 与原文基准一致
-PASS | FACT.value_consistency | [en] budget 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
-PASS | FACT.cross_language_drift | established 跨语数值一致
-         产出片段: "('1096',)"
-PASS | FACT.cross_language_drift | undergraduates 跨语数值一致
-         产出片段: "('11723',)"
-PASS | FACT.cross_language_drift | postgraduates 跨语数值一致
-         产出片段: "('9327',)"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('08', '87'); en=('2024', '708')
-         产出片段: "zh=('08', '87'); en=('2024', '708')"
-PASS | FACT.cross_language_drift | budget 跨语数值一致
-         产出片段: "('055', '2023', '24')"
 ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
          产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
@@ -882,7 +927,7 @@ ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCA
 ==============================================================================
 验收结果：old_Q49088.json  QID=Q49088
 ==============================================================================
-汇总：通过 57 / 错误 14 / 待核 7 / 缺口 2
+汇总：通过 54 / 错误 11 / 待核 10 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -909,18 +954,30 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [same-name-boundary/name] 全称 Columbia University in the City of New York 与通称 Columbia University 不可混为不同主体；所在地为 Manhattan 上城晨边高地
          原文片段: "{'en': 'Columbia University in the City of New York, commonly referred to as Columbia University'}"
          回查: Q49088 基准 :: overviews.paragraphs.en[0]
+待核   | FACT.snapshot_conflict | [en] students[en] 旧快照 ['36649'] 与当前修订字段 ['36649', '2022'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '36,649<ref name="columbia1">{{cite web |title=Enrollment by School and Degree Level, Fall 2022 |publisher=Columbia Unive'
+         原文片段: '36,649'
+         回查: cache/wikipedia/en/7a8d9b3a91a1f28fb5ea5f64f37868c98b273502ab4467ea271c5369519ddf7d.json :: live field students @ rev 1392194294
+待核   | FACT.snapshot_conflict | [en] faculty[en] 旧快照 ['4628'] 与当前修订字段 ['4628', '2013', '2022', '28'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '4,628<ref>{{cite web |title=Full-time Faculty Distribution by School/Division, Fall 2013-2022 |url=https://opir.columbia'
+         原文片段: '4,628'
+         回查: cache/wikipedia/en/7a8d9b3a91a1f28fb5ea5f64f37868c98b273502ab4467ea271c5369519ddf7d.json :: live field faculty @ rev 1392194294
+待核   | FACT.snapshot_conflict | [en] endowment[en] 旧快照 ['14.8', '2024'] 与当前修订字段 ['17.9', '2026'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '$17.9 billion (2026)<ref>{{cite web |url=https://www.columbiaspectator.com/news/2026/11/04/columbia-endowment-grows-to-1'
+         原文片段: '$14.8 billion (2024)'
+         回查: cache/wikipedia/en/7a8d9b3a91a1f28fb5ea5f64f37868c98b273502ab4467ea271c5369519ddf7d.json :: live field endowment @ rev 1392194294
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [zh] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'Columbia University', 'zh': '哥伦比亚大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
 PASS | WEBSITE.valid | [zh] website=https://columbia.edu
 PASS | WEBSITE.valid | [en] website=https://columbia.edu
@@ -947,13 +1004,11 @@ PASS | FACT.value_consistency | [en] president 与原文基准一致
 PASS | FACT.value_consistency | [zh] provost 与原文基准一致
 PASS | FACT.value_consistency | [en] provost 与原文基准一致
 PASS | FACT.value_consistency | [zh] students 与原文基准一致
-PASS | FACT.value_consistency | [en] students 与原文基准一致
 PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [en] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
-PASS | FACT.value_consistency | [en] faculty 与原文基准一致
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
@@ -961,7 +1016,6 @@ PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] campusSize 与原文基准一致
 PASS | FACT.value_consistency | [en] campusSize 与原文基准一致
 PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
-PASS | FACT.value_consistency | [en] endowment 与原文基准一致
 PASS | FACT.value_consistency | [zh] budget 与原文基准一致
 PASS | FACT.value_consistency | [en] budget 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
@@ -974,18 +1028,12 @@ PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 PASS | FACT.cross_language_drift | established 跨语数值一致
          产出片段: "('1754',)"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（students）：zh=('2024', '35769'); en=('36649',)
-         产出片段: "zh=('2024', '35769'); en=('36649',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（undergraduates）：zh=('9751',); en=('9761',)
          产出片段: "zh=('9751',); en=('9761',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（postgraduates）：zh=('25967',); en=('26888',)
          产出片段: "zh=('25967',); en=('26888',)"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('4787',); en=('4628',)
-         产出片段: "zh=('4787',); en=('4628',)"
 PASS | FACT.cross_language_drift | campusSize 跨语数值一致
          产出片段: "('299',)"
-ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('109', '2019'); en=('14', '2024')
-         产出片段: "zh=('109', '2019'); en=('14', '2024')"
 PASS | FACT.cross_language_drift | budget 跨语数值一致
          产出片段: "('2024',)"
 ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
@@ -996,7 +1044,7 @@ ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCA
 ==============================================================================
 验收结果：old_Q632558.json  QID=Q632558
 ==============================================================================
-汇总：通过 38 / 错误 6 / 待核 6 / 缺口 2
+汇总：通过 38 / 错误 6 / 待核 7 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -1016,22 +1064,26 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [same-name-boundary/name] 哈尔滨工业大学(HIT) 与哈尔滨工程大学(HEU) 为不同主体
          原文片段: "{'zh': '哈尔滨工业大学（，缩写：HIT），简称哈工大'}"
          回查: Q632558 基准 :: overviews.paragraphs.zh[0]
+待核   | FACT.snapshot_conflict | [zh] location[zh] 旧快照 ['92', '45.74574', '126.62654', '2'] 与当前修订字段 ['92', '2'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: "{{PRC}}<br>'''本部：'''[[黑龙江省]][[哈尔滨市]][[南岗区]]西大直街92号<br>{{coord|45.74574|N|126.62654|E|format=dms|region:CN|display=inline"
+         原文片段: '本部：黑龙江省哈尔滨市南岗区西大直街92号 45.74574°N, 126.62654°W 威海校区：山东省威海市环翠区文化西路2号 深圳校区：广东省深圳市南山区夏青路'
+         回查: cache/wikipedia/zh/3037eb28758299986a05b00da4218f5de3aaa2c4a89719942e3b872c92c73614.json :: live field location @ rev 94538241
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [zh] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 ERROR | FACT.key_parenthesis | [zh] 关键括号/括注信息丢失：缺少锚点内容 ['规格严格']
          产出片段: '哈尔滨工业大学（，缩写：HIT），简称哈工大，创建于1920年，隶属中华人民共和国工业和信息化部. 哈尔滨工业大学是中华人民共和国顶尖高校之一，是“双一流A类”和原“985工程”、原“211工程”重点建设大学，是一所以理工为主，理、工、文、管、生命相结合，多学科、开放式的研究型高校，为中国C9联盟成员之一，拥有哈尔滨、'
          原文片段: "['1920', '哈尔滨工业大学', '规格严格']"
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 ERROR | FACT.key_parenthesis | [en] 关键括号/括注信息丢失：缺少锚点内容 ['1920']
          产出片段: "The Harbin Institute of Technology (HIT) is a public science and engineering university in Nan'gang, Harbin, Heilongjiang, China. It is one of the top universit"
          原文片段: "['1920', 'Harbin', 'Heilongjiang']"
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'Harbin Institute of Technology', 'zh': '哈尔滨工业大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
 PASS | WEBSITE.valid | [zh] website=http://www.hit.edu.cn/
 PASS | WEBSITE.valid | [en] website=http://www.hit.edu.cn/
@@ -1079,7 +1131,7 @@ PASS | FACT.cross_language_drift | faculty 跨语数值一致
 ==============================================================================
 验收结果：old_Q738236.json  QID=Q738236
 ==============================================================================
-汇总：通过 46 / 错误 13 / 待核 5 / 缺口 2
+汇总：通过 43 / 错误 13 / 待核 7 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
@@ -1101,20 +1153,28 @@ ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established
 待核   | BASELINE.boundary | [unit-year-drift/endowment] en S$6.33 billion (2024) (US$4.9 billion) 与 zh S$31.20亿；含双币种括注，不得只取其一或推算
          原文片段: "{'en': 'S$6.33 billion (2024) \\n(US$4.9 billion)', 'zh': 'S$31.20亿'}"
          回查: Q738236 基准 :: profiles.*.infobox[endowment].value
+待核   | FACT.snapshot_conflict | [en] staff[en] 旧快照 ['2668'] 与当前修订字段 ['2555', '2018', '15', '2026', '1', '2019'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '2,555 (2018)<ref name="nus2018">{{cite web |title=Annual Report 2018 |publisher=National University of Singapore |url=ht'
+         原文片段: '2,668'
+         回查: cache/wikipedia/en/3e654c7322774d53533f39424b1db1aa5a5ed9a67520fccb713ca1f480379756.json :: live field staff @ rev 1388888868
+待核   | FACT.snapshot_conflict | [en] affiliations[en] 旧快照 ['21', '4'] 与当前修订字段 ['4'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '[[Association of Commonwealth Universities|ACU]], [[International Alliance of Research Universities|IARU]], [[Associatio'
+         原文片段: 'ACU, IARU, APRU, Universitas 21, GEM4, AUN, ASAIHL, APSIA, UAiTED'
+         回查: cache/wikipedia/en/3e654c7322774d53533f39424b1db1aa5a5ed9a67520fccb713ca1f480379756.json :: live field affiliations @ rev 1388888868
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [zh] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 ERROR | FACT.key_parenthesis | [en] 关键括号/括注信息丢失：缺少锚点内容 ['King Edward VII College of Medicine']
          产出片段: 'The National University of Singapore is a public research university in Singapore. Its origins trace back to the Straits Settlements and Federated Malay States '
          原文片段: "['1905', 'Singapore', 'King Edward VII College of Medicine']"
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
          原文片段: "{'en': 'National University of Singapore', 'zh': '新加坡国立大学'}"
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
 PASS | WEBSITE.valid | [zh] website=https://nus.edu.sg
 PASS | WEBSITE.valid | [en] website=https://nus.edu.sg
@@ -1142,7 +1202,6 @@ PASS | FACT.value_consistency | [en] postgraduates 与原文基准一致
 PASS | FACT.value_consistency | [zh] faculty 与原文基准一致
 PASS | FACT.value_consistency | [en] faculty 与原文基准一致
 PASS | FACT.value_consistency | [zh] staff 与原文基准一致
-PASS | FACT.value_consistency | [en] staff 与原文基准一致
 PASS | FACT.value_consistency | [zh] location 与原文基准一致
 PASS | FACT.value_consistency | [en] location 与原文基准一致
 PASS | FACT.value_consistency | [zh] campus 与原文基准一致
@@ -1150,7 +1209,6 @@ PASS | FACT.value_consistency | [en] campus 与原文基准一致
 PASS | FACT.value_consistency | [zh] endowment 与原文基准一致
 PASS | FACT.value_consistency | [en] endowment 与原文基准一致
 PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
-PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
 PASS | FACT.value_consistency | [zh] website 与原文基准一致
 PASS | FACT.value_consistency | [en] website 与原文基准一致
 ERROR | FACT.cross_language_drift | 跨语事实漂移（established）：zh=('1905',); en=('1905', '1980')
@@ -1163,8 +1221,6 @@ ERROR | FACT.cross_language_drift | 跨语事实漂移（postgraduates）：zh=(
          产出片段: "zh=('9997',); en=('8304',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('5550',); en=('2018', '2555')
          产出片段: "zh=('5550',); en=('2018', '2555')"
-PASS | FACT.cross_language_drift | staff 跨语数值一致
-         产出片段: "('2668',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('20', '31'); en=('2024', '33')
          产出片段: "zh=('20', '31'); en=('2024', '33')"
 ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']

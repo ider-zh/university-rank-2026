@@ -405,6 +405,15 @@ class Checker:
                      cand=None, base=str(b.get("snippets", "")),
                      ref={"sourcePath": s["qid"] + " 基准", "sourceField": b.get("source")})
 
+        # 旧快照与当前修订字段冲突：留待核，既不直接判错也不自动放行
+        for c in s.get("snapshotCurrentConflicts", []):
+            self.add("FACT.snapshot_conflict", REVIEW,
+                     f"{c['key']}[{c['language']}] 旧快照 {c['oldNumbers']} 与当前修订字段 "
+                     f"{c['liveNumbers']} 冲突，留待核（不阻断、不自动放行）",
+                     locale=c["language"], cand=c["liveValue"][:120], base=c["oldValue"][:120],
+                     ref={"sourcePath": c["cachePath"], "sourceField": f"live field {c['key']}",
+                          "sourceSnapshot": f"rev {c['revisionId']}"})
+
         for loc in LOCALES:
             obj = locales.get(loc)
             if not isinstance(obj, dict):
@@ -500,14 +509,18 @@ class Checker:
             self.add("FACT.subject", PASS, "主体与基准校名一致", locale=loc)
 
     def _numbers(self, loc: str, desc: str, s: dict) -> None:
-        allowed = set(s.get("allowedNumbers", []))
+        # 当前修订字段证据（live infobox 字段）与旧快照分开：字段中已存在的数值视为有据；
+        # 旧快照与当前冲突的另报 FACT.snapshot_conflict 待核，不在此判错或放行全文数字。
+        allowed = set(s.get("allowedNumbers", [])) | set(s.get("currentRevisionFieldNumbers", []))
         extra = [n for n in extract_numbers(desc) if n not in allowed]
         if extra:
             self.add("FACT.no_unsupported_addition", ERROR,
-                     f"无据新增：产出含原文基准未出现的数值 {extra}",
-                     locale=loc, cand=desc[:160], base="允许数值集见 baseline.json allowedNumbers")
+                     f"无据新增：产出含原文基准与当前修订字段证据均未出现的数值 {extra}",
+                     locale=loc, cand=desc[:160],
+                     base="字段证据见 baseline.json allowedNumbers + currentRevisionFieldNumbers")
         else:
-            self.add("FACT.no_unsupported_addition", PASS, "产出数值均可在原文基准中回查", locale=loc)
+            self.add("FACT.no_unsupported_addition", PASS,
+                     "产出数值均可在原文基准或当前修订字段证据中回查", locale=loc)
 
     def _required_tokens(self, loc: str, desc: str, s: dict) -> None:
         tokens = s.get("requiredTokens", {}).get(loc, [])
@@ -547,6 +560,7 @@ class Checker:
 
     def _value_consistency(self, s: dict, locales: dict) -> None:
         flagged = {(o["locale"], o["key"]) for o in s.get("oldVersionLost", [])}
+        conflicted = {(c["language"], c["key"]) for c in s.get("snapshotCurrentConflicts", [])}
         for kf in s.get("keyFacts", []):
             key = kf["key"]
             for loc in LOCALES:
@@ -572,6 +586,9 @@ class Checker:
                              f"{key} 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留",
                              locale=loc, cand=str(cand_val)[:120], base=str(base_entry.get("value"))[:120], ref=ref)
                     continue
+                if (loc, key) in conflicted:
+                    # 旧快照与当前修订冲突已由 FACT.snapshot_conflict 报待核，不重复判错
+                    continue
                 csig = signature(key, str(cand_val))
                 bsig = signature(key, str(base_entry.get("value", "")))
                 if csig and bsig and csig != bsig:
@@ -582,6 +599,7 @@ class Checker:
                     self.add("FACT.value_consistency", PASS, f"{key} 与原文基准一致", locale=loc)
 
     def _cross_language(self, s: dict, locales: dict) -> None:
+        conflicted = {(c["language"], c["key"]) for c in s.get("snapshotCurrentConflicts", [])}
         for kf in s.get("keyFacts", []):
             key = kf["key"]
             if key not in NUMERIC_KEYS and key not in YEARS_KEYS:
@@ -600,6 +618,8 @@ class Checker:
             sigs = {loc: signature(key, val) for loc, val in vals.items()}
             if any(not sig for sig in sigs.values()):
                 continue
+            if any((loc, key) in conflicted for loc in sigs):
+                continue  # 已由 FACT.snapshot_conflict 留待核
             if len(set(sigs.values())) > 1:
                 detail = "; ".join(f"{k}={v}" for k, v in sigs.items())
                 self.add("FACT.cross_language_drift", ERROR,

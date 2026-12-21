@@ -23,9 +23,9 @@ ERROR | MARKDOWN.allowed_only | [zh] Markdown 违规：HTML 标签、外链、�
          产出片段: '其他大学创建于9999年，详见 <script>x</script> [链接](http://x) **未闭合'
 ERROR | FACT.subject | [zh] 错误主体：未出现本校名，却出现禁用的他校/关联机构名 ['其他大学']
          产出片段: '其他大学创建于9999年，详见 <script>x</script> [链接](http://x) **未闭合'
-ERROR | FACT.no_unsupported_addition | [zh] 无据新增：产出含原文基准未出现的数值 ['9999']
+ERROR | FACT.no_unsupported_addition | [zh] 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['9999']
          产出片段: '其他大学创建于9999年，详见 <script>x</script> [链接](http://x) **未闭合'
-         原文片段: '允许数值集见 baseline.json allowedNumbers'
+         原文片段: '字段证据见 baseline.json allowedNumbers + currentRevisionFieldNumbers'
 ERROR | FACT.key_parenthesis | [zh] 关键括号/括注信息丢失：缺少锚点内容 ['1900', '示例大学']
          产出片段: '其他大学创建于9999年，详见 <script>x</script> [链接](http://x) **未闭合'
          原文片段: "['1900', '示例大学']"
@@ -34,9 +34,9 @@ ERROR | MARKDOWN.allowed_only | [en] Markdown 违规：HTML 标签、外链；�
 ERROR | FACT.subject | [en] 错误主体/身份缺失：产出未出现基准可核实的本校名
          产出片段: 'Other University was founded in 8888 with <b>bold</b> and [link](http://x).'
          原文片段: "{'zh': '示例大学', 'en': 'Example University'}"
-ERROR | FACT.no_unsupported_addition | [en] 无据新增：产出含原文基准未出现的数值 ['8888']
+ERROR | FACT.no_unsupported_addition | [en] 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['8888']
          产出片段: 'Other University was founded in 8888 with <b>bold</b> and [link](http://x).'
-         原文片段: '允许数值集见 baseline.json allowedNumbers'
+         原文片段: '字段证据见 baseline.json allowedNumbers + currentRevisionFieldNumbers'
 ERROR | FACT.key_parenthesis | [en] 关键括号/括注信息丢失：缺少锚点内容 ['1900', 'Example']
          产出片段: 'Other University was founded in 8888 with <b>bold</b> and [link](http://x).'
          原文片段: "['1900', 'Example']"
@@ -90,15 +90,15 @@ PASS | STRUCT.key_order | 三语 key 顺序一致（3 项）
          回查: qa/baseline/BASELINE_NOTES.md
 PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [zh] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [en] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [ja] 主体与基准校名一致
-PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
 PASS | FACT.key_parenthesis | [ja] 关键括注锚点内容齐全
 PASS | FACT.ja_not_copied | [ja] ja 正文与 en 不同
 PASS | WEBSITE.valid | [zh] website=https://example.edu

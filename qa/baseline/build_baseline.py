@@ -16,6 +16,7 @@ This regenerates baseline.json, baseline.jsonl and BASELINE_NOTES.md in place.
 from __future__ import annotations
 
 import hashlib
+import html
 import json
 import os
 import re
@@ -633,36 +634,214 @@ def load_live() -> list[dict]:
     return rows
 
 
-def clean_wikitext(text: str) -> str:
-    """Lightweight cleanup: drop templates, refs, comments, links, emphasis."""
-    s = text or ""
-    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
-    s = re.sub(r"<ref[^>]*>.*?</ref>", "", s, flags=re.S | re.I)
-    s = re.sub(r"<ref[^>]*/>", "", s, flags=re.I)
-    # remove balanced-ish templates by repeatedly stripping innermost {{...}}
-    for _ in range(6):
-        s2 = re.sub(r"\{\{[^{}]*\}\}", "", s, flags=re.S)
-        if s2 == s:
-            break
-        s = s2
-    s = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", s)
-    s = re.sub(r"\[\[([^\]]+)\]\]", r"\1", s)
-    s = re.sub(r"\[https?://\S+\s+([^\]]+)\]", r"\1", s)
-    s = re.sub(r"'''?", "", s)
-    s = re.sub(r"<[^>]+>", "", s)
-    s = re.sub(r"\s+", " ", s).strip()
+NS_PREFIXES = {"category", "file", "image", "datei", "fichier", "immagine",
+               "archivo", "bestand", "fil"}
+
+# Templates whose first meaningful parameter is the display text.
+DISPLAY_TEMPLATES = {
+    "nihongo", "nowrap", "small", "start date and age", "start date",
+    "convert", "sortname", "frs", "its", "las", "des", "ens", "zhs", "jas",
+    "kos", "ess", "rus", "nds", "sco",
+}
+# Templates of the form {{lang|code|text}}: the display text is the 2nd parameter.
+LANG_CODE_TEMPLATES = {"lang", "langx", "lang-fallback", "native name", "native_name"}
+
+
+def _template_end(s: str, start: int) -> int:
+    """Brace-balanced end index (exclusive) of the {{...}} starting at start."""
+    if not s.startswith("{{", start):
+        return -1
+    depth = 0
+    i = start
+    n = len(s)
+    while i < n:
+        if s.startswith("<!--", i):
+            j = s.find("-->", i + 4)
+            i = n if j < 0 else j + 3
+            continue
+        if s.startswith("{{", i):
+            depth += 1
+            i += 2
+            continue
+        if s.startswith("}}", i):
+            depth -= 1
+            i += 2
+            if depth == 0:
+                return i
+            continue
+        i += 1
+    return -1
+
+
+def _template_display(s: str, start: int, end: int) -> str:
+    """Keep the display name of name/language templates; drop other templates."""
+    body = s[start + 2:end - 2]
+    params: list[str] = []
+    depth = 0
+    cur = ""
+    i = 0
+    while i < len(body):
+        if body.startswith("{{", i):
+            depth += 1
+            cur += body[i:i + 2]
+            i += 2
+            continue
+        if body.startswith("}}", i):
+            depth -= 1
+            cur += body[i:i + 2]
+            i += 2
+            continue
+        if body[i] == "|" and depth == 0:
+            params.append(cur)
+            cur = ""
+            i += 1
+            continue
+        cur += body[i]
+        i += 1
+    params.append(cur)
+    name = params[0].strip().casefold()
+    for p in params[1:]:
+        m = re.match(r"^\s*(?:s|text|display)\s*=\s*(.*)$", p, re.I)
+        if m and m.group(1).strip():
+            return m.group(1).strip()
+    if name in LANG_CODE_TEMPLATES and len(params) > 2:
+        return params[2].strip()
+    if name in DISPLAY_TEMPLATES and len(params) > 1:
+        return params[1].strip()
+    return ""
+
+
+def _strip_refs(s: str) -> str:
+    s = re.sub(r"<!--.*?-->", "", s or "", flags=re.S)
+    # Self-closing refs FIRST: otherwise <ref name="x"/> pairs with a later
+    # </ref> and swallows balanced {{...}} braces, corrupting template scanning.
+    s = re.sub(r"<ref[^>]*?\s*/>", "", s, flags=re.I)
+    s = re.sub(r"<ref[^>]*?>.*?</ref>", "", s, flags=re.S | re.I)
+    s = re.sub(r"<ref[^>]*?/>", "", s, flags=re.I)
     return s
 
 
-def lead_excerpt(wikitext: str) -> str:
-    s = wikitext or ""
-    # drop leading short-description / redirect / maintenance templates
-    s = re.sub(r"^\s*\{\{[^{}]*\}\}\s*", "", s, flags=re.S)
-    # text up to the first section heading
+def _strip_namespace_links(s: str) -> str:
+    """Drop File/Datei/Category links, including nested captions, with balanced brackets."""
+    out: list[str] = []
+    i = 0
+    while i < len(s):
+        if s.startswith("[[", i):
+            depth = 0
+            j = i
+            while j < len(s):
+                if s.startswith("[[", j):
+                    depth += 1
+                    j += 2
+                    continue
+                if s.startswith("]]", j):
+                    depth -= 1
+                    j += 2
+                    if depth == 0:
+                        break
+                    continue
+                j += 1
+            end = min(j, len(s))
+            inner = s[i + 2:max(i + 2, end - 2)]
+            prefix = inner.split("|", 1)[0].strip().casefold().split(":", 1)[0]
+            if prefix in NS_PREFIXES:
+                i = end
+                continue
+            out.append(s[i:end])
+            i = end
+            continue
+        out.append(s[i])
+        i += 1
+    return "".join(out)
+
+
+def clean_wikitext(text: str) -> str:
+    """Clean prose with brace-balanced template removal (no cross-swallowing)."""
+    s = _strip_namespace_links(_strip_refs(text or ""))
+    out: list[str] = []
+    i = 0
+    while i < len(s):
+        if s.startswith("{{", i):
+            end = _template_end(s, i)
+            if end < 0:
+                out.append(s[i])
+                i += 1
+                continue
+            out.append(_template_display(s, i, end))
+            i = end
+            continue
+        out.append(s[i])
+        i += 1
+    s = "".join(out).replace("{", "").replace("}", "")
+    s = re.sub(r"\[\[\s*(?:Category|File|Image|Datei|Fichier|Immagine|Archivo|Bestand|Fil):[^\]]*\]\]", "", s, flags=re.I)
+    s = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", s)
+    s = re.sub(r"\[\[([^\]]+)\]\]", r"\1", s)
+    s = re.sub(r"\[https?://\S+\s+([^\]]+)\]", r"\1", s)
+    s = s.replace("'''", "").replace("''", "")
+    s = re.sub(r"<br\s*/?>", " ", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def _split_sentences(text: str) -> list[str]:
+    # CJK full stops do not require whitespace; Latin full stops do.
+    parts = re.split(r"(?<=[。！？])\s*|(?<=[.!?])\s+(?=[^\s])", text or "")
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _title_tokens(title: str | None) -> list[str]:
+    if not title:
+        return []
+    tokens = [t for t in re.split(r"[\s\-–—(),]+", title) if len(t) >= 3]
+    if re.search(r"[\u4e00-\u9fffぁ-んァ-ヶ]", title):
+        tokens.append(title)
+        if len(title) >= 2:
+            tokens.append(title[:2])
+    return tokens
+
+
+def _valid_lead_sentence(sent: str) -> bool:
+    if not sent:
+        return False
+    if sent[0] in ",，;；(（。、:：.!?…" or sent[0].isdigit():
+        return False
+    if re.match(r"^(or|and|is|was|are|were|also|which|who|that)\b", sent.casefold()):
+        return False
+    return True
+
+
+def lead_full_text(wikitext: str, title: str | None = None) -> str:
+    """Cleaned lead section (before first heading), templates/refs stripped."""
+    s = _strip_refs(wikitext or "").lstrip()
+    # Strip leading templates one by one with balanced braces, including Infobox.
+    while s.startswith("{{"):
+        end = _template_end(s, 0)
+        if end < 0:
+            break
+        # A leading name/language template (e.g. {{nihongo|'''Kyoto University'''|…}})
+        # belongs to the lead sentence and carries the subject: keep it as prose.
+        if _template_display(s, 0, end):
+            break
+        s = s[end:].lstrip()
     m = re.search(r"^==[^=]", s, flags=re.M)
     if m:
         s = s[:m.start()]
-    return clean_wikitext(s)[:1400]
+    return clean_wikitext(s)
+
+
+def lead_excerpt(wikitext: str, title: str | None = None) -> str:
+    """First complete lead sentence (with subject) from the article's lead section."""
+    cleaned = lead_full_text(wikitext, title)
+    sentences = _split_sentences(cleaned)
+    tokens = [t.casefold() for t in _title_tokens(title)]
+    for sent in sentences:
+        low = sent.casefold()
+        if _valid_lead_sentence(sent) and any(t in low for t in tokens):
+            return sent[:1400]
+    for sent in sentences:
+        if _valid_lead_sentence(sent):
+            return sent[:1400]
+    return cleaned[:1400]
 
 
 def infobox_fields(wikitext: str) -> list[dict]:
@@ -676,15 +855,26 @@ def infobox_fields(wikitext: str) -> list[dict]:
         key, val = m.group(1).strip(), m.group(2).strip()
         if not key or not val:
             continue
-        fields.append({"key": key, "rawValue": val[:300]})
+        fields.append({"key": key, "rawValue": val[:300],
+                       "fieldNumbers": numbers(clean_field_value(val))})
         if len(fields) >= 40:
             break
     return fields
 
 
+def clean_field_value(value: str) -> str:
+    """Strip refs/templates/URLs/HTML from a raw infobox value before number extraction."""
+    s = _strip_refs(value or "")
+    s = re.sub(r"\{\{[^{}]*\}\}", "", s)
+    s = re.sub(r"\[\[[^\]]+\]\]", "", s)
+    s = re.sub(r"https?://\S+", "", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def key_parentheticals(text: str) -> list[str]:
     found = []
-    for m in re.findall(r"（[^（）]{2,80}）|\([^()]{2,80}\)", text or ""):
+    for m in re.findall(r"（[^（）]{2,200}）|\([^()]{2,200}\)", text or ""):
         if m not in found:
             found.append(m)
     return found[:12]
@@ -692,7 +882,8 @@ def key_parentheticals(text: str) -> list[str]:
 
 def parse_live_record(r: dict) -> dict:
     wt = r.get("wikitext", "")
-    lead = lead_excerpt(wt)
+    lead = lead_excerpt(wt, r.get("title"))
+    lead_full = lead_full_text(wt, r.get("title"))
     fields = infobox_fields(wt)
     return {
         "qid": r["qid"],
@@ -708,7 +899,7 @@ def parse_live_record(r: dict) -> dict:
         "cachePath": r.get("cache_path"),
         "source": r.get("source"),
         "leadExcerpt": lead,
-        "keyParentheticals": key_parentheticals(lead),
+        "keyParentheticals": key_parentheticals(lead_full),
         "infoboxFields": fields,
     }
 
@@ -938,6 +1129,32 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None) -> d
         for src in live_sources
     }
 
+    # Current-revision field evidence: numbers from live infobox fields (NOT all prose).
+    current_field_numbers: set[str] = set()
+    for src in live_sources:
+        for f in src["infoboxFields"]:
+            current_field_numbers.update(f.get("fieldNumbers", []))
+
+    # Old snapshot vs current revision conflicts: keep both, mark 待核, never auto-fill.
+    comparisons = live_field_comparison(live_sources, key_facts)
+    snapshot_conflicts = []
+    for cmp in comparisons:
+        for loc in ("en", "zh"):
+            if cmp["language"] != loc:
+                continue
+            old = cmp.get("cachedEn" if loc == "en" else "cachedZh")
+            if not old:
+                continue
+            old_nums = numbers(str(old))
+            live_nums = numbers(clean_field_value(cmp["liveValue"]))
+            if old_nums and live_nums and old_nums != live_nums:
+                snapshot_conflicts.append({
+                    "key": cmp["key"], "language": loc,
+                    "oldValue": str(old), "liveValue": cmp["liveValue"],
+                    "oldNumbers": old_nums, "liveNumbers": live_nums,
+                    "revisionId": cmp["revisionId"], "cachePath": cmp["cachePath"],
+                })
+
     return {
         "qid": qid,
         "baselineStatus": "ok-with-gaps" if c.get("boundaries") or c.get("oldVersionLost") else "ok",
@@ -945,7 +1162,9 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None) -> d
         "sitelinks": links,
         "liveSitelinks": live_sitelinks,
         "liveSources": live_sources,
-        "liveFieldComparison": live_field_comparison(live_sources, key_facts) if live_sources else [],
+        "liveFieldComparison": comparisons,
+        "currentRevisionFieldNumbers": sorted(current_field_numbers, key=lambda x: (len(x), x)),
+        "snapshotCurrentConflicts": snapshot_conflicts,
         "expectedNames": {
             "zh": [v for k, v in names.items() if k == "zh" and v],
             "en": [v for k, v in names.items() if k == "en" and v],
@@ -1027,7 +1246,8 @@ def main() -> int:
         for s in schools:
             fh.write(json.dumps(s, ensure_ascii=False) + "\n")
     write_notes(os.path.join(out_dir, "BASELINE_NOTES.md"), baseline)
-    print(f"baseline built: {len(schools)} schools -> baseline.json / baseline.jsonl / BASELINE_NOTES.md")
+    write_lead_table(os.path.join(out_dir, "LEAD_EXCERPT_TABLE.md"), baseline)
+    print(f"baseline built: {len(schools)} schools -> baseline.json / baseline.jsonl / BASELINE_NOTES.md / LEAD_EXCERPT_TABLE.md")
     print(f"live wikitext: {len(live_index)} files, "
           f"{sum(1 for s in schools if s['liveSources'])} schools covered")
     print(f"ja gaps: {sum(1 for s in schools if s['lead']['ja']['status'] != 'ok')} leads, "
@@ -1115,7 +1335,50 @@ def write_notes(path: str, baseline: dict) -> None:
                     f"    - {c['key']}[{c['language']}] live `{c['liveKey']}={c['liveValue'][:50]}`；"
                     f"旧缓存 en=`{str(c['cachedEn'])[:40]}` / zh=`{str(c['cachedZh'])[:40]}`"
                 )
+        if s.get("currentRevisionFieldNumbers"):
+            lines.append(f"    当前修订字段证据数值：{s['currentRevisionFieldNumbers'][:40]}")
+        if s.get("snapshotCurrentConflicts"):
+            lines.append("    旧快照 vs 当前修订冲突（待核，不自动放行）：")
+            for c in s["snapshotCurrentConflicts"][:10]:
+                lines.append(
+                    f"    - {c['key']}[{c['language']}] 旧 `{c['oldValue'][:50]}` / "
+                    f"live `{c['liveValue'][:50]}` @ rev {c['revisionId']}"
+                )
         lines += [""]
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
+def write_lead_table(path: str, baseline: dict) -> None:
+    """Human-readable 20-row leadExcerpt table with original sentences and parentheticals."""
+    def esc(text: str) -> str:
+        return str(text or "").replace("|", "\\|").replace("\n", " ")
+
+    lines = [
+        "# 20 份 live wikitext 导语对照表（事项 138）",
+        "",
+        "逐条来自 227 live 已验证 wikitext（sha256 校验 True），离线解析正文引导段后的完整首句（含主语），",
+        "关键括注取自同一引导段。原文全文见 `inputs/live_wikitext.jsonl`；机器可读字段见 `baseline.json` 的 `liveSources`。",
+        "",
+        "| QID | 语言 | revision | body_sha256 | 导语原句（含主语） | 关键括注 |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for s in baseline["schools"]:
+        for src in s["liveSources"]:
+            parens = "；".join(src.get("keyParentheticals", [])) or "—"
+            lines.append(
+                f"| {s['qid']} | {src['language']} | {src['revisionId']} | "
+                f"`{src['bodySha256'][:16]}…` | {esc(src['leadExcerpt'])} | {esc(parens)} |"
+            )
+    lines += [
+        "",
+        "## 数值证据口径（事项 138）",
+        "",
+        "- `allowedNumbers`：旧快照（overviews/content/catalog profile）数值。",
+        "- `currentRevisionFieldNumbers`：当前修订 live infobox 字段数值（逐字段去引用/模板/URL 后提取）。",
+        "- 两者并集用于「无据新增」判定：字段中已有的数值视为有据；全文引用编号与任意散落数字不放行。",
+        "- 旧快照与当前修订数值冲突写入 `snapshotCurrentConflicts`，Checker 报 `FACT.snapshot_conflict` 待核，不判错也不自动放行。",
+    ]
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 

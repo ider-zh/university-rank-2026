@@ -23,8 +23,17 @@ test_ja_copy_is_error (test_acceptance_tool.RegressionTests.test_ja_copy_is_erro
 test_missing_zh_does_not_crash (test_acceptance_tool.RegressionTests.test_missing_zh_does_not_crash) ... ok
 test_null_row_does_not_crash (test_acceptance_tool.RegressionTests.test_null_row_does_not_crash) ... ok
 test_version_mismatch_is_error (test_acceptance_tool.RegressionTests.test_version_mismatch_is_error) ... ok
+test_20_verified_sources_present (test_real_corpus.RealLeadExcerptTests.test_20_verified_sources_present) ... ok
+test_all_leads_are_complete_sentences_with_subject (test_real_corpus.RealLeadExcerptTests.test_all_leads_are_complete_sentences_with_subject) ... ok
+test_key_parentheticals_preserved (test_real_corpus.RealLeadExcerptTests.test_key_parentheticals_preserved) ... ok
+test_leads_are_derived_from_cached_wikitext (test_real_corpus.RealLeadExcerptTests.test_leads_are_derived_from_cached_wikitext) ... ok
+test_named_six_plus_german_goettingen (test_real_corpus.RealLeadExcerptTests.test_named_six_plus_german_goettingen) ... ok
+test_38493_is_supported_not_unreported (test_real_corpus.RealNumberEvidenceTests.test_38493_is_supported_not_unreported) ... ok
+test_current_revision_field_has_38493 (test_real_corpus.RealNumberEvidenceTests.test_current_revision_field_has_38493) ... ok
+test_snapshot_conflict_is_review (test_real_corpus.RealNumberEvidenceTests.test_snapshot_conflict_is_review) ... ok
+test_unsupported_number_still_errors (test_real_corpus.RealNumberEvidenceTests.test_unsupported_number_still_errors) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 0.086s
+Ran 34 tests in 0.246s
 
 OK
