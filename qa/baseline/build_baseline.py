@@ -196,6 +196,11 @@ CURATED = {
             "en": ["1898", "Peking University", "Haidian", "Beijing"],
             "ja": ["1898", "北京大学"],
         },
+        "eraAnchors": {
+            "years": ["1949"],
+            "detail": "review5 三语均为「1949 年后 / after 1949 / 1949 年以後」；锚点年份不得随意改写",
+            "source": "review5-prose-repair.json / public/school-profiles/v1/catalog-20260913T072051Z/Q16952.json",
+        },
         "forbiddenNames": ["Tsinghua University", "清华大学", "Tsinghua Holdings"],
         "oldVersionLost": [
             {
@@ -609,6 +614,13 @@ STATE_KEY_ALIAS = {
     "affiliations": "affiliations", "academic_affiliations": "affiliations",
     "name": "name", "native_name": "name", "motto": "motto",
     "location": "location", "website": "website",
+}
+
+# Raw infobox field ->人员角色 (academic vs professor vs employee).
+STATE_ROLE_ALIAS = {
+    "davon wissensch.": "academic", "academic_staff": "academic", "faculty": "academic",
+    "davon Professoren": "professor", "professors": "professor", "Professuren": "professor",
+    "Mitarbeiterzahl": "employee", "staff": "employee", "administrative_staff": "employee",
 }
 
 KEY_ORDER = [
@@ -1064,6 +1076,7 @@ def numbers(text: str) -> list[str]:
     """Normalized numeric tokens (Arabic + simple Chinese numerals), aligned with the tool."""
     out: list[str] = []
     text = re.sub(r"(?<=\d)'(?=\d)", ",", text or "")  # 13'000 separators
+    text = re.sub(r"(?<=\d)\.(?=\d{3}\b)", ",", text)  # 3.941 German separator
     for tok in re.findall(r"\d[\d,]*(?:\.\d+)?", text):
         norm = tok.replace(",", "").strip(".")
         if norm and norm not in out:
@@ -1230,6 +1243,12 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None,
                     "cachePath": src["cachePath"], "rawKey": f["key"],
                     "rawValue": f["rawValue"], "numbers": f["fieldNumbers"],
                 })
+    field_role_evidence: dict[str, dict[str, list[str]]] = {}
+    for key, entries in state_field_evidence.items():
+        for e in entries:
+            role = STATE_ROLE_ALIAS.get(e["rawKey"])
+            if role:
+                field_role_evidence.setdefault(key, {}).setdefault(role, []).extend(e["numbers"])
     state_lead_numbers: set[str] = set()
     for src in state_sources:
         state_lead_numbers.update(src.get("leadNumbers", []))
@@ -1317,6 +1336,7 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None,
         "stateRevisionBinding": revision_binding,
         "stateSources": state_sources,
         "stateFieldEvidence": state_field_evidence,
+        "fieldRoleEvidence": field_role_evidence,
         "stateLeadNumbers": sorted(state_lead_numbers, key=lambda x: (len(x), x)),
         "liveSources": live_sources,
         "liveFieldComparison": comparisons,
@@ -1346,6 +1366,7 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None,
         "boundaries": c.get("boundaries", []),
         "requiredTokens": c.get("requiredTokens", {"zh": [], "en": [], "ja": []}),
         "reviewTokens": c.get("reviewTokens", {}),
+        "eraAnchors": c.get("eraAnchors", {}),
         "allowedNumbers": sorted(numset, key=lambda x: (len(x), x)),
         "note": c.get("note", ""),
     }

@@ -46,8 +46,11 @@ test_columbia_breakdown_is_false_positive (test_real_three.RealThreeTests.test_c
 test_conflicts_stay_review (test_real_three.RealThreeTests.test_conflicts_stay_review) ... ok
 test_description_undergrad_postgrad_swap_is_error (test_real_three.RealThreeTests.test_description_undergrad_postgrad_swap_is_error) ... ok
 test_eth_amount_tampering_is_error (test_real_three.RealThreeTests.test_eth_amount_tampering_is_error) ... ok
+test_eth_budget_role_swap_is_error (test_real_three.RealThreeTests.test_eth_budget_role_swap_is_error) ... ok
 test_eth_employee_number_swap_is_error (test_real_three.RealThreeTests.test_eth_employee_number_swap_is_error) ... ok
 test_founded_established_alias (test_real_three.RealThreeTests.test_founded_established_alias) ... ok
+test_goettingen_including_professors_is_error (test_real_three.RealThreeTests.test_goettingen_including_professors_is_error) ... ok
+test_goettingen_personnel_role_swap_is_error (test_real_three.RealThreeTests.test_goettingen_personnel_role_swap_is_error) ... ok
 test_goettingen_ten_million_is_supported (test_real_three.RealThreeTests.test_goettingen_ten_million_is_supported) ... ok
 test_king_college_alias_for_zh_anchor (test_real_three.RealThreeTests.test_king_college_alias_for_zh_anchor) ... ok
 test_kyoto_false_positives_cleared (test_real_three.RealThreeTests.test_kyoto_false_positives_cleared) ... ok
@@ -59,6 +62,7 @@ test_month_and_word_number_normalization (test_real_three.RealThreeTests.test_mo
 test_no_weakening_cross_language_drift (test_real_three.RealThreeTests.test_no_weakening_cross_language_drift) ... ok
 test_no_weakening_unsupported_number (test_real_three.RealThreeTests.test_no_weakening_unsupported_number) ... ok
 test_oxford_nus_harvard_current_tokens (test_real_three.RealThreeTests.test_oxford_nus_harvard_current_tokens) ... ok
+test_pku_era_year_mutation_is_error (test_real_three.RealThreeTests.test_pku_era_year_mutation_is_error) ... ok
 test_pku_precise_1949_is_error (test_real_three.RealThreeTests.test_pku_precise_1949_is_error) ... ok
 test_pku_review5_after_1949_is_supported (test_real_three.RealThreeTests.test_pku_review5_after_1949_is_supported) ... ok
 test_revision_mismatch_is_error (test_real_three.RealThreeTests.test_revision_mismatch_is_error) ... ok
@@ -73,6 +77,6 @@ test_whole_language_source_deletion_is_error (test_real_three.RealThreeTests.tes
 test_wrong_semester_year_is_error (test_real_three.RealThreeTests.test_wrong_semester_year_is_error) ... ok
 
 ----------------------------------------------------------------------
-Ran 73 tests in 2.602s
+Ran 77 tests in 4.318s
 
 OK

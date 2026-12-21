@@ -259,6 +259,54 @@ def money_amounts(value: str) -> tuple[str, ...]:
     return tuple(sorted(out))
 
 
+ROLE_LABELS = {
+    "academic": ["academic staff", "wissensch", "教学科研", "研究職員", "学术"],
+    "professor": ["professors", "professor", "教授", "Professoren", "Professuren"],
+    "employee": ["employees", "Mitarbeiter", "员工", "雇员"],
+}
+INCLUDE_WORDS = r"(?:including|mit|含む|含有|包括)"
+EXCLUDE_WORDS = r"(?:excluding|ohne|不含|含まない|除外)"
+
+
+def role_numbers(value: str) -> dict[str, set[str]]:
+    """Numbers bound to a personnel role (academic vs professor vs employee)."""
+    out: dict[str, set[str]] = {}
+    for role, labels in ROLE_LABELS.items():
+        nums: set[str] = set()
+        for label in labels:
+            for m in re.finditer(re.escape(label), value or "", re.I):
+                window = value[max(0, m.start() - 35):m.end() + 25]
+                best = None
+                for nm in re.finditer(r"[\d][\d,']*", window):
+                    n = nm.group(0).replace(",", "").replace("'", "")
+                    if len(n) < 3:
+                        continue
+                    pos = max(0, m.start() - 35) + nm.start()
+                    dist = pos if pos < m.start() else pos - m.end()
+                    if best is None or dist < best[0]:
+                        best = (dist, n)
+                if best:
+                    nums.add(best[1])
+        out[role] = nums
+    return out
+
+
+def money_roles(value: str) -> list[tuple[str, str]]:
+    """Ordered (amount, role) pairs: total first, then sub-amounts after
+    'of which / davon / 其中 / うち'. Order matters; a set comparison would
+    wrongly accept swapping the total with the third-party funding."""
+    text = _norm_sep(value)
+    parts = re.split(r"(?:of which|davon|其中|うち|うち|with)", text, flags=re.I)
+    roles: list[tuple[str, str]] = []
+    for idx, part in enumerate(parts):
+        amounts = [a for a in money_amounts(part) if a]
+        for a in amounts:
+            pair = (a, "total" if idx == 0 else "sub")
+            if pair not in roles:
+                roles.append(pair)
+    return roles
+
+
 def money_equivalent(a: tuple[str, ...], b: tuple[str, ...]) -> bool:
     """Two monetary signatures agree only if their amount sets match."""
     return set(a) == set(b)
@@ -960,6 +1008,47 @@ class Checker:
         else:
             self.add("FACT.no_unsupported_addition", PASS,
                      "产出数值均可在原文基准或当前修订字段证据中回查", locale=loc)
+        anchors = s.get("eraAnchors", {})
+        if anchors.get("years"):
+            bad = sorted(qualified_years(desc) - set(anchors["years"]))
+            if bad:
+                self.add("FACT.era_anchor_mismatch", ERROR,
+                         f"时间锚点错配：{loc} 正文用 after/年后 锚点 {bad}，"
+                         f"基准锚点为 {anchors['years']}（{anchors.get('detail', '')}）",
+                         locale=loc, cand=desc[:160],
+                         base=str(anchors.get("source", "")))
+
+    def _personnel_roles(self, key: str, val: str, loc: str) -> None:
+        """Academic staff / professors / employees are distinct roles with
+        distinct counts; swapping them or flipping including/excluding is ERROR."""
+        expected = self.school.get("fieldRoleEvidence", {}).get(key, {}) if self.school else {}
+        cand = role_numbers(val)
+        for role, nums in expected.items():
+            if not nums or not cand.get(role):
+                continue
+            if not cand[role] & set(nums):
+                self.add("FACT.role_number_mismatch", ERROR,
+                         f"人员角色错配：{key}[{loc}] 的 {role} 人数 {sorted(cand[role])} "
+                         f"与当前修订字段证据 {sorted(set(nums))[:6]} 不符（不得对调科研人员与教授）",
+                         locale=loc, cand=val[:140],
+                         base=f"state field evidence {role}={sorted(set(nums))[:6]}")
+        # including/excluding professors must match the evidence qualifier
+        raw_values = []
+        for entry in self.school.get("stateFieldEvidence", {}).get(key, []) if self.school else []:
+            raw_values.append(str(entry.get("rawValue", "")))
+        for q in raw_values:
+            ev_exclude = bool(re.search(EXCLUDE_WORDS + r"[^.;]{0,30}(?:Prof|教授)", q, re.I))
+            ev_include = bool(re.search(INCLUDE_WORDS + r"[^.;]{0,30}(?:Prof|教授)", q, re.I))
+            if not (ev_exclude or ev_include):
+                continue
+            cand_exclude = bool(re.search(EXCLUDE_WORDS + r"\s*(?:professors?|教授|Prof)", val, re.I))
+            cand_include = bool(re.search(INCLUDE_WORDS + r"\s*(?:professors?|教授|Prof)", val, re.I))
+            if cand_include and not cand_exclude and ev_exclude and not ev_include:
+                self.add("FACT.inclusion_mismatch", ERROR,
+                         f"包含/排除错配：{key}[{loc}] 产出 including professors，"
+                         "当前修订字段证据为 excluding professors（不含教授）",
+                         locale=loc, cand=val[:140], base=q[:140])
+            break
 
     def _infobox_numbers(self, s: dict, locales: dict) -> None:
         """Infobox numbers must match evidence for the SAME field semantics.
@@ -1016,7 +1105,20 @@ class Checker:
                              f"当前修订字段证据 {sorted(state_years)}",
                              locale=loc, cand=val[:120])
                     continue
+                if ckey == "faculty":
+                    self._personnel_roles(key, val, loc)
                 if ckey in MONETARY_KEYS:
+                    # Roles are ordered: total vs third-party funding must stay
+                    # in the evidence order; a set comparison would hide a swap.
+                    cand_roles = money_roles(val)
+                    for q in self.evidence_raw_by_key.get(ckey, []):
+                        ref_roles = money_roles(q)
+                        if len(ref_roles) >= 2 and len(cand_roles) >= 2 and cand_roles != ref_roles:
+                            self.add("FACT.money_role_mismatch", ERROR,
+                                     f"金额角色错配：{key} 产出 {cand_roles}，证据 {ref_roles}；"
+                                     "预算总额与外部资金不得互换",
+                                     locale=loc, cand=val[:140], base=q[:140])
+                            break
                     # Role-based: each amount representation must itself be
                     # evidenced. No arbitrary subset-sum equivalence.
                     allowed_amounts: set[str] = set()

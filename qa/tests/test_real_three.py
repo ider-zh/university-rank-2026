@@ -156,6 +156,62 @@ class RealThreeTests(unittest.TestCase):
             for n in needles:
                 self.assertNotIn(n, msgs, (qid, n))
 
+    def test_eth_budget_role_swap_is_error(self):
+        qid = "Q11942"
+        profile = copy.deepcopy(self.data[qid]["profile"])
+        p1 = "**CHF 2.051 billion** (2'051 Mio. CHF)"
+        p2 = "CHF 666 million (666 Mio. CHF)"
+        for item in profile["locales"]["en"]["infobox"]:
+            if item.get("key") == "budget":
+                v = item["valueMd"]
+                item["valueMd"] = v.replace(p1, "__P1__").replace(p2, p1).replace("__P1__", p2)
+        self.assertTrue(any(f.check == "FACT.money_role_mismatch"
+                            for f in self.errors(qid, profile)))
+        # legal restatement: same roles, different notation
+        legal = copy.deepcopy(self.data[qid]["profile"])
+        for item in legal["locales"]["en"]["infobox"]:
+            if item.get("key") == "budget":
+                item["valueMd"] = item["valueMd"].replace("2'051 Mio. CHF", "CHF 2.051 billion") \
+                    .replace("666 Mio. CHF", "CHF 666 million")
+        self.assertEqual(self.errors(qid, legal), [])
+
+    def test_goettingen_personnel_role_swap_is_error(self):
+        qid = "Q152838"
+        profile = copy.deepcopy(self.data[qid]["profile"])
+        for item in profile["locales"]["en"]["infobox"]:
+            if item.get("key") == "faculty":
+                item["valueMd"] = item["valueMd"].replace("3,941", "TMP") \
+                    .replace("515 professors", "3,941 professors").replace("TMP", "515")
+        self.assertTrue(any(f.check == "FACT.role_number_mismatch"
+                            for f in self.errors(qid, profile)))
+
+    def test_goettingen_including_professors_is_error(self):
+        qid = "Q152838"
+        profile = copy.deepcopy(self.data[qid]["profile"])
+        for item in profile["locales"]["en"]["infobox"]:
+            if item.get("key") == "faculty":
+                item["valueMd"] = item["valueMd"].replace("excluding professors", "including professors")
+        self.assertTrue(any(f.check == "FACT.inclusion_mismatch"
+                            for f in self.errors(qid, profile)))
+        legal = copy.deepcopy(self.data[qid]["profile"])
+        for item in legal["locales"]["en"]["infobox"]:
+            if item.get("key") == "faculty":
+                item["valueMd"] = item["valueMd"].replace("excluding professors", "without professors")
+        self.assertEqual(self.errors(qid, legal), [])
+
+    def test_pku_era_year_mutation_is_error(self):
+        qid = "Q16952"
+        for year in ("1948", "1987"):
+            profile = copy.deepcopy(self.data[qid]["profile"])
+            profile["locales"]["en"]["descriptionMd"] = \
+                profile["locales"]["en"]["descriptionMd"].replace("after 1949", "after " + year)
+            self.assertTrue(any(f.check == "FACT.era_anchor_mismatch"
+                                for f in self.errors(qid, profile)), year)
+        legal = copy.deepcopy(self.data[qid]["profile"])
+        legal["locales"]["en"]["descriptionMd"] = \
+            legal["locales"]["en"]["descriptionMd"].replace("after 1949", "since 1949")
+        self.assertEqual(self.errors(qid, legal), [])
+
     def test_eth_amount_tampering_is_error(self):
         qid = "Q11942"
         for loc, old, new in (("en", "666", "999"), ("ja", "5,100", "5,200"),

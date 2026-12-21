@@ -2,7 +2,7 @@
   "baselineVersion": "school-profile-qa-baseline-v1",
   "release": "catalog-20260913T072051Z",
   "sourceSnapshot": "20251201",
-  "builtAt": "2026-12-21T13:44:28+00:00",
+  "builtAt": "2026-12-21T13:58:35+00:00",
   "builtBy": "qa/baseline/build_baseline.py",
   "curationNote": "边界与旧版丢失项均为本地缓存字段间已存在的差异，不是对真实校情的断言；ja/其他主语言原文以 227 live 已验证 wikitext 为准，旧快照 sitelink 修订号（9/36）与新 live 分列；本地缓存无对应语种原文的实例仍标待核/缺口，不抓取、不调用模型。",
   "liveWikitextIndex": [
@@ -850,6 +850,14 @@
             ]
           }
         ]
+      },
+      "fieldRoleEvidence": {
+        "faculty": {
+          "academic": [
+            "2400",
+            "10400"
+          ]
+        }
       },
       "stateLeadNumbers": [
         "1",
@@ -2531,6 +2539,7 @@
         "ja": []
       },
       "reviewTokens": {},
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "2",
@@ -2998,6 +3007,15 @@
             ]
           }
         ]
+      },
+      "fieldRoleEvidence": {
+        "faculty": {
+          "academic": [
+            "4738",
+            "2581",
+            "2024"
+          ]
+        }
       },
       "stateLeadNumbers": [
         "2",
@@ -4537,6 +4555,7 @@
         "ja": []
       },
       "reviewTokens": {},
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "2",
@@ -4722,7 +4741,7 @@
               "key": "endowment",
               "rawValue": "£9.278 billion (2025; including colleges){{refn|Colleges (group) £7,170.0M,<ref name=OxColl2025>{{cite web|url=https://d307gmaoxpdmsg.cloudfront.net/collegeaccounts2425/aggregatedsofa.pdf|title=Aggregated College Accounts: Consolidated and College Balance Sheets For the year ended 31 July 2025|acces",
               "fieldNumbers": [
-                "9.278",
+                "9278",
                 "2025"
               ]
             },
@@ -4730,7 +4749,7 @@
               "key": "budget",
               "rawValue": "£3.021&nbsp;billion (2024/25)<ref name=OxUni2025/>",
               "fieldNumbers": [
-                "3.021",
+                "3021",
                 "2024",
                 "25"
               ]
@@ -4874,7 +4893,7 @@
             "rawKey": "endowment",
             "rawValue": "£9.278 billion (2025; including colleges){{refn|Colleges (group) £7,170.0M,<ref name=OxColl2025>{{cite web|url=https://d307gmaoxpdmsg.cloudfront.net/collegeaccounts2425/aggregatedsofa.pdf|title=Aggregated College Accounts: Consolidated and College Balance Sheets For the year ended 31 July 2025|acces",
             "numbers": [
-              "9.278",
+              "9278",
               "2025"
             ]
           }
@@ -4887,7 +4906,7 @@
             "rawKey": "budget",
             "rawValue": "£3.021&nbsp;billion (2024/25)<ref name=OxUni2025/>",
             "numbers": [
-              "3.021",
+              "3021",
               "2024",
               "25"
             ]
@@ -4959,6 +4978,7 @@
           }
         ]
       },
+      "fieldRoleEvidence": {},
       "stateLeadNumbers": [
         "1",
         "2",
@@ -5073,7 +5093,7 @@
               "key": "endowment",
               "rawValue": "£9.278 billion (2025; including colleges){{refn|Colleges (group) £7,170.0M,<ref name=OxColl2025>{{cite web|url=https://d307gmaoxpdmsg.cloudfront.net/collegeaccounts2425/aggregatedsofa.pdf|title=Aggregated College Accounts: Consolidated and College Balance Sheets For the year ended 31 July 2025|acces",
               "fieldNumbers": [
-                "9.278",
+                "9278",
                 "2025"
               ]
             },
@@ -5081,7 +5101,7 @@
               "key": "budget",
               "rawValue": "£3.021&nbsp;billion (2024/25)<ref name=OxUni2025/>",
               "fieldNumbers": [
-                "3.021",
+                "3021",
                 "2024",
                 "25"
               ]
@@ -5334,11 +5354,11 @@
         "2024",
         "2025",
         "2026",
+        "3021",
+        "9278",
         "12460",
         "13755",
-        "26800",
-        "3.021",
-        "9.278"
+        "26800"
       ],
       "numberEvidenceByKey": {
         "access-date": [
@@ -5353,17 +5373,17 @@
           "25",
           "2023",
           "2024",
-          "3.021",
-          "3.055"
+          "3021",
+          "3055"
         ],
         "campus": [],
         "endowment": [
           "31",
           "2024",
           "2025",
-          "8.708",
+          "8708",
+          "9278",
           "87.08",
-          "9.278",
           "7170.0"
         ],
         "established": [
@@ -5457,11 +5477,11 @@
           "oldValue": "£8.708 billion (2024; including colleges)",
           "liveValue": "£9.278 billion (2025; including colleges){{refn|Colleges (group) £7,170.0M,<ref name=OxColl2025>{{cite web|url=https://d307gmaoxpdmsg.cloudfront.net/collegeaccounts2425/aggregatedsofa.pdf|title=Aggregated College Accounts: Consolidated and College Balance Sheets For the year ended 31 July 2025|acces",
           "oldNumbers": [
-            "8.708",
+            "8708",
             "2024"
           ],
           "liveNumbers": [
-            "9.278",
+            "9278",
             "2025",
             "7170.0",
             "31"
@@ -5475,12 +5495,12 @@
           "oldValue": "£3.055 billion (2023/24)",
           "liveValue": "£3.021&nbsp;billion (2024/25)<ref name=OxUni2025/>",
           "oldNumbers": [
-            "3.055",
+            "3055",
             "2023",
             "24"
           ],
           "liveNumbers": [
-            "3.021",
+            "3021",
             "2024",
             "25"
           ],
@@ -6156,6 +6176,7 @@
         "ja": []
       },
       "reviewTokens": {},
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "2",
@@ -6185,12 +6206,12 @@
         "2023",
         "2024",
         "3.05",
+        "3055",
+        "8708",
         "9327",
         "11723",
         "21535",
-        "3.055",
         "778.9",
-        "8.708",
         "87.08"
       ],
       "note": "en students 旧值为单位缩写 FTE；zh 导语首括号残缺。"
@@ -6900,6 +6921,13 @@
             ]
           }
         ]
+      },
+      "fieldRoleEvidence": {
+        "faculty": {
+          "academic": [
+            "13061"
+          ]
+        }
       },
       "stateLeadNumbers": [
         "1",
@@ -8535,6 +8563,13 @@
         ]
       },
       "reviewTokens": {},
+      "eraAnchors": {
+        "years": [
+          "1949"
+        ],
+        "detail": "review5 三语均为「1949 年后 / after 1949 / 1949 年以後」；锚点年份不得随意改写",
+        "source": "review5-prose-repair.json / public/school-profiles/v1/catalog-20260913T072051Z/Q16952.json"
+      },
       "allowedNumbers": [
         "1",
         "3",
@@ -9521,6 +9556,7 @@
           }
         ]
       },
+      "fieldRoleEvidence": {},
       "stateLeadNumbers": [
         "1",
         "5",
@@ -11543,6 +11579,7 @@
         ]
       },
       "reviewTokens": {},
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "2",
@@ -11759,7 +11796,7 @@
               "key": "budget",
               "rawValue": "[[Swiss franc|CHF]] 2.051 billion (2025)",
               "fieldNumbers": [
-                "2.051",
+                "2051",
                 "2025"
               ]
             },
@@ -12103,7 +12140,7 @@
             "rawKey": "budget",
             "rawValue": "[[Swiss franc|CHF]] 2.051 billion (2025)",
             "numbers": [
-              "2.051",
+              "2051",
               "2025"
             ]
           }
@@ -12387,6 +12424,26 @@
           }
         ]
       },
+      "fieldRoleEvidence": {
+        "faculty": {
+          "academic": [
+            "6634",
+            "516",
+            "2025"
+          ],
+          "professor": [
+            "557"
+          ]
+        },
+        "staff": {
+          "employee": [
+            "3431",
+            "2025",
+            "13600",
+            "10618"
+          ]
+        }
+      },
       "stateLeadNumbers": [
         "1",
         "2",
@@ -12510,7 +12567,7 @@
               "key": "budget",
               "rawValue": "[[Swiss franc|CHF]] 2.051 billion (2025)",
               "fieldNumbers": [
-                "2.051",
+                "2051",
                 "2025"
               ]
             },
@@ -13030,7 +13087,6 @@
         "10618",
         "11520",
         "13600",
-        "2.051",
         "26942"
       ],
       "numberEvidenceByKey": {
@@ -13060,10 +13116,10 @@
           "44"
         ],
         "budget": [
+          "1896",
           "2021",
           "2025",
-          "1.896",
-          "2.051"
+          "2051"
         ],
         "campus": [],
         "doctoral": [
@@ -13248,11 +13304,11 @@
           "oldValue": "CHF 1.896 billion (2021)",
           "liveValue": "[[Swiss franc|CHF]] 2.051 billion (2025)",
           "oldNumbers": [
-            "1.896",
+            "1896",
             "2021"
           ],
           "liveNumbers": [
-            "2.051",
+            "2051",
             "2025"
           ],
           "revisionId": 1392201159,
@@ -14070,6 +14126,7 @@
         "ja": [],
         "detail": "ETH 历史年份/旧称缺口，按生成修订单列待核，不混进 ERROR"
       },
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "2",
@@ -14091,6 +14148,7 @@
         "531",
         "1854",
         "1855",
+        "1896",
         "1909",
         "1911",
         "1993",
@@ -14104,7 +14162,6 @@
         "4460",
         "6612",
         "8299",
-        "1.896",
         "10642",
         "20600",
         "24534",
@@ -14448,6 +14505,14 @@
             ]
           }
         ]
+      },
+      "fieldRoleEvidence": {
+        "faculty": {
+          "academic": [
+            "2555",
+            "2018"
+          ]
+        }
       },
       "stateLeadNumbers": [
         "1",
@@ -15637,6 +15702,7 @@
         "ja": []
       },
       "reviewTokens": {},
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "3",
@@ -16196,6 +16262,18 @@
             ]
           }
         ]
+      },
+      "fieldRoleEvidence": {
+        "faculty": {
+          "academic": [
+            "4062"
+          ]
+        },
+        "staff": {
+          "employee": [
+            "3658"
+          ]
+        }
       },
       "stateLeadNumbers": [
         "1",
@@ -17439,6 +17517,7 @@
         ]
       },
       "reviewTokens": {},
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "2",
@@ -18299,6 +18378,14 @@
             ]
           }
         ]
+      },
+      "fieldRoleEvidence": {
+        "faculty": {
+          "academic": [
+            "1729",
+            "2023"
+          ]
+        }
       },
       "stateLeadNumbers": [
         "1",
@@ -20011,6 +20098,7 @@
         "ja": []
       },
       "reviewTokens": {},
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "2",
@@ -20122,9 +20210,9 @@
             "600",
             "9071",
             "3",
-            "1.272",
+            "1272",
             "368",
-            "1.759",
+            "1759",
             "1"
           ],
           "keyParentheticals": [
@@ -20295,9 +20383,9 @@
           "leadNumbers": [
             "20",
             "1992",
-            "40.000",
-            "7.000",
-            "10.000",
+            "40000",
+            "7000",
+            "10000",
             "700",
             "2025",
             "12"
@@ -20366,7 +20454,7 @@
               "key": "studenten",
               "rawValue": "39.000+ (2023)<ref name=\"Cijfers en feiten\">{{Citeer web |url=https://www.uu.nl/organisatie/profiel/cijfers-en-feiten |titel=Cijfers en feiten |datum= |website=Universiteit Utrecht |bezochtdatum=15 december 2023|archiefurl=https://web.archive.org/web/20210824075256/https://www.uu.nl/organisatie/prof",
               "fieldNumbers": [
-                "39.000",
+                "39000",
                 "2023"
               ]
             },
@@ -20374,7 +20462,7 @@
               "key": "staf",
               "rawValue": "8.500+ (excl. Geneeskunde) (2021)<ref name=\"Cijfers en feiten\" />",
               "fieldNumbers": [
-                "8.500",
+                "8500",
                 "2021"
               ]
             },
@@ -20504,7 +20592,7 @@
             "rawKey": "studenten",
             "rawValue": "39.000+ (2023)<ref name=\"Cijfers en feiten\">{{Citeer web |url=https://www.uu.nl/organisatie/profiel/cijfers-en-feiten |titel=Cijfers en feiten |datum= |website=Universiteit Utrecht |bezochtdatum=15 december 2023|archiefurl=https://web.archive.org/web/20210824075256/https://www.uu.nl/organisatie/prof",
             "numbers": [
-              "39.000",
+              "39000",
               "2023"
             ]
           }
@@ -20517,11 +20605,23 @@
             "rawKey": "staf",
             "rawValue": "8.500+ (excl. Geneeskunde) (2021)<ref name=\"Cijfers en feiten\" />",
             "numbers": [
-              "8.500",
+              "8500",
               "2021"
             ]
           }
         ]
+      },
+      "fieldRoleEvidence": {
+        "faculty": {
+          "academic": [
+            "4474"
+          ]
+        },
+        "staff": {
+          "employee": [
+            "4372"
+          ]
+        }
       },
       "stateLeadNumbers": [
         "1",
@@ -20531,17 +20631,17 @@
         "368",
         "600",
         "700",
+        "1272",
         "1636",
+        "1759",
         "1992",
         "2025",
+        "7000",
         "8846",
         "9071",
-        "1.272",
-        "1.759",
+        "10000",
         "38493",
-        "7.000",
-        "10.000",
-        "40.000"
+        "40000"
       ],
       "liveSources": [
         {
@@ -20566,9 +20666,9 @@
             "600",
             "9071",
             "3",
-            "1.272",
+            "1272",
             "368",
-            "1.759",
+            "1759",
             "1"
           ],
           "keyParentheticals": [
@@ -20739,9 +20839,9 @@
           "leadNumbers": [
             "20",
             "1992",
-            "40.000",
-            "7.000",
-            "10.000",
+            "40000",
+            "7000",
+            "10000",
             "700",
             "2025",
             "12"
@@ -20810,7 +20910,7 @@
               "key": "studenten",
               "rawValue": "39.000+ (2023)<ref name=\"Cijfers en feiten\">{{Citeer web |url=https://www.uu.nl/organisatie/profiel/cijfers-en-feiten |titel=Cijfers en feiten |datum= |website=Universiteit Utrecht |bezochtdatum=15 december 2023|archiefurl=https://web.archive.org/web/20210824075256/https://www.uu.nl/organisatie/prof",
               "fieldNumbers": [
-                "39.000",
+                "39000",
                 "2023"
               ]
             },
@@ -20818,7 +20918,7 @@
               "key": "staf",
               "rawValue": "8.500+ (excl. Geneeskunde) (2021)<ref name=\"Cijfers en feiten\" />",
               "fieldNumbers": [
-                "8.500",
+                "8500",
                 "2021"
               ]
             },
@@ -21023,20 +21123,20 @@
         "2025",
         "4372",
         "4474",
+        "8500",
         "8846",
         "38493",
-        "8.500",
-        "39.000"
+        "39000"
       ],
       "numberEvidenceByKey": {
         "affiliations": [],
         "budget": [
           "3",
           "2.9",
+          "1258",
+          "1643",
           "2024",
-          "2025",
-          "1.258",
-          "1.643"
+          "2025"
         ],
         "campus": [],
         "endowment": [
@@ -21068,26 +21168,26 @@
         ],
         "staf": [
           "2021",
-          "8.500"
+          "8500"
         ],
         "staff": [
           "2021",
           "4372",
           "4474",
+          "8500",
           "8614",
-          "8929",
-          "8.500"
+          "8929"
         ],
         "studenten": [
           "2023",
-          "39.000"
+          "39000"
         ],
         "students": [
           "15",
           "2023",
           "38493",
-          "39008",
-          "39.000"
+          "39000",
+          "39008"
         ],
         "total_staff": [
           "8846"
@@ -21155,8 +21255,8 @@
           "oldNumbers": [
             "2.9",
             "2024",
-            "1.258",
-            "1.643"
+            "1258",
+            "1643"
           ],
           "liveNumbers": [
             "3",
@@ -21801,6 +21901,7 @@
         "ja": []
       },
       "reviewTokens": {},
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "2",
@@ -21820,12 +21921,14 @@
         "380",
         "600",
         "714",
+        "1258",
         "1500",
         "1575",
         "1614",
         "1632",
         "1634",
         "1636",
+        "1643",
         "1806",
         "1813",
         "1830",
@@ -21839,8 +21942,6 @@
         "8314",
         "8614",
         "8929",
-        "1.258",
-        "1.643",
         "10000",
         "31142",
         "39008"
@@ -21998,7 +22099,7 @@
               "key": "budget",
               "rawValue": "€1.438 billion<ref>{{cite web |url=https://www.uni-goettingen.de/en/24657.html |title=Basic Data 2021 |language=de |website=University of Göttingen |access-date=28 February 2024 |archive-date=21 October 2018 |archive-url=https://web.archive.org/web/20181021075640/https://www.uni-goettingen.de/en/246",
               "fieldNumbers": [
-                "1.438"
+                "1438"
               ]
             },
             {
@@ -22181,7 +22282,7 @@
               "key": "Studentenzahl",
               "rawValue": "27.958 <small>(WS 2024/25)</small><ref name=\"Studierende\">{{Internetquelle |url=https://www.uni-goettingen.de/de/document/download/cdc2a8abb0c396d53d7d4b3a72117a85.pdf/ZDF_Studierende_gesamt_Pers_20242_mM.pdf  |titel=Studierende an der Universität Göttingen (mit Medizin) |hrsg=Georg-August-Universit",
               "fieldNumbers": [
-                "27.958",
+                "27958",
                 "2024",
                 "25"
               ]
@@ -22190,7 +22291,7 @@
               "key": "Mitarbeiterzahl",
               "rawValue": "13.058 <small>(1. Dez. 2023; mit Medizin, ohne Hilfskräfte)</small><ref name=\"Beschäftigte\">{{Internetquelle |url=https://www.uni-goettingen.de/de/document/download/e6bee801ccb56419a93fc2676ff566c8.pdf/Uni_G%C3%B6_Besch%C3%A4ftigte_2023.pdf |titel=Beschäftigte (Personenzählung) an der Georg-August-U",
               "fieldNumbers": [
-                "13.058",
+                "13058",
                 "1",
                 "2023"
               ]
@@ -22199,7 +22300,7 @@
               "key": "davon wissensch.",
               "rawValue": "3.941 <small>(1. Dez. 2023; mit Medizin, ohne Hilfskräfte und Prof.)</small><ref name=\"Beschäftigte\" />",
               "fieldNumbers": [
-                "3.941",
+                "3941",
                 "1",
                 "2023"
               ]
@@ -22217,8 +22318,7 @@
               "key": "Jahresetat",
               "rawValue": "1.470,4 Mio. € <small>(2022)</small><ref name=\"Finanzen\">{{Internetquelle |url=https://www.uni-goettingen.de/de/652503.html |titel=Finanzen |hrsg=Georg-August-Universität Göttingen |abruf=2024-03-07}}</ref>",
               "fieldNumbers": [
-                "1.470",
-                "4",
+                "14704",
                 "2022"
               ]
             },
@@ -22256,7 +22356,7 @@
             "rawKey": "budget",
             "rawValue": "€1.438 billion<ref>{{cite web |url=https://www.uni-goettingen.de/en/24657.html |title=Basic Data 2021 |language=de |website=University of Göttingen |access-date=28 February 2024 |archive-date=21 October 2018 |archive-url=https://web.archive.org/web/20181021075640/https://www.uni-goettingen.de/en/246",
             "numbers": [
-              "1.438"
+              "1438"
             ]
           }
         ],
@@ -22279,7 +22379,7 @@
             "rawKey": "davon wissensch.",
             "rawValue": "3.941 <small>(1. Dez. 2023; mit Medizin, ohne Hilfskräfte und Prof.)</small><ref name=\"Beschäftigte\" />",
             "numbers": [
-              "3.941",
+              "3941",
               "1",
               "2023"
             ]
@@ -22316,7 +22416,7 @@
             "rawKey": "Mitarbeiterzahl",
             "rawValue": "13.058 <small>(1. Dez. 2023; mit Medizin, ohne Hilfskräfte)</small><ref name=\"Beschäftigte\">{{Internetquelle |url=https://www.uni-goettingen.de/de/document/download/e6bee801ccb56419a93fc2676ff566c8.pdf/Uni_G%C3%B6_Besch%C3%A4ftigte_2023.pdf |titel=Beschäftigte (Personenzählung) an der Georg-August-U",
             "numbers": [
-              "13.058",
+              "13058",
               "1",
               "2023"
             ]
@@ -22394,7 +22494,7 @@
             "rawKey": "Studentenzahl",
             "rawValue": "27.958 <small>(WS 2024/25)</small><ref name=\"Studierende\">{{Internetquelle |url=https://www.uni-goettingen.de/de/document/download/cdc2a8abb0c396d53d7d4b3a72117a85.pdf/ZDF_Studierende_gesamt_Pers_20242_mM.pdf  |titel=Studierende an der Universität Göttingen (mit Medizin) |hrsg=Georg-August-Universit",
             "numbers": [
-              "27.958",
+              "27958",
               "2024",
               "25"
             ]
@@ -22408,12 +22508,36 @@
             "rawKey": "Jahresetat",
             "rawValue": "1.470,4 Mio. € <small>(2022)</small><ref name=\"Finanzen\">{{Internetquelle |url=https://www.uni-goettingen.de/de/652503.html |titel=Finanzen |hrsg=Georg-August-Universität Göttingen |abruf=2024-03-07}}</ref>",
             "numbers": [
-              "1.470",
-              "4",
+              "14704",
               "2022"
             ]
           }
         ]
+      },
+      "fieldRoleEvidence": {
+        "faculty": {
+          "academic": [
+            "4551",
+            "2021",
+            "3941",
+            "1",
+            "2023"
+          ],
+          "professor": [
+            "515",
+            "1",
+            "2023"
+          ]
+        },
+        "staff": {
+          "employee": [
+            "8825",
+            "2021",
+            "13058",
+            "1",
+            "2023"
+          ]
+        }
       },
       "stateLeadNumbers": [
         "10",
@@ -22531,7 +22655,7 @@
               "key": "budget",
               "rawValue": "€1.438 billion<ref>{{cite web |url=https://www.uni-goettingen.de/en/24657.html |title=Basic Data 2021 |language=de |website=University of Göttingen |access-date=28 February 2024 |archive-date=21 October 2018 |archive-url=https://web.archive.org/web/20181021075640/https://www.uni-goettingen.de/en/246",
               "fieldNumbers": [
-                "1.438"
+                "1438"
               ]
             },
             {
@@ -22714,7 +22838,7 @@
               "key": "Studentenzahl",
               "rawValue": "27.958 <small>(WS 2024/25)</small><ref name=\"Studierende\">{{Internetquelle |url=https://www.uni-goettingen.de/de/document/download/cdc2a8abb0c396d53d7d4b3a72117a85.pdf/ZDF_Studierende_gesamt_Pers_20242_mM.pdf  |titel=Studierende an der Universität Göttingen (mit Medizin) |hrsg=Georg-August-Universit",
               "fieldNumbers": [
-                "27.958",
+                "27958",
                 "2024",
                 "25"
               ]
@@ -22723,7 +22847,7 @@
               "key": "Mitarbeiterzahl",
               "rawValue": "13.058 <small>(1. Dez. 2023; mit Medizin, ohne Hilfskräfte)</small><ref name=\"Beschäftigte\">{{Internetquelle |url=https://www.uni-goettingen.de/de/document/download/e6bee801ccb56419a93fc2676ff566c8.pdf/Uni_G%C3%B6_Besch%C3%A4ftigte_2023.pdf |titel=Beschäftigte (Personenzählung) an der Georg-August-U",
               "fieldNumbers": [
-                "13.058",
+                "13058",
                 "1",
                 "2023"
               ]
@@ -22732,7 +22856,7 @@
               "key": "davon wissensch.",
               "rawValue": "3.941 <small>(1. Dez. 2023; mit Medizin, ohne Hilfskräfte und Prof.)</small><ref name=\"Beschäftigte\" />",
               "fieldNumbers": [
-                "3.941",
+                "3941",
                 "1",
                 "2023"
               ]
@@ -22750,8 +22874,7 @@
               "key": "Jahresetat",
               "rawValue": "1.470,4 Mio. € <small>(2022)</small><ref name=\"Finanzen\">{{Internetquelle |url=https://www.uni-goettingen.de/de/652503.html |titel=Finanzen |hrsg=Georg-August-Universität Göttingen |abruf=2024-03-07}}</ref>",
               "fieldNumbers": [
-                "1.470",
-                "4",
+                "14704",
                 "2022"
               ]
             },
@@ -22948,6 +23071,7 @@
         "25",
         "515",
         "713",
+        "1438",
         "1734",
         "1737",
         "2020",
@@ -22955,14 +23079,13 @@
         "2022",
         "2023",
         "2024",
+        "3941",
         "4551",
         "8825",
-        "1.438",
-        "1.470",
-        "3.941",
-        "30200",
-        "13.058",
-        "27.958"
+        "13058",
+        "14704",
+        "27958",
+        "30200"
       ],
       "numberEvidenceByKey": {
         "Gründungsdatum": [
@@ -22970,14 +23093,13 @@
           "1737"
         ],
         "Jahresetat": [
-          "4",
           "2022",
-          "1.470"
+          "14704"
         ],
         "Studentenzahl": [
           "25",
           "2024",
-          "27.958"
+          "27958"
         ],
         "affiliations": [
           "4",
@@ -22987,10 +23109,10 @@
           "21",
           "28",
           "12.9",
+          "1438",
           "2018",
           "2021",
-          "2024",
-          "1.438"
+          "2024"
         ],
         "campus": [],
         "doctoral": [
@@ -23008,8 +23130,8 @@
           "2019",
           "2021",
           "2023",
-          "4551",
-          "3.941"
+          "3941",
+          "4551"
         ],
         "image_upright": [
           "7"
@@ -23032,8 +23154,8 @@
           "2023",
           "4551",
           "8825",
-          "13062",
-          "13.058"
+          "13058",
+          "13062"
         ],
         "students": [
           "20",
@@ -23042,9 +23164,9 @@
           "2020",
           "2021",
           "2024",
+          "27958",
           "30200",
-          "30820",
-          "27.958"
+          "30820"
         ],
         "type": [],
         "website": [
@@ -23085,10 +23207,10 @@
           "oldValue": "€1.438 billion",
           "liveValue": "€1.438 billion<ref>{{cite web |url=https://www.uni-goettingen.de/en/24657.html |title=Basic Data 2021 |language=de |website=University of Göttingen |access-date=28 February 2024 |archive-date=21 October 2018 |archive-url=https://web.archive.org/web/20181021075640/https://www.uni-goettingen.de/en/246",
           "oldNumbers": [
-            "1.438"
+            "1438"
           ],
           "liveNumbers": [
-            "1.438",
+            "1438",
             "2021",
             "28",
             "2024",
@@ -23760,6 +23882,7 @@
         "ja": []
       },
       "reviewTokens": {},
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "2",
@@ -23781,6 +23904,7 @@
         "523",
         "713",
         "12.9",
+        "1438",
         "1734",
         "1737",
         "1812",
@@ -23797,7 +23921,6 @@
         "2023",
         "4551",
         "8825",
-        "1.438",
         "10000",
         "13062",
         "30200",
@@ -24112,7 +24235,7 @@
               "key": "AreaTotal",
               "rawValue": "4.375[[平方千米]]",
               "fieldNumbers": [
-                "4.375"
+                "4375"
               ]
             },
             {
@@ -24232,7 +24355,7 @@
             "rawKey": "AreaTotal",
             "rawValue": "4.375[[平方千米]]",
             "numbers": [
-              "4.375"
+              "4375"
             ]
           }
         ],
@@ -24260,6 +24383,13 @@
             ]
           }
         ]
+      },
+      "fieldRoleEvidence": {
+        "faculty": {
+          "academic": [
+            "2957"
+          ]
+        }
       },
       "stateLeadNumbers": [
         "1",
@@ -24522,7 +24652,7 @@
               "key": "AreaTotal",
               "rawValue": "4.375[[平方千米]]",
               "fieldNumbers": [
-                "4.375"
+                "4375"
               ]
             },
             {
@@ -24768,13 +24898,13 @@
         "92",
         "1920",
         "2957",
+        "4375",
         "12710",
-        "25002",
-        "4.375"
+        "25002"
       ],
       "numberEvidenceByKey": {
         "AreaTotal": [
-          "4.375"
+          "4375"
         ],
         "Established": [
           "9",
@@ -24796,7 +24926,7 @@
           "9"
         ],
         "campus": [
-          "1060.823"
+          "1060823"
         ],
         "established": [
           "9",
@@ -25414,6 +25544,7 @@
         "ja": []
       },
       "reviewTokens": {},
+      "eraAnchors": {},
       "allowedNumbers": [
         "1",
         "2",
@@ -25457,8 +25588,8 @@
         "12710",
         "25002",
         "383000",
+        "1060823",
         "1560000",
-        "1060.823",
         "45.74574",
         "126.62654"
       ],

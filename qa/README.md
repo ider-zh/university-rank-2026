@@ -1,46 +1,46 @@
-# qa/ — 学校三语简介与信息框独立验收（事项 150 修复版）
+# qa/ — 学校三语简介与信息框独立验收（事项 152 修复版）
 
-接续事项 135/137/138/139/142/147/148/149（提交 `71710a9`）。Wikipedia 复验仍未过：金额分项篡改漏报、半角撇号数字互换漏报、北大 review5 误判、哥廷根「一千万」错误归一。本轮以最新 review5 修订稿为准，只改 qa/，不抓网页、不调模型、不降标准。本目录为内部证据，不作为网页发布物。
+接续事项 135…150（提交 `a743881`）。Wikipedia 复验 73 测/12 反例/12 旧样本通过，另报 16 项变异中 4 项语义漏检。本轮补四类语义漏检，只改 qa/，不抓网页、不调模型、不降标准。本目录为内部证据，不作为网页发布物。
 
-硬边界：只读复用 backend profile/evidence 与本地 qa 缓存（live 20 份 + state 20 份）；未修改 backend/前端/生产/线上/榜单/正式库，未推送。
+硬边界：只读复用 backend profile/evidence 与本地 qa 缓存（内存副本仅供测试）；未修改 backend/前端/生产/线上/榜单/正式库，未推送。
 
-## 本轮修复
+## 本轮修复（四类语义变异）
 
-| 复验项 | 修复 | 检查 |
+| 变异 | 修复 | 检查 |
 | --- | --- | --- |
-| ETH budget 666→999、日文 5,100→5,200 / 6,600→7,600 无新 ERROR | 去除「任意子集相等即放行」枚举；按金额角色分别归一，复合单位只在同一金额内合并，双写必须一致 | `FACT.no_unsupported_addition` / `cross_language_drift` ERROR |
-| 中文雇员 13,000→23,000（半角撇号 `13'000`）须拦截 | 半角/全角撇号与千分位归一；学生/雇员主体数值绑定，同一数值不得同时用于两者 | `FACT.subject_number_collision` ERROR |
-| 北大 review5 三语已还原「1949 年后 / after 1949 / 1949 年以後」 | era 锚点（年后/年後/年以後/after/年代/世纪）放行；精确化「1949 年」仍为实错，由回归测试覆盖正反例 | 误报消除 |
-| 哥廷根「一千万」误读为 10010000 | 修正中文数位解析（一千万=10000000=10 million）；2023 员工 13,058、3,941 不含教授、515 教授按字段语义与证据放行 | 误报消除 |
-| 牛津学院制、新加坡医学校/七世、哈佛英文无 New College | 按当前原文更新锚点词（学院制/医学校）；历史年份缺口移入 `reviewTokens` 待核，不混进 ERROR | 误报消除 |
+| ETH budget 把 2.051 billion 与 666 million 连同括注整组互换 | 按金额角色有序比对（总额 vs 外部资金），集合相等不再放行 | `FACT.money_role_mismatch` ERROR |
+| 哥廷根 faculty 3,941 科研人员与 515 教授对调 | 按人员角色（academic/professor）绑定人数并对照 state 字段证据 | `FACT.role_number_mismatch` ERROR |
+| 哥廷根 excluding professors → including professors | 包含/排除限定词与证据比对 | `FACT.inclusion_mismatch` ERROR |
+| 北大 after 1949 → after 1948 / 1987 | 时间锚点年份按基准 `eraAnchors` 校验，不豁免任意年份 | `FACT.era_anchor_mismatch` ERROR |
 
-字段语义规则延续：1636 建校年不作人数、2023 统计年不当建校年、不把全文数字或引用编号放行。
+合法同值/同义改写仍 0 ERROR：ETH 换成 `CHF 2.051 billion` 等写法、哥廷根 `without professors`、北大 `since 1949`。
 
-## 逐项纠正与差额（以 review5 为准）
+## 复现与修复结果
 
-`qa/REAL_THREE_ATTRIBUTION.md` 按 review5 实际字段证据逐项记录（含修订号与可定位片段）：
+`qa/MUTATION_REGRESSION.md`（由 `qa/selftest/mutation_regression.py` 生成）：
 
-- 9 校 ERROR 在 review5 下为 0；62ec0f1 的 38 条逐项归因为 review5 后同值/语义放行，非降标准。
-- ETH 金额篡改、雇员数值互换均新增 ERROR；正常样本 0 ERROR。
-- 北大「1949 年后」与「1949 年」正反例分别由回归测试锁定。
-- 待核 34、缺口 4 保留；ETH 历史年份缺口单列为待核。
+- ETH budget 互换：原始 0 ERROR → 变异后 `FACT.money_role_mismatch`；同值改写 0 ERROR。
+- 哥廷根人数对调：原始 0 ERROR → 变异后两条 `FACT.role_number_mismatch`。
+- 哥廷根 including：变异后 `FACT.inclusion_mismatch`；`without professors` 改写 0 ERROR。
+- 北大 after 1948 / 1987：变异后 `FACT.era_anchor_mismatch`；`since 1949` 改写 0 ERROR。
 
 ## 交付文件
 
 | 文件 | 用途 |
 | --- | --- |
-| `REAL_THREE_ATTRIBUTION.md` | 三校 + 9 校逐项归因（review5 差额与依据） |
-| `selftest/attribute_real_three.py` | 归因生成脚本（对比 `5ac8f12`/`62ec0f1` 与当前） |
-| `acceptance_tool.py` | 工具（金额角色归一、主体碰撞、era 锚点、中文数位、reviewTokens） |
-| `baseline/build_baseline.py` / `baseline.json` | 修正中文数位、德文数词、德文教职字段别名、reviewTokens |
-| `tests/test_real_three.py` | 真实语料回归（金额篡改/半角撇号/北大正反例/哥廷根/牛津/新加坡/哈佛） |
-| `tests/test_acceptance_tool.py`、`test_real_corpus.py`、`test_full_candidate.py` | 保留（12 反例、原 44 单测） |
+| `MUTATION_REGRESSION.md` | 四类变异复现/修复结果（含合法改写对照） |
+| `selftest/mutation_regression.py` | 内存副本变异复现脚本（可复跑） |
+| `acceptance_tool.py` | 工具（金额角色有序、人员角色、包含排除、时间锚点） |
+| `baseline/build_baseline.py` / `baseline.json` | 增加 `fieldRoleEvidence` / `eraAnchors`、德文千分位归一 |
+| `tests/test_real_three.py` | 真实语料回归（四类变异 + 合法改写） |
+| `REAL_THREE_ATTRIBUTION.md`、`selftest/attribute_real_three.py` | 归因表与生成脚本（保留） |
+| `tests/test_acceptance_tool.py`、`test_real_corpus.py`、`test_full_candidate.py` | 保留（12 反例、原单测） |
 | `selftest/probe_rerun.txt` / `self-test.log` / `unittest.log` | probe、自测、单测日志 |
 
 ## 验收工具用法
 
 ```sh
-python -B -X utf8 qa/acceptance_tool.py --profile <候选.json> --qid Q11942 \
+python -B -X utf8 qa/acceptance_tool.py --profile <候选.json> --qid Q152838 \
   --evidence-dir ../school-profile-134/backend/evidence/catalog-20260913T072051Z
 python -B -X utf8 qa/acceptance_tool.py --profiles-dir <目录> --out report.txt --evidence-dir <目录>
 python -B -X utf8 qa/acceptance_tool.py --self-test
@@ -55,13 +55,13 @@ python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
 python -B -X utf8 ../school-profile-134/independent/probe.py
 python -B -X utf8 qa/acceptance_tool.py --self-test
 python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
-python -B -X utf8 qa/selftest/attribute_real_three.py
+python -B -X utf8 qa/selftest/mutation_regression.py
 ```
 
 - probe：`control` 0 ERROR，12 反例全部按预期 ERROR，旧样本 12 校仍阻断。
 - 合成自测：错误夹具 `错误 23`、9 项回归全 OK、合规夹具 `错误 0`。
-- 单测：`Ran 73 tests ... OK`（原 69 + 金额篡改 1 + 半角撇号 1 + 哥廷根 1 + 牛津/新加坡/哈佛 1）。
-- 真实三校与 9 校（review5）：正常样本 0 ERROR；待核 34、缺口 4 保留。
+- 单测：`Ran 77 tests ... OK`（原 73 + 四类变异 4 项，均含合法改写对照）。
+- 9 校正常样本 0 ERROR；待核 34、缺口 4 保留。
 
 ## 缺口与待核
 
@@ -75,10 +75,10 @@ python -B -X utf8 qa/selftest/attribute_real_three.py
 python -B -X utf8 ../school-profile-134/independent/probe.py
 python -B -X utf8 qa/acceptance_tool.py --self-test
 python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
-python -B -X utf8 qa/selftest/attribute_real_three.py
+python -B -X utf8 qa/selftest/mutation_regression.py
 python -B -X utf8 qa/acceptance_tool.py --profile <产出.json> --qid <QID> --evidence-dir <evidence目录> --json --out <报告.json>
 ```
 
 ## 阻塞
 
-无阻塞本交付的内部依赖。待 Wikipedia 复验 review5 归因，并补其余 11 校 ja 原文证据后继续。
+无阻塞本交付的内部依赖。待 Wikipedia 复验四类语义变异修复，并补其余 11 校 ja 原文证据后继续。
