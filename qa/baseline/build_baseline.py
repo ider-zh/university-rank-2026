@@ -976,6 +976,7 @@ def parse_live_record(r: dict) -> dict:
         "cachePath": r.get("cache_path"),
         "source": r.get("source"),
         "leadExcerpt": lead,
+        "leadNumbers": numbers(lead_full),
         "keyParentheticals": key_parentheticals(lead_full),
         "parentheticalIssues": parenthetical_issues(lead_raw, lead_full),
         "infoboxFields": fields,
@@ -1056,7 +1057,8 @@ def _cn_to_int(text: str) -> int | None:
 def numbers(text: str) -> list[str]:
     """Normalized numeric tokens (Arabic + simple Chinese numerals), aligned with the tool."""
     out: list[str] = []
-    for tok in re.findall(r"\d[\d,]*(?:\.\d+)?", text or ""):
+    text = re.sub(r"(?<=\d)'(?=\d)", ",", text or "")  # 13'000 separators
+    for tok in re.findall(r"\d[\d,]*(?:\.\d+)?", text):
         norm = tok.replace(",", "").strip(".")
         if norm and norm not in out:
             out.append(norm)
@@ -1064,6 +1066,14 @@ def numbers(text: str) -> list[str]:
         val = _cn_to_int(tok)
         if val is not None and str(val) not in out:
             out.append(str(val))
+    word_nums = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
+                 "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
+                 "eins": "1", "zwei": "2", "drei": "3", "vier": "4", "fünf": "5",
+                 "sechs": "6", "sieben": "7", "acht": "8", "neun": "9", "zehn": "10"}
+    for tok in re.findall(r"[A-Za-z]+", text or ""):
+        val = word_nums.get(tok.lower())
+        if val and val not in out:
+            out.append(val)
     return out
 
 
@@ -1214,6 +1224,9 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None,
                     "cachePath": src["cachePath"], "rawKey": f["key"],
                     "rawValue": f["rawValue"], "numbers": f["fieldNumbers"],
                 })
+    state_lead_numbers: set[str] = set()
+    for src in state_sources:
+        state_lead_numbers.update(src.get("leadNumbers", []))
 
     # live wikitext sources (new 227 live cache), kept separate from the old snapshot
     live_sources = [parse_live_record(r) for r in (live_by_qid or {}).get(qid, [])]
@@ -1298,6 +1311,7 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None,
         "stateRevisionBinding": revision_binding,
         "stateSources": state_sources,
         "stateFieldEvidence": state_field_evidence,
+        "stateLeadNumbers": sorted(state_lead_numbers, key=lambda x: (len(x), x)),
         "liveSources": live_sources,
         "liveFieldComparison": comparisons,
         "currentRevisionFieldNumbers": sorted(current_field_numbers, key=lambda x: (len(x), x)),

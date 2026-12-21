@@ -204,10 +204,15 @@ def main() -> int:
     rows.append("")
     rows.append("- 哥大 Q49088 减 3：当前修订 rev=1392619960 的 state 缓存证明 9,164/26,009 有据，"
                 "此前旧修订口径造成的 3 条误报已消除。")
-    rows.append("- Q11942 19→21：日文原 `['13000','23000']` 合并为仅 `13000`（德文限定词「约 23,000 学生 / "
-                "超过 13,000 雇员」按主体语义核对），中英文各新增 `13000` 一条，净 +2。")
-    rows.append("- Q152838 净数不变：三语 faculty 的 `no_unsupported_addition` 改为 `year_mismatch`"
-                "（Mitarbeiterzahl 13.058 为 2023-12-01 含医学不含助理的雇员数），条数不变。")
+    rows.append("- Q11942 19→2：按生成修订逐项纠正——13,000 雇员（德文「über 13'000 Personen」）、"
+                "两处校址、四家研究机构、日文复合亿万金额（20億5,100万 = 2.051e9）均有据，"
+                "误报消除；仅剩 2 条关键括注（建校年/英文名）待 Wikipedia 判定。")
+    rows.append("- Q13371 4→2：`2,000万册` = `20 million volumes` 为同值跨语表达，误报消除；"
+                "剩 2 条 `新学院/New College` 锚点缺失。")
+    rows.append("- Q152838 5→5：三语 faculty 的 `no_unsupported_addition` 改为 `year_mismatch`"
+                "（Mitarbeiterzahl 13.058 为 2023-12-01 含医学不含助理的雇员数，与英文 2021 教师数分属不同字段/年份），条数不变。")
+    rows.append("- Q16952 3→3：原文「1949 年后」被精确化为「1949 年」属实质偏差，"
+                "保留 ERROR（不修掉实错）。")
     rows.append("")
 
     lines = [

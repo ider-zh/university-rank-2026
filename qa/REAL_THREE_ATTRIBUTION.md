@@ -148,51 +148,30 @@
 
 | QID | 检查 | locale | 摘要 | 归因 | 依据 |
 | --- | --- | --- | --- | --- | --- |
-| Q11942 | `FACT.no_unsupported_addition` | zh | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['13000'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['13000'] |
 | Q11942 | `FACT.key_parenthesis` | zh | 关键括号/括注信息丢失：缺少锚点内容 ['1855'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['1855'] |
-| Q11942 | `FACT.no_unsupported_addition` | en | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['13000'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['13000'] |
 | Q11942 | `FACT.key_parenthesis` | en | 关键括号/括注信息丢失：缺少锚点内容 ['1854', 'Federal polytechnic'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['1854'] |
-| Q11942 | `FACT.subject` | ja | 错误主体：未出现本校名，却出现禁用的他校/关联机构名 ['EPFL'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 [] |
-| Q11942 | `FACT.no_unsupported_addition` | ja | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['13000'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['13000'] |
-| Q11942 | `FACT.no_unsupported_addition` | zh | 无据新增：affiliation 含同字段证据未出现的数值 ['4'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['4'] |
-| Q11942 | `FACT.no_unsupported_addition` | zh | 无据新增：budget 含同字段证据未出现的金额量级 ['2.051e+09', '6.66e+08'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['08', '09', '2.051', '6.66'] |
-| Q11942 | `FACT.no_unsupported_addition` | zh | 无据新增：endowment 含同字段证据未出现的金额量级 ['1.394e+09'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['09', '1.394'] |
-| Q11942 | `FACT.no_unsupported_addition` | en | 无据新增：campus 含同字段证据未出现的数值 ['2'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['2'] |
-| Q11942 | `FACT.no_unsupported_addition` | en | 无据新增：affiliation 含同字段证据未出现的数值 ['4'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['4'] |
-| Q11942 | `FACT.no_unsupported_addition` | en | 无据新增：budget 含同字段证据未出现的金额量级 ['2.051e+09', '6.66e+08'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['08', '09', '2.051', '6.66'] |
-| Q11942 | `FACT.no_unsupported_addition` | en | 无据新增：endowment 含同字段证据未出现的金额量级 ['1.394e+09'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['09', '1.394'] |
-| Q11942 | `FACT.no_unsupported_addition` | ja | 无据新增：campus 含同字段证据未出现的数值 ['2'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['2'] |
-| Q11942 | `FACT.no_unsupported_addition` | ja | 无据新增：affiliation 含同字段证据未出现的数值 ['4'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['4'] |
-| Q11942 | `FACT.no_unsupported_addition` | ja | 无据新增：budget 含同字段证据未出现的金额量级 ['1000000', '2e+09', '6000000', '6e+08'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['08', '09', '1000000', '2'] |
-| Q11942 | `FACT.no_unsupported_addition` | ja | 无据新增：endowment 含同字段证据未出现的金额量级 ['1.3e+09', '4000000'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['09', '1.3', '4000000'] |
-| Q11942 | `FACT.cross_language_drift` | - | 跨语事实漂移（endowment）：zh=('1.394e+09',); en=('1.394e+09',); ja=('1.3e+09', '4000000' | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 [] |
-| Q11942 | `FACT.cross_language_drift` | - | 跨语事实漂移（budget）：zh=('2.051e+09', '6.66e+08'); en=('2.051e+09', '6.66e+08'); ja=(' | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 [] |
-| Q11942 | `FACT.unit_drift` | - | 跨语单位/量级不一致（budget）：zh=['SCALE_100M']; en=['SCALE_B', 'SCALE_M']; ja=['SCALE_10K' | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['10', '100'] |
-| Q11942 | `FACT.unit_drift` | - | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']; ja=['SCALE_10K'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['10', '100'] |
-| Q13371 | `FACT.no_unsupported_addition` | zh | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['2000'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['2000'] |
 | Q13371 | `FACT.key_parenthesis` | zh | 关键括号/括注信息丢失：缺少锚点内容 ['新学院'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 [] |
 | Q13371 | `FACT.key_parenthesis` | en | 关键括号/括注信息丢失：缺少锚点内容 ['New College'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 [] |
-| Q13371 | `FACT.no_unsupported_addition` | ja | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['2000'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['2000'] |
 | Q152838 | `FACT.no_unsupported_addition` | zh | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['10010000'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['10010000'] |
 | Q152838 | `FACT.subject` | ja | 错误主体/身份缺失：产出未出现基准可核实的本校名 | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 [] |
 | Q152838 | `FACT.year_mismatch` | zh | 错年/学期错配：faculty 产出年份 ['2023']，当前修订字段证据 ['2021'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['2021', '2023'] |
 | Q152838 | `FACT.year_mismatch` | en | 错年/学期错配：faculty 产出年份 ['2023']，当前修订字段证据 ['2021'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['2021', '2023'] |
 | Q152838 | `FACT.year_mismatch` | ja | 错年/学期错配：faculty 产出年份 ['2023']，当前修订字段证据 ['2021'] | 误报（证据命中） | evidence 引文/state 缓存命中 ['2021', '2023'] |
-| Q16952 | `FACT.no_unsupported_addition` | zh | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['1949', '2026'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['1949', '2026'] |
-| Q16952 | `FACT.no_unsupported_addition` | en | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['1949', '2026'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['1949', '2026'] |
-| Q16952 | `FACT.no_unsupported_addition` | ja | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['1949', '2026'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['1949', '2026'] |
+| Q16952 | `FACT.no_unsupported_addition` | zh | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['1949'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['1949'] |
+| Q16952 | `FACT.no_unsupported_addition` | en | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['1949'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['1949'] |
+| Q16952 | `FACT.no_unsupported_addition` | ja | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['1949'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['1949'] |
 | Q34433 | `FACT.key_parenthesis` | zh | 关键括号/括注信息丢失：缺少锚点内容 ['书院联邦'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 [] |
 | Q738236 | `FACT.key_parenthesis` | zh | 关键括号/括注信息丢失：缺少锚点内容 ['医学学校'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 [] |
 | Q738236 | `FACT.no_unsupported_addition` | zh | 无据新增：founded 含同字段证据未出现的数值 ['7'] | 实错（证据未命中，保留 ERROR） | 未在 evidence/state 字段证据中命中 ['7'] |
 
-9 校合计 ERROR 36（Wikipedia handoff 记 37，差异为工具本轮修正后的重新计数）。
+9 校合计 ERROR 15（Wikipedia handoff 记 37，差异为工具本轮修正后的重新计数）。
 
 ## 37 → 36 差额核对（62ec0f1 → 当前）
 
 | QID | 62ec0f1 | 当前 | 变化 |
 | --- | --- | --- | --- |
-| Q11942 | 19 | 21 | +2 |
-| Q13371 | 4 | 4 | +0 |
+| Q11942 | 19 | 2 | -17 |
+| Q13371 | 4 | 2 | -2 |
 | Q152838 | 5 | 5 | +0 |
 | Q16952 | 3 | 3 | +0 |
 | Q16955 | 0 | 0 | +0 |
@@ -200,9 +179,11 @@
 | Q34433 | 1 | 1 | +0 |
 | Q49088 | 3 | 0 | -3 |
 | Q738236 | 2 | 2 | +0 |
-| **合计** | **37** | **36** | **-1** |
+| **合计** | **37** | **15** | **-22** |
 
 - 哥大 Q49088 减 3：当前修订 rev=1392619960 的 state 缓存证明 9,164/26,009 有据，此前旧修订口径造成的 3 条误报已消除。
-- Q11942 19→21：日文原 `['13000','23000']` 合并为仅 `13000`（德文限定词「约 23,000 学生 / 超过 13,000 雇员」按主体语义核对），中英文各新增 `13000` 一条，净 +2。
-- Q152838 净数不变：三语 faculty 的 `no_unsupported_addition` 改为 `year_mismatch`（Mitarbeiterzahl 13.058 为 2023-12-01 含医学不含助理的雇员数），条数不变。
+- Q11942 19→2：按生成修订逐项纠正——13,000 雇员（德文「über 13'000 Personen」）、两处校址、四家研究机构、日文复合亿万金额（20億5,100万 = 2.051e9）均有据，误报消除；仅剩 2 条关键括注（建校年/英文名）待 Wikipedia 判定。
+- Q13371 4→2：`2,000万册` = `20 million volumes` 为同值跨语表达，误报消除；剩 2 条 `新学院/New College` 锚点缺失。
+- Q152838 5→5：三语 faculty 的 `no_unsupported_addition` 改为 `year_mismatch`（Mitarbeiterzahl 13.058 为 2023-12-01 含医学不含助理的雇员数，与英文 2021 教师数分属不同字段/年份），条数不变。
+- Q16952 3→3：原文「1949 年后」被精确化为「1949 年」属实质偏差，保留 ERROR（不修掉实错）。
 

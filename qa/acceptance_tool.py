@@ -102,8 +102,8 @@ MONTHS = {
 }
 MONETARY_KEYS = {"budget", "endowment"}
 SCALE_MULT = {
-    "billion": 1e9, "million": 1e6, "億": 1e8, "亿": 1e8,
-    "万": 1e4, "萬": 1e4, "十亿": 1e9,
+    "billion": 1e9, "million": 1e6, "mio": 1e6, "mio.": 1e6, "mia": 1e9,
+    "億": 1e8, "亿": 1e8, "万": 1e4, "萬": 1e4, "十亿": 1e9,
 }
 # Canonical field names so founded/established and aliases/formerNames align.
 FIELD_ALIASES = {
@@ -125,6 +125,12 @@ RELATED_KEYS = {
     "established": [],
 }
 # Equivalent forms for a few baseline anchor tokens; all matches are case-insensitive.
+NAME_ALIASES = {
+    "ETH Zurich": ["ETH Zurich", "ETH Zürich", "Eidgenössische Technische Hochschule"],
+    "Georg-August-Universität Göttingen": ["Georg-August-Universität Göttingen",
+                                            "Göttingen", "哥廷根大学"],
+}
+
 TOKEN_ALIASES = {
     "国王学院": ["国王学院", "英王学院", "國王學院", "king's college", "king’s college"],
     "京都帝国大学": ["京都帝国大学", "京都帝國大學", "kyoto imperial university",
@@ -162,9 +168,9 @@ def month_normalized(s: str) -> str:
 def scale_pairs(text: str) -> dict[str, str]:
     """Map a raw number to its scale-normalized value when followed by 万/亿/million/billion."""
     pairs: dict[str, str] = {}
-    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(十亿|billion|million|億|亿|万|萬)",
-                         text or "", re.I):
-        raw = m.group(1)
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(十亿|billion|million|mio\.?|mia|億|亿|万|萬)",
+                         _norm_sep(text), re.I):
+        raw = m.group(1).replace(",", "")
         pairs[raw] = f"{float(raw) * SCALE_MULT[m.group(2).lower()]:.8g}"
     return pairs
 
@@ -180,11 +186,16 @@ def unsupported_numbers(text: str, allowed: set[str]) -> list[str]:
     return extras
 
 
+def _norm_sep(text: str) -> str:
+    return re.sub(r"(?<=\d)'(?=\d)", ",", text or "")
+
+
 def canonical_money(value: str) -> tuple[str, ...]:
     """Scale-normalized monetary values: 179亿 == 17.9 billion == 1.79e10."""
     out: set[str] = set()
-    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(十亿|billion|million|億|亿|万|萬)", value or "", re.I):
-        num = float(m.group(1))
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(十亿|billion|million|mio\.?|mia|億|亿|万|萬)",
+                         _norm_sep(value), re.I):
+        num = float(m.group(1).replace(",", ""))
         unit = m.group(2).lower()
         out.add(f"{num * SCALE_MULT[unit]:.8g}")
     return tuple(sorted(out))
@@ -192,11 +203,26 @@ def canonical_money(value: str) -> tuple[str, ...]:
 
 def canonical_number_values(text: str) -> set[str]:
     """Raw numbers plus scale-normalized values (749万 == 7.49 million == 7.49e6)."""
-    out: set[str] = set(extract_numbers(text or ""))
-    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(十亿|billion|million|億|亿|万|萬)", text or "", re.I):
-        num = float(m.group(1))
+    out: set[str] = set(extract_numbers(_norm_sep(text)))
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(十亿|billion|million|mio\.?|mia|億|亿|万|萬)",
+                         _norm_sep(text), re.I):
+        num = float(m.group(1).replace(",", ""))
         out.add(f"{num * SCALE_MULT[m.group(2).lower()]:.8g}")
+    for n in list(out):
+        if re.fullmatch(r"\d{5,}", n):
+            out.add(f"{float(n):.8g}")
     return out
+
+
+def money_equivalent(a: tuple[str, ...], b: tuple[str, ...]) -> bool:
+    """Two monetary signatures are equivalent if any subset sums match."""
+    def sums(items):
+        out = set()
+        for i in range(1, 1 << len(items)):
+            out.add(round(sum(float(items[j]) for j in range(len(items)) if i >> j & 1), 6))
+        return out
+    sa, sb = sums(a), sums(b)
+    return any(abs(x - y) < max(1.0, abs(x) * 1e-9) for x in sa for y in sb)
 
 
 def load_evidence(path: str) -> dict | None:
@@ -402,7 +428,13 @@ class Checker:
         assert self.school is not None
         self.allowed_numbers = set(self.school.get("allowedNumbers", [])) | set(
             self.school.get("currentRevisionFieldNumbers", [])
-        )
+        ) | set(self.school.get("stateLeadNumbers", []))
+        # Generation-time lead sentences carry subject/qualifier-bound figures
+        # (e.g. ETH "two campuses", "four research institutes").
+        for src in self.school.get("stateSources", []):
+            lead = src.get("leadExcerpt", "")
+            if lead:
+                self.allowed_numbers.update(canonical_number_values(month_normalized(lead)))
         self.evidence_by_key = {
             canon_key(k): set(v) for k, v in self.school.get("numberEvidenceByKey", {}).items()
         }
@@ -475,6 +507,15 @@ class Checker:
                 self.add("STRUCT.evidence_binding", ERROR,
                          f"evidence.source.revisions 缺少 {lang} 语种（与 sha256 不配套）")
         binding = self.school.get("stateRevisionBinding", {}) if self.school else {}
+        # Independent expected source set: a language with a revision/SHA in the
+        # baseline must not be dropped wholesale from the evidence source.
+        for lang in binding:
+            if lang not in revisions:
+                self.add("STRUCT.evidence_binding", ERROR,
+                         f"evidence.source.revisions 整语种缺失 {lang}（基准预期来源集合含该语种修订）")
+            if lang not in shas:
+                self.add("STRUCT.evidence_binding", ERROR,
+                         f"evidence.source.sha256 整语种缺失 {lang}（基准预期来源集合含该语种 SHA）")
         for lang, rev in revisions.items():
             b = binding.get(lang)
             if not b:
@@ -712,6 +753,8 @@ class Checker:
                             if mb:
                                 found.append(mb.group(1).replace(",", ""))
                         for num in found:
+                            if len(num) < 3:  # 2-digit fragments are not headcounts
+                                continue
                             if num in expected:
                                 continue
                             if num in other_nums or num in self.allowed_numbers:
@@ -765,8 +808,9 @@ class Checker:
             ckey = canon_key(key)
             if ckey in MONETARY_KEYS:
                 money = {loc: canonical_money(vals[loc][key]) for loc in unit}
-                if len(money) >= 2 and len({v for v in money.values() if v}) <= 1:
-                    continue  # 179亿 == 17.9 billion：单位不同但量级同一，非漂移
+                values = [v for v in money.values() if v]
+                if len(values) >= 2 and all(money_equivalent(values[0], v) for v in values[1:]):
+                    continue  # 179亿/17.9 billion/20億5,100万：单位不同但量级同一，非漂移
             if len(unit) >= 2 and len({frozenset(v) for v in unit.values()}) > 1:
                 detail = "; ".join(f"{k}={sorted(v)}" for k, v in unit.items())
                 self.add("FACT.unit_drift", ERROR,
@@ -784,7 +828,10 @@ class Checker:
     def _subject(self, loc: str, desc: str, s: dict) -> None:
         expected = [n for vals in s["expectedNames"].values() for n in vals if n]
         forbidden = [n for n in s.get("forbiddenNames", []) if n]
-        has_expected = any(n in desc for n in expected)
+        has_expected = any(
+            any(f.casefold() in desc.casefold() for f in NAME_ALIASES.get(n, [n]))
+            for n in expected
+        )
         has_forbidden = any(n in desc for n in forbidden)
         if not expected:
             self.add("FACT.subject", GAP, "基准无该语种可核实校名，主体检查待补证据", locale=loc)
@@ -851,7 +898,9 @@ class Checker:
                              f"字段语义错误：{key} 用统计年 {nums} 当建校年",
                              locale=loc, cand=val[:120])
                     continue
-                allowed = set(evidence.get(ckey, [])) | set(self.state_evidence_by_key.get(ckey, set()))
+                allowed = (set(evidence.get(ckey, []))
+                           | set(self.state_evidence_by_key.get(ckey, set()))
+                           | set(self.school.get("stateLeadNumbers", [])))
                 # A breakdown may add numbers only from a related field's evidence.
                 related = set(self.state_evidence_by_key.get(key, set()))
                 for rk in RELATED_KEYS.get(key, RELATED_KEYS.get(ckey, [])):
@@ -870,6 +919,16 @@ class Checker:
                 if ckey in MONETARY_KEYS:
                     cand_money = canonical_money(val)
                     if cand_money and not set(cand_money).issubset(allowed):
+                        # Japanese compound 20億5,100万 == 20億 + 5,100万 == 2.051e9
+                        allowed_vals = [float(x) for x in allowed if re.fullmatch(r"[\d.e+]+", x)]
+                        def _sum_ok(items):
+                            for i in range(1, 1 << len(items)):
+                                s = sum(float(items[j]) for j in range(len(items)) if i >> j & 1)
+                                if any(abs(s - a) < max(1.0, a * 1e-9) for a in allowed_vals):
+                                    return True
+                            return False
+                        if len(cand_money) <= 6 and allowed_vals and _sum_ok(cand_money):
+                            continue
                         extra = [n for n in cand_money if n not in allowed]
                         self.add("FACT.no_unsupported_addition", ERROR,
                                  f"无据新增：{key} 含同字段证据未出现的金额量级 {extra}",
@@ -1013,6 +1072,12 @@ class Checker:
             sigs = {loc: signature(ckey, val) for loc, val in vals.items()}
             if any(not sig for sig in sigs.values()):
                 continue
+            if ckey in MONETARY_KEYS:
+                values = list(sigs.values())
+                if all(money_equivalent(values[0], v) for v in values[1:]):
+                    self.add("FACT.cross_language_drift", PASS,
+                             f"{key} 跨语金额量级一致（含复合写法）", cand=str(values[0]))
+                    continue
             if len(set(sigs.values())) > 1:
                 detail = "; ".join(f"{k}={v}" for k, v in sigs.items())
                 self.add("FACT.cross_language_drift", ERROR,

@@ -55,15 +55,19 @@ test_missing_source_sha256_is_error (test_real_three.RealThreeTests.test_missing
 test_month_and_word_number_normalization (test_real_three.RealThreeTests.test_month_and_word_number_normalization) ... ok
 test_no_weakening_cross_language_drift (test_real_three.RealThreeTests.test_no_weakening_cross_language_drift) ... ok
 test_no_weakening_unsupported_number (test_real_three.RealThreeTests.test_no_weakening_unsupported_number) ... ok
+test_pku_1949_deviation_stays_error (test_real_three.RealThreeTests.test_pku_1949_deviation_stays_error) ... ok
 test_revision_mismatch_is_error (test_real_three.RealThreeTests.test_revision_mismatch_is_error) ... ok
 test_scale_equivalence (test_real_three.RealThreeTests.test_scale_equivalence) ... ok
+test_single_language_source_is_not_hurt (test_real_three.RealThreeTests.test_single_language_source_is_not_hurt) ... ok
+test_supported_cross_language_forms_are_not_errors (test_real_three.RealThreeTests.test_supported_cross_language_forms_are_not_errors) ... ok
 test_swapped_undergrad_postgrad_is_error (test_real_three.RealThreeTests.test_swapped_undergrad_postgrad_is_error) ... ok
 test_three_school_review_and_gap_counts (test_real_three.RealThreeTests.test_three_school_review_and_gap_counts) ... ok
 test_tsinghua_false_positives_cleared (test_real_three.RealThreeTests.test_tsinghua_false_positives_cleared) ... ok
 test_unsupported_full_text_number_is_error (test_real_three.RealThreeTests.test_unsupported_full_text_number_is_error) ... ok
+test_whole_language_source_deletion_is_error (test_real_three.RealThreeTests.test_whole_language_source_deletion_is_error) ... ok
 test_wrong_semester_year_is_error (test_real_three.RealThreeTests.test_wrong_semester_year_is_error) ... ok
 
 ----------------------------------------------------------------------
-Ran 64 tests in 1.346s
+Ran 68 tests in 1.772s
 
 OK

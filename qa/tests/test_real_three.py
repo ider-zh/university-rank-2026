@@ -21,7 +21,7 @@ import acceptance_tool as at  # noqa: E402
 
 BACKEND = os.path.join(os.path.dirname(ROOT), "school-profile-134", "backend")
 RELEASE = "catalog-20260913T072051Z"
-QIDS = ["Q16955", "Q49088", "Q336264"]
+QIDS = ["Q16955", "Q49088", "Q336264", "Q11942", "Q13371", "Q16952"]
 
 
 def load(path: str) -> dict:
@@ -124,6 +124,41 @@ class RealThreeTests(unittest.TestCase):
         ev["source"].pop("revisions", None)
         self.assertTrue(any(f.check == "STRUCT.evidence_binding"
                             and "revisions" in f.message for f in self.errors("Q49088", evidence=ev)))
+
+    def test_whole_language_source_deletion_is_error(self):
+        qid = "Q16955"  # baseline binding has en + zh
+        for lang in ("en", "zh"):
+            ev = copy.deepcopy(self.data[qid]["evidence"])
+            ev["source"]["revisions"].pop(lang, None)
+            ev["source"]["sha256"].pop(lang, None)
+            errs = self.errors(qid, evidence=ev)
+            self.assertTrue(any(f.check == "STRUCT.evidence_binding"
+                                and "整语种缺失" in f.message for f in errs), lang)
+
+    def test_single_language_source_is_not_hurt(self):
+        qid = "Q49088"  # baseline binding has only en; deleting zh is not expected
+        ev = copy.deepcopy(self.data[qid]["evidence"])
+        ev["source"]["revisions"].pop("zh", None)
+        ev["source"]["sha256"].pop("zh", None)
+        self.assertEqual(self.errors(qid, evidence=ev), [])
+
+    def test_supported_cross_language_forms_are_not_errors(self):
+        # ETH: 13,000 employees, two campuses, four institutes, CHF compound amounts.
+        # Harvard: 2,000万册 == 20 million volumes.
+        for qid, needles in (
+                ("Q11942", ("13000", "2.051e+09", "1.394e+09")),
+                ("Q13371", ("2000",))):
+            d = self.data[qid]
+            msgs = " ".join(f.message for f in at.Checker(
+                d["profile"], self.baseline, qid, evidence=d["evidence"]).run()
+                if f.status == at.ERROR)
+            for n in needles:
+                self.assertNotIn(n, msgs, (qid, n))
+
+    def test_pku_1949_deviation_stays_error(self):
+        qid = "Q16952"
+        msgs = " ".join(f.message for f in self.errors(qid))
+        self.assertIn("1949", msgs)  # 「1949年后」→「1949年」 is a substantive deviation
 
     def test_missing_source_language_binding_is_error(self):
         ev = copy.deepcopy(self.data["Q49088"]["evidence"])
