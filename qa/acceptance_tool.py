@@ -265,12 +265,13 @@ def strip_md(s: str) -> str:
 
 def extract_numbers(s: str) -> list[str]:
     """Normalized numeric tokens (Arabic + simple Chinese numerals)."""
+    text = re.sub(r"(?<=\d)'(?=\d)", ",", s or "")  # Swiss/German 23'000 separators
     out: list[str] = []
-    for tok in re.findall(r"\d[\d,]*(?:\.\d+)?", s or ""):
+    for tok in re.findall(r"\d[\d,]*(?:\.\d+)?", text):
         norm = tok.replace(",", "").strip(".")
         if norm and norm not in out:
             out.append(norm)
-    for m in re.finditer(r"[零一二三四五六七八九十百千万]{1,6}", s or ""):
+    for m in re.finditer(r"[零一二三四五六七八九十百千万]{1,6}", text):
         tok = m.group(0)
         # 万/亿 immediately after digits are scale suffixes, not standalone numerals
         prev = s[m.start() - 1] if m.start() > 0 else ""
@@ -365,6 +366,7 @@ class Checker:
         self.school: dict | None = None
         self.allowed_numbers: set[str] = set()
         self.evidence_by_key: dict[str, set[str]] = {}
+        self.state_evidence_by_key: dict[str, set[str]] = {}
 
     def add(self, check: str, status: str, message: str, *, locale: str | None = None,
             cand: str | None = None, base: str | None = None, ref: dict | None = None) -> None:
@@ -398,14 +400,17 @@ class Checker:
         self.evidence_by_key = {
             canon_key(k): set(v) for k, v in self.school.get("numberEvidenceByKey", {}).items()
         }
-        for related, keys in RELATED_KEYS.items():
-            target = canon_key(related)
-            for k in keys:
-                self.evidence_by_key.setdefault(target, set()).update(
-                    self.evidence_by_key.get(canon_key(k), set())
-                )
+        # Generation-time state-cache field evidence, scoped to exact field keys.
+        self.state_evidence_by_key = {}
+        for key, entries in self.school.get("stateFieldEvidence", {}).items():
+            for e in entries:
+                vals = canonical_number_values(month_normalized(" ".join(str(n) for n in e.get("numbers", []))))
+                self.state_evidence_by_key.setdefault(canon_key(key), set()).update(vals)
+                # localized infobox field evidence (not arbitrary full text)
+                self.allowed_numbers.update(vals)
         if not self.evidence:
             return
+        self._check_evidence_binding()
         quotes: list[str] = []
         for obj in self.evidence.get("field_evidence", {}).values():
             if isinstance(obj, dict) and obj.get("quote"):
@@ -431,6 +436,42 @@ class Checker:
             )
         # claims/variants feed description-level allowance only; field evidence
         # stays scoped to its own field to avoid cross-semantic corroboration.
+
+    def _check_evidence_binding(self) -> None:
+        """evidence.source must bind to the same QID/revision/sha as the cached wikitext."""
+        src = self.evidence.get("source", {})
+        if not isinstance(src, dict):
+            self.add("STRUCT.evidence_binding", ERROR, "evidence.source 缺失或非法")
+            return
+        qid = self.profile.get("qid")
+        if src.get("qid") and src["qid"] != qid:
+            self.add("STRUCT.evidence_binding", ERROR,
+                     f"evidence.source.qid={src['qid']} 与产出 qid={qid} 不一致")
+        binding = self.school.get("stateRevisionBinding", {}) if self.school else {}
+        for lang, rev in (src.get("revisions") or {}).items():
+            b = binding.get(lang)
+            if not b:
+                self.add("STRUCT.evidence_binding", ERROR,
+                         f"evidence 修订 {lang}={rev} 在基准 state 缓存中无对应绑定")
+                continue
+            if b["revisionId"] != rev:
+                self.add("STRUCT.evidence_binding", ERROR,
+                         f"evidence 修订错配：{lang}={rev}，基准 state 缓存={b['revisionId']}；"
+                         f"不得用旧修订字段（如 9,761/26,888）否定当前修订（9,164/26,009）",
+                         base=f"cachePath={b['cachePath']}")
+            sha = (src.get("sha256") or {}).get(lang)
+            if sha and sha != b["bodySha256"]:
+                self.add("STRUCT.evidence_binding", ERROR,
+                         f"evidence 正文 SHA 错配：{lang}={sha}，缓存={b['bodySha256']}")
+        for field, obj in (self.evidence.get("field_evidence") or {}).items():
+            if not isinstance(obj, dict):
+                continue
+            fq = obj.get("revision_id")
+            lang = obj.get("lang")
+            expected = (src.get("revisions") or {}).get(lang)
+            if fq and expected and fq != expected:
+                self.add("STRUCT.evidence_binding", ERROR,
+                         f"field_evidence[{field}] revision_id={fq} 与 source.revisions[{lang}]={expected} 不一致")
 
     def _resolve_qid(self) -> str | None:
         qid = self.profile.get("qid")
@@ -731,7 +772,22 @@ class Checker:
                              f"字段语义错误：{key} 用统计年 {nums} 当建校年",
                              locale=loc, cand=val[:120])
                     continue
-                allowed = set(evidence.get(ckey, []))
+                allowed = set(evidence.get(ckey, [])) | set(self.state_evidence_by_key.get(ckey, set()))
+                # A breakdown may add numbers only from a related field's evidence.
+                related = set(self.state_evidence_by_key.get(key, set()))
+                for rk in RELATED_KEYS.get(key, RELATED_KEYS.get(ckey, [])):
+                    related.update(self.state_evidence_by_key.get(rk, set()))
+                    related.update(evidence.get(rk, set()))
+                # Year/semester must match the generation-time field evidence.
+                state_years = {y for y in self.state_evidence_by_key.get(ckey, set())
+                               if re.fullmatch(r"\d{4}", y) and 1900 <= int(y) <= 2100}
+                cand_years = {y for y in extract_years(val) if 1900 <= int(y) <= 2100}
+                if state_years and cand_years and not (cand_years & state_years):
+                    self.add("FACT.year_mismatch", ERROR,
+                             f"错年/学期错配：{key} 产出年份 {sorted(cand_years)}，"
+                             f"当前修订字段证据 {sorted(state_years)}",
+                             locale=loc, cand=val[:120])
+                    continue
                 if ckey in MONETARY_KEYS:
                     cand_money = canonical_money(val)
                     if cand_money and not set(cand_money).issubset(allowed):
@@ -742,6 +798,8 @@ class Checker:
                                  base=f"字段证据见 baseline.json numberEvidenceByKey[{ckey}]")
                     continue
                 extra = unsupported_numbers(val, allowed)
+                if extra and all(n in related for n in extra):
+                    extra = []
                 if extra:
                     self.add("FACT.no_unsupported_addition", ERROR,
                              f"无据新增：{key} 含同字段证据未出现的数值 {extra}",

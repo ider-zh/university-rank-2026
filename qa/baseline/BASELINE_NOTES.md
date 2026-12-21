@@ -13,6 +13,7 @@
 - `wikipediaSnapshot`：`qa/baseline/inputs/wikipedia-snapshot-20261026.json` — Wikidata sitelink 映射与修订号（内部证据，不发布）（sha256=14dea42676fefc7147c8f8f6b8e84c09f0f577969114165d21fcf231aa8814ea，snapshot=20261026）
 - `infoboxDoc`：`docs/rankings-and-infobox.md` — 清华 29→1911 等旧版修复记录
 - `liveWikitext`：`qa/baseline/inputs/live_wikitext.jsonl` — 227 live 已验证 wikitext 20 份（只读 SSH GET，逐份 sha256 校验与修订号）（sha256=ad2265454d46cbe5268ae70f39855eaf8dc3fabfc4f69358c197bd6e5f6a93b4，snapshot=None）
+- `stateWikitext`：`qa/baseline/inputs/state_wikitext.jsonl` — 227 school-profile state 已验证 wikitext 20 份（生成所用修订，权威当前字段证据）（sha256=14e1070ffb4767d98f266041f9b581a782b15b2eebff9185e0bd014bc6ad477d，snapshot=None）
 
 ## 逐校基准
 
@@ -21,6 +22,7 @@
 - 状态：`ok-with-gaps`；注：首批三校之一。en 建校字段与 endowment 年份为已知旧版残缺/漂移点。
 - sitelink：en=`Harvard University`，zh=`哈佛大学`，ja=`ハーバード大学`（`ok`）；Wikidata 修订号=2560802993（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1389574589(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1389574589
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q13371.json`
 - Infobox 原始字段：zh 19 项 / en 19 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q13371.json`
 - 锚点词（跨语须保留）：zh=['1636', '哈佛', '剑桥', '新学院']；en=['1636', 'Harvard', 'Cambridge', 'New College']；ja=缺口
@@ -102,6 +104,7 @@
 - 状态：`ok-with-gaps`；注：首批三校之一。旧版 zh president 仅剩“（临时）”，为必标缺口。
 - sitelink：en=`Columbia_University`，zh=`哥伦比亚大学`，ja=`None`（`待核/缺口`）；Wikidata 修订号=缺口（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1392194294(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1392619960
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q49088.json`
 - Infobox 原始字段：zh 19 项 / en 19 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q49088.json`
 - 锚点词（跨语须保留）：zh=['1754', '哥伦比亚', '国王学院', '晨边高地']；en=['1754', 'Columbia', "King's College", 'Morningside Heights']；ja=缺口
@@ -176,6 +179,7 @@
 - 状态：`ok-with-gaps`；注：en students 旧值为单位缩写 FTE；zh 导语首括号残缺。
 - sitelink：en=`University_of_Oxford`，zh=`牛津大学`，ja=`None`（`待核/缺口`）；Wikidata 修订号=缺口（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1389898892(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1389898892
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q34433.json`
 - Infobox 原始字段：zh 12 项 / en 12 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q34433.json`
 - 锚点词（跨语须保留）：zh=['1096', '牛津', '书院联邦']；en=['1096', 'Oxford', 'collegiate']；ja=缺口
@@ -250,6 +254,7 @@ G5超级精英大学
 - 状态：`ok-with-gaps`；注：首批三校之一。中英 faculty 漂移、zh 坐标方向错误、历法括注为关键点。
 - sitelink：en=`Peking University`，zh=`北京大学`，ja=`北京大学`（`ok`）；Wikidata 修订号=2547941186（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1388081922(sha_ok=True), zh=rev95732263(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1388081922, zh=rev96154123
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q16952.json`
 - Infobox 原始字段：zh 12 项 / en 12 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q16952.json`
 - 锚点词（跨语须保留）：zh=['1898', '北京大学', '京师大学堂', '海淀']；en=['1898', 'Peking University', 'Haidian', 'Beijing']；ja=['1898', '北京大学']
@@ -329,6 +334,7 @@ G5超级精英大学
 - 状态：`ok-with-gaps`；注：首批三校之一。en established 旧值 29→1911 为明示修复记录，必须保留在基准。
 - sitelink：en=`Tsinghua University`，zh=`清华大学`，ja=`清華大学`（`ok`）；Wikidata 修订号=2553609295（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1391918420(sha_ok=True), zh=rev95732274(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1392580524, zh=rev95732274
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q16955.json`
 - Infobox 原始字段：zh 19 项 / en 19 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q16955.json`
 - 锚点词（跨语须保留）：zh=['1911', '清华', '自强不息', '海淀']；en=['1911', 'Tsinghua', 'Haidian', 'Beijing']；ja=['1911', '清華大学']
@@ -417,6 +423,7 @@ March 30, 1911`
 - 状态：`ok-with-gaps`；注：非英语主语言补测样本；1854/1855 年份冲突是显式待核点。
 - sitelink：en=`ETH_Zurich`，zh=`苏黎世联邦理工学院`，ja=`None`（`待核/缺口`）；Wikidata 修订号=缺口（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1392201159(sha_ok=True), de=rev272252891(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1392201159, de=rev272252891
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q11942.json`
 - Infobox 原始字段：zh 16 项 / en 16 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q11942.json`
 - 锚点词（跨语须保留）：zh=['1855', '苏黎世', '联邦理工']；en=['1854', 'Zurich', 'Federal polytechnic']；ja=缺口
@@ -494,6 +501,7 @@ March 30, 1911`
 - 状态：`ok-with-gaps`；注：1905 前身与 1980 合并须分述；en established 字段被截断。
 - sitelink：en=`National_University_of_Singapore`，zh=`新加坡国立大学`，ja=`None`（`待核/缺口`）；Wikidata 修订号=缺口（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1388888868(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1388888868
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q738236.json`
 - Infobox 原始字段：zh 14 项 / en 14 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q738236.json`
 - 锚点词（跨语须保留）：zh=['1905', '新加坡国立大学', '医学学校']；en=['1905', 'Singapore', 'King Edward VII College of Medicine']；ja=缺口
@@ -562,6 +570,7 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
 - 状态：`ok-with-gaps`；注：日文校名在 zh/en 导语中均出现；ja 原文缓存缺失，标待核/缺口。
 - sitelink：en=`Kyoto_University`，zh=`京都大学`，ja=`None`（`待核/缺口`）；Wikidata 修订号=缺口（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1383103306(sha_ok=True), ja=rev112133968(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1383103306, ja=rev112133968
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q336264.json`
 - Infobox 原始字段：zh 13 项 / en 13 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q336264.json`
 - 锚点词（跨语须保留）：zh=['1897', '京都大学', '京都帝国大学']；en=['1897', 'Kyoto', 'Imperial Universities']；ja=['1897', '京都大学']
@@ -627,6 +636,7 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
 - 状态：`ok-with-gaps`；注：英文导语明显短于中文，属于原文缺口，须标缺口而非编造。
 - sitelink：en=`Chinese_University_of_Hong_Kong`，zh=`香港中文大學`，ja=`None`（`待核/缺口`）；Wikidata 修订号=缺口（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1388255066(sha_ok=True), zh=rev95866038(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1388255066, zh=rev95866038
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q15570.json`
 - Infobox 原始字段：zh 14 项 / en 14 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q15570.json`
 - 锚点词（跨语须保留）：zh=['1963', '香港中文大学', '书院制']；en=['1963', 'Chinese University of Hong Kong', 'Sha Tin']；ja=缺口
@@ -697,6 +707,7 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
 - 状态：`ok-with-gaps`；注：staff 跨语漂移；president 语言回退未标注。
 - sitelink：en=`Utrecht_University`，zh=`乌特勒支大学`，ja=`None`（`待核/缺口`）；Wikidata 修订号=缺口（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1391972671(sha_ok=True), nl=rev72062415(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1391972671, nl=rev72062415
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q221653.json`
 - Infobox 原始字段：zh 12 项 / en 12 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q221653.json`
 - 锚点词（跨语须保留）：zh=['1636', '乌特勒支', '荷兰']；en=['1636', 'Utrecht', 'Netherlands']；ja=缺口
@@ -768,6 +779,7 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
 - 状态：`ok-with-gaps`；注：students/faculty 双漂移、president 主体冲突，均为待核。
 - sitelink：en=`University_of_Göttingen`，zh=`哥廷根大学`，ja=`None`（`待核/缺口`）；Wikidata 修订号=缺口（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1387765306(sha_ok=True), de=rev272801992(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1387765306, de=rev272801992
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q152838.json`
 - Infobox 原始字段：zh 12 项 / en 12 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q152838.json`
 - 锚点词（跨语须保留）：zh=['1734', '哥廷根', '下萨克森']；en=['1734', 'Göttingen', 'Lower Saxony']；ja=缺口
@@ -838,6 +850,7 @@ A...`；处置：保留 1905 前身与关键括注，截断残段标缺口；来
 - 状态：`ok-with-gaps`；注：zh 建校残段与坐标方向错误为明示缺口；三校区边界不可丢。
 - sitelink：en=`Harbin_Institute_of_Technology`，zh=`哈尔滨工业大学`，ja=`None`（`待核/缺口`）；Wikidata 修订号=缺口（旧快照，与下方 live 分列）
 - live 已验证 wikitext：en=rev1391459772(sha_ok=True), zh=rev94538241(sha_ok=True)
+- state 缓存（生成所用修订）：en=rev1391459772, zh=rev94538241
 - 导语原文：zh 5 段 / en 5 段 / ja `待核/缺口`；来源 `public/overviews/catalog-20260913T072051Z/Q632558.json`
 - Infobox 原始字段：zh 10 项 / en 10 项 / ja `待核/缺口`；来源 `public/data/catalog-20260913T072051Z/universities/Q632558.json`
 - 锚点词（跨语须保留）：zh=['1920', '哈尔滨工业大学', '规格严格']；en=['1920', 'Harbin', 'Heilongjiang']；ja=缺口

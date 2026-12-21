@@ -44,7 +44,7 @@ class RealThreeTests(unittest.TestCase):
 
     def errors(self, qid: str, profile: dict | None = None, evidence=True):
         d = self.data[qid]
-        ev = d["evidence"] if evidence else None
+        ev = evidence if isinstance(evidence, dict) else (d["evidence"] if evidence else None)
         return [f for f in at.Checker(profile or d["profile"], self.baseline, qid, evidence=ev).run()
                 if f.status == at.ERROR]
 
@@ -56,13 +56,63 @@ class RealThreeTests(unittest.TestCase):
         self.assertTrue(len(self.errors("Q336264", evidence=False)) > 0)
         self.assertEqual(self.errors("Q336264"), [])
 
-    def test_columbia_unsupported_breakdown_is_real_error(self):
-        errs = self.errors("Q49088")
-        self.assertEqual(len(errs), 3)
-        self.assertTrue(all(f.check == "FACT.no_unsupported_addition" for f in errs))
-        self.assertTrue(all(any(n in f.message for n in ("9164", "26009")) for f in errs))
+    def test_columbia_breakdown_is_false_positive(self):
+        # 事项 147: the old verdict used the wrong revision (9,761/26,888).
+        self.assertEqual(self.errors("Q49088"), [])
         ev = self.data["Q49088"]["evidence"]
-        self.assertEqual(ev["field_evidence"]["students"]["quote"], "35,173 (fall 2024)")
+        self.assertEqual(ev["source"]["revisions"]["en"], 1392619960)
+        self.assertEqual(ev["source"]["sha256"]["en"],
+                         "7de0c1ddcc8429b967ba6b77f18d59d22682a5c1622d458eaebb2b18e71ee0bd")
+        school = next(s for s in self.baseline["schools"] if s["qid"] == "Q49088")
+        self.assertEqual(school["stateRevisionBinding"]["en"]["revisionId"], 1392619960)
+        for key, n in (("students", "35173"), ("undergraduates", "9164"), ("postgraduates", "26009")):
+            self.assertIn(n, school["numberEvidenceByKey"][key])
+
+    def test_three_school_review_and_gap_counts(self):
+        counts = []
+        for qid in ("Q16955", "Q49088", "Q336264"):
+            d = self.data[qid]
+            counts.append(at.status_counts(
+                at.Checker(d["profile"], self.baseline, qid, evidence=d["evidence"]).run()))
+        self.assertEqual([c[at.REVIEW] for c in counts], [12, 15, 7])
+        self.assertEqual([c[at.GAP] for c in counts], [1, 2, 1])
+        self.assertEqual(sum(c[at.REVIEW] for c in counts), 34)
+        self.assertEqual(sum(c[at.GAP] for c in counts), 4)
+
+    def test_revision_mismatch_is_error(self):
+        ev = copy.deepcopy(self.data["Q49088"]["evidence"])
+        ev["source"]["revisions"]["en"] = 1392194294
+        self.assertTrue(any(f.check == "STRUCT.evidence_binding"
+                            for f in self.errors("Q49088", evidence=ev)))
+
+    def test_swapped_undergrad_postgrad_is_error(self):
+        qid = "Q49088"
+        profile = copy.deepcopy(self.data[qid]["profile"])
+        for loc in profile["locales"].values():
+            loc["infobox"].extend([
+                {"key": "undergraduates", "label": "Undergraduates", "valueMd": "26,009 (fall 2024)"},
+                {"key": "postgraduates", "label": "Postgraduates", "valueMd": "9,164 (fall 2024)"},
+            ])
+        errs = self.errors(qid, profile)
+        self.assertTrue(any(f.check == "FACT.no_unsupported_addition" and
+                            ("26009" in f.message or "9164" in f.message) for f in errs))
+
+    def test_wrong_semester_year_is_error(self):
+        qid = "Q49088"
+        profile = copy.deepcopy(self.data[qid]["profile"])
+        for loc in profile["locales"].values():
+            for item in loc["infobox"]:
+                if item.get("key") == "students":
+                    item["valueMd"] = "35,173 (fall 2023)"
+        self.assertTrue(any(f.check == "FACT.year_mismatch" for f in self.errors(qid, profile)))
+
+    def test_unsupported_full_text_number_is_error(self):
+        qid = "Q49088"
+        profile = copy.deepcopy(self.data[qid]["profile"])
+        for loc in profile["locales"].values():
+            loc["descriptionMd"] += " 另有 999999 名学生。"
+        self.assertTrue(any(f.check == "FACT.no_unsupported_addition"
+                            and "999999" in f.message for f in self.errors(qid, profile)))
 
     def test_scale_equivalence(self):
         self.assertEqual(at.canonical_money("179亿美元"), at.canonical_money("$17.9 billion"))

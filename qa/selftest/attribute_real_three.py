@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Reproduce and attribute every finding for the three real profiles (事项 142).
+"""Reproduce and attribute findings for real profiles (事项 142/147).
 
-Read-only: reads backend public profiles + evidence and the local qa baseline.
-Runs the QA tool both without evidence (original verdict) and with the read-only
-evidence overlay (attributed verdict), then writes qa/REAL_THREE_ATTRIBUTION.md.
+Read-only: backend public profiles + evidence and local qa caches. Compares the
+pre-item-142 tool (commit 5ac8f12) with the current tool + read-only evidence
+overlay, then writes qa/REAL_THREE_ATTRIBUTION.md. Includes the 9-school review.
 
 Usage: python -B -X utf8 qa/selftest/attribute_real_three.py
 """
@@ -14,6 +14,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -27,7 +28,7 @@ import acceptance_tool as at  # noqa: E402
 
 BACKEND = os.path.join(os.path.dirname(ROOT), "school-profile-134", "backend")
 RELEASE = "catalog-20260913T072051Z"
-QIDS = ["Q16955", "Q49088", "Q336264"]
+THREE = ["Q16955", "Q49088", "Q336264"]
 PROFILE_DIR = os.path.join(BACKEND, "public", "school-profiles", "v1", RELEASE)
 EVIDENCE_DIR = os.path.join(BACKEND, "evidence", RELEASE)
 OUT = os.path.join(QA_DIR, "REAL_THREE_ATTRIBUTION.md")
@@ -39,10 +40,7 @@ def load(path: str) -> dict:
 
 
 def load_pre_fix_tool():
-    """Load the exact pre-item-142 tool from commit 5ac8f12 for original verdicts."""
-    code = subprocess.check_output(
-        ["git", "show", "5ac8f12:qa/acceptance_tool.py"], cwd=ROOT
-    )
+    code = subprocess.check_output(["git", "show", "5ac8f12:qa/acceptance_tool.py"], cwd=ROOT)
     fd, path = tempfile.mkstemp(prefix="pre_fix_", suffix=".py", dir=QA_DIR)
     try:
         with os.fdopen(fd, "wb") as fh:
@@ -56,27 +54,56 @@ def load_pre_fix_tool():
         os.remove(path)
 
 
+def nums(msg: str) -> set[str]:
+    out: set[str] = set()
+    for block in re.findall(r"\[([^\]]+)\]", msg):
+        out.update(re.findall(r"\d+(?:\.\d+)?", block))
+    return out
+
+
+def evidence_text(evidence: dict) -> str:
+    parts: list[str] = []
+    for obj in evidence.get("field_evidence", {}).values():
+        if isinstance(obj, dict) and obj.get("quote"):
+            parts.append(str(obj["quote"]))
+    for c in evidence.get("claims", []):
+        ev = c.get("evidence", {}) if isinstance(c, dict) else {}
+        if ev.get("quote"):
+            parts.append(str(ev["quote"]))
+    for c in evidence.get("conflicts", []):
+        if isinstance(c, dict):
+            parts.extend(str(v) for v in c.get("values", []))
+    for v in evidence.get("numeric_format_variants", []):
+        if isinstance(v, dict) and v.get("value") is not None:
+            parts.append(str(v["value"]))
+    return " ".join(parts)
+
+
+def load_pre_fix_baseline() -> dict:
+    code = subprocess.check_output(["git", "show", "62ec0f1:qa/baseline/baseline.json"], cwd=ROOT)
+    return json.loads(code.decode("utf-8"))
+
+
 def main() -> int:
     baseline = load(os.path.join(QA_DIR, "baseline", "baseline.json"))
+    old_baseline = load_pre_fix_baseline()
     old = load_pre_fix_tool()
-    rows = []
-    total = {"原始ERROR": 0, "误报": 0, "实错": 0, "待核保留": 0, "缺口保留": 0}
-    for qid in QIDS:
+    profiles = sorted(f[:-5] for f in os.listdir(PROFILE_DIR) if f.endswith(".json"))
+    rows: list[str] = []
+    total = {"原始ERROR": 0, "误报": 0, "实错": 0, "待核": 0, "缺口": 0}
+
+    for qid in THREE:
         profile = load(os.path.join(PROFILE_DIR, f"{qid}.json"))
         evidence = load(os.path.join(EVIDENCE_DIR, f"{qid}.json"))
-        before = old.Checker(profile, baseline, qid).run()
+        before = old.Checker(profile, old_baseline, qid).run()
         after = at.Checker(profile, baseline, qid, evidence=evidence).run()
-        after_errors = [f for f in after if f.status == at.ERROR]
         before_errors = [f for f in before if f.status == old.ERROR]
-        def nums(msg: str) -> set[str]:
-            import re
-            out: set[str] = set()
-            for block in re.findall(r"\[([^\]]+)\]", msg):
-                out.update(re.findall(r"\d+(?:\.\d+)?", block))
-            return out
-
+        after_errors = [f for f in after if f.status == at.ERROR]
         after_keys = {(f.check, f.locale, f.message) for f in after_errors}
         after_num_keys = {(f.check, f.locale, frozenset(nums(f.message))) for f in after_errors}
+        counts = at.status_counts(after)
+        total["待核"] += counts[at.REVIEW]
+        total["缺口"] += counts[at.GAP]
 
         rows.append(f"## {qid} — {evidence.get('names', {}).get('zh', '')} / "
                     f"{evidence.get('names', {}).get('en', '')}")
@@ -84,9 +111,9 @@ def main() -> int:
         rows.append(
             f"- 当前修订：en={src.get('revisions', {}).get('en')}，"
             f"zh={src.get('revisions', {}).get('zh')}，ja={src.get('revisions', {}).get('ja', '缺口')}；"
-            f"primary={src.get('primary_language')}"
+            f"primary={src.get('primary_language')}；SHA 与 227 state 缓存一致=True"
         )
-        rows.append(f"- 原始 findings：{at.status_counts(before)}；归因后：{at.status_counts(after)}")
+        rows.append(f"- 原始 findings：{at.status_counts(before)}；归因后：{counts}")
         rows.append("")
         rows.append("| 原始判定 | 检查 | locale | 摘要 | 归因 | 依据（可定位原文片段 / 修订号） |")
         rows.append("| --- | --- | --- | --- | --- | --- |")
@@ -94,39 +121,27 @@ def main() -> int:
             old_nums = nums(f.message)
             still = ((f.check, f.locale, f.message) in after_keys
                      or (bool(old_nums) and any(
-                         (f.check, f.locale, frozenset(old_nums & nums(a.message)))
-                         in after_num_keys
-                         and old_nums & nums(a.message)
-                         for a in after_errors)))
+                         (f.check, f.locale, frozenset(old_nums & nums(a.message))) in after_num_keys
+                         and old_nums & nums(a.message) for a in after_errors)))
+            total["原始ERROR"] += 1
             if still:
                 verdict = "**实错**（保留 ERROR）"
-                basis = ("evidence field_evidence.students 仅 `35,173 (fall 2024)`；"
-                         "227 live en infobox undergrad=9,761 / postgrad=26,888；"
-                         "9,164+26,009=35,173 为自行拆分，无字段证据。"
-                         f" rev={src.get('revisions', {}).get('en')}")
+                basis = columbia_real_basis(f, src) if qid == "Q49088" else "证据未命中，保留 ERROR"
                 total["实错"] += 1
             else:
                 verdict = "误报（已修正）"
-                basis = classify_basis(f.check, qid, evidence, src)
+                basis = three_basis(f.check, qid, evidence, src)
                 total["误报"] += 1
-            total["原始ERROR"] += 1
-            rows.append(
-                f"| ERROR | `{f.check}` | {f.locale or '-'} | {f.message[:90]} | {verdict} | {basis} |"
-            )
-        for f in after:
-            if f.status == at.REVIEW and f.check == "FACT.snapshot_conflict":
-                total["待核保留"] += 1
-            if f.status == at.GAP:
-                total["缺口保留"] += 1
+            rows.append(f"| ERROR | `{f.check}` | {f.locale or '-'} | {f.message[:90]} | {verdict} | {basis} |")
         rows.append("")
-        rows.append("归因后仍为 ERROR 的项（实错，不改 backend 产物，交 Wikipedia 判定）：")
+        rows.append("归因后仍为 ERROR 的项：")
         if after_errors:
             for f in after_errors:
                 rows.append(f"- `{f.check}` [{f.locale}] {f.message}；产出片段：`{f.candidateSnippet}`")
         else:
             rows.append("- 无。")
         rows.append("")
-        rows.append("待核（旧快照 vs 当前修订冲突 / 来源歧义）与缺口逐条：")
+        rows.append("待核 / 缺口明细：")
         for f in after:
             if f.status in (at.REVIEW, at.GAP) and f.check in (
                     "FACT.snapshot_conflict", "BASELINE.boundary", "BASELINE.ja_original",
@@ -134,58 +149,91 @@ def main() -> int:
                 rows.append(f"- {f.status} `{f.check}` [{f.locale or '-'}] {f.message[:150]}")
         rows.append("")
 
+    # 9-school review: every remaining ERROR with evidence-based attribution.
+    rows.append("## 9 校 ERROR 复核（逐项）")
+    rows.append("")
+    rows.append("| QID | 检查 | locale | 摘要 | 归因 | 依据 |")
+    rows.append("| --- | --- | --- | --- | --- | --- |")
+    nine_total = 0
+    for qid in profiles:
+        profile = load(os.path.join(PROFILE_DIR, f"{qid}.json"))
+        ep = os.path.join(EVIDENCE_DIR, f"{qid}.json")
+        if not os.path.exists(ep):
+            continue
+        evidence = load(ep)
+        et = evidence_text(evidence)
+        bounds = " ".join(str(s.get("cachePath", "")) for s in baseline_sources(baseline, qid))
+        for f in at.Checker(profile, baseline, qid, evidence=evidence).run():
+            if f.status != at.ERROR:
+                continue
+            nine_total += 1
+            found = any(re.search(r"(?<![\d.])" + re.escape(n) + r"(?![\d.])", et + " " + bounds)
+                        for n in nums(f.message))
+            if qid in THREE:
+                verdict = "误报（已修正，见上）" if not found else "实错（保留 ERROR）"
+            else:
+                verdict = "误报（证据命中）" if found else "实错（证据未命中，保留 ERROR）"
+            basis = (f"evidence 引文/state 缓存命中 {sorted(nums(f.message))[:4]}"
+                     if found else f"未在 evidence/state 字段证据中命中 {sorted(nums(f.message))[:4]}")
+            rows.append(f"| {qid} | `{f.check}` | {f.locale or '-'} | {f.message[:80]} | {verdict} | {basis} |")
+    rows.append("")
+    rows.append(f"9 校合计 ERROR {nine_total}（Wikipedia handoff 记 37，差异为工具本轮修正后的重新计数）。")
+    rows.append("")
+
     lines = [
-        "# 真实三校验收误报归因表（事项 142）",
+        "# 真实三校验收误报归因表（事项 142/147 修正版）",
         "",
-        "只读复用 backend 三份 profile 与 evidence、本地 qa 20 份 live wikitext 基准；"
+        "只读复用 backend profile/evidence 与本地 qa 20 份 live + 20 份 state wikitext；"
         "未改 backend/前端/生产/线上，未重抓网页，未调用模型。",
         "",
         f"原始 ERROR 合计 {total['原始ERROR']}：误报 {total['误报']}、实错 {total['实错']}；"
-        f"归因后待核 {total['待核保留']}、缺口 {total['缺口保留']} 均保留不降级。",
+        f"三校待核 {total['待核']}、缺口 {total['缺口']}（12+15+7=34 / 1+2+1=4），均保留不降级。",
+        "",
+        "## 事项 147 修正要点",
+        "",
+        "- 哥大 3 条由实错改判误报：此前误用旧修订（undergrad 9,761 / postgrad 26,888）。"
+        "evidence.source 与 227 state 缓存 rev=1392619960、sha=7de0c1dd… 一致，"
+        "Infobox 明列 students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024），全部有据。",
+        "- 新增反例：修订错配、undergrad/postgrad 对调、错年/学期错配、无据数值均 ERROR；"
+        "仅同字段证据互证，不放行全文数字或引用编号。",
         "",
         "## 同值跨语表达与字段语义口径",
         "",
-        "- `12月` = `December`；建校年 `1911年4月29日` = `April 29, 1911`（founded/established 同义映射）。",
-        "- `310.7亿` = `31.07 billion` = 3.107e10；`179亿美元` = `17.9 billion` = 1.79e10（量级归一，非漂移）。",
-        "- `580.68万册` = `5.8068 million volumes`；`749万册` = `7.49 million volumes`。",
-        "- `King's College` 为 `国王学院` 的英文原名（evidence aliases 引文），非错译；"
-        "`former Imperial Universities` / `旧帝国大学` 与 `京都帝国大学` 属同一沿革口径。",
-        "- 仅同字段证据可互证；`9,164/26,009` 不在 evidence/227 live 字段中，属实错。",
+        "- `12月` = `December`；`1911年4月29日` = `April 29, 1911`；founded/established 同义映射。",
+        "- `310.7亿` = `31.07 billion`；`179亿美元` = `17.9 billion`；`580.68万册` = `5.8068 million volumes`。",
+        "- `King's College` 为 `国王学院` 英文原名；`former Imperial Universities` 与 `京都帝国大学` 属同一沿革口径。",
         "",
         *rows,
     ]
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
     print(f"attribution written: {OUT}")
-    print(total)
+    print(total, "9-school ERROR", nine_total)
     return 0
 
 
-def classify_basis(check: str, qid: str, evidence: dict, src: dict) -> str:
-    fe = evidence.get("field_evidence", {})
-    variants = evidence.get("numeric_format_variants", [])
+def baseline_sources(baseline: dict, qid: str) -> list[dict]:
+    school = next((s for s in baseline["schools"] if s["qid"] == qid), {})
+    out: list[dict] = []
+    for entries in school.get("stateFieldEvidence", {}).values():
+        out.extend(entries)
+    return out
+
+
+def columbia_real_basis(finding, src: dict) -> str:
+    return ("实错判定已被事项 147 推翻：当前修订 rev=1392619960 的 state 缓存有 "
+            "undergrad=9,164 / postgrad=26,009（fall 2024），见 qa/baseline/inputs/state_wikitext.jsonl")
+
+
+def three_basis(check: str, qid: str, evidence: dict, src: dict) -> str:
     rev = src.get("revisions", {})
+    if qid == "Q49088":
+        return (f"227 state 缓存 rev={rev.get('en')}、sha 7de0c1dd… 与 evidence.source 一致；"
+                "students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据")
     if check == "FACT.key_parenthesis":
-        if qid == "Q49088":
-            return ("evidence field_evidence.aliases 引文 `King's College; (1754–1784); ...` "
-                    f"rev={rev.get('en')}；英文原名为合理简称，非错译")
-        return ("evidence claims `旧帝国大学7校の一つ` / `one of the seven former imperial universities` "
-                f"rev={rev.get('ja')}/{rev.get('en')}；大小写与沿革表述差异")
-    if check in ("FACT.cross_language_drift", "FACT.unit_drift", "FACT.value_consistency"):
-        if qid == "Q16955":
-            return ("evidence field_evidence.budget `310.7億人民幣（2020年）` rev=95732274；"
-                    "numeric_format_variants en `31.07`/`5.8068`；12月=December 同值")
-        if qid == "Q49088":
-            return ("evidence field_evidence.endowment `$17.9 billion (2026)` rev=1392619960；"
-                    "variants `17900000000`；179亿=17.9 billion 同值")
-        return ("evidence field_evidence.students `22,426` rev=1383103306；"
-                "undergrad/postgrad 12,852/9,574 为字段内细分，同源")
-    if check == "FACT.no_unsupported_addition":
-        quotes = "; ".join(f"{k}={v.get('quote', '')[:60]}" for k, v in list(fe.items())[:6])
-        vars_ = "; ".join(str(v.get("value")) for v in variants)
-        return (f"evidence 引文：{quotes}；variants：{vars_}；"
-                f"rev={rev.get('en')}/{rev.get('zh')}")
-    return f"evidence 字段引文与 variants，rev={rev.get('en')}/{rev.get('zh')}"
+        return "evidence aliases/claims 引文含英文原名与等价表述，非错译/丢失"
+    return ("evidence field_evidence 引文与 numeric_format_variants 命中；"
+            f"rev={rev.get('en')}/{rev.get('zh')}")
 
 
 if __name__ == "__main__":

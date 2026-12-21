@@ -32,6 +32,7 @@ QIDS = [
 ]
 SNAPSHOT_REL = "qa/baseline/inputs/wikipedia-snapshot-20261026.json"
 LIVE_REL = "qa/baseline/inputs/live_wikitext.jsonl"
+STATE_REL = "qa/baseline/inputs/state_wikitext.jsonl"
 
 # Curated annotations. Each entry is derived from the cached fields of that QID.
 # "source" values point to the exact cache field that carries the snippet.
@@ -590,6 +591,20 @@ CURATED = {
 COUNT_KEYS = {"students", "undergraduates", "postgraduates", "doctoral", "faculty", "staff"}
 FOUNDING_KEYS = {"established", "founded"}
 
+# Wikitext infobox field names -> canonical baseline key names.
+STATE_KEY_ALIAS = {
+    "undergrad": "undergraduates", "undergraduates": "undergraduates",
+    "postgrad": "postgraduates", "postgraduates": "postgraduates",
+    "doctoral": "doctoral", "academic_staff": "faculty", "faculty": "faculty",
+    "administrative_staff": "staff", "staff": "staff", "students": "students",
+    "established": "established", "founded": "established",
+    "endowment": "endowment", "budget": "budget", "campus": "campus",
+    "campusSize": "campus", "campus_size": "campus",
+    "affiliations": "affiliations", "academic_affiliations": "affiliations",
+    "name": "name", "native_name": "name", "motto": "motto",
+    "location": "location", "website": "website",
+}
+
 KEY_ORDER = [
     "established", "type", "motto", "formerNames", "founder", "president", "provost",
     "students", "undergraduates", "postgraduates", "doctoral", "faculty", "staff",
@@ -634,6 +649,16 @@ def load_live() -> list[dict]:
     with open(path, "r", encoding="utf-8") as fh:
         rows = [json.loads(ln) for ln in fh if ln.strip()]
     assert all(r.get("sha_ok") for r in rows), "live wikitext sha256 verification failed"
+    return rows
+
+
+def load_state() -> list[dict]:
+    path = os.path.join(ROOT, STATE_REL)
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as fh:
+        rows = [json.loads(ln) for ln in fh if ln.strip()]
+    assert all(r.get("sha_ok") for r in rows), "state wikitext sha256 verification failed"
     return rows
 
 
@@ -1042,7 +1067,8 @@ def numbers(text: str) -> list[str]:
     return out
 
 
-def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None) -> dict:
+def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None,
+                 state_by_qid: dict | None = None) -> dict:
     ov_path = f"public/overviews/{RELEASE}/{qid}.json"
     ct_path = f"public/content/{RELEASE}/{qid}.json"
     cat_path = f"public/data/{RELEASE}/universities/{qid}.json"
@@ -1168,6 +1194,27 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None) -> d
 
     c = CURATED.get(qid, {})
 
+    # state-cache wikitext: the revisions actually used for generation (authoritative)
+    state_sources = [parse_live_record(r) for r in (state_by_qid or {}).get(qid, [])]
+    state_sources.sort(key=lambda x: (x["language"] != "en", x["language"]))
+    revision_binding = {
+        src["language"]: {
+            "revisionId": src["revisionId"], "bodySha256": src["bodySha256"],
+            "shaVerified": src["shaVerified"], "cachePath": src["cachePath"],
+        }
+        for src in state_sources
+    }
+    state_field_evidence: dict[str, list[dict]] = {}
+    for src in state_sources:
+        for f in src["infoboxFields"]:
+            key = STATE_KEY_ALIAS.get(f["key"], f["key"])
+            if f.get("fieldNumbers"):
+                state_field_evidence.setdefault(key, []).append({
+                    "language": src["language"], "revisionId": src["revisionId"],
+                    "cachePath": src["cachePath"], "rawKey": f["key"],
+                    "rawValue": f["rawValue"], "numbers": f["fieldNumbers"],
+                })
+
     # live wikitext sources (new 227 live cache), kept separate from the old snapshot
     live_sources = [parse_live_record(r) for r in (live_by_qid or {}).get(qid, [])]
     live_sources.sort(key=lambda x: (x["language"] != "en", x["language"]))
@@ -1217,6 +1264,13 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None) -> d
             founding_years.update(y for y in live_nums if re.fullmatch(r"\d{4}", y) and 1500 <= int(y) <= 2100)
         if key in COUNT_KEYS:
             statistical_years.update(y for y in live_nums if re.fullmatch(r"\d{4}", y) and 1900 <= int(y) <= 2100)
+    # State-cache (generation-time) field evidence is authoritative for current values.
+    for key, entries in state_field_evidence.items():
+        for e in entries:
+            number_evidence.setdefault(key, set()).update(e["numbers"])
+            if key in COUNT_KEYS:
+                statistical_years.update(y for y in e["numbers"]
+                                         if re.fullmatch(r"\d{4}", y) and 1900 <= int(y) <= 2100)
     snapshot_conflicts = []
     for cmp in comparisons:
         for loc in ("en", "zh"):
@@ -1241,6 +1295,9 @@ def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None) -> d
         "names": names,
         "sitelinks": links,
         "liveSitelinks": live_sitelinks,
+        "stateRevisionBinding": revision_binding,
+        "stateSources": state_sources,
+        "stateFieldEvidence": state_field_evidence,
         "liveSources": live_sources,
         "liveFieldComparison": comparisons,
         "currentRevisionFieldNumbers": sorted(current_field_numbers, key=lambda x: (len(x), x)),
@@ -1279,7 +1336,19 @@ def main() -> int:
     live_by_qid: dict[str, list[dict]] = {}
     for r in live_rows:
         live_by_qid.setdefault(r["qid"], []).append(r)
-    schools = [build_school(q, snap, live_by_qid) for q in QIDS]
+    state_rows = load_state()
+    state_by_qid: dict[str, list[dict]] = {}
+    for r in state_rows:
+        state_by_qid.setdefault(r["qid"], []).append(r)
+    schools = [build_school(q, snap, live_by_qid, state_by_qid) for q in QIDS]
+    state_index = [
+        {
+            "qid": r["qid"], "language": r["language"], "revisionId": r["revision_id"],
+            "bodySha256": r.get("body_sha256"), "shaVerified": r.get("sha_ok") is True,
+            "cachePath": r.get("cache_path"),
+        }
+        for r in state_rows
+    ]
     live_index = [
         {
             "qid": r["qid"], "language": r["language"], "title": r.get("title"),
@@ -1300,6 +1369,7 @@ def main() -> int:
             "本地缓存无对应语种原文的实例仍标待核/缺口，不抓取、不调用模型。"
         ),
         "liveWikitextIndex": live_index,
+        "stateWikitextIndex": state_index,
         "sources": [
             {"id": "overviews", "path": f"public/overviews/{RELEASE}/<QID>.json", "kind": "中英百科导语/正文段落（原文片段）"},
             {"id": "content", "path": f"public/content/{RELEASE}/<QID>.json", "kind": "旧版中文/英文简介与来源字段键（6 校有，6 校缺口）"},
@@ -1316,6 +1386,11 @@ def main() -> int:
                 "id": "liveWikitext", "path": LIVE_REL,
                 "sha256": sha256_file(os.path.join(ROOT, LIVE_REL)) if live_rows else None,
                 "kind": "227 live 已验证 wikitext 20 份（只读 SSH GET，逐份 sha256 校验与修订号）",
+            },
+            {
+                "id": "stateWikitext", "path": STATE_REL,
+                "sha256": sha256_file(os.path.join(ROOT, STATE_REL)) if state_rows else None,
+                "kind": "227 school-profile state 已验证 wikitext 20 份（生成所用修订，权威当前字段证据）",
             },
         ],
         "qids": QIDS,
@@ -1364,6 +1439,9 @@ def write_notes(path: str, baseline: dict) -> None:
             f"{k}=rev{v['revisionId']}(sha_ok={v['shaVerified']})"
             for k, v in s.get("liveSitelinks", {}).items()
         ) or "缺口"
+        state_text = ", ".join(
+            f"{k}=rev{v['revisionId']}" for k, v in s.get("stateRevisionBinding", {}).items()
+        ) or "缺口"
         lines += [
             f"### {s['qid']} — {s['names'].get('zh', '?')} / {s['names'].get('en', '?')}",
             "",
@@ -1372,6 +1450,7 @@ def write_notes(path: str, baseline: dict) -> None:
             f"ja=`{s['sitelinks']['jawiki']['title']}`（`{s['sitelinks']['jawiki']['status']}`）；"
             f"Wikidata 修订号={s['sitelinks']['enwiki']['revision'] or '缺口'}（旧快照，与下方 live 分列）",
             f"- live 已验证 wikitext：{live_text}",
+            f"- state 缓存（生成所用修订）：{state_text}",
             f"- 导语原文：zh {s['lead']['zh']['paragraphCount']} 段 / en {s['lead']['en']['paragraphCount']} 段 / "
             f"ja `{s['lead']['ja']['status']}`；来源 `public/overviews/{RELEASE}/{s['qid']}.json`",
             f"- Infobox 原始字段：zh {s['infobox']['zh']['fieldCount']} 项 / en {s['infobox']['en']['fieldCount']} 项 / "
