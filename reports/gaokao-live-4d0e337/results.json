@@ -1,0 +1,421 @@
+[
+  {
+    "name": "tsinghua",
+    "url": "https://www.unirank.net/zh/university/Q16955/?province=22#gaokao",
+    "time": "2026-12-21T05:20:34.805945+00:00",
+    "title": "清华大学",
+    "width": 1440,
+    "entry": "https://www.unirank.net/zh/university/Q16955/?province=22#gaokao",
+    "qid": "Q16955",
+    "newsApi": "https://api.unirank.net/api/v1/schools/Q16955/news",
+    "status": 200,
+    "items": 11,
+    "gallery": true,
+    "newsTitles": [
+      "“昆山杯”第二十八届清华大学创业大赛决赛举行 ↗",
+      "航院孙卫涛课题组揭示脉动流作用下多孔介质中液滴的脱困机制 ↗",
+      "医学院黄天荫团队合作研发罕见病推理大模型RaDaR，助力医生更早识别疑难疾病 ↗",
+      "清华大学第三届工科联席会议换届暨第一次全体会议举行 ↗",
+      "清华大学临床医学院十周年发展大会举行 ↗"
+    ],
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 8 条记录",
+      "专业录取线 23 条记录"
+    ],
+    "scores": [
+      "696",
+      "685",
+      "681",
+      "671",
+      "669",
+      "668",
+      "640",
+      "353"
+    ]
+  },
+  {
+    "name": "tsinghua-profile",
+    "url": "https://www.unirank.net/zh/university/Q16955/?province=22#gaokao",
+    "time": "2026-12-21T05:20:35.239576+00:00",
+    "title": "清华大学",
+    "width": 1440,
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 8 条记录",
+      "专业录取线 23 条记录"
+    ],
+    "scores": [
+      "696",
+      "685",
+      "681",
+      "671",
+      "669",
+      "668",
+      "640",
+      "353"
+    ]
+  },
+  {
+    "name": "tsinghua-news",
+    "url": "https://www.unirank.net/zh/university/Q16955/?province=22#gaokao",
+    "time": "2026-12-21T05:20:35.398570+00:00",
+    "title": "清华大学",
+    "width": 1440,
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 8 条记录",
+      "专业录取线 23 条记录"
+    ],
+    "scores": [
+      "696",
+      "685",
+      "681",
+      "671",
+      "669",
+      "668",
+      "640",
+      "353"
+    ]
+  },
+  {
+    "name": "tsinghua-2025",
+    "url": "https://www.unirank.net/zh/university/Q16955/?year=2025&province=22#gaokao",
+    "time": "2026-12-21T05:20:36.228544+00:00",
+    "title": "清华大学",
+    "width": 1440,
+    "year": "2025",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 7 条记录",
+      "专业录取线 25 条记录"
+    ],
+    "scores": [
+      "694",
+      "682",
+      "680",
+      "671",
+      "669",
+      "665",
+      "622"
+    ]
+  },
+  {
+    "name": "tsinghua-beijing",
+    "url": "https://www.unirank.net/zh/university/Q16955/?year=2025&province=11#gaokao",
+    "time": "2026-12-21T05:20:36.794741+00:00",
+    "title": "清华大学",
+    "width": 1440,
+    "year": "2025",
+    "province": "11",
+    "results": [
+      "院校与专业组录取线 4 条记录",
+      "专业录取线 20 条记录"
+    ],
+    "scores": [
+      "689",
+      "685",
+      "684",
+      "671"
+    ]
+  },
+  {
+    "name": "tsinghua-mobile",
+    "url": "https://www.unirank.net/zh/university/Q16955/?year=2026&province=22&subject=%E7%89%A9%E7%90%86%E7%B1%BB&batch=%E6%9C%AC%E7%A7%91%E6%89%B9&q=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B1%BB#gaokao",
+    "time": "2026-12-21T05:20:38.250356+00:00",
+    "title": "清华大学",
+    "width": 390,
+    "entry": "https://www.unirank.net/zh/gaokao/school/?school=140&year=2026&province=22&subject=物理类&batch=本科批&q=计算机类",
+    "qid": "Q16955",
+    "newsApi": "https://api.unirank.net/api/v1/schools/Q16955/news",
+    "status": 200,
+    "items": 11,
+    "gallery": true,
+    "newsTitles": [
+      "“昆山杯”第二十八届清华大学创业大赛决赛举行 ↗",
+      "航院孙卫涛课题组揭示脉动流作用下多孔介质中液滴的脱困机制 ↗",
+      "医学院黄天荫团队合作研发罕见病推理大模型RaDaR，助力医生更早识别疑难疾病 ↗",
+      "清华大学第三届工科联席会议换届暨第一次全体会议举行 ↗",
+      "清华大学临床医学院十周年发展大会举行 ↗"
+    ],
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 3 条记录",
+      "专业录取线 1 条记录"
+    ],
+    "scores": [
+      "696",
+      "681",
+      "671"
+    ]
+  },
+  {
+    "name": "major-mobile",
+    "url": "https://www.unirank.net/zh/university/Q16955/?year=2026&province=22&subject=%E7%89%A9%E7%90%86%E7%B1%BB&batch=%E6%9C%AC%E7%A7%91%E6%89%B9&q=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B1%BB&selected=140-3#gaokao",
+    "time": "2026-12-21T05:20:39.568245+00:00",
+    "title": "清华大学",
+    "width": 390,
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 3 条记录",
+      "专业录取线 1 条记录"
+    ],
+    "scores": [
+      "696",
+      "681",
+      "671"
+    ]
+  },
+  {
+    "name": "english-mobile",
+    "url": "https://www.unirank.net/en/university/Q16955/?year=2026&province=22&subject=%E7%89%A9%E7%90%86%E7%B1%BB&batch=%E6%9C%AC%E7%A7%91%E6%89%B9&q=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B1%BB&selected=140-3#gaokao",
+    "time": "2026-12-21T05:20:41.311731+00:00",
+    "title": "Tsinghua University",
+    "width": 390,
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "University and group scores 3 records",
+      "Major admission scores 1 record"
+    ],
+    "scores": [
+      "696",
+      "681",
+      "671"
+    ]
+  },
+  {
+    "name": "peking-en",
+    "url": "https://www.unirank.net/en/university/Q16952/?province=22#gaokao",
+    "time": "2026-12-21T05:20:44.122903+00:00",
+    "title": "Peking University",
+    "width": 390,
+    "entry": "https://www.unirank.net/en/university/?school=31&province=22",
+    "qid": "Q16952",
+    "newsApi": "https://api.unirank.net/api/v1/schools/Q16952/news",
+    "status": 200,
+    "items": 17,
+    "gallery": true,
+    "newsTitles": [
+      "School of Mechanics and Engineering and the Computing Center Hold Joint Study and Co-Development Event ↗",
+      "Safe Exams, Honest Exams, Warm Exams — Peking University Test Site Holds the 2027 National Master's Degree Entrance Examination ↗",
+      "Groundbreaking and Foundation-Laying Ceremony Held for Peking University Ice Hockey Arena ↗",
+      "\"Peking University–Chulalongkorn University Exchange Day\" Held ↗",
+      "'Peking University Student Person of the Year 2026' Final Judging Showcase Held ↗"
+    ],
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "University and group scores 6 records",
+      "Major admission scores 28 records"
+    ],
+    "scores": [
+      "696",
+      "688",
+      "673",
+      "669",
+      "668",
+      "644"
+    ]
+  },
+  {
+    "name": "peking-zh",
+    "url": "https://www.unirank.net/zh/university/?id=Q16952&province=22",
+    "time": "2026-12-21T05:20:45.530450+00:00",
+    "title": "北京大学",
+    "width": 390,
+    "entry": "https://www.unirank.net/zh/university/?id=Q16952&province=22",
+    "qid": "Q16952",
+    "newsApi": "https://api.unirank.net/api/v1/schools/Q16952/news",
+    "status": 200,
+    "items": 17,
+    "gallery": true,
+    "newsTitles": [
+      "力学与工程科学学院和计算中心开展联学共建活动 ↗",
+      "平安研考、诚信研考、温暖研考——北京大学考点2027年全国硕士研究生招生考试举行 ↗",
+      "北京大学冰球馆开工奠基仪式举行 ↗",
+      "“北京大学-朱拉隆功大学交流日”举行 ↗",
+      "“北京大学学生年度人物·2026”终评展示会举行 ↗"
+    ],
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 6 条记录",
+      "专业录取线 28 条记录"
+    ],
+    "scores": [
+      "696",
+      "688",
+      "673",
+      "669",
+      "668",
+      "644"
+    ]
+  },
+  {
+    "name": "hit",
+    "url": "https://www.unirank.net/zh/university/?id=Q632558&province=22#gaokao",
+    "time": "2026-12-21T05:20:46.717080+00:00",
+    "title": "哈尔滨工业大学",
+    "width": 390,
+    "entry": "https://www.unirank.net/zh/university/?school=34&province=22",
+    "qid": "Q632558",
+    "newsApi": "https://api.unirank.net/api/v1/schools/Q632558/news",
+    "status": 200,
+    "items": 0,
+    "gallery": false,
+    "newsTitles": [],
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 11 条记录",
+      "专业录取线 20 条记录"
+    ],
+    "scores": [
+      "674",
+      "642",
+      "634",
+      "629",
+      "627",
+      "623",
+      "623",
+      "611",
+      "609",
+      "606"
+    ]
+  },
+  {
+    "name": "hit-1457",
+    "url": "https://www.unirank.net/zh/university/?school=1457&province=22#gaokao",
+    "time": "2026-12-21T05:20:48.187498+00:00",
+    "title": "哈尔滨工业大学（威海）",
+    "width": 390,
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 5 条记录",
+      "专业录取线 8 条记录"
+    ],
+    "scores": [
+      "650",
+      "637",
+      "619",
+      "613",
+      "604"
+    ]
+  },
+  {
+    "name": "hit-3255",
+    "url": "https://www.unirank.net/zh/university/?school=3255&province=22#gaokao",
+    "time": "2026-12-21T05:20:49.784159+00:00",
+    "title": "哈尔滨工业大学（深圳）",
+    "width": 390,
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 3 条记录",
+      "专业录取线 6 条记录"
+    ],
+    "scores": [
+      "663",
+      "642",
+      "611"
+    ]
+  },
+  {
+    "name": "cuhk",
+    "url": "https://www.unirank.net/en/university/?id=Q15570&province=22#gaokao",
+    "time": "2026-12-21T05:20:51.571269+00:00",
+    "title": "The Chinese University of Hong Kong",
+    "width": 390,
+    "entry": "https://www.unirank.net/en/gaokao/school/?school=1220&province=22",
+    "qid": "Q15570",
+    "newsApi": "https://api.unirank.net/api/v1/schools/Q15570/news",
+    "status": 200,
+    "items": 0,
+    "gallery": true,
+    "newsTitles": [],
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "University and group scores 2 records",
+      "Major admission scores 6 records"
+    ],
+    "scores": [
+      "639",
+      "631"
+    ]
+  },
+  {
+    "name": "cityu",
+    "url": "https://www.unirank.net/zh/university/?id=Q787360&province=22#gaokao",
+    "time": "2026-12-21T05:20:52.857750+00:00",
+    "title": "香港城市大学",
+    "width": 390,
+    "entry": "https://www.unirank.net/zh/university/?school=1221&province=22",
+    "qid": "Q787360",
+    "newsApi": "https://api.unirank.net/api/v1/schools/Q787360/news",
+    "status": 200,
+    "items": 0,
+    "gallery": true,
+    "newsTitles": [],
+    "year": "2025",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 2 条记录",
+      "专业录取线 4 条记录"
+    ],
+    "scores": [
+      "611",
+      "607"
+    ]
+  },
+  {
+    "name": "oxford",
+    "url": "https://www.unirank.net/en/university/Q34433/",
+    "time": "2026-12-21T05:20:53.861214+00:00",
+    "title": "University of Oxford",
+    "width": 390,
+    "entry": "https://www.unirank.net/en/university/Q34433/",
+    "qid": "Q34433",
+    "newsApi": "https://api.unirank.net/api/v1/schools/Q34433/news",
+    "status": 200,
+    "items": 8,
+    "gallery": true,
+    "newsTitles": [
+      "Professor Michael Bronstein awarded 2026 Prize in the Mathematics of Artificial Intelligence ↗",
+      "Oxford Mathematics in Conversation on AI: Watermarks ↗",
+      "When AI knows it's being tested: Researchers propose new TRACE audit for AI safety claims ↗",
+      "Oxford team takes gold medal in the Northwestern European Regional Programming Contest 2026 ↗",
+      "ProVerif, co-led by Associate Professor Vincent Cheval, Receives 2026 Open Science Award ↗"
+    ]
+  },
+  {
+    "name": "search-mobile",
+    "url": "https://www.unirank.net/zh/university/Q16955/?province=22#gaokao",
+    "time": "2026-12-21T05:20:56.244727+00:00",
+    "title": "清华大学",
+    "width": 390,
+    "year": "2026",
+    "province": "22",
+    "results": [
+      "院校与专业组录取线 8 条记录",
+      "专业录取线 23 条记录"
+    ],
+    "scores": [
+      "696",
+      "685",
+      "681",
+      "671",
+      "669",
+      "668",
+      "640",
+      "353"
+    ]
+  }
+]

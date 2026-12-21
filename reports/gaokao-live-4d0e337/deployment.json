@@ -1,0 +1,76 @@
+[
+  {
+    "url": "https://www.unirank.net/data/admissions-schools.json",
+    "status": 200,
+    "time": "2026-12-21T05:20:39.832543+00:00",
+    "equalsLocalData": true,
+    "bytes": 98534,
+    "sha256": "761ad1057b44ac5106be42429d24d583dea112685f1f27bdd9c2c9a371426284"
+  },
+  {
+    "url": "https://www.unirank.net/data/gaokao-2026/22.json",
+    "status": 200,
+    "time": "2026-12-21T05:20:42.472965+00:00",
+    "equalsLocalData": true,
+    "bytes": 3329436,
+    "sha256": "99ef69a24394e4b4fd14ad1ab4b544e6e31b46049afdf446b4b3a46e349ddde7"
+  },
+  {
+    "url": "https://www.unirank.net/data/gaokao-2025/22.json",
+    "status": 200,
+    "time": "2026-12-21T05:20:43.690286+00:00",
+    "equalsLocalData": true,
+    "bytes": 3100347,
+    "sha256": "2c398eec1cbb4ca91170f8ced7f91f7c2fd8e9cb6c29d1dcd1102988d6357c54"
+  },
+  {
+    "url": "https://www.unirank.net/data/gaokao-2025/11.json",
+    "status": 200,
+    "time": "2026-12-21T05:20:44.226230+00:00",
+    "equalsLocalData": true,
+    "bytes": 1149610,
+    "sha256": "dd44e1bf9339d5bfe0561a08501de3bdcabd969c0fb04facc74743d69c1de074"
+  },
+  {
+    "url": "https://www.unirank.net/zh/gaokao/?school=140&year=2025&province=22",
+    "status": 200,
+    "time": "2026-12-21T05:20:45.298200+00:00",
+    "landing": "https://www.unirank.net/zh/university/Q16955/?year=2025&province=22#gaokao",
+    "heading": "高考录取分数线"
+  },
+  {
+    "url": "https://www.unirank.net/zh/gaokao/school/?school=140&year=2025&province=22",
+    "status": 200,
+    "time": "2026-12-21T05:20:46.733115+00:00",
+    "landing": "https://www.unirank.net/zh/university/Q16955/?year=2025&province=22#gaokao",
+    "heading": "高考录取分数线"
+  },
+  {
+    "url": "https://www.unirank.net/en/gaokao/?school=140&year=2025&province=22",
+    "status": 200,
+    "time": "2026-12-21T05:20:48.049831+00:00",
+    "landing": "https://www.unirank.net/en/university/Q16955/?year=2025&province=22#gaokao",
+    "heading": "Gaokao admission scores"
+  },
+  {
+    "url": "https://www.unirank.net/en/gaokao/school/?school=140&year=2025&province=22",
+    "status": 200,
+    "time": "2026-12-21T05:20:49.263094+00:00",
+    "landing": "https://www.unirank.net/en/university/Q16955/?year=2025&province=22#gaokao",
+    "heading": "Gaokao admission scores"
+  },
+  {
+    "url": "https://www.unirank.net/ja/gaokao/?school=140&year=2025&province=22",
+    "status": 200,
+    "time": "2026-12-21T05:20:51.174418+00:00",
+    "landing": "https://www.unirank.net/ja/university/?id=Q16955&year=2025&province=22#gaokao",
+    "heading": "中国大学入試の合格最低点"
+  },
+  {
+    "url": "https://www.unirank.net/ja/gaokao/school/?school=140&year=2025&province=22",
+    "status": 200,
+    "time": "2026-12-21T05:20:52.437205+00:00",
+    "landing": "https://www.unirank.net/ja/university/?id=Q16955&year=2025&province=22#gaokao",
+    "heading": "中国大学入試の合格最低点"
+  }
+]
