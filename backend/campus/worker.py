@@ -112,6 +112,8 @@ def run(args):
         ):
             raise ValueError("resume queue or mode mismatch")
         args.per_qid_limit = queue["limit"]
+        args.scene_order = queue.get("scene_order", False)
+        args.media_limit = queue.get("media_limit")
     else:
         if state.exists():
             raise ValueError("existing run requires --resume")
@@ -126,6 +128,8 @@ def run(args):
             {
                 "qids": qids,
                 "limit": args.per_qid_limit,
+                "scene_order": args.scene_order,
+                "media_limit": args.media_limit,
                 "isolated": isolated,
                 "review": bool(reviews),
                 "replay": str(args.replay_cache.resolve()) if args.replay_cache else None,
@@ -203,6 +207,12 @@ def build_parser():
     )
     p.add_argument("--limit", type=int)
     p.add_argument("--per-qid-limit", type=int, default=6)
+    p.add_argument(
+        "--scene-order", action="store_true", help="Rank bounded metadata before downloading images"
+    )
+    p.add_argument(
+        "--media-limit", type=int, help="Maximum distinct media URLs attempted per school and run"
+    )
     p.add_argument("--max-concurrency", type=int, choices=(1, 2), default=1)
     p.add_argument("--dry-run", action="store_true", help="No DB. Collect in archives/campus-dry.")
     p.add_argument("--staging-dir", type=Path, help="Isolated collection directory. No DB.")
@@ -246,7 +256,13 @@ def main(argv):
         parser.error("review replay requires --staging-dir and --baseline")
     if args.limit is None and not args.qids and not args.review_file and args.scope == "core":
         args.limit = 31
-    if (args.limit is not None and args.limit < 1) or args.per_qid_limit < 1:
+    if args.review_file and (args.scene_order or args.media_limit is not None):
+        parser.error("Discovery options require automatic inputs")
+    if (
+        (args.limit is not None and args.limit < 1)
+        or args.per_qid_limit < 1
+        or (args.media_limit is not None and args.media_limit < 1)
+    ):
         parser.error("limits must be positive")
     try:
         report = run(args)

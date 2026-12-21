@@ -8,7 +8,7 @@ from io import BytesIO
 import requests
 from PIL import Image, ImageOps
 
-from . import discover, inference, sources
+from . import discover, inference, scenes, sources
 from .fetch import CacheMiss, atomic, save, sha
 from .fingerprints import signature
 
@@ -142,6 +142,8 @@ def school(capture, index, qid, names, args, reviews, prior=()):
     }
     errors = detail["errors"]
     resolved = set()
+    budget = root / "runs" / args.run_id / (qid + "-media.json")
+    attempts = set(json.loads(budget.read_bytes())) if args.media_limit and budget.exists() else set()
     try:
         if reviews is None:
             plan = inference.plan(root, qid, names, args.remote_227, replay=capture.replay)
@@ -149,6 +151,10 @@ def school(capture, index, qid, names, args, reviews, prior=()):
             anchors = [names["en"], names.get("zh", "")] + [
                 a for a in plan["aliases"] if " " in a or not a.isascii()
             ]
+            if args.scene_order:
+                batches = scenes.ranked(
+                    batches, capture, index, qid, names, plan, anchors, args.per_qid_limit, args.run_id
+                )
         else:
             batches = review_batch(root, qid, reviews)
         for batch in batches:
@@ -172,6 +178,13 @@ def school(capture, index, qid, names, args, reviews, prior=()):
                 elif c.mime != "image/jpeg" or not c.metadata["thumb"]:
                     action, reason = "rejected", "JPEG required"
                 if action == "selected":
+                    if args.media_limit:
+                        url = c.metadata["thumb"]
+                        if url not in attempts and len(attempts) >= args.media_limit:
+                            detail["budget_exhausted"] = True
+                            break
+                        attempts.add(url)
+                        save(budget, sorted(attempts))
                     try:
                         if review:
                             entry, receipt = review
@@ -217,10 +230,16 @@ def school(capture, index, qid, names, args, reviews, prior=()):
                 )
                 if detail["failed"] >= 3 and not review:
                     break
-            if detail["selected"] >= args.per_qid_limit or (detail["failed"] >= 3 and not review):
+            if (
+                detail.get("budget_exhausted")
+                or detail["selected"] >= args.per_qid_limit
+                or (detail["failed"] >= 3 and not review)
+            ):
                 break
     except Exception as exc:  # noqa: BLE001 - leave a resumable school record
         errors.append(f"{type(exc).__name__}: {exc}")
+    if args.media_limit:
+        detail["media_attempts"] = len(attempts)
     if detail["selected"] >= args.per_qid_limit:
         status = "succeeded"
     elif errors or (detail["uncached"] and not (detail["selected"] or detail["duplicate"])):
