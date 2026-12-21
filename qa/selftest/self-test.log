@@ -6,13 +6,16 @@
 ==============================================================================
 合成错误夹具
 ==============================================================================
-汇总：通过 5 / 错误 18 / 待核 1 / 缺口 1
+汇总：通过 6 / 错误 20 / 待核 0 / 缺口 1
 
 ERROR | STRUCT.schemaVersion | schemaVersion 必须为 school-profile-v1（实际 'wrong-version'）
-待核   | STRUCT.release | release=different-release，与基准 release=synthetic-test-release 不同；确认是否为新版本
+ERROR | STRUCT.release | release 版本错配：产出 different-release，目标/基准 synthetic-test-release；阻断切换正式输出
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 ERROR | STRUCT.locales_complete | 缺少语种：['ja']（三语完整为阻塞项）
+ERROR | MARKDOWN.infobox_value | [zh] infobox[2]（website）valueMd 违规：javascript: 脚本；仅允许段落/换行/粗体/斜体
+         产出片段: 'javascript:alert(1)'
 ERROR | STRUCT.valueMd_nonempty | [zh] infobox[3]（motto）valueMd 缺失或为空
-ERROR | STRUCT.locale_shape | [ja] ja 不是对象
+ERROR | STRUCT.locale_shape | [ja] ja 不是对象（缺失或空行）
 ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['students', 'established', 'website', 'motto']; en=['students', 'established', 'website']
 缺口   | BASELINE.ja_original | [ja] 本地缓存无 ja 导语/Infobox 原文，ja 仅做结构与跨语一致性检查；原文对照待补证据
          回查: qa/baseline/BASELINE_NOTES.md
@@ -60,14 +63,27 @@ ERROR | FACT.cross_language_drift | 跨语事实漂移（students）：zh=('1111
 
 ==============================================================================
 
-[2] 合规夹具（应无 ERROR）
+
+[2] 回归反例（每项应报 ERROR 且不崩溃）
+  OK   bad_markup: ['MARKDOWN.infobox_value']
+  OK   empty_label: ['STRUCT.label_nonempty']
+  OK   duplicate_key: ['STRUCT.duplicate_key', 'STRUCT.duplicate_key', 'STRUCT.duplicate_key']
+  OK   evidence_leak: ['STRUCT.internal_field_leak']
+  OK   currency: ['FACT.currency_drift']
+  OK   missing_zh: ['STRUCT.locales_complete', 'STRUCT.locale_shape']
+  OK   null_row: ['STRUCT.infobox_item']
+  OK   version: ['STRUCT.release']
+  OK   ja_copy: ['FACT.ja_not_copied']
+
+[3] 合规夹具（应无 ERROR，ja 为真实日文且不等于 en）
 ==============================================================================
 合成合规夹具
 ==============================================================================
-汇总：通过 26 / 错误 0 / 待核 0 / 缺口 2
+汇总：通过 29 / 错误 0 / 待核 0 / 缺口 1
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=synthetic-test-release
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
 PASS | STRUCT.key_order | 三语 key 顺序一致（3 项）
 缺口   | BASELINE.ja_original | [ja] 本地缓存无 ja 导语/Infobox 原文，ja 仅做结构与跨语一致性检查；原文对照待补证据
@@ -83,7 +99,8 @@ PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
 PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
 PASS | FACT.subject | [ja] 主体与基准校名一致
 PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准中回查
-缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
+PASS | FACT.key_parenthesis | [ja] 关键括注锚点内容齐全
+PASS | FACT.ja_not_copied | [ja] ja 正文与 en 不同
 PASS | WEBSITE.valid | [zh] website=https://example.edu
 PASS | WEBSITE.valid | [en] website=https://example.edu
 PASS | WEBSITE.valid | [ja] website=https://example.edu
@@ -100,4 +117,4 @@ PASS | FACT.cross_language_drift | students 跨语数值一致
 
 ==============================================================================
 
-自测通过：错误夹具按预期报错，合规夹具无 ERROR。
+自测通过：错误夹具与 9 项回归反例按预期报错，合规夹具无 ERROR 且 ja≠en。

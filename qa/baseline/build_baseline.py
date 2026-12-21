@@ -30,6 +30,7 @@ QIDS = [
     "Q738236", "Q336264", "Q15570", "Q221653", "Q152838", "Q632558",
 ]
 SNAPSHOT_REL = "qa/baseline/inputs/wikipedia-snapshot-20261026.json"
+LIVE_REL = "qa/baseline/inputs/live_wikitext.jsonl"
 
 # Curated annotations. Each entry is derived from the cached fields of that QID.
 # "source" values point to the exact cache field that carries the snippet.
@@ -606,6 +607,138 @@ def read_json(path: str):
         return json.load(fh)
 
 
+# ---------------------------------------------------------------------------
+# live wikitext (read-only SSH GET from 227, stored in inputs/live_wikitext.jsonl)
+# ---------------------------------------------------------------------------
+
+LIVE_ALIASES = {
+    "name": ["name", "大学名", "正式名称", "nom", "naam"],
+    "established": ["established", "founded", "大学設置年", "創立年", "設立年", "gründung", "stichting", "創立"],
+    "type": ["type", "学校種別", "学校类别", "institution type", "typ", "institutionstype"],
+    "students": ["students", "学生数", "学生", "enrollment", "étudiants", "studenten"],
+    "location": ["location", "本部所在地", "所在地", "standort", "locatie", "campus"],
+    "motto": ["motto", "校訓", "モットー", "devise", "leus"],
+    "endowment": ["endowment", "寄贈", "stiftungsvermögen", " endowment"],
+    "affiliations": ["affiliations", "所属联盟", "加盟", "affiliation"],
+}
+
+
+def load_live() -> list[dict]:
+    path = os.path.join(ROOT, LIVE_REL)
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as fh:
+        rows = [json.loads(ln) for ln in fh if ln.strip()]
+    assert all(r.get("sha_ok") for r in rows), "live wikitext sha256 verification failed"
+    return rows
+
+
+def clean_wikitext(text: str) -> str:
+    """Lightweight cleanup: drop templates, refs, comments, links, emphasis."""
+    s = text or ""
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    s = re.sub(r"<ref[^>]*>.*?</ref>", "", s, flags=re.S | re.I)
+    s = re.sub(r"<ref[^>]*/>", "", s, flags=re.I)
+    # remove balanced-ish templates by repeatedly stripping innermost {{...}}
+    for _ in range(6):
+        s2 = re.sub(r"\{\{[^{}]*\}\}", "", s, flags=re.S)
+        if s2 == s:
+            break
+        s = s2
+    s = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", s)
+    s = re.sub(r"\[\[([^\]]+)\]\]", r"\1", s)
+    s = re.sub(r"\[https?://\S+\s+([^\]]+)\]", r"\1", s)
+    s = re.sub(r"'''?", "", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def lead_excerpt(wikitext: str) -> str:
+    s = wikitext or ""
+    # drop leading short-description / redirect / maintenance templates
+    s = re.sub(r"^\s*\{\{[^{}]*\}\}\s*", "", s, flags=re.S)
+    # text up to the first section heading
+    m = re.search(r"^==[^=]", s, flags=re.M)
+    if m:
+        s = s[:m.start()]
+    return clean_wikitext(s)[:1400]
+
+
+def infobox_fields(wikitext: str) -> list[dict]:
+    """Extract raw `| key = value` lines from the top of the article."""
+    head = (wikitext or "")[:9000]
+    fields = []
+    for line in head.splitlines():
+        m = re.match(r"^\s*\|\s*([^|=]{1,60}?)\s*=\s*(.*)$", line)
+        if not m:
+            continue
+        key, val = m.group(1).strip(), m.group(2).strip()
+        if not key or not val:
+            continue
+        fields.append({"key": key, "rawValue": val[:300]})
+        if len(fields) >= 40:
+            break
+    return fields
+
+
+def key_parentheticals(text: str) -> list[str]:
+    found = []
+    for m in re.findall(r"（[^（）]{2,80}）|\([^()]{2,80}\)", text or ""):
+        if m not in found:
+            found.append(m)
+    return found[:12]
+
+
+def parse_live_record(r: dict) -> dict:
+    wt = r.get("wikitext", "")
+    lead = lead_excerpt(wt)
+    fields = infobox_fields(wt)
+    return {
+        "qid": r["qid"],
+        "language": r["language"],
+        "title": r.get("title"),
+        "revisionId": r["revision_id"],
+        "bodySha256": r.get("body_sha256"),
+        "shaVerified": r.get("sha_ok") is True,
+        "pageId": r.get("page_id"),
+        "redirectedFrom": r.get("redirected_from"),
+        "retrievedAt": r.get("retrieved_at"),
+        "revisionTimestamp": r.get("revision_timestamp"),
+        "cachePath": r.get("cache_path"),
+        "source": r.get("source"),
+        "leadExcerpt": lead,
+        "keyParentheticals": key_parentheticals(lead),
+        "infoboxFields": fields,
+    }
+
+
+def live_field_comparison(live_sources: list[dict], key_facts: list[dict]) -> list[dict]:
+    out = []
+    for kf in key_facts:
+        key = kf["key"]
+        aliases = LIVE_ALIASES.get(key, [key])
+        for src in live_sources:
+            matched = None
+            for f in src["infoboxFields"]:
+                fk = f["key"].strip().casefold()
+                if any(a in fk or fk in a for a in aliases):
+                    matched = f
+                    break
+            if matched:
+                out.append({
+                    "key": key,
+                    "language": src["language"],
+                    "revisionId": src["revisionId"],
+                    "liveKey": matched["key"],
+                    "liveValue": matched["rawValue"],
+                    "cachedEn": (kf["values"].get("en") or {}).get("value"),
+                    "cachedZh": (kf["values"].get("zh") or {}).get("value"),
+                    "cachePath": src["cachePath"],
+                })
+    return out
+
+
 def source_ref(path: str, extra: dict | None = None) -> dict:
     ref = {
         "sourcePath": path,
@@ -665,7 +798,7 @@ def numbers(text: str) -> list[str]:
     return out
 
 
-def build_school(qid: str, snapshot: dict) -> dict:
+def build_school(qid: str, snapshot: dict, live_by_qid: dict | None = None) -> dict:
     ov_path = f"public/overviews/{RELEASE}/{qid}.json"
     ct_path = f"public/content/{RELEASE}/{qid}.json"
     cat_path = f"public/data/{RELEASE}/universities/{qid}.json"
@@ -790,11 +923,29 @@ def build_school(qid: str, snapshot: dict) -> dict:
             numset.update(numbers(obj.get("text", "")))
 
     c = CURATED.get(qid, {})
+
+    # live wikitext sources (new 227 live cache), kept separate from the old snapshot
+    live_sources = [parse_live_record(r) for r in (live_by_qid or {}).get(qid, [])]
+    live_sources.sort(key=lambda x: (x["language"] != "en", x["language"]))
+    live_sitelinks = {
+        src["language"]: {
+            "title": src["title"],
+            "revisionId": src["revisionId"],
+            "bodySha256": src["bodySha256"],
+            "shaVerified": src["shaVerified"],
+            "cachePath": src["cachePath"],
+        }
+        for src in live_sources
+    }
+
     return {
         "qid": qid,
         "baselineStatus": "ok-with-gaps" if c.get("boundaries") or c.get("oldVersionLost") else "ok",
         "names": names,
         "sitelinks": links,
+        "liveSitelinks": live_sitelinks,
+        "liveSources": live_sources,
+        "liveFieldComparison": live_field_comparison(live_sources, key_facts) if live_sources else [],
         "expectedNames": {
             "zh": [v for k, v in names.items() if k == "zh" and v],
             "en": [v for k, v in names.items() if k == "en" and v],
@@ -821,7 +972,19 @@ def build_school(qid: str, snapshot: dict) -> dict:
 
 def main() -> int:
     snap = read_json(os.path.join(ROOT, SNAPSHOT_REL))
-    schools = [build_school(q, snap) for q in QIDS]
+    live_rows = load_live()
+    live_by_qid: dict[str, list[dict]] = {}
+    for r in live_rows:
+        live_by_qid.setdefault(r["qid"], []).append(r)
+    schools = [build_school(q, snap, live_by_qid) for q in QIDS]
+    live_index = [
+        {
+            "qid": r["qid"], "language": r["language"], "title": r.get("title"),
+            "revisionId": r["revision_id"], "bodySha256": r.get("body_sha256"),
+            "shaVerified": r.get("sha_ok") is True, "cachePath": r.get("cache_path"),
+        }
+        for r in live_rows
+    ]
     baseline = {
         "baselineVersion": "school-profile-qa-baseline-v1",
         "release": RELEASE,
@@ -830,8 +993,10 @@ def main() -> int:
         "builtBy": "qa/baseline/build_baseline.py",
         "curationNote": (
             "边界与旧版丢失项均为本地缓存字段间已存在的差异，不是对真实校情的断言；"
-            "ja 导语与 Infobox 原文本地缓存缺失，按硬边界标待核/缺口，不抓取、不调用模型。"
+            "ja/其他主语言原文以 227 live 已验证 wikitext 为准，旧快照 sitelink 修订号（9/36）与新 live 分列；"
+            "本地缓存无对应语种原文的实例仍标待核/缺口，不抓取、不调用模型。"
         ),
+        "liveWikitextIndex": live_index,
         "sources": [
             {"id": "overviews", "path": f"public/overviews/{RELEASE}/<QID>.json", "kind": "中英百科导语/正文段落（原文片段）"},
             {"id": "content", "path": f"public/content/{RELEASE}/<QID>.json", "kind": "旧版中文/英文简介与来源字段键（6 校有，6 校缺口）"},
@@ -844,6 +1009,11 @@ def main() -> int:
                 "kind": "Wikidata sitelink 映射与修订号（内部证据，不发布）",
             },
             {"id": "infoboxDoc", "path": "docs/rankings-and-infobox.md", "kind": "清华 29→1911 等旧版修复记录"},
+            {
+                "id": "liveWikitext", "path": LIVE_REL,
+                "sha256": sha256_file(os.path.join(ROOT, LIVE_REL)) if live_rows else None,
+                "kind": "227 live 已验证 wikitext 20 份（只读 SSH GET，逐份 sha256 校验与修订号）",
+            },
         ],
         "qids": QIDS,
         "schools": schools,
@@ -858,6 +1028,8 @@ def main() -> int:
             fh.write(json.dumps(s, ensure_ascii=False) + "\n")
     write_notes(os.path.join(out_dir, "BASELINE_NOTES.md"), baseline)
     print(f"baseline built: {len(schools)} schools -> baseline.json / baseline.jsonl / BASELINE_NOTES.md")
+    print(f"live wikitext: {len(live_index)} files, "
+          f"{sum(1 for s in schools if s['liveSources'])} schools covered")
     print(f"ja gaps: {sum(1 for s in schools if s['lead']['ja']['status'] != 'ok')} leads, "
           f"{sum(1 for s in schools if s['infobox']['ja']['status'] != 'ok')} infoboxes")
     return 0
@@ -884,13 +1056,18 @@ def write_notes(path: str, baseline: dict) -> None:
         web_text = ", ".join(
             f"{k}={v.get('value')}" for k, v in (web_fact["values"].items() if web_fact else [])
         ) or "缺口"
+        live_text = ", ".join(
+            f"{k}=rev{v['revisionId']}(sha_ok={v['shaVerified']})"
+            for k, v in s.get("liveSitelinks", {}).items()
+        ) or "缺口"
         lines += [
             f"### {s['qid']} — {s['names'].get('zh', '?')} / {s['names'].get('en', '?')}",
             "",
             f"- 状态：`{s['baselineStatus']}`；注：{s['note'] or '—'}",
             f"- sitelink：en=`{s['sitelinks']['enwiki']['title']}`，zh=`{s['sitelinks']['zhwiki']['title']}`，"
             f"ja=`{s['sitelinks']['jawiki']['title']}`（`{s['sitelinks']['jawiki']['status']}`）；"
-            f"Wikidata 修订号={s['sitelinks']['enwiki']['revision'] or '缺口'}",
+            f"Wikidata 修订号={s['sitelinks']['enwiki']['revision'] or '缺口'}（旧快照，与下方 live 分列）",
+            f"- live 已验证 wikitext：{live_text}",
             f"- 导语原文：zh {s['lead']['zh']['paragraphCount']} 段 / en {s['lead']['en']['paragraphCount']} 段 / "
             f"ja `{s['lead']['ja']['status']}`；来源 `public/overviews/{RELEASE}/{s['qid']}.json`",
             f"- Infobox 原始字段：zh {s['infobox']['zh']['fieldCount']} 项 / en {s['infobox']['en']['fieldCount']} 项 / "
@@ -918,6 +1095,26 @@ def write_notes(path: str, baseline: dict) -> None:
         lines += ["", "  易错边界：", ""]
         for b in s["boundaries"]:
             lines.append(f"  - [{b['type']}/{b['key']}/{b['severity']}] {b['detail']} 来源：{b['source']}")
+        lines += ["", "  live 原文片段与字段对照（227 live，sha256 已校验）：", ""]
+        if s.get("liveSources"):
+            for src in s["liveSources"]:
+                lines.append(
+                    f"  - [{src['language']}] title=`{src['title']}`，revision={src['revisionId']}，"
+                    f"sha256={src['bodySha256']}（已校验={src['shaVerified']}），路径 `{src['cachePath']}`"
+                )
+                lines.append(f"    导语片段：{src['leadExcerpt'][:320]}")
+                if src["keyParentheticals"]:
+                    lines.append(f"    关键括注：{src['keyParentheticals']}")
+                lines.append(f"    Infobox 原始字段：{len(src['infoboxFields'])} 项（全文见 baseline.json liveSources）")
+        else:
+            lines.append("  - 该缓存无 live wikitext。")
+        if s.get("liveFieldComparison"):
+            lines.append("    字段对照（live vs 旧缓存）：")
+            for c in s["liveFieldComparison"][:12]:
+                lines.append(
+                    f"    - {c['key']}[{c['language']}] live `{c['liveKey']}={c['liveValue'][:50]}`；"
+                    f"旧缓存 en=`{str(c['cachedEn'])[:40]}` / zh=`{str(c['cachedZh'])[:40]}`"
+                )
         lines += [""]
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")

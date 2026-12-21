@@ -1,11 +1,16 @@
 ==============================================================================
 验收结果：old_Q13371.json  QID=Q13371
 ==============================================================================
-汇总：通过 55 / 错误 10 / 待核 7 / 缺口 2
+汇总：通过 56 / 错误 15 / 待核 7 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+ERROR | STRUCT.key_snake_case | [zh] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [zh] infobox[14] key `campusSize` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[14] key `campusSize` 不是稳定 snake_case
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
 ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established', 'type', 'motto', 'formerNames', 'founder', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'staff', 'location', 'campus', 'campusSize', 'endowment', 'affiliations', 'accreditation', 'mascot', 'website']; en=['established', 'type', 'motto', 'formerNames', 'founder', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'staff', 'location', 'campus', 'campusSize', 'endowment', 'affiliations', 'accreditation', 'mascot', 'website']; ja=[]
@@ -102,5 +107,7 @@ PASS | FACT.cross_language_drift | campusSize 跨语数值一致
          产出片段: "('209',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('2021', '31', '532'); en=('2024', '53')
          产出片段: "zh=('2021', '31', '532'); en=('2024', '53')"
+ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
+         产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
 ==============================================================================

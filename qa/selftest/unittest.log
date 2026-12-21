@@ -1,0 +1,30 @@
+test_covers_all_12_qids (test_acceptance_tool.BaselineTests.test_covers_all_12_qids) ... ok
+test_each_school_has_traceable_fields (test_acceptance_tool.BaselineTests.test_each_school_has_traceable_fields) ... ok
+test_ja_original_is_marked_gap (test_acceptance_tool.BaselineTests.test_ja_original_is_marked_gap) ... ok
+test_tsinghua_old_value_29_is_recorded (test_acceptance_tool.BaselineTests.test_tsinghua_old_value_29_is_recorded) ... ok
+test_error_fixture_reports_blocking_items (test_acceptance_tool.CheckerTests.test_error_fixture_reports_blocking_items) ... ok
+test_good_fixture_has_no_errors (test_acceptance_tool.CheckerTests.test_good_fixture_has_no_errors) ... ok
+test_qid_mismatch_is_caught (test_acceptance_tool.CheckerTests.test_qid_mismatch_is_caught) ... ok
+test_real_old_profile_reports_ja_omission_and_drift (test_acceptance_tool.CheckerTests.test_real_old_profile_reports_ja_omission_and_drift) ... ok
+test_markdown_violations (test_acceptance_tool.HelperTests.test_markdown_violations) ... ok
+test_number_extraction_chinese_numerals (test_acceptance_tool.HelperTests.test_number_extraction_chinese_numerals) ... ok
+test_website_validation (test_acceptance_tool.HelperTests.test_website_validation) ... ok
+test_kyoto_has_ja_live_source (test_acceptance_tool.LiveBaselineTests.test_kyoto_has_ja_live_source) ... ok
+test_live_index_has_20_verified_files (test_acceptance_tool.LiveBaselineTests.test_live_index_has_20_verified_files) ... ok
+test_non_japanese_schools_do_not_require_ja_original (test_acceptance_tool.LiveBaselineTests.test_non_japanese_schools_do_not_require_ja_original) ... ok
+test_old_snapshot_and_live_revisions_are_separate (test_acceptance_tool.LiveBaselineTests.test_old_snapshot_and_live_revisions_are_separate) ... ok
+test_bad_markup_in_infobox_value (test_acceptance_tool.RegressionTests.test_bad_markup_in_infobox_value) ... ok
+test_control_ja_is_real_japanese_and_differs (test_acceptance_tool.RegressionTests.test_control_ja_is_real_japanese_and_differs) ... ok
+test_currency_drift (test_acceptance_tool.RegressionTests.test_currency_drift) ... ok
+test_duplicate_key (test_acceptance_tool.RegressionTests.test_duplicate_key) ... ok
+test_empty_label (test_acceptance_tool.RegressionTests.test_empty_label) ... ok
+test_evidence_leak (test_acceptance_tool.RegressionTests.test_evidence_leak) ... ok
+test_ja_copy_is_error (test_acceptance_tool.RegressionTests.test_ja_copy_is_error) ... ok
+test_missing_zh_does_not_crash (test_acceptance_tool.RegressionTests.test_missing_zh_does_not_crash) ... ok
+test_null_row_does_not_crash (test_acceptance_tool.RegressionTests.test_null_row_does_not_crash) ... ok
+test_version_mismatch_is_error (test_acceptance_tool.RegressionTests.test_version_mismatch_is_error) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.086s
+
+OK

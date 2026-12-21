@@ -48,6 +48,49 @@ CN_DIGITS = {
     "六": 6, "七": 7, "八": 8, "九": 9,
 }
 
+ALLOWED_ROOT = {"schemaVersion", "release", "qid", "locales"}
+ALLOWED_LOCALE = {"descriptionMd", "infobox"}
+# Contract root fields only; anything else is an internal/evidence leak.
+INTERNAL_FIELD_HINTS = {
+    "evidence", "evidence_ids", "evidenceIds", "usage", "model",
+    "promptVersion", "generationProfileHash", "sourceHash", "source_hash",
+    "review", "audit", "provenance", "internal", "checkpoint", "sha256",
+    "captured_at", "uri", "excerpt", "sourceSnapshot", "sourceUrls",
+}
+
+CURRENCY_PATTERNS = [
+    (r"US\$", "USD"), (r"S\$", "SGD"), (r"\bUSD\b", "USD"), (r"\bJPY\b", "JPY"),
+    (r"\bEUR\b", "EUR"), (r"\bGBP\b", "GBP"), (r"\bCNY\b", "CNY"),
+    (r"\bRMB\b", "CNY"), (r"\bCHF\b", "CHF"), (r"\bSGD\b", "SGD"),
+    (r"\bHKD\b", "HKD"), (r"\bAUD\b", "AUD"),
+    (r"美元", "USD"), (r"日元", "JPY"), (r"英镑", "GBP"), (r"欧元", "EUR"),
+    (r"人民币", "CNY"), (r"瑞士法郎", "CHF"), (r"新元", "SGD"), (r"港元", "HKD"),
+    (r"£", "GBP"), (r"€", "EUR"), (r"\$", "USD"), (r"¥", "¥"),
+]
+
+UNIT_PATTERNS = [
+    (r"十亿", "SCALE_B"), (r"hectares?", "AREA_HA"), (r"\bha\b", "AREA_HA"),
+    (r"公顷", "AREA_HA"), (r"acres?", "AREA_ACRE"), (r"英亩", "AREA_ACRE"),
+    (r"billion", "SCALE_B"), (r"million", "SCALE_M"), (r"百万", "SCALE_M"),
+    (r"亿", "SCALE_100M"), (r"万", "SCALE_10K"),
+]
+
+
+def currency_tokens(s: str) -> set[str]:
+    out: set[str] = set()
+    for pat, canon in CURRENCY_PATTERNS:
+        if re.search(pat, s or "", re.I):
+            out.add(canon)
+    return out
+
+
+def unit_tokens(s: str) -> set[str]:
+    out: set[str] = set()
+    for pat, canon in UNIT_PATTERNS:
+        if re.search(pat, s or "", re.I):
+            out.add(canon)
+    return out
+
 
 @dataclass
 class Finding:
@@ -193,10 +236,12 @@ def website_violations(s: str) -> list[str]:
 # ---------------------------------------------------------------------------
 
 class Checker:
-    def __init__(self, profile: dict, baseline: dict, expected_qid: str | None = None):
+    def __init__(self, profile: dict, baseline: dict, expected_qid: str | None = None,
+                 target_release: str | None = None):
         self.profile = profile if isinstance(profile, dict) else {}
         self.baseline = baseline
         self.expected_qid = expected_qid
+        self.target_release = target_release or baseline.get("release")
         self.findings: list[Finding] = []
         self.school: dict | None = None
 
@@ -240,11 +285,20 @@ class Checker:
         release = p.get("release")
         if not isinstance(release, str) or not re.match(r"^[A-Za-z0-9._-]+$", release or ""):
             self.add("STRUCT.release", ERROR, f"release 缺失或非法（实际 {release!r}）")
-        elif release != self.baseline.get("release"):
-            self.add("STRUCT.release", REVIEW,
-                     f"release={release}，与基准 release={self.baseline.get('release')} 不同；确认是否为新版本")
+        elif release != self.target_release:
+            self.add("STRUCT.release", ERROR,
+                     f"release 版本错配：产出 {release}，目标/基准 {self.target_release}；阻断切换正式输出")
         else:
             self.add("STRUCT.release", PASS, f"release={release}")
+
+        # Internal / evidence fields must not leak into the published shape.
+        leaked_root = [k for k in p if k not in ALLOWED_ROOT and not str(k).startswith("_")]
+        if leaked_root:
+            self.add("STRUCT.internal_field_leak", ERROR,
+                     f"产出含内部/非契约字段：{leaked_root}（证据与内部字段不得进入发布物）",
+                     cand=str(leaked_root))
+        else:
+            self.add("STRUCT.internal_field_leak", PASS, "根字段仅限 schemaVersion/release/qid/locales")
 
         locales = p.get("locales")
         if not isinstance(locales, dict):
@@ -259,8 +313,12 @@ class Checker:
         for loc in LOCALES:
             obj = locales.get(loc)
             if not isinstance(obj, dict):
-                self.add("STRUCT.locale_shape", ERROR, f"{loc} 不是对象", locale=loc)
+                self.add("STRUCT.locale_shape", ERROR, f"{loc} 不是对象（缺失或空行）", locale=loc)
                 continue
+            leaked_locale = [k for k in obj if k not in ALLOWED_LOCALE and not str(k).startswith("_")]
+            if leaked_locale:
+                self.add("STRUCT.internal_field_leak", ERROR,
+                         f"{loc} 含内部/非契约字段：{leaked_locale}", locale=loc)
             desc = obj.get("descriptionMd")
             if not isinstance(desc, str) or not desc.strip():
                 self.add("STRUCT.descriptionMd_nonempty", ERROR,
@@ -270,24 +328,64 @@ class Checker:
                 self.add("STRUCT.infobox_present", ERROR,
                          "infobox 缺失或为空数组（基准该校准有原始字段）", locale=loc)
                 continue
-            for i, item in enumerate(ib):
-                if not isinstance(item, dict) or not isinstance(item.get("key"), str) or not item.get("key"):
-                    self.add("STRUCT.infobox_item", ERROR, f"infobox[{i}] 缺少合法 key", locale=loc)
-                if not isinstance(item.get("valueMd"), str) or not item.get("valueMd", "").strip():
-                    self.add("STRUCT.valueMd_nonempty", ERROR,
-                             f"infobox[{i}]（{item.get('key')}）valueMd 缺失或为空", locale=loc)
 
-        # key order across locales
+            keys: list[str] = []
+            for i, item in enumerate(ib):
+                if not isinstance(item, dict):
+                    self.add("STRUCT.infobox_item", ERROR,
+                             f"infobox[{i}] 为空行/None 等非对象项，已跳过", locale=loc)
+                    continue
+                key = item.get("key")
+                if not isinstance(key, str) or not key:
+                    self.add("STRUCT.infobox_item", ERROR,
+                             f"infobox[{i}] 缺少合法 key", locale=loc)
+                    continue
+                keys.append(key)
+                if not re.fullmatch(r"[a-z][a-z0-9_]*", key):
+                    self.add("STRUCT.key_snake_case", ERROR,
+                             f"infobox[{i}] key `{key}` 不是稳定 snake_case", locale=loc)
+                label = item.get("label")
+                if not isinstance(label, str) or not label.strip():
+                    self.add("STRUCT.label_nonempty", ERROR,
+                             f"infobox[{i}]（{key}）label 为空", locale=loc)
+                else:
+                    lv = markdown_violations(label)
+                    if lv:
+                        self.add("MARKDOWN.infobox_label", ERROR,
+                                 f"infobox[{i}]（{key}）label 含 HTML/链接等违规内容：{'、'.join(lv)}",
+                                 locale=loc, cand=label)
+                val = item.get("valueMd")
+                if not isinstance(val, str) or not val.strip():
+                    self.add("STRUCT.valueMd_nonempty", ERROR,
+                             f"infobox[{i}]（{key}）valueMd 缺失或为空", locale=loc)
+                else:
+                    vv = markdown_violations(val)
+                    if vv:
+                        self.add("MARKDOWN.infobox_value", ERROR,
+                                 f"infobox[{i}]（{key}）valueMd 违规：{'、'.join(vv)}；仅允许段落/换行/粗体/斜体",
+                                 locale=loc, cand=val[:160])
+
+            dup = sorted({k for k in keys if keys.count(k) > 1})
+            if dup:
+                self.add("STRUCT.duplicate_key", ERROR,
+                         f"同一语种 infobox 出现重复 key：{dup}", locale=loc, cand=str(keys))
+
+        # key order across locales (guarded against missing locales)
         seqs: dict[str, list[str]] = {}
         for loc in LOCALES:
             obj = locales.get(loc)
             if isinstance(obj, dict) and isinstance(obj.get("infobox"), list):
-                seqs[loc] = [i.get("key") for i in obj["infobox"] if isinstance(i, dict)]
-        if len(seqs) >= 2 and any(s != seqs[LOCALES[0]] for s in seqs.values()):
-            detail = "; ".join(f"{k}={v}" for k, v in seqs.items())
-            self.add("STRUCT.key_order", ERROR, f"三语 infobox key 顺序不一致：{detail}")
-        elif len(seqs) == 3:
-            self.add("STRUCT.key_order", PASS, f"三语 key 顺序一致（{len(seqs[LOCALES[0]])} 项）")
+                seqs[loc] = [
+                    i.get("key") for i in obj["infobox"]
+                    if isinstance(i, dict) and isinstance(i.get("key"), str)
+                ]
+        if seqs:
+            first = next(iter(seqs.values()))
+            if len(seqs) >= 2 and any(s != first for s in seqs.values()):
+                detail = "; ".join(f"{k}={v}" for k, v in seqs.items())
+                self.add("STRUCT.key_order", ERROR, f"三语 infobox key 顺序不一致：{detail}")
+            elif len(seqs) == 3:
+                self.add("STRUCT.key_order", PASS, f"三语 key 顺序一致（{len(first)} 项）")
 
     def _content(self) -> None:
         assert self.school is not None
@@ -317,9 +415,58 @@ class Checker:
             self._numbers(loc, desc, s)
             self._required_tokens(loc, desc, s)
 
+        self._ja_not_copied(locales)
         self._website()
         self._value_consistency(s, locales)
         self._cross_language(s, locales)
+        self._currency_unit_drift(locales)
+
+    def _ja_not_copied(self, locales: dict) -> None:
+        obj_ja = locales.get("ja")
+        obj_en = locales.get("en")
+        if not isinstance(obj_ja, dict) or not isinstance(obj_en, dict):
+            return
+        ja = obj_ja.get("descriptionMd")
+        en = obj_en.get("descriptionMd")
+        if not isinstance(ja, str) or not isinstance(en, str) or not ja.strip() or not en.strip():
+            return
+        if norm_text(ja) == norm_text(en):
+            self.add("FACT.ja_not_copied", ERROR,
+                     "ja 正文与 en 完全相同（疑似复制），ja 必须为真实日文",
+                     locale="ja", cand=ja[:160], base=en[:160])
+        else:
+            self.add("FACT.ja_not_copied", PASS, "ja 正文与 en 不同", locale="ja")
+
+    def _currency_unit_drift(self, locales: dict) -> None:
+        """同一字段在不同语言的币种/单位不一致 → ERROR（含新增字段）。"""
+        keys: set[str] = set()
+        vals: dict[str, dict[str, str]] = {}
+        for loc in LOCALES:
+            obj = locales.get(loc)
+            vals[loc] = {}
+            if not isinstance(obj, dict) or not isinstance(obj.get("infobox"), list):
+                continue
+            for item in obj["infobox"]:
+                if not isinstance(item, dict):
+                    continue
+                key = item.get("key")
+                val = item.get("valueMd")
+                if isinstance(key, str) and isinstance(val, str):
+                    keys.add(key)
+                    vals[loc][key] = val
+        for key in sorted(keys):
+            cur = {loc: currency_tokens(vals[loc][key]) for loc in LOCALES
+                   if key in vals[loc] and currency_tokens(vals[loc][key])}
+            if len(cur) >= 2 and len({frozenset(v) for v in cur.values()}) > 1:
+                detail = "; ".join(f"{k}={sorted(v)}" for k, v in cur.items())
+                self.add("FACT.currency_drift", ERROR,
+                         f"跨语币种不一致（{key}）：{detail}", cand=detail)
+            unit = {loc: unit_tokens(vals[loc][key]) for loc in LOCALES
+                    if key in vals[loc] and unit_tokens(vals[loc][key])}
+            if len(unit) >= 2 and len({frozenset(v) for v in unit.values()}) > 1:
+                detail = "; ".join(f"{k}={sorted(v)}" for k, v in unit.items())
+                self.add("FACT.unit_drift", ERROR,
+                         f"跨语单位/量级不一致（{key}）：{detail}", cand=detail)
 
     def _markdown(self, loc: str, desc: str) -> None:
         v = markdown_violations(desc)
@@ -459,7 +606,8 @@ class Checker:
                          f"跨语事实漂移（{key}）：{detail}",
                          cand=detail)
             else:
-                self.add("FACT.cross_language_drift", PASS, f"{key} 跨语数值一致", cand=str(sigs[LOCALES[0]]))
+                self.add("FACT.cross_language_drift", PASS,
+                         f"{key} 跨语数值一致", cand=str(next(iter(sigs.values()))))
 
 
 # ---------------------------------------------------------------------------
@@ -493,13 +641,14 @@ def load_baseline(path: str) -> dict:
         return json.load(fh)
 
 
-def check_one(profile_path: str, baseline: dict, expected_qid: str | None) -> tuple[str, list[Finding]]:
+def check_one(profile_path: str, baseline: dict, expected_qid: str | None,
+              target_release: str | None = None) -> tuple[str, list[Finding]]:
     with open(profile_path, "r", encoding="utf-8-sig") as fh:
         profile = json.load(fh)
     qid = profile.get("qid") if isinstance(profile, dict) else None
-    checker = Checker(profile, baseline, expected_qid or qid)
+    checker = Checker(profile, baseline, expected_qid or qid, target_release)
     findings = checker.run()
-    title = f"验收结果：{os.path.basename(profile_path)}  QID={checker._resolve_qid() or qid}"
+    title = f"验收结果：{os.path.basename(profile_path)}  QID={qid}"
     return render(findings, title), findings
 
 
@@ -513,7 +662,7 @@ def synthetic_baseline() -> dict:
         "schools": [{
             "qid": "Q9999999",
             "names": {"zh": "示例大学", "en": "Example University"},
-            "expectedNames": {"zh": ["示例大学"], "en": ["Example University"], "ja": []},
+            "expectedNames": {"zh": ["示例大学"], "en": ["Example University"], "ja": ["例大学"]},
             "forbiddenNames": ["其他大学"],
             "sitelinks": {"jawiki": {"status": "待核/缺口"}},
             "lead": {"ja": {"status": "待核/缺口"}},
@@ -533,7 +682,7 @@ def synthetic_baseline() -> dict:
                 }},
             ],
             "allowedNumbers": ["1900", "10000", "100"],
-            "requiredTokens": {"zh": ["1900", "示例大学"], "en": ["1900", "Example"], "ja": []},
+            "requiredTokens": {"zh": ["1900", "示例大学"], "en": ["1900", "Example"], "ja": ["1900", "例大学"]},
             "boundaries": [],
             "oldVersionLost": [],
         }],
@@ -547,10 +696,11 @@ def synthetic_profile(good: bool) -> dict:
             "schemaVersion": SCHEMA_VERSION, "release": "synthetic-test-release", "qid": "Q9999999",
             "locales": {
                 loc: {
-                    "descriptionMd": (
-                        "示例大学 Example University 创建于1900年，现有10000名学生。"
-                        if loc == "zh" else "Example University 示例大学 was founded in 1900 with 10,000 students."
-                    ),
+                    "descriptionMd": {
+                        "zh": "示例大学 Example University 创建于1900年，现有10000名学生。",
+                        "en": "Example University 示例大学 was founded in 1900 with 10,000 students.",
+                        "ja": "例大学 Example University は1900年に創立され、学生数は10,000人です。",
+                    }[loc],
                     "infobox": [
                         base_item("established", "1900" if loc != "zh" else "1900年"),
                         base_item("students", "10,000" if loc != "zh" else "10000人"),
@@ -613,14 +763,79 @@ def self_test() -> int:
         print("自测失败：QID 不匹配未被拦截")
         return 1
 
-    print("[2] 合规夹具（应无 ERROR）")
+    # 回归反例：每项都必须稳定报 ERROR，且不得抛异常
+    def mutated(name: str, fn):
+        p = synthetic_profile(True)
+        fn(p)
+        try:
+            fs = Checker(p, baseline, "Q9999999").run()
+        except Exception as exc:  # noqa: BLE001
+            print(f"自测失败：{name} 崩溃 {exc!r}")
+            return None
+        return [f.check for f in fs if f.status == ERROR]
+
+    def bad_markup(p):
+        p["locales"]["en"]["infobox"][1]["valueMd"] = "<b>10,000</b>"
+
+    def empty_label(p):
+        p["locales"]["en"]["infobox"][0]["label"] = ""
+
+    def duplicate_key(p):
+        for v in p["locales"].values():
+            v["infobox"].append(v["infobox"][0].copy())
+
+    def evidence_leak(p):
+        p["evidence"] = {"internal": "test"}
+
+    def currency(p):
+        for k, v in p["locales"].items():
+            v["infobox"].append({"key": "budget", "label": "Budget",
+                                  "valueMd": ("JPY" if k == "ja" else "USD") + " 10000"})
+
+    def missing_zh(p):
+        del p["locales"]["zh"]
+
+    def null_row(p):
+        p["locales"]["en"]["infobox"].append(None)
+
+    def version(p):
+        p["release"] = "stale"
+
+    def ja_copy(p):
+        p["locales"]["ja"]["descriptionMd"] = p["locales"]["en"]["descriptionMd"]
+
+    regressions = [
+        ("bad_markup", bad_markup, "MARKDOWN.infobox_value"),
+        ("empty_label", empty_label, "STRUCT.label_nonempty"),
+        ("duplicate_key", duplicate_key, "STRUCT.duplicate_key"),
+        ("evidence_leak", evidence_leak, "STRUCT.internal_field_leak"),
+        ("currency", currency, "FACT.currency_drift"),
+        ("missing_zh", missing_zh, "STRUCT.locales_complete"),
+        ("null_row", null_row, "STRUCT.infobox_item"),
+        ("version", version, "STRUCT.release"),
+        ("ja_copy", ja_copy, "FACT.ja_not_copied"),
+    ]
+    print("\n[2] 回归反例（每项应报 ERROR 且不崩溃）")
+    for name, fn, expected in regressions:
+        errs = mutated(name, fn)
+        if errs is None:
+            return 1
+        status = "OK" if expected in errs else "FAIL"
+        print(f"  {status:4s} {name}: {errs}")
+        if status == "FAIL":
+            return 1
+
+    print("\n[3] 合规夹具（应无 ERROR，ja 为真实日文且不等于 en）")
     good = Checker(synthetic_profile(True), baseline, "Q9999999").run()
     print(render(good, "合成合规夹具"))
     good_errors = [f for f in good if f.status == ERROR]
     if good_errors:
         print(f"自测失败：合规夹具误报 {[f.check for f in good_errors]}")
         return 1
-    print("自测通过：错误夹具按预期报错，合规夹具无 ERROR。")
+    if not any(f.check == "FACT.ja_not_copied" and f.status == PASS for f in good):
+        print("自测失败：合规夹具未通过 ja≠en 检查")
+        return 1
+    print("自测通过：错误夹具与 9 项回归反例按预期报错，合规夹具无 ERROR 且 ja≠en。")
     return 0
 
 
@@ -634,6 +849,7 @@ def main() -> int:
     ap.add_argument("--profiles-dir", help="目录：逐一验收其中 <QID>.json")
     ap.add_argument("--baseline", default=DEFAULT_BASELINE, help=f"基准 JSON（默认 {DEFAULT_BASELINE}）")
     ap.add_argument("--qid", help="强制期望 QID（与产出 qid/文件名核对）")
+    ap.add_argument("--target-release", help="显式目标 release（默认取基准 release）；错配判 ERROR 阻断")
     ap.add_argument("--json", action="store_true", help="以 JSON 输出 findings")
     ap.add_argument("--out", help="将报告写入文件")
     ap.add_argument("--self-test", action="store_true", help="运行合成夹具自测")
@@ -652,10 +868,22 @@ def main() -> int:
 
     reports: list[str] = []
     all_findings: list[Finding] = []
+
+    def run_one(path: str, qid: str | None, label: str) -> None:
+        # 单校异常必须被隔离：记录 ERROR 后继续处理其余学校，最后统一非零退出
+        try:
+            text, findings = check_one(path, baseline, qid, args.target_release)
+            reports.append(text)
+            all_findings.extend(findings)
+        except Exception as exc:  # noqa: BLE001 - batch isolation is intentional
+            msg = f"单校验收异常（{label}）：{type(exc).__name__}: {exc}"
+            f = Finding("BATCH.isolated_error", ERROR, None, msg, cand=label)
+            all_findings.append(f)
+            reports.append(render([f], f"验收结果：{label}（已隔离，继续批量）"))
+
     if args.profile:
-        text, findings = check_one(args.profile, baseline, args.qid)
-        reports.append(text)
-        all_findings.extend(findings)
+        m = re.search(r"Q[1-9][0-9]*", os.path.basename(args.profile))
+        run_one(args.profile, args.qid or (m.group(0) if m else None), os.path.basename(args.profile))
     if args.profiles_dir:
         for name in sorted(os.listdir(args.profiles_dir)):
             if not name.lower().endswith(".json"):
@@ -666,9 +894,7 @@ def main() -> int:
             else:
                 m = re.search(r"Q[1-9][0-9]*", name)
                 qid = m.group(0) if m else None
-            text, findings = check_one(path, baseline, qid)
-            reports.append(text)
-            all_findings.extend(findings)
+            run_one(path, qid, name)
 
     output = ""
     if args.json:

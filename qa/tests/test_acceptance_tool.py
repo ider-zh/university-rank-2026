@@ -128,5 +128,104 @@ class CheckerTests(unittest.TestCase):
                             for f in findings))
 
 
+class LiveBaselineTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with open(BASELINE_PATH, "r", encoding="utf-8-sig") as fh:
+            cls.baseline = json.load(fh)
+
+    def test_live_index_has_20_verified_files(self):
+        idx = self.baseline["liveWikitextIndex"]
+        self.assertEqual(len(idx), 20)
+        self.assertTrue(all(r["shaVerified"] for r in idx))
+        self.assertEqual({r["qid"] for r in idx}, set(QIDS))
+
+    def test_old_snapshot_and_live_revisions_are_separate(self):
+        old_revs = sum(bool(t.get("revision")) for s in self.baseline["schools"]
+                       for t in s["sitelinks"].values())
+        self.assertEqual(old_revs, 9)
+        for s in self.baseline["schools"]:
+            self.assertIn("liveSitelinks", s)
+            self.assertTrue(s["liveSitelinks"])
+            self.assertTrue(s["liveSources"])
+            for src in s["liveSources"]:
+                self.assertTrue(src["shaVerified"])
+                self.assertTrue(src["leadExcerpt"])
+                self.assertIn("infoboxFields", src)
+
+    def test_kyoto_has_ja_live_source(self):
+        s = next(s for s in self.baseline["schools"] if s["qid"] == "Q336264")
+        self.assertIn("ja", s["liveSitelinks"])
+        self.assertEqual(s["liveSitelinks"]["ja"]["revisionId"], 112133968)
+        self.assertTrue(s["liveFieldComparison"])
+
+    def test_non_japanese_schools_do_not_require_ja_original(self):
+        for s in self.baseline["schools"]:
+            if s["qid"] != "Q336264":
+                self.assertNotIn("ja", s["liveSitelinks"])
+
+
+class RegressionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.baseline = at.synthetic_baseline()
+
+    def errors_for(self, mutate):
+        p = at.synthetic_profile(True)
+        mutate(p)
+        return [f.check for f in at.Checker(p, self.baseline, "Q9999999").run()
+                if f.status == at.ERROR]
+
+    def test_bad_markup_in_infobox_value(self):
+        self.assertIn("MARKDOWN.infobox_value",
+                      self.errors_for(lambda p: p["locales"]["en"]["infobox"][1].__setitem__(
+                          "valueMd", "<b>10,000</b>")))
+
+    def test_empty_label(self):
+        self.assertIn("STRUCT.label_nonempty",
+                      self.errors_for(lambda p: p["locales"]["en"]["infobox"][0].__setitem__("label", "")))
+
+    def test_duplicate_key(self):
+        def dup(p):
+            for v in p["locales"].values():
+                v["infobox"].append(v["infobox"][0].copy())
+        self.assertIn("STRUCT.duplicate_key", self.errors_for(dup))
+
+    def test_evidence_leak(self):
+        self.assertIn("STRUCT.internal_field_leak",
+                      self.errors_for(lambda p: p.update(evidence={"internal": "test"})))
+
+    def test_currency_drift(self):
+        def cur(p):
+            for k, v in p["locales"].items():
+                v["infobox"].append({"key": "budget", "label": "Budget",
+                                     "valueMd": ("JPY" if k == "ja" else "USD") + " 10000"})
+        self.assertIn("FACT.currency_drift", self.errors_for(cur))
+
+    def test_missing_zh_does_not_crash(self):
+        self.assertIn("STRUCT.locales_complete",
+                      self.errors_for(lambda p: p["locales"].pop("zh")))
+
+    def test_null_row_does_not_crash(self):
+        self.assertIn("STRUCT.infobox_item",
+                      self.errors_for(lambda p: p["locales"]["en"]["infobox"].append(None)))
+
+    def test_version_mismatch_is_error(self):
+        self.assertIn("STRUCT.release",
+                      self.errors_for(lambda p: p.__setitem__("release", "stale")))
+
+    def test_ja_copy_is_error(self):
+        def copy_en(p):
+            p["locales"]["ja"]["descriptionMd"] = p["locales"]["en"]["descriptionMd"]
+        self.assertIn("FACT.ja_not_copied", self.errors_for(copy_en))
+
+    def test_control_ja_is_real_japanese_and_differs(self):
+        p = at.synthetic_profile(True)
+        ja = p["locales"]["ja"]["descriptionMd"]
+        en = p["locales"]["en"]["descriptionMd"]
+        self.assertNotEqual(at.norm_text(ja), at.norm_text(en))
+        self.assertRegex(ja, r"[\u3040-\u30ff\u4e00-\u9fff]")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

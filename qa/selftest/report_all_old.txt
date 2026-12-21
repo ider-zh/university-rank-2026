@@ -1,11 +1,14 @@
 ==============================================================================
 验收结果：old_Q11942.json  QID=Q11942
 ==============================================================================
-汇总：通过 52 / 错误 7 / 待核 7 / 缺口 2
+汇总：通过 53 / 错误 9 / 待核 7 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+ERROR | STRUCT.key_snake_case | [zh] infobox[2] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[2] key `formerNames` 不是稳定 snake_case
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
 ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established', 'type', 'formerNames', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'doctoral', 'faculty', 'staff', 'location', 'campus', 'endowment', 'budget', 'affiliations', 'website']; en=['established', 'type', 'formerNames', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'doctoral', 'faculty', 'staff', 'location', 'campus', 'endowment', 'budget', 'affiliations', 'website']; ja=[]
@@ -104,11 +107,16 @@ PASS | FACT.cross_language_drift | budget 跨语数值一致
 ==============================================================================
 验收结果：old_Q13371.json  QID=Q13371
 ==============================================================================
-汇总：通过 55 / 错误 10 / 待核 7 / 缺口 2
+汇总：通过 56 / 错误 15 / 待核 7 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+ERROR | STRUCT.key_snake_case | [zh] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [zh] infobox[14] key `campusSize` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[14] key `campusSize` 不是稳定 snake_case
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
 ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established', 'type', 'motto', 'formerNames', 'founder', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'staff', 'location', 'campus', 'campusSize', 'endowment', 'affiliations', 'accreditation', 'mascot', 'website']; en=['established', 'type', 'motto', 'formerNames', 'founder', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'staff', 'location', 'campus', 'campusSize', 'endowment', 'affiliations', 'accreditation', 'mascot', 'website']; ja=[]
@@ -205,16 +213,19 @@ PASS | FACT.cross_language_drift | campusSize 跨语数值一致
          产出片段: "('209',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('2021', '31', '532'); en=('2024', '53')
          产出片段: "zh=('2021', '31', '532'); en=('2024', '53')"
+ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
+         产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
 ==============================================================================
 
 ==============================================================================
 验收结果：old_Q152838.json  QID=Q152838
 ==============================================================================
-汇总：通过 41 / 错误 8 / 待核 7 / 缺口 2
+汇总：通过 42 / 错误 9 / 待核 7 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
@@ -292,17 +303,22 @@ ERROR | FACT.cross_language_drift | 跨语事实漂移（staff）：zh=('13062',
          产出片段: "zh=('13062', '2019'); en=('2021', '8825')"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（budget）：zh=('12', '2018'); en=('438',)
          产出片段: "zh=('12', '2018'); en=('438',)"
+ERROR | FACT.unit_drift | 跨语单位/量级不一致（budget）：zh=['SCALE_100M']; en=['SCALE_B']
+         产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
 ==============================================================================
 
 ==============================================================================
 验收结果：old_Q15570.json  QID=Q15570
 ==============================================================================
-汇总：通过 47 / 错误 5 / 待核 7 / 缺口 2
+汇总：通过 48 / 错误 7 / 待核 7 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+ERROR | STRUCT.key_snake_case | [zh] infobox[11] key `campusSize` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[11] key `campusSize` 不是稳定 snake_case
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
 ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established', 'type', 'motto', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'location', 'campus', 'campusSize', 'affiliations', 'mascot', 'website']; en=['established', 'type', 'motto', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'location', 'campus', 'campusSize', 'affiliations', 'mascot', 'website']; ja=[]
@@ -389,11 +405,14 @@ PASS | FACT.cross_language_drift | campusSize 跨语数值一致
 ==============================================================================
 验收结果：old_Q16952.json  QID=Q16952
 ==============================================================================
-汇总：通过 44 / 错误 6 / 待核 6 / 缺口 1
+汇总：通过 45 / 错误 8 / 待核 6 / 缺口 1
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+ERROR | STRUCT.key_snake_case | [zh] infobox[2] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[2] key `formerNames` 不是稳定 snake_case
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
 ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established', 'type', 'formerNames', 'president', 'students', 'undergraduates', 'postgraduates', 'doctoral', 'faculty', 'location', 'campus', 'affiliations', 'website']; en=['established', 'type', 'formerNames', 'president', 'students', 'undergraduates', 'postgraduates', 'doctoral', 'faculty', 'location', 'campus', 'affiliations', 'website']; ja=[]
@@ -476,11 +495,16 @@ ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('12683
 ==============================================================================
 验收结果：old_Q16955.json  QID=Q16955
 ==============================================================================
-汇总：通过 60 / 错误 8 / 待核 7 / 缺口 1
+汇总：通过 61 / 错误 14 / 待核 7 / 缺口 1
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+ERROR | STRUCT.key_snake_case | [zh] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [zh] infobox[14] key `campusSize` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[14] key `campusSize` 不是稳定 snake_case
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
 ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established', 'type', 'motto', 'formerNames', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'doctoral', 'faculty', 'staff', 'location', 'campus', 'campusSize', 'endowment', 'budget', 'affiliations', 'mascot', 'website']; en=['established', 'type', 'motto', 'formerNames', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'doctoral', 'faculty', 'staff', 'location', 'campus', 'campusSize', 'endowment', 'budget', 'affiliations', 'mascot', 'website']; ja=[]
@@ -584,16 +608,21 @@ ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('73'
          产出片段: "zh=('73',); en=('2023',)"
 PASS | FACT.cross_language_drift | budget 跨语数值一致
          产出片段: "('2020', '310')"
+ERROR | FACT.currency_drift | 跨语币种不一致（endowment）：zh=['CNY']; en=['¥']
+         产出片段: "zh=['CNY']; en=['¥']"
+ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
+         产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
 ==============================================================================
 
 ==============================================================================
 验收结果：old_Q221653.json  QID=Q221653
 ==============================================================================
-汇总：通过 43 / 错误 7 / 待核 5 / 缺口 2
+汇总：通过 44 / 错误 7 / 待核 5 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
@@ -677,11 +706,14 @@ PASS | FACT.cross_language_drift | budget 跨语数值一致
 ==============================================================================
 验收结果：old_Q336264.json  QID=Q336264
 ==============================================================================
-汇总：通过 48 / 错误 5 / 待核 5 / 缺口 1
+汇总：通过 49 / 错误 7 / 待核 5 / 缺口 1
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+ERROR | STRUCT.key_snake_case | [zh] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[3] key `formerNames` 不是稳定 snake_case
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
 ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established', 'type', 'motto', 'formerNames', 'president', 'students', 'undergraduates', 'postgraduates', 'faculty', 'staff', 'location', 'campus', 'affiliations', 'website']; en=['established', 'type', 'motto', 'formerNames', 'president', 'students', 'undergraduates', 'postgraduates', 'faculty', 'staff', 'location', 'campus', 'affiliations', 'website']; ja=[]
@@ -763,10 +795,11 @@ PASS | FACT.cross_language_drift | staff 跨语数值一致
 ==============================================================================
 验收结果：old_Q34433.json  QID=Q34433
 ==============================================================================
-汇总：通过 44 / 错误 5 / 待核 6 / 缺口 2
+汇总：通过 45 / 错误 6 / 待核 6 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
@@ -841,17 +874,24 @@ ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('08'
          产出片段: "zh=('08', '87'); en=('2024', '708')"
 PASS | FACT.cross_language_drift | budget 跨语数值一致
          产出片段: "('055', '2023', '24')"
+ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
+         产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
 ==============================================================================
 
 ==============================================================================
 验收结果：old_Q49088.json  QID=Q49088
 ==============================================================================
-汇总：通过 56 / 错误 9 / 待核 7 / 缺口 2
+汇总：通过 57 / 错误 14 / 待核 7 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+ERROR | STRUCT.key_snake_case | [zh] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [zh] infobox[13] key `campusSize` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[13] key `campusSize` 不是稳定 snake_case
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
 ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established', 'type', 'motto', 'formerNames', 'founder', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'location', 'campus', 'campusSize', 'endowment', 'budget', 'affiliations', 'accreditation', 'mascot', 'website']; en=['established', 'type', 'motto', 'formerNames', 'founder', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'location', 'campus', 'campusSize', 'endowment', 'budget', 'affiliations', 'accreditation', 'mascot', 'website']; ja=[]
@@ -948,16 +988,19 @@ ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('109
          产出片段: "zh=('109', '2019'); en=('14', '2024')"
 PASS | FACT.cross_language_drift | budget 跨语数值一致
          产出片段: "('2024',)"
+ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
+         产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
 ==============================================================================
 
 ==============================================================================
 验收结果：old_Q632558.json  QID=Q632558
 ==============================================================================
-汇总：通过 37 / 错误 6 / 待核 6 / 缺口 2
+汇总：通过 38 / 错误 6 / 待核 6 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
@@ -1036,11 +1079,14 @@ PASS | FACT.cross_language_drift | faculty 跨语数值一致
 ==============================================================================
 验收结果：old_Q738236.json  QID=Q738236
 ==============================================================================
-汇总：通过 45 / 错误 10 / 待核 5 / 缺口 2
+汇总：通过 46 / 错误 13 / 待核 5 / 缺口 2
 
 PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
 PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
 PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+ERROR | STRUCT.key_snake_case | [zh] infobox[2] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[2] key `formerNames` 不是稳定 snake_case
 ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
 ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
 ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established', 'type', 'formerNames', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'staff', 'location', 'campus', 'endowment', 'affiliations', 'website']; en=['established', 'type', 'formerNames', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'staff', 'location', 'campus', 'endowment', 'affiliations', 'website']; ja=[]
@@ -1121,5 +1167,7 @@ PASS | FACT.cross_language_drift | staff 跨语数值一致
          产出片段: "('2668',)"
 ERROR | FACT.cross_language_drift | 跨语事实漂移（endowment）：zh=('20', '31'); en=('2024', '33')
          产出片段: "zh=('20', '31'); en=('2024', '33')"
+ERROR | FACT.unit_drift | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M']; en=['SCALE_B']
+         产出片段: "zh=['SCALE_100M']; en=['SCALE_B']"
 
 ==============================================================================
