@@ -25,6 +25,17 @@ def sha(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def text_receipt(meta, seen=None):
+    # A verified session export is not a CLI text event.
+    mode = meta["retrieval"]
+    require(mode in {"cli_text_checked", "text_event_recorded_export_verified",
+                     "session_export_recovered"}, "unverified retrieval")
+    present = mode != "session_export_recovered"
+    require((seen is None or seen == present) and meta.get("cli_text_seen", present) is present
+            and meta.get("export_text_verified", True) is True, "wrong text provenance")
+    return dict(cli_text_seen=present, export_text_verified=True)
+
+
 def verify_call(kind, binding, cache, history):
     matches = [(path, data) for path in (cache / kind).glob("*.json")
                if (data := json.loads(read(path)))["pages"] == binding]
@@ -37,7 +48,8 @@ def verify_call(kind, binding, cache, history):
     require((meta["retrieval"] == "session_export_recovered") == ("text" not in data["cli_events"]),
             "CLI text evidence mismatch")
     require(meta["ended_ms"] >= meta["started_ms"] and len(meta["call_id"]) == 64, "bad call binding")
-    return dict(meta, kind=kind, request_sha256=path.stem)
+    return {**meta, "kind": kind, "request_sha256": path.stem,
+                **text_receipt(meta, "text" in data["cli_events"])}
 
 
 def bind_quote(page, quote, offset, call):

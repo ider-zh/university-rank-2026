@@ -19,12 +19,23 @@ def checked(path, expected):
     return json.loads(raw)
 
 
-def export(parts=PARTS):
+DECEMBER = Path("/mnt/nvme1/wikidata-research/full-20261207")
+DEC_MANIFEST = "3931926d7c6d5a6dd863c6dd8bd7a83b111ca065986b1485c79a3cc7ebae6af1"
+DEC_AUDIT = "dcae8e0a4288b3eb36cf2b8fcdc0d548e28fef8044ebf71e5c8f4bdb94622747"
+
+
+def export(parts=PARTS, *, december=False):
     import duckdb
-    manifest = checked(ROOT / "manifest.json", MANIFEST)
-    audit = checked(ROOT / "completion-audit-20261104T121815.477679738Z/report.json", AUDIT)
-    status = json.loads((ROOT / "status.json").read_text())
-    if not (manifest["snapshot_id"] == "20261026" and manifest["scan_complete"]
+    root, version, mh, ah, stamp = (
+        (DECEMBER, "20261207", DEC_MANIFEST, DEC_AUDIT, "20261219T005623.186544224Z")
+        if december else (ROOT, "20261026", MANIFEST, AUDIT, "20261104T121815.477679738Z"))
+    manifest = checked(root / "manifest.json", mh)
+    audit = checked(root / f"completion-audit-{stamp}/report.json", ah)
+    status = json.loads((root / "status.json").read_text())
+    if december and (not TARGETS <= parts.keys() or manifest["publication_allowed"] is not False
+                     or status["publication_allowed"] is not False):
+        raise ValueError("unexpected projection scope")
+    if not (manifest["snapshot_id"] == version and manifest["scan_complete"]
             and manifest["projection_counts_audit_passed"] and manifest["raw_byte_audit_passed"]
             and manifest["source_verification"]["source"]["checksum_verified"]
             and status["scan_complete"] and status["status"] == "complete"
@@ -34,7 +45,7 @@ def export(parts=PARTS):
     db = duckdb.connect(":memory:", config={"threads": 2, "memory_limit": "2GB"})
     entities = {}
     for qid, part in parts.items():
-        base = ROOT / f"batches/part-{part:06d}"
+        base = root / f"batches/part-{part:06d}"
         def query(table, fields, extra=""):
             return db.execute(f"SELECT {fields} FROM read_parquet(?) WHERE entity_id=? {extra}",
                               [str(base / table / "*.parquet"), qid]).fetchall()
@@ -51,15 +62,29 @@ def export(parts=PARTS):
         for prop, obj, sid, rank, snaktype, count in statements:
             if obj not in TARGETS or snaktype != "value":
                 continue
-            if count:
+            qualifiers = {}
+            if december:
+                [(raw,)] = query("entities", "raw_json")
+                doc = json.loads(raw)
+                [claim] = [c for c in doc["claims"][prop] if c["id"] == sid]
+                qualifiers = claim.get("qualifiers", {})
+                if (doc["id"] != qid or claim["rank"] != rank or len(qualifiers) != count
+                        or claim["mainsnak"]["datavalue"]["value"]["id"] != obj):
+                    raise ValueError("raw statement mismatch")
+                entity.setdefault("references", {})[sid] = claim.get("references", [])
+            elif count:
                 raise ValueError("qualified claim needs individual review")
             entity["claims"].append({"property": prop, "object": obj, "claim_id": sid,
-                                     "rank": rank, "qualifiers": {}})
+                                     "rank": rank, "qualifiers": qualifiers})
     return dict(snapshot_id=manifest["snapshot_id"], scan_complete=True, publication_allowed=False,
-                manifest_sha256=MANIFEST, audit_sha256=AUDIT, entities=entities)
+                manifest_sha256=mh, audit_sha256=ah, entities=entities)
 
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:] == ["--december"]:
+        parts = json.loads(Path("pilot/parts-20261207.json").read_text())
+        print(json.dumps(export(parts, december=True), sort_keys=True, indent=2))
+        sys.exit()
     parts = PARTS if len(sys.argv) == 1 else {**{t: PARTS[t] for t in TARGETS}, **json.loads(Path(sys.argv[1]).read_text())}
     print(json.dumps(export(parts), sort_keys=True, indent=2, ensure_ascii=True))
