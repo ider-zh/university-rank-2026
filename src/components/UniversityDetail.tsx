@@ -7,7 +7,7 @@ import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
 import Gaokao from './Gaokao';
 import SchoolProfileView from './SchoolProfile';
-import { copyFor, profileDisplayName, profileUrl, validateSchoolProfile } from '../lib/school-profile.mjs';
+import { copyFor, profileApiUrl, profileDisplayName, profileUrl, validateSchoolProfile } from '../lib/school-profile.mjs';
 import type { SchoolProfile } from '../lib/school-profile-types';
 import { schoolFor, schoolByCode, admissionSchools, profilePath } from '../lib/gaokao-schools';
 import { gaokaoAllowed } from '../lib/gaokao-gate.mjs';
@@ -121,16 +121,35 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
     setOverview(null);
     setSchoolProfile(null);
     setProfileState('loading');
-    fetch(profileUrl(release, id), { signal: controller.signal })
-      .then(async (response) => (response.ok ? response.json() : null))
-      .then((value) => {
+    const apiBase = (import.meta.env as Record<string, string | undefined>).PUBLIC_PROFILE_API_BASE;
+    const requestProfile = async () => {
+      if (apiBase !== undefined) {
+        try {
+          const response = await fetch(profileApiUrl(apiBase, id, release), { signal: controller.signal });
+          if (response.ok) return { value: await response.json(), viaApi: true };
+        } catch (error) {
+          if ((error as Error).name === 'AbortError') throw error;
+          // The read-only API is optional at runtime; static release files remain the fallback.
+        }
+      }
+      const response = await fetch(profileUrl(release, id), { signal: controller.signal });
+      return { value: response.ok ? await response.json() : null, viaApi: false };
+    };
+    requestProfile()
+      .then(({ value, viaApi }) => {
         if (controller.signal.aborted) return;
         if (!value) { setProfileState('missing'); return; }
-        const result = validateSchoolProfile(value, { release, qid: id });
+        const result = validateSchoolProfile(
+          value,
+          { qid: id, release: viaApi ? value.release : release },
+          { fallbackLocale: 'en', allowReleaseFallback: viaApi },
+        );
         if (result.ok) { setSchoolProfile(result.profile); setProfileState('ok'); }
         else { setProfileState('invalid'); console.warn('school-profile contract rejected', id, result.issues); }
       })
-      .catch(() => { if (!controller.signal.aborted) setProfileState('missing'); });
+      .catch((error) => {
+        if (!controller.signal.aborted && (error as Error).name !== 'AbortError') setProfileState('missing');
+      });
     fetch(`/overviews/${release}/${id}.json`,{signal:controller.signal})
       .then(async r=>r.ok?r.json():null).then(value=>{if(value?.id===id&&value.release===release)setOverview(value);}).catch(()=>{});
     if (introductionIds.includes(id)) {

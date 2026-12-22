@@ -7,7 +7,7 @@ import { languages, labels, type Language } from '../../../lib/gaokao-copy';
 export function getStaticPaths(){return languages.map(locale=>({params:{locale}}));}
 const locale=Astro.params.locale as Language;
 ---
-<Layout title={labels(locale).profile} locale={locale} alternate={`/${locale==='zh'?'en':'zh'}/university/`}>
+<Layout title={labels(locale).profile} locale={locale} locales={['zh','en','ja']} alternate={`/${locale==='zh'?'en':'zh'}/university/`}>
   <a class="mt-10 inline-block text-sm text-muted underline-offset-4 hover:underline" href={`/${locale === 'ja' ? 'zh' : locale}/#rankings`}>← {locale==='zh'?'大学排名':locale==='ja'?'大学ランキング':'University rankings'}</a>
   <div lang={locale === 'ja' ? 'en' : locale}>
     <UniversityDetail locale={locale} baseUrl={catalogUrl} release={catalogRelease} mediaUrl={mediaUrl} introductionIds={introductionIds} client:load />

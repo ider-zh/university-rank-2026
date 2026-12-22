@@ -51,7 +51,7 @@ const heroName =
 const profileSample = import.meta.env.PUBLIC_SCHOOL_PROFILE_SAMPLE === 'true';
 const copy = copyFor(locale);
 ---
-<Layout title={heroName} locale={locale} alternate={`/${zh ? 'en' : 'zh'}/university/${university.id}/`}>
+<Layout title={heroName} locale={locale} locales={['zh', 'en', 'ja']} alternate={`/${zh ? 'en' : 'zh'}/university/${university.id}/`}>
   <a href={`/${locale}/#rankings`} class="mt-10 inline-block text-sm text-muted underline-offset-4 hover:underline">← {zh ? '大学排名' : locale === 'ja' ? '大学ランキング' : 'University rankings'}</a>
   <SchoolHeader name={heroName} englishName={university.names.en}
     country={countryName(university.countryCode, catalogLocale) || ''} locale={catalogLocale}

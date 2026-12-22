@@ -25,10 +25,13 @@ test('both routes title a ja page with the profile name', () => {
   assert.match(component, /<SchoolHeader name=\{heroName\}/);
 });
 
-test('dynamic school page fetches, validates and falls back', () => {
+test('dynamic school page uses the profile API, then static JSON, with English fallback', () => {
   const component = read('src/components/UniversityDetail.tsx');
+  assert.match(component, /profileApiUrl\(apiBase, id, release\)/);
   assert.match(component, /profileUrl\(release, id\)/);
-  assert.match(component, /validateSchoolProfile\(value, \{ release, qid: id \}\)/);
+  assert.match(component, /validateSchoolProfile\(/);
+  assert.match(component, /fallbackLocale: 'en'/);
+  assert.match(component, /allowReleaseFallback: viaApi/);
   assert.match(component, /setProfileState\('invalid'\)/);
   assert.match(component, /showSummary=\{!schoolProfile\}/);
   assert.match(component, /mode=\{schoolProfile\?'rankings-only':'full'\}/);

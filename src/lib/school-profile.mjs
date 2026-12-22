@@ -56,6 +56,77 @@ export function profileUrl(release, qid) {
   return `/school-profiles/v1/${release}/${qid}.json`;
 }
 
+// Tom's read-only profile API. An empty base means the frontend is served by
+// the same origin/gateway and uses a relative /api route.
+export function profileApiUrl(apiBase, qid, release) {
+  if (typeof qid !== 'string' || !QID.test(qid)) throw new Error('invalid school-profile qid');
+  const base = typeof apiBase === 'string' ? apiBase.trim().replace(/\/+$/, '') : '';
+  if (base && !/^https?:\/\/[^\s/]+(?::\d+)?(?:\/[^\s]*)?$/.test(base)) {
+    throw new Error('invalid school-profile API base');
+  }
+  let query = '';
+  if (release !== undefined && release !== null && release !== '') {
+    if (typeof release !== 'string' || !RELEASE.test(release)) throw new Error('invalid school-profile release');
+    query = `?release=${encodeURIComponent(release)}`;
+  }
+  return `${base}/api/v1/universities/${qid}/profile${query}`;
+}
+
+function cloneField(field) {
+  return { key: field.key, label: field.label, valueMd: field.valueMd };
+}
+
+// Missing ja/zh copy falls back field-by-field to English without hiding
+// invalid Markdown in fields that are present. The strict build-time files
+// remain complete; this is used for runtime API/legacy fallback responses.
+function withEnglishFieldFallback(input) {
+  if (!isPlainObject(input) || !isPlainObject(input.locales) || !isPlainObject(input.locales.en)) {
+    return { value: input, fallbackPaths: [] };
+  }
+  const value = structuredClone(input);
+  const en = value.locales.en;
+  const fallbackPaths = [];
+  for (const locale of ['zh', 'ja']) {
+    const path = `locales.${locale}`;
+    let entry = value.locales[locale];
+    if (!isPlainObject(entry)) {
+      value.locales[locale] = structuredClone(en);
+      fallbackPaths.push(path);
+      continue;
+    }
+    if (!nonEmptyString(entry.descriptionMd, MAX_DESCRIPTION) && nonEmptyString(en.descriptionMd, MAX_DESCRIPTION)) {
+      entry.descriptionMd = en.descriptionMd;
+      fallbackPaths.push(`${path}.descriptionMd`);
+    }
+    if (!Array.isArray(entry.infobox) || !Array.isArray(en.infobox)) {
+      if (Array.isArray(en.infobox)) {
+        entry.infobox = en.infobox.map(cloneField);
+        fallbackPaths.push(`${path}.infobox`);
+      }
+      continue;
+    }
+    const localByKey = new Map(
+      entry.infobox
+        .filter((field) => isPlainObject(field) && typeof field.key === 'string')
+        .map((field) => [field.key, field]),
+    );
+    entry.infobox = en.infobox.map((enField) => {
+      const local = localByKey.get(enField.key);
+      if (!local) {
+        fallbackPaths.push(`${path}.infobox.${enField.key}`);
+        return cloneField(enField);
+      }
+      const label = nonEmptyString(local.label, MAX_LABEL) ? local.label.trim() : enField.label;
+      const valueMd = nonEmptyString(local.valueMd, MAX_VALUE) ? local.valueMd.trim() : enField.valueMd;
+      if (label !== local.label || valueMd !== local.valueMd) {
+        fallbackPaths.push(`${path}.infobox.${enField.key}`);
+      }
+      return { key: enField.key, label, valueMd };
+    });
+  }
+  return { value, fallbackPaths };
+}
+
 export function isProfileLocale(value) {
   return PROFILE_LOCALES.includes(value);
 }
@@ -183,17 +254,28 @@ export function parseMarkdown(text) {
 
 /**
  * @param {unknown} value parsed JSON
- * @param {{release:string,qid:string}} expected
+ * @param {{release?:string,qid:string}} expected
+ * @param {{fallbackLocale?:'en',allowReleaseFallback?:boolean}} [options]
  */
-export function validateSchoolProfile(value, expected) {
+export function validateSchoolProfile(value, expected, options = {}) {
   const issues = [];
-  const warnings = [];
+  let warnings = [];
+  let fallbackPaths = [];
+  if (options.fallbackLocale === 'en') {
+    const fallback = withEnglishFieldFallback(value);
+    value = fallback.value;
+    fallbackPaths = fallback.fallbackPaths;
+  }
   if (!isPlainObject(value)) {
     return { ok: false, issues: [issue('not-an-object', '', 'profile must be a JSON object')] };
   }
   if (value.schemaVersion !== PROFILE_SCHEMA)
     issues.push(issue('schema-version', 'schemaVersion', `expected ${PROFILE_SCHEMA}`));
-  if (value.release !== expected.release)
+  if (
+    !options.allowReleaseFallback &&
+    expected.release !== undefined &&
+    value.release !== expected.release
+  )
     issues.push(issue('release-mismatch', 'release', `expected ${expected.release}`));
   if (value.qid !== expected.qid)
     issues.push(issue('qid-mismatch', 'qid', `expected ${expected.qid}`));
@@ -259,9 +341,17 @@ export function validateSchoolProfile(value, expected) {
   if (orders.length === PROFILE_LOCALES.length && new Set(orders).size > 1)
     issues.push(issue('field-order', 'locales', 'infobox keys must use the same order in zh, en and ja'));
   if (issues.length) return { ok: false, issues, warnings };
+  warnings = [
+    ...fallbackPaths.map((path) => ({
+      code: 'english-field-fallback',
+      path,
+      detail: 'Missing localized field was filled from English.',
+    })),
+    ...warnings,
+  ];
   const profile = {
     schemaVersion: PROFILE_SCHEMA,
-    release: expected.release,
+    release: options.allowReleaseFallback ? value.release : expected.release,
     qid: expected.qid,
     locales: Object.fromEntries(
       PROFILE_LOCALES.map((locale) => [
