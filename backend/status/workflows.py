@@ -182,55 +182,77 @@ def catalog_pool(release, home=None):
     return None
 
 
-def discovery_four(now, db, data):
-    # Roster/coverage/events/queue schema. Counters come from the news-side aggregate
-    # row; recent work, leases and usage come from dispatch events. The queue order is
-    # the dispatch position, not retry time.
-    cov = db.execute("""SELECT release,updatedAt,total,attempted,active,ready,deferred,running
-                       FROM discovery_coverage ORDER BY updatedAt DESC LIMIT 1""").fetchone()
-    if not cov:
-        raise ValueError()
-    release, updated_ms, total_c, attempted, sources, ready, deferred, _running = cov
-    roster = db.execute("SELECT count(DISTINCT qid) FROM discovery_roster").fetchone()[0]
-    queue = [task(qid, None, "queued") for qid, in db.execute(
-        "SELECT qid FROM discovery_queue ORDER BY position LIMIT 3")]
-    live, finished, usage_bins = [], [], [0]*24
-    for qid, started, ended, status, lease, tin, tout in db.execute(
-            """SELECT qid,startedAt,finishedAt,status,leaseUntil,inputTokens,outputTokens
-               FROM discovery_events"""):
-        if status == "running" and (lease or 0) > now*1000:
-            live.append(task(qid, int((started or now*1000))//1000, "running"))
-        if ended:
-            at = int(ended)//1000
-            result = "done" if status in ("active", "done", "succeeded") else "failed"
-            item = task(qid, at, result)
-            finished.append((int(ended), at, item))
-            tokens = (tin or 0) + (tout or 0)
-            if tokens:
-                age = now//3600 - at//3600
-                if 0 <= age < 24:
-                    usage_bins[23-age] += tokens
-    finished.sort(key=lambda x: x[0], reverse=True)
+def discovery_four(now, db, data, labels=None, extra=()):
+    coverage = db.execute("""SELECT updatedAt,total,attempted,active,ready,deferred
+                             FROM discovery_coverage WHERE id=1""").fetchone()
+    if not coverage:
+        raise ValueError("Coverage not initialized")
+    updated, total, attempted, sources, ready, deferred = coverage
+    count, unique = db.execute("SELECT count(*),count(DISTINCT qid) FROM discovery_roster").fetchone()
+    if not total or total != count or unique != total or not all(
+            type(v) is int and 0 <= v <= total for v in (attempted,sources,ready,deferred)):
+        raise ValueError("Inconsistent discovery roster")
+    ms = now * 1000
+    start = (now//3600 - 23)*3600000
+    end = ms + 1000
+    live = [task(q, started//1000, "running",until=lease) for q,started,lease in db.execute("""
+        SELECT e.qid,e.startedAt,e.leaseUntil FROM discovery_events e JOIN discovery_roster USING(qid)
+        WHERE e.status='running' AND e.finishedAt IS NULL AND e.leaseUntil>?
+        ORDER BY e.startedAt,e.id""",(ms,))]
+    queue = [task(q,None,"queued") for q, in db.execute("""
+        SELECT q.qid FROM discovery_queue q JOIN discovery_roster USING(qid)
+        WHERE NOT EXISTS (SELECT 1 FROM discovery_events e WHERE e.qid=q.qid
+            AND e.status='running' AND e.finishedAt IS NULL AND e.leaseUntil>?)
+        ORDER BY q.position LIMIT 3""",(ms,))]
+    recent = [task(q,ended//1000,"done" if status=="active" else status)
+              for q,ended,status in db.execute("""
+        SELECT qid,finishedAt,status FROM discovery_events
+        WHERE finishedAt IS NOT NULL AND finishedAt<? AND status!='running'
+        ORDER BY finishedAt DESC,id DESC LIMIT 3""",(end,))]
+    # A missing token pair is unknown, including when just one half was recorded.
+    # Calls with a complete pair contribute their measured usage, including zero.
+    hours, bins = [0]*24, [None]*24
+    calls = metered = failed = 0
+    for ended,status,n,tin,tout in db.execute("""
+        SELECT finishedAt,status,calls,inputTokens,outputTokens FROM discovery_events
+        WHERE finishedAt>=? AND finishedAt<? AND status!='running'""",(start,end)):
+        i = (ended-start)//3600000
+        hours[i] += 1
+        failed += status != "active"
+        if type(n) is not int or n < 0:
+            raise ValueError("Invalid discovery call count")
+        calls += n
+        if n and all(type(v) is int and v >= 0 for v in (tin,tout)):
+            bins[i] = (bins[i] or 0) + tin + tout
+            metered += n
+    if labels is not None:
+        keys = {x["school"] for x in recent + live + queue} | set(extra)
+        for key in keys:
+            row = db.execute("SELECT zh,en FROM discovery_roster WHERE qid=?",(key,)).fetchone()
+            if row:
+                labels[key] = list(row)
     return dict(state="stopped" if not data["translator"]["running"] else
-                "running" if live else "queued" if ready or queue else "idle",
-                total=roster or total_c, completed=attempted,
-                failed=sum(item["result"] == "failed" for _, _, item in finished),
-                sources=sources, backlog=ready, retries=deferred,
-                active=len(live), current=live, queued=queue,
-                recent=[x[2] for x in finished[:3]],
-                hours=history((at for _, at, _ in finished), now),
-                tokenHours=usage_bins, tokens=None)
+                "running" if live else "queued" if ready else "backoff" if deferred else "idle",
+                total=total, completed=attempted, sources=sources, failed=failed, coverageAt=updated//1000,
+                backlog=ready, retries=deferred, active=len(live), current=live, queued=queue,
+                recent=recent, hours=hours, calls=calls, meteredCalls=metered,
+                tokenHours=bins, tokens=sum(v for v in bins if v is not None) if metered else None)
 
 
-def discovery(now, readonly, news, data, pool=None):
-    # Per-school source checks. Coverage is reported against the ranked pool and the
-    # queue that has been seeded from it, so the page never implies a fixed total.
+def discovery(now, readonly, news, data, pool=None, labels=None, extra=()):
     with readonly(news/"discovery.sqlite") as db:
+        # collect.readonly already starts a transaction. Keep the same snapshot
+        # for schema detection, coverage, dispatch order, usage and label lookups.
+        if not db.in_transaction:
+            db.execute("PRAGMA query_only=ON")
+            db.execute("BEGIN")
         tables = {r[0] for r in db.execute(
             "SELECT name FROM sqlite_master WHERE type='table'")}
-        if {"discovery_roster", "discovery_coverage",
-                "discovery_events", "discovery_queue"} <= tables:
-            return discovery_four(now, db, data)
+        required = {"discovery_roster","discovery_coverage","discovery_events","discovery_queue"}
+        if required & tables:
+            if not required <= tables:
+                raise ValueError("Incomplete discovery schema")
+            return discovery_four(now, db, data, labels, extra)
         release = os.environ.get("CATALOG") or db.execute(
             "SELECT release FROM discovery GROUP BY release ORDER BY count(*) DESC LIMIT 1").fetchone()[0]
         rows = db.execute("SELECT qid,data FROM discovery WHERE release=?", (release,)).fetchall()
@@ -266,11 +288,16 @@ def discovery(now, readonly, news, data, pool=None):
                 hours=history((x["at"] for x in done), now))
 
 
-def sample(now, readonly, news, data):
+def sample(now, readonly, news, data, labels=None):
     out = {}
+    def news_discovery():
+        translation_tasks = out.get("translation",{})
+        extra = [item["school"] for group in ("recent","current","queued")
+                 for item in translation_tasks.get(group,[])[:3] if "school" in item]
+        return discovery(now,readonly,news,data,labels=labels,extra=extra)
     for key, fn in dict(ranking=lambda:ranking(now,readonly),profile=lambda:profiles(now),
-                        discovery=lambda:discovery(now,readonly,news,data),
                         translation=lambda:translation(now,readonly,news,data),
+                        discovery=news_discovery,
                         campus=lambda:photos(now)).items():
         try:
             out[key] = dict(fn(),at=now)

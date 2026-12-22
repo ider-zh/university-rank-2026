@@ -156,9 +156,9 @@ def module(name, now):
         return result
 
 
-def snapshot(now):
+def snapshot(now, labels=None):
     result = {}
-    jobs = dict(news=news,translation=translation,discovery=discovery,slots=slots,photos=photos)
+    jobs = dict(news=news,translation=translation,slots=slots,photos=photos)
     for name, spec in MODULES.items():
         if spec["mode"]=="events":
             jobs[name] = lambda t, key=name: module(key,t)
@@ -176,10 +176,31 @@ def snapshot(now):
         except Exception:
             result[name] = {"state":"missing"}
     from workflows import sample
-    result["workflows"] = sample(now, readonly, NEWS, result)
+    result["workflows"] = sample(now, readonly, NEWS, result, labels)
+    flow = result["workflows"]["discovery"]
+    if "coverageAt" in flow:
+        result["discovery"] = dict(at=now,tasks=flow["completed"],ok=flow["sources"],
+            backlog=flow["backlog"],anomalies=flow["failed"],heartbeat=flow["coverageAt"])
+    elif "enqueued" in flow:
+        try:
+            result["discovery"] = dict(at=now,**discovery(now))
+        except Exception:
+            result["discovery"] = {"state":"missing"}
+    else:
+        result["discovery"] = {"state":"missing"}
     return result
+
+
+def save_snapshot(path, result, labels):
+    # A separate local allowlist binds only visible school IDs to roster names.
+    # It is never a public route. A mismatched pair falls back to static labels.
+    if labels:
+        save(path.with_name("news-labels.json"),labels)
+        result["newsLabelsHash"] = sha256(path.with_name("news-labels.json").read_bytes()).hexdigest()
+    save(path,result)
 
 
 if __name__ == "__main__":
     os.umask(0o077)
-    save(STATE/"public"/"snapshot.json",snapshot(int(time.time())))
+    labels = {}
+    save_snapshot(STATE/"public"/"snapshot.json",snapshot(int(time.time()),labels),labels)

@@ -88,6 +88,7 @@ const flowNames={
   campus:'校园图片发现|Campus photos|キャンパス写真'
 };
 const flowState={...states,backoff:'等待重试|Retry wait|再試行待ち',running:'运行中|Running|実行中',queued:'排队中|Queued|待機中',
+  quarantined:'待核验|Needs verification|確認待ち',deferred:'延后重试|Deferred|再試行待ち',interrupted:'已中断|Interrupted|中断',
   attention:'待处理|Review|要確認',idle:'空闲|Idle|待機',complete:'已结束|Finished|終了',
   stopped:states.down,unconnected:states.pending,done:'已完成|Done|完了',failed:'失败|Failed|失敗',blocked:'阻塞|Blocked|保留'};
 let chosen='campus';
@@ -100,7 +101,8 @@ function taskName(job){
     number(job.retryAt)?t('重试|Retry|再試行')+' × '+value(job.retries)+' · '+date(job.retryAt).slice(5,16):'',
     number(job.photos)?value(job.photos)+t(' 张候选| candidates| 枚の候補'):''].filter(Boolean).join(' · ')||'—';
 }
-function flowDetail(key,f){
+function flowDetail(key,f={state:'missing'}){
+  const measured=key==='discovery'&&number(f.coverageAt);
   const unavailable=['missing','stale','unconnected'].includes(f.state);
   const list=(k,label)=>'<h4>'+t(label)+'</h4>'+((f[k]||[]).map(j=>
     row('<b>'+taskName(j)+'</b>','<small>'+(number(j.at)&&k==='recent'?date(j.at).slice(5,16)+' · ':'')+t(flowState[j.result]||states.missing)+'</small>')).join('')||
@@ -111,31 +113,34 @@ function flowDetail(key,f){
     profile:'Wikipedia 正文和信息框 · 中英日|Wikipedia · ZH / EN / JA|Wikipedia 本文・情報欄 · 中英日',
     website:'初筛后启动深采，尚无独立上报|Deep research follows screening. No feed yet.|選考後に詳細調査。未接続',
     translation:'标题与摘要 · 待处理仅计标题|Titles and summaries · title queue only|見出しと要約・待ち件数は見出しのみ',
-    discovery:'全量榜单院校 · 每校独立确认新闻源|Every ranked university · per-school source check|全ランキング大学・学校ごとに配信元を確認',
+    discovery:'按院校核验新闻源|News sources checked by university|大学ごとにニュース配信元を確認',
     campus:'临时补采 · 当前学校按批次顺序推断|Photo top-up · current school inferred from batch order|追加収集・現在の学校は処理順から推定'
   };
   return '<h3>'+t(flowNames[key])+'</h3><p>'+t(info[key])+'</p>'+
-   (number(f.total)?'<p>'+t(key==='discovery'?'已巡检|Checked|確認済み':'已结束|Finished|終了')+' '+fmt(f.completed)+' / '+fmt(f.total)+' · '+t('失败或阻塞|Failed or blocked|失敗・保留')+' '+value(f.failed)+'</p>':'')+
+   (number(f.total)?'<p>'+t(key==='discovery'?'已巡检院校|Universities checked|確認済み大学':'已结束|Finished|終了')+' '+fmt(f.completed)+' / '+fmt(f.total)+'</p>':'')+
+   (number(f.failed)?'<p>'+t(measured?'待核验、延后或中断的巡检次数 · 24 小时|Checks needing verification, deferred or interrupted · 24 h|確認待ち・延期・中断の件数 · 24時間':'失败或阻塞|Failed or blocked|失敗・保留')+' '+fmt(f.failed)+'</p>':'')+
    (number(f.enqueued)&&number(f.total)&&f.enqueued!==f.total?'<p>'+t('已入队|Enqueued|キュー済み')+' '+fmt(f.enqueued)+'</p>':'')+
-   (number(f.sources)?'<p>'+t('已有来源|Sources found|ソース確認済み')+' '+fmt(f.sources)+'</p>':'')+
+   (number(f.sources)?'<p>'+t('已有新闻源的院校|Universities with news sources|配信元がある大学')+' '+fmt(f.sources)+'</p>':'')+
    (number(f.retries)?'<p>'+t('待重试|Awaiting retry|再試行待ち')+' '+fmt(f.retries)+'</p>':'')+
-   (number(f.at)?'<p><small>'+t('更新|Updated|更新')+' '+date(f.at)+'</small></p>':'')+
+   (number(f.at)?'<p><small>'+t('更新|Updated|更新')+' '+date(measured?f.coverageAt:f.at)+'</small></p>':'')+
    (number(f.photos)?'<p>'+fmt(f.photos)+t(' 张候选，待审核| candidates pending review| 枚の候補・審査前')+'</p>':'')+
    list('current','正在处理|In progress|処理中')+list('recent','最近结束|Latest results|直近の結果')+list('queued','接下来|Up next|次の処理')+
-   '<h4>Token · 24 h</h4><b>'+value(f.tokens)+'</b>'+(number(f.tokens)?'':' <small>'+t('无独立计量|Not metered separately|個別集計なし')+'</small>');
+   (measured&&number(f.calls)?'<h4>'+t('模型调用次数 · 24 小时|Model calls · 24 h|モデル呼び出し回数 · 24時間')+'</h4><b>'+fmt(f.calls)+'</b>':'')+
+   (number(f.tokens)?'<h4>'+t('已记录的输入与输出 Token · 24 小时|Recorded input and output tokens · 24 h|記録済みの入出力トークン · 24時間')+'</h4><b>'+fmt(f.tokens)+'</b>'+
+    (number(f.meteredCalls)?' <small> · '+fmt(f.meteredCalls)+' '+t(f.meteredCalls===1?'次调用|call|回の呼び出し':'次调用|calls|回の呼び出し')+'</small>':''):'');
 }
 function workflowView(s){
  const w=s.workflows,m=s.data.model||{};
  if(!w)return '<p>'+t(states.missing)+'</p>';
- const alerts=[],keys=Object.keys(flowNames);
+ const alerts=[],keys=Object.keys(flowNames).filter(k=>w[k]);
  for(const k of keys){
    const f=w[k];
    if(f.dailyFailed)alerts.push(t('校园图片日常批次失败|Daily photo run failed|写真の日次処理失敗'));
    if(['backoff','stopped','missing','stale','unconnected'].includes(f.state))alerts.push(t(flowNames[k])+' · '+t(flowState[f.state]));
-   if(f.failed)alerts.push(t(flowNames[k])+' '+fmt(f.failed)+t(' 项异常| issues| 件要確認'));
+   if(f.failed&&k!=='discovery')alerts.push(t(flowNames[k])+' '+fmt(f.failed)+t(' 项异常| issues| 件要確認'));
  }
  const delta=number(m.h1)&&m.h2>0?((m.h1/m.h2-1)*100).toFixed(1)+'%':'—';
- const heat=(bins)=>!bins?'—':'<span class="heat">'+bins.map((v,i)=>{
+ const heat=(bins)=>!bins||!number(s.window?.start)?'—':'<span class="heat">'+bins.map((v,i)=>{
    const label=date(s.window.start+i*3600).slice(5,13)+':00 · '+value(v);
    return '<i title="'+label+'" aria-label="'+label+'" class="l'+(v?Math.ceil(Math.sqrt(v/Math.max(...bins))*4):0)+'"></i>';
  }).join('')+'</span>';
@@ -174,6 +179,7 @@ function render(){
   if(!d){main.innerHTML=intro+'<h2>'+t(states.missing)+'</h2>';return}
   const get=k=>d[k]||{state:'missing'};
   const model=get('model'),disc=get('discovery'),tr=get('translation');
+  const dispatch=number(snapshot.workflows?.discovery?.coverageAt);
   const services=['api','collector','translator','slots'].map(k=>{
     const x=get(k);
     return '<div><small>'+t(labels[k])+'</small>'+(k==='slots'&&x.state==='ok'?'<b>'+fmt(x.active)+' '+t('执行中|running|実行中')+'</b>':
@@ -192,9 +198,11 @@ function render(){
     '<div class="grid batches"><section class="card">'+heading('模型调用|Model requests|モデル呼び出し',model)+
     (model.state==='ok'?'<div class="split">'+pair('今日请求|Today|本日',fmt(model.tasks))+pair(success,rate(model))+pair('失败|Failures|失敗',fmt(model.tasks-model.ok))+'</div>'+latest(model):'')+
     '</section><section class="card">'+heading(labels.discovery,disc)+
-    (number(disc.tasks)?'<div class="split">'+pair('已巡检院校|Checked|確認済み',fmt(disc.tasks))+pair('活跃|Active|稼働中',fmt(disc.ok))+
-      pair('隔离|Quarantined|隔離',fmt(disc.anomalies))+(number(disc.backlog)?pair('待巡检|Pending|未確認',fmt(disc.backlog)):'')+'</div><p>'+
-      t('最近巡检|Last check|直近の確認')+' '+date(disc.heartbeat)+'</p>':'')+
+    (number(disc.tasks)?'<div class="split">'+pair('已巡检院校|Universities checked|確認済み大学',fmt(disc.tasks))+
+      pair(dispatch?'已有新闻源的院校|Universities with news sources|配信元がある大学':'活跃|Active|稼働中',fmt(disc.ok))+
+      (dispatch?'':pair('隔离|Quarantined|隔離',fmt(disc.anomalies)))+
+      (number(disc.backlog)?pair(dispatch?'可立即巡检|Ready for checks|確認可能':'待巡检|Pending|未確認',fmt(disc.backlog)):'')+'</div><p>'+
+      t(dispatch?'调度更新|Schedule updated|更新時刻':'最近巡检|Last check|直近の確認')+' '+date(disc.heartbeat)+'</p>':'')+
     '</section><section class="card">'+heading(labels.translation,tr)+
     (tr.state==='ok'?'<div class="split">'+pair('今日译文|Today|本日',fmt(tr.today))+pair('累计译文|Total|累計',fmt(tr.total))+
       pair('待译标题|Titles pending|未翻訳の見出し',fmt(tr.backlog))+'</div>'+latest(tr):'')+'</section></div>'+

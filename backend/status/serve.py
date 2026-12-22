@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import time
 import hashlib
+import re
+import unicodedata
 
 ALLOWED = {
     "news":"start last total added updated", "photos":"start last total added updated",
@@ -62,16 +64,44 @@ def schools(path):
     return {}
 
 
+def news_schools(path, expected):
+    if not isinstance(expected,str) or not re.fullmatch("[0-9a-f]{64}",expected):
+        return {}
+    try:
+        raw = path.read_bytes()
+        if len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=expected:
+            return {}
+        names = json.loads(raw)
+        if isinstance(names,dict) and len(names)<=32:
+            return {q:v for q,v in names.items() if re.fullmatch(r"Q[1-9][0-9]*",q)}
+    except (OSError,ValueError):
+        pass
+    return {}
+
+
+def school_name(text):
+    if not isinstance(text,str) or not 1<=len(text)<=240:
+        return None
+    normalized = unicodedata.normalize("NFKC",text)
+    if (any(unicodedata.category(c).startswith("C") for c in normalized)
+            or re.search(r"Q[0-9]+|[<>@{}\\]|://|www\.|\b(?:token|secret|password|bearer|api_key)\b",normalized,re.I)
+            or not any(c.isalpha() for c in normalized)):
+        return None
+    return text.strip()
+
+
 def public_task(item, labels):
     result = {k:item[k] for k in ("at","photos","seq","retries","retryAt") if valid(item.get(k))}
-    for k, options in {"result":("done","failed","blocked","running","queued"),
+    for k, options in {"result":("done","failed","blocked","running","queued","quarantined","deferred","interrupted"),
                        "kind":("title","summary"),"target":("zh","en","ja")}.items():
         if item.get(k) in options:
             result[k] = item[k]
     key = item.get("school")
-    if isinstance(key,str) and key in labels:
-        zh,en = labels[key]
-        result["school"] = dict(zh=zh or en,en=en)
+    names = labels.get(key) if isinstance(key,str) else None
+    if isinstance(names,list) and len(names)==2:
+        zh,en = map(school_name,names)
+        if en or zh:
+            result["school"] = dict(zh=zh or en,en=en or zh)
     return result
 
 
@@ -80,23 +110,33 @@ def workflow(item, now, labels):
         return {"state":"missing"}
     if not -5 <= now-item["at"] <= 120 or item["at"]//3600 != now//3600:
         return {"state":"stale"}
+    if "coverageAt" in item and (not valid(item["coverageAt"]) or not -5<=now-item["coverageAt"]<=120):
+        return {"state":"stopped" if item.get("state")=="stopped" else "stale"}
     if item.get("state") not in ("running","queued","idle","backoff","attention","complete","stopped","unconnected"):
         return {"state":"missing"}
     out = {"state":item["state"],"at":item["at"],"tokens":None}
     if item["state"]=="unconnected":
         return out
-    for k in ("active","total","completed","failed","backlog","enqueued","sources","photos","progressAt","dailyFailed","calls","retries"):
+    for k in ("active","total","completed","failed","backlog","enqueued","sources","photos","progressAt","dailyFailed","calls","meteredCalls","coverageAt","retries"):
         if valid(item.get(k)):
             out[k]=item[k]
     for k in ("hours","tokenHours"):
         bins=item.get(k)
-        if isinstance(bins,list) and len(bins)==24 and all(map(valid,bins)):
+        if isinstance(bins,list) and len(bins)==24 and all(valid(v) or (k=="tokenHours" and v is None) for v in bins):
             out[k]=bins
     if "tokenHours" in out:
-        out["tokens"]=sum(out["tokenHours"])
+        known = [n for n in out["tokenHours"] if n is not None]
+        if known and valid(sum(known)):
+            out["tokens"] = sum(known)
     for k in ("recent","current","queued"):
         rows=item.get(k,[])
         if isinstance(rows,list):
+            if k=="current" and "coverageAt" in out and any(isinstance(x,dict) and "until" in x for x in rows):
+                # The snapshot can outlive a lease. Never expose its private deadline.
+                rows = [x for x in rows if isinstance(x,dict) and valid(x.get("until")) and x["until"]>now*1000]
+                out["active"] = len(rows)
+                if not rows and out["state"]=="running":
+                    out["state"] = "queued" if out.get("backlog") else "backoff" if out.get("retries") else "idle"
             out[k]=[public_task(x,labels) for x in rows[:3] if isinstance(x,dict)]
     return out
 
@@ -109,6 +149,8 @@ def response(path,now):
     except Exception:
         raw={}
     labels = schools(path.with_name("workflow-labels.json"))
+    local = news_schools(path.with_name("news-labels.json"),raw.get("newsLabelsHash"))
+    news_labels = labels | local
     flows = raw.get("workflows")
     if not isinstance(flows,dict):
         flows={}
@@ -121,7 +163,8 @@ def response(path,now):
                      "translation":"titles_and_summaries_queue_titles_only",
                      "discovery":"ranked_catalog_queue_due_now",
                      "campus":"fill10_candidates_current_inferred_from_batch"},
-            "workflows":{k:workflow(flows.get(k),now,labels) for k in WORKFLOWS},
+            "workflows":{k:workflow(flows.get(k),now,news_labels if k in ("discovery","translation") else labels)
+                         for k in WORKFLOWS},
             "data":{k:project(k,raw.get(k),now) for k in ALLOWED}}
 
 
