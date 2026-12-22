@@ -61,11 +61,16 @@ def busy_threads():
 def sample():
     active, slots = leases(DATA, int(time.time()*1000))
     workers = busy_threads()
-    # WAL timestamps also catch work inside the collector's main event loop.
-    files = [DATA/(name+".sqlite"+suffix) for name in ("discovery","news") for suffix in ("","-wal")]
-    clocks = tuple(p.stat().st_mtime_ns if p.exists() else None for p in files)
     print(f"discovery={active} inference={slots} otherThreads={workers}",flush=True)
-    return None if active or slots or workers else clocks
+    if active or slots or workers:
+        return None
+    # discovery_schedule advances even when idle. Compare actual work instead
+    # of WAL mtimes so the scheduler heartbeat does not block a quiet window.
+    with readonly(DATA/"news.sqlite") as db:
+        return db.execute("""SELECT
+          (SELECT max(updatedAt) FROM refresh), (SELECT count(*) FROM news_details),
+          (SELECT total(next) FROM news_details), (SELECT max(rowid) FROM news_titles),
+          (SELECT max(rowid) FROM news_summaries)""").fetchone()
 
 
 def main():
