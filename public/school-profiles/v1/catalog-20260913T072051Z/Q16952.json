@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q16952",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**北京大学**（Peking University，简称\"北大\"）是一所位于**中华人民共和国北京市海淀区**的公立大学，校址在海淀区燕园街道颐和园路5号，由**中华人民共和国教育部**直属并拨款支持。它是国家\"211工程\"、\"985工程\"与\"双一流\"建设高校，同时是**C9联盟**成员，并与IARU、AEARU、APRU、BESETOHA等大学组织有联系。学校现有**六个校区**，主校区即位于北京西北郊的原燕京大学校园（燕园），此外还有医学部、昌平、大兴校区以及深圳研究生院校区和无锡校区。\n\n北京大学于**1898年**创立，初名**京师大学堂**，由光绪皇帝以皇家敕令（royal charter）设立，是中国第二古老的大学，仅次于1895年建立的天津大学。中华民国成立后，1912年5月政府下令将其改名为**北京大学**；其后校名与英文校名多次变更，1949年后改称北京大学，沿用 *Peking University* 为英文校名。1952年全国院系调整中，北京大学与原北大、清华、燕京等地的学科资源重组，并吸收了燕京大学的校园；2000年，**北京医科大学**并入，成为北京大学医学部。\n\n在学科结构上，北京大学设有**八大学部**：理科、信息、工程、人文、社会科学、经济与管理、交叉学科以及 Health Science（健康科学），下设 **55 个学院与学系、24 个研究机构**和六家附属医院，是一所兼具自然科学、人文学科、社会科学、医学与新兴工科的综合性大学。1916至1927年蔡元培任校长期间，以\"循思想自由原则、取兼容并包之义\"推行改革，使北大成为新文化运动与五四运动的策源地。\n\n截至**2024年**，北京大学教职工中包含 **54 位中国科学院院士、16 位中国工程院院士和 20 位世界科学院院士**。截至2026年，已有 **3 位诺贝尔奖得主、2 位菲尔兹奖得主**在北京大学就读、工作或担任访问研究员。学校官方网站为 https://www.pku.edu.cn/ 。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "公立大学；中央部属高校、研究型大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**北京大学**"
+        },
+        {
+          "key": "aliases",
+          "label": "简称/别名",
+          "valueMd": "简称 **北大**"
+        },
+        {
+          "key": "native_name",
+          "label": "原文名称",
+          "valueMd": "北京大學（简体：北京大学）"
+        },
+        {
+          "key": "founded",
+          "label": "建校时间",
+          "valueMd": "1898年（11 June 1898）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "中国北京市海淀区燕园街道颐和园路5号"
+        },
+        {
+          "key": "campus",
+          "label": "校区",
+          "valueMd": "六个校区（含燕园主校区）"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "中华人民共和国教育部"
+        },
+        {
+          "key": "leader",
+          "label": "管理者",
+          "valueMd": "校长 **高松**；党委书记 **何光彩**"
+        },
+        {
+          "key": "alliance",
+          "label": "联盟",
+          "valueMd": "C9 League；另有 IARU、AEARU、APRU、BESETOHA 等成员身份"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://www.pku.edu.cn/"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**Peking University** (Chinese: 北京大学, abbreviated \"Beida\", 北大) is a **public university** located in **Haidian District, Beijing, People's Republic of China**, at No. 5 Yiheyuan Road, Yanyuan Subdistrict, Haidian District, and is directly under and funded by the **Ministry of Education of the People's Republic of China**. It is a national \"Project 211\", \"Project 985\" and \"Double First-Class\" (双一流) institution and is a member of the **C9 League**, and it also has ties with such organisations as IARU, AEARU, APRU and BESETOHA. The university has **six campuses**; the main campus occupies the former Yenching University campus (Yanyuan) in the north-western suburbs of Beijing, with further campuses for the Health Science faculty, Changping and Daxing, as well as the Shenzhen Graduate School campus and the Wuxi campus.\n\nPeking University was founded in **1898** under its original name **Jingshi Xuetang** (京师大学堂), established by the **Guangxu Emperor** by royal charter, and is the second-oldest university in China, after Tianjin University, founded in 1895. After the founding of the Republic of China, in May 1912 the government ordered it to be renamed **Peking University**; its name and English name changed several times afterwards, and after 1949 it took the name Peking University, continuing to use *Peking University* as its English name. In the 1952 nationwide restructuring of departments, the university's disciplines were reorganised together with resources from the former Peking University, Tsinghua and Yenching, and it absorbed the Yenching University campus; in 2000, **Beijing Medical University** (北京医科大学) was merged into it, becoming its faculty of medicine.\n\nIn disciplinary structure, Peking University has **eight faculties**: Sciences, Informatics, Engineering, Humanities, Social Sciences, Economics and Management, Interdisciplinary, as well as Health Science (健康科学), and comprises **55 schools and departments**, **24 research entities** and six affiliated hospitals; it is a comprehensive university combining the natural sciences, the humanities, social sciences, medicine and new engineering. From 1916 to 1927, when Cai Yuanpei served as president, reforms were carried out \"following the principle of freedom of thought and embracing inclusiveness\", making Peking University a source of the New Culture Movement and the May Fourth Movement.\n\nAs of **2024**, Peking University's staff included **54 academicians of the Chinese Academy of Sciences, 16 academicians of the Chinese Academy of Engineering and 20 members of the World Academy of Sciences**. As of 2026, **3 Nobel Prize laureates and 2 Fields Medal laureates** have studied, worked or served as visiting researchers at Peking University. The official website is https://www.pku.edu.cn/ .",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "Type",
+          "valueMd": "Public university; university directly under the central government, research university"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "**Peking University**"
+        },
+        {
+          "key": "aliases",
+          "label": "Also known as",
+          "valueMd": "shortened name **Beida** (北大)"
+        },
+        {
+          "key": "native_name",
+          "label": "Native name",
+          "valueMd": "北京大學（Simplified Chinese: 北京大学）"
+        },
+        {
+          "key": "founded",
+          "label": "Founded",
+          "valueMd": "1898 (11 June 1898)"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "No. 5 Yiheyuan Road, Yanyuan Subdistrict, Haidian District, Beijing, People's Republic of China"
+        },
+        {
+          "key": "campus",
+          "label": "Campus",
+          "valueMd": "Six campuses (including the Yanyuan main campus)"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "Ministry of Education of the People's Republic of China"
+        },
+        {
+          "key": "leader",
+          "label": "Head",
+          "valueMd": "President **Gong Qihuang** (高松); Party Secretary **He Guangcai** (何光彩)"
+        },
+        {
+          "key": "alliance",
+          "label": "Alliance",
+          "valueMd": "C9 League; also holds membership of IARU, AEARU, APRU, BESETOHA and others"
+        },
+        {
+          "key": "website",
+          "label": "Website",
+          "valueMd": "https://www.pku.edu.cn/"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**北京大学**（Peking University、略称「北大」）は、**中華人民共和国北京市海淀区**に所在する公立大学で、キャンパスは海淀区燕園街道頤和園路5号にある。**中華人民共和国教育部**の直轄であり、教育部からの経費による支援を受けている。国の「211プロジェクト」「985プロジェクト」「双一流（双一流）」造成大学であり、**C9リーグ**のメンバーであるとともに、IARU、AEARU、APRU、BESETOHAなどの大学組織とのつながりを持つ。キャンパスは**6カ所**あり、本キャンパスは北京北西郊にある旧燕京大学キャンパス（燕園）で、さらに医学部・昌平・大興の各キャンパス、深圳研究生院校区、無锡キャンパスがある。\n\n北京大学は**1898年**に創立され、最初の名称は**京師大学堂**で、光緒皇帝が勅許（royal charter）により設置した。中国で2番目に古い大学であり、1895年に设立された**天津大学**に次ぐものである。中華民国の成立後、1912年5月に政府が京師大学堂の名称を**北京大学**へと改めるよう命じた。その後の校名および英語校名は幾度も変更され、1949年以後に北京大学と改称し、英語校名は *Peking University* が引き続き用いられている。1952年の全国院系調整では、旧北大・清華・燕京などの学科資源が再編され、燕京大学のキャンパスも接管した。2000年には**北京医科大学**が合併し、北京大学医学部となった。\n\n学科構成の面では、北京大学には**8つの学部**すなわち理学、情報科学、工学、人文、社会科学、経済・経営、学際分野、および Health Science（健康科学）が置かれ、その下に**55の学院・学科**、**24の研究機関**、6つの附属病院を含む。自然科学、人文科学、社会科学、医学、新たな工学を併せ持つ総合大学である。1916年から1927年にかけて蔡元培が学長を務めた期間、「循思想自由原则、取兼容并包之义」の方針のもとで改革が進められ、北京大学は新文化運動と五四運動の策源地となった。\n\n**2024年**時点で、北京大学の教職員には**中国科学院院士54名、中国工程院院士16名、世界科学院院士20名**が含まれる。2026年時点で**ノーベル賞受賞者3名、フィールズ賞受賞者2名**が北京大学で学ぶ、勤務する、または訪問研究員を務めたことがあるとされる。公式ウェブサイトは https://www.pku.edu.cn/ 。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校種別",
+          "valueMd": "公立大学、中央政府部所属大学・研究型大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**北京大学**"
+        },
+        {
+          "key": "aliases",
+          "label": "別名",
+          "valueMd": "略称 **北大**"
+        },
+        {
+          "key": "native_name",
+          "label": "現地語名",
+          "valueMd": "北京大學（簡体字表記：北京大学）"
+        },
+        {
+          "key": "founded",
+          "label": "創立",
+          "valueMd": "1898年（11 June 1898）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "中華人民共和国北京市海淀区燕園街道頤和園路5号"
+        },
+        {
+          "key": "campus",
+          "label": "キャンパス",
+          "valueMd": "6つのキャンパス（燕園本キャンパスを含む）"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "中華人民共和国教育部"
+        },
+        {
+          "key": "leader",
+          "label": "代表者",
+          "valueMd": "学長 **高松**、党委員会書記 **何光彩**"
+        },
+        {
+          "key": "alliance",
+          "label": "加盟組織",
+          "valueMd": "C9 League、そのほか IARU、AEARU、APRU、BESETOHAなどの成員資格"
+        },
+        {
+          "key": "website",
+          "label": "公式サイト",
+          "valueMd": "https://www.pku.edu.cn/"
+        }
+      ]
+    }
+  }
+}

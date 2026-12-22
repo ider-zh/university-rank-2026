@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q11942",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**苏黎世联邦理工学院**(德语:Eidgenössische Technische Hochschule Zürich,简称 **ETH Zürich**),或以 *École polytechnique fédérale de Zurich*(EPFZ)、*Politecnico federale di Zurigo* 与 *Scola politecnica federala Turitg* 之名出现,是瑞士苏黎世一所**以技术与自然科学为取向的高校**。与包括苏黎世大学(Universität Zürich)在内的大多数瑞士高校不同,它由**瑞士联邦(Bund)**而非州掌管;它与洛桑联邦理工学院(École polytechnique fédérale de Lausanne,EPFL)以及另外四家研究机构共同纳入 **ETH-Bereich** 体系。\n\n校舍分布于两处校址:一处位于苏黎世市中心、苏黎世山(Zürichberg)脚下,另一处位于城外的 **Hönggerberg**。**16个学系**覆盖各学科方向,提供从学士、硕士直至博士的众多学位课程。目前注册的学生与博士研究生约为 **23'000人**;苏黎世联邦理工学院雇有超过13'000人,而在557个教授席位中,26%由女性担任,66%由国际背景人士担任。\n\n与苏黎世联邦理工学院相关联的有 **22位诺贝尔奖得主**,其中包括阿尔伯特·爱因斯坦(Albert Einstein)。**Joël Mesot** 自2019年起任主席(Präsident),**Günther Dissertori** 自2022年起任校长(Rektor)。该校友参与 CESAER、ENHANCE、EUA、IAU、IDEA League、IARU、LERU 与 Swissuniversities 等网络组织,并在巴塞尔(Basel)以及海外新加坡(Singapur)和海尔布隆(Heilbronn)设有办事处。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "以技术与自然科学为取向的高校,**联邦运营(Bundesbetrieb)**"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**苏黎世联邦理工学院**"
+        },
+        {
+          "key": "aliases",
+          "label": "简称/别名",
+          "valueMd": "*École polytechnique fédérale de Zurich*(EPFZ)、*Politecnico federale di Zurigo*(PF di Zurigo)、*Scola politecnica federala Turitg*(SPFT);早期称 *Eidgenössisches Polytechnikum*"
+        },
+        {
+          "key": "native_name",
+          "label": "原文名称",
+          "valueMd": "*Eidgenössische Technische Hochschule Zürich*"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "瑞士苏黎世"
+        },
+        {
+          "key": "campus",
+          "label": "校区",
+          "valueMd": "两处校址:市中心(苏黎世山脚下)与 **Hönggerberg**"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "ETH-Bereich(与EPFL及另外四家研究机构),**主办单位:瑞士联邦(Bund)**"
+        },
+        {
+          "key": "leader",
+          "label": "管理者",
+          "valueMd": "**Joël Mesot**(主席,Präsident)、**Günther Dissertori**(校长,Rektor)"
+        },
+        {
+          "key": "faculty",
+          "label": "教职工规模",
+          "valueMd": "557名教授(Headcount)"
+        },
+        {
+          "key": "budget",
+          "label": "预算",
+          "valueMd": "**20.51亿瑞士法郎**(2'051 Mio. CHF),其中第三方资金(Drittmittel)6.66亿瑞士法郎(666 Mio. CHF)"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠",
+          "valueMd": "13.94亿瑞士法郎(1'394 Mio. CHF),属 ETH Zürich Foundation"
+        },
+        {
+          "key": "alliance",
+          "label": "联盟",
+          "valueMd": "CESAER、ENHANCE、EUA、IAU、IDEA League、IARU、LERU、Swissuniversities"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://ethz.ch/"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**ETH Zurich** (German: *Eidgenössische Technische Hochschule Zürich*) also appears under the names *École polytechnique fédérale de Zurich* (EPFZ), *Politecnico federale di Zurigo* and *Scola politecnica federala Turitg*, and is a university with a **technical and natural-sciences focus** in Zurich, Switzerland. Unlike most Swiss universities, such as the University of Zurich, it is in the **hands of the federal government (Bund)** rather than of a canton; together with the École polytechnique fédérale de Lausanne (EPFL) and four further research institutes it is part of the **ETH Domain (ETH-Bereich**).\n\nIts buildings are located at two sites: one in the centre of the city of Zurich at the foot of the Zurichberg, the other outside the city on the Hönggerberg. **16 departments** cover the various disciplines and offer numerous degree programmes from the Bachelor through the Master to the doctorate. Some **23'000 students and doctoral researchers** are currently enrolled; ETH Zurich employs more than 13'000 people, and of the 557 professorships, 26 per cent are held by women and 66 per cent by international academics.\n\n**22 Nobel laureates**, including Albert Einstein, are associated with ETH. **Joël Mesot** has been President since 2019 and **Günther Dissertori** Rector since 2022. ETH Zurich is organised in networks such as CESAER, ENHANCE, EUA, IAU, IDEA League, IARU, LERU and Swissuniversities, and maintains offices in Basel as well as abroad in Singapore and Heilbronn.",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "Type",
+          "valueMd": "University with a technical and natural-sciences focus, **federal institution (Bundesbetrieb)**"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "**ETH Zurich**"
+        },
+        {
+          "key": "aliases",
+          "label": "Also known as",
+          "valueMd": "*École polytechnique fédérale de Zurich* (EPFZ), *Politecnico federale di Zurigo* (PF di Zurigo), *Scola politecnica federala Turitg* (SPFT); formerly *Eidgenössisches Polytechnikum*"
+        },
+        {
+          "key": "native_name",
+          "label": "Native name",
+          "valueMd": "*Eidgenössische Technische Hochschule Zürich*"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Zurich, Switzerland"
+        },
+        {
+          "key": "campus",
+          "label": "Campus",
+          "valueMd": "Two sites: city centre (foot of the Zurichberg) and **Hönggerberg**"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "ETH-Bereich (with EPFL and four further research institutes), **governing body: the Swiss confederation (Bund)**"
+        },
+        {
+          "key": "leader",
+          "label": "Head",
+          "valueMd": "**Joël Mesot** (President), **Günther Dissertori** (Rector)"
+        },
+        {
+          "key": "faculty",
+          "label": "Faculty",
+          "valueMd": "557 professors (headcount)"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "valueMd": "**CHF 2.051 billion** (2'051 Mio. CHF), of which CHF 666 million (666 Mio. CHF) third-party funding"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "CHF 1.394 billion (1'394 Mio. CHF) of the ETH Zürich Foundation"
+        },
+        {
+          "key": "alliance",
+          "label": "Alliance",
+          "valueMd": "CESAER, ENHANCE, EUA, IAU, IDEA League, IARU, LERU, Swissuniversities"
+        },
+        {
+          "key": "website",
+          "label": "Website",
+          "valueMd": "https://ethz.ch/"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**チューリッヒ工科大学**(独:エイドゲネッシシェ・テクニシェ・ホッホシュール・チューリッヒ, *Eidgenössische Technische Hochschule Zürich*、短称 **ETH Zürich**)は、*École polytechnique fédérale de Zurich*(EPFZ)、*Politecnico federale di Zurigo*、*Scola politecnica federala Turitg* の名でも呼ばれる、スイス・チューリッヒにある**技術・自然科学に重点を置く高等教育機関**である。チューリッヒ大学(Universität Zürich)など多くのスイス大学と異なり、クァントン(州)ではなく**連邦(Bund)** の支配下にあり、ローザンヌ連邦工科大学(Ecole polytechnique fédérale de Lausanne, EPFL)およびさらに4つの研究機関とともに **ETH-Bereich**(ETH領域)に組み込まれている。\n\n校舎は2か所にあり、1か所はチューリッヒ市街地の中心、チューリッヒ山(Zürichberg)の山麓に、もう1か所は郊外の**ヘンガーベルク(Hönggerberg)** にある。**16の部門(Departemente)** が各分野を担い、学士からマスター、そして博士号に至る多彩な課程を提供している。現在在籍する学生および博士研究者は約 **23,000人**である。ETHチューリッヒは13,000人以上を雇用しており、557の教授職のうち26%は女性、66%は国際的な出身者によって占められている。\n\nETHには **22名のノーベル賞受賞者**が关联しており、アルベルト・アインシュタインも含まれる。ジョエル・メソ(Joël Mesot)は2019年以降プレシデント(Präsident)、ゲンター・ディッゼルトリ(Günther Dissertori)は2022年以降レクター(Rektor)を務めている。ETHチューリッヒは CESAER、ENHANCE、EUA、IAU、IDEA League、IARU、LERU、Swissuniversities などのネットワークに組織として参画し、バーゼル(Basel)および海外ではシンガポール(Singapur)とハイルブロン(Heilbronn)に支所を置いている。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校種別",
+          "valueMd": "技術・自然科学に重点を置く高等教育機関、**連邦運営(Bundesbetrieb)**"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**チューリッヒ工科大学**"
+        },
+        {
+          "key": "aliases",
+          "label": "別名",
+          "valueMd": "*École polytechnique fédérale de Zurich*(EPFZ)、*Politecnico federale di Zurigo*(PF di Zurigo)、*Scola politecnica federala Turitg*(SPFT)、旧称 *Eidgenössisches Polytechnikum*"
+        },
+        {
+          "key": "native_name",
+          "label": "現地語名",
+          "valueMd": "*Eidgenössische Technische Hochschule Zürich*"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "スイス・チューリッヒ"
+        },
+        {
+          "key": "campus",
+          "label": "キャンパス",
+          "valueMd": "2か所:市街中心部(チューリッヒ山麓)と **ヘンガーベルク(Hönggerberg)**"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "ETH-Bereich(EPFLおよびさらに4つの研究機関とともに)、**設置主体:連邦(Bund)**"
+        },
+        {
+          "key": "leader",
+          "label": "代表者",
+          "valueMd": "**ジョエル・メソ(Joël Mesot)**(プレシデント/Präsident)、**ゲンター・ディッゼルトリ(Günther Dissertori)**(レクター/Rektor)"
+        },
+        {
+          "key": "faculty",
+          "label": "教職員数",
+          "valueMd": "教授557名(Headcount、実勢人数)"
+        },
+        {
+          "key": "budget",
+          "label": "予算",
+          "valueMd": "**20億5,100万スイスフラン(2'051 Mio. CHF)**、うち6億6,600万スイスフラン(666 Mio. CHF)が外部資金(Drittmittel)"
+        },
+        {
+          "key": "endowment",
+          "label": "基金",
+          "valueMd": "13億9,400万スイスフラン(1'394 Mio. CHF)、ETH Zürich Foundation 帰属"
+        },
+        {
+          "key": "alliance",
+          "label": "加盟組織",
+          "valueMd": "CESAER、ENHANCE、EUA、IAU、IDEA League、IARU、LERU、Swissuniversities"
+        },
+        {
+          "key": "website",
+          "label": "公式サイト",
+          "valueMd": "https://ethz.ch/"
+        }
+      ]
+    }
+  }
+}

@@ -6,6 +6,7 @@
     "dev": "astro dev --host 0.0.0.0",
     "build": "npm run data:validate && astro build",
     "preview": "astro preview --host 0.0.0.0",
+    "api:profile": "node backend/api/server.mjs",
     "data:export": "python3 scripts/export_sample.py",
     "data:validate": "node scripts/validate-data.mjs && node scripts/validate-catalog.mjs && node scripts/media-validate.mjs && python3 scripts/content_validate.py && node scripts/validate-simplified.mjs && node scripts/validate-supplements.mjs && python3 scripts/overview_validate.py",
     "data:catalog": "python3 scripts/export_catalog.py",

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q16955",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**清华大学**（简称“清华”，英文 Tsinghua University）是一所位于*北京市海淀区清华园*的公立综合研究型大学，始建于1911年，因北京西北郊的清华园而得名；其早期校名包括清华学堂、清华学校、國立清華大學，英文旧称为 Tsinghua Imperial College (1911)。学校与中国教育部有隶属关系并由其提供经费，曾是“211工程”与“985工程”的成员，现为“双一流”建设高校，同时是C9联盟成员，并与AEARU、APRU、AACSB、EQUIS、CDIO等组织相关联。校训为**自强不息、厚德载物**，英文译作 Self-Discipline and Social Commitment。\n\n校园位于北京西北部，处在清代皇家园林的旧址之上；校园面积482.84公顷（校本部，不含深圳国际研究生院、附属医院），校园环境为北京与深圳两地。据中文版本，截至2025年12月，学校设有33个学院、54个系与16个书院，并拥有美术馆、博物馆、图书馆、433个科研机构、数家校办产业以及一座科技园区，藏書数量为580.68万册；英文版本则记载22个学院与59个学系，学科涵盖理科、工科、人文、法律、医学、历史、哲学、经济、管理、教育与艺术。在校学生62,496人，教师3,882人（2020年12月），2020年预算为310.7亿人民币。\n\n1952年高校院系调整后，清华的文、法、理、农、航天等院系外迁并吸纳外校工科，转为多科性工业大学，在土木、水利、计算机、核能等领域贡献卓越，被誉为“工程师的摇篮”；1978年后逐步恢复理科、人文社科与经济管理类学科。其后，1999年原中央工艺美术学院并入并成立美术学院，2001年起在深圳市南山区深圳大學城拥有国际校区，2006年与北京协和医学院合作办学培养临床医学专业学生，2012年原中国人民银行研究生部并入并成立五道口金融学院，2013年黑石集團捐助成立清華大學蘇世民書院及獎學金。校长为李路明，书记为邱勇。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "公立综合研究型大学；中管高校、中央部属高校"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**清华大学**（Tsinghua University）"
+        },
+        {
+          "key": "native_name",
+          "label": "原文名称",
+          "valueMd": "清华大学"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "自强不息、厚德载物（Self-Discipline and Social Commitment）"
+        },
+        {
+          "key": "founded",
+          "label": "建校时间",
+          "valueMd": "1911年4月29日"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "中国北京市海淀区清華園"
+        },
+        {
+          "key": "campus",
+          "label": "校区",
+          "valueMd": "北京、深圳；校本部面积482.84公顷（不含深圳国际研究生院、附属医院）"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "C9聯盟、AEARU、APRU、AACSB、EQUIS、CDIO"
+        },
+        {
+          "key": "leader",
+          "label": "管理者",
+          "valueMd": "**校长** 李路明；**书记** 邱勇"
+        },
+        {
+          "key": "students",
+          "label": "学生规模",
+          "valueMd": "62,496人"
+        },
+        {
+          "key": "faculty",
+          "label": "教职工规模",
+          "valueMd": "3,882人（2020年12月）"
+        },
+        {
+          "key": "budget",
+          "label": "预算",
+          "valueMd": "310.7億人民幣（2020年）"
+        },
+        {
+          "key": "alliance",
+          "label": "联盟",
+          "valueMd": "C9联盟"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://www.tsinghua.edu.cn/"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**Tsinghua University** (Chinese: 清华大学, abbreviated 清华) is a public comprehensive research university located in *Tsinghua Yuan (清華園), Haidian District, Beijing*. It was founded in 1911 and takes its name from Tsinghua Yuan in the north-western suburbs of Beijing; its early names included 清华学堂, 清华学校 and 國立清華大學, and the English article gives the old name Tsinghua Imperial College (1911). The university is affiliated with the Ministry of Education of China, which also provides its funding; it was formerly a member of Project 211 and Project 985 and is now part of the Double First-Class initiative, it is a member of the C9 League, and it is linked with organisations such as AEARU, APRU, AACSB, EQUIS and CDIO. Its motto is **自强不息、厚德载物**, rendered in English as Self-Discipline and Social Commitment.\n\nThe campus lies in north-western Beijing, on the site of the former imperial gardens of the Qing dynasty; the campus area is 482.84 hectares (main campus, excluding the Shenzhen International Graduate School and the affiliated hospitals), and the campus environment covers the two locations of Beijing and Shenzhen. The Chinese article states that, as of December 2025, the university has 33 schools, 54 departments and 16 academies, along with an art gallery, a museum, a library, 433 research institutions, several university-run enterprises and one science and technology park, with a collection of 5.8068 million volumes (580.68万册); the English article, by contrast, gives 22 schools and 59 departments, with disciplines spanning science, engineering, the humanities, law, medicine, history, philosophy, economics, management, education and art. Enrolment is 62,496 students, there are 3,882 teaching staff (December 2020), and the 2020 budget was RMB 31.07 billion (310.7億人民幣).\n\nFollowing the 1952 readjustment of departments in higher education, Tsinghua's departments in the liberal arts, law, science, agriculture and aerospace were relocated away and engineering from other institutions was absorbed, turning it into a polytechnic university of engineering; it made outstanding contributions in fields such as civil engineering, water resources, computing and nuclear energy, and was known as “the cradle of engineers”, and after 1978 it gradually restored disciplines in the sciences, the humanities and social sciences, and in economics and management. Subsequently, in 1999 the former Central Academy of Arts and Design was merged in and the Academy of Arts and Design was established; from 2001 it has held an international campus at Shenzhen University Town (深圳大學城) in Nanshan District, Shenzhen; in 2006 it ran a joint programme with Peking Union Medical College to train students in clinical medicine; in 2012 the former Graduate School of the People's Bank of China was merged in and the Wudaokou School of Finance was established; and in 2013 Blackstone (黑石集團) donated to establish the Schwarzman Scholars college and scholarships (清華大學蘇世民書院及獎學金). The president is Li Luming (李路明) and the secretary is Qiu Yong (邱勇).",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "Type",
+          "valueMd": "Public comprehensive research university; centrally administered university, university under the central government departments"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "**Tsinghua University**"
+        },
+        {
+          "key": "native_name",
+          "label": "Native name",
+          "valueMd": "清华大学"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "Self-Discipline and Social Commitment (自强不息、厚德载物)"
+        },
+        {
+          "key": "founded",
+          "label": "Founded",
+          "valueMd": "April 29, 1911"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Tsinghua Yuan (清華園), Haidian District, Beijing, China"
+        },
+        {
+          "key": "campus",
+          "label": "Campus",
+          "valueMd": "Beijing, Shenzhen; main campus area 482.84 hectares (excluding the Shenzhen International Graduate School and the affiliated hospitals)"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "C9 League, AEARU, APRU, AACSB, EQUIS, CDIO"
+        },
+        {
+          "key": "leader",
+          "label": "Head",
+          "valueMd": "**President** Li Luming (李路明); **Secretary** Qiu Yong (邱勇)"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "62,496 students"
+        },
+        {
+          "key": "faculty",
+          "label": "Faculty",
+          "valueMd": "3,882 teaching staff (December 2020)"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "valueMd": "RMB 31.07 billion (310.7億人民幣) (2020)"
+        },
+        {
+          "key": "alliance",
+          "label": "Alliance",
+          "valueMd": "C9 League"
+        },
+        {
+          "key": "website",
+          "label": "Website",
+          "valueMd": "https://www.tsinghua.edu.cn/"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**清華大学**（短称「清华」、英語名 Tsinghua University）は、*北京市海淀区 清華園*に位置する公立の総合研究型大学である。1911年に創設され、北京北西郊の清华園にちなんで名付けられた。初期の校名には 清华学堂、清华学校、國立清華大學 があり、英語では Tsinghua Imperial College (1911) という旧称が記録されている。中国教育部との間に所轄関係があり、同部から経費を提供されている。かつては「211工程」と「985工程」のメンバーであり、現在は「双一流」建設大学にあたり、同時にC9聯盟のメンバーでもあるほか、AEARU、APRU、AACSB、EQUIS、CDIOなどの組織と関連している。校是は**自强不息、厚德载物**で、英語では Self-Discipline and Social Commitment と訳される。\n\nキャンパスは北京の北西部にあり、清代の皇室园林の旧跡の上に築かれている。キャンパス面積は482.84ヘクタール（校本部、深圳国際研究生院・附属病院を含まず）で、キャンパス環境は北京と深圳の2地点に及ぶ。中国語版の記事によれば、2025年12月時点で33の学院、54の学科、16の書院を置き、美術館・博物館・図書館、433の研究机构、数社の学内企業、そして1か所の科技園區を有し、蔵書数量は580.68万冊である。一方、英語版の記事では22の学院と59の学科が挙げられ、学科は理科、工科、人文、法律、医学、歴史、哲学、経済、管理、教育、芸術を涵盖するとされる。在学生は62,496人、教員は3,882人（2020年12月）で、2020年の予算は310.7億人民元（310.7亿人民币）である。\n\n1952年の高等教育における学部・学科調整後、清華の文学・法学・理学・農学・航天などの学部・学科は外部へ移され、他校の工学部が受け入れられて、多科性工业大学へと転換した。土木、水利、計算機、核能などの分野で卓越した貢献を果たし、「工程师的摇篮」と称えられ、1978年以降は理科、人文社会科学、経済管理系の学科を段階的に回復した。その後も、1999年には旧中央工艺美术学院的が合併され美术学院が設置され、2001年以降は深圳市南山区の深圳大學城に国際キャンパスを有し、2006年には北京协和医学院との連携办学で臨床医学専門の学生を育成し、2012年には旧中国人民銀行研究生部が合併され五道口金融学院が設置され、2013年には黑石集團の寄付により清華大學蘇世民書院及獎學金が設立された。学長は李路明、書記は邱勇である。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校種別",
+          "valueMd": "公立総合研究型大学、中管高校・中央部属高校"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**清華大学**"
+        },
+        {
+          "key": "native_name",
+          "label": "現地語名",
+          "valueMd": "清华大学"
+        },
+        {
+          "key": "motto",
+          "label": "モットー",
+          "valueMd": "自强不息、厚德载物（Self-Discipline and Social Commitment）"
+        },
+        {
+          "key": "founded",
+          "label": "創立",
+          "valueMd": "1911年4月29日"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "中国北京市海淀区 清華園"
+        },
+        {
+          "key": "campus",
+          "label": "キャンパス",
+          "valueMd": "北京、深圳、校本部の面積482.84ヘクタール（深圳国際研究生院・附属病院を含まず）"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "C9聯盟、AEARU、APRU、AACSB、EQUIS、CDIO"
+        },
+        {
+          "key": "leader",
+          "label": "代表者",
+          "valueMd": "**学長** 李路明、**書記** 邱勇"
+        },
+        {
+          "key": "students",
+          "label": "学生数",
+          "valueMd": "62,496人"
+        },
+        {
+          "key": "faculty",
+          "label": "教職員数",
+          "valueMd": "教員3,882人（2020年12月）"
+        },
+        {
+          "key": "budget",
+          "label": "予算",
+          "valueMd": "310.7億人民元（310.7億人民幣）（2020年）"
+        },
+        {
+          "key": "alliance",
+          "label": "加盟組織",
+          "valueMd": "C9聯盟"
+        },
+        {
+          "key": "website",
+          "label": "公式サイト",
+          "valueMd": "https://www.tsinghua.edu.cn/"
+        }
+      ]
+    }
+  }
+}

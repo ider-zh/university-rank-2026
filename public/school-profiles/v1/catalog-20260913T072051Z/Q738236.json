@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q738236",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**新加坡国立大学**（*National University of Singapore*，简称*NUS*）是新加坡的一所**公立研究型（国家级）大学**，其机构档案将其类型标注为*公立研究型大学*。该校于**1980年**由新加坡政府下令合并公立的新加坡大学（University of Singapore）与私立的新加坡南洋大学（Nanyang University）而成；档案中记录的此前机构形态包括海峡殖民地与马来亚联邦政府医学校（Straits Settlements and Federated Malay States Government Medical School，1905–1921年）以及爱德华七世国王医学院（King Edward VII College of Medicine，1921–1949年）。\n\n该校在本科与研究生两个层次开设学位课程，学科范围广泛，涵盖*科学、医学与牙医学、设计与环境、法律、艺术与社会科学、工程、商科、计算（computing）以及音乐*。档案记录其学生规模为35,908人（2018年），其中本科生27,604人、研究生8,304人；同时记录有教研人员2,555名（2018年），以及捐赠基金63.3亿新元（S$6.33 billion，2024年；另作US$4.9 billion）。\n\n*新加坡国立大学*主校区位于新加坡皇后镇（Queenstown）的肯特丘（Kent Ridge）次区旁，档案中描述为*150公顷的市区型校区*。**杜克—新加坡国立大学医学院**（Duke–NUS Medical School）设于欧思礼（Outram）校区，武吉知马（Bukit Timah）校区则设有李光耀公共政策学院（Lee Kuan Yew School of Public Policy）。该校的学术组织成员身份包括ACU、IARU、APRU、Universitas 21、GEM4、AUN、ASAIHL、APSIA与UAiTED；在其相关教师、研究人员与校友中列有一名诺贝尔奖得主、一名唐奖得主、一名沃特兰·吕德奖（Vautrin Lud Prize）得主、两名拉蒙·麦格塞塞奖（Ramon Magsaysay）得主、两名新加坡总理、四名新加坡总统以及两名马来西亚总理。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "公立研究型大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "新加坡国立大学"
+        },
+        {
+          "key": "aliases",
+          "label": "简称/别名",
+          "valueMd": "**NUS**"
+        },
+        {
+          "key": "native_name",
+          "label": "原文名称",
+          "valueMd": "Universiti Nasional Singapura（马来语）；சிங்கப்பூர் தேசிய பல்கலைக்கழகம்（泰米尔语）"
+        },
+        {
+          "key": "founded",
+          "label": "建校时间",
+          "valueMd": "1905年（初为King Edward VII College of Medicine，爱德华七世国王医学院）；1980年（定名为National University of Singapore，新加坡国立大学）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "新加坡皇后镇（Queenstown）；主校区紧邻肯特丘（Kent Ridge）次区"
+        },
+        {
+          "key": "campus",
+          "label": "校区",
+          "valueMd": "市区型，150公顷（另有欧思礼（Outram）与武吉知马（Bukit Timah）校区）"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "ACU、IARU、APRU、Universitas 21、GEM4、AUN、ASAIHL、APSIA、UAiTED"
+        },
+        {
+          "key": "leader",
+          "label": "管理者",
+          "valueMd": "校长**陈育仕**（Tan Eng Chye）；教务长（provost）*Aaron Thean*；校监（chancellor）：新加坡总统"
+        },
+        {
+          "key": "students",
+          "label": "学生规模",
+          "valueMd": "35,908人（2018年）"
+        },
+        {
+          "key": "faculty",
+          "label": "教职工规模",
+          "valueMd": "教研人员2,555名（2018年）"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠",
+          "valueMd": "63.3亿新元（S$6.33 billion，2024年）；另作49亿美元（US$4.9 billion）"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "The **National University of Singapore** (*NUS*) is a **national public research university** in Singapore, and its institutional records list its type as a *public research university*. It was established in **1980** through a government-ordered merger of the public University of Singapore and the private Nanyang University, while earlier institutional forms recorded for the university include the Straits Settlements and Federated Malay States Government Medical School (1905–1921) and the King Edward VII College of Medicine (1921–1949).\n\nThe university offers degree programmes at both the undergraduate and postgraduate levels across a broad range of disciplines, including the *sciences, medicine and dentistry, design and environment, law, arts and social sciences, engineering, business, computing and music*. Its student body is recorded at 35,908 (2018), with 27,604 undergraduate and 8,304 postgraduate students, alongside 2,555 academic staff (2018) and an endowment of S$6.33 billion (2024; US$4.9 billion).\n\nNUS's main campus is adjacent to the Kent Ridge subzone of Queenstown, Singapore, and is described in its records as an *urban campus of 150 ha*. The **Duke–NUS Medical School** is located at the Outram campus, and the Bukit Timah campus houses the Lee Kuan Yew School of Public Policy. The university's academic affiliations include ACU, IARU, APRU, Universitas 21, GEM4, AUN, ASAIHL, APSIA and UAiTED, and it lists among its affiliated faculty, researchers and alumni a Nobel Prize laureate, a Tang Prize laureate, a Vautrin Lud Prize laureate, two Ramon Magsaysay awardees, two Singapore prime ministers, four Singapore presidents and two Malaysian prime ministers.",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "Type",
+          "valueMd": "Public research university"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "National University of Singapore"
+        },
+        {
+          "key": "aliases",
+          "label": "Also known as",
+          "valueMd": "**NUS**"
+        },
+        {
+          "key": "native_name",
+          "label": "Native name",
+          "valueMd": "*Universiti Nasional Singapura* (ms); **新加坡国立大学** (zh); சிங்கப்பூர் தேசிய பல்கலைக்கழகம் (ta)"
+        },
+        {
+          "key": "founded",
+          "label": "Founded",
+          "valueMd": "1905 (as King Edward VII College of Medicine); 1980 (as National University of Singapore)"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Queenstown, Singapore; main campus adjacent to the Kent Ridge subzone"
+        },
+        {
+          "key": "campus",
+          "label": "Campus",
+          "valueMd": "Urban, 150 ha (also Outram and Bukit Timah sites)"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "ACU, IARU, APRU, Universitas 21, GEM4, AUN, ASAIHL, APSIA, UAiTED"
+        },
+        {
+          "key": "leader",
+          "label": "Head",
+          "valueMd": "President **Tan Eng Chye**; provost *Aaron Thean*; chancellor: President of Singapore"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "35,908 (2018)"
+        },
+        {
+          "key": "faculty",
+          "label": "Faculty",
+          "valueMd": "2,555 academic staff (2018)"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "S$6.33 billion (2024); (US$4.9 billion)"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**シンガポール国立大学**（*National University of Singapore*、略称*NUS*）は、シンガポールにある**国立の公立研究大学**であり、同大学の記録では類型が*公立研究大学*と示されている。**1980年**、公立のUniversity of Singaporeと私立のNanyang University（南洋大学）を政府の指示により合併することが設立された。記録される初期の形態としては、Straits Settlements and Federated Malay States Government Medical School（1905–1921年）およびKing Edward VII College of Medicine（1921–1949年）が挙げられている。\n\n同大学は学部および大学院レベルの両方で学位プログラムを展開し、その分野は*科学、医学・歯学、デザイン・環境、法、芸術・社会科学、工学、ビジネス、計算（computing）、音楽*に及ぶ。学生数としては35,908人（2018年）と記録され、うち学部生が27,604人、大学院生が8,304人である。あわせて教員（academic staff）2,555人（2018年）、寄附金（endowment）が63.3億シンガポールドル（S$6.33 billion、2024年；US$4.9 billion）と記録されている。\n\nNUSの本キャンパスは、シンガポールのクイーンズタウン（Queenstown）にあるケント・リッジ（Kent Ridge）サブゾーンに隣接しており、記録では*150ヘクタールの市街地型キャンパス*と説明されている。**Duke–NUS Medical School**（ドューク–NUS医学院）はオウラム（Outram）キャンパスに位置し、ブキット・マハ（Bukit Timah）キャンパスには李光耀公共政策学院（Lee Kuan Yew School of Public Policy）が置かれている。学術上の所属組織にはACU、IARU、APRU、Universitas 21、GEM4、AUN、ASAIHL、APSIA、UAiTEDが含まれ、関係する教員・研究者・卒業生の中にノーベル賞受賞者1名、唐賞（Tang Prize）受賞者1名、Vautrin Lud Prize受賞者1名、Ramon Magsaysay賞（ラモン・マッササイ賞）受賞者2名、シンガポールの首相2名、シンガポール大統領4名、マレーシアの首相2名が挙げられている。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校種別",
+          "valueMd": "公立研究大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "シンガポール国立大学"
+        },
+        {
+          "key": "aliases",
+          "label": "別名",
+          "valueMd": "**NUS**"
+        },
+        {
+          "key": "native_name",
+          "label": "現地語名",
+          "valueMd": "Universiti Nasional Singapura（マレー語）；新加坡国立大学（中国語）；சிங்கப்பூர் தேசிய பல்கலைக்கழகம்（タミル語）"
+        },
+        {
+          "key": "founded",
+          "label": "創立",
+          "valueMd": "1905年（King Edward VII College of Medicineとして）；1980年（National University of Singapore、シンガポール国立大学として）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "シンガポールのクイーンズタウン（Queenstown）；本キャンパスはケント・リッジ（Kent Ridge）サブゾーンに隣接"
+        },
+        {
+          "key": "campus",
+          "label": "キャンパス",
+          "valueMd": "市街地型、150ヘクタール（オウラム（Outram）およびブキット・マハ（Bukit Timah）のキャンパスも有）"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "ACU、IARU、APRU、Universitas 21、GEM4、AUN、ASAIHL、APSIA、UAiTED"
+        },
+        {
+          "key": "leader",
+          "label": "代表者",
+          "valueMd": "学長（President）**Tan Eng Chye**；プロボスト（provost）*Aaron Thean*；総長（chancellor）：シンガポール大統領"
+        },
+        {
+          "key": "students",
+          "label": "学生数",
+          "valueMd": "35,908人（2018年）"
+        },
+        {
+          "key": "faculty",
+          "label": "教職員数",
+          "valueMd": "教員（academic staff）2,555人（2018年）"
+        },
+        {
+          "key": "endowment",
+          "label": "基金",
+          "valueMd": "63.3億シンガポールドル（S$6.33 billion、2024年）；（US$4.9 billion）"
+        }
+      ]
+    }
+  }
+}

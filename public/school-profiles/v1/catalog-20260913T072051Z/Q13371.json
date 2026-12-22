@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q13371",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**哈佛大学**（Harvard University）是一所位于美国马萨诸塞州剑桥市的私立常春藤联盟研究型大学。它创建于**1636年**，1639年为纪念其首位捐赠者、清教徒牧师约翰·哈佛（John Harvard）而命名为哈佛学院（Harvard College），是美国最古老的高等学府。哈佛由马萨诸塞州议会（Massachusetts General Court）创立并获其授权，该议会是殖民时期马萨诸塞湾殖民地的立法机关；其拉丁文名称为 *Universitas Harvardiana*。\n\n该校设有十个学术院系，并有一个院系附属于哈佛拉德克利夫研究院（Harvard Radcliffe Institute）。文理学院（Faculty of Arts and Sciences）提供范围广泛的本科与研究生学科，其他院系则提供研究生学位，其中包括专业性学位。哈佛虽从未正式隶属于任何新教教派，但曾培养公理宗（Congregational）的基督教教士，直到其课程体系与学生群体在18世纪逐步世俗化；1780年，《马萨诸塞州宪法》（Constitution of Massachusetts）称其为大学，而1782年设立的一所医学院被命名为「哈佛大学的医学院」（Medical Institution of Harvard University）。\n\n在查尔斯·威廉·艾略特（Charles William Eliot）自1869年至1909年的漫长校长任期内，哈佛设立了多个专业学院，由此转型为一所现代研究型大学；1900年，该校又参与共同创立了美国大学协会（Association of American Universities）。学校由校长**艾伦·加伯**（Alan Garber）领导，**约翰·F·曼宁**（John F. Manning）任教务长（provost）。2024年秋季在校生人数为21,189人，其中包括本科生7,038人、研究生14,151人。\n\n哈佛共有三个校区：以哈佛庭院（Harvard Yard）为中心、面积209英亩的剑桥主校区；紧邻查尔斯河对岸、位于波士顿奥尔斯顿（Allston）街区的相邻校区；以及设在波士顿朗伍德医学区（Longwood Medical Area）的医学校区。哈佛图书馆（Harvard Library）藏书逾2,000万册，是世界上规模最大的学术图书馆；截至2025年6月30日的2025财年，其预算为67亿美元（$6.7 billion）。至于捐赠基金数额，各处记载并不一致：一处记为680亿美元（$68.0 billion，2026年），另一处则记为557亿（55.7 billion），且未注明日期。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "私立研究型大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**哈佛大学**"
+        },
+        {
+          "key": "aliases",
+          "label": "简称/别名",
+          "valueMd": "哈佛学院（Harvard College，1639年起使用的名称）"
+        },
+        {
+          "key": "native_name",
+          "label": "原文名称",
+          "valueMd": "*Universitas Harvardiana*（拉丁文名称）"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "*Veritas*（“真理”）"
+        },
+        {
+          "key": "founded",
+          "label": "建校时间",
+          "valueMd": "1636年"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "美国马萨诸塞州剑桥市"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "常春藤联盟（Ivy League）"
+        },
+        {
+          "key": "leader",
+          "label": "管理者",
+          "valueMd": "校长**艾伦·加伯**（Alan Garber）"
+        },
+        {
+          "key": "students",
+          "label": "学生规模",
+          "valueMd": "21,189人（2024年秋季）"
+        },
+        {
+          "key": "faculty",
+          "label": "教职工规模",
+          "valueMd": "约2,400名教师（另有逾10,400个学术职位设于附属教学医院）"
+        },
+        {
+          "key": "budget",
+          "label": "预算",
+          "valueMd": "**67亿美元**（$6.7 billion，2025财年，截至2025年6月30日）"
+        },
+        {
+          "key": "alliance",
+          "label": "联盟",
+          "valueMd": "美国大学协会（Association of American Universities，1900年共同创立）"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**Harvard University** is a private Ivy League research university in Cambridge, Massachusetts, United States. It was founded in **1636** and named Harvard College in 1639 in honor of its first benefactor, the Puritan clergyman John Harvard, making it the oldest institution of higher learning in the United States. Harvard was founded and authorized by the Massachusetts General Court, the governing legislature of colonial-era Massachusetts Bay Colony, and is known in Latin as *Universitas Harvardiana*.\n\nThe university has ten academic faculties and a faculty attached to the Harvard Radcliffe Institute. The Faculty of Arts and Sciences offers study in a wide range of undergraduate and graduate academic disciplines, while other faculties offer graduate degrees, including professional degrees. Although never formally affiliated with a Protestant denomination, Harvard trained Christian clergy of the Congregational denomination until its curriculum and student body were gradually secularized in the 18th century; in 1780 the Constitution of Massachusetts referred to it as a university, and a medical school established in 1782 was named the Medical Institution of Harvard University.\n\nDuring the long presidential tenure of Charles William Eliot, from 1869 to 1909, Harvard developed multiple professional schools, which transformed it into a modern research university, and in 1900 it co-founded the Association of American Universities. The institution is led by president **Alan Garber**, with **John F. Manning** as provost, and enrolled 21,189 students in fall 2024, comprising 7,038 undergraduates and 14,151 postgraduate students.\n\nHarvard has three campuses: the 209-acre main campus in Cambridge centered on Harvard Yard, an adjoining campus immediately across the Charles River in the Allston neighborhood of Boston, and the medical campus in Boston's Longwood Medical Area. Harvard Library, with more than 20 million volumes, is the world's largest academic library, and the budget recorded for the fiscal year ending June 30, 2025 was $6.7 billion; the endowment figure differs between the supplied accounts, given as $68.0 billion (2026) and as an undated 55.7 billion.",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "Type",
+          "valueMd": "Private research university"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "**Harvard University**"
+        },
+        {
+          "key": "aliases",
+          "label": "Also known as",
+          "valueMd": "Harvard College (name used from 1639)"
+        },
+        {
+          "key": "native_name",
+          "label": "Native name",
+          "valueMd": "*Universitas Harvardiana* (Latin name)"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "*Veritas* (\"Truth\")"
+        },
+        {
+          "key": "founded",
+          "label": "Founded",
+          "valueMd": "1636"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Cambridge, Massachusetts, United States"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "Ivy League"
+        },
+        {
+          "key": "leader",
+          "label": "Head",
+          "valueMd": "President **Alan Garber**"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "21,189 (fall 2024)"
+        },
+        {
+          "key": "faculty",
+          "label": "Faculty",
+          "valueMd": "~2,400 faculty members (with more than 10,400 academic appointments in affiliated teaching hospitals)"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "valueMd": "**$6.7 billion** (fiscal year ending June 30, 2025)"
+        },
+        {
+          "key": "alliance",
+          "label": "Alliance",
+          "valueMd": "Association of American Universities (co-founded 1900)"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**ハーバード大学**（Harvard University）は、アメリカ合衆国マサチューセッツ州ケンブリッジにある私立のアイビー・リーグ（Ivy League）研究大学である。**1636年**に創設され、1639年には最初の寄付者であったピューリタンの聖職者ジョン・ハフォート（John Harvard）を記念してハーバード・カレッジ（Harvard College）と命名されたため、アメリカ合衆国で最も古い高等教育機関となっている。創設と設置の認可は、植民地時代のマサチューセッツ湾植民地の立法府であったマサチューセッツ州議会（Massachusetts General Court）によるものであり、ラテン語では *Universitas Harvardiana* と称される。\n\n本大学には10の学術部があり、さらにハーバード・ラドクリフ研究所（Harvard Radcliffe Institute）に付随する学部の1つを有する。文理学院（Faculty of Arts and Sciences）は学士課程と大学院課程にわたる幅広い学術分野の学びを提供しており、その他の学部は専門職の学位を含む大学院の学位を提供している。いずれの新教派にも正式に帰属したことはなかったが、18世紀に教育課程と在学生が段階的に世俗化されるまで、公理宗（Congregational）の基督教聖職者を育成してきた。1780年にはマサチューセッツ州憲法（Constitution of Massachusetts）がこれを大学と呼び、1782年に设立された医学院は Medical Institution of Harvard University と命名された。\n\n1869年から1909年までのチャールズ・ウィリアム・エリオット（Charles William Eliot）学長の長期在任中に、ハーバードは複数の専門職学院を発展させ、これによって近代的な研究大学へと変貌した。また1900年にはアメリカ大学協会（Association of American Universities）の共同設立にも加わっている。学務は学長**アラン・ガーバー**（Alan Garber）が統括し、**ジョン・F・マニング**（John F. Manning）が学長補（provost）を務めている。2024年秋の在学生数は21,189人で、うち学士課程の学生が7,038人、大学院の学生が14,151人である。\n\nハーバードには3つのキャンパスがある。ケンブリッジにあるハーバード・ヤード（Harvard Yard）を中心に据えた、209エーカーの本部キャンパス、チャールズ川を挟ですぐ向かいのボストン・オールストン（Allston）地区にある隣接キャンパス、そしてボストンのロングウッド医学地区（Longwood Medical Area）にある医学キャンパスである。ハーバード大学図書館（Harvard Library）は2,000万冊を超える蔵書を抱え、世界最大の学術図書館である。2025年6月30日で終わる会計年度に記録された予算は67億ドル（$6.7 billion）である。寄附基金（endowment）の額については、記述によって異なり、680億ドル（$68.0 billion、2026年）とされる一方、日付の記されない557億（55.7 billion）とされるものもある。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校種別",
+          "valueMd": "私立の研究大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**ハーバード大学**"
+        },
+        {
+          "key": "aliases",
+          "label": "別名",
+          "valueMd": "ハーバード・カレッジ（Harvard College、1639年から用いられた名称）"
+        },
+        {
+          "key": "native_name",
+          "label": "現地語名",
+          "valueMd": "*Universitas Harvardiana*（ラテン語の名称）"
+        },
+        {
+          "key": "motto",
+          "label": "モットー",
+          "valueMd": "*Veritas*（「真実」）"
+        },
+        {
+          "key": "founded",
+          "label": "創立",
+          "valueMd": "1636年"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "アメリカ合衆国マサチューセッツ州ケンブリッジ"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "アイビー・リーグ（Ivy League）"
+        },
+        {
+          "key": "leader",
+          "label": "代表者",
+          "valueMd": "学長**アラン・ガーバー**（Alan Garber）"
+        },
+        {
+          "key": "students",
+          "label": "学生数",
+          "valueMd": "21,189人（2024年秋）"
+        },
+        {
+          "key": "faculty",
+          "label": "教職員数",
+          "valueMd": "教員約2,400名（傘下の教学病院における学術ポストが10,400超）"
+        },
+        {
+          "key": "budget",
+          "label": "予算",
+          "valueMd": "**67億ドル**（$6.7 billion、2025年6月30日で終わる会計年度）"
+        },
+        {
+          "key": "alliance",
+          "label": "加盟組織",
+          "valueMd": "アメリカ大学協会（Association of American Universities、1900年に共同設立）"
+        }
+      ]
+    }
+  }
+}

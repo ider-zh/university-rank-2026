@@ -1,0 +1,31 @@
+name: unirank-profile-api
+
+services:
+  api:
+    image: node:24-bookworm-slim
+    container_name: unirank-profile-api
+    user: "1000:1000"
+    working_dir: /app
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command: ["node", "backend/api/server.mjs"]
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8788"
+      PROFILE_LAST_GOOD_DIR: /data/profile-last-good
+      # Required: direct peer CIDRs of the trusted CDN/nginx/gateway. Leave
+      # empty when the service is not behind a trusted proxy; geo then returns
+      # province=null and never trusts client-supplied geo headers.
+      GEO_TRUSTED_PROXIES: ${GEO_TRUSTED_PROXIES:-}
+      # Optional gateway-normalized CN province code/adcode/name header.
+      GEO_PROVINCE_HEADER: ${GEO_PROVINCE_HEADER:-x-unirank-province-code}
+      API_ORIGINS: ${API_ORIGINS:-}
+    volumes:
+      - ../..:/app:ro
+      - ./data:/data
+    ports:
+      - "127.0.0.1:18788:8788"
+    tmpfs:
+      - /tmp:size=64m,mode=1777

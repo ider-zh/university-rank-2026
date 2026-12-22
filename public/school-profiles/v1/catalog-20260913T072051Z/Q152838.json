@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q152838",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**哥廷根大学**（Georg-August-Universität Göttingen，亦称 *Georgia Augusta*，拉丁文名 *Universitas Regiæ Georgiæ Augustæ*）是位于德国下萨克森州哥廷根市的一所公立研究型大学。在组织形式上，它是一所公法基金会（Stiftung des öffentlichen Rechts），校训为 *In publica commoda*（意为“为了公众的利益”）。它是下萨克森州现存最悠久的高校，并在2025年的《高校指南》（Hochschulkompass）中被称为该州规模最大、排在汉诺威莱布尼茨大学（Leibniz Universität Hannover）之前的高校。学校的创办过程跨越1730年代：创办年份有1732/1734与1734等说法，1737年举行落成仪式；教学活动始于1734年，开始招生的时间为1737年。\n\n其学术鼎盛时期为19世纪末至20世纪初，当时该校是数学与物理学的国际中心，大卫·希尔伯特、费利克斯·克莱因、马克斯·玻恩和路德维希·普朗特等学者在此从事数学、量子力学与空气动力学研究，并吸引了国际化的学生群体。1933年的掌权以及《重设公职人员法》（Gesetz zur Wiederherstellung des Berufsbeamtentums）导致大批研究者被解职或流亡，其中许多人是犹太裔或反对新政权者；1945年，该校在英占德国重新开放，并开启了学术重建的过程。\n\n如今，该校是U15成员，并参与欧洲研究型大学联盟（Guild of European Research-Intensive Universities）、ENLIGHT联盟和HeKKSaGOn网络等学术网络。它与设于哥廷根的研究机构保持着密切合作，包括马克斯·普朗克学会、莱布尼茨协会、弗劳恩霍夫学会和亥姆霍兹协会。下萨克森州立与大学图书馆哥廷根分馆（Niedersächsische Staats- und Universitätsbibliothek Göttingen）藏有约一千万件媒介资料（截至2024年），是德国规模最大的图书馆之一，并为多个专业信息服务机构提供服务；其“德意志印本 collection”（Sammlung Deutscher Drucke）涵盖18世纪，并被纳入德国的“分布式国家图书馆”体系。在2023年12月1日这一人事统计日，学校共有13,058名员工（含医学部，不含辅助人员），其中3,941名教学科研人员（不含教授），另有515名教授。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "公法基金会（Stiftung des öffentlichen Rechts）；公立研究型大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**哥廷根大学**（Georg-August-Universität Göttingen）"
+        },
+        {
+          "key": "aliases",
+          "label": "简称/别名",
+          "valueMd": "*Georgia Augusta*；拉丁文 *Universitas Regiæ Georgiæ Augustæ*"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "*In publica commoda*（意为“为了公众的利益”）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "哥廷根，下萨克森州"
+        },
+        {
+          "key": "campus",
+          "label": "校区",
+          "valueMd": "大学城（*University town*）"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "德国卓越大学（German Excellence Universities）、U15、EUA、U4 Network、欧洲研究型大学联盟（Guild of European Research-Intensive Universities）"
+        },
+        {
+          "key": "faculty",
+          "label": "教职工规模",
+          "valueMd": "13,058名员工（2023年12月1日；含医学部，不含辅助人员），其中3,941名教学科研人员（不含教授），另有515名教授"
+        },
+        {
+          "key": "alliance",
+          "label": "联盟",
+          "valueMd": "ENLIGHT联盟、HeKKSaGOn网络"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "The **University of Göttingen** (Georg-August-Universität Göttingen, also known as *Georgia Augusta*, in Latin *Universitas Regiæ Georgiæ Augustæ*) is a public research university in the city of Göttingen in Lower Saxony, Germany. Organisationally it is a foundation under public law (Stiftung des öffentlichen Rechts), and its motto is *In publica commoda* (\"for the good of all\"). It is the oldest existing university in Lower Saxony and, according to the 2025 Hochschulkompass, the largest university in the state, ahead of Leibniz University Hannover. The founding process unfolded in the 1730s: recorded founding dates include 1732/1734 and 1734, the inauguration was held in 1737, teaching began in 1734, and student admission began in 1737.\n\nIts academic heyday was the late 19th to early 20th century, when the university was an international centre for mathematics and physics and researchers such as David Hilbert, Felix Klein, Max Born and Ludwig Prandtl worked there on mathematics, quantum mechanics and aerodynamics; this also drew an international student body. The seizure of power in 1933 and the Law for the Restoration of the Professional Civil Service (Gesetz zur Wiederherstellung des Berufsbeamtentums) led to the dismissal or emigration of many researchers, including many of Jewish origin or those opposed to the new regime; in 1945 the university was reopened in British-occupied Germany.\n\nToday the university is a member of the U15 and belongs to networks such as the Guild of European Research-Intensive Universities, the ENLIGHT alliance and the HeKKSaGOn network. It maintains close cooperation with research organisations based in Göttingen: the Max Planck Society, the Leibniz Association, Fraunhofer and the Helmholtz Association. The Göttingen State and University Library (Niedersächsische Staats- und Universitätsbibliothek Göttingen) holds around ten million media units (as of 2024) and is one of the largest libraries in Germany; it supports several subject information services and covers the 18th century with its collection of German printed works (Sammlung Deutscher Drucke), and is integrated into Germany's \"distributed national library\". At the staff census date of 1 December 2023 the university reported 13,058 employees (including medicine, excluding auxiliary staff), of whom 3,941 academic staff (excluding professors), with 515 professors.",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "Type",
+          "valueMd": "Foundation under public law (Stiftung des öffentlichen Rechts); public research university"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "**University of Göttingen** (Georg-August-Universität Göttingen)"
+        },
+        {
+          "key": "aliases",
+          "label": "Also known as",
+          "valueMd": "*Georgia Augusta*; Latin *Universitas Regiæ Georgiæ Augustæ*"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "*In publica commoda* (\"for the good of all\")"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Göttingen, Lower Saxony"
+        },
+        {
+          "key": "campus",
+          "label": "Campus",
+          "valueMd": "University town (*Universitätsstadt*)"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "German Excellence Universities, U15, EUA, U4 Network, Guild of European Research-Intensive Universities"
+        },
+        {
+          "key": "faculty",
+          "label": "Faculty",
+          "valueMd": "13,058 employees (1 December 2023; including medicine, excluding auxiliary staff), of whom 3,941 academic staff (excluding professors), with 515 professors"
+        },
+        {
+          "key": "alliance",
+          "label": "Alliance",
+          "valueMd": "ENLIGHT alliance, HeKKSaGOn network"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**ゲオルク・アウグスト大学ゲッティンゲン**（Georg-August-Universität Göttingen、別称 *Georgia Augusta*、ラテン語名 *Universitas Regiæ Georgiæ Augustæ*）は、ドイツ・ニーダーザクセン州ゲッティンゲン市にある公立の研究型大学である。組織上は公法上の財団（Stiftung des öffentlichen Rechts）であり、スローガンは *In publica commoda*（「すべての人のために」）である。ニーダーザクセン州で現存する最古の大学であり、2025年版 Hochschulkompass では、ライプニッツ大学ハノーバー（Leibniz Universität Hannover）を上回る州最大の大学とされている。創設年には1732/1734年と1734年などの説があり、1737年に落成式が行われた。授業は1734年に始まり、学生の受け入れは1737年に開始された。\n\n学術的な最盛期は19世紀後半から20世紀初頭であり、当時は数学と物理学の国際的中心であり、ダビド・ヒルベルト、フェリックス・クライン、マックス・ボルン、ルートヴィヒ・プランドルトらの研究者が数学、量子力学、空力学分野で研究を行った。これを背景に国際的な学生層も訪れた。1933年の権力掌握と「職業官吏法回復法」（Gesetz zur Wiederherstellung des Berufsbeamtentums）により、多くの研究者が解職または亡命に追い込まれ、その中にはユダヤ系の出身者や新体制に反対した者も少なくなかった。1945年には英占領下のドイツにおいて大学が再開された。\n\n現在、同大学はU15の構成員であり、Guild of European Research-Intensive Universities（欧州研究集約型大学連合）、ENLIGHTアライアンス、HeKKSaGOnネットワークといった研究ネットワークにも所属している。また、ゲッティンゲンに所在する研究機関との間で密接な協力関係を維持している——マックス・プランク協会、ライプニッツ協会、フラウンホーファー、ヘルムホルツである。ニーダーザクセン州立大学図書館ゲッティンゲン（Niedersächsische Staats- und Universitätsbibliothek Göttingen）は、約1,000万のメディア資料（2024年現在）を扱い、ドイツ最大級の図書館の一つとなっており、複数の専門情報サービス（Fachinformationsdienste）を担い、「ドイツ印本集」（Sammlung Deutscher Drucke）によって18世紀をカバーしている。また、ドイツの「分散型国立図書館」に組み込まれている。2023年12月1日付の職員数としては13,058人（医学部を含み、補助職員を含まない）が報告され、うち3,941人は教授を含まない研究職員で、別に教授515人がいる。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校種別",
+          "valueMd": "公法上の財団（Stiftung des öffentlichen Rechts）；公立研究型大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**ゲオルク・アウグスト大学ゲッティンゲン**（Georg-August-Universität Göttingen）"
+        },
+        {
+          "key": "aliases",
+          "label": "別名",
+          "valueMd": "*Georgia Augusta*；ラテン語 *Universitas Regiæ Georgiæ Augustæ*"
+        },
+        {
+          "key": "motto",
+          "label": "モットー",
+          "valueMd": "*In publica commoda*（「すべての人のために」）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "ゲッティンゲン、ニーダーザクセン州"
+        },
+        {
+          "key": "campus",
+          "label": "キャンパス",
+          "valueMd": "大学都市（*University town*／Universitätsstadt）"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "German Excellence Universities（ドイツの卓越大学）、U15、EUA、U4 Network、Guild of European Research-Intensive Universities（欧州研究集約型大学連合）"
+        },
+        {
+          "key": "faculty",
+          "label": "教職員数",
+          "valueMd": "13,058人（2023年12月1日；医学部を含み、補助職員を含まない）、うち研究職員3,941人（教授を含まない）、別に教授515人"
+        },
+        {
+          "key": "alliance",
+          "label": "加盟組織",
+          "valueMd": "ENLIGHTアライアンス、HeKKSaGOnネットワーク"
+        }
+      ]
+    }
+  }
+}

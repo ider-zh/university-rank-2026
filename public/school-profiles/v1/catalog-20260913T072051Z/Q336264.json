@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q336264",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**京都大学（きょうとだいがく）**是本部设于京都府京都市左京区吉田本町的**日本国立大学**（Public (national)、national research university），简称**京大（KyotoU・Kyōdai）**。校训为「**自由之学风**」（自由の学風，*Freedom of academic culture*）。该校创立于1897年（1897年大学设置；英文版记载为1897年6月18日），是日本**七所旧帝国大学之一**，也被视为日本第二古老的大学。\n\n在教学科研建制上，该校设有**10个学部、18个研究科、13个研究机构**。教学与科研活动以**位于京都的三座主要校区——吉田、宇治、桂**为中心，此外还在日本各地拥有用于教育与研究的设施和土地。京都大学图书馆机构由分布在各校区的**40多座图书馆**组成，藏书超过**749万册**，是日本规模第二大的大学图书馆。学生人数为**22,426人**（学部生12,852人、研究生院学生9,574人），教授与教职工共**4,062人**，校长（president）为 **Nagahiro Minato**，所属组织包括**关西六大（Kansai Big Six）**和 **ASAIHL**。该校被文部科学省列为**超级全球化大学项目（スーパーグローバル大学事業）Top型指定校**，同时也是**指定国立大学法人**。\n\n截至2024年，其校友中包括**两位日本首相**。此外，**三位日本首相**曾就读于1951年并入京都大学的大学预备校**旧制第三高等学校**。在该校的相关人员（校友与教师）中，已有**诺贝尔奖得主21人、菲尔兹奖得主2人、阿贝尔奖得主1人、高斯奖得主1人、拉斯克奖得主5人**。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "**国立**（Public (national)、national research university）"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**京都大学**"
+        },
+        {
+          "key": "aliases",
+          "label": "简称/别名",
+          "valueMd": "**京大**・KyotoU・Kyōdai"
+        },
+        {
+          "key": "native_name",
+          "label": "原文名称",
+          "valueMd": "京都大学（きょうとだいがく）"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "「**自由之学风**」（自由の学風，*Freedom of academic culture*）"
+        },
+        {
+          "key": "founded",
+          "label": "建校时间",
+          "valueMd": "**1897年6月18日**（创立・大学设置于1897年）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "**京都府京都市左京区吉田本町**（本部）"
+        },
+        {
+          "key": "campus",
+          "label": "校区",
+          "valueMd": "京都的三座主要校区：**吉田校区、宇治校区、桂校区**"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "关西六大（Kansai Big Six）、ASAIHL"
+        },
+        {
+          "key": "leader",
+          "label": "管理者",
+          "valueMd": "**Nagahiro Minato**（校长・president）"
+        },
+        {
+          "key": "students",
+          "label": "学生规模",
+          "valueMd": "**22,426人**（学部生12,852人、研究生院学生9,574人）"
+        },
+        {
+          "key": "faculty",
+          "label": "教职工规模",
+          "valueMd": "**4,062人**（teaching staff，教职工）"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**Kyoto University** is a **national research university in Japan** (Public (national)) whose headquarters are at Yoshida Motochō, Sakyō-ku, Kyoto, Kyoto Prefecture; it is known by the abbreviated name **Kyodai** (京大, KyotoU, Kyōdai). Its motto is \"**Freedom of academic culture**\" (自由の学風).\n\nThe university was founded in 1897, the year its establishment as a university took place; the English article gives June 18, 1897. It is **one of the seven former imperial universities of Japan** and is regarded as the **second-oldest university in the country**. Its teaching and research structure comprises **10 undergraduate faculties, 18 graduate schools and 13 research institutes**. Educational and research activity is centred on **its three main campuses in Kyoto — Yoshida, Uji and Katsura** — and it also holds facilities and land for educational and research purposes in other parts of the country. The Kyoto University Library System consists of **more than 40 libraries** spread across the campuses and holds a collection of **more than 7.49 million volumes**, making it **the second-largest university library in the country**. Student numbers stand at **22,426** (12,852 undergraduates and 9,574 graduate students), with **4,062** professors and teaching staff, and the president is **Nagahiro Minato**; its affiliations include the **Kansai Big Six** and **ASAIHL**. The university is designated a **Top Global University Project Top-type school** (スーパーグローバル大学事業) by the Ministry of Education, Culture, Sports, Science and Technology, and is also a **Designated National University Corporation** (指定国立大学法人).\n\nAs of 2024, its alumni include **two prime ministers of Japan**. In addition, **three prime ministers of Japan** attended the Third Higher School, a university preparatory school that was merged into Kyoto University in 1951. Among those connected with the university — alumni and faculty — there have been **21 Nobel laureates, 2 Fields Medalists, 1 Abel Prize winner, 1 Gauss Prize winner and 5 Lasker Award recipients**.",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "Type",
+          "valueMd": "**National** (Public (national), national research university)"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "**Kyoto University**"
+        },
+        {
+          "key": "aliases",
+          "label": "Also known as",
+          "valueMd": "**Kyodai** (京大)・KyotoU・Kyōdai"
+        },
+        {
+          "key": "native_name",
+          "label": "Native name",
+          "valueMd": "京都大学（きょうとだいがく）"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "\"**Freedom of academic culture**\" (自由の学風)"
+        },
+        {
+          "key": "founded",
+          "label": "Founded",
+          "valueMd": "**June 18, 1897** (founded in 1897, the year of its establishment as a university)"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "**Yoshida Motochō, Sakyō-ku, Kyoto, Kyoto Prefecture** (headquarters)"
+        },
+        {
+          "key": "campus",
+          "label": "Campus",
+          "valueMd": "Three main campuses in Kyoto: **Yoshida, Uji and Katsura**"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "**Kansai Big Six**, ASAIHL"
+        },
+        {
+          "key": "leader",
+          "label": "Head",
+          "valueMd": "**Nagahiro Minato** (president)"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "**22,426 students** (12,852 undergraduates, 9,574 graduate students)"
+        },
+        {
+          "key": "faculty",
+          "label": "Faculty",
+          "valueMd": "**4,062** (teaching staff)"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**京都大学（きょうとだいがく）**は、京都府京都市左京区吉田本町に本部を置く**日本の国立大学**（Public (national)・national research university）であり、略称は**京大（KyotoU・Kyōdai）**である。スローガンは「**自由の学風**」（*Freedom of academic culture*）。1897年の創立（1897年大学設置、英字情報では1897年6月18日）で、国内の**旧帝国大学7校の一つ**であり、日本で二番目に古い大学とされる。\n\n教育研究組織として、**学部10、研究科18、研究 institute 13**を置く。教育・研究活動は**京都にある3つの主要キャンパス、吉田・宇治・桂**に中心を置き、そのほかに全国に教育・研究目的の施設と土地を保有する。京都大学図書館機構は各キャンパスにまたがる**40以上の図書館**で構成され、蔵書は**749万冊超**で、国内で二番目に大きな大学図書館とされる。学生数は**22,426人**（学部生12,852人、大学院生9,574人）、教授・教員は**4,062人**、総支配人の表記のある校長（president）は **Nagahiro Minato**、所属には **Kansai Big Six** と **ASAIHL** が挙げられている。文部科学省の**スーパーグローバル大学事業のトップ型指定校**であり、**指定国立大学法人**にも指定されている。\n\n2024年時点で、卒業生に**日本の首相2人**を含む。また**3人の首相**が、1951年に京都大学に編入された大学準備校**旧制第三高等学校**に通った。関係者（卒業生・教員）として、**ノーベル賞受賞者21人、フィールズ賞2人、アベル賞1人、ガウス賞1人、ラスカー賞受賞者5人**を数える。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校種別",
+          "valueMd": "**国立**（Public (national)、national research university）"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**京都大学**（Kyoto University）"
+        },
+        {
+          "key": "aliases",
+          "label": "別名",
+          "valueMd": "**京大**・KyotoU・Kyōdai"
+        },
+        {
+          "key": "native_name",
+          "label": "現地語名",
+          "valueMd": "京都大学"
+        },
+        {
+          "key": "motto",
+          "label": "モットー",
+          "valueMd": "「**自由の学風**」（*Freedom of academic culture*）"
+        },
+        {
+          "key": "founded",
+          "label": "創立",
+          "valueMd": "**1897年6月18日**（創立・大学設置は1897年）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "**京都府京都市左京区吉田本町**（本部）"
+        },
+        {
+          "key": "campus",
+          "label": "キャンパス",
+          "valueMd": "京都の主要3キャンパス：**吉田・宇治・桂**"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "**Kansai Big Six**、ASAIHL"
+        },
+        {
+          "key": "leader",
+          "label": "代表者",
+          "valueMd": "**Nagahiro Minato**（校長・president）"
+        },
+        {
+          "key": "students",
+          "label": "学生数",
+          "valueMd": "**22,426人**（学部生12,852人、大学院生9,574人）"
+        },
+        {
+          "key": "faculty",
+          "label": "教職員数",
+          "valueMd": "**4,062人**（teaching staff）"
+        }
+      ]
+    }
+  }
+}

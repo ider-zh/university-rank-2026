@@ -25,7 +25,11 @@ npm run build
 npm run preview
 ```
 
-`dist/` 可由任意静态 HTTP 服务器托管，新闻由独立 API 提供。当前预览页面禁止搜索引擎索引，源快照成绩未作为正式排名发布。
+`dist/` 可由任意静态 HTTP 服务器托管，新闻与学校档案 API 由独立服务提供。当前预览页面禁止搜索引擎索引，源快照成绩未作为正式排名发布。
+
+## 学校档案与省份 API
+
+三语档案只读接口、ETag/last-good/旧资料兜底和隐私优先的 IP 省份接口见 [`docs/profile-api.md`](docs/profile-api.md)。本地可运行 `npm run api:profile`，默认监听 `127.0.0.1:8788`。
 
 ## 学校新闻
 

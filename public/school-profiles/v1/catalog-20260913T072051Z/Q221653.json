@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q221653",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**乌得勒支大学**（荷兰语：Universiteit Utrecht，简称 UU）是一所公立研究型大学，校址位于荷兰乌得勒支省的乌得勒支市。至1992年10月20日为止，该校曾被称为 *Rijksuniversiteit te Utrecht*（RUU）；此外还使用拉丁文名称 *Universitas Rheno-Traiectina* 与 *Universitas Ultraiectina*。校训为 *Sol Iustitiae Illustra Nos*（Zonne der gerechtigheid verlicht ons，意为“正义之阳照亮我们”）。校园属都市型，并与 University Medical Center Utrecht（乌得勒支大学医学中心）相连。\n\n该校设有七个院系，开设学士课程、辅修课程（minors）、硕士课程以及博士研究项目。每年约有7,000名新生入学，使乌得勒支大学成为荷兰规模最大的大学之一。其研究具有跨学科特色，主要集中在生命科学、可持续路径（pathways to sustainability）、青少年动态以及开放社会的制度建构等方面。\n\n日常校务由校务委员会（University Board）负责，成员包括校长（rector magnificus）Wilco Hazeleger、委员会主席 Anton Pijpers、候任副主席 Agnes Muskens 以及学生委员 Casper Meijers。在国际层面，该校是 Coimbra Group（CG）、League of European Research Universities（LERU）、Utrecht Network 和 European University Association（EUA）的成员，同时也是 SAE 的成员。研究成果方面，2025年共授予600余个博士学位，并发表9,071篇学术文章；2025年的捐赠基金（endowment）为7.31亿欧元（731 million euro）。",
+      "infobox": [
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "乌特勒支大学"
+        },
+        {
+          "key": "aliases",
+          "label": "简称/别名",
+          "valueMd": "UU；旧称 Rijksuniversiteit te Utrecht（RUU）；拉丁文名：Universitas Rheno-Traiectina 或 Universitas Ultraiectina"
+        },
+        {
+          "key": "native_name",
+          "label": "原文名称",
+          "valueMd": "**Universiteit Utrecht**"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "*Sol Iustitiae Illustra Nos*（Zonne der gerechtigheid verlicht ons，意为“正义之阳照亮我们”）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "荷兰乌得勒支省乌得勒支市"
+        },
+        {
+          "key": "campus",
+          "label": "校区",
+          "valueMd": "都市型校园（Urban）"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "EUA、Utrecht Network、LERU、SAE"
+        },
+        {
+          "key": "leader",
+          "label": "管理者",
+          "valueMd": "Wilco Hazeleger 教授（Prof. dr. ir.，校长 rector magnificus）"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠",
+          "valueMd": "7.31亿欧元（€731 million，2025年）"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "http://www.uu.nl/"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**Utrecht University** (UU) is a public research university situated in the city of Utrecht, in the Dutch province of Utrecht. Until 20 October 1992 the institution was known as the *Rijksuniversiteit te Utrecht* (RUU); the Latin names *Universitas Rheno-Traiectina* and *Universitas Ultraiectina* are also in use. The university's motto is *Sol Iustitiae Illustra Nos*, meaning \"May the Sun of Righteousness Enlighten Us\". It has an urban campus and is connected with the University Medical Center Utrecht.\n\nThe university offers bachelor's programmes, minors, master's programmes and doctoral tracks, organised within seven faculties. With an annual intake of about 7,000 new students, Utrecht University counts among the largest universities in the Netherlands. Its research is interdisciplinary and concentrates among other things on the life sciences, pathways to sustainability, youth dynamics and institutions for open societies.\n\nDay-to-day governance rests with a University Board comprising rector magnificus Wilco Hazeleger, president Anton Pijpers, interim vice-president Agnes Muskens and student assessor Casper Meijers. Internationally the university has established itself through membership of, among others, the Coimbra Group (CG), the League of European Research Universities (LERU), the Utrecht Network and the European University Association (EUA), as well as SAE. Its research output is visible in the number of doctorates awarded and scholarly papers published; in 2025 more than 600 doctoral degrees were conferred and 9,071 scientific articles appeared. The institution's endowment in 2025 was estimated at €731 million.",
+      "infobox": [
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "Utrecht University"
+        },
+        {
+          "key": "aliases",
+          "label": "Also known as",
+          "valueMd": "UU; formerly Rijksuniversiteit te Utrecht (RUU); Latin: Universitas Rheno-Traiectina or Universitas Ultraiectina"
+        },
+        {
+          "key": "native_name",
+          "label": "Native name",
+          "valueMd": "**Universiteit Utrecht**"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "*Sol Iustitiae Illustra Nos* (\"May the Sun of Righteousness Enlighten Us\")"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Utrecht, Utrecht Province, Netherlands"
+        },
+        {
+          "key": "campus",
+          "label": "Campus",
+          "valueMd": "Urban campus"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "EUA, Utrecht Network, LERU, SAE"
+        },
+        {
+          "key": "leader",
+          "label": "Head",
+          "valueMd": "Wilco Hazeleger (rector magnificus)"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "€731 million (2025)"
+        },
+        {
+          "key": "website",
+          "label": "Website",
+          "valueMd": "http://www.uu.nl/"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**ユトレヒト大学**（UU、Universiteit Utrecht）は、オランダ・ユトレヒト県ユトレヒト市に所在する公立の研究大学である。1992年10月20日までの名称は *Rijksuniversiteit te Utrecht*（RUU）であり、ラテン語名の *Universitas Rheno-Traiectina* および *Universitas Ultraiectina* も用いられる。標語は *Sol Iustitiae Illustra Nos* で、「義の太陽が我らを照らす」を意味する。都市型キャンパスを有し、ユトレヒト大学医学センター（University Medical Center Utrecht）と結ばれている。\n\n同大学は学部課程、マイナー、修士課程、博士課程を提供し、七つの学部で構成されている。年間約7,000人の新入生が入学するため、オランダ有数の大規模な大学と位置づけられる。研究は学際的であり、生命科学、持続可能性への経路（pathways to sustainability）、若者動向、オープンな社会の諸制度を主として扱う。\n\n日常の運営は学務委員会（University Board）が担い、構成員は学長（rector magnificus）のウィルコ・ヘイゼレガー、委員長のアントン・パイペルス、副委員長（代理）のアグネス・ムスケンス、学生委員のカスパー・マイヤースである。国際的にはコimbra・グループ（Coimbra Group、CG）、欧州研究大学連盟（League of European Research Universities、LERU）、ユトレヒト・ネットワーク（Utrecht Network）、欧州大学協会（European University Association、EUA）に加え、SAE にも所属する。2025年には600件を超える博士号が授与され、学術論文は9,071本が刊行された。寄附基金（エンドウメント）は2025年時点で7.31億ユーロと估算されている。",
+      "infobox": [
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "ユトレヒト大学"
+        },
+        {
+          "key": "aliases",
+          "label": "別名",
+          "valueMd": "UU、旧称 Rijksuniversiteit te Utrecht（RUU）、ラテン語名 Universitas Rheno-Traiectina または Universitas Ultraiectina"
+        },
+        {
+          "key": "native_name",
+          "label": "現地語名",
+          "valueMd": "**Universiteit Utrecht**"
+        },
+        {
+          "key": "motto",
+          "label": "モットー",
+          "valueMd": "*Sol Iustitiae Illustra Nos*（Zonne der gerechtigheid verlicht ons、「義の太陽が我らを照らす」）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "オランダ・ユトレヒト県ユトレヒト市"
+        },
+        {
+          "key": "campus",
+          "label": "キャンパス",
+          "valueMd": "都市型キャンパス（Urban）"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "EUA、Utrecht Network、LERU、SAE"
+        },
+        {
+          "key": "leader",
+          "label": "代表者",
+          "valueMd": "ウィルコ・ヘイゼレガー（Wilco Hazeleger、rector magnificus）"
+        },
+        {
+          "key": "endowment",
+          "label": "基金",
+          "valueMd": "7.31億ユーロ（€731 million、2025年）"
+        },
+        {
+          "key": "website",
+          "label": "公式サイト",
+          "valueMd": "http://www.uu.nl/"
+        }
+      ]
+    }
+  }
+}

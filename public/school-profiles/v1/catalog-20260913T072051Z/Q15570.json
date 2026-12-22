@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q15570",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**中文大學**（The Chinese University of Hong Kong，縮寫 **CUHK**）是一所位於**新界沙田**的公立研究型大學，於1963年依據《中文大學條例》（第1109章）設立，由崇基學院、新亞書院及聯合書院三所學院合併而成，為本港第二所境内設立的法定並由政府資助的大學。大學以英語及中文兩種語言運作，校園屬郊區（鄉郊）類型，校徽與校色系為紫與金，吉祥物為鳳凰，校訓為「博文約禮」。\n\n大學現設九所成員書院——新亞書院（1949年）、崇基學院（1951年）、聯合書院（1956年）、逸夫書院（1986年），以及於2006至2007年成立的晨興、善衡、敬文、伍宜孫及和聲書院，是本港唯一採用書院制的大學；學術單位包括文學院、理學院、社會科學院、工商管理學院、醫學院、教育學院、工程學院及法律學院等八所學院，並設研究院提供多項修課式及研究式碩士與博士課程。大學亦轄有專業進修學院，其教務及發展政策由大學監督。\n\n辦學使命為「結合傳統與現代，融會中國與西方」，由創校校長李卓敏於1967年正式提出。2014年經中華人民共和國教育部批准，中大在廣東省深圳市設立中大（深圳），由中大教務會負責監督。研究與獲獎紀錄方面，英文條目指其附屬教師及研究人員中包括一位諾貝爾獎得主及一位丹·大衛獎得主，並稱該校是本港唯一被列入諾貝爾獎官方《諾貝爾獎得主及其研究機構名錄》的大學，此项记录源於高錕教授於2009年Physical 獲頒時其研究機構之一為中大；提供的排名資料顯示其於某世界排名表列為 **101–150 名（2026）**，而中文條目則稱其列於多個國際排名的全球百強之列，並獲英國政府「高潛力人才簽證」（HPI）計劃认可为顶尖大学之一。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "公立研究型大學"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**The Chinese University of Hong Kong**（中文大學）"
+        },
+        {
+          "key": "aliases",
+          "label": "简称/别名",
+          "valueMd": "**CUHK**"
+        },
+        {
+          "key": "native_name",
+          "label": "原文名称",
+          "valueMd": "中文大學"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "博文約禮"
+        },
+        {
+          "key": "founded",
+          "label": "建校时间",
+          "valueMd": "1963年"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "新界沙田"
+        },
+        {
+          "key": "campus",
+          "label": "校区",
+          "valueMd": "郊區／鄉郊"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "**ACU**、**ACUCA**、**ASAIHL**、**BHUA**、**GHMUA**、Heads of Universities Committee、JQRC、JUPAS、MISA、UGC"
+        },
+        {
+          "key": "leader",
+          "label": "管理者",
+          "valueMd": "**校長（Vice-Chancellor）：Dennis Lo**"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**Chinese University of Hong Kong** (**CUHK**) is a public research university in **Sha Tin, New Territories**, established in 1963 under the Chinese University of Hong Kong Ordinance (Chapter 1109) through the merger of Chung Chi College, New Asia College and United College, and the territory's second statutory university set up locally and funded by the government. It operates in both English and Chinese; the campus is classed as suburban (rural), its crest and colours are purple and gold, its mascot is a phoenix, and its motto is \"Learning and Restraint through the Arts\" (博文約禮).\n\nThe university now has nine constituent colleges — New Asia College (1949), Chung Chi College (1951), United College (1956), Shaw College (1986), and the Morningside (晨興), S.H. Ho (善衡), C.W. Chu (敬文), Wu Yee Sun (伍宜孫) and Ho Shung (和聲) Colleges founded in 2006–07 — making it the only college-based university in the territory. Its academic units comprise eight faculties: Arts, Science, Social Science, Business Administration, Medicine, Education, Engineering and Law, together with a Graduate School offering taught and research master's and doctoral programmes. The university also includes the School of Professional and Continuing Education, whose academic and development policies are set by the Chancellor.\n\nThe mission — \"Union of Tradition and Modernity, Integration of East and West\" — was formally put forward in 1967 by the founding Vice-Chancellor Li Cheuk-man (李卓敏). In 2014, with the approval of the Ministry of Education of the People's Republic of China, CUHK established CUHK (Shenzhen) in Shenzhen, Guangdong, overseen by the University Senate. On research and awards, the English article states that its affiliated faculty and researchers include one Nobel laureate and one Dan David Prize laureate, and that it is the only university in the territory listed in the official directory of Nobel laureates and their institutions; that record stems from Professor Charles Kuen Kao (高錕), whose institutional affiliation at the time of the 2009 Physics award included CUHK. Rankings data places it at **101–150 (2026)**, while the Chinese article says it ranks among the world's top 100 in several international rankings and is recognised by the UK government's High Potential Individual (HPI) visa scheme as one of its top universities.",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "Type",
+          "valueMd": "Public research university"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "**Chinese University of Hong Kong**"
+        },
+        {
+          "key": "aliases",
+          "label": "Also known as",
+          "valueMd": "**CUHK**"
+        },
+        {
+          "key": "native_name",
+          "label": "Native name",
+          "valueMd": "中文大學"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "Learning and Restraint through the Arts (博文約禮)"
+        },
+        {
+          "key": "founded",
+          "label": "Founded",
+          "valueMd": "1963"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Sha Tin, New Territories"
+        },
+        {
+          "key": "campus",
+          "label": "Campus",
+          "valueMd": "Suburban / rural"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "**ACU**, **ACUCA**, **ASAIHL**, **BHUA**, **GHMUA**, Heads of Universities Committee, JQRC, JUPAS, MISA, UGC"
+        },
+        {
+          "key": "leader",
+          "label": "Head",
+          "valueMd": "**Vice-Chancellor: Dennis Lo**"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**中文大學**（The Chinese University of Hong Kong、略称 **CUHK**）は、**新界沙田**に所在する公立研究型大学である。1963年に『中文大學條例』（第1109章）に基づいて設置され、崇基学院・新亜書院・聯合書院の三つの学院を合併して成立したものであり、香港で二番目に、境内に置かれた法定かつ政府の補助を受ける大学である。大学は英語と中国語の二つの言語で運営され、キャンパスは郊外（田園）に分類される。校章と配色は紫と金、吉祥物は凰であり、校訓は「博文約礼」である。\n\n大学には現在九つの成員書院が置かれ——新亜書院（1949年）、崇基学院（1951年）、聯合書院（1956年）、逸夫書院（1986年）、そして2006年から2007年に設けられた晨興書院・善衡書院・敬文書院・伍宜孫書院・和聲書院である——、香港で唯一書院制を採用する大学となっている。学術単位としては文学院・理学院・社会科学学院・工商管理學院・医学院・教育学院・工程学院・法学院の八学院を置き、あわせて研究院を設けて多様な講義式・研究式の修士課程および博士課程を提供している。さらに专业進修学院を傘下に抱え、その教学および発展政策は大学の監督（Chancellor）が担う。\n\n教学の使命は「伝統と現代を結び、中国と西方を融会する」ことであり、創校校長の李卓敏が1967年に正式に打ち出した。2014年には中華人民共和国教育部の承認を経て、中大は広東省深圳市に中大（深圳）を設立し、中大の評議会がその supervision を掌る。研究と受賞の記録については、英語版で附属の教員および研究人員にノーベル賞受賞者とダン・デイビッド賞受賞者が一人ずつ含まれるとされ、また同大学が公式の『ノーベル賞受賞者及其研究機関名録』に名を連ねる香港唯一の大学だとされる。この記録は、高錕教授が2009年のPhysical（物理学）賞を授与された際の研究機関の一つに中大を挙げていたことに由来する。提供されたランキング資料では某世界ランキング表において **101–150位（2026）** とされ、中国語版では複数の国際ランキングの世界トップ100に入るほか、英国政府の「ハイ・ポテンシャル・インディビジュアル（HPI）」プランにおいてトップ大学の一つとして認められているという。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校種別",
+          "valueMd": "公立研究型大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "**香港中文大学**"
+        },
+        {
+          "key": "aliases",
+          "label": "別名",
+          "valueMd": "**CUHK**（中大）"
+        },
+        {
+          "key": "native_name",
+          "label": "現地語名",
+          "valueMd": "中文大學"
+        },
+        {
+          "key": "motto",
+          "label": "モットー",
+          "valueMd": "博文約礼"
+        },
+        {
+          "key": "founded",
+          "label": "創立",
+          "valueMd": "1963年"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "新界沙田"
+        },
+        {
+          "key": "campus",
+          "label": "キャンパス",
+          "valueMd": "郊外／田園"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "**ACU**、**ACUCA**、**ASAIHL**、**BHUA**、**GHMUA**、Heads of Universities Committee、JQRC、JUPAS、MISA、UGC"
+        },
+        {
+          "key": "leader",
+          "label": "代表者",
+          "valueMd": "**学長（Vice-Chancellor）：Dennis Lo**"
+        }
+      ]
+    }
+  }
+}

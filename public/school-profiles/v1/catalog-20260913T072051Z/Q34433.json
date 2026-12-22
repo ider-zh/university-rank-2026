@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q34433",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**牛津大学**（University of Oxford）是一所位于**英国英格兰牛津**的**学院制研究型大学**。有证据表明其教学活动最早可追溯至1096年，这使它成为英语世界最古老的大学，也是世界上持续办学第二古老的大学。1167年，英王亨利二世禁止英国学生到巴黎大学就读，该校自此迅速发展；在学生与牛津镇居民之间的冲突不断升级之后，一些学者向东北迁往剑桥，剑桥大学于1209年在那里成立。这两所大学有许多共同特征，被合称为*牛津剑桥*（Oxbridge）。\n\n牛津大学由43所学院组成——其中36所是拥有独立法人地位的特许学院，4所是由宗教组织拥有的常设私人书院（permanent private halls），3所是由大学掌控的社团——此外还有划分为四个学部的若院系系科。学院自行管理其成员与活动，学生的社交生活通常以本院成员为中心；所有学生都必须是某一学院的成员。该校**没有主校区**：其建筑与设施散布在市中心及城镇各处。本科教学结合了课堂讲授、学院与书院中的小班辅导、研讨课以及实验操作，而研究生教学则主要在集中统一的模式下进行。\n\n研究与学术基础设施是其身份的核心组成部分。在截至2025年7月31日的财政年度，该校的合并总收入为**30.2亿英镑（£3.02 billion）**，其中**8.013亿英镑（£801.3 million）**来自科研拨款与合同。它运营着阿什莫林博物馆（Ashmolean Museum，被称为世界上最古老的大学博物馆）、牛津大学出版社（Oxford University Press，世界上最大的大学出版社），以及全国规模最大的学术图书馆系统。其正式称谓为*The Chancellor, Masters and Scholars of the University of Oxford*（牛津大学的校监、院长及学者）；拉丁文名称为*Universitas Oxoniensis*，校训为*Dominus illuminatio mea*，意为“主是我的亮光”（《诗篇》第27篇的开头）。截至2025年，其报告的捐赠基金为**92.78亿英镑（£9.278 billion，含各学院）**，预算为**30.21亿英镑（£3.021 billion）**；校长由艾琳·特蕾西（Irene Tracey）担任，校监由里士满的黑格勋爵（The Lord Hague of Richmond）担任。其学术组织关系包括罗素大学集团（Russell Group）、欧洲研究型大学联盟（LERU）、国际研究型大学联盟（IARU）、Europaeum、ACU、EUA、SES以及Universities UK。截至2025年10月，已有76位诺贝尔奖得主、4位菲尔兹奖得主和6位图灵奖得主曾在该校注册就读、工作或担任访问研究员；牛津大学还设有多种奖学金，其中包括罗德奖学金（Rhodes Scholarship），这是世界上最古老的国际研究生奖学金项目之一。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "学院制研究型大学；古老大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "牛津大学"
+        },
+        {
+          "key": "aliases",
+          "label": "简称/别名",
+          "valueMd": "The Chancellor, Masters and Scholars of the University of Oxford（牛津大学的校监、院长及学者）"
+        },
+        {
+          "key": "native_name",
+          "label": "原文名称",
+          "valueMd": "*Universitas Oxoniensis*（拉丁文）"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "*Dominus illuminatio mea*"
+        },
+        {
+          "key": "founded",
+          "label": "建校时间",
+          "valueMd": "1096年（有教学活动的证据）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "英国牛津"
+        },
+        {
+          "key": "campus",
+          "label": "校区",
+          "valueMd": "大学城镇；没有主校区，建筑散布于市中心及城镇各处"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "ACU；EUA；Europaeum；IARU；欧洲研究型大学联盟（LERU）；罗素大学集团（Russell Group）；SES；Universities UK；国防大学联盟（Defence Universities Alliance）"
+        },
+        {
+          "key": "leader",
+          "label": "管理者",
+          "valueMd": "校长 **艾琳·特蕾西（Irene Tracey）**"
+        },
+        {
+          "key": "students",
+          "label": "学生规模",
+          "valueMd": "26,800人（2025年）"
+        },
+        {
+          "key": "budget",
+          "label": "预算",
+          "valueMd": "30.21亿英镑（£3.021 billion，2024/25年度）"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠",
+          "valueMd": "92.78亿英镑（£9.278 billion，2025年，含各学院）"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "The **University of Oxford** is a collegiate research university in **Oxford, England**. Teaching there is evidenced as early as 1096, making it the oldest university in the English-speaking world and the world's second-oldest university in continuous operation. It grew rapidly from 1167, when Henry II prohibited English students from attending the University of Paris; after escalating conflict between students and the townspeople, some academics fled northeast to Cambridge, where the University of Cambridge was established in 1209. The two institutions share many common features and are jointly referred to as *Oxbridge*.\n\nOxford is made up of 43 colleges — 36 chartered colleges that are independent bodies, four permanent private halls owned by religious organisations, and three societies controlled by the university — alongside academic departments organised into four divisions. Colleges control their own membership and activities, and typically social life for students is centred on fellow college members; all students are a member of a college. The university has **no main campus**: its buildings and facilities are scattered throughout the city centre and around the town. Undergraduate teaching combines lectures, small-group tutorials at colleges and halls, seminars and laboratory work, while postgraduate teaching is provided in a predominantly centralised fashion.\n\nResearch and academic infrastructure form a central part of its identity. In the fiscal year ending 31 July 2025 the university had a total consolidated income of **£3.02 billion**, of which **£801.3 million** came from research grants and contracts. It operates the Ashmolean Museum, described as the world's oldest university museum, Oxford University Press, the largest university press in the world, and the largest academic library system in the country. Its formal style is *The Chancellor, Masters and Scholars of the University of Oxford*; its Latin name is *Universitas Oxoniensis* and its motto is *Dominus illuminatio mea*, \"The Lord is my light\" (the beginning of Psalm 27). As at 2025 it reported an endowment of £9.278 billion including colleges and a budget of £3.021 billion, with Irene Tracey as Vice-Chancellor and The Lord Hague of Richmond as Chancellor. Its academic affiliations include the Russell Group, LERU, IARU, Europaeum, ACU, EUA, SES and Universities UK. As of October 2025, 76 Nobel Prize laureates, four Fields Medalists and six Turing Award winners had matriculated, worked or held visiting fellowships there, and Oxford is home to scholarships including the Rhodes Scholarship, one of the oldest international graduate scholarship programmes.",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "Type",
+          "valueMd": "Collegiate research university; ancient university"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "University of Oxford"
+        },
+        {
+          "key": "aliases",
+          "label": "Also known as",
+          "valueMd": "The Chancellor, Masters and Scholars of the University of Oxford"
+        },
+        {
+          "key": "native_name",
+          "label": "Native name",
+          "valueMd": "*Universitas Oxoniensis* (Latin)"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "*Dominus illuminatio mea*"
+        },
+        {
+          "key": "founded",
+          "label": "Founded",
+          "valueMd": "1096 (evidence of teaching)"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Oxford, England"
+        },
+        {
+          "key": "campus",
+          "label": "Campus",
+          "valueMd": "University town; no main campus, with buildings scattered through the city centre and around the town"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "ACU; EUA; Europaeum; IARU; LERU; Russell Group; SES; Universities UK; Defence Universities Alliance"
+        },
+        {
+          "key": "leader",
+          "label": "Head",
+          "valueMd": "Vice-Chancellor **Irene Tracey**"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "26,800 (2025)"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "valueMd": "£3.021 billion (2024/25)"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "£9.278 billion (2025, including colleges)"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**オックスフォード大学**（University of Oxford）は、**イングランド・オックスフォード**にある**カレッジ制研究型大学**である。同大学における教学の痕跡は1096年まで遡り、英語世界で最古の大学、そして世界でContinuously運転が確認される2番目に古い大学となっている。1167年、ヘンリー2世がイングランド人学生のパリ大学への通学を禁じたことで、同大学は急速に発展した。学生とオックスフォードの町民との対立がエスカレートしたのち、一部の研究者が北東へ逃れ、1209年にケンブリッジ大学が-established された。両校は多くの共通点を持ち、合わせ称して*オックスブリッジ*（Oxbridge）と呼ばれる。\n\nオックスフォード大学は43のカレッジから構成されている——内訳は、独立した法人である36のチャータード・カレッジ、宗教団体が所有する4つのパーマネント・プライベート・ホール、そして大学が管理する3つのソサエティである。これ alongside、4つのディヴィジョンに編成された学術部署が置かれる。各カレッジは構成員と活動を自ら管理し、学生にとっての社交生活は通常同じカレッジの成員を中心に展開する。すべての学生はいずれかのカレッジの成員である。本大学には**本キャンパスが存在しない**：建物と施設は市街中心部や町中全体に分散している。学部（ undergraduate）教育は講義、カレッジやホールの少人数グループ tutor、セミナ、実験実習を組み合わせて行われ、大学院教育は主として中央集権的な方法で提供される。\n\n研究と学術インフラは、この大学のアイデンティティの中心を成す。2025年7月31日で終わる会計年度において、大学の連結総収入は**30.2億ポンド（£3.02 billion）**で、うち**8.013億ポンド（£801.3 million）**が研究助成金と契約収入来源であった。運営する施設には、世界最古の大学博物館とされるアシュモレアン博物館（Ashmolean Museum）、世界最大の大学出版部であるオックスフォード大学出版部（Oxford University Press）、そして国内最大の学術図書館システムがある。正式名は*The Chancellor, Masters and Scholars of the University of Oxford*で、ラテン語名称は*Universitas Oxoniensis*、スローガンは*Dominus illuminatio mea*であり、「主はわが光」（詩編27篇の冒頭）を意味する。2025年現在、カレッジを含む_Endowment_は92.78億ポンド（£9.278 billion）、予算は30.21億ポンド（£3.021 billion）と報告されており、学長にはアイリーン・トレイシー（Irene Tracey）、総長にはリッチモンドのヘイグ卿（The Lord Hague of Richmond）が就いている。学術的な提携にはラッセルグループ、LERU、IARU、Europaeum、ACU、EUA、SES、Universities UK が含まれる。2025年10月時点で、ノーベル賞受賞者76名、フィールズ賞受賞者4名、チューリング賞受賞者6名が在本学で在籍、勤務または訪問フェローシップを務めた経験を持ち、またオックスフォードにはロード奨学金（Rhodes Scholarship）など、世界で最も古い国際大学院奨学金プログラムのひとつを含む多くの奨学金が置かれている。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校種別",
+          "valueMd": "カレッジ制研究型大学；古代大学（ancient university）"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "オックスフォード大学"
+        },
+        {
+          "key": "aliases",
+          "label": "別名",
+          "valueMd": "オックスフォード大学総長・マスターズ・スクラース（The Chancellor, Masters and Scholars of the University of Oxford）"
+        },
+        {
+          "key": "native_name",
+          "label": "現地語名",
+          "valueMd": "*Universitas Oxoniensis*（ラテン語）"
+        },
+        {
+          "key": "motto",
+          "label": "モットー",
+          "valueMd": "*Dominus illuminatio mea*"
+        },
+        {
+          "key": "founded",
+          "label": "創立",
+          "valueMd": "1096年（教学の証拠）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "イングランド・オックスフォード"
+        },
+        {
+          "key": "campus",
+          "label": "キャンパス",
+          "valueMd": "大学町；本キャンパスは存在せず、建物と施設が市街中心部および町中に点在"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "ACU；EUA；Europaeum；IARU；LERU；ラッセルグループ（Russell Group）；SES；Universities UK；国防大学連合（Defence Universities Alliance）"
+        },
+        {
+          "key": "leader",
+          "label": "代表者",
+          "valueMd": "学長（Vice-Chancellor）**アイリーン・トレイシー（Irene Tracey）**"
+        },
+        {
+          "key": "students",
+          "label": "学生数",
+          "valueMd": "26,800人（2025年）"
+        },
+        {
+          "key": "budget",
+          "label": "予算",
+          "valueMd": "30.21億ポンド（£3.021 billion、2024/25年度）"
+        },
+        {
+          "key": "endowment",
+          "label": "基金",
+          "valueMd": "92.78億ポンド（£9.278 billion、2025年、カレッジを含む）"
+        }
+      ]
+    }
+  }
+}

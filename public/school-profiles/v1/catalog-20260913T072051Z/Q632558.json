@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q632558",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**哈尔滨工业大学**（简称“哈工大”，英文名 **Harbin Institute of Technology**，简称 HIT）是一所位于中国黑龙江省哈尔滨市南岗区西大直街92号的公立理工科大学，隶属中华人民共和国工业和信息化部，属中央部属高校，并被表述为综合性、研究型大学。学校创建于**1920年**，创建之初的名称为 *Harbin Sino-Russia Industrial School*；校训为“规格严格，功夫到家”，英文表述为 *Rigor and Mastery*。校长为韩杰才，党委书记为赵岩。\n\n在学科与研究特色方面，哈工大是一所以理工为主、理、工、文、管、生命相结合的**多学科、开放式研究型高校**，为国家“双一流A类”重点建设高校，同时也是原“985工程”与原“211工程”重点建设高校，并为 **C9联盟**（C9 League，英文条目记作 Project 211、Project 985 与 Double First-Class Construction 的组成部分）成员之一。\n\n在空间格局上，学校拥有哈尔滨、威海和深圳三大校区：深圳校区称 Harbin Institute of Technology, Shenzhen（广东省深圳市南山区），威海校区称 Harbin Institute of Technology, Weihai（山东省威海市环翠区），中文条目将这一格局表述为“一校三城”。据条目信息框，本科生为 25,002 人、研究生为 12,710 人、教师 2,957 人；校园面积则分别记为 1060.823 英亩与 4.375 平方千米，两种记载略有出入。学校官方网站为 http://www.hit.edu.cn/ 。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "公立；中央部属高校、综合性大学、研究型大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "哈尔滨工业大学"
+        },
+        {
+          "key": "aliases",
+          "label": "简称/别名",
+          "valueMd": "哈工大"
+        },
+        {
+          "key": "native_name",
+          "label": "原文名称",
+          "valueMd": "哈尔滨工业大学（英文：Harbin Institute of Technology）"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "规格严格，功夫到家"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "本部：黑龙江省哈尔滨市南岗区西大直街92号"
+        },
+        {
+          "key": "campus",
+          "label": "校区",
+          "valueMd": "哈尔滨、威海、深圳三大校区"
+        },
+        {
+          "key": "affiliation",
+          "label": "隶属",
+          "valueMd": "中华人民共和国工业和信息化部"
+        },
+        {
+          "key": "leader",
+          "label": "管理者",
+          "valueMd": "校长 韩杰才"
+        },
+        {
+          "key": "students",
+          "label": "学生规模",
+          "valueMd": "本科生 25,002 人；研究生 12,710 人"
+        },
+        {
+          "key": "faculty",
+          "label": "教职工规模",
+          "valueMd": "2,957"
+        },
+        {
+          "key": "alliance",
+          "label": "联盟",
+          "valueMd": "C9 League（C9联盟）、Excellence League、APRU、Sino-Spanish University Alliance (SSU)、Guangdong-Hongkong-Macao University Alliance (GHMUA)、UAS"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "http://www.hit.edu.cn/"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**Harbin Institute of Technology** (哈工大, abbreviated HIT) is a public science and engineering university at No. 92 Xidazhi Street, Nangang District, Harbin, Heilongjiang, China. It falls under the Ministry of Industry and Information Technology of the People's Republic of China, is a centrally administered university, and is described as a comprehensive, research-oriented university. It was founded in **1920** under the name *Harbin Sino-Russia Industrial School*; its motto is 规格严格，功夫到家, expressed in English as *Rigor and Mastery*. The president is Han Jiecai (韩杰才) and the party secretary is Zhao Yan (赵岩).\n\nIn disciplinary and research character, the university is centred on science and engineering while combining science, engineering, humanities, management and the life sciences, making it a **multi-disciplinary, open research university**. It is a key university of the \"Double First-Class\" initiative (Class A) and, formerly, of Project 985 and Project 211, and it is a member of the **C9 League**; the English article states that the university is part of Project 211, Project 985 and the Double First-Class Construction, and that it belongs to the C9 League.\n\nIn its spatial layout, the university operates three campuses — Harbin, Weihai and Shenzhen. The Shenzhen campus is called Harbin Institute of Technology, Shenzhen (Nanshan District, Shenzhen, Guangdong), and the Weihai campus is called Harbin Institute of Technology, Weihai (Huancui District, Weihai, Shandong); the Chinese article characterises this arrangement as \"one university, three cities\" (一校三城). According to the article's infobox, there are 25,002 undergraduates and 12,710 postgraduates, with 2,957 faculty; the campus area is given as 1060.823 acres in the English article and as 4.375 square kilometres in the Chinese article, the two figures differing slightly. The official website is http://www.hit.edu.cn/ .",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "Type",
+          "valueMd": "Public; centrally administered, comprehensive and research university"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "valueMd": "Harbin Institute of Technology"
+        },
+        {
+          "key": "aliases",
+          "label": "Also known as",
+          "valueMd": "HIT (哈工大)"
+        },
+        {
+          "key": "native_name",
+          "label": "Native name",
+          "valueMd": "哈尔滨工业大学"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "Rigor and Mastery (规格严格，功夫到家)"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Main campus: No. 92 Xidazhi Street, Nangang District, Harbin, Heilongjiang"
+        },
+        {
+          "key": "campus",
+          "label": "Campus",
+          "valueMd": "Three campuses: Harbin, Weihai and Shenzhen"
+        },
+        {
+          "key": "affiliation",
+          "label": "Affiliation",
+          "valueMd": "Ministry of Industry and Information Technology of the People's Republic of China"
+        },
+        {
+          "key": "leader",
+          "label": "Head",
+          "valueMd": "President Han Jiecai (韩杰才)"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "Undergraduates: 25,002; postgraduates: 12,710"
+        },
+        {
+          "key": "faculty",
+          "label": "Faculty",
+          "valueMd": "2,957"
+        },
+        {
+          "key": "alliance",
+          "label": "Alliance",
+          "valueMd": "C9 League (C9联盟), Excellence League, APRU, Sino-Spanish University Alliance (SSU), Guangdong-Hongkong-Macao University Alliance (GHMUA), UAS"
+        },
+        {
+          "key": "website",
+          "label": "Website",
+          "valueMd": "http://www.hit.edu.cn/"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**ハルビン工業大学**（ハルビンこうぎょうだいがく、略称「哈工大」、英語名 **Harbin Institute of Technology**、略称 HIT）は、中国黒龍江省ハルビン市南岗区西大直街92号にある公立の理工科大学であり、中華人民共和国工業情報化部の所管を受ける中央部属校で、総合大学・研究型大学として記述されている。1920年に創設され、当初の名称は *Harbin Sino-Russia Industrial School* であった。校訓は「規格厳格，功夫到家」で、英語表記は *Rigor and Mastery*。学長は韓杰才（Han Jiecai）、党委員会書記は趙岩である。\n\n学科と研究の面では、理工系を主体とし、理・工・文・管・生命科学を組み合わせた**多学科・開放型の研究型大学**であり、国の「双一流A類」重点建設校である。あわせて元の「985工程」と「211工程」の重点建設校にも当たります。... **C9 League**（C9联盟、九校連盟）の成員校の一つであり、英語版では Project 211、Project 985、Double First-Class Construction を構成する一校であり、C9 League の成員であると記されている。",
+      "infobox": [
+        {
+          "key": "type",
+          "label": "学校種別",
+          "valueMd": "公立、中央部属校、総合大学、研究型大学"
+        },
+        {
+          "key": "name",
+          "label": "校名",
+          "valueMd": "ハルビン工業大学"
+        },
+        {
+          "key": "aliases",
+          "label": "別名",
+          "valueMd": "哈工大"
+        },
+        {
+          "key": "native_name",
+          "label": "現地語名",
+          "valueMd": "哈尔滨工业大学（Harbin Institute of Technology）"
+        },
+        {
+          "key": "motto",
+          "label": "モットー",
+          "valueMd": "規格厳格，功夫到家（Rigor and Mastery）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "本部：黒龍江省ハルビン市南岗区西大直街92号"
+        },
+        {
+          "key": "campus",
+          "label": "キャンパス",
+          "valueMd": "ハルビン、威海、深圳の三キャンパス"
+        },
+        {
+          "key": "affiliation",
+          "label": "所属",
+          "valueMd": "中華人民共和国工業情報化部"
+        },
+        {
+          "key": "leader",
+          "label": "代表者",
+          "valueMd": "学長 韓杰才（Han Jiecai）"
+        },
+        {
+          "key": "students",
+          "label": "学生数",
+          "valueMd": "学部生 25,002人、大学院生 12,710人"
+        },
+        {
+          "key": "faculty",
+          "label": "教職員数",
+          "valueMd": "2,957人"
+        },
+        {
+          "key": "alliance",
+          "label": "加盟組織",
+          "valueMd": "C9 League（九校連盟）、Excellence League、APRU、Sino-Spanish University Alliance (SSU)、Guangdong-Hongkong-Macao University Alliance (GHMUA)、UAS"
+        },
+        {
+          "key": "website",
+          "label": "公式サイト",
+          "valueMd": "http://www.hit.edu.cn/"
+        }
+      ]
+    }
+  }
+}
