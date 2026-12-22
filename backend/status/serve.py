@@ -48,7 +48,7 @@ def project(key, item, now):
     return dict(state=state,at=at,**row)
 
 
-WORKFLOWS = ("ranking","profile","website","translation","campus")
+WORKFLOWS = ("ranking","profile","website","translation","discovery","campus")
 LABEL_HASH = "bafb1721fefa9d35ffa739a9ad79d80f41d8aff52d917136203da02898ad8e93"
 
 
@@ -85,7 +85,7 @@ def workflow(item, now, labels):
     out = {"state":item["state"],"at":item["at"],"tokens":None}
     if item["state"]=="unconnected":
         return out
-    for k in ("active","total","completed","failed","backlog","photos","progressAt","dailyFailed","calls"):
+    for k in ("active","total","completed","failed","backlog","photos","progressAt","dailyFailed","calls","retries"):
         if valid(item.get(k)):
             out[k]=item[k]
     for k in ("hours","tokenHours"):
@@ -119,6 +119,7 @@ def response(path,now):
                       "missingUsage":None,"modelHours":"h0_current_h1_previous"},
             "scope":{"ranking":"global_trial_pilot","profile":"fixed12","website":"not_connected",
                      "translation":"titles_and_summaries_queue_titles_only",
+                     "discovery":"ranked_catalog_queue_due_now",
                      "campus":"fill10_candidates_current_inferred_from_batch"},
             "workflows":{k:workflow(flows.get(k),now,labels) for k in WORKFLOWS},
             "data":{k:project(k,raw.get(k),now) for k in ALLOWED}}

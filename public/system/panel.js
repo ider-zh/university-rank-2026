@@ -84,6 +84,7 @@ const flowNames={
   profile:'三语简介与信息框|Profiles & infoboxes|3言語の紹介と情報欄',
   website:'官网与多源采集|Web research|公式サイト調査',
   translation:'新闻三语翻译|News translation|ニュース翻訳',
+  discovery:'新闻源发现|News source discovery|ニュース配信元の探索',
   campus:'校园图片发现|Campus photos|キャンパス写真'
 };
 const flowState={...states,backoff:'等待重试|Retry wait|再試行待ち',running:'运行中|Running|実行中',queued:'排队中|Queued|待機中',
@@ -110,10 +111,13 @@ function flowDetail(key,f){
     profile:'Wikipedia 正文和信息框 · 中英日|Wikipedia · ZH / EN / JA|Wikipedia 本文・情報欄 · 中英日',
     website:'初筛后启动深采，尚无独立上报|Deep research follows screening. No feed yet.|選考後に詳細調査。未接続',
     translation:'标题与摘要 · 待处理仅计标题|Titles and summaries · title queue only|見出しと要約・待ち件数は見出しのみ',
+    discovery:'全量榜单院校 · 每校独立确认新闻源|Every ranked university · per-school source check|全ランキング大学・学校ごとに配信元を確認',
     campus:'临时补采 · 当前学校按批次顺序推断|Photo top-up · current school inferred from batch order|追加収集・現在の学校は処理順から推定'
   };
   return '<h3>'+t(flowNames[key])+'</h3><p>'+t(info[key])+'</p>'+
-   (number(f.total)?'<p>'+t('已结束|Finished|終了')+' '+fmt(f.completed)+' / '+fmt(f.total)+' · '+t('失败或阻塞|Failed or blocked|失敗・保留')+' '+value(f.failed)+'</p>':'')+
+   (number(f.total)?'<p>'+t(key==='discovery'?'已巡检|Checked|確認済み':'已结束|Finished|終了')+' '+fmt(f.completed)+' / '+fmt(f.total)+' · '+t('失败或阻塞|Failed or blocked|失敗・保留')+' '+value(f.failed)+'</p>':'')+
+   (number(f.retries)?'<p>'+t('待重试|Awaiting retry|再試行待ち')+' '+fmt(f.retries)+'</p>':'')+
+   (number(f.at)?'<p><small>'+t('更新|Updated|更新')+' '+date(f.at)+'</small></p>':'')+
    (number(f.photos)?'<p>'+fmt(f.photos)+t(' 张候选，待审核| candidates pending review| 枚の候補・審査前')+'</p>':'')+
    list('current','正在处理|In progress|処理中')+list('recent','最近结束|Latest results|直近の結果')+list('queued','接下来|Up next|次の処理')+
    '<h4>Token · 24 h</h4><b>'+value(f.tokens)+'</b>'+(number(f.tokens)?'':' <small>'+t('无独立计量|Not metered separately|個別集計なし')+'</small>');

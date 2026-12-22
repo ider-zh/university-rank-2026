@@ -2,6 +2,7 @@
 from datetime import datetime
 from pathlib import Path
 import json
+import os
 import subprocess
 
 ROOT = Path.home()/".local/share/unirank"
@@ -164,9 +165,47 @@ def translation(now, readonly, news, data):
                 hours=history((r[2] for r in rows if r[2]),now))
 
 
+def discovery(now, readonly, news, data):
+    # Per-school source checks. Every ranked university is covered, so the run has a
+    # fixed denominator and per-school results, separate from headline translation.
+    with readonly(news/"discovery.sqlite") as db:
+        release = os.environ.get("CATALOG") or db.execute(
+            "SELECT release FROM discovery GROUP BY release ORDER BY count(*) DESC LIMIT 1").fetchone()[0]
+        rows = db.execute("SELECT qid,data FROM discovery WHERE release=?", (release,)).fetchall()
+    if not rows:
+        raise ValueError()
+    done, live, due, retries, tried, failed = [], [], [], 0, 0, 0
+    ms = now*1000
+    for qid, raw in rows:
+        d = json.loads(raw)
+        at = d.get("attemptedAt")
+        leased = (d.get("leaseUntil") or 0) > ms
+        if at:
+            tried += 1
+        if d.get("status") == "quarantined":
+            failed += 1
+        if leased:
+            live.append(task(qid, None, "running"))
+        if at and d.get("status") in ("active", "quarantined"):
+            done.append(task(qid, int(at)//1000, "done" if d.get("status")=="active" else "failed"))
+        if (d.get("nextRetry") or 0) > ms:
+            retries += 1
+        elif at and not leased:
+            due.append(task(qid, None, "queued"))
+    done.sort(key=lambda x:x["at"], reverse=True)
+    due.sort(key=lambda x:x["school"])
+    return dict(state="stopped" if not data["translator"]["running"] else
+                "running" if live else "queued" if due else "idle",
+                total=len(rows), completed=tried, failed=failed,
+                active=len(live), current=live, backlog=len(due), queued=due[:3],
+                retries=retries, recent=done[:3], tokens=None,
+                hours=history((x["at"] for x in done), now))
+
+
 def sample(now, readonly, news, data):
     out = {}
     for key, fn in dict(ranking=lambda:ranking(now,readonly),profile=lambda:profiles(now),
+                        discovery=lambda:discovery(now,readonly,news,data),
                         translation=lambda:translation(now,readonly,news,data),
                         campus=lambda:photos(now)).items():
         try:
