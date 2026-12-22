@@ -165,15 +165,33 @@ def translation(now, readonly, news, data):
                 hours=history((r[2] for r in rows if r[2]),now))
 
 
-def discovery(now, readonly, news, data):
-    # Per-school source checks. Every ranked university is covered, so the run has a
-    # fixed denominator and per-school results, separate from headline translation.
+def catalog_pool(release, home=None):
+    # Denominator for ranked coverage. Read the release manifest every sample so a new
+    # catalog carries its own count; never hardcode it. Any local copy of that release
+    # is equivalent, so a stale release directory still reports the right number.
+    home = home or Path.home()
+    paths = [home/"project/unirank-news/public/data"/release/"manifest.json"]
+    paths += sorted((home/"project/unirank-releases").glob("*/dist/data/"+release+"/manifest.json"))
+    for path in reversed(paths):
+        try:
+            count = json.loads(path.read_bytes())["selection"]["qualityPassedCount"]
+        except Exception:
+            continue
+        if type(count) is int and count > 0:
+            return count
+    return None
+
+
+def discovery(now, readonly, news, data, pool=None):
+    # Per-school source checks. Coverage is reported against the ranked pool and the
+    # queue that has been seeded from it, so the page never implies a fixed total.
     with readonly(news/"discovery.sqlite") as db:
         release = os.environ.get("CATALOG") or db.execute(
             "SELECT release FROM discovery GROUP BY release ORDER BY count(*) DESC LIMIT 1").fetchone()[0]
         rows = db.execute("SELECT qid,data FROM discovery WHERE release=?", (release,)).fetchall()
     if not rows:
         raise ValueError()
+    ranked = pool if pool is not None else catalog_pool(release)
     done, live, due, retries, tried, failed = [], [], [], 0, 0, 0
     ms = now*1000
     for qid, raw in rows:
@@ -196,7 +214,8 @@ def discovery(now, readonly, news, data):
     due.sort(key=lambda x:x["school"])
     return dict(state="stopped" if not data["translator"]["running"] else
                 "running" if live else "queued" if due else "idle",
-                total=len(rows), completed=tried, failed=failed,
+                total=ranked or len(rows), completed=tried, failed=failed,
+                enqueued=len(rows),
                 active=len(live), current=live, backlog=len(due), queued=due[:3],
                 retries=retries, recent=done[:3], tokens=None,
                 hours=history((x["at"] for x in done), now))

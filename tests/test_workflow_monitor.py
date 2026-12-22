@@ -53,6 +53,7 @@ class Monitor(unittest.TestCase):
             out=w.discovery(now,ro,Path(tmp),{"translator":dict(running=1)})
             stopped=w.discovery(now,ro,Path(tmp),{"translator":dict(running=0)})["state"]
         self.assertEqual((out["total"],out["completed"],out["failed"]),(6,4,1))
+        self.assertEqual(out["enqueued"],6)
         self.assertEqual([x["school"] for x in out["recent"]],["Q1","Q2"])
         self.assertEqual([x["result"] for x in out["recent"]],["done","failed"])
         self.assertEqual([x["school"] for x in out["current"]],["Q4"])
@@ -62,11 +63,37 @@ class Monitor(unittest.TestCase):
         self.assertEqual(out["state"],"running")
         self.assertEqual(stopped,"stopped")
 
+    def test_catalog_pool(self):
+        release="catalog-test"
+        with tempfile.TemporaryDirectory() as home:
+            self.assertIsNone(w.catalog_pool(release,Path(home)))
+            path=Path(home)/"project/unirank-news/public/data"/release
+            path.mkdir(parents=True)
+            (path/"manifest.json").write_bytes(json.dumps(
+                {"release":release,"selection":{"qualityPassedCount":9696}}).encode())
+            self.assertEqual(w.catalog_pool(release,Path(home)),9696)
+
+    def test_discovery_pool(self):
+        release="catalog-test"
+        now=1000
+        with tempfile.TemporaryDirectory() as tmp:
+            db=sqlite3.connect(Path(tmp)/"discovery.sqlite")
+            db.execute("CREATE TABLE discovery(release TEXT,qid TEXT,data TEXT)")
+            db.executemany("INSERT INTO discovery VALUES(?,?,?)",
+                [(release,q,json.dumps(dict(status="active",attemptedAt=900000,nextRetry=2000000)))
+                 for q in ("Q1","Q2","Q3")])
+            db.commit()
+            db.close()
+            ro=lambda p: closing(sqlite3.connect(Path(p).resolve().as_uri()+"?mode=ro",uri=True))
+            out=w.discovery(now,ro,Path(tmp),{"translator":dict(running=1)},pool=9696)
+        self.assertEqual((out["total"],out["enqueued"],out["completed"]),(9696,3,3))
+
     def test_discovery_projection(self):
-        row=dict(state="queued",at=900,active=0,backlog=1,total=1000,completed=973,failed=433,
-                 retries=913,tokens=None,current=[],queued=[dict(school="Q1")],recent=[])
+        row=dict(state="queued",at=900,active=0,backlog=1,total=9696,completed=973,failed=433,
+                 retries=913,enqueued=1000,tokens=None,current=[],queued=[dict(school="Q1")],recent=[])
         out=serve.workflow(row,1000,{})
         self.assertEqual((out["state"],out["retries"],out["completed"]),( "queued",913,973))
+        self.assertEqual((out["total"],out["enqueued"]),(9696,1000))
         self.assertIsNone(out["tokens"])
 
 if __name__=="__main__":

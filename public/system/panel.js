@@ -116,6 +116,7 @@ function flowDetail(key,f){
   };
   return '<h3>'+t(flowNames[key])+'</h3><p>'+t(info[key])+'</p>'+
    (number(f.total)?'<p>'+t(key==='discovery'?'已巡检|Checked|確認済み':'已结束|Finished|終了')+' '+fmt(f.completed)+' / '+fmt(f.total)+' · '+t('失败或阻塞|Failed or blocked|失敗・保留')+' '+value(f.failed)+'</p>':'')+
+   (number(f.enqueued)&&number(f.total)&&f.enqueued!==f.total?'<p>'+t('已入队|Enqueued|キュー済み')+' '+fmt(f.enqueued)+'</p>':'')+
    (number(f.retries)?'<p>'+t('待重试|Awaiting retry|再試行待ち')+' '+fmt(f.retries)+'</p>':'')+
    (number(f.at)?'<p><small>'+t('更新|Updated|更新')+' '+date(f.at)+'</small></p>':'')+
    (number(f.photos)?'<p>'+fmt(f.photos)+t(' 张候选，待审核| candidates pending review| 枚の候補・審査前')+'</p>':'')+
