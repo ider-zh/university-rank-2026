@@ -85,7 +85,7 @@ def workflow(item, now, labels):
     out = {"state":item["state"],"at":item["at"],"tokens":None}
     if item["state"]=="unconnected":
         return out
-    for k in ("active","total","completed","failed","backlog","enqueued","photos","progressAt","dailyFailed","calls","retries"):
+    for k in ("active","total","completed","failed","backlog","enqueued","sources","photos","progressAt","dailyFailed","calls","retries"):
         if valid(item.get(k)):
             out[k]=item[k]
     for k in ("hours","tokenHours"):

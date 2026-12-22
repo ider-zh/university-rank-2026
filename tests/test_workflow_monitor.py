@@ -88,6 +88,60 @@ class Monitor(unittest.TestCase):
             out=w.discovery(now,ro,Path(tmp),{"translator":dict(running=1)},pool=9696)
         self.assertEqual((out["total"],out["enqueued"],out["completed"]),(9696,3,3))
 
+    def test_discovery_four_tables(self):
+        release="catalog-four"
+        base=1797907122460
+        now=base//1000+1
+        labels={q:["中"+q,q] for q in
+                ("Q1542386","Q3183295","Q491511","Q10387830","Q1605513","Q604629","Q500154")}
+        with tempfile.TemporaryDirectory() as tmp:
+            db=sqlite3.connect(Path(tmp)/"discovery.sqlite")
+            db.executescript("""
+              CREATE TABLE discovery_roster(qid TEXT,en TEXT,zh TEXT);
+              CREATE TABLE discovery_coverage(id INTEGER,release TEXT,updatedAt INTEGER,total INTEGER,
+                attempted INTEGER,active INTEGER,ready INTEGER,deferred INTEGER,running INTEGER);
+              CREATE TABLE discovery_events(id INTEGER,qid TEXT,startedAt INTEGER,finishedAt INTEGER,
+                status TEXT,phase TEXT,leaseUntil INTEGER,calls INTEGER,inputTokens INTEGER,outputTokens INTEGER);
+              CREATE TABLE discovery_queue(position INTEGER,qid TEXT);
+              CREATE TABLE discovery(release TEXT,qid TEXT,data TEXT);
+            """)
+            db.executemany("INSERT INTO discovery_roster VALUES(?,?,?)",
+                           [("Q%d"%i,"E","中") for i in range(9696)])
+            db.execute("INSERT INTO discovery_coverage VALUES(1,?,?,9696,976,93,8692,916,1)",
+                       (release,base))
+            db.executemany("INSERT INTO discovery_events VALUES(?,?,?,?,?,?,?,?,?,?)",[
+                (1,"Q604629",base-579,base-71,"quarantined","evidence",0,1,52,10),
+                (2,"Q1605513",base-50,base-38,"quarantined","evidence",0,1,52,10),
+                (3,"Q10387830",base-28,base-12,"quarantined","evidence",0,1,52,10),
+                (4,"Q500154",base-42,None,"running","inspect",base+600000,0,None,None)])
+            db.executemany("INSERT INTO discovery_queue VALUES(?,?)",
+                           [(1,"Q1542386"),(2,"Q3183295"),(3,"Q491511")])
+            # Legacy table deliberately stale and wrong; it must be ignored.
+            db.execute("INSERT INTO discovery VALUES(?,?,?)",
+                       (release,"Q1",json.dumps(dict(status="active",attemptedAt=base))))
+            db.commit(); db.close()
+            ro=lambda p: closing(sqlite3.connect(Path(p).resolve().as_uri()+"?mode=ro",uri=True))
+            out=w.discovery(now,ro,Path(tmp),{"translator":dict(running=1)})
+            expired=w.discovery((base+600000)//1000+10,ro,Path(tmp),
+                                {"translator":dict(running=1)})
+            public=serve.workflow(dict(out,at=now),now,labels)
+        self.assertEqual(out["total"],9696)
+        self.assertEqual((out["completed"],out["sources"],out["backlog"],out["retries"]),
+                         (976,93,8692,916))
+        self.assertEqual((out["failed"],out["active"]),(3,1))
+        self.assertEqual([x["school"] for x in out["queued"]],
+                         ["Q1542386","Q3183295","Q491511"])
+        self.assertEqual([x["school"] for x in out["recent"]],
+                         ["Q10387830","Q1605513","Q604629"])
+        self.assertEqual(out["current"][0]["school"],"Q500154")
+        self.assertEqual(sum(out["tokenHours"]),186)
+        self.assertEqual(out["state"],"running")
+        self.assertEqual((expired["active"],expired["current"],expired["state"]),(0,[],"queued"))
+        self.assertEqual([x["school"]["en"] for x in public["queued"]],
+                         ["Q1542386","Q3183295","Q491511"])
+        self.assertEqual(public["tokens"],186)
+        self.assertEqual(public["sources"],93)
+
     def test_discovery_projection(self):
         row=dict(state="queued",at=900,active=0,backlog=1,total=9696,completed=973,failed=433,
                  retries=913,enqueued=1000,tokens=None,current=[],queued=[dict(school="Q1")],recent=[])

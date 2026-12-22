@@ -182,10 +182,55 @@ def catalog_pool(release, home=None):
     return None
 
 
+def discovery_four(now, db, data):
+    # Roster/coverage/events/queue schema. Counters come from the news-side aggregate
+    # row; recent work, leases and usage come from dispatch events. The queue order is
+    # the dispatch position, not retry time.
+    cov = db.execute("""SELECT release,updatedAt,total,attempted,active,ready,deferred,running
+                       FROM discovery_coverage ORDER BY updatedAt DESC LIMIT 1""").fetchone()
+    if not cov:
+        raise ValueError()
+    release, updated_ms, total_c, attempted, sources, ready, deferred, _running = cov
+    roster = db.execute("SELECT count(DISTINCT qid) FROM discovery_roster").fetchone()[0]
+    queue = [task(qid, None, "queued") for qid, in db.execute(
+        "SELECT qid FROM discovery_queue ORDER BY position LIMIT 3")]
+    live, finished, usage_bins = [], [], [0]*24
+    for qid, started, ended, status, lease, tin, tout in db.execute(
+            """SELECT qid,startedAt,finishedAt,status,leaseUntil,inputTokens,outputTokens
+               FROM discovery_events"""):
+        if status == "running" and (lease or 0) > now*1000:
+            live.append(task(qid, int((started or now*1000))//1000, "running"))
+        if ended:
+            at = int(ended)//1000
+            result = "done" if status in ("active", "done", "succeeded") else "failed"
+            item = task(qid, at, result)
+            finished.append((int(ended), at, item))
+            tokens = (tin or 0) + (tout or 0)
+            if tokens:
+                age = now//3600 - at//3600
+                if 0 <= age < 24:
+                    usage_bins[23-age] += tokens
+    finished.sort(key=lambda x: x[0], reverse=True)
+    return dict(state="stopped" if not data["translator"]["running"] else
+                "running" if live else "queued" if ready or queue else "idle",
+                total=roster or total_c, completed=attempted,
+                failed=sum(item["result"] == "failed" for _, _, item in finished),
+                sources=sources, backlog=ready, retries=deferred,
+                active=len(live), current=live, queued=queue,
+                recent=[x[2] for x in finished[:3]],
+                hours=history((at for _, at, _ in finished), now),
+                tokenHours=usage_bins, tokens=None)
+
+
 def discovery(now, readonly, news, data, pool=None):
     # Per-school source checks. Coverage is reported against the ranked pool and the
     # queue that has been seeded from it, so the page never implies a fixed total.
     with readonly(news/"discovery.sqlite") as db:
+        tables = {r[0] for r in db.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'")}
+        if {"discovery_roster", "discovery_coverage",
+                "discovery_events", "discovery_queue"} <= tables:
+            return discovery_four(now, db, data)
         release = os.environ.get("CATALOG") or db.execute(
             "SELECT release FROM discovery GROUP BY release ORDER BY count(*) DESC LIMIT 1").fetchone()[0]
         rows = db.execute("SELECT qid,data FROM discovery WHERE release=?", (release,)).fetchall()
