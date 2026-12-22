@@ -181,7 +181,10 @@ test('province endpoint fails closed for spoofed headers and never returns the a
   const dir = mkdtempSync(join(tmpdir(), 'province-api-'));
   const server = createApiServer({
     profiles: new ProfileStore({ root: join(dir, 'empty'), release: RELEASE }),
-    geo: { trustedProxies: ['10.0.0.0/8', '127.0.0.1/32'] },
+    geo: {
+      trustedProxies: ['10.0.0.0/8', '127.0.0.1/32'],
+      gatewayRewriteVerified: true,
+    },
   });
   const base = await listen(server);
   const untrustedServer = createApiServer({
@@ -247,4 +250,21 @@ test('province normalization and trusted CIDR matching cover gateway formats', (
   assert.equal(provinceFromGateway({ 'x-unirank-province-code': '33' }, {
     remoteAddress: '127.0.0.1', trustedProxies: [],
   }).province, null);
+
+  const gatewayOptions = {
+    remoteAddress: '127.0.0.1',
+    trustedProxies: ['127.0.0.1/32'],
+  };
+  assert.equal(provinceFromGateway({ 'x-unirank-province-code': '33' }, gatewayOptions).province, null);
+  assert.equal(
+    provinceFromGateway({ 'x-unirank-province-code': '33' }, {
+      ...gatewayOptions,
+      gatewayRewriteVerified: true,
+    }).provinceId,
+    '33',
+  );
+  assert.equal(
+    provinceFromGateway({ 'x-vercel-ip-country-region': 'ZJ' }, gatewayOptions).provinceId,
+    '33',
+  );
 });

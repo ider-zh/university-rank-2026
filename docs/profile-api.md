@@ -117,13 +117,23 @@ QID 路径不符合 `Q[1-9]\d*` 时由路由直接返回 404，避免把非法�
 
 只有 TCP 直连 peer 命中 `GEO_TRUSTED_PROXIES`（逗号分隔的精确 IP 或 IPv4 CIDR）时才读取地理头。默认空列表，即不信任任何客户端头。
 
+自定义 `X-Unirank-Province-Code` 还要求显式设置 `GEO_GATEWAY_REWRITES_PROVINCE=true`。应用无法自行证明网关已经清除外部传入的同名头；该开关只能在网关完成“先清除来访头、再用网关 GeoIP 结果重写”的配置并验证后打开。未打开时，即使直连 peer 属于可信网段，只要请求携带自定义省份头，也返回 `province: null`；Vercel/Cloudflare 官方头仍按可信 CDN 路径处理。
+
 支持的头按优先级：
 
-1. `GEO_PROVINCE_HEADER`，默认 `X-Unirank-Province-Code`：接受两位行政区划码（如 `33`）、ISO 代码（`ZJ` / `CN-ZJ`）或标准省名。
+1. `GEO_PROVINCE_HEADER`，默认 `X-Unirank-Province-Code`：接受两位行政区划码（如 `33`）、ISO 代码（`ZJ` / `CN-ZJ`）或标准省名；必须满足上述网关重写条件。
 2. `X-Vercel-IP-Country-Region`，并可结合 `X-Vercel-IP-Country`。
 3. `CF-Region-Code`，并可结合 `CF-IPCountry`。
 
-生产网关必须先删除外部请求伪造的同名头，再由可信 CDN/网关写入。非中国 region 或无法映射的代码返回空省份，不做猜测。
+nginx 类网关应在写入自己的结果前显式清空来访头，例如：
+
+```nginx
+proxy_set_header X-Unirank-Province-Code "";
+# 由可信 GeoIP 模块/map 计算 $unirank_province_code 后再写入
+proxy_set_header X-Unirank-Province-Code $unirank_province_code;
+```
+
+非中国 region、无法映射的代码或未验证的网关重写均返回空省份，不做猜测。
 
 ## 3. 本地运行与测试
 
@@ -137,6 +147,7 @@ npm run api:profile
 ```sh
 PROFILE_LAST_GOOD_DIR=./backend/api/data/profile-last-good \
 GEO_TRUSTED_PROXIES=127.0.0.1/32,10.0.0.0/8 \
+GEO_GATEWAY_REWRITES_PROVINCE=true \
 npm run api:profile
 ```
 
@@ -146,7 +157,7 @@ npm run api:profile
 node --test tests/profile-api.test.mjs
 ```
 
-容器示例见 `backend/api/compose.yaml`，仅绑定本机 `127.0.0.1:18788`。本分支不包含 nginx/CDN/生产切换。
+容器示例见 `backend/api/compose.yaml`，仅绑定本机 `127.0.0.1:18788`。本分支不包含 nginx/CDN/生产切换。当前仅沿用本地只读预览；220 New API 仅限模型调用，不向 220 部署，也不沿用 #155 的 push/PR 授权。
 
 ## 4. 回滚
 

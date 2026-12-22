@@ -21,6 +21,9 @@ services:
       GEO_TRUSTED_PROXIES: ${GEO_TRUSTED_PROXIES:-}
       # Optional gateway-normalized CN province code/adcode/name header.
       GEO_PROVINCE_HEADER: ${GEO_PROVINCE_HEADER:-x-unirank-province-code}
+      # Set true only after the trusted gateway strips inbound
+      # X-Unirank-Province-Code and rewrites it from its own GeoIP data.
+      GEO_GATEWAY_REWRITES_PROVINCE: ${GEO_GATEWAY_REWRITES_PROVINCE:-}
       API_ORIGINS: ${API_ORIGINS:-}
     volumes:
       - ../..:/app:ro

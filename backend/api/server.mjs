@@ -94,10 +94,13 @@ export function createApiServer(options = {}) {
       }
       const trustedProxies = geo.trustedProxies
         || (process.env.GEO_TRUSTED_PROXIES || '').split(',').map((value) => value.trim()).filter(Boolean);
+      const gatewayRewriteVerified = geo.gatewayRewriteVerified
+        ?? /^(1|true|yes)$/i.test(process.env.GEO_GATEWAY_REWRITES_PROVINCE || '');
       const body = provinceResponse(req.headers, {
         remoteAddress: req.socket.remoteAddress,
         trustedProxies,
         customHeader: geo.customHeader,
+        gatewayRewriteVerified,
       });
       return sendJson(200, body, {
         // Geo result is request-specific and must not be shared by caches. No

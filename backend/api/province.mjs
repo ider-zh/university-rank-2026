@@ -137,6 +137,7 @@ export function provinceFromGateway(headers, options = {}) {
     remoteAddress = '',
     trustedProxies = [],
     customHeader = process.env.GEO_PROVINCE_HEADER || 'x-unirank-province-code',
+    gatewayRewriteVerified = false,
   } = options;
 
   if (!isTrustedPeer(remoteAddress, trustedProxies)) {
@@ -147,8 +148,16 @@ export function provinceFromGateway(headers, options = {}) {
     ?? header(headers, 'x-vercel-ip-country')
     ?? header(headers, 'x-unirank-country-code'));
 
+  const customValue = header(headers, customHeader);
+  if (customValue !== undefined && customValue !== '' && !gatewayRewriteVerified) {
+    // A trusted TCP peer alone does not prove that the gateway stripped an
+    // inbound same-name header. Until that rewrite is explicitly configured
+    // and verified, fail closed instead of accepting the supplied value.
+    return { province: null, source: 'gateway_unverified' };
+  }
+
   const candidates = [
-    ['custom_gateway', header(headers, customHeader)],
+    ['custom_gateway', customValue],
     ['x-vercel-ip-country-region', header(headers, 'x-vercel-ip-country-region')],
     ['cf-region-code', header(headers, 'cf-region-code')],
   ];
@@ -177,7 +186,7 @@ export function provinceFromGateway(headers, options = {}) {
 export function provinceResponse(headers, options = {}) {
   const result = provinceFromGateway(headers, options);
   if (!result.provinceId) {
-    return { province: null, provinceId: null, source: result.source === 'untrusted_peer' ? 'unavailable' : result.source };
+    return { province: null, provinceId: null, source: 'unavailable' };
   }
   return {
     province: result.name,
