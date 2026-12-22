@@ -12,7 +12,7 @@ node scripts/news/coverage.mjs --ids --offset 20 --limit 20
 node --test scripts/news/*.test.mjs tests/news-api.test.mjs tests/school-news.test.mjs
 ```
 
-前两条访问公开来源并打印候选数组。`--ids` 只输出逗号分隔的 QID，可用作后端 `NEWS_QIDS`。不加 `--configured` 可按目录顺序轮询全部学校。发现和刷新服务应使用相同的 `NEWS_STATE_DB` 绝对路径，指向私有、可写且与新闻库 `NEWS_DB` 不同的 SQLite 文件。未设置时普通采集只使用内存缓存，发现批次要求显式持久化路径或传入 state。
+前两条访问公开来源并打印候选数组。`--ids` 只输出逗号分隔的 QID，用于手工抽查。不加 `--configured` 可按目录顺序轮询全部学校。发现和刷新服务应使用相同的 `NEWS_STATE_DB` 绝对路径，指向私有、可写且与新闻库 `NEWS_DB` 不同的 SQLite 文件。未设置时普通采集只使用内存缓存，发现批次要求显式持久化路径或传入 state。
 
 ```js
 import { collectNews } from './scripts/news/collect.mjs';

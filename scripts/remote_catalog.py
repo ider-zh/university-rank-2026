@@ -60,6 +60,19 @@ def main():
             continue
         eligibility_by_id[qid] = {**decision,"quality":quality}
         eligible.append(chosen)
+    # The private news export uses this exact admission pass before the site cutoff.
+    if "--news-only" in sys.argv or "--with-news" in sys.argv:
+        roster = []
+        for row in assign_site_ranks(eligible, limit=len(eligible)):
+            qid = row["entity_id"]
+            c, a = candidates.get(qid, {}), oa.get(qid, {})
+            en = c.get("en_label") or c.get("en_wiki_title") or row.get("en_wiki_title") or a.get("en_label") or c.get("zh_label") or a.get("zh_label")
+            roster.append({"id":qid, "names":{"en":en, "zh":c.get("zh_label") or c.get("zh_wiki_title") or en},
+                           "countryCode":a.get("country_code"), "website":web_url(a.get("websites"))})
+        news = {"sourceSnapshot":SNAPSHOT, "ruleVersion":ELIGIBILITY_RULE_VERSION, "universities":roster}
+        if "--news-only" in sys.argv:
+            sys.stdout.buffer.write(json.dumps(news, ensure_ascii=False, allow_nan=False).encode())
+            return
     selected = assign_site_ranks(eligible)
     selection = {"policy":"positive-higher-education-top-1000","ruleVersion":ELIGIBILITY_RULE_VERSION,"limit":SITE_LIMIT,
         "eligibleCount":sum(d["status"] == "eligible" for d in admission_decisions),"qualityPassedCount":len(eligible),
@@ -143,6 +156,8 @@ def main():
             "universityCount":len(universities),"excludedCount":len(excluded),"collapsedDuplicateGroups":len(collapsed),
             "selection":selection,"subjects":subject_manifest,"files":entries},False)
         write("src/data/catalog.json",{"release":RELEASE},False)
+        if "--with-news" in sys.argv:
+            write("private/news.json", news, False)
     print(f"Exported {len(universities)} profiles, {len(subject_manifest)} subjects; excluded {len(excluded)} conflicting universities.",file=sys.stderr,flush=True)
     sys.stdout.buffer.write(archive.getvalue())
 

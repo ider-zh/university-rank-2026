@@ -2,7 +2,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { pathToFileURL } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { openCodeJSON, model as localModel } from './opencode.mjs';
-import { schools } from '../../scripts/news/catalog.mjs';
+import { schools, reloadRoster } from '../../scripts/news/catalog.mjs';
+import { sources } from '../../scripts/news/sources.mjs';
 import { discoverBatch, needsDiscovery } from '../../scripts/news/discover.mjs';
 import { openState } from '../../scripts/news/state.mjs';
 
@@ -67,7 +68,7 @@ export async function translateNext(db, infer = openCodeJSON, now = Date.now()) 
       JSON.stringify({school: schools.get(jobs[0].key[0]).names.en, titles});
     let response;
     try {
-      response = await infer(prompt);
+      response = await infer(prompt, 'title', undefined, jobs[0].key[0]);
     } catch (error) {
       if (error.message !== 'Cooldown') for (const job of jobs)
         defer(db, job.key, now, error.category?.startsWith('cli-timeout') && jobs.length > 1 ? 60000 : 600000);
@@ -174,7 +175,7 @@ export async function translateSummaries(db, infer = openCodeJSON, now = Date.no
       'tries=tries+1,next=?+min(86400000,600000*(1 << min(tries,8)))');
     let reply;
     try {
-      reply = await infer(prompt);
+      reply = await infer(prompt, 'summary', undefined, batch[0][0]);
     } catch (error) {
       if (error.message !== 'Cooldown') for (const key of batch) retry.run(...key, now+600000, now);
       throw error;
@@ -217,7 +218,11 @@ export function modelQueue(infer = openCodeJSON, wait = sleep, log = console.log
       for (;;) {
         const start = Date.now();
         try {
-          const result = await infer(job.prompt, job.kind);
+          if (job.qid) {
+            reloadRoster();
+            if (!schools.has(job.qid)) throw Error('School left roster');
+          }
+          const result = await infer(job.prompt, job.kind, job.usage);
           log('inference', job.kind, 'ok', Date.now() - start);
           job.resolve(result);
           break;
@@ -235,20 +240,46 @@ export function modelQueue(infer = openCodeJSON, wait = sleep, log = console.log
     }
     running--;
   }
-  return kind => prompt => new Promise((resolve, reject) => {
-    pending[kind === 'discovery' ? 0 : 1].push({ prompt, resolve, reject, kind });
+  return kind => (prompt, _kind, usage, qid) => new Promise((resolve, reject) => {
+    pending[kind === 'discovery' ? 0 : 1].push({ prompt, resolve, reject, kind, usage, qid });
     if (running < width) void pump();
   });
 }
 
-export function discoveryOrder(state, now, retryFirst = false) {
-  const queue = [];
+export function discoveryPlan(state, now, attempts = 0, rotate = true) {
+  const records = state.snapshot?.();
+  const fresh = [], retries = [];
+  const counts = { attempted:0, active:0, ready:0, deferred:0, running:0 };
   for (const id of schools.keys()) {
-    const data = state.read(id);
-    if (needsDiscovery(id, data, now)) queue.push([id, data.attemptedAt || 0]);
+    const data = records ? (records.get(id) || {}) : state.read(id);
+    if (data.attemptedAt) counts.attempted++;
+    if (sources.has(id) || data.active) counts.active++;
+    if (data.leaseUntil > now) counts.running++;
+    else if (needsDiscovery(id, data, now)) {
+      if (data.attemptedAt) retries.push([id,data.attemptedAt]);
+      else fresh.push(id);
+    } else if (data.nextRetry > now && needsDiscovery(id,{...data,nextRetry:0},now)) counts.deferred++;
   }
-  const score = t => retryFirst && !t ? Number.MAX_SAFE_INTEGER : t;
-  return queue.sort((a,b) => score(a[1]) - score(b[1])).map(([id]) => id);
+  retries.sort((a,b) => a[1] - b[1]);
+  counts.ready = fresh.length + retries.length;
+  const queue = [];
+  let f = 0, r = 0;
+  while (queue.length < counts.ready) {
+    const retryFirst = (attempts + (rotate ? queue.length : 0) + 1) % 10 === 0;
+    queue.push(r < retries.length && (retryFirst || f === fresh.length) ? retries[r++][0] : fresh[f++]);
+  }
+  return { queue, counts };
+}
+
+export function discoveryOrder(state, now, retryFirst = false) {
+  return discoveryPlan(state, now, retryFirst ? 9 : 0, false).queue;
+}
+
+export function publishPlan(state, attempts, now = Date.now()) {
+  reloadRoster();
+  const { queue, counts } = discoveryPlan(state, now, attempts);
+  state.publish(now, queue, counts);
+  return queue;
 }
 
 function option(key, fallback, min, max) {
@@ -274,9 +305,17 @@ async function run() {
           await sleep(Math.min(1000, interval));
           continue;
         }
-        const qids = discoveryOrder(state, now, ++attempts % 10 === 0);
-        if (!qids.length) { await sleep(30000); continue; }
-        const [result] = await discoverBatch(qids, { state, openCodeJSON: lanes('discovery'), limit: 1 });
+        const [qid] = publishPlan(state, attempts, now);
+        if (!qid) { await sleep(30000); continue; }
+        const job = discoverBatch([qid], { state, openCodeJSON: lanes('discovery'), limit: 1 });
+        // discoverBatch claims synchronously before awaiting network I/O.
+        let result;
+        try {
+          publishPlan(state, ++attempts);
+        } finally {
+          [result] = await job;
+          publishPlan(state, attempts);
+        }
         if (result) console.log('discovery', JSON.stringify(result));
       } catch {
         console.warn('discovery scheduler-error');
@@ -292,6 +331,7 @@ async function run() {
       title = !title;
       const start = Date.now();
       try {
+        reloadRoster();
         const result = await task(db, lanes(kind));
         if (result === 'idle') {
           if (++idle >= 2) { idle = 0; await sleep(10000); }

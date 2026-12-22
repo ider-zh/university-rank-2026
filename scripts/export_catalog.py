@@ -1,12 +1,17 @@
 """Export catalog into staging, validate, then switch the local immutable-release pointer."""
 import io
 import json
+import os
 import re
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import tempfile
 import zipfile
+if __package__:
+    from .news.publish_roster import build, publish
+else:
+    from news.publish_roster import build, publish
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,11 +25,13 @@ def main():
     if previous and not re.fullmatch(r"catalog-\d{8}T\d{6}Z", previous):
         raise ValueError("Invalid previous catalog release")
     result = subprocess.run(["ssh","-o","BatchMode=yes","-o","ConnectTimeout=10","ider@192.168.1.229",
-        "cd /home/ider/workspace/UniDataPipeline && .venv/bin/python -"],input=source,stdout=subprocess.PIPE,check=True,timeout=600)
+        "cd /home/ider/workspace/UniDataPipeline && .venv/bin/python - --with-news"],input=source,stdout=subprocess.PIPE,check=True,timeout=600)
     with tempfile.TemporaryDirectory(prefix=".export-staging-",dir=ROOT) as tmp:
         staging = Path(tmp)
         with zipfile.ZipFile(io.BytesIO(result.stdout)) as archive:
             for name in archive.namelist():
+                if name == "private/news.json":
+                    continue
                 path = PurePosixPath(name)
                 if path.is_absolute() or ".." in path.parts or path.parts[0] not in {"public","reports","src"}:
                     raise ValueError("Unexpected archive path")
@@ -32,6 +39,7 @@ def main():
         subprocess.run(["node",str(ROOT / "scripts/simplify-zh.mjs"),str(staging)],check=True)
         subprocess.run(["node",str(ROOT / "scripts/validate-catalog.mjs"),str(staging)],check=True)
         release = json.loads((staging / "src/data/catalog.json").read_text())["release"]
+        roster = build(staging, json.loads((staging / "private/news.json").read_bytes()))
         for name in [f"public/data/{release}",f"reports/{release}"]:
             if (ROOT/name).exists():
                 raise FileExistsError(name)
@@ -55,6 +63,7 @@ def main():
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     shutil.move(str(old), destination)
         print(f"Published local catalog {release}")
+        publish(roster, sync=os.environ.get("NEWS_SYNC_227") == "1")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 import { pathToFileURL } from 'node:url';
-import { identity, schools } from './catalog.mjs';
+import { identity, schools, reloadRoster } from './catalog.mjs';
 import { openState } from './state.mjs';
 import { randomUUID } from 'node:crypto';
 import { downloader, safeURL, failureCode } from './network.mjs';
@@ -8,10 +8,11 @@ import { visibleURL, loadSource, candidateLinks, verifiedItems, sitemapLinks } f
 
 export const allowedModel = 'newapi/qwen4-35b-a3b';
 const day = 86400_000;
-let counts;
+let counts, counted;
 function unambiguous(school) {
   if (!school || !school.country || !safeURL(school.website)) return false;
-  if (!counts) {
+  if (counted !== schools) {
+    counted = schools;
     counts = new Map();
     for (const id of schools.keys()) {
       const host = identity(id)?.host;
@@ -157,7 +158,11 @@ async function discoverOne(qid, state, { now, load, openCodeJSON, model, rank, t
       phase = 'model';
       const prompt = promptFor(qid, school, candidates);
       let reply;
-      if (openCodeJSON) reply = await openCodeJSON(prompt);
+      if (openCodeJSON) {
+        const progress = usage => state.progress?.(qid,token,'model',usage);
+        progress();
+        reply = await openCodeJSON(prompt, 'discovery', progress, qid);
+      }
       else if (model === allowedModel && rank) reply = { model, value: await rank({ model, prompt }) };
       actual = typeof reply?.model === 'string' ? reply.model.slice(0, 128) : null;
       if (reply?.model !== allowedModel) throw Error('Disallowed model');
@@ -165,6 +170,7 @@ async function discoverOne(qid, state, { now, load, openCodeJSON, model, rank, t
       picks = proposals(reply.value, candidates);
       if (!picks.length) note('no-picks');
       phase = 'evidence';
+      state.progress?.(qid,token,phase);
       reason = 'insufficient-evidence';
       let failure;
       for (const source of picks) {
@@ -216,9 +222,11 @@ export async function discoverBatch(qids, options = {}) {
   const results = [];
   try {
     for (const qid of new Set(qids)) {
+      reloadRoster();
       if (!schools.has(qid) || !needsDiscovery(qid, store.read(qid), now)) continue;
       const token = randomUUID();
-      const claim = store.update(qid, data => needsDiscovery(qid, data, now) ? { leaseUntil: now + 10 * 60000, leaseToken: token } : null);
+      const claim = store.update(qid, data => needsDiscovery(qid, data, now) ?
+        { startedAt: now, leaseUntil: now + 10 * 60000, leaseToken: token } : null);
       if (!claim) continue;
       const load = options.load || downloader(store, 14).discovered;
       // A model outage may outlast the initial lease. Only the current owner can renew or finish.
