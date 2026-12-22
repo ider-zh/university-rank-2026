@@ -1,7 +1,6 @@
 """Export catalog into staging, validate, then switch the local immutable-release pointer."""
 import io
 import json
-import os
 import re
 from pathlib import Path, PurePosixPath
 import shutil
@@ -63,7 +62,8 @@ def main():
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     shutil.move(str(old), destination)
         print(f"Published local catalog {release}")
-        publish(roster, sync=os.environ.get("NEWS_SYNC_227") == "1")
+        # This command also runs in local staging and preview builds.
+        publish(roster, ROOT / "backend/news/data")
 
 
 if __name__ == "__main__":

@@ -12,6 +12,11 @@ from psycopg.rows import dict_row
 from dotenv import dotenv_values
 
 SNAPSHOT = "20251201"
+if "--news-only" in sys.argv:
+    import re
+    if len(sys.argv) != 3 or not re.fullmatch(r"[0-9]{8}", sys.argv[2]):
+        raise ValueError("Expected an eight-digit source snapshot")
+    SNAPSHOT = sys.argv[2]
 RELEASE = "catalog-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 METRICS = ["reputation", "academic", "financial", "faculty", "alumnus"]
 
@@ -70,15 +75,19 @@ def main():
             roster.append({"id":qid, "names":{"en":en, "zh":c.get("zh_label") or c.get("zh_wiki_title") or en},
                            "countryCode":a.get("country_code"), "website":web_url(a.get("websites"))})
         news = {"sourceSnapshot":SNAPSHOT, "ruleVersion":ELIGIBILITY_RULE_VERSION, "universities":roster}
-        if "--news-only" in sys.argv:
-            sys.stdout.buffer.write(json.dumps(news, ensure_ascii=False, allow_nan=False).encode())
-            return
     selected = assign_site_ranks(eligible)
     selection = {"policy":"positive-higher-education-top-1000","ruleVersion":ELIGIBILITY_RULE_VERSION,"limit":SITE_LIMIT,
         "eligibleCount":sum(d["status"] == "eligible" for d in admission_decisions),"qualityPassedCount":len(eligible),
         "rejectedCount":sum(d["status"] == "rejected" for d in admission_decisions),
         "quarantinedCount":sum(d["status"] == "quarantined" for d in admission_decisions),
         "qualityFailedCount":len(quality_failures),"belowCutoffCount":max(0,len(eligible)-SITE_LIMIT)}
+    if "--news-only" in sys.argv:
+        audit = {"sourceSnapshot":SNAPSHOT, "selection":selection,
+                 "admissionDecisions":[{"id":r["id"],"status":r["status"]} for r in admission_decisions],
+                 "qualityFailures":[{"id":r["id"]} for r in quality_failures],
+                 "selectedIds":[r["entity_id"] for r in selected]}
+        sys.stdout.buffer.write(json.dumps({"news":news,"audit":audit}, ensure_ascii=False, allow_nan=False).encode())
+        return
     e = dotenv_values(".env")
     with psycopg.connect(e["PG_DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://"),
         options="-c default_transaction_read_only=on -c statement_timeout=30000", connect_timeout=10, row_factory=dict_row) as conn:

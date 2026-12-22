@@ -2,7 +2,11 @@
 
 ## 发布链路
 
-在生产目录发布任务中持久设置 `NEWS_SYNC_227=1`。每次执行 `python scripts/export_catalog.py` 时，229 的同一轮评分冲突剔除、院校准入和质量检查先生成全部合格院校，再按现有规则生成公开榜单。新闻名单单独放在临时 ZIP 的 `private/news.json`，通过校验后写入本机忽略目录 `backend/news/data/roster.json`，生产任务经 SSH 同步到 227 的同名目录。未设置开关时只安装本地文件。同步失败时发布命令返回非零，227 继续使用上期。修复连接后用 `python scripts/news/publish_roster.py --sync-227` 补发当前目录版本。
+仓库中 `npm run data:catalog` 生成筛选后的本地目录，`npm run data:simplify` 也能生成一个新版本。227 的 `~/project/unirank-releases/f9a5e25/release.json` 有 Pages 直接发布记录，项目还连接 Git。未找到覆盖两条路径的统一生产发布脚本或定时任务。229 的旧项目生成 rank_list 或 rank 分片，不使用本站目录格式。
+
+生产同步以 https://www.unirank.net/zh/ 实际出现的唯一 ranking.json 路径为准。一次安装后，220 用户定时器每五分钟检查一次。若 227 已有同版有效名单，直接结束。新版本先核对线上 manifest、ranking 的字节数、SHA256 和版本，再使用线上 sourceSnapshot 在 229 只读运行同一套筛选函数，核对政策、各项筛选计数、合格集合以及公开榜单顺序。再次确认首页版本后才经 SSH 同步。筛选脚本或规则升级时一起更新 220 的脚本。线上只公开前千，全部 QID 由 229 的对应快照复算，要求历史快照不可变。生产首页结构变化、快照缺失、校验异常或版本倒退均停止同步并保留上期。
+
+220 的 `~/.local/state/unirank-news-roster/roster.json` 保存已经校验的传输内容。传输失败后下次检查重发原文件，回执丢失时先读取 227 当前版本，避免重复覆盖。可在 220 用 `systemctl --user start unirank-news-roster.service` 立即补发。默认执行 `python -B scripts/news/sync_live.py` 只读复核，跳过 227 和本地缓存。常规导出、预览和测试都不触发远程写入，旧的 NEWS_SYNC_227 环境变量已移除。
 
 首次准备或复算用 `python scripts/news/publish_roster.py --directory <私有临时目录>`。它在 229 只读重用同一筛选过程，与本地 manifest、quality 审计和 ranking 校验版本、政策、快照、合格 QID 集合、数量及公开顺序。本期 catalog-20260913T072051Z 共 9696 校，按字符串升序、LF 分隔且末尾无换行的 QID SHA256 为 `c76f881c07bfdfc964e8cc259fa9a420753a6866e7220d30feecf866995f1777`。该数值仅用于本期验收。
 
@@ -10,40 +14,81 @@
 
 发现按 QID 读取当前版本或最近历史版本的记录，保留有效域名下的来源、退避、证据和历史新闻。离榜后停止新派发，已有租约可收尾。常规采集遍历当前名单中的预置来源、已激活来源及历史有已批准新闻的学校。其余学校由发现流程验证来源后纳入采集。预置来源不限制发现范围。
 
-## 切换前
+## 部署前准备
 
-1. 在独立工作区运行 `node --test tests/news*.test.mjs scripts/news/*.test.mjs`、`python -m unittest discover -s tests -p 'news_roster_test.py'`。先用私有临时目录生成本期名单，核对摘要。
-2. 在 227 的 `~/project/unirank-news` 复核当前部署文件与上次核对时的 Git 基线。2026-12-22 核对的运行文件按 LF 归一后与 9a50e00 一致。新版本应包含 0855037 的标题重试修复。若运行代码另有变化，先合并差异。仅从审定提交导出 `backend/news/*.mjs`、`backend/news/compose.yaml`、`scripts/news/*.mjs` 及 `scripts/news/publish_roster.py`，置于独立预发布目录。保留现有 .env、compose.override.yaml、模块、凭据和挂载。
-3. 确认没有其他新闻写入者。在 227 运行下列备份。先停止后台写入，API 仍可读。共享模型租约由各进程自行管理。
+以下命令供获准切换后使用。先运行 `python -B -m unittest discover -s tests -p 'news_*test.py'` 和 `node --test tests/news*.test.mjs scripts/news/*.test.mjs`。本次 227 基线为 9a50e00，候选须含 0855037 的标题重试修复。后续部署使用当时实际运行的提交作为基线。打包只读取 Git 提交中的允许文件，不带数据库、配置、密钥、测试夹具或公开榜单。下例要求目标暂存目录尚不存在，重复部署请换一个新的目录名。
+
+```sh
+python deploy/news/bundle.py 9a50e00 HEAD backend/news/data/release-bundle
+ssh 192.168.1.227 'mkdir -m 700 ~/unirank-news-stage'
+ssh 192.168.1.220 'mkdir -m 700 ~/unirank-news-stage'
+scp backend/news/data/release-bundle/227.tar 192.168.1.227:unirank-news-stage/
+scp backend/news/data/release-bundle/220.tar 192.168.1.220:unirank-news-stage/
+```
+
+先在 220 进行只读复核。再次部署时先停止旧 timer，等待已启动的同步任务结束。确认该用户在登出后仍可运行定时器，且能以 BatchMode 方式 SSH 到 229 和 227。
+
+```sh
+set -eu
+cd ~/unirank-news-stage
+tar xf 220.tar
+python3 -B scripts/news/sync_live.py
+loginctl show-user "$USER" -p Linger
+```
+
+## 227 排空、备份和代码切换
+
+旧版没有停止领单的控制接口。只读预检等待连续 20 秒发现和新闻模型租约均为零、没有采集工作线程和 CLI 子进程、两库与 WAL 时间戳稳定。窗口只是采样，观察结束与停止之间仍有竞态，停止后必须复查。15 分钟没有窗口就退出，延后切换。若复查发现残留租约，保留原代码和数据库，待租约自然到期后重新检查。不要清空共享 slots。以下在 227 运行，保留 .env、compose.override.yaml、凭据及模块目录。
+
+```sh
+set -eu
+umask 077
+stage="$HOME/unirank-news-stage"
+tar xf "$stage/227.tar" -C "$stage"
+cd ~/project/unirank-news
+tool="$stage/deploy/news"
+(cd backend/news && docker compose -f "$stage/backend/news/compose.yaml" -f compose.override.yaml --project-directory "$PWD" --profile collect --profile translate config --quiet)
+python3 -B "$tool/preflight.py" --baseline "$tool/baseline.json" --wait
+(cd backend/news && docker compose --profile collect --profile translate stop translator collector)
+python3 -B "$tool/preflight.py" --stopped
+backup=$(mktemp -d "$HOME/unirank-news-backup.XXXXXXXX")
+echo "$backup"
+tar -cf "$backup/source.tar" backend/news/*.mjs backend/news/compose.yaml scripts/news
+python3 -B "$tool/snapshot.py" backend/news/data "$backup/db"
+test -f "$backup/db/verified"
+for f in "$stage"/backend/news/*.mjs "$stage"/backend/news/compose.yaml "$stage"/scripts/news/*; do
+    dst=${f#"$stage/"}
+    install -m 600 "$f" "$dst.next"
+    mv -f "$dst.next" "$dst"
+done
+```
+
+## 220 首发和后续自动同步
+
+在 220 运行。初次同步成功后再重建 227 服务。此处使用独立目录，保留 220 现有状态采样器。后续升级先保留上一版 watcher 目录。
+
+```sh
+set -eu
+umask 077
+cd ~/unirank-news-stage
+root="$HOME/project/unirank-news-roster"
+mkdir -p "$root" "$HOME/.config/systemd/user"
+tar xf 220.tar -C "$root"
+install -m 600 deploy/news/unirank-news-roster.* "$HOME/.config/systemd/user/"
+systemctl --user daemon-reload
+systemctl --user start unirank-news-roster.service
+journalctl --user -u unirank-news-roster.service -n 8 --no-pager
+systemctl --user enable --now unirank-news-roster.timer
+systemctl --user list-timers unirank-news-roster.timer
+```
+
+在 227 核验。translator 对部分脚本使用单文件挂载，必须重建。Q604629 是本期公开范围外的院校，换期时选择新名单中的对应样例。
 
 ```sh
 set -eu
 cd ~/project/unirank-news
-umask 077
-backup=$(mktemp -d "$HOME/unirank-news-backup.XXXXXXXX")
-echo "$backup"
-(cd backend/news && docker compose --profile collect --profile translate stop translator collector)
-tar -cf "$backup/source.tar" backend/news/*.mjs backend/news/compose.yaml scripts/news
-python3 - "$backup" <<'PY'
-from pathlib import Path
-import shutil, sqlite3, sys
-backup = Path(sys.argv[1])
-data = Path("backend/news/data")
-for name in ("news.sqlite", "discovery.sqlite"):
-    with sqlite3.connect(f"file:{data/name}?mode=ro", uri=True) as src, sqlite3.connect(backup/name) as dst:
-        src.backup(dst)
-        assert dst.execute("PRAGMA quick_check").fetchone() == ("ok",)
-for name in ("roster.json", "roster.previous.json"):
-    if (data/name).exists():
-        shutil.copy2(data/name,backup/name)
-PY
-```
-
-## 切换和复核
-
-将预发布目录内的审定文件逐一原子替换到原路径，先在发布机执行 `python scripts/news/publish_roster.py --sync-227`。在 227 的 `~/project/unirank-news/backend/news` 运行以下命令。translator 对部分脚本使用单文件挂载，需重建容器。
-
-```sh
+python3 -B scripts/news/publish_roster.py --current
+cd backend/news
 docker compose --profile collect --profile translate config --quiet
 docker compose --profile collect --profile translate up -d --force-recreate --no-deps api collector translator
 docker compose ps
@@ -52,7 +97,7 @@ curl -fsS http://127.0.0.1:18787/api/v1/schools/Q604629/news
 curl -fsS http://127.0.0.1:18787/api/v1/schools/Q13371/news
 ```
 
-确认总数与本期一致，前千以外的 Q604629 返回 200，已有新闻和重试记录保留。确认三容器均挂载同一 `/data`，仅 translator 挂载 New API 配置，provider 主机为 192.168.1.220。核对新事件、队列、状态页和共享并发。禁止导出配置全文、提示、原始证据或租约。
+确认计数、公开范围外院校返回 200、历史新闻和退避记录保留。复查三个容器共同挂载 /data，只有 translator 挂载 New API 配置，provider 主机为 192.168.1.220。核对新事件、队列、状态页和共享并发。
 
 ## 只读联调契约
 
@@ -64,4 +109,6 @@ curl -fsS http://127.0.0.1:18787/api/v1/schools/Q13371/news
 
 ## 回退
 
-停止 collector 和 translator，在部署根目录解开 `tar -xf "$backup/source.tar"`，恢复原 Compose、脚本及备份中已有的名单文件。首次切换前若无名单，旧 Compose 不读取新增文件。按上面的命令重建三个服务，保持原 .env 和隧道覆盖文件。普通回退保留新增表、全部新增新闻和退避记录。仅在库损坏且确认恢复点后停止所有新闻进程，将现库连同 WAL、SHM 独立封存，再由在线备份恢复两库并检查权限和完整性。不要覆盖共享 inference.sqlite。
+在 220 停止并禁用 `unirank-news-roster.timer`，确认 service 已结束。227 排空并停止两个写入服务后，在部署根目录解开 `tar -xf "$backup/source.tar"`，恢复原 Compose 和脚本。如备份已有名单，先将其复制为同目录临时文件，再原子改名恢复。首次切换前若无名单，旧 Compose 不读取新增文件。重建三个服务，保留新增表、期间写入的新闻、翻译和退避。API 和隧道设置不变。
+
+只有确认库损坏并接受恢复点以后的数据损失时才恢复数据库。先停全部三个新闻容器和其他新闻写入者，确认 `$backup/db/verified` 存在，运行 `python3 -B "$tool/snapshot.py" "$backup/db" "$backup/restore"` 在新目录重建并检查两库。将当前 news.sqlite 和 discovery.sqlite 连同各自的 -wal、-shm 原样移到独立封存目录，再从已验证的 restore 目录分别复制这两个主文件到原位置，核对 UID/GID 和 quick_check 后重建。不要替换整个 /data 或操作共享 inference.sqlite。

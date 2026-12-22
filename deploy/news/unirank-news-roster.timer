@@ -1,0 +1,10 @@
+[Unit]
+Description=Reconcile news roster after production catalog changes
+
+[Timer]
+OnCalendar=*-*-* *:00/5:00
+Persistent=true
+AccuracySec=20s
+
+[Install]
+WantedBy=timers.target
