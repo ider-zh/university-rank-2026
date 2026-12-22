@@ -5,5 +5,6 @@
   "wiki": {"path":"scripts/wiki","aliases":["wiki-extract"],"mode":"events","label":"百科抽取"},
   "pipeline": {"path":"scripts/pipeline","mode":"events","label":"院校数据处理"},
   "gaokao": {"path":"scripts/gaokao","mode":"events","label":"高考录取线"},
-  "profiles": {"path":"scripts/school-profiles","mode":"events","label":"院校三语简介"}
+  "profiles": {"path":"scripts/school-profiles","mode":"events","label":"院校三语简介"},
+  "api": {"path":"backend/api","aliases":["backend/profiles"],"mode":"events","label":"院校档案与省份接口"}
 }

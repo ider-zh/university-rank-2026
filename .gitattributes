@@ -1,0 +1,5 @@
+# Release JSON files are content-addressed in manifest.json (byte length +
+# sha256). Windows core.autocrlf must not convert their LF to CRLF on checkout:
+# a single trailing newline turned quality-summary.json from 884 to 885 bytes
+# and masked every downstream validator assertion.
+public/**/*.json text eol=lf

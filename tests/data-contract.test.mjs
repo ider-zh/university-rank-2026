@@ -5,15 +5,35 @@ import { tmpdir } from 'node:os';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import sharp from 'sharp';
 import { validateRelease } from '../scripts/validate-data.mjs';
+
+// libvips' operation cache can keep an mmap handle on a validated WebP, which
+// blocks recursive temp cleanup on Windows. Validation is one-shot here.
+sharp.cache(false);
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { release } = JSON.parse(await readFile(resolve(root, 'src/data/release.json'), 'utf8'));
 const base = `public/data/${release}`;
 
+// On Windows libvips/Defender can briefly keep a just-read WebP open, making
+// recursive cleanup fail with EBUSY/EPERM/ENOTEMPTY. Retry instead of failing
+// a test whose assertions already passed.
+async function removeFixture(dir) {
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    try {
+      await rm(dir, { recursive: true, force: true });
+      return;
+    } catch (error) {
+      if (!['EBUSY', 'EPERM', 'ENOTEMPTY'].includes(error.code) || attempt === 5) throw error;
+      await new Promise(resolve => setTimeout(resolve, 100 * (attempt + 1)));
+    }
+  }
+}
+
 async function fixture(t) {
   const dir = await mkdtemp(resolve(tmpdir(), 'university-contract-test-'));
-  t.after(() => rm(dir, { recursive: true, force: true }));
+  t.after(() => removeFixture(dir));
   for (const path of ['src/data', base, `public/media/${release}`, `reports/${release}`]) {
     await cp(resolve(root, path), resolve(dir, path), { recursive: true });
   }

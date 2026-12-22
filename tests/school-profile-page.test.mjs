@@ -16,10 +16,12 @@ test('static school page reads the profile and suppresses the duplicated introdu
 
 test('both routes title a ja page with the profile name', () => {
   const page = read('src/pages/[locale]/university/[id].astro');
-  assert.match(page, /profileDisplayName\(schoolProfile, locale\)/);
+  // The helper takes optional catalogue/English fallbacks; assert the ja
+  // profile-name wiring rather than an exact argument count.
+  assert.match(page, /profileDisplayName\(schoolProfile, locale\b/);
   assert.match(page, /<Layout title=\{heroName\}/);
   const component = read('src/components/UniversityDetail.tsx');
-  assert.match(component, /profileDisplayName\(schoolProfile, language\)/);
+  assert.match(component, /profileDisplayName\(schoolProfile, language\b/);
   assert.match(component, /<SchoolHeader name=\{heroName\}/);
 });
 
