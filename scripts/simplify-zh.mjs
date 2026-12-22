@@ -1,7 +1,7 @@
 // Build/preprocessing only. OpenCC dictionaries are never imported by browser code.
 import { Converter } from 'opencc-js';
 import { readFile, writeFile, readdir } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const convert = Converter({from:'t',to:'cn'});
@@ -45,7 +45,7 @@ async function jsonFiles(dir) {
   return (await Promise.all(entries.map(e=>e.isDirectory()?jsonFiles(resolve(dir,e.name)):e.name.endsWith('.json')?[resolve(dir,e.name)]:[]))).flat();
 }
 export async function simplifyStaging(root) {
-  if (!root.split('/').at(-1).startsWith('.export-staging-')) throw new Error('Only unpublished staging can be normalized');
+  if (!basename(root).startsWith('.export-staging-')) throw new Error('Only unpublished staging can be normalized');
   const files = await jsonFiles(resolve(root,'public'));
   let changed = 0;
   for (const file of files) {
@@ -55,7 +55,7 @@ export async function simplifyStaging(root) {
     await writeFile(file,JSON.stringify(value)+'\n');
   }
   // Refresh inventory hashes after text conversion; image bytes are unchanged.
-  for (const file of files.filter(f=>f.endsWith('/manifest.json'))) {
+  for (const file of files.filter(f=>basename(f)==='manifest.json')) {
     const manifest=JSON.parse(await readFile(file,'utf8'));
     if(!Array.isArray(manifest.files))continue;
     for(const entry of manifest.files){

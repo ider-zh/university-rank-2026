@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { execFile } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { promisify } from 'node:util';
 
@@ -39,7 +39,26 @@ export function decodeEvents(stdout) {
   return value;
 }
 
-async function isolated(prompt) {
+export function tokenUsage(stdout) {
+  let input = 0, output = 0, found = false;
+  for (const line of stdout.trim().split('\n')) {
+    let event;
+    try { event = JSON.parse(line); } catch { return; }
+    if (event.type !== 'step_finish') continue;
+    const tokens = event.part?.tokens;
+    if (![tokens?.input,tokens?.output].every(n => Number.isSafeInteger(n) && n >= 0)) return;
+    input += tokens.input;
+    output += tokens.output;
+    found = true;
+  }
+  if (found) return { input, output };
+}
+
+async function isolated(prompt, usage) {
+  const config = JSON.parse(await readFile('/run/secrets/newapi.json', 'utf8'));
+  const gatewayURL = new URL(config.provider.newapi.options.baseURL);
+  if (gatewayURL.hostname !== '192.168.1.220' || !/^https?:$/.test(gatewayURL.protocol))
+    throw fault('gateway-config');
   const cwd = await mkdtemp('/tmp/news-');
   const settings = {
     enabled_providers: ['newapi'], model, small_model: model,
@@ -62,6 +81,7 @@ async function isolated(prompt) {
     const task = run(binary, ['run', '--pure', '--title', 'news', '--format', 'json',
       '--model', model, '--', prompt], options);
     task.child.stdin.end();
+    usage?.({started:true});
     let stdout;
     try { ({stdout} = await task); }
     catch (error) {
@@ -72,6 +92,7 @@ async function isolated(prompt) {
       catch (failure) { if (failure.category?.startsWith('gateway-')) throw failure; }
       throw fault(error.code === 'ENOENT' ? 'cli-missing' : 'cli-exit');
     }
+    usage?.(tokenUsage(stdout));
     const value = decodeEvents(stdout);
     const history = new DatabaseSync(cwd + '/.local/share/opencode/opencode.db', { readOnly: true });
     try {
@@ -106,7 +127,7 @@ export function claimSlot(db, kind, now = Date.now()) {
   }
 }
 
-export async function openCodeJSON(prompt, kind = 'discovery') {
+export async function openCodeJSON(prompt, kind = 'discovery', usage) {
   if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 8000) throw fault('invalid-prompt');
   const db = new DatabaseSync(process.env.NEWS_DB);
   let pool;
@@ -120,7 +141,7 @@ export async function openCodeJSON(prompt, kind = 'discovery') {
     const token = claimSlot(pool,kind);
     if (!token) throw Object.assign(fault('model-lease', 'Cooldown'), {retryAfterMs: 400});
     try {
-      const value = await isolated(prompt);
+      const value = await isolated(prompt, usage);
       db.prepare('UPDATE news_local_inference SET failures=0 WHERE id=1 AND next<=? AND failures>0').run(Date.now());
       return { model, value };
     } catch (error) {

@@ -1,6 +1,6 @@
 # 院校新闻 API
 
-Astro 继续生成静态页面。新闻只从独立的 Node 24 服务读取，SQLite 数据库放在站点目录之外。服务启动时根据 `src/data/catalog.json` 对应的 `ranking.json` 加载全部学校 QID。切换目录版本时同步文件并重启服务。
+Astro 继续生成静态页面。新闻只从独立的 Node 24 服务读取，SQLite 数据库放在站点目录之外。生产 API、采集与发现共用私有全量名单，按 QID 热更新。[名单发布、切换与回退](news-discovery-rollout.md) 包含生成命令、部署次序和只读事件契约。
 
 ## 本机验证
 
@@ -78,7 +78,7 @@ GET /api/v1/schools/{QID}/news 沿用 v1。每条记录的 `title`、`language`�
 
 ```sh
 node backend/news/refresh.mjs once Q13371
-NEWS_QIDS=Q13371 node backend/news/refresh.mjs loop
+node backend/news/refresh.mjs loop
 ```
 
 默认自动发布。设 `NEWS_REVIEW=pending` 让新条目待审，已存在的记录保持不变。可用 SQLite 查询 `SELECT qid,url,title FROM news WHERE status='pending'`，用以下命令调整单条状态。状态可选 approved、rejected 或 pending，后两种不会被后续自动采集重新发布。
@@ -92,16 +92,16 @@ node backend/news/refresh.mjs review Q13371 https://example.org/article approved
 部署目录为 `~/project/unirank-news`，按仓库结构放置下列文件。勿复制凭据、测试数据、Git 目录或本地数据库。
 
 - `backend/news/` 下的 mjs 文件及 compose.yaml、`scripts/news/` 下的采集与发现模块
-- `src/data/catalog.json`、其指向的 `public/data/<release>/ranking.json` 和同级的 `universities/` 院校身份数据
+- `scripts/news/publish_roster.py` 和私有 `backend/news/data/roster.json`。原有公开目录挂载保留供旧版回退。
 - 根目录 `npm ci` 后的 `node_modules/sax`、`node_modules/ultrahtml` 和 `node_modules/entities` 三个纯 JS 包。更新锁文件后重新检查这三项与其依赖。
 
-在部署目录执行以下命令，运行用户 UID/GID 均为 1000。`NEWS_QIDS` 和 `NEWS_ORIGINS` 可持久化在部署目录 `backend/news/.env`，保持每行一项。
+在部署目录执行以下命令，运行用户 UID/GID 均为 1000。`NEWS_ORIGINS` 可持久化在部署目录 `backend/news/.env`，保持每行一项。
 
 ```sh
 cd backend/news
 mkdir -p data
 export NEWS_ORIGINS=http://127.0.0.1:4323,http://localhost:4323
-export NEWS_QIDS=Q13371,Q49108,Q16955,Q16952,Q738236,Q49112
+test -s data/roster.json
 docker compose up -d api
 curl http://127.0.0.1:18787/api/v1/schools/Q13371/news
 docker compose exec -T api node backend/news/refresh.mjs once Q13371
@@ -127,7 +127,7 @@ docker compose exec -T collector node backend/news/status.mjs
 docker compose logs --tail=20 translator
 ```
 
-生产 `NEWS_QIDS` 已持久配置为首批抽测的 40 校。上面的六校命令仅供初始部署，生产更新勿覆盖现有列表。统计命令只读，`outsideConfigured` 包含固定名单外的待测、可尝试、已启用和已发布学校，`available` 按每种语言合计原文及实际可用译文。status 中的 inFlight 为未到期的租约数，reasons 是各校最近一次状态分布，流量和速率应按带时间戳的容器日志计算。inference 记录任务类别、结果和本次调用毫秒数，translation 包含排队耗时，discovery 的 phase、checks 和 elapsedMs 区分候选、模型、证据和实际用时。模型租约或退避期间不把校记成失败。停止翻译和发现用 `docker compose --profile translate stop translator`。回退调度器时恢复备份的采集和翻译脚本及 Compose 配置，仅重建 translator 与 collector，保留数据库新增表和期间采集的记录。
+生产循环自动使用全部质量合格的在榜院校。预置和已核验的新闻来源以及曾有已批准新闻的学校进入常规刷新。`outsideConfigured` 统计没有预置来源的学校，`available` 按语言合计原文与可用译文。状态命令只读。
 
 宿主机只映射回环地址。生产机还将 `compose.tunnel.yaml` 放在 `compose.yaml` 旁并命名为 `compose.override.yaml`，让 Compose 在重建时自动将 API 加入现有的 `cloudflared-tunnel_default` 网络。collector 保持在独立网络。部署前可用 `docker compose config --quiet` 校验，再用 `docker compose up -d --no-deps api` 更新 API，无需重启隧道。
 

@@ -12,6 +12,11 @@ from psycopg.rows import dict_row
 from dotenv import dotenv_values
 
 SNAPSHOT = "20251201"
+if "--news-only" in sys.argv:
+    import re
+    if len(sys.argv) != 3 or not re.fullmatch(r"[0-9]{8}", sys.argv[2]):
+        raise ValueError("Expected an eight-digit source snapshot")
+    SNAPSHOT = sys.argv[2]
 RELEASE = "catalog-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 METRICS = ["reputation", "academic", "financial", "faculty", "alumnus"]
 
@@ -60,12 +65,29 @@ def main():
             continue
         eligibility_by_id[qid] = {**decision,"quality":quality}
         eligible.append(chosen)
+    # The private news export uses this exact admission pass before the site cutoff.
+    if "--news-only" in sys.argv or "--with-news" in sys.argv:
+        roster = []
+        for row in assign_site_ranks(eligible, limit=len(eligible)):
+            qid = row["entity_id"]
+            c, a = candidates.get(qid, {}), oa.get(qid, {})
+            en = c.get("en_label") or c.get("en_wiki_title") or row.get("en_wiki_title") or a.get("en_label") or c.get("zh_label") or a.get("zh_label")
+            roster.append({"id":qid, "names":{"en":en, "zh":c.get("zh_label") or c.get("zh_wiki_title") or en},
+                           "countryCode":a.get("country_code"), "website":web_url(a.get("websites"))})
+        news = {"sourceSnapshot":SNAPSHOT, "ruleVersion":ELIGIBILITY_RULE_VERSION, "universities":roster}
     selected = assign_site_ranks(eligible)
     selection = {"policy":"positive-higher-education-top-1000","ruleVersion":ELIGIBILITY_RULE_VERSION,"limit":SITE_LIMIT,
         "eligibleCount":sum(d["status"] == "eligible" for d in admission_decisions),"qualityPassedCount":len(eligible),
         "rejectedCount":sum(d["status"] == "rejected" for d in admission_decisions),
         "quarantinedCount":sum(d["status"] == "quarantined" for d in admission_decisions),
         "qualityFailedCount":len(quality_failures),"belowCutoffCount":max(0,len(eligible)-SITE_LIMIT)}
+    if "--news-only" in sys.argv:
+        audit = {"sourceSnapshot":SNAPSHOT, "selection":selection,
+                 "admissionDecisions":[{"id":r["id"],"status":r["status"]} for r in admission_decisions],
+                 "qualityFailures":[{"id":r["id"]} for r in quality_failures],
+                 "selectedIds":[r["entity_id"] for r in selected]}
+        sys.stdout.buffer.write(json.dumps({"news":news,"audit":audit}, ensure_ascii=False, allow_nan=False).encode())
+        return
     e = dotenv_values(".env")
     with psycopg.connect(e["PG_DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://"),
         options="-c default_transaction_read_only=on -c statement_timeout=30000", connect_timeout=10, row_factory=dict_row) as conn:
@@ -143,6 +165,8 @@ def main():
             "universityCount":len(universities),"excludedCount":len(excluded),"collapsedDuplicateGroups":len(collapsed),
             "selection":selection,"subjects":subject_manifest,"files":entries},False)
         write("src/data/catalog.json",{"release":RELEASE},False)
+        if "--with-news" in sys.argv:
+            write("private/news.json", news, False)
     print(f"Exported {len(universities)} profiles, {len(subject_manifest)} subjects; excluded {len(excluded)} conflicting universities.",file=sys.stderr,flush=True)
     sys.stdout.buffer.write(archive.getvalue())
 

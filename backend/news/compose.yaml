@@ -14,6 +14,7 @@ x-app: &app
   environment: &env
     NEWS_DB: /data/news.sqlite
     NEWS_STATE_DB: /data/discovery.sqlite
+    NEWS_ROSTER: /data/roster.json
 
 services:
   api:
@@ -33,7 +34,6 @@ services:
     command: ["node", "backend/news/refresh.mjs", "loop"]
     environment:
       <<: *env
-      NEWS_QIDS: ${NEWS_QIDS:-}
       NEWS_REVIEW: ${NEWS_REVIEW:-approved}
 
   translator:

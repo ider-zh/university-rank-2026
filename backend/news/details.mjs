@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { parse } from 'ultrahtml';
 import { querySelector as one, querySelectorAll as all } from 'ultrahtml/selector';
 import { decodeHTML } from 'entities';
-import { clean, identity } from '../../scripts/news/catalog.mjs';
+import { clean, identity, reloadRoster, schools } from '../../scripts/news/catalog.mjs';
 import { sources, secondary, parseFeed, text } from '../../scripts/news/sources.mjs';
 import { articleURL } from '../../scripts/news/items.mjs';
 import { downloader, safeURL } from '../../scripts/news/network.mjs';
@@ -83,6 +83,7 @@ export function extractDetails(html, item, rss = {}) {
 }
 
 export async function enrich() {
+  reloadRoster();
   const db = new DatabaseSync(process.env.NEWS_DB);
   db.exec('PRAGMA busy_timeout=5000');
   const state = openState();
@@ -92,6 +93,7 @@ export async function enrich() {
       "AND n.title=i.original WHERE n.status='approved' AND coalesce(i.next,0)<=? " +
       "ORDER BY i.next IS NULL DESC,n.publishedAt DESC").all(Date.now());
     for (const row of rows) {
+      if (!schools.has(row.qid)) continue;
       const target = safeURL(row.url);
       if (!target || target.search || (row.sourceType === 'official' ? !identity(row.qid)?.owns(row.url)
         : !['www.futurity.org','www.eurekalert.org'].includes(target.hostname))) continue;
@@ -108,6 +110,8 @@ export async function enrich() {
         const load = downloader(state,12);
         const feeds = new Map();
         for (const item of items) {
+          reloadRoster();
+          if (!schools.has(item.qid)) continue;
           let html, data = {};
           try { html = await load.discovered(item.url); } catch { /* Use verified feed data if available. */ }
           try { data = extractDetails(html,item); } catch { /* Bad markup stays out of the API. */ }

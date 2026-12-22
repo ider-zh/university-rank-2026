@@ -34,12 +34,13 @@ function collect(qid) {
 }
 
 export async function refresh(store, ids, {
-  fetchItems = collect, ttl = 0, pending = false, now = Date.now,
+  fetchItems = collect, ttl = 0, pending = false, now = Date.now, scheduled = false,
 } = {}) {
   if (!ids.length) throw Error('Supply one or more catalog QIDs');
-  ids.forEach(store.check);
+  if (!scheduled) ids.forEach(store.check);
   const failed = [];
   for (const id of new Set(ids)) {
+    if (scheduled && !store.has(id)) continue;
     if (now() - Date.parse(store.updatedAt(id)) < ttl) continue;
     try {
       store.ingest(id, await fetchItems(id), { pending, now: new Date(now()) });
@@ -62,23 +63,29 @@ async function run(store, [command, ...args]) {
   } else if (command === 'once') {
     if ((await refresh(store, args, { pending })).length) process.exitCode = 1;
   } else if (command === 'loop') {
-    const ids = (process.env.NEWS_QIDS || '').split(',').filter(Boolean);
     const { openState } = await import('../../scripts/news/state.mjs');
-    const { schools } = await import('../../scripts/news/catalog.mjs');
+    const catalog = await import('../../scripts/news/catalog.mjs');
+    const { sources } = await import('../../scripts/news/sources.mjs');
     const state = openState();
     let regularAt = 0;
+    let version;
     const seen = new Map();
     for (;;) {
-      const regular = Date.now() >= regularAt;
-      const due = new Set(regular ? ids : []);
-      for (const id of schools.keys()) {
-        const active = state.read(id).active;
+      catalog.reloadRoster();
+      const regular = version !== catalog.release || Date.now() >= regularAt;
+      version = catalog.release;
+      const due = new Set();
+      const published = regular && store.published();
+      const records = state.snapshot();
+      for (const id of catalog.schools.keys()) {
+        const active = records.get(id)?.active;
+        if (regular && (sources.has(id) || published.has(id))) due.add(id);
         if (!active) continue;
         if (regular || (seen.get(id) !== active.verifiedAt &&
           !(Date.parse(store.updatedAt(id)) >= active.verifiedAt))) due.add(id);
         seen.set(id,active.verifiedAt);
       }
-      if (due.size) await refresh(store, [...due], { pending, ttl: regular ? 6 * 3600_000 : 0 });
+      if (due.size) await refresh(store, [...due], { pending, scheduled:true, ttl: regular ? 6 * 3600_000 : 0 });
       if (!regular) { await sleep(30000); continue; }
       try {
         const { enrich } = await import('./details.mjs');
@@ -90,7 +97,7 @@ async function run(store, [command, ...args]) {
       await sleep(30000);
     }
   } else {
-    throw Error('Use import QID FILE, review QID URL STATUS, once QID [...], or loop with NEWS_QIDS');
+    throw Error('Use import QID FILE, review QID URL STATUS, once QID [...], or loop');
   }
 }
 

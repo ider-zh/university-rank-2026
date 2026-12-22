@@ -1,14 +1,8 @@
-import { readFileSync } from 'node:fs';
+import { reloadRoster, schools } from '../../scripts/news/catalog.mjs';
 import { DatabaseSync } from 'node:sqlite';
 
-function read(path) {
-  return JSON.parse(readFileSync(new URL('../../' + path, import.meta.url), 'utf8'));
-}
-
 export function catalog() {
-  const { release } = read('src/data/catalog.json');
-  const { universities } = read('public/data/' + release + '/ranking.json');
-  const ids = new Set(universities.map(({ id }) => id));
+  const ids = new Set(schools.keys());
   if (!ids.size || [...ids].some(id => !/^Q[1-9]\d*$/.test(id))) throw Error('Invalid school catalog');
   return ids;
 }
@@ -40,7 +34,7 @@ function normalize(item) {
   };
 }
 
-export function openStore(path = process.env.NEWS_DB ?? 'backend/news/news.sqlite', ids = catalog()) {
+export function openStore(path = process.env.NEWS_DB ?? 'backend/news/news.sqlite', ids) {
   const db = new DatabaseSync(path);
   db.exec("PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;");
   db.exec(`
@@ -105,8 +99,13 @@ export function openStore(path = process.env.NEWS_DB ?? 'backend/news/news.sqlit
     WHERE news.status='approved' AND excluded.status='approved'
   `);
   const stamp = db.prepare('INSERT OR REPLACE INTO refresh(qid,updatedAt) VALUES(?,?)');
+  function has(qid) {
+    if (ids) return ids.has(qid);
+    reloadRoster();
+    return schools.has(qid);
+  }
   function check(qid) {
-    if (!ids.has(qid)) throw Error('Unknown school');
+    if (!has(qid)) throw Error('Unknown school');
   }
   function transaction(begin, action) {
     db.exec(begin);
@@ -121,7 +120,8 @@ export function openStore(path = process.env.NEWS_DB ?? 'backend/news/news.sqlit
   }
   return {
     check,
-    has: id => ids.has(id),
+    has,
+    published: () => new Set(db.prepare("SELECT DISTINCT qid FROM news WHERE status='approved'").all().map(r => r.qid)),
     close: () => db.close(),
     updatedAt: id => timestamp.get(id)?.updatedAt ?? null,
     list(qid) {
