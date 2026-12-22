@@ -10,6 +10,7 @@ import SchoolProfileView from './SchoolProfile';
 import { copyFor, profileDisplayName, profileUrl, validateSchoolProfile } from '../lib/school-profile.mjs';
 import type { SchoolProfile } from '../lib/school-profile-types';
 import { schoolFor, schoolByCode, admissionSchools, profilePath } from '../lib/gaokao-schools';
+import { gaokaoAllowed } from '../lib/gaokao-gate.mjs';
 import { labels, type Language } from '../lib/gaokao-copy';
 import {
   METRICS,
@@ -61,6 +62,12 @@ function AdmissionProfile({ code, locale }: { code:string; locale:Language }) {
   const [attempt,retry] = useState(0);
   useEffect(() => {
     let active = true;
+    // Gaokao is Chinese-only: leave en/ja code routes before any admissions
+    // request and send visitors to the Chinese version of the same school.
+    if (locale !== 'zh') {
+      location.replace(profilePath('zh', code, new URLSearchParams(location.search)));
+      return () => { active = false; };
+    }
     admissionSchools().then(schools => {
       if (!active) return;
       if (!/^[1-9]\d*$/.test(code) || !schools[code]) {
@@ -217,7 +224,14 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
       {schoolProfile
         ? <SchoolProfileView profile={schoolProfile} locale={language} sample={SAMPLE_PROFILE} sourceUrl={shown.wikiUrl} />
         : language === 'ja' && <p lang="ja" className="mt-6 text-sm text-muted">{copyFor('ja').pending}</p>}
-      {school && <Gaokao school={school} locale={language} />}
+      {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
+        <Gaokao
+          school={school}
+          locale={language}
+          countryCode={u.countryCode}
+          profileApiBase={import.meta.env.PUBLIC_PROFILE_API_BASE}
+        />
+      )}
       {!schoolProfile && <SchoolOverview value={overview} locale={locale} />}
       {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={locale} />}
       <Infobox profile={shown} locale={locale} mode={schoolProfile?'rankings-only':'full'} />

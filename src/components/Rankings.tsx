@@ -490,7 +490,7 @@ export default function Rankings({
           </select>
         </label>
       </div>
-      {!!matches.length && <aside className="mb-5 border-l-2 border-accent bg-white px-4 py-3 text-sm">
+      {zh && !!matches.length && <aside className="mb-5 border-l-2 border-accent bg-white px-4 py-3 text-sm">
         <h3 className="mb-2 font-semibold">{zh ? "高考招生院校与校区" : "Gaokao universities and campuses"}</h3>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {matches.map(([code, title]) => <li key={code}>

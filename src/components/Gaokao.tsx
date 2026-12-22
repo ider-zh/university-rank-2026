@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
 import { labels, provinceNames, type Language } from '../lib/gaokao-copy';
 import {
@@ -13,10 +13,23 @@ import {
 } from '../lib/gaokao-data';
 import { displayedNumber, displayText, groupName } from '../lib/gaokao.mjs';
 import { profilePath, type School } from '../lib/gaokao-schools';
+import {
+  fetchGeoProvince,
+  gaokaoAllowed,
+  readRememberedProvince,
+  rememberProvince,
+  resolveProvinceId,
+  validProvinceChoice,
+} from '../lib/gaokao-gate.mjs';
 import campusCodes from '../data/gaokao-campus-codes.json';
 import '../styles/gaokao.css';
 
-type Props = { locale: Language; school: School };
+type Props = {
+  locale: Language;
+  school: School;
+  countryCode?: string;
+  profileApiBase?: string;
+};
 type Change = (values: Record<string, string>, replace?: boolean) => void;
 type View = { locale: Language; province: Province; query: URLSearchParams; change: Change; year: Year };
 const format = (n: number) => n.toLocaleString('en-US');
@@ -25,10 +38,13 @@ const reset = { page: '', majorPage: '', selected: '' };
 const clear = { ...reset, subject: '', batch: '', q: '' };
 
 export default function Gaokao(props: Props) {
+  // Return before SchoolLines so blocked locales/countries never fire the
+  // admissions catalog or province score requests.
+  if (!gaokaoAllowed({ locale: props.locale, countryCode: props.countryCode, mapped: true })) return null;
   return <SchoolLines key={props.school.school_id} {...props} />;
 }
 
-function SchoolLines({ locale, school }: Props) {
+function SchoolLines({ locale, school, profileApiBase = '' }: Props) {
   const code = String(school.school_id);
   const t = labels(locale);
   const [query, setQuery] = useState<URLSearchParams | null>(null);
@@ -84,6 +100,48 @@ function SchoolLines({ locale, school }: Props) {
   const year = available.find((y) => y === query?.get('year')) ?? available[0];
   const choices = catalog?.[year] ?? [];
   const province = choices.find((p) => String(p.id) === query?.get('province'));
+  const geoTried = useRef(false);
+  const seedProvince = (id: string) => {
+    const url = new URL(location.href);
+    url.searchParams.set('province', id);
+    // Initial resolution must not add #gaokao or scroll the page.
+    history.replaceState(history.state, '', url);
+    setQuery(new URLSearchParams(url.searchParams));
+  };
+  useEffect(() => {
+    if (!query || !catalog || !year) return;
+    const urlValue = query.get('province');
+    const resolution = resolveProvinceId({
+      urlPresent: urlValue !== null,
+      urlId: urlValue ?? '',
+      storedId: readRememberedProvince(),
+      choices,
+    });
+    if (resolution.source === 'url') {
+      rememberProvince(resolution.id);
+      return;
+    }
+    if (resolution.id) {
+      rememberProvince(resolution.id);
+      seedProvince(resolution.id);
+      return;
+    }
+    if (urlValue === '' || geoTried.current) return;
+    geoTried.current = true;
+    let active = true;
+    fetchGeoProvince(profileApiBase).then((geoId) => {
+      if (!active || !geoId) return;
+      const id = validProvinceChoice(geoId, choices);
+      if (id) {
+        rememberProvince(id);
+        seedProvince(id);
+      }
+    });
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, catalog, year]);
   return (
     <section id="gaokao" className="gaokao" aria-labelledby="g-heading" lang={locale}>
       <div className="g-top">
@@ -197,7 +255,10 @@ function ProvinceView({
           <select
             name="province"
             value={province?.id ?? ''}
-            onChange={(e) => change({ ...clear, province: e.target.value })}
+            onChange={(e) => {
+              rememberProvince(e.target.value);
+              change({ ...clear, province: e.target.value });
+            }}
           >
             <option value="">{t.choose}</option>
             {choices.map((p) => (

@@ -14,11 +14,17 @@ const locale = Astro.params.locale;
       import { profilePath } from '../../../lib/gaokao-schools';
       import type { Language } from '../../../lib/gaokao-copy';
       const locale = document.documentElement.lang as Language;
-      const query = new URLSearchParams(location.search);
-      const school = query.get('school') || '';
-      location.replace(/^[1-9]\d*$/.test(school)
-        ? profilePath(locale, school, query)
-        : '/' + (locale === 'ja' ? 'zh' : locale) + '/' + location.search + '#rankings');
+      if (locale !== 'zh') {
+        const switched = new URL(location.href);
+        switched.pathname = switched.pathname.replace('/' + locale + '/', '/zh/');
+        location.replace(switched.toString());
+      } else {
+        const query = new URLSearchParams(location.search);
+        const school = query.get('school') || '';
+        location.replace(/^[1-9]\d*$/.test(school)
+          ? profilePath(locale, school, query)
+          : '/zh/' + location.search + '#rankings');
+      }
     </script>
     <noscript><a href={`/${locale === 'ja' ? 'zh' : locale}/#rankings`}>UniRank</a></noscript>
   </body>

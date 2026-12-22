@@ -14,6 +14,7 @@ import SchoolProfileView from '../../../components/SchoolProfile';
 import { schoolProfileFor } from '../../../lib/school-profile-node';
 import { copyFor, profileDisplayName } from '../../../lib/school-profile.mjs';
 import { schoolFor } from '../../../lib/gaokao-schools';
+import { gaokaoAllowed } from '../../../lib/gaokao-gate.mjs';
 import { overviewFor } from '../../../lib/supplements';
 export function getStaticPaths() {
   // The default site links the six featured schools statically and the rest via SPA.
@@ -28,6 +29,8 @@ const zh = locale === 'zh';
 const catalogLocale: Locale = locale === 'ja' ? 'en' : locale;
 const { university } = Astro.props;
 const school = schoolFor(university.id);
+const profileApiBase = import.meta.env.PUBLIC_PROFILE_API_BASE || '';
+const showGaokao = Boolean(school) && gaokaoAllowed({ locale, countryCode: university.countryCode, mapped: true });
 const catalogDetail = catalogProfileFor(university.id);
 const featured = universities.some(school => school.id === university.id);
 const profile = featured && locale !== 'ja' ? profileFor(university.id, locale) : catalogDetail.profiles[catalogLocale];
@@ -59,7 +62,7 @@ const copy = copyFor(locale);
   {schoolProfile
     ? <SchoolProfileView profile={schoolProfile} locale={locale} sample={profileSample} sourceUrl={profile.wikiUrl} />
     : locale === 'ja' && <p lang="ja" class="mt-6 text-sm text-muted">{copy.pending}</p>}
-  {school && <Gaokao school={school} locale={locale} client:load />}
+  {showGaokao && <Gaokao school={school} locale={locale} countryCode={university.countryCode} profileApiBase={profileApiBase} client:load />}
   {!schoolProfile && <SchoolOverview value={overview} locale={catalogLocale} />}
   {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={catalogLocale} client:visible />}
   <Infobox profile={catalogDetail.profiles[catalogLocale]} locale={catalogLocale} mode={schoolProfile?'rankings-only':'full'} />
