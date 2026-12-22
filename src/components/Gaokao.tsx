@@ -11,7 +11,7 @@ import {
   type Catalog,
   type Year,
 } from '../lib/gaokao-data';
-import { displayedNumber, displayText, groupName } from '../lib/gaokao.mjs';
+import { displayedNumber, displayText, findGroupInstitution, groupName } from '../lib/gaokao.mjs';
 import { profilePath, type School } from '../lib/gaokao-schools';
 import {
   fetchGeoProvince,
@@ -400,7 +400,7 @@ function Results({ locale, query, change, province, data, major, year }: View & 
             const linked =
               major &&
               Boolean(r.group_line) &&
-              data.institutions.find((i) => i.school_id === r.school_id && i.source_line === r.group_line);
+              findGroupInstitution(r, data.institutions);
             const details = linked || displayText(r.major_subject);
             const expanded = Boolean(major && details && query.get('selected') === id);
             const track = (
