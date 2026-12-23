@@ -1,12 +1,12 @@
 {
   "tag.Q0000000.ivy_league.1954": {
+    "decision": "unknown",
     "evidence_origins": [
       "synthetic"
     ],
-    "evidence_status": "unknown",
+    "evidence_state": "unknown",
     "fixture": true,
     "label": "ivy_league",
-    "outcome": "unknown",
     "period": {
       "end": null,
       "start": "1954",
@@ -35,13 +35,13 @@
     ]
   },
   "tag.Q0000001.ivy_league.1954": {
+    "decision": "unknown",
     "evidence_origins": [
       "synthetic"
     ],
-    "evidence_status": "unknown",
+    "evidence_state": "unknown",
     "fixture": true,
     "label": "ivy_league",
-    "outcome": "unknown",
     "period": {
       "end": null,
       "start": "1954",
@@ -70,13 +70,13 @@
     ]
   },
   "tag.Q0000002.project_985.1998": {
+    "decision": "unknown",
     "evidence_origins": [
       "synthetic"
     ],
-    "evidence_status": "unknown",
+    "evidence_state": "unknown",
     "fixture": true,
     "label": "project_985",
-    "outcome": "unknown",
     "period": {
       "end": "2016",
       "start": "1998",
@@ -105,13 +105,13 @@
     ]
   },
   "tag.Q0000003.project_211.1995": {
+    "decision": "supported",
     "evidence_origins": [
       "synthetic"
     ],
-    "evidence_status": "dual_source",
+    "evidence_state": "dual_source",
     "fixture": true,
     "label": "project_211",
-    "outcome": "supported",
     "period": {
       "end": "2016",
       "start": "1995",
@@ -140,13 +140,13 @@
     ]
   },
   "tag.Q0000003.project_985.1998": {
+    "decision": "unknown",
     "evidence_origins": [
       "synthetic"
     ],
-    "evidence_status": "unknown",
+    "evidence_state": "unknown",
     "fixture": true,
     "label": "project_985",
-    "outcome": "unknown",
     "period": {
       "end": "2016",
       "start": "1998",
@@ -175,13 +175,13 @@
     ]
   },
   "tag.Q0000004.project_985.1998": {
+    "decision": "conflict",
     "evidence_origins": [
       "synthetic"
     ],
-    "evidence_status": "review",
+    "evidence_state": "review",
     "fixture": true,
     "label": "project_985",
-    "outcome": "conflict",
     "period": {
       "end": "2016",
       "start": "1998",
@@ -210,13 +210,13 @@
     ]
   },
   "tag.Q0000005.project_985.1998": {
+    "decision": "supported",
     "evidence_origins": [
       "synthetic"
     ],
-    "evidence_status": "dual_source",
+    "evidence_state": "dual_source",
     "fixture": true,
     "label": "project_985",
-    "outcome": "supported",
     "period": {
       "end": "2016",
       "start": "1998",
@@ -245,13 +245,13 @@
     ]
   },
   "tag.Q0000006.project_211.1995": {
+    "decision": "supported",
     "evidence_origins": [
       "synthetic"
     ],
-    "evidence_status": "dual_source",
+    "evidence_state": "dual_source",
     "fixture": true,
     "label": "project_211",
-    "outcome": "supported",
     "period": {
       "end": "2016",
       "start": "1995",
@@ -280,13 +280,13 @@
     ]
   },
   "tag.Q0000007.ivy_league.1954": {
+    "decision": "unknown",
     "evidence_origins": [
       "synthetic"
     ],
-    "evidence_status": "unknown",
+    "evidence_state": "unknown",
     "fixture": true,
     "label": "ivy_league",
-    "outcome": "unknown",
     "period": {
       "end": null,
       "start": "1954",
@@ -315,13 +315,13 @@
     ]
   },
   "tag.Q1061104.ivy_league.1954": {
+    "decision": "unknown",
     "evidence_origins": [
       "synthetic"
     ],
-    "evidence_status": "unknown",
+    "evidence_state": "unknown",
     "fixture": true,
     "label": "ivy_league",
-    "outcome": "unknown",
     "period": {
       "end": null,
       "start": "1954",
@@ -350,13 +350,13 @@
     ]
   },
   "tag.Q13371.ivy_league.1954": {
+    "decision": "supported",
     "evidence_origins": [
       "real_wikidata"
     ],
-    "evidence_status": "single_source",
+    "evidence_state": "single_source",
     "fixture": false,
     "label": "ivy_league",
-    "outcome": "supported",
     "period": {
       "end": null,
       "start": "1954",
@@ -384,13 +384,13 @@
     ]
   },
   "tag.Q16952.project_211.1995": {
+    "decision": "supported",
     "evidence_origins": [
       "real_wikidata"
     ],
-    "evidence_status": "single_source",
+    "evidence_state": "single_source",
     "fixture": false,
     "label": "project_211",
-    "outcome": "supported",
     "period": {
       "end": "2016",
       "start": "1995",
@@ -418,13 +418,13 @@
     ]
   },
   "tag.Q16952.project_985.1998": {
+    "decision": "supported",
     "evidence_origins": [
       "real_wikidata"
     ],
-    "evidence_status": "single_source",
+    "evidence_state": "single_source",
     "fixture": false,
     "label": "project_985",
-    "outcome": "supported",
     "period": {
       "end": "2016",
       "start": "1998",
@@ -452,13 +452,13 @@
     ]
   },
   "tag.Q16955.ivy_league.1954": {
+    "decision": "unknown",
     "evidence_origins": [
       "rate_limited"
     ],
-    "evidence_status": "unknown",
+    "evidence_state": "unknown",
     "fixture": false,
     "label": "ivy_league",
-    "outcome": "unknown",
     "period": {
       "end": null,
       "start": "1954",
@@ -486,13 +486,13 @@
     ]
   },
   "tag.Q49108.ivy_league.1954": {
+    "decision": "unknown",
     "evidence_origins": [
       "real_wikidata_absence"
     ],
-    "evidence_status": "unknown",
+    "evidence_state": "unknown",
     "fixture": false,
     "label": "ivy_league",
-    "outcome": "unknown",
     "period": {
       "end": null,
       "start": "1954",

@@ -1,0 +1,92 @@
+{
+  "status": {
+    "completed_batches": 3455,
+    "counts": {
+      "entities": 122489945,
+      "qualifier_properties": 458137913,
+      "references": 1341740250,
+      "sitelinks": 101520888,
+      "statements": 1793895124,
+      "terms": 4310184384
+    },
+    "implementation": "lossless-go-query-space-v1.1",
+    "publication_allowed": false,
+    "scan_complete": true,
+    "status": "complete",
+    "updated_at_unix": 1797641782.1208782
+  },
+  "manifest": {
+    "snapshot_id": "20261207",
+    "scan_complete": true,
+    "publication_allowed": false,
+    "source_manifest_sha256": "43c90b1910dbecba13f041339568e4bb0f5b8633ba848db5e3aa5b36f4863710",
+    "config_sha256": "78efb7f7c069f258e7bc33aaee3f2fbae2602c06d5e55b995e8edf729468f85f",
+    "counts": {
+      "entities": 122489945,
+      "qualifier_properties": 458137913,
+      "references": 1341740250,
+      "sitelinks": 101520888,
+      "statements": 1793895124,
+      "terms": 4310184384
+    },
+    "source_verification": {
+      "verification_version": 1,
+      "status": "checksum_verified",
+      "policy_version": "download-md5-sha1",
+      "verified_at": "2026-12-18T08:19:34.822845+00:00",
+      "checksum_basis": "2026-12-18 16:19:34 VERIFIED wikidata-20261207-all.json.bz2 via https://dumps.wikimedia.org; COMPLETE written",
+      "manifest_sha256": "4ef246fdb0373874165c1bd6865626ff833d1a164753398a637dd5733f3b3c77",
+      "expected_md5": "b468ec9a5903005637befba9652afd88",
+      "expected_sha1": "80db34b2ebc69041cbf017ee0ffb95630452b83e",
+      "source": {
+        "filename": "wikidata-20261207-all.json.bz2",
+        "size_bytes": 104284183510,
+        "mtime_ns": 1797581482861431187,
+        "md5": "b468ec9a5903005637befba9652afd88",
+        "sha1": "80db34b2ebc69041cbf017ee0ffb95630452b83e",
+        "checksum_verified": true,
+        "sha256": "3b7e02fd4160e06d3246330c836f3d6c3a7d8b89933a792c1af8c88f4e836ab7"
+      },
+      "publication_allowed": false
+    }
+  },
+  "source_verification": {
+    "verification_version": 1,
+    "status": "checksum_verified",
+    "policy_version": "download-md5-sha1",
+    "verified_at": "2026-12-18T08:19:34.822845+00:00",
+    "checksum_basis": "2026-12-18 16:19:34 VERIFIED wikidata-20261207-all.json.bz2 via https://dumps.wikimedia.org; COMPLETE written",
+    "manifest_sha256": "4ef246fdb0373874165c1bd6865626ff833d1a164753398a637dd5733f3b3c77",
+    "expected_md5": "b468ec9a5903005637befba9652afd88",
+    "expected_sha1": "80db34b2ebc69041cbf017ee0ffb95630452b83e",
+    "source": {
+      "filename": "wikidata-20261207-all.json.bz2",
+      "size_bytes": 104284183510,
+      "mtime_ns": 1797581482861431187,
+      "md5": "b468ec9a5903005637befba9652afd88",
+      "sha1": "80db34b2ebc69041cbf017ee0ffb95630452b83e",
+      "checksum_verified": true,
+      "sha256": "3b7e02fd4160e06d3246330c836f3d6c3a7d8b89933a792c1af8c88f4e836ab7"
+    },
+    "publication_allowed": false
+  },
+  "completion_audit": {
+    "snapshot_id": "20261207",
+    "scan_complete": true,
+    "status": "passed",
+    "publication_allowed": false,
+    "completed_at": "2026-12-19T00:56:31.129373546Z",
+    "counts": {
+      "entities": 122489945,
+      "qualifier_properties": 458137913,
+      "references": 1341740250,
+      "sitelinks": 101520888,
+      "statements": 1793895124,
+      "terms": 4310184384
+    },
+    "global_duplicate_entity_ids": 0,
+    "metadata_and_ack_bindings_verified": true,
+    "committed_file_sizes_verified": true,
+    "source_sha256": "3b7e02fd4160e06d3246330c836f3d6c3a7d8b89933a792c1af8c88f4e836ab7"
+  }
+}

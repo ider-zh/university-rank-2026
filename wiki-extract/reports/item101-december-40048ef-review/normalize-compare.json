@@ -1,0 +1,364 @@
+{
+  "a": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-wiki-extract\\wiki-extract\\out\\tags\\live-cases.jsonl",
+  "a_count": 5,
+  "b": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\wiki-gate-integration\\wiki-extract\\reports\\pilot-31-december\\tag-records.jsonl",
+  "b_count": 93,
+  "conflicts": [],
+  "differences": [],
+  "matched": 5,
+  "only_in_a": [],
+  "only_in_b": [
+    {
+      "label": "ivy_league",
+      "qid": "Q1061104"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q1061104"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q1061104"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q1074103"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q1074103"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q1074103"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q13371"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q13371"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q1432030"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q1432030"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q1432030"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q15142"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q15142"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q15142"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q160302"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q160302"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q160302"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q161562"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q161562"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q161562"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q168756"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q168756"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q168756"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q16952"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q16955"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q16955"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q170027"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q170027"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q170027"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q174570"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q174570"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q174570"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q174710"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q174710"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q174710"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q178972"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q178972"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q178972"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q189022"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q189022"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q189022"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q190080"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q190080"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q190080"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q193196"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q193196"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q193196"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q193727"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q193727"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q193727"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q34433"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q34433"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q34433"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q35794"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q35794"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q35794"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q41506"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q41506"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q41506"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q457281"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q457281"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q457281"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q4881210"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q4881210"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q4881210"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q49108"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q49108"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q49213"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q49213"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q49213"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q495015"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q495015"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q495015"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q604470"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q604470"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q604470"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q622664"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q622664"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q622664"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q739627"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q739627"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q739627"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q864855"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q864855"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q864855"
+    },
+    {
+      "label": "ivy_league",
+      "qid": "Q955764"
+    },
+    {
+      "label": "project_211",
+      "qid": "Q955764"
+    },
+    {
+      "label": "project_985",
+      "qid": "Q955764"
+    }
+  ]
+}

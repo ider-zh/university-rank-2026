@@ -1,0 +1,960 @@
+{
+  "decision_counts": {
+    "supported": 16,
+    "unknown": 77
+  },
+  "decision_wiki_period_changes": [],
+  "evidence_state_counts": {
+    "dual_source": 15,
+    "single_source": 1,
+    "unknown": 77
+  },
+  "export_only_cli_text_seen_false": 14,
+  "records": 93,
+  "revision_changes": 93,
+  "revision_details": [
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2572032302,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2540058543,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q1061104"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2572032302,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2540058543,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q1061104"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2572032302,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2540058543,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q1061104"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2569461242,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2517149966,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q1074103"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2569461242,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2517149966,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q1074103"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2569461242,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2517149966,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q1074103"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2577903930,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2560802993,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q13371"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2577903930,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2560802993,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q13371"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2577903930,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2560802993,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q13371"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2569465481,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2560380695,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q1432030"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2569465481,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2560380695,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q1432030"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2569465481,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2560380695,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q1432030"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2576634442,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2538744117,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q15142"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2576634442,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2538744117,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q15142"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2576634442,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2538744117,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q15142"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2577899704,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2560503587,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q160302"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2577899704,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2560503587,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q160302"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2577899704,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2560503587,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q160302"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2568350862,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2540540388,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q161562"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2568350862,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2540540388,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q161562"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2568350862,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2540540388,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q161562"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2578343161,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2557483561,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q168756"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2578343161,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2557483561,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q168756"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2578343161,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2557483561,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q168756"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2576607224,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2547941186,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q16952"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2576607224,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2547941186,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q16952"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2576607224,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2547941186,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q16952"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2577416888,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2553609295,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q16955"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2577416888,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2553609295,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q16955"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2577416888,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2553609295,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q16955"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2577906208,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2560210827,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q170027"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2577906208,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2560210827,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q170027"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2577906208,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2560210827,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q170027"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2577904696,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2551156436,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q174570"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2577904696,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2551156436,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q174570"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2577904696,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2551156436,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q174570"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2563129474,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2555590368,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q174710"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2563129474,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2555590368,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q174710"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2563129474,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2555590368,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q174710"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2574609055,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2542476400,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q178972"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2574609055,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2542476400,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q178972"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2574609055,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2542476400,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q178972"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2556996360,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2556996360,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q189022"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2556996360,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2556996360,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q189022"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2556996360,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2556996360,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q189022"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2570758656,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2552641846,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q190080"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2570758656,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2552641846,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q190080"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2570758656,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2552641846,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q190080"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2577899656,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2547678668,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q193196"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2577899656,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2547678668,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q193196"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2577899656,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2547678668,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q193196"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2577904557,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2528780224,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q193727"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2577904557,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2528780224,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q193727"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2577904557,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2528780224,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q193727"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2577906261,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2560802683,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q34433"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2577906261,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2560802683,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q34433"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2577906261,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2560802683,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q34433"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2577906175,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2560804466,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q35794"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2577906175,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2560804466,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q35794"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2577906175,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2560804466,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q35794"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2578194903,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2551655475,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q41506"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2578194903,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2551655475,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q41506"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2578194903,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2551655475,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q41506"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2573171267,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2556811984,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q457281"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2573171267,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2556811984,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q457281"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2573171267,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2556811984,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q457281"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2576985246,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2516738141,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q4881210"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2576985246,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2516738141,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q4881210"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2576985246,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2516738141,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q4881210"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2575874247,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2559648461,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q49108"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2575874247,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2559648461,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q49108"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2575874247,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2559648461,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q49108"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2577906268,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2541187854,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q49213"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2577906268,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2541187854,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q49213"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2577906268,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2541187854,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q49213"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2575897255,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2522290632,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q495015"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2575897255,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2522290632,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q495015"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2575897255,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2522290632,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q495015"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2569235113,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2560361720,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q604470"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2569235113,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2560361720,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q604470"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2569235113,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2560361720,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q604470"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2571893323,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2560311248,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q622664"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2571893323,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2560311248,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q622664"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2571893323,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2560311248,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q622664"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2573913219,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2559453089,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q739627"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2573913219,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2559453089,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q739627"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2573913219,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2559453089,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q739627"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2573913283,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2541996694,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q864855"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2573913283,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2541996694,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q864855"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2573913283,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2541996694,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q864855"
+    },
+    {
+      "label": "ivy_league",
+      "new_lastrevid": 2573170330,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2549827129,
+      "old_lastrevid": 2556379964,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2549827129,
+      "qid": "Q955764"
+    },
+    {
+      "label": "project_985",
+      "new_lastrevid": 2573170330,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2563708155,
+      "old_lastrevid": 2556379964,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2559207921,
+      "qid": "Q955764"
+    },
+    {
+      "label": "project_211",
+      "new_lastrevid": 2573170330,
+      "new_snapshot": "20261207",
+      "new_target_lastrevid": 2560412837,
+      "old_lastrevid": 2556379964,
+      "old_snapshot": "20261026",
+      "old_target_lastrevid": 2560412837,
+      "qid": "Q955764"
+    }
+  ],
+  "text_receipt_counts": {
+    "facts": {
+      "cli_text_checked": 19,
+      "session_export_recovered": 10,
+      "text_event_recorded_export_verified": 2
+    },
+    "tags": {
+      "cli_text_checked": 4,
+      "session_export_recovered": 4,
+      "text_event_recorded_export_verified": 3
+    }
+  },
+  "wikidata_semantic_changes": []
+}
