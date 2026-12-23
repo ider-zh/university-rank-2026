@@ -1,0 +1,13 @@
+[Unit]
+Description=UniRank campus discovery worker (scheduled, campus schema)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/unirank-campus/env
+WorkingDirectory=%h/project/unirank-campus
+ExecStart=%h/.venvs/unirank-campus/bin/python -m backend.campus.worker --scope catalog --limit 31 --trigger timer --max-concurrency 1 --baseline archives/discovery/baseline.json --report archives/discovery/timer.json
+Nice=10
+UMask=0077
+NoNewPrivileges=true

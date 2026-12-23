@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the UniRank campus discovery worker on a schedule
+
+[Timer]
+OnCalendar=*-*-* 04:17:00
+Persistent=true
+AccuracySec=1min
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

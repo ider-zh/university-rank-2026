@@ -1,0 +1,15 @@
+2026-12-21T14:03:38+08:00
+ActiveState=activating
+SubState=start
+DropInPaths=/home/ider/.config/systemd/user/unirank-campus-discovery.service.d/50-offline-cycle.conf
+MainPID=131652
+ExecMainStatus=0
+ActiveState=active
+NextElapseUSecRealtime=Tue 2026-12-22 04:19:35 CST
+round 1 offset 0 schools 1000 first batch 31 run cycle-1-20261221T055752841816Z
+live responses Counter({200: 25, 301: 1})
+pause []
+plans 4 vision 6
+staged verified 6 Counter({'Q598841': 3, 'Q2892284': 3})
+completed schools 3
+## feat/campus-db-workflow-20261219...origin/feat/campus-db-workflow-20261219

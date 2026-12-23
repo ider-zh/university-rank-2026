@@ -79,9 +79,21 @@ function validCredit(credit) {
   );
 }
 
+const EMPTY_REASONS = new Set(['no_candidate', 'all_failed', 'rights_blocked_internal']);
+
 export function validManifest(value, id, release, preview = false) {
   if (value?.schemaVersion !== 1 || value.id !== id || value.release !== release ||
       (!preview && value.preview) || !/^Q[1-9]\d*$/.test(id) || !Array.isArray(value.photos)) return false;
+
+  // Terminal empty state: an explicit finished-run marker with a known reason.
+  // A bare `{photos: []}` without this marker is treated as no gallery.
+  if (value.photos.length === 0) {
+    return value.galleryStatus === 'empty' &&
+      EMPTY_REASONS.has(value.emptyReason) &&
+      typeof value.runId === 'string' && Boolean(value.runId) &&
+      Number.isFinite(Date.parse(value.generatedAt));
+  }
+
   const hashes = new Set();
   for (const p of value.photos) {
     if (typeof p?.hash !== 'string' || !/^[a-f0-9]{64}$/.test(p.hash) || hashes.has(p.hash) ||

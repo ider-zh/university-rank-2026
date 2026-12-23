@@ -23,7 +23,7 @@ type Photo = {
   small: boolean;
   credits: Credit[];
 };
-type Manifest = { preview?: boolean; pendingReview?: boolean; verified?: boolean; schemaVersion: number; release: string; id: string; photos: Photo[] };
+type Manifest = { preview?: boolean; pendingReview?: boolean; verified?: boolean; schemaVersion: number; release: string; id: string; photos: Photo[]; galleryStatus?: 'empty' | 'ready'; emptyReason?: string; runId?: string; generatedAt?: string };
 
 declare const __CAMPUS_QA__: boolean;
 const previewMode = import.meta.env.DEV || typeof __CAMPUS_QA__ !== 'undefined' && __CAMPUS_QA__ && import.meta.env.PUBLIC_CAMPUS_QA === 'loopback' && typeof window !== 'undefined' && window.location.hostname === '127.0.0.1';
@@ -38,17 +38,17 @@ const PART_LIMITS = [35, 30, 20, 15];
 const labels: Record<Locale | 'ja', {
   heading: string; thumbs: string; score: string; credits: string; prev: string; next: string; close: string;
   subject: string; quality: string; composition: string; diversity: string; low: string; countUnit: string;
-  rightsPending: string;
+  rightsPending: string; emptyMessage: string; emptyAttempt: string;
 }> = {
   zh: {
     heading: '校园相册', thumbs: '缩略图', score: '评分', credits: '图片来源与授权', prev: '上一张', next: '下一张', close: '关闭',
     subject: '主题', quality: '技术', composition: '构图', diversity: '多样性', low: '评分偏低', countUnit: '张',
-    rightsPending: '权利待补',
+    rightsPending: '权利待补', emptyMessage: '暂无可用校园图片', emptyAttempt: '最近一次尝试',
   },
   en: {
     heading: 'Campus gallery', thumbs: 'Thumbnails', score: 'Score', credits: 'Image credits and licenses', prev: 'Previous', next: 'Next', close: 'Close',
     subject: 'Subject', quality: 'Quality', composition: 'Composition', diversity: 'Diversity', low: 'Low score', countUnit: 'photos',
-    rightsPending: 'Rights pending',
+    rightsPending: 'Rights pending', emptyMessage: 'No available campus photos', emptyAttempt: 'Last attempt',
   },
   ja: {
     heading: 'キャンパス写真', thumbs: 'サムネイル', score: 'スコア', credits: '画像の出典とライセンス', prev: '前へ', next: '次へ', close: '閉じる',
@@ -71,33 +71,44 @@ export default function SchoolGallery({ id, locale, release }: {
   const captionIndex = locale === 'zh' ? 0 : locale === 'ja' ? 2 : 1;
   const storageKey = `unirank-gallery:index:${id}`;
 
+  const apiBase = import.meta.env.PUBLIC_CAMPUS_API_BASE ?? '';
+
   useEffect(() => {
     setManifest(null);
     setIndex(0);
     if (!/^Q[1-9]\d*$/.test(id)) return;
     const controller = new AbortController();
-    fetch(`/media/${release}/campus/${id}.json`, { signal: controller.signal, credentials: 'omit' })
-      .then(async (response) => {
-        // 404, SPA HTML fallback and malformed bodies all resolve to null:
-        // the gallery simply stays hidden instead of showing a broken image.
-        if (controller.signal.aborted) return null;
-        return readManifest(response, id, release, previewMode);
-      })
-      .then((value) => {
-        if (!value) return;
-        setManifest(value);
+    let cancelled = false;
+    // API first; a 404 / SPA HTML fallback / non-JSON body on either source
+    // resolves to null, and the gallery simply stays hidden (no "no photos"
+    // placeholder for schools that have never been discovered).
+    const sources = apiBase
+      ? [`${apiBase}/api/campus/v1/albums/${id}/manifest`, `/media/${release}/campus/${id}.json`]
+      : [`/media/${release}/campus/${id}.json`];
+    async function load() {
+      for (const url of sources) {
+        if (cancelled) return;
         try {
-          const raw = sessionStorage.getItem(storageKey);
-          const parsed = raw == null ? 0 : Number.parseInt(raw, 10);
-          const len = value.photos.length;
-          setIndex(Number.isFinite(parsed) ? Math.min(Math.max(parsed, 0), len - 1) : 0);
-        } catch {
-          setIndex(0);
-        }
-      })
-      .catch(() => { /* No gallery yet: profile and news stay intact. */ });
-    return () => controller.abort();
-  }, [id, release]);
+          const response = await fetch(url, { signal: controller.signal, credentials: 'omit' });
+          const value = await readManifest(response, id, release, previewMode);
+          if (value) {
+            setManifest(value);
+            try {
+              const raw = sessionStorage.getItem(storageKey);
+              const parsed = raw == null ? 0 : Number.parseInt(raw, 10);
+              const len = value.photos.length;
+              setIndex(Number.isFinite(parsed) ? Math.min(Math.max(parsed, 0), len - 1) : 0);
+            } catch {
+              setIndex(0);
+            }
+            return;
+          }
+        } catch { /* fall through to the next source */ }
+      }
+    }
+    load();
+    return () => { cancelled = true; controller.abort(); };
+  }, [id, release, apiBase, storageKey]);
 
   const photos = manifest?.id === id && manifest.release === release ? manifest.photos : [];
 
@@ -119,7 +130,22 @@ export default function SchoolGallery({ id, locale, release }: {
     strip.scrollBy({ left: offset + (node.offsetWidth - strip.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
   }, [index, photos.length]);
 
-  if (!photos.length) return null;
+  if (manifest == null) return null;
+
+  // Terminal empty state: a finished discovery run that produced no publishable
+  // photo. Rendered as a restrained block; no hero, no placeholder image.
+  if (photos.length === 0) {
+    const attempt = manifest.generatedAt && Number.isFinite(Date.parse(manifest.generatedAt))
+      ? new Date(manifest.generatedAt).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US')
+      : null;
+    return (
+      <section id="gallery" aria-label={t.heading} className="border-t border-line py-9">
+        <h2 className="text-lg font-semibold">{t.heading}</h2>
+        <p className="mt-2 text-sm text-muted">{t.emptyMessage}</p>
+        {attempt && <p className="mt-1 text-xs text-muted">{t.emptyAttempt}：{attempt}</p>}
+      </section>
+    );
+  }
 
   const current = photos[Math.min(index, photos.length - 1)];
   const go = (next: number) => setIndex(() => (next + photos.length) % photos.length);
