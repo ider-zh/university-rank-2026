@@ -33,12 +33,14 @@ def provenance(transcript, prompt, sid, events):
     assistant = json.loads(transcript)["messages"][1]
     info = assistant["info"]
     text = "".join(p["text"] for p in assistant["parts"] if p["type"] == "text")
-    emitted = "".join(e["part"]["text"] for e in events if e["type"] == "text")
-    if emitted and emitted != text:
+    chunks = [e["part"]["text"] for e in events if e["type"] == "text"]
+    emitted = "".join(chunks)
+    if chunks and emitted != text:
         raise AdapterError("CLI / export text mismatch")
     tokens = info.get("tokens") or {}
     times = info.get("time") or {}
     meta = dict(call_id=hashlib.sha256((sid + "/" + info["id"]).encode()).hexdigest(),
+                cli_text_seen=bool(chunks), export_text_verified=True,
                 retrieval="cli_text_checked" if emitted else "session_export_recovered",
                 started_ms=times.get("created"), ended_ms=times.get("completed"),
                 tokens={k: tokens.get(k) for k in ("input", "output", "reasoning", "total")},

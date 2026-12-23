@@ -1,0 +1,4601 @@
+{
+  "tag.Q1061104.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q1061104",
+    "record_id": "tag.Q1061104.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 7,
+        "claims": [],
+        "lastrevid": 2572032302,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1384210005
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q1061104.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q1061104",
+    "record_id": "tag.Q1061104.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 7,
+        "claims": [],
+        "lastrevid": 2572032302,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1384210005
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q1061104.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q1061104",
+    "record_id": "tag.Q1061104.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 7,
+        "claims": [],
+        "lastrevid": 2572032302,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1384210005
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q1074103.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q1074103",
+    "record_id": "tag.Q1074103.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 9,
+        "claims": [],
+        "lastrevid": 2569461242,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390181934,
+          "zh": 95795559
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q1074103.project_211.1995": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q1074103",
+    "record_id": "tag.Q1074103.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 9,
+        "claims": [
+          {
+            "claim_id": "Q1074103$DE79605C-C52E-4406-8AF3-B0C621826AF7",
+            "object": "Q1970502",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2569461242,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390181934,
+          "zh": 95795559
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 2763,
+            "page_id": 919458,
+            "quote": "It is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+            "revision_id": 1390181934,
+            "sha256": "df45cb6ac44d1d60660b608f0d39f0422a829d5550ea947359ab7277e54eb6ae",
+            "status": "ambiguous",
+            "subject": "Q1074103",
+            "title": "University of Science and Technology of China",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1390181934"
+          },
+          {
+            "language": "zh",
+            "offset": 1054,
+            "page_id": 8025,
+            "quote": "中國科學技術大學是[[中华人民共和国]]理工科排名前列的高校之一，現時屬於「[[泰晤士高等教育世界大學排名|泰晤士高等教育世界百強大學]]」、「[[美國新聞與世界報道|美國新聞與世界報道世界百強大學]]」及「[[世界大學學術排名|軟科世界百強大學]]」，是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学，隶属于[[中国科学院]]，是一所由[[中国科学院]]直属管理的全国[[重点大学]]。",
+            "revision_id": 95795559,
+            "sha256": "1ef3c8cdb5bbe940b92825e352b880ea4b6d77cb08a9decfcae86c9bf9f2945b",
+            "status": "positive",
+            "subject": "Q1074103",
+            "title": "中国科学技术大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95795559"
+          },
+          {
+            "language": "zh",
+            "offset": 10659,
+            "page_id": 8025,
+            "quote": "1993年，国家制定了《中国教育改革与发展纲要》，提出要办好100所左右的重点大学，开始实施“[[211工程]]”；随后1998年，[[中华人民共和国教育部|教育部]]决定重点支持部分高校创建世界一流大学和高水平大学，即“[[985工程]]”。",
+            "revision_id": 95795559,
+            "sha256": "1ef3c8cdb5bbe940b92825e352b880ea4b6d77cb08a9decfcae86c9bf9f2945b",
+            "status": "mention",
+            "subject": "Q1074103",
+            "title": "中国科学技术大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95795559"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q1074103.project_985.1998": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q1074103",
+    "record_id": "tag.Q1074103.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 9,
+        "claims": [
+          {
+            "claim_id": "Q1074103$6DDDE02F-058C-4345-B632-25CD6EE410DE",
+            "object": "Q2502602",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2569461242,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390181934,
+          "zh": 95795559
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 2763,
+            "page_id": 919458,
+            "quote": "It is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+            "revision_id": 1390181934,
+            "sha256": "df45cb6ac44d1d60660b608f0d39f0422a829d5550ea947359ab7277e54eb6ae",
+            "status": "ambiguous",
+            "subject": "Q1074103",
+            "title": "University of Science and Technology of China",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1390181934"
+          },
+          {
+            "language": "zh",
+            "offset": 1054,
+            "page_id": 8025,
+            "quote": "中國科學技術大學是[[中华人民共和国]]理工科排名前列的高校之一，現時屬於「[[泰晤士高等教育世界大學排名|泰晤士高等教育世界百強大學]]」、「[[美國新聞與世界報道|美國新聞與世界報道世界百強大學]]」及「[[世界大學學術排名|軟科世界百強大學]]」，是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学，隶属于[[中国科学院]]，是一所由[[中国科学院]]直属管理的全国[[重点大学]]。",
+            "revision_id": 95795559,
+            "sha256": "1ef3c8cdb5bbe940b92825e352b880ea4b6d77cb08a9decfcae86c9bf9f2945b",
+            "status": "positive",
+            "subject": "Q1074103",
+            "title": "中国科学技术大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95795559"
+          },
+          {
+            "language": "zh",
+            "offset": 10659,
+            "page_id": 8025,
+            "quote": "1993年，国家制定了《中国教育改革与发展纲要》，提出要办好100所左右的重点大学，开始实施“[[211工程]]”；随后1998年，[[中华人民共和国教育部|教育部]]决定重点支持部分高校创建世界一流大学和高水平大学，即“[[985工程]]”。",
+            "revision_id": 95795559,
+            "sha256": "1ef3c8cdb5bbe940b92825e352b880ea4b6d77cb08a9decfcae86c9bf9f2945b",
+            "status": "mention",
+            "subject": "Q1074103",
+            "title": "中国科学技术大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95795559"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q13371.ivy_league.1954": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q13371",
+    "record_id": "tag.Q13371.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 21,
+        "claims": [
+          {
+            "claim_id": "Q13371$047fc530-4dbd-d6c7-effe-ce3abaf2b8b8",
+            "object": "Q49113",
+            "property": "P463",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2577903930,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1389574589
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 8295,
+            "page_id": 18426501,
+            "quote": "| sporting_affiliations  = {{hlist|[[NCAA Division I]] [[NCAA Division I Football Championship Subdivision|FCS]]{{snd}}[[Ivy League]]|[[ECAC Hockey]]|[[New England Intercollegiate Sailing Association|NEISA]]|[[Collegiate Water Polo Association|CWPA]]|[[Intercollegiate Rowing Association|IRA]]|[[Eastern Association of Women's Rowing Colleges|EAWRC]]|[[Eastern Association of Rowing Colleges|EARC]]|[[Eastern Intercollegiate Ski Association|EISA]]}}",
+            "revision_id": 1389574589,
+            "sha256": "078f59cee01b792bc16e3193c26972a2600083b2b4f94f3d4731a3cb6fa18c93",
+            "status": "mention",
+            "subject": "Q13371",
+            "title": "Harvard University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1389574589"
+          },
+          {
+            "language": "en",
+            "offset": 9435,
+            "page_id": 18426501,
+            "quote": "'''Harvard University''' is a [[Private university|private]] [[Ivy League]] [[research university]] in [[Cambridge, Massachusetts]], United States.",
+            "revision_id": 1389574589,
+            "sha256": "078f59cee01b792bc16e3193c26972a2600083b2b4f94f3d4731a3cb6fa18c93",
+            "status": "positive",
+            "subject": "Q13371",
+            "title": "Harvard University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1389574589"
+          },
+          {
+            "language": "en",
+            "offset": 120701,
+            "page_id": 18426501,
+            "quote": "Harvard College competes in the [[National Collegiate Athletic Association|NCAA]] [[Division I (NCAA)|Division I]] [[Ivy League]] conference.",
+            "revision_id": 1389574589,
+            "sha256": "078f59cee01b792bc16e3193c26972a2600083b2b4f94f3d4731a3cb6fa18c93",
+            "status": "mention",
+            "subject": "Q13371",
+            "title": "Harvard University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1389574589"
+          },
+          {
+            "language": "en",
+            "offset": 121356,
+            "page_id": 18426501,
+            "quote": "Harvard and the other seven [[Ivy League]] universities are prohibited from offering [[athletic scholarship]]s.",
+            "revision_id": 1389574589,
+            "sha256": "078f59cee01b792bc16e3193c26972a2600083b2b4f94f3d4731a3cb6fa18c93",
+            "status": "mention",
+            "subject": "Q13371",
+            "title": "Harvard University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1389574589"
+          },
+          {
+            "language": "en",
+            "offset": 126589,
+            "page_id": 18426501,
+            "quote": "The team competes in [[ECAC Hockey]] along with five other Ivy League schools and is coached by Harvard alumnus, [[Ice hockey at the 1992 Winter Olympics|Olympian]], and former [[NHL]] forward, [[Ted Donato]].",
+            "revision_id": 1389574589,
+            "sha256": "078f59cee01b792bc16e3193c26972a2600083b2b4f94f3d4731a3cb6fa18c93",
+            "status": "mention",
+            "subject": "Q13371",
+            "title": "Harvard University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1389574589"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q13371.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q13371",
+    "record_id": "tag.Q13371.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 21,
+        "claims": [],
+        "lastrevid": 2577903930,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1389574589
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q13371.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q13371",
+    "record_id": "tag.Q13371.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 21,
+        "claims": [],
+        "lastrevid": 2577903930,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1389574589
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q1432030.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q1432030",
+    "record_id": "tag.Q1432030.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 5,
+        "claims": [],
+        "lastrevid": 2569465481,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391213422,
+          "zh": 94519984
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q1432030.project_211.1995": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q1432030",
+    "record_id": "tag.Q1432030.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 5,
+        "claims": [
+          {
+            "claim_id": "Q1432030$26DA49BA-1AA9-403A-9BC2-1F31AFB5ED84",
+            "object": "Q1970502",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2569465481,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391213422,
+          "zh": 94519984
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 2401,
+            "page_id": 919179,
+            "quote": "| affiliations         = [[BRICS Universities League]]<br/>[[Double First-Class Construction]]<br/>[[Project 985]]<br/>[[Project 211]]",
+            "revision_id": 1391213422,
+            "sha256": "b6f43e7a4c2df9106cf7d4f87bee5a39a5e714846920809352ea918e16ea50d8",
+            "status": "mention",
+            "subject": "Q1432030",
+            "title": "Jilin University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1391213422"
+          },
+          {
+            "language": "en",
+            "offset": 2916,
+            "page_id": 919179,
+            "quote": "It is affiliated with the [[Ministry of Education (China)|Ministry of Education]] and is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+            "revision_id": 1391213422,
+            "sha256": "b6f43e7a4c2df9106cf7d4f87bee5a39a5e714846920809352ea918e16ea50d8",
+            "status": "ambiguous",
+            "subject": "Q1432030",
+            "title": "Jilin University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1391213422"
+          },
+          {
+            "language": "zh",
+            "offset": 1528,
+            "page_id": 35411,
+            "quote": "吉林大学是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学，同时也是国家首批“珠峰计划”、“111计划”、“卓越计划”和“2011计划”重点建设的名牌大学。",
+            "revision_id": 94519984,
+            "sha256": "8c11fbc90b97f0306e600181282bd6cca8e48a5dfe58148f24b50423348e33f0",
+            "status": "positive",
+            "subject": "Q1432030",
+            "title": "吉林大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=94519984"
+          },
+          {
+            "language": "zh",
+            "offset": 7733,
+            "page_id": 35411,
+            "quote": "1995年9月，国家教委和吉林省人民政府共同组织了对吉林大学申请进入“211工程”的部门预审，专家一致建议通过吉林大学“211工程”部门预审",
+            "revision_id": 94519984,
+            "sha256": "8c11fbc90b97f0306e600181282bd6cca8e48a5dfe58148f24b50423348e33f0",
+            "status": "mention",
+            "subject": "Q1432030",
+            "title": "吉林大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=94519984"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q1432030.project_985.1998": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q1432030",
+    "record_id": "tag.Q1432030.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 5,
+        "claims": [
+          {
+            "claim_id": "Q1432030$ABF01AFF-29ED-4FA9-990D-BFA13854E2FA",
+            "object": "Q2502602",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2569465481,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391213422,
+          "zh": 94519984
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 2401,
+            "page_id": 919179,
+            "quote": "| affiliations         = [[BRICS Universities League]]<br/>[[Double First-Class Construction]]<br/>[[Project 985]]<br/>[[Project 211]]",
+            "revision_id": 1391213422,
+            "sha256": "b6f43e7a4c2df9106cf7d4f87bee5a39a5e714846920809352ea918e16ea50d8",
+            "status": "mention",
+            "subject": "Q1432030",
+            "title": "Jilin University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1391213422"
+          },
+          {
+            "language": "en",
+            "offset": 2916,
+            "page_id": 919179,
+            "quote": "It is affiliated with the [[Ministry of Education (China)|Ministry of Education]] and is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+            "revision_id": 1391213422,
+            "sha256": "b6f43e7a4c2df9106cf7d4f87bee5a39a5e714846920809352ea918e16ea50d8",
+            "status": "ambiguous",
+            "subject": "Q1432030",
+            "title": "Jilin University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1391213422"
+          },
+          {
+            "language": "zh",
+            "offset": 1528,
+            "page_id": 35411,
+            "quote": "吉林大学是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学，同时也是国家首批“珠峰计划”、“111计划”、“卓越计划”和“2011计划”重点建设的名牌大学。",
+            "revision_id": 94519984,
+            "sha256": "8c11fbc90b97f0306e600181282bd6cca8e48a5dfe58148f24b50423348e33f0",
+            "status": "positive",
+            "subject": "Q1432030",
+            "title": "吉林大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=94519984"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q15142.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q15142",
+    "record_id": "tag.Q15142.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 13,
+        "claims": [],
+        "lastrevid": 2576634442,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392010094
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q15142.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q15142",
+    "record_id": "tag.Q15142.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 13,
+        "claims": [],
+        "lastrevid": 2576634442,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392010094
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q15142.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q15142",
+    "record_id": "tag.Q15142.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 13,
+        "claims": [],
+        "lastrevid": 2576634442,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392010094
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q160302.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q160302",
+    "record_id": "tag.Q160302.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2577899704,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391619488
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q160302.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q160302",
+    "record_id": "tag.Q160302.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2577899704,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391619488
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q160302.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q160302",
+    "record_id": "tag.Q160302.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2577899704,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391619488
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q161562.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q161562",
+    "record_id": "tag.Q161562.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 12,
+        "claims": [],
+        "lastrevid": 2568350862,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391052214
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q161562.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q161562",
+    "record_id": "tag.Q161562.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 12,
+        "claims": [],
+        "lastrevid": 2568350862,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391052214
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q161562.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q161562",
+    "record_id": "tag.Q161562.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 12,
+        "claims": [],
+        "lastrevid": 2568350862,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391052214
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q168756.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q168756",
+    "record_id": "tag.Q168756.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2578343161,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392158342
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q168756.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q168756",
+    "record_id": "tag.Q168756.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2578343161,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392158342
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q168756.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q168756",
+    "record_id": "tag.Q168756.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2578343161,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392158342
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q16952.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q16952",
+    "record_id": "tag.Q16952.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 12,
+        "claims": [],
+        "lastrevid": 2576607224,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1388081922,
+          "zh": 95732263
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q16952.project_211.1995": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q16952",
+    "record_id": "tag.Q16952.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 12,
+        "claims": [
+          {
+            "claim_id": "Q16952$E47A301E-1496-4E84-A453-11D77F2EC11B",
+            "object": "Q1970502",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2576607224,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1388081922,
+          "zh": 95732263
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 3719,
+            "page_id": 72296,
+            "quote": "The university is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+            "revision_id": 1388081922,
+            "sha256": "c3c4adf194f86d474a9295a9647b9fb0fbfe278db20363fd4a80690f5631ce22",
+            "status": "positive",
+            "subject": "Q16952",
+            "title": "Peking University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1388081922"
+          },
+          {
+            "language": "zh",
+            "offset": 4292,
+            "page_id": 4423,
+            "quote": "與[[清华大学]]並稱為[[中华人民共和国]]最顶尖的兩所高校，現時屬於「[[QS世界大學排名|QS世界百強大學]]」、「[[泰晤士高等教育世界大學排名|泰晤士高等教育世界百強大學]]」、「[[美國新聞與世界報道|美國新聞與世界報道世界百強大學]]」及「[[世界大學學術排名|軟科世界百強大學]]」，是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学。",
+            "revision_id": 95732263,
+            "sha256": "c8c9f810d7f7ca891cde022e37cba7ab8189c4fdcaef1cb7a78351c83b2b8223",
+            "status": "positive",
+            "subject": "Q16952",
+            "title": "北京大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732263"
+          },
+          {
+            "language": "zh",
+            "offset": 38253,
+            "page_id": 4423,
+            "quote": "1996年10月、1998年5月，中国政府先后启动“[[211工程]]”“[[985工程]]”，资助北京大学创建世界一流大学。",
+            "revision_id": 95732263,
+            "sha256": "c8c9f810d7f7ca891cde022e37cba7ab8189c4fdcaef1cb7a78351c83b2b8223",
+            "status": "mention",
+            "subject": "Q16952",
+            "title": "北京大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732263"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q16952.project_985.1998": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q16952",
+    "record_id": "tag.Q16952.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 12,
+        "claims": [
+          {
+            "claim_id": "Q16952$074b3965-40c2-ebb3-6a00-13729549b662",
+            "object": "Q2502602",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2576607224,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1388081922,
+          "zh": 95732263
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 3719,
+            "page_id": 72296,
+            "quote": "The university is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+            "revision_id": 1388081922,
+            "sha256": "c3c4adf194f86d474a9295a9647b9fb0fbfe278db20363fd4a80690f5631ce22",
+            "status": "positive",
+            "subject": "Q16952",
+            "title": "Peking University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1388081922"
+          },
+          {
+            "language": "zh",
+            "offset": 4292,
+            "page_id": 4423,
+            "quote": "與[[清华大学]]並稱為[[中华人民共和国]]最顶尖的兩所高校，現時屬於「[[QS世界大學排名|QS世界百強大學]]」、「[[泰晤士高等教育世界大學排名|泰晤士高等教育世界百強大學]]」、「[[美國新聞與世界報道|美國新聞與世界報道世界百強大學]]」及「[[世界大學學術排名|軟科世界百強大學]]」，是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学。",
+            "revision_id": 95732263,
+            "sha256": "c8c9f810d7f7ca891cde022e37cba7ab8189c4fdcaef1cb7a78351c83b2b8223",
+            "status": "positive",
+            "subject": "Q16952",
+            "title": "北京大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732263"
+          },
+          {
+            "language": "zh",
+            "offset": 38253,
+            "page_id": 4423,
+            "quote": "1996年10月、1998年5月，中国政府先后启动“[[211工程]]”“[[985工程]]”，资助北京大学创建世界一流大学。",
+            "revision_id": 95732263,
+            "sha256": "c8c9f810d7f7ca891cde022e37cba7ab8189c4fdcaef1cb7a78351c83b2b8223",
+            "status": "mention",
+            "subject": "Q16952",
+            "title": "北京大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732263"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q16955.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q16955",
+    "record_id": "tag.Q16955.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 14,
+        "claims": [],
+        "lastrevid": 2577416888,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391918420,
+          "zh": 95732274
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q16955.project_211.1995": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q16955",
+    "record_id": "tag.Q16955.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 14,
+        "claims": [
+          {
+            "claim_id": "Q16955$414A8CE3-6FD8-4361-BAE6-022045F5BA8E",
+            "object": "Q1970502",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2577416888,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391918420,
+          "zh": 95732274
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 5599,
+            "page_id": 72595,
+            "quote": "The university is part of the [[Double First-Class Construction]], and was a part of its predecessor initiatives: [[Project 211]] and [[Project 985]].",
+            "revision_id": 1391918420,
+            "sha256": "28de0e48cf805500293dad518c99db85fcc37c8adcbf85d24b47561f0210f4dc",
+            "status": "positive",
+            "subject": "Q16955",
+            "title": "Tsinghua University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1391918420"
+          },
+          {
+            "language": "zh",
+            "offset": 10733,
+            "page_id": 1311,
+            "quote": "清華大學現屬於「QS世界百強大學」、「泰晤士高等教育世界百強大學」、「美國新聞與世界報道世界百強大學」及「[[世界大學學術排名|軟科世界百強大學]]」，是「雙一流A類」和原「985工程」、原「211工程」重點建設大學",
+            "revision_id": 95732274,
+            "sha256": "20959939a7f1829b3d15a5ba5b4634317acc5d151813bf9e1fb4db2b77f025d1",
+            "status": "positive",
+            "subject": "Q16955",
+            "title": "清华大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732274"
+          },
+          {
+            "language": "zh",
+            "offset": 117370,
+            "page_id": 1311,
+            "quote": "1994年，学校制定《清华大学“[[211工程]]”整体规划》",
+            "revision_id": 95732274,
+            "sha256": "20959939a7f1829b3d15a5ba5b4634317acc5d151813bf9e1fb4db2b77f025d1",
+            "status": "mention",
+            "subject": "Q16955",
+            "title": "清华大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732274"
+          },
+          {
+            "language": "zh",
+            "offset": 140268,
+            "page_id": 1311,
+            "quote": "2016年，985工程、211工程相繼取消",
+            "revision_id": 95732274,
+            "sha256": "20959939a7f1829b3d15a5ba5b4634317acc5d151813bf9e1fb4db2b77f025d1",
+            "status": "mention",
+            "subject": "Q16955",
+            "title": "清华大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732274"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q16955.project_985.1998": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q16955",
+    "record_id": "tag.Q16955.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 14,
+        "claims": [
+          {
+            "claim_id": "Q16955$24163A6E-D5FF-4484-A880-E2D68683F7D9",
+            "object": "Q2502602",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2577416888,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391918420,
+          "zh": 95732274
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 5599,
+            "page_id": 72595,
+            "quote": "The university is part of the [[Double First-Class Construction]], and was a part of its predecessor initiatives: [[Project 211]] and [[Project 985]].",
+            "revision_id": 1391918420,
+            "sha256": "28de0e48cf805500293dad518c99db85fcc37c8adcbf85d24b47561f0210f4dc",
+            "status": "positive",
+            "subject": "Q16955",
+            "title": "Tsinghua University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1391918420"
+          },
+          {
+            "language": "zh",
+            "offset": 10733,
+            "page_id": 1311,
+            "quote": "清華大學現屬於「QS世界百強大學」、「泰晤士高等教育世界百強大學」、「美國新聞與世界報道世界百強大學」及「[[世界大學學術排名|軟科世界百強大學]]」，是「雙一流A類」和原「985工程」、原「211工程」重點建設大學",
+            "revision_id": 95732274,
+            "sha256": "20959939a7f1829b3d15a5ba5b4634317acc5d151813bf9e1fb4db2b77f025d1",
+            "status": "positive",
+            "subject": "Q16955",
+            "title": "清华大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732274"
+          },
+          {
+            "language": "zh",
+            "offset": 120217,
+            "page_id": 1311,
+            "quote": "1998年5月，[[江泽民]]总书记提出建设若干所具有世界先进水平的一流大学目标，国家开始实施“[[985工程]]”。",
+            "revision_id": 95732274,
+            "sha256": "20959939a7f1829b3d15a5ba5b4634317acc5d151813bf9e1fb4db2b77f025d1",
+            "status": "mention",
+            "subject": "Q16955",
+            "title": "清华大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732274"
+          },
+          {
+            "language": "zh",
+            "offset": 140268,
+            "page_id": 1311,
+            "quote": "2016年，985工程、211工程相繼取消",
+            "revision_id": 95732274,
+            "sha256": "20959939a7f1829b3d15a5ba5b4634317acc5d151813bf9e1fb4db2b77f025d1",
+            "status": "mention",
+            "subject": "Q16955",
+            "title": "清华大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95732274"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q170027.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q170027",
+    "record_id": "tag.Q170027.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 7,
+        "claims": [],
+        "lastrevid": 2577906208,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1387171694
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q170027.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q170027",
+    "record_id": "tag.Q170027.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 7,
+        "claims": [],
+        "lastrevid": 2577906208,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1387171694
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q170027.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q170027",
+    "record_id": "tag.Q170027.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 7,
+        "claims": [],
+        "lastrevid": 2577906208,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1387171694
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q174570.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q174570",
+    "record_id": "tag.Q174570.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 8,
+        "claims": [],
+        "lastrevid": 2577904696,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391310618
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q174570.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q174570",
+    "record_id": "tag.Q174570.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 8,
+        "claims": [],
+        "lastrevid": 2577904696,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391310618
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q174570.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q174570",
+    "record_id": "tag.Q174570.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 8,
+        "claims": [],
+        "lastrevid": 2577904696,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391310618
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q174710.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q174710",
+    "record_id": "tag.Q174710.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 22,
+        "claims": [],
+        "lastrevid": 2563129474,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391698858
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q174710.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q174710",
+    "record_id": "tag.Q174710.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 22,
+        "claims": [],
+        "lastrevid": 2563129474,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391698858
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q174710.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q174710",
+    "record_id": "tag.Q174710.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 22,
+        "claims": [],
+        "lastrevid": 2563129474,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391698858
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q178972.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q178972",
+    "record_id": "tag.Q178972.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 6,
+        "claims": [],
+        "lastrevid": 2574609055,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390941595,
+          "zh": 95989777
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q178972.project_211.1995": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q178972",
+    "record_id": "tag.Q178972.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 6,
+        "claims": [
+          {
+            "claim_id": "Q178972$931B5759-1659-44B6-BA03-1A674637969F",
+            "object": "Q1970502",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2574609055,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390941595,
+          "zh": 95989777
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 2657,
+            "page_id": 545871,
+            "quote": "It is directly administered by the [[Ministry of Education (China)|Ministry of Education]] and is part of the [[Double First-Class Construction]], having previously been included in [[Project 211]] and [[Project 985]].",
+            "revision_id": 1390941595,
+            "sha256": "3bfd4762ed8315c08036280976626328ba9d6ef9bee587063fed42763b9f72ed",
+            "status": "ambiguous",
+            "subject": "Q178972",
+            "title": "Sun Yat-sen University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1390941595"
+          },
+          {
+            "language": "zh",
+            "offset": 3982,
+            "page_id": 17466,
+            "quote": "中山大学是[[中华人民共和国]]顶尖高校之一，現時屬於「[[美國新聞與世界報道|美國新聞與世界報道世界百強大學]]」及「[[世界大學學術排名|軟科世界百強大學]]」，是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学，是現時13所[[廣東省高水平大學]]之一，在[[人文学科|人文]][[社会科学]]、[[医学|医科]]和[[理科]]等学科门类实力雄厚，被誉为“[[华南地区|华南]]第一学府”",
+            "revision_id": 95989777,
+            "sha256": "e415d0b37c55458fd6b99a83397d985f083b5ff7e2d9fea51b816be361e467a2",
+            "status": "positive",
+            "subject": "Q178972",
+            "title": "中山大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95989777"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q178972.project_985.1998": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q178972",
+    "record_id": "tag.Q178972.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 6,
+        "claims": [
+          {
+            "claim_id": "Q178972$8D6BA646-E762-4E19-9D00-C307FFDEC591",
+            "object": "Q2502602",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2574609055,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390941595,
+          "zh": 95989777
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 2657,
+            "page_id": 545871,
+            "quote": "It is directly administered by the [[Ministry of Education (China)|Ministry of Education]] and is part of the [[Double First-Class Construction]], having previously been included in [[Project 211]] and [[Project 985]].",
+            "revision_id": 1390941595,
+            "sha256": "3bfd4762ed8315c08036280976626328ba9d6ef9bee587063fed42763b9f72ed",
+            "status": "ambiguous",
+            "subject": "Q178972",
+            "title": "Sun Yat-sen University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1390941595"
+          },
+          {
+            "language": "zh",
+            "offset": 3982,
+            "page_id": 17466,
+            "quote": "中山大学是[[中华人民共和国]]顶尖高校之一，現時屬於「[[美國新聞與世界報道|美國新聞與世界報道世界百強大學]]」及「[[世界大學學術排名|軟科世界百強大學]]」，是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学，是現時13所[[廣東省高水平大學]]之一，在[[人文学科|人文]][[社会科学]]、[[医学|医科]]和[[理科]]等学科门类实力雄厚，被誉为“[[华南地区|华南]]第一学府”",
+            "revision_id": 95989777,
+            "sha256": "e415d0b37c55458fd6b99a83397d985f083b5ff7e2d9fea51b816be361e467a2",
+            "status": "positive",
+            "subject": "Q178972",
+            "title": "中山大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=95989777"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q189022.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q189022",
+    "record_id": "tag.Q189022.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 10,
+        "claims": [],
+        "lastrevid": 2556996360,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390445782
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q189022.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q189022",
+    "record_id": "tag.Q189022.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 10,
+        "claims": [],
+        "lastrevid": 2556996360,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390445782
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q189022.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q189022",
+    "record_id": "tag.Q189022.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 10,
+        "claims": [],
+        "lastrevid": 2556996360,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390445782
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q190080.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q190080",
+    "record_id": "tag.Q190080.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 17,
+        "claims": [],
+        "lastrevid": 2570758656,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1388911162
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q190080.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q190080",
+    "record_id": "tag.Q190080.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 17,
+        "claims": [],
+        "lastrevid": 2570758656,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1388911162
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q190080.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q190080",
+    "record_id": "tag.Q190080.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 17,
+        "claims": [],
+        "lastrevid": 2570758656,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1388911162
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q193196.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q193196",
+    "record_id": "tag.Q193196.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 12,
+        "claims": [],
+        "lastrevid": 2577899656,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391942188
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q193196.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q193196",
+    "record_id": "tag.Q193196.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 12,
+        "claims": [],
+        "lastrevid": 2577899656,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391942188
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q193196.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q193196",
+    "record_id": "tag.Q193196.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 12,
+        "claims": [],
+        "lastrevid": 2577899656,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391942188
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q193727.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q193727",
+    "record_id": "tag.Q193727.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 18,
+        "claims": [],
+        "lastrevid": 2577904557,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390199772
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q193727.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q193727",
+    "record_id": "tag.Q193727.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 18,
+        "claims": [],
+        "lastrevid": 2577904557,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390199772
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q193727.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q193727",
+    "record_id": "tag.Q193727.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 18,
+        "claims": [],
+        "lastrevid": 2577904557,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390199772
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q34433.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q34433",
+    "record_id": "tag.Q34433.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 14,
+        "claims": [],
+        "lastrevid": 2577906261,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1389898892
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q34433.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q34433",
+    "record_id": "tag.Q34433.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 14,
+        "claims": [],
+        "lastrevid": 2577906261,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1389898892
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q34433.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q34433",
+    "record_id": "tag.Q34433.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 14,
+        "claims": [],
+        "lastrevid": 2577906261,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1389898892
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q35794.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q35794",
+    "record_id": "tag.Q35794.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 11,
+        "claims": [],
+        "lastrevid": 2577906175,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390665054
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q35794.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q35794",
+    "record_id": "tag.Q35794.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 11,
+        "claims": [],
+        "lastrevid": 2577906175,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390665054
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q35794.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q35794",
+    "record_id": "tag.Q35794.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 11,
+        "claims": [],
+        "lastrevid": 2577906175,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390665054
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q41506.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q41506",
+    "record_id": "tag.Q41506.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 17,
+        "claims": [],
+        "lastrevid": 2578194903,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392142051
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q41506.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q41506",
+    "record_id": "tag.Q41506.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 17,
+        "claims": [],
+        "lastrevid": 2578194903,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392142051
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q41506.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q41506",
+    "record_id": "tag.Q41506.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 17,
+        "claims": [],
+        "lastrevid": 2578194903,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392142051
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q457281.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q457281",
+    "record_id": "tag.Q457281.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 19,
+        "claims": [],
+        "lastrevid": 2573171267,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391838478
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q457281.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q457281",
+    "record_id": "tag.Q457281.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 19,
+        "claims": [],
+        "lastrevid": 2573171267,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391838478
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q457281.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q457281",
+    "record_id": "tag.Q457281.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 19,
+        "claims": [],
+        "lastrevid": 2573171267,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391838478
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q4881210.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q4881210",
+    "record_id": "tag.Q4881210.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 4,
+        "claims": [],
+        "lastrevid": 2576985246,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391061522,
+          "zh": 94519939
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q4881210.project_211.1995": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "single_source",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q4881210",
+    "record_id": "tag.Q4881210.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 4,
+        "claims": [
+          {
+            "claim_id": "Q4881210$FB70BBE5-3956-409D-AF6C-BA9897BC0ED5",
+            "object": "Q1970502",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2576985246,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391061522,
+          "zh": 94519939
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 6146,
+            "page_id": 574730,
+            "quote": "The institute was renamed Beijing University of Posts and Telecommunications in 1993, and in 1998 it was included in the first group of Project 211 universities.",
+            "revision_id": 1391061522,
+            "sha256": "fab25aaa0f0d61a29fd007fb09a577262ee4433c2d646ed5c381e86e85473d44",
+            "status": "mention",
+            "subject": "Q4881210",
+            "title": "Beijing University of Posts and Telecommunications",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1391061522"
+          },
+          {
+            "language": "zh",
+            "offset": 2619,
+            "page_id": 67514,
+            "quote": "'''北京邮电大学'''，简称'''北邮'''，是[[中华人民共和国]]的第一所邮电高等学府，是[[中华人民共和国教育部|教育部]]直属、[[中华人民共和国工业和信息化部|工业和信息化部]]共建的[[全国重点大学]]，是一所以[[信息科技]]为特色、[[工学]]门类为主体、工管文理交叉融合的[[研究型大学]]，是[[中华人民共和国|中国]]信息科技人才的重要培养基地，是“[[世界一流大学和一流学科建设|双一流计划]]”、原“[[211工程]]”和原“[[985工程]][[优势学科创新平台]]”高校。",
+            "revision_id": 94519939,
+            "sha256": "71f79e84ac7186fb8eba11c2f8163b09afb6681ee7fdc31399a5f34acfa824e5",
+            "status": "mention",
+            "subject": "Q4881210",
+            "title": "北京邮电大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=94519939"
+          }
+        ],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q4881210.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q4881210",
+    "record_id": "tag.Q4881210.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 4,
+        "claims": [],
+        "lastrevid": 2576985246,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391061522,
+          "zh": 94519939
+        },
+        "evidence": [
+          {
+            "language": "zh",
+            "offset": 2619,
+            "page_id": 67514,
+            "quote": "'''北京邮电大学'''，简称'''北邮'''，是[[中华人民共和国]]的第一所邮电高等学府，是[[中华人民共和国教育部|教育部]]直属、[[中华人民共和国工业和信息化部|工业和信息化部]]共建的[[全国重点大学]]，是一所以[[信息科技]]为特色、[[工学]]门类为主体、工管文理交叉融合的[[研究型大学]]，是[[中华人民共和国|中国]]信息科技人才的重要培养基地，是“[[世界一流大学和一流学科建设|双一流计划]]”、原“[[211工程]]”和原“[[985工程]][[优势学科创新平台]]”高校。",
+            "revision_id": 94519939,
+            "sha256": "71f79e84ac7186fb8eba11c2f8163b09afb6681ee7fdc31399a5f34acfa824e5",
+            "status": "mention",
+            "subject": "Q4881210",
+            "title": "北京邮电大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=94519939"
+          }
+        ],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q49108.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q49108",
+    "record_id": "tag.Q49108.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 18,
+        "claims": [],
+        "lastrevid": 2575874247,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391714896
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 21918,
+            "page_id": 18879,
+            "quote": "Unlike the [[Ivy League]] universities, MIT drew an unusually large share of its students from families of moderate means and depended heavily on [[Tuition payments|tuition]] rather than [[Financial endowment|endowment]] income for its operating budget.{{Sfn|Geiger|1993|pp=13–14}} The \"Technology Plan,\" launched by President [[Richard C.",
+            "revision_id": 1391714896,
+            "sha256": "8544101b1b118182501fe8422d3a8f3e6d476779fe17b21fd5fee4e969673aa9",
+            "status": "mention",
+            "subject": "Q49108",
+            "title": "Massachusetts Institute of Technology",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1391714896"
+          },
+          {
+            "language": "en",
+            "offset": 44970,
+            "page_id": 18879,
+            "quote": "In 1991, the [[United States Department of Justice|Department of Justice]] sued MIT and the eight [[Ivy League]] universities, alleging that their practice of coordinating need-based financial aid offers violated [[Sherman Antitrust Act|antitrust law]].",
+            "revision_id": 1391714896,
+            "sha256": "8544101b1b118182501fe8422d3a8f3e6d476779fe17b21fd5fee4e969673aa9",
+            "status": "mention",
+            "subject": "Q49108",
+            "title": "Massachusetts Institute of Technology",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1391714896"
+          }
+        ],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q49108.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q49108",
+    "record_id": "tag.Q49108.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 18,
+        "claims": [],
+        "lastrevid": 2575874247,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391714896
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q49108.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q49108",
+    "record_id": "tag.Q49108.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 18,
+        "claims": [],
+        "lastrevid": 2575874247,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391714896
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q49213.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q49213",
+    "record_id": "tag.Q49213.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2577906268,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1389230622
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 75205,
+            "page_id": 32031,
+            "quote": "The university is considered to be a \"[[Public Ivy]]\"—a public university that provides an [[Ivy League]] collegiate experience at a public school price, having been ranked in virtually every list of \"Public Ivies\" since Richard Moll coined the term in his 1985 book ''Public Ivies: A Guide to America's best public undergraduate colleges and universities''.",
+            "revision_id": 1389230622,
+            "sha256": "6395609b8e07462302e517c255d557a6bc7bf19f9d15f0658cc48f1801886f99",
+            "status": "mention",
+            "subject": "Q49213",
+            "title": "University of Texas at Austin",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1389230622"
+          }
+        ],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q49213.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q49213",
+    "record_id": "tag.Q49213.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2577906268,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1389230622
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q49213.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q49213",
+    "record_id": "tag.Q49213.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2577906268,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1389230622
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q495015.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q495015",
+    "record_id": "tag.Q495015.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 12,
+        "claims": [],
+        "lastrevid": 2575897255,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392121403,
+          "zh": 96071475
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q495015.project_211.1995": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q495015",
+    "record_id": "tag.Q495015.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 12,
+        "claims": [
+          {
+            "claim_id": "Q495015$F867E11E-6BD0-46FC-99CE-C39D36CEAC86",
+            "object": "Q1970502",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2575897255,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392121403,
+          "zh": 96071475
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 3644,
+            "page_id": 72599,
+            "quote": "The university is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+            "revision_id": 1392121403,
+            "sha256": "334dd38f00c93b8c982dc8fa4142d8ddbafd4991c3d0dd2ce86b5f9056839868",
+            "status": "positive",
+            "subject": "Q495015",
+            "title": "Fudan University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1392121403"
+          },
+          {
+            "language": "zh",
+            "offset": 3032,
+            "page_id": 1259702,
+            "quote": "复旦大学是[[中华人民共和国]]文理综合排名拔尖的高校之一，現時屬於「[[QS世界大學排名|QS世界百強大學]]」、「[[泰晤士高等教育世界大學排名|泰晤士高等教育世界百強大學]]」、「[[美國新聞與世界報道|美國新聞與世界報道世界百強大學]]」及「[[世界大學學術排名|軟科世界百強大學]]」，是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学，拥有[[复旦大学邯郸校区|邯郸]]、[[复旦大学枫林校区|枫林]]、[[复旦大学张江校区|张江]]、[[复旦大学江湾校区|江湾]]校区，[[复旦大学附属中山医院|中山]]、[[复旦大学附属华山医院|华山]]等18家[[:分类:复旦大学附属医院|附属医院]]（含筹）以及[[复旦附中]]等若干所附属学校和基礎教育集團。",
+            "revision_id": 96071475,
+            "sha256": "19c3f15e1cf9e2a14b67fb4acd60ed6dba02495e3d6232215e501ec737b5e732",
+            "status": "mention",
+            "subject": "Q495015",
+            "title": "复旦大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=96071475"
+          },
+          {
+            "language": "zh",
+            "offset": 3780,
+            "page_id": 1259702,
+            "quote": "复旦大学目前学校直属[[中华人民共和国教育部]]，是教育部与[[上海市]]共建的全国重点大学，[[中国大陆|中国]]首批7所“[[211工程]]”、首批9所“[[985工程]]”重点高校之一，也是首批“[[珠峰计划]]”、“[[111计划]]”重点建设的[[研究型大學]]，同时亦是[[长三角高校合作联盟]]、[[金砖国家大学联盟]]和中国[[C9联盟]]成员。",
+            "revision_id": 96071475,
+            "sha256": "19c3f15e1cf9e2a14b67fb4acd60ed6dba02495e3d6232215e501ec737b5e732",
+            "status": "mention",
+            "subject": "Q495015",
+            "title": "复旦大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=96071475"
+          },
+          {
+            "language": "zh",
+            "offset": 24941,
+            "page_id": 1259702,
+            "quote": "复旦大学是中国最著名的[[大学]]之一，名列首批[[211工程]]、首批[[985工程]]名单，是[[九校联盟]]和[[华东五校]]之一。",
+            "revision_id": 96071475,
+            "sha256": "19c3f15e1cf9e2a14b67fb4acd60ed6dba02495e3d6232215e501ec737b5e732",
+            "status": "mention",
+            "subject": "Q495015",
+            "title": "复旦大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=96071475"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q495015.project_985.1998": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q495015",
+    "record_id": "tag.Q495015.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 12,
+        "claims": [
+          {
+            "claim_id": "Q495015$583FC464-9A3A-4A0D-BA6F-F1A3E7E03B49",
+            "object": "Q2502602",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2575897255,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1392121403,
+          "zh": 96071475
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 3644,
+            "page_id": 72599,
+            "quote": "The university is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+            "revision_id": 1392121403,
+            "sha256": "334dd38f00c93b8c982dc8fa4142d8ddbafd4991c3d0dd2ce86b5f9056839868",
+            "status": "positive",
+            "subject": "Q495015",
+            "title": "Fudan University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1392121403"
+          },
+          {
+            "language": "zh",
+            "offset": 3032,
+            "page_id": 1259702,
+            "quote": "复旦大学是[[中华人民共和国]]文理综合排名拔尖的高校之一，現時屬於「[[QS世界大學排名|QS世界百強大學]]」、「[[泰晤士高等教育世界大學排名|泰晤士高等教育世界百強大學]]」、「[[美國新聞與世界報道|美國新聞與世界報道世界百強大學]]」及「[[世界大學學術排名|軟科世界百強大學]]」，是“[[世界一流大学和一流学科建设|双一流A类]]”和原“[[985工程]]”、原“[[211工程]]”重点建设大学，拥有[[复旦大学邯郸校区|邯郸]]、[[复旦大学枫林校区|枫林]]、[[复旦大学张江校区|张江]]、[[复旦大学江湾校区|江湾]]校区，[[复旦大学附属中山医院|中山]]、[[复旦大学附属华山医院|华山]]等18家[[:分类:复旦大学附属医院|附属医院]]（含筹）以及[[复旦附中]]等若干所附属学校和基礎教育集團。",
+            "revision_id": 96071475,
+            "sha256": "19c3f15e1cf9e2a14b67fb4acd60ed6dba02495e3d6232215e501ec737b5e732",
+            "status": "mention",
+            "subject": "Q495015",
+            "title": "复旦大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=96071475"
+          },
+          {
+            "language": "zh",
+            "offset": 3780,
+            "page_id": 1259702,
+            "quote": "复旦大学目前学校直属[[中华人民共和国教育部]]，是教育部与[[上海市]]共建的全国重点大学，[[中国大陆|中国]]首批7所“[[211工程]]”、首批9所“[[985工程]]”重点高校之一，也是首批“[[珠峰计划]]”、“[[111计划]]”重点建设的[[研究型大學]]，同时亦是[[长三角高校合作联盟]]、[[金砖国家大学联盟]]和中国[[C9联盟]]成员。",
+            "revision_id": 96071475,
+            "sha256": "19c3f15e1cf9e2a14b67fb4acd60ed6dba02495e3d6232215e501ec737b5e732",
+            "status": "mention",
+            "subject": "Q495015",
+            "title": "复旦大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=96071475"
+          },
+          {
+            "language": "zh",
+            "offset": 24941,
+            "page_id": 1259702,
+            "quote": "复旦大学是中国最著名的[[大学]]之一，名列首批[[211工程]]、首批[[985工程]]名单，是[[九校联盟]]和[[华东五校]]之一。",
+            "revision_id": 96071475,
+            "sha256": "19c3f15e1cf9e2a14b67fb4acd60ed6dba02495e3d6232215e501ec737b5e732",
+            "status": "mention",
+            "subject": "Q495015",
+            "title": "复旦大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=96071475"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q604470.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q604470",
+    "record_id": "tag.Q604470.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 6,
+        "claims": [],
+        "lastrevid": 2569235113,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390578577,
+          "zh": 96071515
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q604470.project_211.1995": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q604470",
+    "record_id": "tag.Q604470.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 6,
+        "claims": [
+          {
+            "claim_id": "Q604470$95B8BF1D-EE5C-44F4-9F2D-26F19FE64AAD",
+            "object": "Q1970502",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2569235113,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390578577,
+          "zh": 96071515
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 3785,
+            "page_id": 395980,
+            "quote": "The university is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+            "revision_id": 1390578577,
+            "sha256": "07eb5176a225a6389b5e2174b580c82012323d86e1feccf24aa88f3d12889e38",
+            "status": "positive",
+            "subject": "Q604470",
+            "title": "Shandong University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1390578577"
+          },
+          {
+            "language": "en",
+            "offset": 5780,
+            "page_id": 395980,
+            "quote": "It is classified as a [[British undergraduate degree classification|Double First Class University]] and was formerly part of both the [[Project 985]] and [[Project 211]] national key initiatives.",
+            "revision_id": 1390578577,
+            "sha256": "07eb5176a225a6389b5e2174b580c82012323d86e1feccf24aa88f3d12889e38",
+            "status": "mention",
+            "subject": "Q604470",
+            "title": "Shandong University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1390578577"
+          },
+          {
+            "language": "zh",
+            "offset": 2743,
+            "page_id": 1254971,
+            "quote": "山东大学是[[中华人民共和国]]排名前列的高校之一，是[[世界一流大学和一流学科建设|双一流A类]]和原[[985工程]]、原[[211工程]]国家重点建设大学。",
+            "revision_id": 96071515,
+            "sha256": "c3703b7854c849cb593b82c10861d0862cedb86bb84d307b3a00129c07d8719f",
+            "status": "positive",
+            "subject": "Q604470",
+            "title": "山东大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=96071515"
+          },
+          {
+            "language": "zh",
+            "offset": 28843,
+            "page_id": 1254971,
+            "quote": "山东大学在1997年进入国家“[[211工程]]”建设序列。",
+            "revision_id": 96071515,
+            "sha256": "c3703b7854c849cb593b82c10861d0862cedb86bb84d307b3a00129c07d8719f",
+            "status": "mention",
+            "subject": "Q604470",
+            "title": "山东大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=96071515"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q604470.project_985.1998": {
+    "decision": "supported",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "dual_source",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q604470",
+    "record_id": "tag.Q604470.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "checked_statements": 6,
+        "claims": [
+          {
+            "claim_id": "Q604470$6A054F7F-7780-406A-80E5-B048FEC3F728",
+            "object": "Q2502602",
+            "property": "P1416",
+            "qualifiers": {},
+            "rank": "normal"
+          }
+        ],
+        "lastrevid": 2569235113,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1390578577,
+          "zh": 96071515
+        },
+        "evidence": [
+          {
+            "language": "en",
+            "offset": 3785,
+            "page_id": 395980,
+            "quote": "The university is part of [[Project 211]], [[Project 985]], and the [[Double First-Class Construction]].",
+            "revision_id": 1390578577,
+            "sha256": "07eb5176a225a6389b5e2174b580c82012323d86e1feccf24aa88f3d12889e38",
+            "status": "positive",
+            "subject": "Q604470",
+            "title": "Shandong University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1390578577"
+          },
+          {
+            "language": "en",
+            "offset": 5780,
+            "page_id": 395980,
+            "quote": "It is classified as a [[British undergraduate degree classification|Double First Class University]] and was formerly part of both the [[Project 985]] and [[Project 211]] national key initiatives.",
+            "revision_id": 1390578577,
+            "sha256": "07eb5176a225a6389b5e2174b580c82012323d86e1feccf24aa88f3d12889e38",
+            "status": "mention",
+            "subject": "Q604470",
+            "title": "Shandong University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1390578577"
+          },
+          {
+            "language": "en",
+            "offset": 50682,
+            "page_id": 395980,
+            "quote": "Shandong University was one of the [[Project 985]] universities in China to appear in the world's top 500 universities in the first global university ranking in 2003, according to the ''[[Academic Ranking of World Universities]].''",
+            "revision_id": 1390578577,
+            "sha256": "07eb5176a225a6389b5e2174b580c82012323d86e1feccf24aa88f3d12889e38",
+            "status": "mention",
+            "subject": "Q604470",
+            "title": "Shandong University",
+            "uri": "https://en.wikipedia.org/w/index.php?oldid=1390578577"
+          },
+          {
+            "language": "zh",
+            "offset": 2743,
+            "page_id": 1254971,
+            "quote": "山东大学是[[中华人民共和国]]排名前列的高校之一，是[[世界一流大学和一流学科建设|双一流A类]]和原[[985工程]]、原[[211工程]]国家重点建设大学。",
+            "revision_id": 96071515,
+            "sha256": "c3703b7854c849cb593b82c10861d0862cedb86bb84d307b3a00129c07d8719f",
+            "status": "positive",
+            "subject": "Q604470",
+            "title": "山东大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=96071515"
+          },
+          {
+            "language": "zh",
+            "offset": 28873,
+            "page_id": 1254971,
+            "quote": "2001年，被确定为国家“[[985工程]]”重点建设的高水平研究型大学。",
+            "revision_id": 96071515,
+            "sha256": "c3703b7854c849cb593b82c10861d0862cedb86bb84d307b3a00129c07d8719f",
+            "status": "mention",
+            "subject": "Q604470",
+            "title": "山东大学",
+            "uri": "https://zh.wikipedia.org/w/index.php?oldid=96071515"
+          }
+        ],
+        "status": "positive"
+      }
+    ]
+  },
+  "tag.Q622664.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q622664",
+    "record_id": "tag.Q622664.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 17,
+        "claims": [],
+        "lastrevid": 2571893323,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1387107689
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q622664.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q622664",
+    "record_id": "tag.Q622664.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 17,
+        "claims": [],
+        "lastrevid": 2571893323,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1387107689
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q622664.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q622664",
+    "record_id": "tag.Q622664.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 17,
+        "claims": [],
+        "lastrevid": 2571893323,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1387107689
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q739627.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q739627",
+    "record_id": "tag.Q739627.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2573913219,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391419809
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q739627.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q739627",
+    "record_id": "tag.Q739627.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2573913219,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391419809
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q739627.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q739627",
+    "record_id": "tag.Q739627.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2573913219,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391419809
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q864855.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q864855",
+    "record_id": "tag.Q864855.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2573913283,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391268117
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q864855.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q864855",
+    "record_id": "tag.Q864855.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2573913283,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391268117
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q864855.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q864855",
+    "record_id": "tag.Q864855.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 16,
+        "claims": [],
+        "lastrevid": 2573913283,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391268117
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q955764.ivy_league.1954": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "ivy_league",
+    "period": {
+      "end": null,
+      "start": "1954",
+      "verified": false
+    },
+    "qid": "Q955764",
+    "record_id": "tag.Q955764.ivy_league.1954",
+    "relation_type": "league_membership",
+    "stable_id": "label:ivy_league:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 10,
+        "claims": [],
+        "lastrevid": 2573170330,
+        "object": "Q49113",
+        "property": "P463",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2549827129
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391404184
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q955764.project_211.1995": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_211",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q955764",
+    "record_id": "tag.Q955764.project_211.1995",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_211:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 10,
+        "claims": [],
+        "lastrevid": 2573170330,
+        "object": "Q1970502",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2560412837
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391404184
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  },
+  "tag.Q955764.project_985.1998": {
+    "decision": "unknown",
+    "evidence_origins": [
+      "snapshot_and_wikipedia_run"
+    ],
+    "evidence_state": "unknown",
+    "fixture": false,
+    "label": "project_985",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q955764",
+    "record_id": "tag.Q955764.project_985.1998",
+    "relation_type": "historical_program_selection",
+    "stable_id": "label:project_985:v1",
+    "wikidata_evidence": [
+      {
+        "asserted": false,
+        "checked_statements": 10,
+        "claims": [],
+        "lastrevid": 2573170330,
+        "object": "Q2502602",
+        "property": "P1416",
+        "snapshot_verified": true,
+        "snapshot_version": "20261207",
+        "target_lastrevid": 2563708155
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "checked_revisions": {
+          "en": 1391404184
+        },
+        "evidence": [],
+        "status": "unknown"
+      }
+    ]
+  }
+}

@@ -1,0 +1,602 @@
+{
+  "audit_sha256": "dcae8e0a4288b3eb36cf2b8fcdc0d548e28fef8044ebf71e5c8f4bdb94622747",
+  "entities": {
+    "Q1061104": {
+      "checked_statements": 7,
+      "claims": [],
+      "entity_sha256": "540bc7df2cddbcb62d8d91bb8e8f240a8f0ed6232b1b5b703fcb0b7e66d6df8d",
+      "lastrevid": 2572032302,
+      "part": 1733,
+      "sitelinks": {
+        "enwiki": "University of California, San Francisco",
+        "jawiki": "\u30ab\u30ea\u30d5\u30a9\u30eb\u30cb\u30a2\u5927\u5b66\u30b5\u30f3\u30d5\u30e9\u30f3\u30b7\u30b9\u30b3\u6821",
+        "zhwiki": "\u52a0\u5dde\u5927\u5b66\u65e7\u91d1\u5c71\u5206\u6821"
+      }
+    },
+    "Q1074103": {
+      "checked_statements": 9,
+      "claims": [
+        {
+          "claim_id": "Q1074103$6DDDE02F-058C-4345-B632-25CD6EE410DE",
+          "object": "Q2502602",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        },
+        {
+          "claim_id": "Q1074103$DE79605C-C52E-4406-8AF3-B0C621826AF7",
+          "object": "Q1970502",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "7551db0866f6f9a1535a4ff871c8581db8db0447a50ee1575f0d271fa8a3ff6c",
+      "lastrevid": 2569461242,
+      "part": 439,
+      "references": {
+        "Q1074103$6DDDE02F-058C-4345-B632-25CD6EE410DE": [],
+        "Q1074103$DE79605C-C52E-4406-8AF3-B0C621826AF7": []
+      },
+      "sitelinks": {
+        "enwiki": "University of Science and Technology of China",
+        "jawiki": "\u4e2d\u56fd\u79d1\u5b66\u6280\u8853\u5927\u5b66",
+        "zhwiki": "\u4e2d\u56fd\u79d1\u5b66\u6280\u672f\u5927\u5b66"
+      }
+    },
+    "Q13371": {
+      "checked_statements": 21,
+      "claims": [
+        {
+          "claim_id": "Q13371$047fc530-4dbd-d6c7-effe-ce3abaf2b8b8",
+          "object": "Q49113",
+          "property": "P463",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "5a64fac6732f15dd0eb2e6a37251f42e68a15bc1810055dad00301b2979f9fe0",
+      "lastrevid": 2577903930,
+      "part": 1726,
+      "references": {
+        "Q13371$047fc530-4dbd-d6c7-effe-ce3abaf2b8b8": []
+      },
+      "sitelinks": {
+        "enwiki": "Harvard University",
+        "jawiki": "\u30cf\u30fc\u30d0\u30fc\u30c9\u5927\u5b66",
+        "zhwiki": "\u54c8\u4f5b\u5927\u5b66"
+      }
+    },
+    "Q1432030": {
+      "checked_statements": 5,
+      "claims": [
+        {
+          "claim_id": "Q1432030$26DA49BA-1AA9-403A-9BC2-1F31AFB5ED84",
+          "object": "Q1970502",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        },
+        {
+          "claim_id": "Q1432030$ABF01AFF-29ED-4FA9-990D-BFA13854E2FA",
+          "object": "Q2502602",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "a6e0d455d512c568646b85d67593619aabb93ea7befad628032a012ed6569fd0",
+      "lastrevid": 2569465481,
+      "part": 3030,
+      "references": {
+        "Q1432030$26DA49BA-1AA9-403A-9BC2-1F31AFB5ED84": [],
+        "Q1432030$ABF01AFF-29ED-4FA9-990D-BFA13854E2FA": []
+      },
+      "sitelinks": {
+        "enwiki": "Jilin University",
+        "jawiki": "\u5409\u6797\u5927\u5b66",
+        "zhwiki": "\u5409\u6797\u5927\u5b66"
+      }
+    },
+    "Q15142": {
+      "checked_statements": 13,
+      "claims": [],
+      "entity_sha256": "35b6601d332713ddae5b7cabeed5251081759a22bd11bd8cbb8902144400dc5c",
+      "lastrevid": 2576634442,
+      "part": 3022,
+      "sitelinks": {
+        "enwiki": "University of Massachusetts Amherst",
+        "jawiki": "\u30de\u30b5\u30c1\u30e5\u30fc\u30bb\u30c3\u30c4\u5927\u5b66\u30a2\u30de\u30fc\u30b9\u30c8\u6821",
+        "zhwiki": "\u9a6c\u8428\u8bf8\u585e\u5927\u5b66\u963f\u9ed8\u65af\u7279\u5206\u6821"
+      }
+    },
+    "Q160302": {
+      "checked_statements": 16,
+      "claims": [],
+      "entity_sha256": "f6c3b8cf6f88510eb86a89184bcc21b8798e3b4fa351a72c12bf5a3ebe7bb41f",
+      "lastrevid": 2577899704,
+      "part": 2160,
+      "sitelinks": {
+        "enwiki": "University of Edinburgh",
+        "jawiki": "\u30a8\u30c7\u30a3\u30f3\u30d0\u30e9\u5927\u5b66",
+        "zhwiki": "\u7231\u4e01\u5821\u5927\u5b66"
+      }
+    },
+    "Q161562": {
+      "checked_statements": 12,
+      "claims": [],
+      "entity_sha256": "b16e615e3a9fe5f3122da0dea7edeecdf0b423604dbbd04f7066cca7802c0ec9",
+      "lastrevid": 2568350862,
+      "part": 1728,
+      "sitelinks": {
+        "enwiki": "California Institute of Technology",
+        "jawiki": "\u30ab\u30ea\u30d5\u30a9\u30eb\u30cb\u30a2\u5de5\u79d1\u5927\u5b66",
+        "zhwiki": "\u52a0\u5dde\u7406\u5de5\u5b78\u9662"
+      }
+    },
+    "Q168756": {
+      "checked_statements": 16,
+      "claims": [],
+      "entity_sha256": "1cb2deee1901e5e23af12d5e44477e454c00fea10d678f69a0e0ca9d8284c12f",
+      "lastrevid": 2578343161,
+      "part": 865,
+      "sitelinks": {
+        "enwiki": "University of California, Berkeley",
+        "jawiki": "\u30ab\u30ea\u30d5\u30a9\u30eb\u30cb\u30a2\u5927\u5b66\u30d0\u30fc\u30af\u30ec\u30fc\u6821",
+        "zhwiki": "\u52a0\u5dde\u5927\u5b78\u67cf\u514b\u840a\u5206\u6821"
+      }
+    },
+    "Q16952": {
+      "checked_statements": 12,
+      "claims": [
+        {
+          "claim_id": "Q16952$074b3965-40c2-ebb3-6a00-13729549b662",
+          "object": "Q2502602",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        },
+        {
+          "claim_id": "Q16952$E47A301E-1496-4E84-A453-11D77F2EC11B",
+          "object": "Q1970502",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "9e21676e77d3c52fedc9dae7a9248bd45046f387be8f80abf9dad03e1943407a",
+      "lastrevid": 2576607224,
+      "part": 2158,
+      "references": {
+        "Q16952$074b3965-40c2-ebb3-6a00-13729549b662": [],
+        "Q16952$E47A301E-1496-4E84-A453-11D77F2EC11B": []
+      },
+      "sitelinks": {
+        "enwiki": "Peking University",
+        "jawiki": "\u5317\u4eac\u5927\u5b66",
+        "zhwiki": "\u5317\u4eac\u5927\u5b66"
+      }
+    },
+    "Q16955": {
+      "checked_statements": 14,
+      "claims": [
+        {
+          "claim_id": "Q16955$24163A6E-D5FF-4484-A880-E2D68683F7D9",
+          "object": "Q2502602",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        },
+        {
+          "claim_id": "Q16955$414A8CE3-6FD8-4361-BAE6-022045F5BA8E",
+          "object": "Q1970502",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "71e50a2107e48cf36839fae18bb84fb79bd722202ac4a38bacfa418712626a7c",
+      "lastrevid": 2577416888,
+      "part": 432,
+      "references": {
+        "Q16955$24163A6E-D5FF-4484-A880-E2D68683F7D9": [],
+        "Q16955$414A8CE3-6FD8-4361-BAE6-022045F5BA8E": []
+      },
+      "sitelinks": {
+        "enwiki": "Tsinghua University",
+        "jawiki": "\u6e05\u83ef\u5927\u5b66",
+        "zhwiki": "\u6e05\u534e\u5927\u5b66"
+      }
+    },
+    "Q170027": {
+      "checked_statements": 7,
+      "claims": [],
+      "entity_sha256": "1f1157bab00a77d6b84e30dd0b77e1eb427e9673a153c18176878d0e4969bc8e",
+      "lastrevid": 2577906208,
+      "part": 1,
+      "sitelinks": {
+        "enwiki": "University of London",
+        "jawiki": "\u30ed\u30f3\u30c9\u30f3\u5927\u5b66",
+        "zhwiki": "\u502b\u6566\u5927\u5b78"
+      }
+    },
+    "Q174570": {
+      "checked_statements": 8,
+      "claims": [],
+      "entity_sha256": "fc5734365ebee32e808e5292fbdc10e5fa673e251b093c3f0e87cb70ee5e9989",
+      "lastrevid": 2577904696,
+      "part": 1,
+      "sitelinks": {
+        "enwiki": "London School of Economics",
+        "jawiki": "\u30ed\u30f3\u30c9\u30f3\u30fb\u30b9\u30af\u30fc\u30eb\u30fb\u30aa\u30d6\u30fb\u30a8\u30b3\u30ce\u30df\u30af\u30b9",
+        "zhwiki": "\u502b\u6566\u653f\u6cbb\u7d93\u6fdf\u5b78\u9662"
+      }
+    },
+    "Q174710": {
+      "checked_statements": 22,
+      "claims": [],
+      "entity_sha256": "3f9e65671125dde6743558211c8f66bc5e0c6c88ed19840127403d68080ef62d",
+      "lastrevid": 2563129474,
+      "part": 3024,
+      "sitelinks": {
+        "enwiki": "University of California, Los Angeles",
+        "jawiki": "\u30ab\u30ea\u30d5\u30a9\u30eb\u30cb\u30a2\u5927\u5b66\u30ed\u30b5\u30f3\u30bc\u30eb\u30b9\u6821",
+        "zhwiki": "\u52a0\u5dde\u5927\u5b66\u6d1b\u6749\u77f6\u5206\u6821"
+      }
+    },
+    "Q178972": {
+      "checked_statements": 6,
+      "claims": [
+        {
+          "claim_id": "Q178972$8D6BA646-E762-4E19-9D00-C307FFDEC591",
+          "object": "Q2502602",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        },
+        {
+          "claim_id": "Q178972$931B5759-1659-44B6-BA03-1A674637969F",
+          "object": "Q1970502",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "c7dd281f393d6415653d3bee07c0b3176eb273f02942a3b04810bec76a9609d7",
+      "lastrevid": 2574609055,
+      "part": 2160,
+      "references": {
+        "Q178972$8D6BA646-E762-4E19-9D00-C307FFDEC591": [
+          {
+            "hash": "31d7114b5df7a614386db2657b518d738500e62b",
+            "snaks": {
+              "P143": [
+                {
+                  "datatype": "wikibase-item",
+                  "datavalue": {
+                    "type": "wikibase-entityid",
+                    "value": {
+                      "entity-type": "item",
+                      "id": "Q328",
+                      "numeric-id": 328
+                    }
+                  },
+                  "property": "P143",
+                  "snaktype": "value"
+                }
+              ],
+              "P4656": [
+                {
+                  "datatype": "url",
+                  "datavalue": {
+                    "type": "string",
+                    "value": "https://en.wikipedia.org/w/index.php?title=Sun_Yat-sen_University&oldid=851697206"
+                  },
+                  "property": "P4656",
+                  "snaktype": "value"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P143",
+              "P4656"
+            ]
+          }
+        ],
+        "Q178972$931B5759-1659-44B6-BA03-1A674637969F": []
+      },
+      "sitelinks": {
+        "enwiki": "Sun Yat-sen University",
+        "jawiki": "\u4e2d\u5c71\u5927\u5b66",
+        "zhwiki": "\u4e2d\u5c71\u5927\u5b66"
+      }
+    },
+    "Q189022": {
+      "checked_statements": 10,
+      "claims": [],
+      "entity_sha256": "97d4a06a3b63c467bfffa8361376d6ea7d9ff6c9c2075174bc3c0476d53cac6f",
+      "lastrevid": 2556996360,
+      "part": 1296,
+      "sitelinks": {
+        "enwiki": "Imperial College London",
+        "jawiki": "\u30a4\u30f3\u30da\u30ea\u30a2\u30eb\u30fb\u30ab\u30ec\u30c3\u30b8\u30fb\u30ed\u30f3\u30c9\u30f3",
+        "zhwiki": "\u4f26\u6566\u5e1d\u56fd\u5b66\u9662"
+      }
+    },
+    "Q190080": {
+      "checked_statements": 17,
+      "claims": [],
+      "entity_sha256": "4cfacfd4642990b1f90927b5f6d4d3576996064ebe49f5415c9e3ee9d701a0f5",
+      "lastrevid": 2570758656,
+      "part": 865,
+      "sitelinks": {
+        "enwiki": "Carnegie Mellon University",
+        "jawiki": "\u30ab\u30fc\u30cd\u30ae\u30fc\u30e1\u30ed\u30f3\u5927\u5b66",
+        "zhwiki": "\u5361\u5185\u57fa\u00b7\u6885\u9686\u5927\u5b66"
+      }
+    },
+    "Q193196": {
+      "checked_statements": 12,
+      "claims": [],
+      "entity_sha256": "52e075e19fe4b2622bb2f9d8fe78dada33f3722193dc7d8d0340164de591b635",
+      "lastrevid": 2577899656,
+      "part": 1296,
+      "sitelinks": {
+        "enwiki": "University College London",
+        "jawiki": "\u30e6\u30cb\u30f4\u30a1\u30fc\u30b7\u30c6\u30a3\u30fb\u30ab\u30ec\u30c3\u30b8\u30fb\u30ed\u30f3\u30c9\u30f3",
+        "zhwiki": "\u4f26\u6566\u5927\u5b66\u5b66\u9662"
+      }
+    },
+    "Q193727": {
+      "checked_statements": 18,
+      "claims": [],
+      "entity_sha256": "4b2440ef165c469f28221fbb39c2509b7776df8e40493f2e5cedf328832cbad3",
+      "lastrevid": 2577904557,
+      "part": 2160,
+      "sitelinks": {
+        "enwiki": "Johns Hopkins University",
+        "jawiki": "\u30b8\u30e7\u30f3\u30ba\u30fb\u30db\u30d7\u30ad\u30f3\u30ba\u5927\u5b66",
+        "zhwiki": "\u7ea6\u7ff0\u65af\u00b7\u970d\u666e\u91d1\u65af\u5927\u5b66"
+      }
+    },
+    "Q1970502": {
+      "entity_sha256": "223b5cc42d5be4e7f6924e36714409294260a8766a283575efa4c5fdc246007d",
+      "lastrevid": 2560412837,
+      "part": 1305,
+      "sitelinks": {
+        "enwiki": "Project 211",
+        "jawiki": "211\u5de5\u7a0b",
+        "zhwiki": "211\u5de5\u7a0b"
+      }
+    },
+    "Q2502602": {
+      "entity_sha256": "c17f0065108843c7562e9f388214cef7f29c09be9f29fdeed90f2921476018ff",
+      "lastrevid": 2563708155,
+      "part": 444,
+      "sitelinks": {
+        "enwiki": "Project 985",
+        "jawiki": "985\u5de5\u7a0b",
+        "zhwiki": "985\u5de5\u7a0b"
+      }
+    },
+    "Q34433": {
+      "checked_statements": 14,
+      "claims": [],
+      "entity_sha256": "47e12c755cfa50ded7e224367c01cae082a111f2f51d9020f2b5990daa6801c6",
+      "lastrevid": 2577906261,
+      "part": 3022,
+      "sitelinks": {
+        "enwiki": "University of Oxford",
+        "jawiki": "\u30aa\u30c3\u30af\u30b9\u30d5\u30a9\u30fc\u30c9\u5927\u5b66",
+        "zhwiki": "\u725b\u6d25\u5927\u5b66"
+      }
+    },
+    "Q35794": {
+      "checked_statements": 11,
+      "claims": [],
+      "entity_sha256": "346c9d9eb4c4ca4be633f60479cd5da1d81c3eb0bcfc3786e55bdd702843b3bd",
+      "lastrevid": 2577906175,
+      "part": 432,
+      "sitelinks": {
+        "enwiki": "University of Cambridge",
+        "jawiki": "\u30b1\u30f3\u30d6\u30ea\u30c3\u30b8\u5927\u5b66",
+        "zhwiki": "\u5251\u6865\u5927\u5b66"
+      }
+    },
+    "Q41506": {
+      "checked_statements": 17,
+      "claims": [],
+      "entity_sha256": "55d760d55e56ba8ca859666c56d6ce865ebe29f8959c303996aaf5baf8703b9e",
+      "lastrevid": 2578194903,
+      "part": 432,
+      "sitelinks": {
+        "enwiki": "Stanford University",
+        "jawiki": "\u30b9\u30bf\u30f3\u30d5\u30a9\u30fc\u30c9\u5927\u5b66",
+        "zhwiki": "\u53f2\u4e39\u4f5b\u5927\u5b78"
+      }
+    },
+    "Q457281": {
+      "checked_statements": 19,
+      "claims": [],
+      "entity_sha256": "52ebb98cacd46e839eafa1ec8e84e962bdf5e7d00f9c493b4399427acd4cf5d3",
+      "lastrevid": 2573171267,
+      "part": 3026,
+      "sitelinks": {
+        "enwiki": "University of Illinois Urbana-Champaign",
+        "jawiki": "\u30a4\u30ea\u30ce\u30a4\u5927\u5b66\u30a2\u30fc\u30d0\u30ca\u30fb\u30b7\u30e3\u30f3\u30da\u30fc\u30f3\u6821",
+        "zhwiki": "\u4f0a\u5229\u8bfa\u4f0a\u5927\u5b66\u5384\u5df4\u7eb3-\u9999\u69df\u5206\u6821"
+      }
+    },
+    "Q4881210": {
+      "checked_statements": 4,
+      "claims": [
+        {
+          "claim_id": "Q4881210$FB70BBE5-3956-409D-AF6C-BA9897BC0ED5",
+          "object": "Q1970502",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "15c532c6d0b9f89eeaa060eb990bd4b84dd1052fb937b95a8824cb1308414720",
+      "lastrevid": 2576985246,
+      "part": 450,
+      "references": {
+        "Q4881210$FB70BBE5-3956-409D-AF6C-BA9897BC0ED5": []
+      },
+      "sitelinks": {
+        "enwiki": "Beijing University of Posts and Telecommunications",
+        "jawiki": "\u5317\u4eac\u90f5\u96fb\u5927\u5b66",
+        "zhwiki": "\u5317\u4eac\u90ae\u7535\u5927\u5b66"
+      }
+    },
+    "Q49108": {
+      "checked_statements": 18,
+      "claims": [],
+      "entity_sha256": "550b4ed32b95beb6581ad917a724817fca81cb7431414778b30969ee46529da4",
+      "lastrevid": 2575874247,
+      "part": 1727,
+      "sitelinks": {
+        "enwiki": "Massachusetts Institute of Technology",
+        "jawiki": "\u30de\u30b5\u30c1\u30e5\u30fc\u30bb\u30c3\u30c4\u5de5\u79d1\u5927\u5b66",
+        "zhwiki": "\u9ebb\u7701\u7406\u5de5\u5b66\u9662"
+      }
+    },
+    "Q49113": {
+      "entity_sha256": "d8f6f380a94554a8a3d5861da63d7f5aba2df90c66bc0243c9637df0350f8d15",
+      "lastrevid": 2549827129,
+      "part": 0,
+      "sitelinks": {
+        "enwiki": "Ivy League",
+        "jawiki": "\u30a2\u30a4\u30d3\u30fc\u30fb\u30ea\u30fc\u30b0",
+        "zhwiki": "\u5e38\u6625\u85e4\u806f\u76df"
+      }
+    },
+    "Q49213": {
+      "checked_statements": 16,
+      "claims": [],
+      "entity_sha256": "38b1425d7cd76072e009f523f7199c560b7cbb406899c6f28f3cb2160bfc4f52",
+      "lastrevid": 2577906268,
+      "part": 0,
+      "sitelinks": {
+        "enwiki": "University of Texas at Austin",
+        "jawiki": "\u30c6\u30ad\u30b5\u30b9\u5927\u5b66\u30aa\u30fc\u30b9\u30c6\u30a3\u30f3\u6821",
+        "zhwiki": "\u5fb7\u514b\u85a9\u65af\u5927\u5b78\u5967\u65af\u6c40\u5206\u6821"
+      }
+    },
+    "Q495015": {
+      "checked_statements": 12,
+      "claims": [
+        {
+          "claim_id": "Q495015$583FC464-9A3A-4A0D-BA6F-F1A3E7E03B49",
+          "object": "Q2502602",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        },
+        {
+          "claim_id": "Q495015$F867E11E-6BD0-46FC-99CE-C39D36CEAC86",
+          "object": "Q1970502",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "09cc2a0671e1f512fc90c327686b4a919c6756b01ca398691706b33f88cc2dbb",
+      "lastrevid": 2575897255,
+      "part": 3026,
+      "references": {
+        "Q495015$583FC464-9A3A-4A0D-BA6F-F1A3E7E03B49": [],
+        "Q495015$F867E11E-6BD0-46FC-99CE-C39D36CEAC86": []
+      },
+      "sitelinks": {
+        "enwiki": "Fudan University",
+        "jawiki": "\u5fa9\u65e6\u5927\u5b66",
+        "zhwiki": "\u590d\u65e6\u5927\u5b66"
+      }
+    },
+    "Q604470": {
+      "checked_statements": 6,
+      "claims": [
+        {
+          "claim_id": "Q604470$6A054F7F-7780-406A-80E5-B048FEC3F728",
+          "object": "Q2502602",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        },
+        {
+          "claim_id": "Q604470$95B8BF1D-EE5C-44F4-9F2D-26F19FE64AAD",
+          "object": "Q1970502",
+          "property": "P1416",
+          "qualifiers": {},
+          "rank": "normal"
+        }
+      ],
+      "entity_sha256": "d95727fcbb626d03c9ad45026245b66c396dfa1b31f33a950769223f284ebb61",
+      "lastrevid": 2569235113,
+      "part": 4,
+      "references": {
+        "Q604470$6A054F7F-7780-406A-80E5-B048FEC3F728": [],
+        "Q604470$95B8BF1D-EE5C-44F4-9F2D-26F19FE64AAD": []
+      },
+      "sitelinks": {
+        "enwiki": "Shandong University",
+        "jawiki": "\u5c71\u6771\u5927\u5b66",
+        "zhwiki": "\u5c71\u4e1c\u5927\u5b66"
+      }
+    },
+    "Q622664": {
+      "checked_statements": 17,
+      "claims": [],
+      "entity_sha256": "f2fce9849e87bcb0f850f8fa5a2d16e36007735a0b23119f4ef09e6eb9afd1c8",
+      "lastrevid": 2571893323,
+      "part": 2163,
+      "sitelinks": {
+        "enwiki": "University of California, San Diego",
+        "jawiki": "\u30ab\u30ea\u30d5\u30a9\u30eb\u30cb\u30a2\u5927\u5b66\u30b5\u30f3\u30c7\u30a3\u30a8\u30b4\u6821",
+        "zhwiki": "\u52a0\u5dde\u5927\u5b78\u8056\u5730\u7259\u54e5\u5206\u6821"
+      }
+    },
+    "Q739627": {
+      "checked_statements": 16,
+      "claims": [],
+      "entity_sha256": "ed0bcba8f5cdbe187fbdf85eba2fe2e33b9b63d2a1e9152768c565f6c89ba5d5",
+      "lastrevid": 2573913219,
+      "part": 437,
+      "sitelinks": {
+        "enwiki": "Pennsylvania State University",
+        "jawiki": "\u30da\u30f3\u30b7\u30eb\u30d9\u30cb\u30a2\u5dde\u7acb\u5927\u5b66",
+        "zhwiki": "\u5bbe\u5915\u6cd5\u5c3c\u4e9a\u5dde\u7acb\u5927\u5b66"
+      }
+    },
+    "Q864855": {
+      "checked_statements": 16,
+      "claims": [],
+      "entity_sha256": "d90aefa30bf5cbdbb3de4578af778a6475e92149b07619e658175721e7e6e9f0",
+      "lastrevid": 2573913283,
+      "part": 869,
+      "sitelinks": {
+        "enwiki": "Georgia Tech",
+        "jawiki": "\u30b8\u30e7\u30fc\u30b8\u30a2\u5de5\u79d1\u5927\u5b66",
+        "zhwiki": "\u4f50\u6cbb\u4e9a\u7406\u5de5\u5b66\u9662"
+      }
+    },
+    "Q955764": {
+      "checked_statements": 10,
+      "claims": [],
+      "entity_sha256": "4c6160fe7f998ddee9d4c2ee1c735510dcf55a56f85609d1c1d7b23509d82e39",
+      "lastrevid": 2573170330,
+      "part": 3028,
+      "sitelinks": {
+        "enwiki": "University of Illinois Chicago",
+        "jawiki": "\u30a4\u30ea\u30ce\u30a4\u5927\u5b66\u30b7\u30ab\u30b4\u6821",
+        "zhwiki": "\u4f0a\u5229\u8afe\u5927\u5b78\u829d\u52a0\u54e5\u5206\u6821"
+      }
+    }
+  },
+  "manifest_sha256": "3931926d7c6d5a6dd863c6dd8bd7a83b111ca065986b1485c79a3cc7ebae6af1",
+  "publication_allowed": false,
+  "scan_complete": true,
+  "snapshot_id": "20261207"
+}
