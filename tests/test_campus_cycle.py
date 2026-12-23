@@ -110,3 +110,11 @@ def test_all_schools_restart_and_full_round(tmp_path, monkeypatch):
     assert seen == planned and len(set(seen)) == 1000
     assert json.loads((tmp_path / "completed/round-1.json").read_bytes())["offset"] == 1000
     assert cycle.select_batch(tmp_path, coverage, 31)["round"] == 2
+
+
+@pytest.mark.parametrize("status,selected,pending,expected", [
+    ("partial", 58, [], 0), ("partial", 0, [], 1),
+    ("partial", 58, ["Q2"], 1), ("failed", 58, [], 1),
+])
+def test_progressive_cycle_exit(status, selected, pending, expected):
+    assert cycle.cycle_exit(dict(status=status, totals={"selected": selected}, pending=pending)) == expected

@@ -138,7 +138,16 @@ def run(root, limit):
     summary["pending"] = report.get("pending", [])
     save(root / "latest.json", summary)
     print(json.dumps(summary), flush=True)
-    return 0 if report["status"] in ("succeeded", "no_candidate") else 1
+    return cycle_exit(summary) if "active" not in state else 1
+
+
+def cycle_exit(summary):
+    if summary["status"] in ("succeeded", "no_candidate"):
+        return 0
+    if (summary["status"] == "partial" and not summary.get("pending")
+            and summary["totals"].get("selected", 0) > 0):
+        return 0
+    return 1
 
 
 def main():

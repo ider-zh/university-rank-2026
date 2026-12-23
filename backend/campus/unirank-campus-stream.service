@@ -1,0 +1,9 @@
+[Unit]
+Description=Publish incremental verified campus photos
+[Service]
+Type=oneshot
+WorkingDirectory=%h/project/unirank-campus
+EnvironmentFile=%h/.config/unirank-campus/env
+ExecStart=%h/.venvs/unirank-campus/bin/python -B -m backend.campus.stream 24
+TimeoutStartSec=10min
+NoNewPrivileges=yes

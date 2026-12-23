@@ -81,6 +81,27 @@ function validCredit(credit) {
 
 const EMPTY_REASONS = new Set(['no_candidate', 'all_failed', 'rights_blocked_internal']);
 
+// An update can only reference the current school and a content-addressed CDN object.
+export function mergeCampusUpdates(base, delta, id, release) {
+  if (!delta || delta.id !== id || delta.release !== release || !Array.isArray(delta.photos)) return base;
+  const photos = [...(base?.photos ?? [])];
+  const known = new Set(photos.map(p => p.hash));
+  for (const p of delta.photos) {
+    if (!p || known.has(p.hash) || !Array.isArray(p.credits) || !p.credits.length ||
+        !p.credits.every(c => typeof c?.source === 'string' && c.source.startsWith('https://commons.wikimedia.org/wiki/File:') &&
+          typeof c.licenseUrl === 'string' && /^https?:\/\/creativecommons\.org\//.test(c.licenseUrl) &&
+          typeof c.license === 'string' && c.license)) continue;
+    const photo = {hash:p.hash, caption:p.caption, width:p.width, height:p.height, credits:p.credits,
+      parts:null, total:null, low:false, small:Math.max(p.width,p.height)<1024 || Math.min(p.width,p.height)<480,
+      url:'/media/'+release+'/campus/'+id+'/'+p.hash+'.webp', streamed:true, rightsStatus:'licensed'};
+    if (validManifest({id,release,schemaVersion:1,photos:[photo]},id,release)) {
+      known.add(photo.hash);
+      photos.push(photo);
+    }
+  }
+  return photos.length ? {schemaVersion:1,id,release,photos,galleryStatus:'ready'} : base;
+}
+
 export function validManifest(value, id, release, preview = false) {
   if (value?.schemaVersion !== 1 || value.id !== id || value.release !== release ||
       (!preview && value.preview) || !/^Q[1-9]\d*$/.test(id) || !Array.isArray(value.photos)) return false;

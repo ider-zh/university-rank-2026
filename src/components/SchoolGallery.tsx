@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { readManifest, altText, captionFor } from '../lib/campus.mjs';
+import { mergeCampusUpdates, readManifest, altText, captionFor } from '../lib/campus.mjs';
 import type { Locale } from '../lib/catalog-types';
 
 type Credit = {
@@ -10,6 +10,7 @@ type Credit = {
   source: string;
 };
 type Photo = {
+  streamed?: boolean;
   hash: string;
   url: string;
   width: number;
@@ -53,7 +54,7 @@ const labels: Record<Locale | 'ja', {
   ja: {
     heading: 'キャンパス写真', thumbs: 'サムネイル', score: 'スコア', credits: '画像の出典とライセンス', prev: '前へ', next: '次へ', close: '閉じる',
     subject: '主題', quality: '技術', composition: '構図', diversity: '多様性', low: 'スコア低め', countUnit: '枚',
-    rightsPending: '権利未確認',
+    rightsPending: '権利未確認', emptyMessage: 'キャンパス写真', emptyAttempt: '更新日',
   },
 };
 
@@ -92,6 +93,7 @@ export default function SchoolGallery({ id, locale, release }: {
           const response = await fetch(url, { signal: controller.signal, credentials: 'omit' });
           const value = await readManifest(response, id, release, previewMode);
           if (value) {
+            base = value;
             setManifest(value);
             try {
               const raw = sessionStorage.getItem(storageKey);
@@ -106,8 +108,32 @@ export default function SchoolGallery({ id, locale, release }: {
         } catch { /* fall through to the next source */ }
       }
     }
-    load();
-    return () => { cancelled = true; controller.abort(); };
+    let base: Manifest | null = null;
+    let busy = false;
+    async function refresh() {
+      if (busy || cancelled || base?.preview || document.hidden) return;
+      busy = true;
+      try {
+        const origin = apiBase || 'https://api.unirank.net';
+        const response = await fetch(origin+'/api/campus/v1/updates/'+id, {
+          credentials:'omit', cache:'no-store', signal:AbortSignal.any([controller.signal,AbortSignal.timeout(10000)])
+        });
+        if (response.status === 404 && !cancelled) setManifest(base);
+        if (!response.ok) return;
+        const delta = await response.json();
+        if (!cancelled) setManifest(mergeCampusUpdates(base,delta,id,release));
+      } catch { /* keep the last valid gallery */ }
+      finally { busy = false; }
+    }
+    void load().then(refresh);
+    const timer = window.setInterval(refresh, 60000);
+    document.addEventListener('visibilitychange',refresh);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange',refresh);
+      controller.abort();
+    };
   }, [id, release, apiBase, storageKey]);
 
   const photos = manifest?.id === id && manifest.release === release ? manifest.photos : [];
@@ -151,6 +177,7 @@ export default function SchoolGallery({ id, locale, release }: {
   const go = (next: number) => setIndex(() => (next + photos.length) % photos.length);
 
   function imageProps(photo: Photo) {
+    if (photo.streamed) return {src:'https://cdn.knogen.com:10444/buckets/unirank-campus/'+id+'/'+photo.hash+'.webp'};
     if (id !== 'Q13371' || manifest?.preview || localOnly.has(photo.url)) return { src: photo.url };
     return {
       src: `https://cdn.knogen.com:10444/buckets/unirank-campus/Q13371/${photo.hash}.webp`,
@@ -229,7 +256,12 @@ export default function SchoolGallery({ id, locale, release }: {
             {current.rightsStatus === 'pending-rights' && (
               <span className="rounded bg-accent/80 px-2 py-0.5">{t.rightsPending}</span>
             )}
-            <a href={`/${locale}/image-credits/#${id}`} className="underline underline-offset-4 text-white/90">{t.credits}</a>
+            {current.streamed ? current.credits.map(c => (
+              <span key={c.source} className="break-words text-white">
+                <a className="underline" href={c.source} target="_blank" rel="noreferrer">{c.title} · {c.author}</a>
+                {' · '}<a className="underline" href={c.licenseUrl} target="_blank" rel="noreferrer">{c.license}</a> · WebP
+              </span>
+            )) : <a href={`/${locale}/image-credits/#${id}`} className="underline underline-offset-4 text-white/90">{t.credits}</a>}
           </div>
         </div>
       </div>

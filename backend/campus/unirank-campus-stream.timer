@@ -1,0 +1,8 @@
+[Unit]
+Description=Check for new campus photos
+[Timer]
+OnStartupSec=10s
+OnUnitInactiveSec=15s
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

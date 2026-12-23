@@ -131,6 +131,19 @@ def photos(now):
     out = batch(rows,now)
     out.update(total=len(plan),completed=len(done),photos=sum(x["selected"] for x in done.values()),
                progressAt=stamp(progress["at"]), dailyFailed=int(active("unirank-campus-discovery.service")=="failed"))
+    out['withPhotos']=sum(int(d.get('selected',0)>0) for d in done.values())
+    try:
+        stream=read(PHOTO/'stream/stats.json')
+        out.update(published=stream['published'],publishedSchools=stream['schools'],
+                   publishPending=stream['pending'],publishAt=stream['checked'],
+                   publishErrors=max(stream.get('errors',0),stream.get('retrying',0)),reviewTotal=stream['total'])
+    except (OSError,ValueError,KeyError,TypeError):
+        pass
+    try:
+        daily=read(PHOTO/'stage/latest.json')
+        out.update(dailySelected=daily['totals']['selected'],dailyPartial=int(daily['status']=='partial'))
+    except (OSError,ValueError,KeyError,TypeError):
+        pass
     if live!="active" and out["backlog"]:
         out["state"]="stopped"
     return out

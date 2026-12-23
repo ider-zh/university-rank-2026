@@ -114,7 +114,7 @@ function flowDetail(key,f={state:'missing'}){
     website:'初筛后启动深采，尚无独立上报|Deep research follows screening. No feed yet.|選考後に詳細調査。未接続',
     translation:'标题与摘要 · 待处理仅计标题|Titles and summaries · title queue only|見出しと要約・待ち件数は見出しのみ',
     discovery:'按院校核验新闻源|News sources checked by university|大学ごとにニュース配信元を確認',
-    campus:'临时补采 · 当前学校按批次顺序推断|Photo top-up · current school inferred from batch order|追加収集・現在の学校は処理順から推定'
+    campus:'持续发布 · 当前补采学校按批次顺序推断|Rolling publication · current school inferred from batch order|随時公開・現在の学校は処理順から推定'
   };
   return '<h3>'+t(flowNames[key])+'</h3><p>'+t(info[key])+'</p>'+
    (number(f.total)?'<p>'+t(key==='discovery'?'已巡检院校|Universities checked|確認済み大学':'已结束|Finished|終了')+' '+fmt(f.completed)+' / '+fmt(f.total)+'</p>':'')+
@@ -123,7 +123,11 @@ function flowDetail(key,f={state:'missing'}){
    (number(f.sources)?'<p>'+t('已有新闻源的院校|Universities with news sources|配信元がある大学')+' '+fmt(f.sources)+'</p>':'')+
    (number(f.retries)?'<p>'+t('待重试|Awaiting retry|再試行待ち')+' '+fmt(f.retries)+'</p>':'')+
    (number(f.at)?'<p><small>'+t('更新|Updated|更新')+' '+date(measured?f.coverageAt:f.at)+'</small></p>':'')+
-   (number(f.photos)?'<p>'+fmt(f.photos)+t(' 张候选，待审核| candidates pending review| 枚の候補・審査前')+'</p>':'')+
+   (key==='campus'&&number(f.failed)&&f.completed?'<p>'+t('补采达标率|Schools meeting target|目標達成率')+' '+(100*(f.completed-f.failed)/f.completed).toFixed(1)+'% ('+fmt(f.completed-f.failed)+' / '+fmt(f.completed)+')</p>':'')+
+   (key==='campus'&&number(f.withPhotos)&&f.completed?'<p>'+t('补采有图率|Schools yielding photos|写真取得校の割合')+' '+(100*f.withPhotos/f.completed).toFixed(1)+'% ('+fmt(f.withPhotos)+' / '+fmt(f.completed)+')</p>':'')+
+   (key==='campus'&&number(f.published)?'<p>'+t('增量发布率（含日常）|Publication rate incl. daily|公開率（日次含む）')+' '+(f.reviewTotal?(100*f.published/f.reviewTotal).toFixed(1)+'% ':'')+'('+fmt(f.published)+' / '+fmt(f.reviewTotal)+')'+' · '+fmt(f.publishedSchools)+t(' 校| schools| 校')+'</p><p>'+t('待上传 / 错误重试|Pending / retrying|待機 / 再試行')+' '+fmt(f.publishPending)+' / '+fmt(f.publishErrors)+'</p>':'')+
+   (key==='campus'&&number(f.dailySelected)?'<p>'+t('日常采集入选|Daily selected|日次採用')+' '+fmt(f.dailySelected)+'</p>':'')+
+   (number(f.photos)?'<p>'+fmt(f.photos)+t(' 张补采候选| top-up candidates| 枚の追加候補')+'</p>':'')+
    list('current','正在处理|In progress|処理中')+list('recent','最近结束|Latest results|直近の結果')+list('queued','接下来|Up next|次の処理')+
    (measured&&number(f.calls)?'<h4>'+t('模型调用次数 · 24 小时|Model calls · 24 h|モデル呼び出し回数 · 24時間')+'</h4><b>'+fmt(f.calls)+'</b>':'')+
    (number(f.tokens)?'<h4>'+t('已记录的输入与输出 Token · 24 小时|Recorded input and output tokens · 24 h|記録済みの入出力トークン · 24時間')+'</h4><b>'+fmt(f.tokens)+'</b>'+
@@ -135,7 +139,9 @@ function workflowView(s){
  const alerts=[],keys=Object.keys(flowNames).filter(k=>w[k]);
  for(const k of keys){
    const f=w[k];
-   if(f.dailyFailed)alerts.push(t('校园图片日常批次失败|Daily photo run failed|写真の日次処理失敗'));
+   if(f.dailyPartial)alerts.push(t("日常采集部分完成|Daily collection partial|日次収集は一部完了"));
+   else if(f.dailyFailed)alerts.push(t('校园图片日常批次失败|Daily photo run failed|写真の日次処理失敗'));
+   if(f.publishErrors||f.publishAt&&Date.now()/1000-f.publishAt>600)alerts.push(t('图片发布异常|Photo publishing needs attention|写真公開を確認'));
    if(['backoff','stopped','missing','stale','unconnected'].includes(f.state))alerts.push(t(flowNames[k])+' · '+t(flowState[f.state]));
    if(f.failed&&k!=='discovery')alerts.push(t(flowNames[k])+' '+fmt(f.failed)+t(' 项异常| issues| 件要確認'));
  }
