@@ -95,8 +95,19 @@ def profiles(now):
             calls.append(read(p)["meta"])
     if not jobs:
         raise ValueError()
-    jobs.sort(key=lambda x:x["at"])
-    return dict(batch(jobs,now), **usage(calls,now))
+    # A bulk enqueue shares timestamps. Preserve the publisher's actual order.
+    plan = ROOT/"school-profile-134/queue.json"
+    if plan.is_file():
+        order = {q:i for i,q in enumerate(read(plan)["qids"])}
+        jobs.sort(key=lambda x:order.get(x["school"],len(order)))
+    else:
+        jobs.sort(key=lambda x:x["at"])
+    result = dict(batch(jobs,now), **usage(calls,now))
+    if plan.is_file() and (result["active"] or result["backlog"]) and active("unirank-profile-134.service") != "active":
+        result["state"]="stopped"
+        result["current"]=[]
+        result["active"]=0
+    return result
 
 
 def photos(now):
