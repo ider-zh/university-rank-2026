@@ -20,6 +20,7 @@ import json
 import tempfile
 import threading
 import time
+import types
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -27,11 +28,21 @@ from unittest import mock
 
 import src
 from src.adapters import CachedWikipediaAdapter, Page, RateLimited
+from src.importer import import_ranking
 from src.atomicio import atomic_write_text
 from src.cache_locks import CacheKeyLocks
 from src.locks import BatchLock, CacheContention, LockError
 from src.model import select as model_select
-from src.production import _health, _process_pass, _school_status, build_context, run_school
+from src.production import (
+    LeaseFenced,
+    _attempt_directory,
+    _health,
+    _process_pass,
+    _promote_attempt_directory,
+    _school_status,
+    build_context,
+    run_school,
+)
 from src.queue import DEAD, DONE, LEASED, PENDING, DurableQueue, digest_item
 
 ROOT = Path(src.__file__).resolve().parent.parent
@@ -234,6 +245,177 @@ class QueueLeaseAndRetryTests(unittest.TestCase):
         self.assertEqual(row.lease_owner, "new")
         self.assertEqual(row.defer_count, 0)
         self.assertEqual(row.updated_at, new.updated_at)
+
+    def test_expired_same_owner_and_same_name_reclaim_fence_all_commit_paths(self):
+        self.queue.enqueue([queue_item(revision=10)], VERSION)
+        old = self.queue.claim("production-227", 1)
+        self.advance(2)
+        digest = digest_item(queue_item(revision=10), VERSION)
+
+        # Expiry alone must make all three terminal commits fail atomically even
+        # before recover_expired changes the row owner/generation.
+        self.assertFalse(self.queue.ack(
+            old.qid, VERSION, {"en": 10}, owner=old.lease_owner,
+            lease_token=old.lease_token, digest=digest,
+        ))
+        self.assertEqual(self.queue.nack(
+            old.qid, "late nack", owner=old.lease_owner,
+            lease_token=old.lease_token,
+        ), LEASED)
+        self.assertEqual(self.queue.defer_cache_contention(
+            old.qid, "late defer", owner=old.lease_owner,
+            lease_token=old.lease_token,
+        ), LEASED)
+        expired = self.queue.get(QID)
+        self.assertEqual(expired.lease_owner, "production-227")
+        self.assertEqual(expired.attempts, 0)
+        self.assertEqual(expired.defer_count, 0)
+
+        self.assertEqual(self.queue.recover_expired(), 1)
+        reclaimed = self.queue.claim("production-227", 10)
+        self.assertEqual(reclaimed.lease_owner, "production-227")
+        self.assertNotEqual(reclaimed.lease_token, old.lease_token)
+        self.assertGreater(reclaimed.lease_generation, old.lease_generation)
+
+        # Same logical owner name is not a capability: the old token from the
+        # prior generation cannot ack/nack/defer the new live lease.
+        self.assertFalse(self.queue.ack(
+            old.qid, VERSION, {"en": 10}, owner=old.lease_owner,
+            lease_token=old.lease_token, digest=digest,
+        ))
+        self.assertEqual(self.queue.nack(
+            old.qid, "stale nack", owner=old.lease_owner,
+            lease_token=old.lease_token,
+        ), LEASED)
+        self.assertEqual(self.queue.defer_cache_contention(
+            old.qid, "stale defer", owner=old.lease_owner,
+            lease_token=old.lease_token,
+        ), LEASED)
+
+        self.assertIsNone(self.queue.protect_artifact_promotion(
+            old.qid, owner=old.lease_owner, lease_token=old.lease_token
+        ))
+        self.assertEqual(self.queue.protect_artifact_promotion(
+            reclaimed.qid, owner=reclaimed.lease_owner,
+            lease_token=reclaimed.lease_token, grace_seconds=2,
+        ), reclaimed.lease_generation)
+
+        current = self.queue.get(QID)
+        self.assertEqual(current.status, LEASED)
+        self.assertEqual(current.lease_token, reclaimed.lease_token)
+        self.assertEqual(current.lease_generation, reclaimed.lease_generation)
+        self.assertEqual(current.attempts, 0)
+        self.assertEqual(current.defer_count, 0)
+
+        # The current token remains usable; fencing does not lock out the owner.
+        self.assertTrue(self.queue.ack(
+            reclaimed.qid, VERSION, {"en": 10}, owner=reclaimed.lease_owner,
+            lease_token=reclaimed.lease_token, digest=digest,
+        ))
+
+
+class AttemptPromotionTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="issue176-attempts-"))
+        self.schools = self.tmp / "schools"
+        self.state = self.tmp / "state"
+        self.schools.mkdir()
+        self.state.mkdir()
+        self.ctx = types.SimpleNamespace(
+            schools=self.schools, state=self.state, owner="production-227"
+        )
+
+    def _attempt(self, qid: str, fp: str, generation: int, token: str) -> Path:
+        msg = types.SimpleNamespace(lease_generation=generation, lease_token=token)
+        path = _attempt_directory(self.ctx, qid, fp, msg)
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+
+    def _meta(self, path: Path, generation: int, status: str = "complete") -> None:
+        path.mkdir(parents=True, exist_ok=True)
+        (path / "run-meta.json").write_text(json.dumps({
+            "qid": QID,
+            "fingerprint": "fp176",
+            "status": status,
+            "validation": {"ok": status == "complete"},
+            "lease_generation": generation,
+            "marker": f"g{generation}",
+        }), encoding="utf-8")
+        (path / "records.jsonl").write_text(f'{{"generation":{generation}}}\n',
+                                           encoding="utf-8")
+
+    def test_attempt_directory_is_isolated_from_stable_fingerprint_dir(self):
+        attempt = self._attempt(QID, "fp176", 3, "abcdef123456")
+        self.assertEqual(attempt.parent.name, ".attempts")
+        self.assertNotEqual(attempt.parent.parent.name, "fp176")
+        self.assertFalse((self.schools / QID / "fp176").exists())
+
+    def test_valid_generation_promotes_attempt_to_stable_directory(self):
+        src = self._attempt(QID, "fp176", 1, "token-old")
+        self._meta(src, 1)
+        dst = self.schools / QID / "fp176"
+
+        _promote_attempt_directory(
+            self.ctx, src, dst, qid=QID, fingerprint="fp176", generation=1
+        )
+
+        self.assertTrue((dst / "run-meta.json").is_file())
+        self.assertEqual(json.loads((dst / "run-meta.json").read_text("utf-8"))["marker"], "g1")
+        self.assertFalse(src.exists())
+
+    def test_older_generation_cannot_overwrite_newer_promoted_attempt(self):
+        old_src = self._attempt(QID, "fp176", 1, "token-old")
+        self._meta(old_src, 1)
+        stable = self.schools / QID / "fp176"
+        self._meta(stable, 2)
+        (stable / "newer-success.txt").write_text("winner", encoding="utf-8")
+
+        with self.assertRaises(LeaseFenced):
+            _promote_attempt_directory(
+                self.ctx, old_src, stable, qid=QID, fingerprint="fp176", generation=1
+            )
+
+        self.assertEqual((stable / "newer-success.txt").read_text("utf-8"), "winner")
+        self.assertEqual(json.loads((stable / "run-meta.json").read_text("utf-8"))["marker"], "g2")
+        self.assertTrue(old_src.exists(), "rejected promotion must leave attempt artifacts for audit")
+
+
+class RunSchoolPromotionFenceTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="issue176-run-fence-"))
+        self.batch = self.tmp / "live"
+        self.ctx = build_context(make_args(self.batch, lease_seconds=600))
+        self.item = import_ranking(ROOT / "fixtures" / "production" / "ranking.json")[0]
+        self.ctx.queue.enqueue([self.item.as_item()], VERSION)
+        self.msg = self.ctx.queue.claim("test-176", 600)
+
+    def tearDown(self):
+        self.ctx.close()
+
+    def test_lost_promotion_fence_leaves_attempt_isolated_and_does_not_ack(self):
+        with mock.patch.object(
+            self.ctx.queue, "protect_artifact_promotion", return_value=None
+        ), mock.patch.object(self.ctx.queue, "ack") as ack:
+            with self.assertRaises(LeaseFenced):
+                run_school(self.ctx, self.msg)
+
+        qid_dir = self.ctx.schools / self.item.qid
+        promoted_metas = list(qid_dir.glob("*/run-meta.json"))
+        attempt_metas = list(qid_dir.glob(".attempts/*/run-meta.json"))
+        self.assertEqual(promoted_metas, [])
+        self.assertEqual(len(attempt_metas), 1)
+
+        meta = json.loads(attempt_metas[0].read_text(encoding="utf-8"))
+        self.assertEqual(meta["status"], "complete")
+        self.assertEqual(meta["promotion_state"], "rejected_lease")
+        self.assertEqual(meta["lease_generation"], self.msg.lease_generation)
+        self.assertTrue((attempt_metas[0].parent / "records.jsonl").is_file())
+
+        row = self.ctx.queue.get(self.item.qid)
+        self.assertEqual(row.status, LEASED)
+        self.assertEqual(row.lease_token, self.msg.lease_token)
+        ack.assert_not_called()
+        self.assertFalse([e for e in self.ctx.emitter.events if e["kind"] == "task"])
 
 
 class ProcessPassRetryTests(unittest.TestCase):

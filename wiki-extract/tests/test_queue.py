@@ -67,8 +67,10 @@ class QueueTests(unittest.TestCase):
 
     def test_dead_letter_after_max_attempts(self):
         self.queue.enqueue([item("Q1")], "profile-v1")
-        self.queue.claim("w")
-        for _ in range(3):
+        for attempt in range(3):
+            if attempt:
+                self.clock.advance(301)
+            self.assertIsNotNone(self.queue.claim("w"))
             status = self.queue.nack("Q1", "boom")
         self.assertEqual(status, DEAD)
         self.assertEqual(self.queue.counts()["dead"], 1)

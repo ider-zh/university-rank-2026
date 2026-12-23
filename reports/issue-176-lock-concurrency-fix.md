@@ -190,3 +190,100 @@ OK (skipped=10, expected failures=1)
 
 6. **Leo 独立队列系统的适配层待确认。**  
    本仓库 SQLite queue 已提供 defer 原语；若 Leo 负责的是另一套调度/重试服务，需要把 `CACHE_BUSY` 分类、退避和不计 attempts 语义映射到其接口。
+
+## 7. 追加修复：过期/同名重领凭据与尝试产物隔离（2026-12-23）
+
+复现反馈指出：仅比较 `lease_owner` 时，租约过期、`recover_expired()` 后同名 owner 重新领取，旧消息仍可能用相同 owner 文本完成 ack/nack/defer；旧 worker 也可能继续覆盖稳定学校目录。本次在原分支追加修复。
+
+### 7.1 每次领取的唯一凭据与原子条件
+
+`messages` 表追加 additive 字段：
+
+```text
+lease_token TEXT
+lease_generation INTEGER NOT NULL DEFAULT 0
+```
+
+- 每次 `claim()` 生成新的随机 `lease_token`，并递增 `lease_generation`。
+- `recover_expired()` 与 claim 内过期恢复都会清空 token、递增 generation。
+- `ack()`、`nack()`、`defer_cache_contention()` 的事务条件同时包含：
+  - `qid`
+  - `status=leased`
+  - `lease_expires_at >= 当前时间`
+  - 可选 `lease_owner`
+  - 可选 `lease_token`
+- `nack()`/`defer_cache_contention()` 使用 `BEGIN IMMEDIATE` 后在同一事务内读取 attempts/defer_count 并执行条件更新，避免先查后写竞态。
+- 旧 token、过期 token、已被新 generation 替换的 token 均不能改变队列状态；当前 token 的正常提交不受影响。
+- 未传 token 的 owner-only 调用保留给旧测试/旧调用方兼容路径；生产 `production.py` 的 claim、ack、nack、cache defer 和 promotion fence 全部使用本次领取返回的 token。
+
+新增：
+
+```python
+queue.lease_active(qid, owner=None, lease_token=None) -> bool
+queue.protect_artifact_promotion(
+    qid, owner=None, lease_token=None, grace_seconds=30
+) -> int | None
+```
+
+`protect_artifact_promotion()` 只在本地目录提升前把仍有效的租约延长一个短宽限期（默认 30 秒），返回当前 generation；失效凭据返回 `None`。它不延长网络抓取或模型调用阶段。
+
+### 7.2 学校产物按尝试目录隔离并提升
+
+一次领取的运行产物不再直接写入稳定目录：
+
+```text
+schools/<qid>/.attempts/<fingerprint>.g<generation>.<token8>/
+```
+
+- pipeline、checkpoint、records、profile、tags、run-meta 和错误文件均先落在该尝试目录。
+- 稳定目录仍是：
+
+```text
+schools/<qid>/<fingerprint>/
+```
+
+- 成功且队列租约通过 promotion fence 后，才通过同文件系统 rename 提升到稳定目录。
+- 已存在的稳定目录会先移动到：
+
+```text
+schools/<qid>/.retired/<fingerprint>.<timestamp>.g<old-generation>/
+```
+
+- 提升锁为 `state/locks/promote-<qid+fingerprint hash>.lock`；提升前比较稳定 `run-meta.json.lease_generation`，更旧 generation 不得覆盖更新的已提升产物。
+- 租约失效时不提升、不 ack；尝试目录保留用于审计，`run-meta.json` 写入 `promotion_state=rejected_lease`。
+- 失败尝试同样保留在 `.attempts/`，不会覆盖上一份稳定成功产物。
+- `_school_status()` 同时统计稳定 run-meta 与 `.attempts/*/run-meta.json`；merge 仍只读取已提升的稳定完整目录，不合并未确认尝试。
+- `run-meta.json` 新增 `attempt_id`、`attempt_dir`、`lease_generation`、`promotion_state`、`promotion_generation`、`lease_fenced_at` 等字段。
+- `last-pass.json` 对 fencing 拒绝记录 `deferred="lease_fenced"`、`queue_status`、`lease_generation` 和原因。
+
+### 7.3 追加测试
+
+`tests/test_176_lock_acceptance.py` 新增：
+
+- 过期后、recover 前，旧 token 的 ack/nack/defer 均失败且不增加 attempts/defer_count。
+- `recover_expired()` 后同名 `production-227` 重新领取会获得不同 token 和更大 generation；旧 token 三路径仍失败，新 token 可正常 ack。
+- `protect_artifact_promotion()` 拒绝旧 token、允许当前 generation。
+- 尝试目录与稳定 fingerprint 目录隔离。
+- 当前 generation 可原子提升；更旧 generation 不能覆盖较新的稳定产物，且旧尝试目录保留。
+- 完整 `run_school()` 在 promotion fence 失败时不提升、不 ack、不发成功 task 事件，产物和最终 meta 留在 `.attempts/`。
+
+`tests/test_queue.py` 的 dead-letter 用例改为在每次退避到期后重新 claim，符合“nack 释放租约后不能对 pending 行重复提交”的新状态机。
+
+最终全量命令：
+
+```powershell
+python -X utf8 -B -m unittest discover -s tests -p "test_*.py"
+```
+
+结果：
+
+```text
+Ran 171 tests in 59.132s
+OK (skipped=10, expected failures=1)
+```
+
+### 7.4 仍保留的边界
+
+- 文件系统提升与 SQLite ack 不是跨系统分布式事务；当前用“短 promotion 宽限 + generation 比较 + 旧目录备份”缩小窗口。若提升后、ack 前进程崩溃，稳定目录可能已是完整产物而队列仍需重跑；下一次有效领取会通过稳定 complete meta 复用并 ack。
+- 未传 `lease_token` 的兼容 API 仍只做 owner/有效期校验；所有当前生产路径均传 token，Leo 若直接调用队列 API 也应使用 claim 返回的 token。
+- 本次仍未部署 227、未重启、未重投 dead、未重扫或调用真实模型。

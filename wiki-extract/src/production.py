@@ -47,6 +47,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from .atomicio import fsync_directory
 from .adapters import (
     AdapterError,
     CachedWikipediaAdapter,
@@ -91,6 +92,11 @@ CACHE_LOCK_WAIT = 300.0
 CACHE_LOCK_POLL = 0.2
 CACHE_DEFER_BASE = 5.0
 CACHE_DEFER_CAP = 300.0
+PROMOTION_GRACE_SECONDS = 30.0
+
+
+class LeaseFenced(RuntimeError):
+    """A stale lease generation attempted a terminal commit or promotion."""
 
 
 def _utc_ts(value: str) -> float:
@@ -664,10 +670,65 @@ def _report_output(ctx: Context, qid: str, school: Path, fp: str) -> None:
             ctx.emitter.output("updated", updated, f"{partition}:{qid}:updated:{fp}")
 
 
+def _attempt_directory(ctx: Context, qid: str, fingerprint: str, msg) -> Path:
+    generation = int(getattr(msg, "lease_generation", 0) or 0)
+    token = getattr(msg, "lease_token", None) or uuid.uuid4().hex
+    safe_token = "".join(ch for ch in str(token)[:12] if ch.isalnum()) or "notoken"
+    return ctx.schools / qid / ".attempts" / f"{fingerprint}.g{generation}.{safe_token}"
+
+
+def _promote_attempt_directory(ctx: Context, src: Path, dst: Path, *,
+                               qid: str, fingerprint: str,
+                               generation: int) -> None:
+    """Atomically promote one fenced attempt directory to the stable run dir.
+
+    The caller must already have extended/validated the queue lease.  A
+    cross-process promotion lock plus the persisted generation prevents an old
+    attempt from replacing a newer promoted result.  The previous stable tree is
+    renamed aside rather than deleted, giving a local rollback path.
+    """
+    lock_name = hashlib.sha256(f"{qid}\0{fingerprint}".encode()).hexdigest()[:24]
+    lock = BatchLock(ctx.state / "locks" / f"promote-{lock_name}.lock", ctx.owner)
+    acquire_with_wait(lock, wait=10.0, poll=0.05)
+    backup: Path | None = None
+    try:
+        dst_meta = dst / "run-meta.json"
+        if dst_meta.is_file():
+            try:
+                current = json.loads(dst_meta.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                current = {}
+            current_generation = int(current.get("lease_generation") or 0)
+            if current_generation > generation:
+                raise LeaseFenced(
+                    f"refusing generation {generation} over {current_generation}"
+                )
+
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        if dst.exists():
+            retired_root = dst.parent / ".retired"
+            retired_root.mkdir(parents=True, exist_ok=True)
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+            backup = retired_root / f"{fingerprint}.{stamp}.g{generation}"
+            shutil.move(str(dst), str(backup))
+        try:
+            shutil.move(str(src), str(dst))
+        except BaseException:
+            if backup is not None and backup.exists() and not dst.exists():
+                shutil.move(str(backup), str(dst))
+            raise
+        fsync_directory(dst.parent)
+    finally:
+        lock.release()
+
+
 def run_school(ctx: Context, msg) -> dict[str, Any]:
     qid = msg.qid
     item = msg.as_input()
     task_id = task_event_id(msg)
+    lease_token = getattr(msg, "lease_token", None)
+    lease_generation = int(getattr(msg, "lease_generation", 0) or 0)
+    lease_owner = getattr(msg, "lease_owner", None) or ctx.owner
     before = _snapshot_cache(ctx)
 
     disc: dict[str, Any] | None = None
@@ -700,28 +761,40 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
         # failed attempt and must not produce a second task event downstream.
         disc = discover(ctx, item)
         fp = fingerprint(qid, disc["revisions"], disc["primary"], _versions(ctx))
-        school = ctx.schools / qid / fp
-        school.mkdir(parents=True, exist_ok=True)
-        meta_path = school / "run-meta.json"
+        stable_school = ctx.schools / qid / fp
+        stable_meta_path = stable_school / "run-meta.json"
 
         existing: dict[str, Any] = {}
-        if meta_path.is_file():
+        if stable_meta_path.is_file():
             try:
-                existing = json.loads(meta_path.read_text(encoding="utf-8"))
+                existing = json.loads(stable_meta_path.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 existing = {}
 
         if existing.get("status") == "complete" and existing.get("validation", {}).get("ok"):
             # Stable run dir already validated for this fingerprint: no re-run,
             # and therefore no task event — a reuse is not an attempt.
-            ctx.queue.ack(qid, EXTRACTION_VERSION, disc["revisions"], owner=ctx.owner,
-                          digest=digest_item(dict(item, revisions=disc["revisions"]),
-                                             EXTRACTION_VERSION))
+            if not ctx.queue.ack(
+                qid, EXTRACTION_VERSION, disc["revisions"], owner=lease_owner,
+                lease_token=lease_token,
+                digest=digest_item(dict(item, revisions=disc["revisions"]),
+                                   EXTRACTION_VERSION),
+            ):
+                raise LeaseFenced(f"stale lease cannot reuse completed run for {qid}")
             return {"qid": qid, "ok": True, "reused": True, "fingerprint": fp}
+
+        # Discovery may have taken long enough for the lease to expire. Do not
+        # create an attempt tree unless this generation is still active.
+        if not ctx.queue.lease_active(qid, owner=lease_owner, lease_token=lease_token):
+            raise LeaseFenced(f"lease lost before attempt artifacts for {qid}")
+
+        school = _attempt_directory(ctx, qid, fp, msg)
+        school.mkdir(parents=True, exist_ok=True)
+        meta_path = school / "run-meta.json"
 
         # Persist the first-run input snapshot and start time so a retry keeps the
         # same input hash (the pipeline refuses a changed live input) and the same
-        # run identity. Recover the first started_at from an older run-meta.json.
+        # run identity. Recover the first started_at from the last promoted meta.
         run_item = dict(item)
         run_item["revisions"] = dict(disc["revisions"])
         if disc["primary"]:
@@ -735,6 +808,8 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
             "contract_version": VERSION, "production_version": PRODUCTION_VERSION,
             "qid": qid, "fingerprint": fp, "status": "running",
             "run_id": ctx.run_id, "attempts": getattr(msg, "attempts", None),
+            "attempt_id": school.name, "lease_generation": lease_generation,
+            "attempt_dir": str(school.relative_to(ctx.batch)),
             "phase": phase, "phase_at": now_iso(),
             "started_at": started_at, "input": persisted_input,
             "input_epoch": ctx.input_epoch, "revisions": disc["revisions"],
@@ -830,30 +905,59 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
                 phase="complete" if ok else phase,
                 validation=validation, profile=profile_counts, profile_mode=profile_mode,
                 tags=tag_count, resolved=resolved, pipeline=result)
+
     write_json(meta_path, meta)
+
+    promotion_generation: int | None = None
+    if ok:
+        # Fence the local promotion window before moving any attempt artifact
+        # into the stable fingerprint directory.
+        promotion_generation = ctx.queue.protect_artifact_promotion(
+            qid, owner=lease_owner, lease_token=lease_token,
+            grace_seconds=PROMOTION_GRACE_SECONDS,
+        )
+        if promotion_generation is None:
+            meta.update(promotion_state="rejected_lease", lease_fenced_at=now_iso())
+            write_json(meta_path, meta)
+            raise LeaseFenced(f"lease lost before promotion for {qid}")
+        meta["promotion_state"] = "ready"
+        meta["promotion_generation"] = promotion_generation
+        write_json(meta_path, meta)
 
     calls = _persisted_calls(ctx, before)
     for call in calls:
         ctx.emitter.usage(call["tokens"], call["call_id"])
-
-    # One task event per actual attempt; a retry is a new claim with a new
-    # identity, and a reused complete run never emits at all.
-    ctx.emitter.task(ok, task_id)
 
     if ok:
         # Only real deltas, keyed by business identity and compared content-wise
         # against the baseline/previous run: a revision bump is "updated", not
         # "everything added again".
         _report_output(ctx, qid, school, fp)
-        ctx.queue.ack(qid, EXTRACTION_VERSION, disc["revisions"], owner=ctx.owner,
-                      digest=digest_item(persisted_input, EXTRACTION_VERSION))
+        _promote_attempt_directory(
+            ctx, school, stable_school, qid=qid, fingerprint=fp,
+            generation=lease_generation,
+        )
+        if not ctx.queue.ack(
+            qid, EXTRACTION_VERSION, disc["revisions"], owner=lease_owner,
+            lease_token=lease_token,
+            digest=digest_item(persisted_input, EXTRACTION_VERSION),
+        ):
+            raise LeaseFenced(f"terminal ack rejected after promotion for {qid}")
+        # One success event only after artifacts are promoted and the queue ack
+        # is fenced to this lease generation.
+        ctx.emitter.task(True, task_id)
     else:
         detail = "validation failed"
         if not resolved:
             detail = "pipeline isolated the school (see errors.jsonl)"
         elif not profile_ok:
             detail = "profile validation failed"
-        ctx.queue.nack(qid, detail, owner=ctx.owner)
+        queue_status = ctx.queue.nack(
+            qid, detail, owner=lease_owner, lease_token=lease_token
+        )
+        ctx.emitter.task(False, task_id)
+        if queue_status == LEASED:
+            raise LeaseFenced(f"terminal nack rejected for {qid}")
     return {"qid": qid, "ok": ok, "fingerprint": fp, "reused": False,
             "records": validation.get("records", 0), "candidates": profile_counts,
             "profile_mode": profile_mode,
@@ -1020,6 +1124,7 @@ def _process_pass(ctx: Context, limit: int) -> dict[str, Any]:
         claimed.append(msg)
     for msg in claimed:
         started = time.monotonic()
+        lease_owner = getattr(msg, "lease_owner", None) or ctx.owner
         # run_school emits exactly one task event per real business attempt,
         # including discovery failure. Cache contention is not a business
         # attempt and is deferred before the generic failure path.
@@ -1027,12 +1132,27 @@ def _process_pass(ctx: Context, limit: int) -> dict[str, Any]:
             result = run_school(ctx, msg)
             result["duration_ms"] = round((time.monotonic() - started) * 1000)
             results.append(result)
+        except LeaseFenced as exc:
+            row = ctx.queue.get(msg.qid)
+            results.append({
+                "qid": msg.qid,
+                "ok": False,
+                "deferred": "lease_fenced",
+                "queue_status": row.status if row else "unknown",
+                "phase": "lease_fence",
+                "run_id": ctx.run_id,
+                "attempts": msg.attempts,
+                "lease_generation": getattr(msg, "lease_generation", 0),
+                "error": str(exc),
+                "duration_ms": round((time.monotonic() - started) * 1000),
+            })
         except CacheContention as exc:
             status = ctx.queue.defer_cache_contention(
                 msg.qid,
                 f"{exc.scope}: {exc}",
                 retry_after=exc.retry_after,
-                owner=ctx.owner,
+                owner=lease_owner,
+                lease_token=msg.lease_token,
                 category=exc.scope,
             )
             row = ctx.queue.get(msg.qid)
@@ -1050,16 +1170,19 @@ def _process_pass(ctx: Context, limit: int) -> dict[str, Any]:
             })
         except RateLimited as exc:
             ctx.queue.set_throttle(exc.retry_after)
-            ctx.queue.nack(msg.qid, "429", backoff=exc.retry_after, owner=ctx.owner)
+            ctx.queue.nack(msg.qid, "429", backoff=exc.retry_after,
+                           owner=lease_owner, lease_token=msg.lease_token)
             results.append({"qid": msg.qid, "ok": False, "rate_limited": True,
                             "retry_after": exc.retry_after,
                             "duration_ms": round((time.monotonic() - started) * 1000)})
         except (MissingPage, AdapterError) as exc:
-            ctx.queue.nack(msg.qid, f"{type(exc).__name__}: {exc}", owner=ctx.owner)
+            ctx.queue.nack(msg.qid, f"{type(exc).__name__}: {exc}",
+                           owner=lease_owner, lease_token=msg.lease_token)
             results.append({"qid": msg.qid, "ok": False, "error": type(exc).__name__,
                             "duration_ms": round((time.monotonic() - started) * 1000)})
         except Exception as exc:  # per-school isolation
-            ctx.queue.nack(msg.qid, f"{type(exc).__name__}: {exc}", owner=ctx.owner)
+            ctx.queue.nack(msg.qid, f"{type(exc).__name__}: {exc}",
+                           owner=lease_owner, lease_token=msg.lease_token)
             results.append({"qid": msg.qid, "ok": False, "error": type(exc).__name__,
                             "duration_ms": round((time.monotonic() - started) * 1000)})
     counts = ctx.queue.counts()
@@ -1142,9 +1265,15 @@ def cmd_consume(args) -> int:
             ctx.close()
 
 
+def _school_meta_paths(ctx: Context):
+    """Promoted run metas plus isolated, not-yet-promoted attempt metas."""
+    yield from ctx.schools.glob("*/*/run-meta.json")
+    yield from ctx.schools.glob("*/.attempts/*/run-meta.json")
+
+
 def _school_status(ctx: Context) -> Counter:
     statuses: Counter = Counter()
-    for meta in ctx.schools.glob("*/*/run-meta.json"):
+    for meta in _school_meta_paths(ctx):
         try:
             statuses[json.loads(meta.read_text(encoding="utf-8")).get("status", "unknown")] += 1
         except (OSError, ValueError):
