@@ -13,7 +13,7 @@ export function articleURL(value, profile) {
   return url.origin + url.pathname;
 }
 
-function timestamp(input) {
+export function timestamp(input) {
   let date = clean(input);
   // Cornell Chronicle uses the RFC 822 US zone abbreviations.
   date = date.replace(/ EST$/, ' -0500').replace(/ EDT$/, ' -0400');

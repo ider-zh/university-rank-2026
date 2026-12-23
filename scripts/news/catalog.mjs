@@ -103,7 +103,7 @@ export function identity(qid) {
   if (suffix.length === 2 && suffix !== 'eu' && suffix !== region) return;
   const allowed = new Set(aliases.map(normalize));
   return {
-    query, host, website: home.href, country: school.countryCode, aliases: [...new Set(aliases)],
+    id: qid, query, host, website: home.href, country: school.countryCode, aliases: [...new Set(aliases)],
     location: profiles.en?.infobox?.find(field => field.key === 'location')?.value,
     matches: label => allowed.has(normalize(label)),
     owns(link) {

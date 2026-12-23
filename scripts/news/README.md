@@ -57,6 +57,44 @@ node scripts/news/collect.mjs Q49112
 
 单测使用模拟适配器和临时数据库。`--inspect` 仅看真实候选，`--verify` 复核前三个真实候选及其原文，两者均不调模型、不启用来源。`--run` 仅在集成方提供 `backend/news/opencode.mjs` 且已配置独立状态库后使用。真实验收可在新测试库运行最后两条，核对 active 证据和重启后官方来源。2026-12-18 真实预检从耶鲁官网发现 [Yale News](https://news.yale.edu/)，核实 [原文之一](https://news.yale.edu/2026/12/16/snapshots-revisit-some-sights-and-sounds-2026) 等三篇。此项未调用 227 模型，未计作官方启用。
 
+## 聚合搜索与每日分散调度
+
+175 分支在不改变默认采集命令的前提下，增加 Google News RSS、GDELT 和多来源并行合并层。聚合结果只进入待审，不直接发布。
+
+```js
+import { collectAggregatedBundle } from './scripts/news/aggregate-runner.mjs';
+const bundle = await collectAggregatedBundle('Q13371', { google: true, gdelt: true });
+// { items, evidence, candidates, errors, providerCounts, duplicates, rateLimited }
+```
+
+- 已知校级/院系 feed、列表、已验证来源和媒体补源通过 `Promise.allSettled` 并行执行；一个来源有稿不再取消其他来源，合并时按 canonical URL、标题和发布日期去重。
+- Google News 查询使用完整校名、`site:` 官方域名、语言/国家版本和 `when:7d`；GDELT 使用 `artlist` JSON、域名和语言过滤。Google 跳转链接在未还原前标记为 `aggregator_redirect_unresolved`，不会冒充官方原文。
+- 官方域名文章可派生院系栏目候选，写入 `aggregate_candidates`，状态固定为 `unverified`；候选不会自动切换 active，仍需既有原文核验流程。
+- 校外媒体保留为 `sourceType: "media"`；同一文章的官方稿、聚合稿和转载稿只保留一个主记录及最多 8 个重复链接证据。
+- 聚合调度使用独立的 `aggregate_schedule`、`aggregate_runs`、`aggregate_seen` 和 `aggregate_candidates` 表。全名单按 UTC 日和 QID 哈希分散到 24 小时，领取租约、失败指数退避、429/503 使用 `Retry-After`，重启后从数据库状态继续。
+- `backend/news/refresh.mjs` 的聚合批次强制 `pending: true`，通过现有 `store.ingest` 进入统一审核库；已持久化的 canonical/标题去重键不会重复入库或重复触发翻译。
+
+调度器环境变量：
+
+| 变量 | 默认值 | 说明 |
+|---|---:|---|
+| `NEWS_AGGREGATE_ENABLED` | `0` | 设为 `1` 启用 loop 内每日聚合调度；不影响一次性 CLI。 |
+| `NEWS_AGGREGATE_DB` | `NEWS_STATE_DB` | 调度、去重和候选 SQLite；建议显式指向私有状态库。 |
+| `NEWS_AGGREGATE_BATCH` | `3` | 每轮领取学校数，限制 1–10。 |
+| `NEWS_AGGREGATE_SPREAD_MS` | `86400000` | 每日名单分散窗口。 |
+| `NEWS_AGGREGATE_SCOPE` | `pilot` | `pilot` 仅五校请求外部聚合源；`all` 允许全名单。 |
+| `NEWS_GOOGLE_NEWS_ENABLED` | `0` | Google News 低频隔离开关；启用后默认也只对五校生效，除非 scope 为 all。 |
+| `NEWS_GDELT_ENABLED` | `1` | GDELT 开关；仍受 pilot/all scope 限制。 |
+| `NEWS_HTTPS_PROXY` / `HTTPS_PROXY` | 空 | 运行时注入的出口代理；凭据只从进程环境读取，不写入仓库、日志或状态库。 |
+
+首批试点为 Harvard、Yale、Oxford、Cambridge、MIT。每日指标可用：
+
+```sh
+node scripts/news/aggregate-status.mjs YYYY-MM-DD
+```
+
+`backend/news/status.mjs` 同时输出 `aggregate` 块，包含当日成功/失败、入库、重复、候选、Google/GDELT/官方来源计数、在途和退避数量。该流程不调用模型；模型翻译仍只由既有翻译队列经 220 New API 执行。
+
 ## 覆盖报告
 
 [逐校清单](../../reports/news-coverage.json) 使用当前 1,000 校为分母，含每校配置、别名、官网、地点、尝试阶段和代表链接。`configured` 表示已配置未抽测，`fresh` 为实测近期有稿，`empty` 为存在可解析过期稿件但无新稿，`restricted` 为无稿且请求受限或失败，`pending` 为未抽测或证据不足。总配置数独立统计。未抽测学校不会因有检索身份而计入覆盖。

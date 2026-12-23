@@ -65,10 +65,36 @@ const latest = ids.filter(id => read(id).attemptedAt)
   });
 const next = db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='discovery_schedule'").get()
   ? db.prepare('SELECT next FROM discovery_schedule WHERE id=1').get()?.next : null;
+let aggregate = { available: false };
+try {
+  const hasAggregate = state.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='aggregate_runs'").get();
+  if (hasAggregate) {
+    const day = new Date(now).toISOString().slice(0, 10);
+    aggregate = {
+      available: true,
+      day,
+      runs: state.prepare(`SELECT count(*) AS started,
+        sum(CASE WHEN status='ok' THEN 1 ELSE 0 END) AS succeeded,
+        sum(CASE WHEN status='failed' THEN 1 ELSE 0 END) AS failed,
+        sum(fetched) AS fetched,sum(accepted) AS accepted,sum(duplicates) AS duplicates,
+        sum(candidates) AS candidates,sum(google) AS google,sum(gdelt) AS gdelt,sum(official) AS official
+        FROM aggregate_runs WHERE day=?`).get(day),
+      schedule: state.prepare(`SELECT count(*) AS total,
+        sum(CASE WHEN last_day=? AND last_status='ok' THEN 1 ELSE 0 END) AS completedToday,
+        sum(CASE WHEN lease_until>? THEN 1 ELSE 0 END) AS inFlight,
+        sum(CASE WHEN backoff_until>? THEN 1 ELSE 0 END) AS backingOff
+        FROM aggregate_schedule`).get(day, now, now),
+      candidates: Object.fromEntries(state.prepare(`SELECT status,count(*) AS total
+        FROM aggregate_candidates GROUP BY status`).all().map(r => [r.status, r.total])),
+    };
+  }
+} catch {
+  aggregate = { available: false };
+}
 console.log(JSON.stringify({
   release, asOf: new Date(now).toISOString(), all: summary(ids), configured: summary([...configured]),
   outsideConfigured: summary(extra), approved: news.length, translated, available, details,
-  inFlight, reasons, nextDiscovery: next ? new Date(next).toISOString() : null, latest,
+  inFlight, reasons, nextDiscovery: next ? new Date(next).toISOString() : null, aggregate, latest,
 }, null, 2));
 state.close();
 db.close();
