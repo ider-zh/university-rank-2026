@@ -1,0 +1,34 @@
+{
+  "claims": {
+    "P37": [
+      {
+        "id": "Q666666$cd001",
+        "mainsnak": {
+          "datavalue": {
+            "value": {
+              "id": "Q7850"
+            }
+          },
+          "snaktype": "value"
+        }
+      }
+    ]
+  },
+  "id": "Q666666",
+  "labels": {
+    "en": "Conflict University (fixture)",
+    "zh": "冲突大学（夹具）"
+  },
+  "lastrevid": 2100000007,
+  "retrieved_at": "2026-12-18T11:00:00Z",
+  "sitelinks": {
+    "enwiki": {
+      "site": "enwiki",
+      "title": "Conflict University (fixture)"
+    },
+    "zhwiki": {
+      "site": "zhwiki",
+      "title": "冲突大学（夹具）"
+    }
+  }
+}

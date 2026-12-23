@@ -1,0 +1,28 @@
+{
+  "attempts": 62,
+  "calls_reused": 8,
+  "changes": {
+    "candidate-facts": 24,
+    "candidate-tags": 81
+  },
+  "end": "2026-12-18T12:07:23Z",
+  "errors": {},
+  "events": {
+    "heartbeat": 6,
+    "output": 2,
+    "task": 62,
+    "usage": 34
+  },
+  "heartbeat_times": [
+    1797595517,
+    1797595547,
+    1797595577,
+    1797595607,
+    1797595637,
+    1797595667
+  ],
+  "max_bytes": 155,
+  "start": "2026-12-18T12:01:41Z",
+  "tokens": 82684,
+  "version": 1
+}

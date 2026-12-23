@@ -1,0 +1,13 @@
+{
+  "contract_version": "1.0.0-draft.3-item101",
+  "run_id": "run-fixture-en-same",
+  "created_at": "2026-12-18T12:00:00Z",
+  "primary_language_policy": {
+    "version": "item101-v1",
+    "evidence_priority": ["official_language_claim", "operator_override", "zh_sitelink", "fixed_priority"],
+    "fixed_priority": ["zh", "de", "fr", "ja", "es", "ru", "ko"]
+  },
+  "items": [
+    {"qid": "Q13371", "expected_name": "Harvard University"}
+  ]
+}

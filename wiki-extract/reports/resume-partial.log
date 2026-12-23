@@ -1,0 +1,14 @@
+{
+  "out": "out\\resume",
+  "rows": 18,
+  "errors": 0,
+  "resolved": 2,
+  "isolated": 0,
+  "validation_ok": true,
+  "validation": {
+    "ok": true,
+    "issues": [],
+    "records": 18,
+    "errors": 0
+  }
+}

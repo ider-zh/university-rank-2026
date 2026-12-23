@@ -1,0 +1,250 @@
+[
+  {
+    "qid": "Q16952",
+    "name": "北京大学",
+    "school": "Peking University",
+    "country": "CN",
+    "title": "Peking University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q16955",
+    "name": "清华大学",
+    "school": "Tsinghua University",
+    "country": "CN",
+    "title": "Tsinghua University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q1074103",
+    "name": "中国科学技术大学",
+    "school": "University of Science and Technology of China",
+    "country": "CN",
+    "title": "University of Science and Technology of China",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q495015",
+    "name": "复旦大学",
+    "school": "Fudan University",
+    "country": "CN",
+    "title": "Fudan University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q178972",
+    "name": "中山大学",
+    "school": "Sun Yat-sen University",
+    "country": "CN",
+    "title": "Sun Yat-sen University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q604470",
+    "name": "山东大学",
+    "school": "Shandong University",
+    "country": "CN",
+    "title": "Shandong University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q1432030",
+    "name": "吉林大学",
+    "school": "Jilin University",
+    "country": "CN",
+    "title": "Jilin University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q13371",
+    "name": "哈佛大学",
+    "school": "Harvard University",
+    "country": "US",
+    "title": "Harvard University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q49108",
+    "name": "麻省理工学院",
+    "school": "Massachusetts Institute of Technology",
+    "country": "US",
+    "title": "Massachusetts Institute of Technology",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q41506",
+    "name": "斯坦福大学",
+    "school": "Stanford University",
+    "country": "US",
+    "title": "Stanford University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q161562",
+    "name": "加州理工学院",
+    "school": "California Institute of Technology",
+    "country": "US",
+    "title": "California Institute of Technology",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q190080",
+    "name": "卡内基梅隆大学",
+    "school": "Carnegie Mellon University",
+    "country": "US",
+    "title": "Carnegie Mellon University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q864855",
+    "name": "佐治亚理工学院",
+    "school": "Georgia Tech",
+    "country": "US",
+    "title": "Georgia Tech",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q193727",
+    "name": "约翰·霍普金斯大学",
+    "school": "Johns Hopkins University",
+    "country": "US",
+    "title": "Johns Hopkins University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q168756",
+    "name": "加州大学伯克利分校",
+    "school": "University of California, Berkeley",
+    "country": "US",
+    "title": "University of California, Berkeley",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q174710",
+    "name": "加州大学洛杉矶分校",
+    "school": "University of California, Los Angeles",
+    "country": "US",
+    "title": "University of California, Los Angeles",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q622664",
+    "name": "圣迭戈加利福尼亚大学",
+    "school": "University of California, San Diego",
+    "country": "US",
+    "title": "University of California, San Diego",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q1061104",
+    "name": "加州大学旧金山分校医学院",
+    "school": "University of California, San Francisco",
+    "country": "US",
+    "title": "University of California, San Francisco",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q49213",
+    "name": "得克萨斯大学奥斯汀分校",
+    "school": "University of Texas at Austin",
+    "country": "US",
+    "title": "University of Texas at Austin",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q739627",
+    "name": "宾夕法尼亚州立大学",
+    "school": "Pennsylvania State University",
+    "country": "US",
+    "title": "Pennsylvania State University",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q457281",
+    "name": "伊利诺伊大学厄巴纳-香槟分校",
+    "school": "University of Illinois Urbana–Champaign",
+    "country": "US",
+    "title": "University of Illinois Urbana-Champaign",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q955764",
+    "name": "伊利诺大学芝加哥分校",
+    "school": "University of Illinois at Chicago",
+    "country": "US",
+    "title": "University of Illinois Chicago",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q15142",
+    "name": "马萨诸塞州立大学艾莫斯特分校",
+    "school": "University of Massachusetts Amherst",
+    "country": "US",
+    "title": "University of Massachusetts Amherst",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q34433",
+    "name": "牛津大学",
+    "school": "University of Oxford",
+    "country": "GB",
+    "title": "University of Oxford",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q35794",
+    "name": "剑桥大学",
+    "school": "University of Cambridge",
+    "country": "GB",
+    "title": "University of Cambridge",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q193196",
+    "name": "伦敦大学学院",
+    "school": "University College London",
+    "country": "GB",
+    "title": "University College London",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q189022",
+    "name": "伦敦帝国学院",
+    "school": "Imperial College London",
+    "country": "GB",
+    "title": "Imperial College London",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q174570",
+    "name": "伦敦政治经济学院",
+    "school": "London School of Economics and Political Science",
+    "country": "GB",
+    "title": "London School of Economics",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q170027",
+    "name": "伦敦大学",
+    "school": "University of London",
+    "country": "GB",
+    "title": "University of London",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q160302",
+    "name": "爱丁堡大学",
+    "school": "University of Edinburgh",
+    "country": "GB",
+    "title": "University of Edinburgh",
+    "cohort": "item95"
+  },
+  {
+    "qid": "Q4881210",
+    "name": "北京邮电大学",
+    "school": "Beijing University of Posts and Telecommunications",
+    "country": "CN",
+    "title": "Beijing University of Posts and Telecommunications",
+    "cohort": "control"
+  }
+]

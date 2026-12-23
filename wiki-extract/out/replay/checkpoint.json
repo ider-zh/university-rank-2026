@@ -1,0 +1,87 @@
+{
+  "contract_version": "1.0.0-draft.3-item101",
+  "done": {
+    "Q13371": {
+      "ids": [
+        "evi.cb54e9c7241875f19160c6b2",
+        "idn.daf4e82f3e0c3d6a254fc18d",
+        "nam.1904cf414655f8930cf9bc27",
+        "obs.fb7ba0a3c963b415a9732fe6",
+        "rev.56794c6b84d5b5273984a6a2",
+        "obs.50a5b2619db216d910f12939",
+        "rev.f2265243ca2c98b5a207a5f9"
+      ],
+      "status": "resolved"
+    },
+    "Q16955": {
+      "ids": [
+        "evi.43d58fd866aa14e5ddcef771",
+        "evi.31d5489dca0a05cb8ea5fc9b",
+        "idn.e66e94e5e8fb6fc63777e69b",
+        "nam.849e302aba418f63a7f0f4bd",
+        "nam.360fa2b5e844d57672d0c713",
+        "obs.948baa1c75a347868a0338f7",
+        "rev.78ef30cccdba90bebe2e9ad5",
+        "obs.575495a35bfe045807e650bb",
+        "rev.3330a7debe9e464b68dc4fb8",
+        "obs.fd9857e109b1a13599959636",
+        "rev.8a65b7971de5a6c99b2d8532"
+      ],
+      "status": "resolved"
+    },
+    "Q172713": {
+      "ids": [
+        "evi.f51480ea10f6ef1b68d86e71",
+        "evi.1025b947c266ad1e74486429",
+        "idn.73d492b277373a3965e9c013",
+        "nam.2f0d2a8f6e2d6732cf8f1d3c",
+        "nam.88186e573d5de3492101efc9",
+        "obs.752f16f1a52b3efdddc569ff",
+        "rev.771ee1b1dd26e373d07d8e6c",
+        "obs.37aa82df76e457376c26b47c",
+        "rev.d53a9801246de488ba7f3989",
+        "obs.364a5ddada84125de86e6b5b",
+        "rev.dee7223d0cf57a7153a935fb"
+      ],
+      "status": "resolved"
+    },
+    "Q666666": {
+      "ids": [
+        "evi.101872f46571b16b47d07e1f",
+        "evi.b71496b7fbe0afd2039b99c4",
+        "idn.dc077d80673e843d07e43654",
+        "nam.fd4dde3f14ae03c5dd5d6ddc",
+        "nam.dabeebf4232d234bb3a3564b",
+        "obs.481b5e62b4b832a0ac5aa409",
+        "rev.fbb18e15893c03835d963aa6",
+        "obs.3d71f59acae527406070f452",
+        "rev.98c930aa8eab434ff3454828",
+        "obs.c68045beac9e0213f4dced6a",
+        "rev.0fe54f2927fa540e10eb5723"
+      ],
+      "status": "resolved"
+    },
+    "Q777777": {
+      "ids": [],
+      "status": "resolved"
+    },
+    "Q888888": {
+      "ids": [
+        "evi.cde71bc46d963537eba62be8",
+        "idn.f096de70372455bc76ab0fb8",
+        "nam.716dc6c12f2ecda70b6e95ad",
+        "obs.761a4edbc65270e76476d696",
+        "rev.7b02997876e500d6799ba1f5",
+        "obs.befcd0618b0de6970024e5aa",
+        "rev.503d0d39b112c4aa0c5bc4ee"
+      ],
+      "status": "resolved"
+    },
+    "Q999999": {
+      "ids": [],
+      "status": "resolved"
+    }
+  },
+  "failed": {},
+  "run_id": "run-fixture-main"
+}

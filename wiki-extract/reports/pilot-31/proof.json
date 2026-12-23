@@ -1,0 +1,113 @@
+{
+  "binding_sha256": "e6100426ed1aeee814d8835d3c283b7fbbdd7df0c24a9df6213d96f4906a7cf1",
+  "calls_verified": 42,
+  "coverage": {
+    "control": {
+      "by_label": {
+        "ivy_league": {
+          "unknown": 1
+        },
+        "project_211": {
+          "single_source": 1
+        },
+        "project_985": {
+          "unknown": 1
+        }
+      },
+      "decisions": {
+        "supported": 1,
+        "unknown": 2
+      },
+      "evidence_states": {
+        "single_source": 1,
+        "unknown": 2
+      },
+      "listed_but_unresolved": [],
+      "reference_matches": 1,
+      "rows": 3,
+      "schools": 1,
+      "supported_not_listed": []
+    },
+    "item95": {
+      "by_label": {
+        "ivy_league": {
+          "dual_source": 1,
+          "unknown": 29
+        },
+        "project_211": {
+          "dual_source": 4,
+          "review": 3,
+          "unknown": 23
+        },
+        "project_985": {
+          "dual_source": 4,
+          "review": 3,
+          "unknown": 23
+        }
+      },
+      "decisions": {
+        "conflict": 6,
+        "supported": 9,
+        "unknown": 75
+      },
+      "evidence_states": {
+        "dual_source": 9,
+        "review": 6,
+        "unknown": 75
+      },
+      "listed_but_unresolved": [
+        "tag.Q1074103.project_211.1995",
+        "tag.Q1074103.project_985.1998",
+        "tag.Q1432030.project_211.1995",
+        "tag.Q1432030.project_985.1998",
+        "tag.Q178972.project_211.1995",
+        "tag.Q178972.project_985.1998"
+      ],
+      "reference_matches": 15,
+      "rows": 90,
+      "schools": 30,
+      "supported_not_listed": []
+    }
+  },
+  "files_compared": 33,
+  "manifest": {
+    "adapter_versions": {
+      "extraction": "opencode-local-v2",
+      "validation": "jsonschema-draft2020-12-v1",
+      "wikidata_mapping": "http-220-content-v2",
+      "wikipedia": "http-220-content-v2"
+    },
+    "cache_hits": 39,
+    "cache_misses": 0,
+    "checkpoint_state": "complete",
+    "cloud_fallback": false,
+    "contract_version": "1.0.0-draft.4-item101",
+    "counts_by_kind": {
+      "Evidence": 67,
+      "Identity": 31,
+      "Name": 39,
+      "Observation": 28,
+      "Review": 28
+    },
+    "ended_at": "2026-12-18T12:07:46Z",
+    "input_sha256": "08b3cb2b051ea7ef5e7bd2d1326a2b65ef26d95edf0079a7196be4f10bfde874",
+    "model": "newapi/qwen4-35b-a3b",
+    "rate_limit_events": 0,
+    "records_sha256": "4e7f01cf6e4ae00f4fb85db5995095b71923d63339a393a9bc5111cd2c0bca95",
+    "replay_consistent": true,
+    "rows": 193,
+    "run_id": "run-227-item95-20261218",
+    "started_at": "2026-12-18T11:58:27Z",
+    "wikipedia_body_binding": "revision_bound"
+  },
+  "offline_replay": true,
+  "queries_checked": 127,
+  "tag_files_identical": 3,
+  "tag_sha256": "9588214162e9b35bc4be867ccadda23dd93cb790e8911830a745a61089a6ef29",
+  "validated": {
+    "errors": 0,
+    "issues": [],
+    "ok": true,
+    "records": 193
+  }
+}

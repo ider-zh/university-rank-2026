@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-18",
+  "purpose": "Extensible label dictionary for independent validation of university tag extraction. Not an extractor.",
+  "relationTypes": {
+    "league_membership": "联盟成员：当前有效的会员关系，正例可由联盟官方/权威来源直接采信",
+    "historical_program_selection": "历史项目入选：已结束的政府项目，必须带统计期/有效期，不能当作当前身份"
+  },
+  "evidenceStatus": {
+    "single_source": "仅一路直接证据，采信并标注来源",
+    "dual_source": "Wikidata 与 Wikipedia 两路独立证据一致",
+    "unknown": "缺少证据，不推断",
+    "review": "证据冲突或主体歧义，进入人工复核"
+  },
+  "labels": [
+    {
+      "id": "ivy_league",
+      "stableId": "label:ivy_league:v1",
+      "relationType": "league_membership",
+      "aliases": {
+        "en": ["Ivy League", "Ivy League athletic conference"],
+        "zh": ["常春藤盟校", "常春藤联盟", "Ivy 联盟"],
+        "ja": ["アイビー・リーグ"]
+      },
+      "wikidata": {
+        "entity": "Q49113",
+        "entityLabel": {"en": "Ivy League", "description": "athletic conference of 8 American universities"},
+        "property": "P463",
+        "propertyLabel": "member of",
+        "object": "Q49113",
+        "qualifiers": [],
+        "validity": {"start": "1954", "end": null, "verified": false, "note": "Wikidata P463 claim on Harvard has no start/end qualifier; 1954 is common knowledge, not from the snapshot statement"}
+      },
+      "wikipedia": {
+        "enTitle": "Ivy League",
+        "zhTitle": "常春藤盟校",
+        "extractionTarget": "英文及学校主语言正文中的成员表述，须记录原句、主体、语言、修订号"
+      },
+      "decisionRule": "仅成员关系直接证据可采信；提及、否定、校区隶属（如 Harvard Medical School）、别校比较不得推为成员",
+      "verification": "verified_live_2026-12-18"
+    },
+    {
+      "id": "project_985",
+      "stableId": "label:project_985:v1",
+      "relationType": "historical_program_selection",
+      "aliases": {
+        "en": ["Project 985"],
+        "zh": ["985工程", "985 工程", "985高校", "985院校"]
+      },
+      "wikidata": {
+        "entity": "Q2502602",
+        "entityLabel": {"en": "Project 985", "description": "former Chinese higher education project (1998-2016)"},
+        "property": "P1416",
+        "propertyLabel": "affiliation",
+        "object": "Q2502602",
+        "qualifiers": [],
+        "validity": {"start": "1998", "end": "2016", "verified": false, "note": "年份来自 Wikidata 实体描述，不是机构侧声明限定符；必须独立判定，不能由 211 推断"}
+      },
+      "wikipedia": {
+        "zhTitle": "985工程",
+        "enTitle": "Project 985",
+        "extractionTarget": "正文中的入选表述，须记录原句、主体、语言、修订号"
+      },
+      "decisionRule": "仅明确入选表述可采信；985 与 211 独立判定；历史项目必须带时期，不表示当前项目仍在运行",
+      "verification": "verified_live_2026-12-18"
+    },
+    {
+      "id": "project_211",
+      "stableId": "label:project_211:v1",
+      "relationType": "historical_program_selection",
+      "aliases": {
+        "en": ["Project 211"],
+        "zh": ["211工程", "211 工程", "211高校", "211院校"]
+      },
+      "wikidata": {
+        "entity": "Q1970502",
+        "entityLabel": {"en": "Project 211", "description": "former Chinese plan for higher education (1995–2016)"},
+        "property": "P1416",
+        "propertyLabel": "affiliation",
+        "object": "Q1970502",
+        "qualifiers": [],
+        "validity": {"start": "1995", "end": "2016", "verified": false, "note": "年份来自 Wikidata 实体描述；仅有 211 不等于 985"}
+      },
+      "wikipedia": {
+        "zhTitle": "211工程",
+        "enTitle": "Project 211",
+        "extractionTarget": "正文中的入选表述，须记录原句、主体、语言、修订号"
+      },
+      "decisionRule": "仅明确入选表述可采信；不能由提及、比较、校区隶属推断；与 985 独立判定",
+      "verification": "verified_live_2026-12-18"
+    }
+  ],
+  "verificationNotes": [
+    "Ivy League 的 Wikidata 实体不是 Q1295530（那是地名卡鲁塔拉）；正确为 Q49113。",
+    "985/211 不是 Q1750351/Q1750352（分别是德国电视电影与 Tord）；正确为 Q2502602/Q1970502。",
+    "常春藤成员关系在哈佛使用 P463（member of）→ Q49113；MIT 未检出该声明。",
+    "985/211 在北京大学使用 P1416（affiliation）→ Q2502602 / Q1970502，不是 P463。",
+    "以上为 2026-12-18 实时 Wikidata 查询；本地 20261207 快照的 lastrevid/限定符仍待 with snapshot 版本核对。",
+    "Wikimedia 在一次实体请求中返回 HTTP 429（Too many requests），已按退避停止重试，不再并发拉取。"
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "contract_version": "1.0.0-draft.4-item101",
+  "created_at": "2026-12-18T11:58:27Z",
+  "items": [
+    {
+      "expected_name": "Peking University",
+      "forced_primary_language": "zh",
+      "qid": "Q16952",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1388081922,
+        "zh": 95732263
+      }
+    },
+    {
+      "expected_name": "Tsinghua University",
+      "forced_primary_language": "zh",
+      "qid": "Q16955",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391918420,
+        "zh": 95732274
+      }
+    },
+    {
+      "expected_name": "University of Science and Technology of China",
+      "forced_primary_language": "zh",
+      "qid": "Q1074103",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1390181934,
+        "zh": 95795559
+      }
+    },
+    {
+      "expected_name": "Fudan University",
+      "forced_primary_language": "zh",
+      "qid": "Q495015",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1392121403,
+        "zh": 96071475
+      }
+    },
+    {
+      "expected_name": "Sun Yat-sen University",
+      "forced_primary_language": "zh",
+      "qid": "Q178972",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1390941595,
+        "zh": 95989777
+      }
+    },
+    {
+      "expected_name": "Shandong University",
+      "forced_primary_language": "zh",
+      "qid": "Q604470",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1390578577,
+        "zh": 96071515
+      }
+    },
+    {
+      "expected_name": "Jilin University",
+      "forced_primary_language": "zh",
+      "qid": "Q1432030",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391213422,
+        "zh": 94519984
+      }
+    },
+    {
+      "expected_name": "Harvard University",
+      "forced_primary_language": "en",
+      "qid": "Q13371",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1389574589
+      }
+    },
+    {
+      "expected_name": "Massachusetts Institute of Technology",
+      "forced_primary_language": "en",
+      "qid": "Q49108",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391714896
+      }
+    },
+    {
+      "expected_name": "Stanford University",
+      "forced_primary_language": "en",
+      "qid": "Q41506",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1392142051
+      }
+    },
+    {
+      "expected_name": "California Institute of Technology",
+      "forced_primary_language": "en",
+      "qid": "Q161562",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391052214
+      }
+    },
+    {
+      "expected_name": "Carnegie Mellon University",
+      "forced_primary_language": "en",
+      "qid": "Q190080",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1388911162
+      }
+    },
+    {
+      "expected_name": "Georgia Tech",
+      "forced_primary_language": "en",
+      "qid": "Q864855",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391268117
+      }
+    },
+    {
+      "expected_name": "Johns Hopkins University",
+      "forced_primary_language": "en",
+      "qid": "Q193727",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1390199772
+      }
+    },
+    {
+      "expected_name": "University of California, Berkeley",
+      "forced_primary_language": "en",
+      "qid": "Q168756",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1392158342
+      }
+    },
+    {
+      "expected_name": "University of California, Los Angeles",
+      "forced_primary_language": "en",
+      "qid": "Q174710",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391698858
+      }
+    },
+    {
+      "expected_name": "University of California, San Diego",
+      "forced_primary_language": "en",
+      "qid": "Q622664",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1387107689
+      }
+    },
+    {
+      "expected_name": "University of California, San Francisco",
+      "forced_primary_language": "en",
+      "qid": "Q1061104",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1384210005
+      }
+    },
+    {
+      "expected_name": "University of Texas at Austin",
+      "forced_primary_language": "en",
+      "qid": "Q49213",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1389230622
+      }
+    },
+    {
+      "expected_name": "Pennsylvania State University",
+      "forced_primary_language": "en",
+      "qid": "Q739627",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391419809
+      }
+    },
+    {
+      "expected_name": "University of Illinois Urbana-Champaign",
+      "forced_primary_language": "en",
+      "qid": "Q457281",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391838478
+      }
+    },
+    {
+      "expected_name": "University of Illinois Chicago",
+      "forced_primary_language": "en",
+      "qid": "Q955764",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391404184
+      }
+    },
+    {
+      "expected_name": "University of Massachusetts Amherst",
+      "forced_primary_language": "en",
+      "qid": "Q15142",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1392010094
+      }
+    },
+    {
+      "expected_name": "University of Oxford",
+      "forced_primary_language": "en",
+      "qid": "Q34433",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1389898892
+      }
+    },
+    {
+      "expected_name": "University of Cambridge",
+      "forced_primary_language": "en",
+      "qid": "Q35794",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1390665054
+      }
+    },
+    {
+      "expected_name": "University College London",
+      "forced_primary_language": "en",
+      "qid": "Q193196",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391942188
+      }
+    },
+    {
+      "expected_name": "Imperial College London",
+      "forced_primary_language": "en",
+      "qid": "Q189022",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1390445782
+      }
+    },
+    {
+      "expected_name": "London School of Economics",
+      "forced_primary_language": "en",
+      "qid": "Q174570",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391310618
+      }
+    },
+    {
+      "expected_name": "University of London",
+      "forced_primary_language": "en",
+      "qid": "Q170027",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1387171694
+      }
+    },
+    {
+      "expected_name": "University of Edinburgh",
+      "forced_primary_language": "en",
+      "qid": "Q160302",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391619488
+      }
+    },
+    {
+      "expected_name": "Beijing University of Posts and Telecommunications",
+      "forced_primary_language": "zh",
+      "qid": "Q4881210",
+      "reason": "Item 95 / control language by country, verified sitelinks",
+      "revisions": {
+        "en": 1391061522,
+        "zh": 94519939
+      }
+    }
+  ],
+  "primary_language_policy": {
+    "evidence_priority": [
+      "operator_override"
+    ],
+    "version": "pilot-v1"
+  },
+  "run_id": "run-227-item95-20261218"
+}

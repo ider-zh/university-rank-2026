@@ -1,0 +1,14 @@
+{
+  "out": "out\\other-lang",
+  "rows": 11,
+  "errors": 0,
+  "resolved": 1,
+  "isolated": 0,
+  "validation_ok": true,
+  "validation": {
+    "ok": true,
+    "issues": [],
+    "records": 11,
+    "errors": 0
+  }
+}

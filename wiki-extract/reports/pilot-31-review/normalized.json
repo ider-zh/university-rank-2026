@@ -1,0 +1,109 @@
+{
+  "five": {
+    "a": "f74df60 live-cases",
+    "a_count": 5,
+    "b": "pilot-31-review subset",
+    "b_count": 5,
+    "conflicts": [],
+    "differences": [],
+    "matched": 5,
+    "only_in_a": [],
+    "only_in_b": []
+  },
+  "original_vs_reviewed": {
+    "a": "wiki-extract\\reports\\pilot-31\\tag-records.jsonl",
+    "a_count": 93,
+    "b": "wiki-extract\\reports\\pilot-31-review\\tag-records.jsonl",
+    "b_count": 93,
+    "conflicts": [],
+    "differences": [
+      {
+        "a": "conflict",
+        "b": "supported",
+        "field": "decision",
+        "label": "project_211",
+        "qid": "Q1074103"
+      },
+      {
+        "a": "review",
+        "b": "dual_source",
+        "field": "evidence_state",
+        "label": "project_211",
+        "qid": "Q1074103"
+      },
+      {
+        "a": "conflict",
+        "b": "supported",
+        "field": "decision",
+        "label": "project_985",
+        "qid": "Q1074103"
+      },
+      {
+        "a": "review",
+        "b": "dual_source",
+        "field": "evidence_state",
+        "label": "project_985",
+        "qid": "Q1074103"
+      },
+      {
+        "a": "conflict",
+        "b": "supported",
+        "field": "decision",
+        "label": "project_211",
+        "qid": "Q1432030"
+      },
+      {
+        "a": "review",
+        "b": "dual_source",
+        "field": "evidence_state",
+        "label": "project_211",
+        "qid": "Q1432030"
+      },
+      {
+        "a": "conflict",
+        "b": "supported",
+        "field": "decision",
+        "label": "project_985",
+        "qid": "Q1432030"
+      },
+      {
+        "a": "review",
+        "b": "dual_source",
+        "field": "evidence_state",
+        "label": "project_985",
+        "qid": "Q1432030"
+      },
+      {
+        "a": "conflict",
+        "b": "supported",
+        "field": "decision",
+        "label": "project_211",
+        "qid": "Q178972"
+      },
+      {
+        "a": "review",
+        "b": "dual_source",
+        "field": "evidence_state",
+        "label": "project_211",
+        "qid": "Q178972"
+      },
+      {
+        "a": "conflict",
+        "b": "supported",
+        "field": "decision",
+        "label": "project_985",
+        "qid": "Q178972"
+      },
+      {
+        "a": "review",
+        "b": "dual_source",
+        "field": "evidence_state",
+        "label": "project_985",
+        "qid": "Q178972"
+      }
+    ],
+    "matched": 93,
+    "only_in_a": [],
+    "only_in_b": []
+  }
+}

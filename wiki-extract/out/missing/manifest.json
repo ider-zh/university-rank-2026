@@ -1,0 +1,24 @@
+{
+  "adapter_versions": {
+    "extraction": "fixture-extract-v1",
+    "validation": "jsonschema-draft2020-12-v1",
+    "wikidata_mapping": "unknown",
+    "wikipedia": "unknown"
+  },
+  "cache_hits": 0,
+  "cache_misses": 0,
+  "checkpoint_state": "complete",
+  "cloud_fallback": false,
+  "contract_version": "1.0.0-draft.3-item101",
+  "counts_by_kind": {},
+  "ended_at": "2026-12-18T11:24:54Z",
+  "input_sha256": "7d1fd4d728b1f23b57f78ccf6eeec37e5e15cf6f1451fb6fd982c518c6dba1de",
+  "model": "newapi/qwen4-35b-a3b",
+  "rate_limit_events": 0,
+  "records_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "replay_consistent": null,
+  "rows": 0,
+  "run_id": "run-fixture-missing",
+  "started_at": "2026-12-18T12:00:00Z",
+  "wikipedia_body_binding": "unbound"
+}

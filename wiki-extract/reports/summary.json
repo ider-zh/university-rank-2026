@@ -1,0 +1,8 @@
+{
+  "contract_version": "1.0.0-draft.3-item101",
+  "main_rows": 47,
+  "main_facts": 13,
+  "replay_rows": 47,
+  "tag_cases": 15,
+  "tests": "19 passed"
+}

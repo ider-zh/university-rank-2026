@@ -1,0 +1,9 @@
+metric,definition_version,unit,dimensions,definition,restriction
+students.headcount,v1,person,{},全校在读学生实有人数,排除新招生与仅本科人数
+faculty.headcount,v1,person,{},教学科研师资实有人数,不得用员工总数替代
+staff.headcount,v1,person,{},员工总人数,含教师时不可再相加
+students.fte,v1,fte,{},在读学生全时当量,不得混用实有人数
+finance.revenue,v1,money,currency+accounting_basis,机构财政收入原币基本单位,核对会计范围和年度
+finance.public_grant,v1,money,currency+accounting_basis,政府拨款原币基本单位,不等于奖助学金
+safety.incidents,v1,incident,category+location,来源定义的安全事件计数,不跨重叠区域相加
+research.works,v1,publication,corpus,指定语料中的成果计数,去重规则与语料版本需固定

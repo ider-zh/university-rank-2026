@@ -1,0 +1,70 @@
+[
+  {
+    "evidence_origins": [
+      "real_wikidata"
+    ],
+    "evidence_status": "single_source",
+    "fixture": false,
+    "label": "project_211",
+    "outcome": "supported",
+    "period": {
+      "end": "2016",
+      "start": "1995",
+      "verified": false
+    },
+    "qid": "Q16952",
+    "record_id": "tag.Q16952.project_211.1995",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "claim_id": "claim id Q16952$E47A301E-1496-4E84-A453-11D77F2EC11B",
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "wbgetentities live 2026-12-18"
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "language": "zh",
+        "quote": null,
+        "reason": "no extracted quote",
+        "revision_id": null,
+        "status": "unknown"
+      }
+    ]
+  },
+  {
+    "evidence_origins": [
+      "real_wikidata"
+    ],
+    "evidence_status": "single_source",
+    "fixture": false,
+    "label": "project_985",
+    "outcome": "supported",
+    "period": {
+      "end": "2016",
+      "start": "1998",
+      "verified": false
+    },
+    "qid": "Q16952",
+    "record_id": "tag.Q16952.project_985.1998",
+    "wikidata_evidence": [
+      {
+        "asserted": true,
+        "claim_id": "P1416 affiliation, not P463; claim id Q16952$074b3965-40c2-ebb3-6a00-13729549b662",
+        "snapshot_verified": false,
+        "snapshot_version": "20261207-incomplete",
+        "source": "wbgetentities live 2026-12-18"
+      }
+    ],
+    "wikipedia_evidence": [
+      {
+        "language": "zh",
+        "quote": null,
+        "reason": "no extracted quote",
+        "revision_id": null,
+        "status": "unknown"
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unirank.local/schemas/wikiextract-tag-input-1.0.0-draft.3-item101.json",
+  "title": "Tag evaluation input (item 101 increment)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "dictionary_path", "examples_path", "enabled"],
+  "properties": {
+    "contract_version": { "const": "1.0.0-draft.3-item101" },
+    "dictionary_path": { "type": "string", "minLength": 1 },
+    "examples_path": { "type": "string", "minLength": 1 },
+    "enabled": { "type": "boolean" },
+    "model": { "const": "newapi/qwen4-35b-a3b" },
+    "cloud_fallback": { "const": false }
+  }
+}

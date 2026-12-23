@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unirank.local/schemas/wikiextract-output-1.0.0-draft.4-item101.json",
+  "title": "UniRank 227 Wikipedia body extraction run output (item 101)",
+  "oneOf": [
+    { "$ref": "#/$defs/Manifest" },
+    { "$ref": "#/$defs/Selection" },
+    { "$ref": "#/$defs/ValidationReport" }
+  ],
+  "$defs": {
+    "Manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "run_id", "adapter_versions", "model", "cloud_fallback", "wikipedia_body_binding", "input_sha256", "records_sha256", "rows", "counts_by_kind", "cache_hits", "cache_misses", "rate_limit_events", "replay_consistent", "started_at", "ended_at", "checkpoint_state"],
+      "properties": {
+        "contract_version": { "enum": ["1.0.0-draft.3-item101", "1.0.0-draft.4-item101"] },
+        "run_id": { "type": "string" },
+        "adapter_versions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["wikidata_mapping", "wikipedia", "extraction", "validation"],
+          "properties": {
+            "wikidata_mapping": { "type": "string" },
+            "wikipedia": { "type": "string" },
+            "extraction": { "type": "string" },
+            "validation": { "type": "string" }
+          }
+        },
+        "model": { "const": "newapi/qwen4-35b-a3b" },
+        "cloud_fallback": { "const": false },
+        "wikipedia_body_binding": { "type": "string", "enum": ["revision_bound", "unbound"] },
+        "input_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "records_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "rows": { "type": "integer", "minimum": 0 },
+        "counts_by_kind": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "cache_hits": { "type": "integer", "minimum": 0 },
+        "cache_misses": { "type": "integer", "minimum": 0 },
+        "rate_limit_events": { "type": "integer", "minimum": 0 },
+        "replay_consistent": { "type": ["boolean", "null"] },
+        "started_at": { "type": "string", "format": "date-time" },
+        "ended_at": { "type": "string", "format": "date-time" },
+        "checkpoint_state": { "type": "string", "enum": ["complete", "partial", "replayed"] }
+      }
+    },
+    "Selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "qid", "en_sitelink", "primary_language", "supplemental_languages", "reason", "evidence", "redirects", "deduped", "status"],
+      "properties": {
+        "contract_version": { "enum": ["1.0.0-draft.3-item101", "1.0.0-draft.4-item101"] },
+        "qid": { "type": "string", "pattern": "^Q[1-9][0-9]*$" },
+        "en_sitelink": { "type": ["string", "null"] },
+        "primary_language": { "type": ["string", "null"] },
+        "supplemental_languages": { "type": "array", "items": { "type": "string" } },
+        "reason": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "redirects": { "type": "array", "items": { "type": "string" } },
+        "deduped": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["resolved", "isolated"] }
+      }
+    },
+    "ValidationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "run_id", "input_count", "resolved_count", "isolated_count", "errors_by_code", "record_rows", "fact_count", "facts_with_year", "facts_with_excerpt", "conflicts_isolated", "hash_checks", "cache_hits", "cache_misses", "rate_limit_events", "replay_consistent", "idempotent"],
+      "properties": {
+        "contract_version": { "enum": ["1.0.0-draft.3-item101", "1.0.0-draft.4-item101"] },
+        "run_id": { "type": "string" },
+        "input_count": { "type": "integer", "minimum": 0 },
+        "resolved_count": { "type": "integer", "minimum": 0 },
+        "isolated_count": { "type": "integer", "minimum": 0 },
+        "errors_by_code": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "record_rows": { "type": "integer", "minimum": 0 },
+        "fact_count": { "type": "integer", "minimum": 0 },
+        "facts_with_year": { "type": "integer", "minimum": 0 },
+        "facts_with_excerpt": { "type": "integer", "minimum": 0 },
+        "conflicts_isolated": { "type": "integer", "minimum": 0 },
+        "hash_checks": { "type": "string", "enum": ["pass", "fail"] },
+        "cache_hits": { "type": "integer", "minimum": 0 },
+        "cache_misses": { "type": "integer", "minimum": 0 },
+        "rate_limit_events": { "type": "integer", "minimum": 0 },
+        "replay_consistent": { "type": ["boolean", "null"] },
+        "idempotent": { "type": ["boolean", "null"] }
+      }
+    }
+  }
+}

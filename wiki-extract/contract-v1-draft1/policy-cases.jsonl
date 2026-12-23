@@ -1,0 +1,9 @@
+{"name":"首填","expected":"accept","baseline":"missing","incoming":21200,"condition":"comparable"}
+{"name":"十倍","expected":"hold","baseline":2120,"incoming":21200,"condition":"comparable"}
+{"name":"估算不得覆盖实测","expected":"hold","baseline":20000,"incoming":21200,"condition":"estimated"}
+{"name":"旧值为零","expected":"hold","baseline":0,"incoming":21200,"condition":"comparable"}
+{"name":"旧快照","expected":"retain","baseline":20000,"incoming":21200,"condition":"older"}
+{"name":"校区不同","expected":"hold","baseline":20000,"incoming":21200,"condition":"campus"}
+{"name":"小幅更新","expected":"accept","baseline":20000,"incoming":21200,"condition":"comparable"}
+{"name":"差幅超20%无佐证","expected":"hold","baseline":15000,"incoming":21200,"condition":"comparable"}
+{"name":"同版重复","expected":"noop","baseline":21200,"incoming":21200,"condition":"duplicate"}

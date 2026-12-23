@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unirank.local/schemas/wikiextract-tag-output-1.0.0-draft.3-item101.json",
+  "title": "Tag evaluation output (item 101 increment)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "dictionary_schema", "snapshot_version", "total", "real", "fixture", "cases", "vocabulary", "coverage_gaps"],
+  "properties": {
+    "contract_version": { "const": "1.0.0-draft.3-item101" },
+    "dictionary_schema": { "type": "string" },
+    "snapshot_version": { "type": "string" },
+    "snapshot_gap": { "type": "string" },
+    "total": { "type": "integer", "minimum": 0 },
+    "real": { "$ref": "#/$defs/Stats" },
+    "fixture": { "$ref": "#/$defs/Stats" },
+    "cases": { "type": "array", "items": { "$ref": "#/$defs/Case" } },
+    "vocabulary": { "$ref": "#/$defs/Vocabulary" },
+    "coverage_gaps": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "Stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "decisions", "evidence_states", "origins"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "decisions": { "type": "object" },
+        "evidence_states": { "type": "object" },
+        "origins": { "type": "object" }
+      }
+    },
+    "Case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case_id", "qid", "label", "stable_id", "relation_type", "decision", "evidence_state", "fixture", "evidence_origin", "wikidata", "wikipedia"],
+      "properties": {
+        "case_id": { "type": "string" },
+        "qid": { "type": "string" },
+        "label": { "type": "string" },
+        "stable_id": { "type": "string" },
+        "relation_type": { "type": "string" },
+        "period_from": { "type": ["string", "null"] },
+        "period_to": { "type": ["string", "null"] },
+        "period_verified": { "type": "boolean" },
+        "expected": { "type": "string" },
+        "decision": { "type": "string", "enum": ["supported", "unknown", "conflict"] },
+        "evidence_state": { "type": "string", "enum": ["single_source", "dual_source", "review", "unknown"] },
+        "fixture": { "type": "boolean" },
+        "evidence_origin": { "type": "string" },
+        "scenario": { "type": "string" },
+        "wikidata": { "type": "object" },
+        "wikipedia": { "type": "object" }
+      }
+    },
+    "Axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "description", "enum", "values"],
+      "properties": {
+        "key": { "type": "string" },
+        "description": { "type": "string" },
+        "enum": { "type": "array", "items": { "type": "string" } },
+        "values": { "type": "object" }
+      }
+    },
+    "PeriodObjectForm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "fields", "maps_to", "note"],
+      "properties": {
+        "key": { "type": "string" },
+        "fields": { "type": "array", "items": { "type": "string" } },
+        "maps_to": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    },
+    "PeriodFlatForm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keys", "note"],
+      "properties": {
+        "keys": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    },
+    "PeriodForms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["object", "flat", "canonical"],
+      "properties": {
+        "object": { "$ref": "#/$defs/PeriodObjectForm" },
+        "flat": { "$ref": "#/$defs/PeriodFlatForm" },
+        "canonical": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "IntegrationVocabulary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["branch", "commit", "contract_version", "snapshot_version", "snapshot_verified", "publication_allowed", "stats_rename", "period_form", "note"],
+      "properties": {
+        "branch": { "type": "string" },
+        "commit": { "type": "string" },
+        "contract_version": { "type": "string" },
+        "snapshot_version": { "type": "string" },
+        "snapshot_verified": { "type": "boolean" },
+        "publication_allowed": { "type": "boolean" },
+        "stats_rename": { "type": "object" },
+        "period_form": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "MappingEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected", "note"],
+      "properties": {
+        "expected": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "CrossCombination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "evidence_state", "produced", "meaning"],
+      "properties": {
+        "decision": { "type": "string" },
+        "evidence_state": { "type": "string" },
+        "produced": { "type": "boolean" },
+        "meaning": { "type": "string" }
+      }
+    },
+    "Vocabulary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field_rename", "period_forms", "integration_vocabulary", "axes", "expected_mapping", "cross_combinations", "not_produced"],
+      "properties": {
+        "field_rename": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["outcome", "evidence_status", "deprecated"],
+          "properties": {
+            "outcome": { "const": "decision" },
+            "evidence_status": { "const": "evidence_state" },
+            "deprecated": { "type": "string" }
+          }
+        },
+        "period_forms": { "$ref": "#/$defs/PeriodForms" },
+        "integration_vocabulary": { "$ref": "#/$defs/IntegrationVocabulary" },
+        "axes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["decision", "evidence_state"],
+          "properties": {
+            "decision": { "$ref": "#/$defs/Axis" },
+            "evidence_state": { "$ref": "#/$defs/Axis" }
+          }
+        },
+        "expected_mapping": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["supported", "unknown", "conflict"],
+          "properties": {
+            "supported": { "$ref": "#/$defs/MappingEntry" },
+            "unknown": { "$ref": "#/$defs/MappingEntry" },
+            "conflict": { "$ref": "#/$defs/MappingEntry" }
+          }
+        },
+        "cross_combinations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["supported_x_single_source", "supported_x_dual_source", "unknown_x_unknown", "conflict_x_review"],
+          "properties": {
+            "supported_x_single_source": { "$ref": "#/$defs/CrossCombination" },
+            "supported_x_dual_source": { "$ref": "#/$defs/CrossCombination" },
+            "unknown_x_unknown": { "$ref": "#/$defs/CrossCombination" },
+            "conflict_x_review": { "$ref": "#/$defs/CrossCombination" }
+          }
+        },
+        "not_produced": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "contract_version": "1.0.0-draft.3-item101",
+  "done": {
+    "Q16955": {
+      "ids": [
+        "evi.43d58fd866aa14e5ddcef771",
+        "evi.31d5489dca0a05cb8ea5fc9b",
+        "idn.e66e94e5e8fb6fc63777e69b",
+        "nam.849e302aba418f63a7f0f4bd",
+        "nam.360fa2b5e844d57672d0c713",
+        "obs.948baa1c75a347868a0338f7",
+        "rev.78ef30cccdba90bebe2e9ad5",
+        "obs.575495a35bfe045807e650bb",
+        "rev.3330a7debe9e464b68dc4fb8",
+        "obs.fd9857e109b1a13599959636",
+        "rev.8a65b7971de5a6c99b2d8532"
+      ],
+      "status": "resolved"
+    }
+  },
+  "failed": {},
+  "run_id": "run-fixture-zh-en"
+}

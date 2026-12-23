@@ -1,0 +1,19 @@
+test_only_one_worker_claims_one_pending_row (__main__.ConcurrentClaimTests.test_only_one_worker_claims_one_pending_row) ... ok
+test_slow_model_phase_does_not_retain_shared_cache_lock (__main__.LockConcurrencyTests.test_slow_model_phase_does_not_retain_shared_cache_lock) ... ok
+test_waiters_all_enter_critical_section_without_overlap_or_starvation (__main__.LockConcurrencyTests.test_waiters_all_enter_critical_section_without_overlap_or_starvation) ... ok
+test_lock_timeout_currently_consumes_business_attempts_and_can_dead_letter (__main__.ProcessPassRetryTests.test_lock_timeout_currently_consumes_business_attempts_and_can_dead_letter)
+Baseline characterization/counterexample. ... ok
+test_rate_limited_sets_retry_after_throttle_and_keeps_retryable (__main__.ProcessPassRetryTests.test_rate_limited_sets_retry_after_throttle_and_keeps_retryable) ... ok
+test_backoff_does_not_starve_later_due_schools (__main__.QueueLeaseAndRetryTests.test_backoff_does_not_starve_later_due_schools) ... ok
+test_expired_lease_is_fenced_against_late_owner_ack_and_nack (__main__.QueueLeaseAndRetryTests.test_expired_lease_is_fenced_against_late_owner_ack_and_nack) ... ok
+test_non_lock_missing_page_failure_still_uses_business_retry_dead_letter (__main__.QueueLeaseAndRetryTests.test_non_lock_missing_page_failure_still_uses_business_retry_dead_letter) ... ok
+test_repeated_scan_after_done_does_not_reexecute (__main__.QueueLeaseAndRetryTests.test_repeated_scan_after_done_does_not_reexecute) ... ok
+test_revision_found_during_discovery_can_complete_without_stale_rescan (__main__.QueueLeaseAndRetryTests.test_revision_found_during_discovery_can_complete_without_stale_rescan) ... ok
+test_raw_school_status_counts_historical_runs_and_hides_current_dead_attempt (__main__.StatusReconciliationGapTests.test_raw_school_status_counts_historical_runs_and_hides_current_dead_attempt) ... ok
+test_status_page_should_expose_latest_attempt_separately_from_valid_artifact (__main__.StatusReconciliationGapTests.test_status_page_should_expose_latest_attempt_separately_from_valid_artifact)
+Desired post-fix reconciliation contract. ... expected failure
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.205s
+
+OK (expected failures=1)

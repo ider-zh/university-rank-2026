@@ -1,0 +1,30 @@
+{
+  "adapter_versions": {
+    "extraction": "fixture-extract-v1",
+    "validation": "jsonschema-draft2020-12-v1",
+    "wikidata_mapping": "unknown",
+    "wikipedia": "unknown"
+  },
+  "cache_hits": 0,
+  "cache_misses": 1,
+  "checkpoint_state": "complete",
+  "cloud_fallback": false,
+  "contract_version": "1.0.0-draft.3-item101",
+  "counts_by_kind": {
+    "Evidence": 1,
+    "Identity": 1,
+    "Name": 1,
+    "Observation": 2,
+    "Review": 2
+  },
+  "ended_at": "2026-12-18T11:24:52Z",
+  "input_sha256": "570d2e6458140a171a9ba3f852614dd626c1bd2aec9dfd98c989fd83b6e1316e",
+  "model": "newapi/qwen4-35b-a3b",
+  "rate_limit_events": 0,
+  "records_sha256": "a8a2c29473df31280a5e8e65ecea40fb326b262c72ee44fb9c9bb5dd95a2a0d7",
+  "replay_consistent": null,
+  "rows": 7,
+  "run_id": "run-fixture-en-same",
+  "started_at": "2026-12-18T12:00:00Z",
+  "wikipedia_body_binding": "revision_bound"
+}

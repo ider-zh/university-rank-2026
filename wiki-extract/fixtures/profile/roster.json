@@ -1,0 +1,23 @@
+{
+  "items": [
+    {
+      "qid": "Q1001",
+      "expected_name": "Example Public University",
+      "forced_primary_language": "zh",
+      "reason": "operator_override",
+      "revisions": {}
+    },
+    {
+      "qid": "Q1002",
+      "expected_name": "Sparse College",
+      "reason": "zh_sitelink",
+      "revisions": {}
+    },
+    {
+      "qid": "Q1003",
+      "expected_name": "Injection University",
+      "reason": "zh_sitelink",
+      "revisions": {}
+    }
+  ]
+}

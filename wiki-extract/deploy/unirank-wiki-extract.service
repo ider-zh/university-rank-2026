@@ -1,0 +1,41 @@
+[Unit]
+Description=UniRank wiki extract — 227 production consumer (per-school, resident)
+Documentation=file://%h/.local/share/unirank/wiki-extract/thousand-a0e30d/current/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Standalone user unit: no root, no system bus, no shared environment file.
+# Deployed checkout lives under the user's local share; the batch, baseline and
+# projection are sibling directories of the checkout.
+WorkingDirectory=%h/.local/share/unirank/wiki-extract/thousand-a0e30d/current
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+# One consumer owns the batch (BatchLock). A second start fails loudly instead
+# of overwriting leases. --status enables the fixed local production transport
+# (python3 ~/project/unirank-status/metrics.py on stdin, --verify); the pipeline
+# never writes its status database directly.
+ExecStart=/usr/bin/env python3 -B -m src.production consume \
+    --batch ../live \
+    --adapter http \
+    --facts-extractor opencode \
+    --profile-extractor opencode \
+    --baseline ../baseline \
+    --projection ../baseline/snapshot.json \
+    --status \
+    --limit 1 \
+    --idle-seconds 3
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=120
+KillSignal=SIGTERM
+# OpenCode and the local status receiver run from the operator home directory,
+# so ProtectHome/ReadWritePaths restrictions that would block them are removed.
+# No private tmp isolation: the local receiver and OpenCode must keep their
+# expected paths under $HOME.
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target

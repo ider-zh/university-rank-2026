@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unirank.local/schemas/wikiextract-queue-1.0.0-draft.5-item101.json",
+  "title": "UniRank 227 durable queue message",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["qid", "status", "attempts", "max_attempts", "digest", "first_seen", "updated_at"],
+  "properties": {
+    "qid": { "type": "string", "pattern": "^Q[1-9][0-9]*$" },
+    "expected_name": { "type": ["string", "null"] },
+    "forced_primary_language": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9-]{0,19}$" },
+    "reason": { "type": ["string", "null"] },
+    "revisions": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } },
+    "status": { "enum": ["pending", "leased", "done", "failed", "dead"] },
+    "lease_owner": { "type": ["string", "null"] },
+    "lease_expires_at": { "type": ["number", "null"] },
+    "attempts": { "type": "integer", "minimum": 0 },
+    "max_attempts": { "type": "integer", "minimum": 1 },
+    "last_error": { "type": ["string", "null"] },
+    "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "first_seen": { "type": "number" },
+    "updated_at": { "type": "number" },
+    "last_extraction_version": { "type": ["string", "null"] },
+    "last_revisions": { "type": "object" }
+  }
+}

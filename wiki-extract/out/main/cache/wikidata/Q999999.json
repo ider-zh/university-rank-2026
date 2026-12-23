@@ -1,0 +1,29 @@
+{
+  "claims": {
+    "P37": [
+      {
+        "id": "Q999999$cd001",
+        "mainsnak": {
+          "datavalue": {
+            "value": {
+              "id": "Q1860"
+            }
+          },
+          "snaktype": "value"
+        }
+      }
+    ]
+  },
+  "id": "Q999999",
+  "labels": {
+    "en": "Nonexistent University (fixture)"
+  },
+  "lastrevid": 2100000004,
+  "retrieved_at": "2026-12-18T11:00:00Z",
+  "sitelinks": {
+    "enwiki": {
+      "site": "enwiki",
+      "title": "Nonexistent University (fixture)"
+    }
+  }
+}

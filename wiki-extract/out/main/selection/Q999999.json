@@ -1,0 +1,16 @@
+{
+  "contract_version": "1.0.0-draft.3-item101",
+  "deduped": [
+    "en"
+  ],
+  "en_sitelink": "Nonexistent University (fixture)",
+  "evidence": [
+    "Q999999$cd001"
+  ],
+  "primary_language": "en",
+  "qid": "Q999999",
+  "reason": "official_language_claim: en chosen from available sitelinks",
+  "redirects": [],
+  "status": "resolved",
+  "supplemental_languages": []
+}

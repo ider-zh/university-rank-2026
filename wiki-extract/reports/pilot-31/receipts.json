@@ -1,0 +1,19 @@
+{
+  "heartbeat": {
+    "accepted_verified": 1,
+    "expired": 5
+  },
+  "output": {
+    "accepted_verified": 2,
+    "added": 105
+  },
+  "task": {
+    "accepted_verified": 61,
+    "duplicate_verified": 1,
+    "succeeded": 62
+  },
+  "usage": {
+    "accepted_verified": 34,
+    "tokens": 82684
+  }
+}

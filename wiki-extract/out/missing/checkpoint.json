@@ -1,0 +1,11 @@
+{
+  "contract_version": "1.0.0-draft.3-item101",
+  "done": {
+    "Q999999": {
+      "ids": [],
+      "status": "resolved"
+    }
+  },
+  "failed": {},
+  "run_id": "run-fixture-missing"
+}

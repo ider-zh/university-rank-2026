@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unirank.local/schemas/wikiextract-tag-error-1.0.0-draft.3-item101.json",
+  "title": "Tag evaluation error record (item 101 increment)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "code", "case_id", "detail", "action"],
+  "properties": {
+    "contract_version": { "const": "1.0.0-draft.3-item101" },
+    "code": { "type": "string", "enum": ["UNKNOWN_LABEL", "SNAPSHOT_NOT_ALIGNED", "MISSING_QUOTE", "CONFLICT_REVIEW", "SUBJECT_AMBIGUITY_REVIEW"] },
+    "case_id": { "type": "string" },
+    "detail": { "type": "string" },
+    "action": { "type": "string", "enum": ["isolate", "skip", "hold", "warn"] }
+  }
+}
