@@ -1,0 +1,32 @@
+{
+  "release": "fixture-good",
+  "sourceSnapshot": "20251201",
+  "sourceRows": 10,
+  "sourceUniversities": 9,
+  "includedUniversities": 5,
+  "excluded": [],
+  "collapsedDuplicates": [],
+  "selection": {
+    "policy": "positive-higher-education-top-1000",
+    "ruleVersion": "higher-education-v2",
+    "limit": 5,
+    "eligibleCount": 8,
+    "qualityPassedCount": 5,
+    "rejectedCount": 1,
+    "quarantinedCount": 1,
+    "qualityFailedCount": 0,
+    "belowCutoffCount": 0
+  },
+  "admissionDecisions": [
+    {"id": "Q1", "sourceRank": 1, "status": "eligible"},
+    {"id": "Q2", "sourceRank": 2, "status": "eligible"},
+    {"id": "Q3", "sourceRank": 3, "status": "eligible"},
+    {"id": "Q4", "sourceRank": 4, "status": "eligible"},
+    {"id": "Q5", "sourceRank": 5, "status": "eligible"}
+  ],
+  "qualityFailures": [],
+  "selectedIds": ["Q1", "Q2", "Q3", "Q4", "Q5"],
+  "siteRankPolicy": "eligible-quality-passed-source-score-rounded-12-competition-top-1000-stable-id-cutoff",
+  "sourceRankPolicy": "preserve-minimum-source-rank-for-identical-metrics",
+  "customRankPolicy": "weighted-sum-competition-ties-rounded-to-12-decimals-before-ranking"
+}

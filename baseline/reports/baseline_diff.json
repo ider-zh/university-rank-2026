@@ -1,0 +1,615 @@
+{
+  "version": "1.0",
+  "release": "catalog-20260913T072051Z",
+  "freeze": {
+    "release": "catalog-20260913T072051Z",
+    "schemaVersion": "1.0.0",
+    "sourceSnapshot": "20251201",
+    "status": "provisional",
+    "universityCount": 1000,
+    "selection": {
+      "policy": "positive-higher-education-top-1000",
+      "ruleVersion": "higher-education-v2",
+      "limit": 1000,
+      "eligibleCount": 10555,
+      "qualityPassedCount": 9696,
+      "rejectedCount": 258,
+      "quarantinedCount": 5319,
+      "qualityFailedCount": 859,
+      "belowCutoffCount": 8696
+    },
+    "actualUniversityCount": 1000,
+    "files": {
+      "ranking": {
+        "path": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-baseline\\baseline\\frozen\\ranking.json",
+        "bytes": 959178,
+        "sha256": "237125ea0ef61e369e474e32d58ab4edbb59c454f0898a9c6a46c14374f579b5",
+        "lines": 1
+      },
+      "manifest": {
+        "path": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-baseline\\baseline\\frozen\\manifest.json",
+        "bytes": 163428,
+        "sha256": "3a474af4e21dab0589ddfed1c56b67574a1e0b9e687d5854cf137ff91bbcb5d3",
+        "lines": 1
+      },
+      "quality": {
+        "path": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-baseline\\baseline\\frozen\\quality.json",
+        "bytes": 6256784,
+        "sha256": "5cfb41fe80371883aec6de3b27fb2325315242a2e52208d0d69c2a8d2af0e1dd",
+        "lines": 1
+      },
+      "release_pointer": {
+        "path": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-baseline\\baseline\\frozen\\release-pointer.json",
+        "bytes": 38,
+        "sha256": "b670f663438b648e7d19742d44f640ea8a153b1d1a689bbe67ec27517862f5bd",
+        "lines": 1
+      },
+      "population_summary": {
+        "path": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-baseline\\baseline\\frozen\\population-summary.json",
+        "bytes": 257,
+        "sha256": "3478fce8d30689865529b2eeb7b42b9b5e7ae20e6310a19ed83075ce52b7effc",
+        "lines": 1
+      },
+      "population_unresolved": {
+        "path": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-baseline\\baseline\\frozen\\population-unresolved.json",
+        "bytes": 11786,
+        "sha256": "0158db5afb4b6143fe7fc0f0c0a9143c08dbfb91fea502987730f0eb063c9533",
+        "lines": 1
+      }
+    },
+    "columns": {
+      "ranking.top": [
+        "schemaVersion",
+        "release",
+        "universities"
+      ],
+      "ranking.university": [
+        "continent",
+        "countryCode",
+        "eligibility",
+        "id",
+        "metrics",
+        "names",
+        "siteRank",
+        "sourceRank",
+        "sourceScore"
+      ],
+      "metrics": [
+        "reputation",
+        "academic",
+        "financial",
+        "faculty",
+        "alumnus"
+      ],
+      "quality.top": [
+        "release",
+        "sourceSnapshot",
+        "sourceRows",
+        "sourceUniversities",
+        "includedUniversities",
+        "excluded",
+        "collapsedDuplicates",
+        "selection",
+        "admissionDecisions",
+        "qualityFailures",
+        "selectedIds",
+        "siteRankPolicy",
+        "sourceRankPolicy",
+        "customRankPolicy"
+      ]
+    },
+    "releasePointer": {
+      "release": "sample-20260913T072051Z"
+    }
+  },
+  "summary": {
+    "total": 13,
+    "errors": 0,
+    "warnings": 0,
+    "infos": 13,
+    "passed_checks": 7
+  },
+  "findings": [
+    {
+      "check": "freeze",
+      "code": "FREEZE_OK",
+      "severity": "info",
+      "message": "冻结版本已记录（release=catalog-20260913T072051Z, 学校数=1000, 文件数=6）",
+      "evidence": {
+        "file": "frozen/ranking.json",
+        "pointer": "release",
+        "release": "catalog-20260913T072051Z",
+        "sourceSnapshot": "20251201"
+      }
+    },
+    {
+      "check": "ids",
+      "code": "ID_UNIQUE_OK",
+      "severity": "info",
+      "message": "QID 唯一性校验通过：1000 条记录均有唯一非空 QID",
+      "evidence": {
+        "file": "ranking.json",
+        "pointer": ""
+      }
+    },
+    {
+      "check": "records",
+      "code": "RECORDS_OK",
+      "severity": "info",
+      "message": "记录集合校验通过：榜单 1000 条与 selectedIds 1000 条完全一致，无被排除记录泄漏",
+      "evidence": {
+        "file": "ranking.json",
+        "pointer": ""
+      }
+    },
+    {
+      "check": "ranks",
+      "code": "SOURCE_RANK_OK",
+      "severity": "info",
+      "message": "sourceRank 空缺已全部解释：折叠重复 12 组、排除 1 条、准入/质量过滤 62 条；最大 sourceRank=1070",
+      "evidence": {
+        "file": "quality.json",
+        "pointer": ""
+      }
+    },
+    {
+      "check": "ranks",
+      "code": "SITE_RANK_OK",
+      "severity": "info",
+      "message": "名次校验通过：siteRank 复算一致、与分数排序一致、Top 1000 截断正确",
+      "evidence": {
+        "file": "ranking.json",
+        "pointer": ""
+      }
+    },
+    {
+      "check": "scores",
+      "code": "SOURCE_SCORE_OK",
+      "severity": "info",
+      "message": "来源分数校验通过：全部 1000 条 sourceScore ∈ [0,1]，且等于五维指标按默认权重 0.25/0.50/0.10/0.05/0.10 的加权和（容差 1e-9）",
+      "evidence": {
+        "file": "ranking.json",
+        "pointer": ""
+      }
+    },
+    {
+      "check": "scoring",
+      "code": "SCORING_DEP_OK",
+      "severity": "info",
+      "message": "评分依赖已记录：sourceScore/siteRank/自定义调权可离线复算；sourceRank、旧学科、师资原始口径为缺口",
+      "evidence": {
+        "file": "manifest.json",
+        "pointer": "selection + quality policies",
+        "reproducible": [
+          "sourceScore",
+          "siteRank",
+          "customRank"
+        ],
+        "gaps": [
+          "metrics.*（五维原始分数）",
+          "sourceRank（源名次）",
+          "subject 学科榜分数/名次",
+          "faculty（师资指标）/ 师生人数"
+        ]
+      }
+    },
+    {
+      "check": "differences",
+      "code": "DIFF_SELECTION_FUNNEL",
+      "severity": "info",
+      "message": "选择漏斗：源行 16149 → 源实体 16133 → 身份通过 10555 → 资料质量通过 9696 → 最终收录 1000；未收录不代表不合格（可能缺资料、范围待确认或低于截取线）",
+      "evidence": {
+        "file": "quality.json",
+        "pointer": "selection",
+        "sourceRows": 16149,
+        "sourceUniversities": 16133,
+        "selected": 1000
+      }
+    },
+    {
+      "check": "differences",
+      "code": "DIFF_COLLAPSED_DUPLICATES",
+      "severity": "info",
+      "message": "折叠重复：12 组指标与总分完全一致的重复记录只展示一次，保留最小来源名次；来源名次因此出现间隔，未伪装为正式重发名次",
+      "evidence": {
+        "file": "quality.json",
+        "pointer": "collapsedDuplicates[0..11]",
+        "groups": [
+          {
+            "id": "Q2661844",
+            "sourceRanks": [
+              587,
+              588
+            ],
+            "retained": 587
+          },
+          {
+            "id": "Q1340164",
+            "sourceRanks": [
+              2611,
+              2612
+            ],
+            "retained": 2611
+          },
+          {
+            "id": "Q4750355",
+            "sourceRanks": [
+              5619,
+              5620,
+              5621
+            ],
+            "retained": 5619
+          },
+          {
+            "id": "Q829449",
+            "sourceRanks": [
+              1052,
+              1053
+            ],
+            "retained": 1052
+          },
+          {
+            "id": "Q4806490",
+            "sourceRanks": [
+              2868,
+              2869
+            ],
+            "retained": 2868
+          },
+          {
+            "id": "Q287072",
+            "sourceRanks": [
+              1799,
+              1800
+            ],
+            "retained": 1799
+          },
+          {
+            "id": "Q1060621",
+            "sourceRanks": [
+              710,
+              711
+            ],
+            "retained": 710
+          },
+          {
+            "id": "Q2698482",
+            "sourceRanks": [
+              2910,
+              2911
+            ],
+            "retained": 2910
+          },
+          {
+            "id": "Q2471216",
+            "sourceRanks": [
+              361,
+              362
+            ],
+            "retained": 361
+          },
+          {
+            "id": "Q835972",
+            "sourceRanks": [
+              3089,
+              3090
+            ],
+            "retained": 3089
+          },
+          {
+            "id": "Q590201",
+            "sourceRanks": [
+              3656,
+              3657
+            ],
+            "retained": 3656
+          },
+          {
+            "id": "Q2983711",
+            "sourceRanks": [
+              1928,
+              1929
+            ],
+            "retained": 1928
+          }
+        ]
+      }
+    },
+    {
+      "check": "differences",
+      "code": "DIFF_EXCLUDED_CONFLICT",
+      "severity": "info",
+      "message": "分数冲突隔离：1 条（Sciences Po Q859363 的 academic_score / total_score 在不同行不一致）；完整原始行保留于质量报告，不选取冲突分数、源数据只读",
+      "evidence": {
+        "file": "quality.json",
+        "pointer": "excluded[0].rows",
+        "excluded": [
+          {
+            "id": "Q859363",
+            "reason": "conflicting-or-invalid-scores",
+            "ranks": [
+              546,
+              547,
+              551,
+              552
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "check": "differences",
+      "code": "DIFF_LEGACY_SUBJECTS",
+      "severity": "info",
+      "message": "旧学科版本：20 个学科榜均为 source=legacy-2025、scope=mapped-universities-top-2000，保留旧版分数(0–100)与名次(1–2000)，不是新综合榜重算结果",
+      "evidence": {
+        "file": "manifest.json",
+        "pointer": "subjects[0..19]",
+        "sources": [
+          null
+        ],
+        "subjects": [
+          {
+            "id": "subject-1",
+            "name": "Art",
+            "count": 854
+          },
+          {
+            "id": "subject-2",
+            "name": "Biology",
+            "count": 998
+          },
+          {
+            "id": "subject-3",
+            "name": "Business",
+            "count": 896
+          },
+          {
+            "id": "subject-4",
+            "name": "Chemistry",
+            "count": 985
+          },
+          {
+            "id": "subject-5",
+            "name": "Computer science",
+            "count": 990
+          },
+          {
+            "id": "subject-6",
+            "name": "Economics",
+            "count": 959
+          },
+          {
+            "id": "subject-7",
+            "name": "Engineering",
+            "count": 966
+          },
+          {
+            "id": "subject-8",
+            "name": "Engineering disciplines",
+            "count": 734
+          },
+          {
+            "id": "subject-9",
+            "name": "Environmental science",
+            "count": 880
+          },
+          {
+            "id": "subject-10",
+            "name": "Geography",
+            "count": 906
+          },
+          {
+            "id": "subject-11",
+            "name": "Geology",
+            "count": 933
+          },
+          {
+            "id": "subject-12",
+            "name": "History",
+            "count": 900
+          },
+          {
+            "id": "subject-13",
+            "name": "Materials science",
+            "count": 942
+          },
+          {
+            "id": "subject-14",
+            "name": "Mathematics",
+            "count": 994
+          },
+          {
+            "id": "subject-15",
+            "name": "Medicine",
+            "count": 992
+          },
+          {
+            "id": "subject-16",
+            "name": "Philosophy",
+            "count": 933
+          },
+          {
+            "id": "subject-17",
+            "name": "Physics",
+            "count": 994
+          },
+          {
+            "id": "subject-18",
+            "name": "Political science",
+            "count": 937
+          },
+          {
+            "id": "subject-19",
+            "name": "Psychology",
+            "count": 971
+          },
+          {
+            "id": "subject-20",
+            "name": "Sociology",
+            "count": 920
+          }
+        ]
+      }
+    },
+    {
+      "check": "differences",
+      "code": "DIFF_POPULATION_ESTIMATES",
+      "severity": "info",
+      "message": "师资/学生人数缺口：原始评分输入缺学生数 14、缺教师数 82；直接补学生 4、教师 4；50 所有独立 THE 估算、6 所为历史院校；仍缺学生 10、教师 78；rankingChanged=False。估算不写入 faculty_count，前端仍用原始快照",
+      "evidence": {
+        "file": "population-summary.json",
+        "pointer": "summary.json",
+        "summary": {
+          "schools": 1000,
+          "initialMissing": {
+            "students": 14,
+            "faculty": 82
+          },
+          "directFilled": {
+            "students": 4,
+            "faculty": 4
+          },
+          "facultyMissingWithTHEEstimate": 50,
+          "historicalInstitutionsAmongMissing": 6,
+          "remainingDirectMissing": {
+            "students": 10,
+            "faculty": 78
+          },
+          "rankingChanged": false
+        }
+      }
+    },
+    {
+      "check": "differences",
+      "code": "DIFF_POPULATION_UNRESOLVED",
+      "severity": "info",
+      "message": "师资异常待核：79 条记录仍缺明确直接人数，原因含无唯一直接来源但存在同源 THE 估算；需合并/停办身份审核，不自动重算排名",
+      "evidence": {
+        "file": "population-summary.json",
+        "pointer": "unresolved.json",
+        "samples": [
+          {
+            "id": "Q258464",
+            "name": "Trinity College, Dublin",
+            "fields": [
+              "faculty"
+            ],
+            "reason": "no-unambiguous-direct-count",
+            "hasSameSourceTHEEstimate": true
+          },
+          {
+            "id": "Q7418428",
+            "name": "Sanjay Gandhi Post Graduate Institute of Medical Sciences",
+            "fields": [
+              "students"
+            ],
+            "reason": "no-unambiguous-direct-count",
+            "hasSameSourceTHEEstimate": false
+          },
+          {
+            "id": "Q6911272",
+            "name": "Morehouse School of Medicine",
+            "fields": [
+              "faculty"
+            ],
+            "reason": "no-unambiguous-direct-count",
+            "hasSameSourceTHEEstimate": false
+          },
+          {
+            "id": "Q1144951",
+            "name": "Texas A&M University at Qatar",
+            "fields": [
+              "faculty"
+            ],
+            "reason": "no-unambiguous-direct-count",
+            "hasSameSourceTHEEstimate": false
+          },
+          {
+            "id": "Q3521052",
+            "name": "Andhra University",
+            "fields": [
+              "students",
+              "faculty"
+            ],
+            "reason": "no-unambiguous-direct-count",
+            "hasSameSourceTHEEstimate": false
+          }
+        ],
+        "total": 79
+      }
+    }
+  ],
+  "scoringDependencies": {
+    "sourceScore": {
+      "reproducible": true,
+      "formula": "sourceScore = reputation*0.25 + academic*0.50 + financial*0.10 + faculty*0.05 + alumnus*0.10",
+      "dependsOn": [
+        "metrics.reputation",
+        "metrics.academic",
+        "metrics.financial",
+        "metrics.faculty",
+        "metrics.alumnus",
+        "DEFAULT_WEIGHTS"
+      ],
+      "methodVersion": "默认权重 25/50/10/5/10（src/lib/ranking.mjs: DEFAULT_WEIGHTS；docs/data-contract.md）",
+      "tolerance": 1e-09
+    },
+    "siteRank": {
+      "reproducible": true,
+      "formula": "按 tie_key=round(sourceScore*1e12) 降序、id 升序排序后取竞争名次；实现见 src/lib/ranking.mjs rankUniversities",
+      "dependsOn": [
+        "sourceScore",
+        "id"
+      ],
+      "methodVersion": "eligible-quality-passed-source-score-rounded-12-competition-top-1000-stable-id-cutoff"
+    },
+    "sourceRank": {
+      "reproducible": false,
+      "formula": "源快照 20251201 名次，原样保留；相同指标重复组合并后取最小来源名次",
+      "dependsOn": [
+        "上游评分库 total_score / rank（不在本仓库）"
+      ],
+      "methodVersion": "preserve-minimum-source-rank-for-identical-metrics"
+    },
+    "customRank（用户调权）": {
+      "reproducible": true,
+      "formula": "score = Σ metrics[k]*normalizedWeight[k]；tie_key=round(score*1e12)，竞争名次",
+      "dependsOn": [
+        "metrics.*",
+        "用户权重"
+      ],
+      "methodVersion": "weighted-sum-competition-ties-rounded-to-12-decimals-before-ranking"
+    },
+    "subject 旧学科榜分数/名次": {
+      "reproducible": false,
+      "formula": "旧版 2025 来源分数（0–100）与名次（1–2000），仅映射当前收录学校",
+      "dependsOn": [
+        "subjects/subject-*.json rows（legacy-2025）"
+      ],
+      "methodVersion": "legacy-2025；scope=mapped-universities-top-2000"
+    }
+  },
+  "gaps": [
+    {
+      "column": "metrics.*（五维原始分数）",
+      "gap": "由上游 UniDataPipeline 从 20251201 快照归一化生成（含旧数据 log1p 映射）；本仓库仅含结果值，缺少原始来源分数与归一化分母，无法离线重算。",
+      "evidence": "scripts/remote_catalog.py: METRICS/score[m+'_score']；docs/data-contract.md「旧数据的 log1p 映射尚未定稿」"
+    },
+    {
+      "column": "sourceRank（源名次）",
+      "gap": "源快照名次原样保留，未在收录集内重排；缺少上游完整排名表，无法离线复算 1..N 的原始名次。",
+      "evidence": "quality.json sourceRankPolicy；docs/admission.md「来源名次不改写」"
+    },
+    {
+      "column": "subject 学科榜分数/名次",
+      "gap": "20 个学科文件标注 source=legacy-2025，属于旧版 2025 来源，不是新综合榜重算结果；缺少 2025 原始学科评分明细与版本说明，无法离线复算。",
+      "evidence": "manifest.subjects；public/data/.../subjects/subject-1.json 的 source 字段"
+    },
+    {
+      "column": "faculty（师资指标）/ 师生人数",
+      "gap": "原始快照缺教师数 82 所、学生数 14 所；50 所有 THE 估算，6 所为历史院校。师资分值过低涉及归一化范围、异常分母、院校系统混用和既有口径错误，需独立修复与排名回归；估算不写入 faculty_count，前端仍用原始快照。",
+      "evidence": "docs/population-backfill.md；reports/.../population-backfill/summary.json"
+    }
+  ]
+}
