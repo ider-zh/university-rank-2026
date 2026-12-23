@@ -1,0 +1,31 @@
+﻿qid,school,titles,discovered,scored,preview,historicalReviewed,pending,newApprovals,reused,cdn,created,published,small,low,scores
+Q16952,Peking University,5,5,1,1,0,1,0,0,0,0,0,0,0,83
+Q16955,Tsinghua University,6,6,1,1,0,1,0,0,0,0,0,1,0,92
+Q1074103,University of Science and Technology of China,5,5,1,1,0,1,0,0,0,0,0,0,0,84
+Q495015,Fudan University,5,5,1,1,0,1,0,0,0,0,0,1,0,82
+Q178972,Sun Yat-sen University,1,1,1,1,0,1,0,0,0,0,0,0,0,83
+Q604470,Shandong University,4,4,1,1,0,1,0,0,0,0,0,0,0,85
+Q1432030,Jilin University,3,3,1,1,0,1,0,0,0,0,0,0,0,85
+Q13371,Harvard University,,,,16,16,0,0,16,16,0,0,0,3,85/77/78/64/81/79/77/83/78/79/65/80/66/81/80/77
+Q49108,Massachusetts Institute of Technology,11,4,2,2,0,2,0,0,0,0,0,0,0,85/79
+Q41506,Stanford University,11,8,3,3,0,3,0,0,0,0,0,1,0,87/82/86
+Q161562,California Institute of Technology,2,2,1,1,0,1,0,0,0,0,0,1,0,85
+Q190080,Carnegie Mellon University,5,5,1,1,0,1,0,0,0,0,0,0,0,82
+Q864855,Georgia Tech,4,4,1,1,0,1,0,0,0,0,0,0,0,87
+Q193727,Johns Hopkins University,4,3,2,1,0,1,0,0,0,0,0,0,0,89
+Q168756,"University of California, Berkeley",4,4,1,1,0,1,0,0,0,0,0,1,0,88
+Q174710,"University of California, Los Angeles",2,2,1,1,0,1,0,0,0,0,0,0,0,87
+Q622664,"University of California, San Diego",4,4,1,1,0,1,0,0,0,0,0,0,0,85
+Q1061104,"University of California, San Francisco",2,2,1,1,0,1,0,0,0,0,0,0,0,87
+Q49213,University of Texas at Austin,1,1,1,1,0,1,0,0,0,0,0,1,0,77
+Q739627,Pennsylvania State University,3,3,1,1,0,1,0,0,0,0,0,0,0,84
+Q457281,University of Illinois Urbana–Champaign,3,2,1,1,0,1,0,0,0,0,0,0,0,85
+Q955764,University of Illinois at Chicago,3,3,1,1,0,1,0,0,0,0,0,0,0,85
+Q15142,University of Massachusetts Amherst,3,3,1,1,0,1,0,0,0,0,0,0,0,79
+Q34433,University of Oxford,3,3,1,1,0,1,0,0,0,0,0,0,0,83
+Q35794,University of Cambridge,2,2,1,1,0,1,0,0,0,0,0,1,0,85
+Q193196,University College London,2,2,1,1,0,1,0,0,0,0,0,0,0,84
+Q189022,Imperial College London,4,2,1,1,0,1,0,0,0,0,0,0,0,78
+Q174570,London School of Economics and Political Science,6,4,1,1,0,1,0,0,0,0,0,0,1,69
+Q170027,University of London,4,4,1,1,0,1,0,0,0,0,0,0,0,76
+Q160302,University of Edinburgh,3,3,1,1,0,1,0,0,0,0,0,0,0,85

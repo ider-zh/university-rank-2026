@@ -1,0 +1,242 @@
+[
+  {
+    "qid": "Q16952",
+    "name": "Peking University",
+    "zh": "北京大学",
+    "commonsCategory": "Peking University",
+    "country": "CN",
+    "wikidataImage": "PekingUniversityPic6.jpg"
+  },
+  {
+    "qid": "Q16955",
+    "name": "Tsinghua University",
+    "zh": "清华大学",
+    "commonsCategory": "Tsinghua University",
+    "country": "CN",
+    "wikidataImage": "Thu gate.JPG"
+  },
+  {
+    "qid": "Q1074103",
+    "name": "University of Science and Technology of China",
+    "zh": "中国科学技术大学",
+    "commonsCategory": "University of Science and Technology of China",
+    "country": "CN",
+    "wikidataImage": "Gate of USTC.JPG"
+  },
+  {
+    "qid": "Q495015",
+    "name": "Fudan University",
+    "zh": "复旦大学",
+    "commonsCategory": "Fudan University",
+    "country": "CN",
+    "wikidataImage": "Fudan university.jpg"
+  },
+  {
+    "qid": "Q178972",
+    "name": "Sun Yat-sen University",
+    "zh": "中山大学",
+    "commonsCategory": "Sun Yat-sen University",
+    "country": "CN",
+    "wikidataImage": "Zhongda ZH3.jpg"
+  },
+  {
+    "qid": "Q604470",
+    "name": "Shandong University",
+    "zh": "山东大学",
+    "commonsCategory": "Shandong University",
+    "country": "CN",
+    "wikidataImage": "Qianfoshan Campus of Shandong University 2010-03.JPG"
+  },
+  {
+    "qid": "Q1432030",
+    "name": "Jilin University",
+    "zh": "吉林大学",
+    "commonsCategory": "Jilin University",
+    "country": "CN",
+    "wikidataImage": null
+  },
+  {
+    "qid": "Q13371",
+    "name": "Harvard University",
+    "zh": "哈佛大学",
+    "commonsCategory": "Harvard University",
+    "country": "US",
+    "wikidataImage": "Sanders theater 2009y.JPG"
+  },
+  {
+    "qid": "Q49108",
+    "name": "Massachusetts Institute of Technology",
+    "zh": "麻省理工学院",
+    "commonsCategory": "Campus of the Massachusetts Institute of Technology",
+    "country": "US",
+    "wikidataImage": "MIT Dome night1 Edit.jpg"
+  },
+  {
+    "qid": "Q41506",
+    "name": "Stanford University",
+    "zh": "斯坦福大学",
+    "commonsCategory": "Campus of Stanford University",
+    "country": "US",
+    "wikidataImage": "Stanford Oval May 2011 panorama.jpg"
+  },
+  {
+    "qid": "Q161562",
+    "name": "California Institute of Technology",
+    "zh": "加州理工学院",
+    "commonsCategory": "California Institute of Technology",
+    "country": "US",
+    "wikidataImage": "Caltech Entrance.jpg"
+  },
+  {
+    "qid": "Q190080",
+    "name": "Carnegie Mellon University",
+    "zh": "卡内基梅隆大学",
+    "commonsCategory": "Carnegie Mellon University",
+    "country": "US",
+    "wikidataImage": "CMU campus Cathedral Learning background.jpg"
+  },
+  {
+    "qid": "Q864855",
+    "name": "Georgia Tech",
+    "zh": "佐治亚理工学院",
+    "commonsCategory": "Georgia Institute of Technology",
+    "country": "US",
+    "wikidataImage": "Georgiatechsign2.jpg"
+  },
+  {
+    "qid": "Q193727",
+    "name": "Johns Hopkins University",
+    "zh": "约翰·霍普金斯大学",
+    "commonsCategory": "Johns Hopkins University",
+    "country": "US",
+    "wikidataImage": "Johns Hopkins' Historic Dome - panoramio.jpg"
+  },
+  {
+    "qid": "Q168756",
+    "name": "University of California, Berkeley",
+    "zh": "加州大学伯克利分校",
+    "commonsCategory": "University of California, Berkeley",
+    "country": "US",
+    "wikidataImage": "Berkeley glade afternoon.jpg"
+  },
+  {
+    "qid": "Q174710",
+    "name": "University of California, Los Angeles",
+    "zh": "加州大学洛杉矶分校",
+    "commonsCategory": "University of California, Los Angeles",
+    "country": "US",
+    "wikidataImage": "Royce Hall, University of California, Los Angeles (23-09-2003).jpg"
+  },
+  {
+    "qid": "Q622664",
+    "name": "University of California, San Diego",
+    "zh": "圣迭戈加利福尼亚大学",
+    "commonsCategory": "University of California, San Diego",
+    "country": "US",
+    "wikidataImage": "Price Center, UCSD.jpg"
+  },
+  {
+    "qid": "Q1061104",
+    "name": "University of California, San Francisco",
+    "zh": "加州大学旧金山分校医学院",
+    "commonsCategory": "University of California, San Francisco",
+    "country": "US",
+    "wikidataImage": "UCSF Institute for Regeneration Medicine.png"
+  },
+  {
+    "qid": "Q49213",
+    "name": "University of Texas at Austin",
+    "zh": "得克萨斯大学奥斯汀分校",
+    "commonsCategory": "University of Texas at Austin",
+    "country": "US",
+    "wikidataImage": "University of Texas Main Building Tower 3.jpg"
+  },
+  {
+    "qid": "Q739627",
+    "name": "Pennsylvania State University",
+    "zh": "宾夕法尼亚州立大学",
+    "commonsCategory": "Pennsylvania State University",
+    "country": "US",
+    "wikidataImage": "Penn state old main summer.jpg"
+  },
+  {
+    "qid": "Q457281",
+    "name": "University of Illinois Urbana–Champaign",
+    "zh": "伊利诺伊大学厄巴纳-香槟分校",
+    "commonsCategory": "University of Illinois Urbana-Champaign",
+    "country": "US",
+    "wikidataImage": "UIUC Illini Union and Main Quad.jpg"
+  },
+  {
+    "qid": "Q955764",
+    "name": "University of Illinois at Chicago",
+    "zh": "伊利诺大学芝加哥分校",
+    "commonsCategory": "University of Illinois Chicago",
+    "country": "US",
+    "wikidataImage": "University of Illinois at Chicago -1.jpg"
+  },
+  {
+    "qid": "Q15142",
+    "name": "University of Massachusetts Amherst",
+    "zh": "马萨诸塞州立大学艾莫斯特分校",
+    "commonsCategory": "University of Massachusetts Amherst",
+    "country": "US",
+    "wikidataImage": "Umass Amherst Skyline.jpg"
+  },
+  {
+    "qid": "Q34433",
+    "name": "University of Oxford",
+    "zh": "牛津大学",
+    "commonsCategory": "University of Oxford",
+    "country": "GB",
+    "wikidataImage": "1 oxford aerial panorama 2016.jpg"
+  },
+  {
+    "qid": "Q35794",
+    "name": "University of Cambridge",
+    "zh": "剑桥大学",
+    "commonsCategory": "University of Cambridge",
+    "country": "GB",
+    "wikidataImage": "St John's College Second Court, Cambridge, UK - Diliff.jpg"
+  },
+  {
+    "qid": "Q193196",
+    "name": "University College London",
+    "zh": "伦敦大学学院",
+    "commonsCategory": "University College London",
+    "country": "GB",
+    "wikidataImage": "Wilkins Building 1, UCL, London - Diliff.jpg"
+  },
+  {
+    "qid": "Q189022",
+    "name": "Imperial College London",
+    "zh": "伦敦帝国学院",
+    "commonsCategory": "Imperial College London",
+    "country": "GB",
+    "wikidataImage": "Imperial College London down Exhibition Road.jpg"
+  },
+  {
+    "qid": "Q174570",
+    "name": "London School of Economics and Political Science",
+    "zh": "伦敦政治经济学院",
+    "commonsCategory": "London School of Economics",
+    "country": "GB",
+    "wikidataImage": "LondonSchoolofEconomics cford.jpg"
+  },
+  {
+    "qid": "Q170027",
+    "name": "University of London",
+    "zh": "伦敦大学",
+    "commonsCategory": "University of London",
+    "country": "GB",
+    "wikidataImage": "Senate House UoL.jpg"
+  },
+  {
+    "qid": "Q160302",
+    "name": "University of Edinburgh",
+    "zh": "爱丁堡大学",
+    "commonsCategory": "University of Edinburgh",
+    "country": "GB",
+    "wikidataImage": "Old College Quad.jpg"
+  }
+]

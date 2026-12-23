@@ -1,0 +1,47 @@
+[
+  {
+    "qid": "Q13371",
+    "ids": [
+      7,
+      16
+    ],
+    "issue": "只有 bench 记录",
+    "outcome": "保留历史图片，不为追平监控重跑。全部 16 张均缺审核人、审核时间和校属核验。"
+  },
+  {
+    "qid": "Q49108",
+    "id": 5,
+    "issue": "Commons HTTP 429",
+    "outcome": "保留在 queue.json，先复核场景主体和许可，再按限速尝试。"
+  },
+  {
+    "qid": "Q49108",
+    "id": 4,
+    "issue": "OpenCode 对校属判断的置信度低",
+    "outcome": "原始描述及分类留证，独立审核前限于隔离预览。"
+  },
+  {
+    "qid": "Q16955",
+    "id": 0,
+    "issue": "Commons HTTP 429",
+    "outcome": "核对项目缓存的 Commons 标题、许可及 SHA-256 后复用。"
+  },
+  {
+    "qid": "Q1432030",
+    "id": 0,
+    "issue": "纪念碑照片的校属视觉证据中等",
+    "outcome": "保留原作地理说明与分类，待独立审核。"
+  },
+  {
+    "qid": "Q193727",
+    "id": 0,
+    "issue": "医院外观不能作为大学主校区的独立证据",
+    "outcome": "保留原始记录及 batch3-qa.json，交付预览改选 id 1 的 AMR I 宿舍楼。"
+  },
+  {
+    "qid": "Q174570",
+    "id": 0,
+    "issue": "原图两次 HTTP 429",
+    "outcome": "标记 deferred，转入 Old Building 分类，改用 id 3 的校园俯视图，保留 69 分低分标记。"
+  }
+]
