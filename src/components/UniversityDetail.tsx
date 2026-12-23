@@ -11,6 +11,7 @@ import { copyFor, profileApiUrl, profileDisplayName, profileUrl, validateSchoolP
 import type { SchoolProfile } from '../lib/school-profile-types';
 import { schoolFor, schoolByCode, admissionSchools, profilePath } from '../lib/gaokao-schools';
 import { gaokaoAllowed } from '../lib/gaokao-gate.mjs';
+import { browserProfileApiBase } from '../lib/runtime-config.mjs';
 import { labels, type Language } from '../lib/gaokao-copy';
 import {
   METRICS,
@@ -121,7 +122,7 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
     setOverview(null);
     setSchoolProfile(null);
     setProfileState('loading');
-    const apiBase = (import.meta.env as Record<string, string | undefined>).PUBLIC_PROFILE_API_BASE;
+    const apiBase = browserProfileApiBase();
     const requestProfile = async () => {
       if (apiBase !== undefined) {
         try {
@@ -248,7 +249,7 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
           school={school}
           locale={language}
           countryCode={u.countryCode}
-          profileApiBase={import.meta.env.PUBLIC_PROFILE_API_BASE}
+          profileApiBase={browserProfileApiBase()}
         />
       )}
       {!schoolProfile && <SchoolOverview value={overview} locale={locale} />}

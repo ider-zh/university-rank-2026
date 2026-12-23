@@ -29,7 +29,7 @@ const zh = locale === 'zh';
 const catalogLocale: Locale = locale === 'ja' ? 'en' : locale;
 const { university } = Astro.props;
 const school = schoolFor(university.id);
-const profileApiBase = import.meta.env.PUBLIC_PROFILE_API_BASE || '';
+const profileApiBase = import.meta.env.PUBLIC_PROFILE_API_BASE;
 const showGaokao = Boolean(school) && gaokaoAllowed({ locale, countryCode: university.countryCode, mapped: true });
 const catalogDetail = catalogProfileFor(university.id);
 const featured = universities.some(school => school.id === university.id);

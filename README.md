@@ -31,6 +31,8 @@ npm run preview
 
 三语档案只读接口、ETag/last-good/旧资料兜底和隐私优先的 IP 省份接口见 [`docs/profile-api.md`](docs/profile-api.md)。本地可运行 `npm run api:profile`，默认监听 `127.0.0.1:8788`。
 
+浏览器端档案与高考省份请求按以下顺序解析基址：构建/运行时显式设置的 `PUBLIC_PROFILE_API_BASE`（也兼容 `PUBLIC_API_BASE`）优先；页面运行在 `unirank.net` 或 `www.unirank.net` 时默认使用 `https://api.unirank.net`；本地和预览域名默认同源。显式设置为空字符串可强制同源。档案 API 失败时动态详情回退到静态 `school-profile-v1` 文件；省份接口无法确认时不猜测，高考筛选保持手动选择招生省。
+
 ## 学校新闻
 
 中英文详情页在浏览器中按学校 QID 请求 `GET https://api.unirank.net/api/v1/schools/{QID}/news`。如需使用其他接口，在启动或构建前设置 `PUBLIC_NEWS_API_BASE` 为可公开的服务地址（不含 `/api/v1`）。跨域服务需允许页面来源，浏览器不发送凭据。构建不请求新闻，也没有静态新闻回退。

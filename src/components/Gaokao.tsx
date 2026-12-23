@@ -21,6 +21,7 @@ import {
   resolveProvinceId,
   validProvinceChoice,
 } from '../lib/gaokao-gate.mjs';
+import { browserProfileApiBase } from '../lib/runtime-config.mjs';
 import campusCodes from '../data/gaokao-campus-codes.json';
 import '../styles/gaokao.css';
 
@@ -44,7 +45,8 @@ export default function Gaokao(props: Props) {
   return <SchoolLines key={props.school.school_id} {...props} />;
 }
 
-function SchoolLines({ locale, school, profileApiBase = '' }: Props) {
+function SchoolLines({ locale, school, profileApiBase }: Props) {
+  const resolvedProfileApiBase = profileApiBase ?? browserProfileApiBase();
   const code = String(school.school_id);
   const t = labels(locale);
   const [query, setQuery] = useState<URLSearchParams | null>(null);
@@ -129,7 +131,7 @@ function SchoolLines({ locale, school, profileApiBase = '' }: Props) {
     if (urlValue === '' || geoTried.current) return;
     geoTried.current = true;
     let active = true;
-    fetchGeoProvince(profileApiBase).then((geoId) => {
+    fetchGeoProvince(resolvedProfileApiBase).then((geoId) => {
       if (!active || !geoId) return;
       const id = validProvinceChoice(geoId, choices);
       if (id) {
