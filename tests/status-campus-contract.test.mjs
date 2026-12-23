@@ -57,3 +57,9 @@ test('module names, modes and registrations are valid', () => {
     if (spec.mode === 'snapshot') assert(existsSync(spec.path), 'Missing snapshot path ' + spec.path);
   }
 });
+
+test('event modules cannot mask service health or scheduled snapshots', () => {
+  for (const id of ['api', 'collector', 'translator', 'catalog', 'model']) {
+    assert.notEqual(modules[id]?.mode, 'events', id);
+  }
+});
