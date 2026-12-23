@@ -1,0 +1,51 @@
+Issue 176 — 227 production read-only copy snapshot
+Generated from a temporary /tmp copy; no production service, queue row, scan,
+dead-letter replay, restart or public ranking state was modified.
+
+Source:
+  host: 192.168.1.227
+  current: ~/.local/share/unirank/wiki-extract/thousand-a0e30d/current -> v24970c2
+  queue: ~/.local/share/unirank/wiki-extract/thousand-a0e30d/live/state/queue/queue.db
+  copied to: /tmp/issue176-acceptance/prod-readonly/queue.db (+WAL/SHM when present)
+
+Note: the SQLite file and WAL were copied sequentially while the live service
+was running. Counts below are diagnostic evidence from that isolated copy, not
+a replacement for a SQLite online backup or a production mutation.
+
+last-pass.json (read directly):
+{
+  "checked_at": "2026-12-23T04:09:23Z",
+  "counts": {"dead": 52, "done": 746, "failed": 0, "leased": 0, "pending": 172},
+  "processed": 1,
+  "throttle_until": 0.0
+}
+
+Isolated queue copy aggregate:
+total 970; dead 52; lock_dead 25.
+dead_prefixes:
+  LockError: 25
+  profile validation failed: 25
+  JSONDecodeError: 1
+  AdapterError: 1
+
+Lock dead-letter holder generations:
+  production-227 (pid 457877 on haier.lmd.wuzhen.ai): 12 rows
+    updated_at UTC range 2026-12-21T21:58:10Z .. 2026-12-23T00:10:18Z
+  production-227 (pid 1196570 on haier.lmd.wuzhen.ai): 13 rows
+    updated_at UTC range 2026-12-23T00:33:27Z .. 2026-12-23T03:58:18Z
+
+Representative terminal error:
+  LockError: batch is locked by production-227 (pid 1196570 on haier.lmd.wuzhen.ai)
+
+At copy-analysis time one live lease belonged to production-227 with about
+553 seconds remaining on its 600-second lease and attempts=0.
+
+Interpretation:
+The two PID/time clusters match the handoff's “two periods” concern. On
+24970c2 a consumer-lock acquisition failure thrown through the generic
+per-school exception path is nack()ed like a business failure; after the row's
+attempt budget it becomes dead. This does not prove that every lock collision
+was a second consumer process: the lock payload identifies the holder, but
+operator one-off commands, scan/defer commands or restart overlap can produce
+the same message. It does prove lock contention was recorded in terminal
+dead-letter rows in the copied production queue.

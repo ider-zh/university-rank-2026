@@ -1,0 +1,29 @@
+...........x........................................G:\Users\ider\AppData\Local\doubao_cli\sandbox_envs_dir\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\site-packages\jsonschema\_keywords.py:282: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001442F097F10>
+  def type(validator, types, instance, schema):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+G:\Users\ider\AppData\Local\doubao_cli\sandbox_envs_dir\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\site-packages\jsonschema\_keywords.py:282: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001442F230130>
+  def type(validator, types, instance, schema):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+G:\Users\ider\AppData\Local\doubao_cli\sandbox_envs_dir\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\site-packages\jsonschema\_keywords.py:282: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001442F230040>
+  def type(validator, types, instance, schema):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+G:\Users\ider\AppData\Local\doubao_cli\sandbox_envs_dir\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\site-packages\jsonschema\_keywords.py:282: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001442F230220>
+  def type(validator, types, instance, schema):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+G:\Users\ider\AppData\Local\doubao_cli\sandbox_envs_dir\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\site-packages\jsonschema\_keywords.py:282: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001442F230310>
+  def type(validator, types, instance, schema):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+G:\Users\ider\AppData\Local\doubao_cli\sandbox_envs_dir\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\site-packages\jsonschema\_keywords.py:282: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001442F2304F0>
+  def type(validator, types, instance, schema):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+G:\Users\ider\AppData\Local\doubao_cli\sandbox_envs_dir\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\site-packages\jsonschema\_keywords.py:282: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001442F2305E0>
+  def type(validator, types, instance, schema):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+G:\Users\ider\AppData\Local\doubao_cli\sandbox_envs_dir\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\python\Lib\site-packages\jsonschema\_keywords.py:282: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001442F0967A0>
+  def type(validator, types, instance, schema):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................
+----------------------------------------------------------------------
+Ran 68 tests in 16.864s
+
+OK (expected failures=1)
