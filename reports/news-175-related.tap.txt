@@ -1,0 +1,360 @@
+TAP version 13
+# (node:30228) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Stanford and Oxford accept department news but not vacancies or external links
+ok 1 - Stanford and Oxford accept department news but not vacancies or external links
+  ---
+  duration_ms: 33.1075
+  type: 'test'
+  ...
+# Subtest: RSS uses published time with offset and only requested metadata
+ok 2 - RSS uses published time with offset and only requested metadata
+  ---
+  duration_ms: 6.5442
+  type: 'test'
+  ...
+# Subtest: Atom uses alternate link and original published date, not updated
+ok 3 - Atom uses alternate link and original published date, not updated
+  ---
+  duration_ms: 1.666
+  type: 'test'
+  ...
+# Subtest: rejects invalid dates, stale posts, future dates and links outside the newsroom
+ok 4 - rejects invalid dates, stale posts, future dates and links outside the newsroom
+  ---
+  duration_ms: 1.187
+  type: 'test'
+  ...
+# Subtest: sorts before deduplication by title and URL and takes five
+ok 5 - sorts before deduplication by title and URL and takes five
+  ---
+  duration_ms: 29.8354
+  type: 'test'
+  ...
+# Subtest: failed, malformed, empty and stale feeds fall through to the official HTML list
+ok 6 - failed, malformed, empty and stale feeds fall through to the official HTML list
+  ---
+  duration_ms: 20.3038
+  type: 'test'
+  ...
+# Subtest: HTML-only newsroom keeps source calendar day and resolves relative URLs
+ok 7 - HTML-only newsroom keeps source calendar day and resolves relative URLs
+  ---
+  duration_ms: 1.8232
+  type: 'test'
+  ...
+# Subtest: unconfigured QID searches by full name and validates publisher, attribution and time
+ok 8 - unconfigured QID searches by full name and validates publisher, attribution and time
+  ---
+  duration_ms: 9.9631
+  type: 'test'
+  ...
+# Subtest: homonyms in Germany and the US require distinct institutional credits
+ok 9 - homonyms in Germany and the US require distinct institutional credits
+  ---
+  duration_ms: 28.1971
+  type: 'test'
+  ...
+# Subtest: even a configured school reaches media after official failures, and declines stale or ambiguous credits
+ok 10 - even a configured school reaches media after official failures, and declines stale or ambiguous credits
+  ---
+  duration_ms: 17.0244
+  type: 'test'
+  ...
+# Subtest: unknown IDs never trigger requests and total failure returns no replacements
+ok 11 - unknown IDs never trigger requests and total failure returns no replacements
+  ---
+  duration_ms: 4.1126
+  type: 'test'
+  ...
+# (node:13040) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: local Qwen discovery persists evidence and collectNews revalidates after restart without a model
+ok 12 - local Qwen discovery persists evidence and collectNews revalidates after restart without a model
+  ---
+  duration_ms: 4695.9663
+  type: 'test'
+  ...
+# Subtest: sitemap and list require canonical and dated recent articles, ignoring modification time
+ok 13 - sitemap and list require canonical and dated recent articles, ignoring modification time
+  ---
+  duration_ms: 7.9714
+  type: 'test'
+  ...
+# Subtest: reject other models, URLs, extra keys, kind changes and invented candidate numbers
+ok 14 - reject other models, URLs, extra keys, kind changes and invented candidate numbers
+  ---
+  duration_ms: 21.0063
+  type: 'test'
+  ...
+# Subtest: rate limit stops a batch, persists cooldown, and keeps the previous source
+ok 15 - rate limit stops a batch, persists cooldown, and keeps the previous source
+  ---
+  duration_ms: 6.0447
+  type: 'test'
+  ...
+# Subtest: one sample quarantines and stale or failing sources become eligible
+ok 16 - one sample quarantines and stale or failing sources become eligible
+  ---
+  duration_ms: 5.3158
+  type: 'test'
+  ...
+# Subtest: reject private IPs, suspicious paths and redirects before following them
+ok 17 - reject private IPs, suspicious paths and redirects before following them
+  ---
+  duration_ms: 2.4233
+  type: 'test'
+  ...
+# Subtest: EurekAlert cards require both exact institute and school contact domain
+ok 18 - EurekAlert cards require both exact institute and school contact domain
+  ---
+  duration_ms: 2.698
+  type: 'test'
+  ...
+# Subtest: honour robots exclusions and crawl delay for dynamically discovered URLs
+ok 19 - honour robots exclusions and crawl delay for dynamically discovered URLs
+  ---
+  duration_ms: 1.1635
+  type: 'test'
+  ...
+# Subtest: batch skips unknown schools, enforces limit and does not lose successful results on model failure
+ok 20 - batch skips unknown schools, enforces limit and does not lose successful results on model failure
+  ---
+  duration_ms: 10.2806
+  type: 'test'
+  ...
+# Subtest: cached responses and origin backoff survive independent callers
+ok 21 - cached responses and origin backoff survive independent callers
+  ---
+  duration_ms: 3.3465
+  type: 'test'
+  ...
+# Subtest: all catalog rows including unchecked and unavailable schools stay in the denominator
+ok 22 - all catalog rows including unchecked and unavailable schools stay in the denominator
+  ---
+  duration_ms: 705.0724
+  type: 'test'
+  ...
+# Subtest: article dates require an unambiguous published field and a matching H1
+ok 23 - article dates require an unambiguous published field and a matching H1
+  ---
+  duration_ms: 3.7445
+  type: 'test'
+  ...
+# Subtest: only a same-origin slash redirect is accepted and article canonical still has to match
+ok 24 - only a same-origin slash redirect is accepted and article canonical still has to match
+  ---
+  duration_ms: 5.3612
+  type: 'test'
+  ...
+# Subtest: independent claims skip live leases and a late completion cannot overwrite newer evidence
+ok 25 - independent claims skip live leases and a late completion cannot overwrite newer evidence
+  ---
+  duration_ms: 73.3525
+  type: 'test'
+  ...
+# Subtest: offline parser recheck requires approved picks, fresh cached robots and two valid articles
+ok 26 - offline parser recheck requires approved picks, fresh cached robots and two valid articles
+  ---
+  duration_ms: 16.5124
+  type: 'test'
+  ...
+# Subtest: reject disallowed event sitemaps before probing or ranking them
+ok 27 - reject disallowed event sitemaps before probing or ranking them
+  ---
+  duration_ms: 1.5897
+  type: 'test'
+  ...
+# Q900175 updated
+# Q900175 updated
+# (node:18924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 175 daily refresh is idempotent across a restart and does not duplicate the same canonical URL
+ok 28 - 175 daily refresh is idempotent across a restart and does not duplicate the same canonical URL
+  ---
+  duration_ms: 114.2316
+  type: 'test'
+  ...
+# Subtest: 175 stale Gazette is parsed while an unapproved department subdomain remains outside discovery
+ok 29 - 175 stale Gazette is parsed while an unapproved department subdomain remains outside discovery
+  ---
+  duration_ms: 29.8268
+  type: 'test'
+  ...
+# Subtest: [known-gap] 175 acceptance gap: fresh SEAS department story is collected even when Gazette only has an older valid story
+ok 30 - [known-gap] 175 acceptance gap: fresh SEAS department story is collected even when Gazette only has an older valid story
+  ---
+  duration_ms: 1.4151
+  type: 'test'
+  ...
+# baseline gap: Invalid source
+# Subtest: 175 cross-host ownership rejects look-alike domains and canonical mismatches
+ok 31 - 175 cross-host ownership rejects look-alike domains and canonical mismatches
+  ---
+  duration_ms: 0.7245
+  type: 'test'
+  ...
+# Subtest: 175 proxy timeout persists exponential backoff and survives reopening the state database
+ok 32 - 175 proxy timeout persists exponential backoff and survives reopening the state database
+  ---
+  duration_ms: 64.8139
+  type: 'test'
+  ...
+# Subtest: 175 stale discovery leases are interrupted after a restart or day boundary
+ok 33 - 175 stale discovery leases are interrupted after a restart or day boundary
+  ---
+  duration_ms: 103.6838
+  type: 'test'
+  ...
+# validation title missing-or-invalid
+# Subtest: 175 quarantined pending and rejected items have zero model calls, translations or public API output
+ok 34 - 175 quarantined pending and rejected items have zero model calls, translations or public API output
+  ---
+  duration_ms: 197.1986
+  type: 'test'
+  ...
+# Subtest: 175 neutral China coverage and unrelated negative controls are not keyword-overblocked after approval
+ok 35 - 175 neutral China coverage and unrelated negative controls are not keyword-overblocked after approval
+  ---
+  duration_ms: 348.0006
+  type: 'test'
+  ...
+# Subtest: [known-gap] 175 acceptance gap: collector-level geo-integrity decision exists before approval and translation
+ok 36 - [known-gap] 175 acceptance gap: collector-level geo-integrity decision exists before approval and translation
+  ---
+  duration_ms: 83.9376
+  type: 'test'
+  ...
+# baseline gap: Expected values to be strictly equal:\\n\\n1 !== 0\\n
+# Subtest: 175 prompt-injection output cannot create URLs, HTML or unvalidated translations
+ok 37 - 175 prompt-injection output cannot create URLs, HTML or unvalidated translations
+  ---
+  duration_ms: 69.2214
+  type: 'test'
+  ...
+# Subtest: 175 article content refresh replaces extracted summaries but a changed headline does not inherit old translations
+ok 38 - 175 article content refresh replaces extracted summaries but a changed headline does not inherit old translations
+  ---
+  duration_ms: 85.9613
+  type: 'test'
+  ...
+# Subtest: 175 response cache expires instead of treating an old successful body as forever fresh
+ok 39 - 175 response cache expires instead of treating an old successful body as forever fresh
+  ---
+  duration_ms: 59.3077
+  type: 'test'
+  ...
+# Subtest: [known-gap] 175 acceptance gap: same story from Gazette and SEAS is one cross-source cluster, not two public cards
+ok 40 - [known-gap] 175 acceptance gap: same story from Gazette and SEAS is one cross-source cluster, not two public cards
+  ---
+  duration_ms: 26.941
+  type: 'test'
+  ...
+# baseline gap: Expected values to be strictly equal:\\n\\n2 !== 1\\n
+# (node:65696) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:67724) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:64112) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Q13371 updated
+# Q13371 refresh failed Error
+# Q13371 refresh failed Error
+# Q13371 refresh failed Error
+# Q13371 refresh failed Error
+# Q13371 refresh failed Error
+# Q13371 refresh failed Error
+# Q13371 refresh failed RangeError
+# Q13371 updated
+# Subtest: real HTTP serves only catalog schools and sees committed CLI imports across restarts
+ok 41 - real HTTP serves only catalog schools and sees committed CLI imports across restarts
+  ---
+  duration_ms: 936.6727
+  type: 'test'
+  ...
+# Subtest: refresh checks QIDs before collection, skips fresh schools, retains old data on failure
+ok 42 - refresh checks QIDs before collection, skips fresh schools, retains old data on failure
+  ---
+  duration_ms: 8.3869
+  type: 'test'
+  ...
+# Subtest: manual moderation survives later fetches and results are bounded
+ok 43 - manual moderation survives later fetches and results are bounded
+  ---
+  duration_ms: 5.1973
+  type: 'test'
+  ...
+# validation title alignment
+# validation title alignment
+# validation title partial
+# (node:55516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: batch alignment and restarts protect existing translations and retry failed rows individually
+ok 44 - batch alignment and restarts protect existing translations and retry failed rows individually
+  ---
+  duration_ms: 135.2832
+  type: 'test'
+  ...
+# Subtest: public titles deduplicate, persist, retry missing languages and never follow a changed headline
+ok 45 - public titles deduplicate, persist, retry missing languages and never follow a changed headline
+  ---
+  duration_ms: 149.9422
+  type: 'test'
+  ...
+# Subtest: reject incomplete, billed, tool or error events and honor the shared persisted lease
+ok 46 - reject incomplete, billed, tool or error events and honor the shared persisted lease
+  ---
+  duration_ms: 48.6078
+  type: 'test'
+  ...
+# Subtest: model calls are serial and alternate fairly through a busy lease and a gateway failure
+ok 47 - model calls are serial and alternate fairly through a busy lease and a gateway failure
+  ---
+  duration_ms: 1.7997
+  type: 'test'
+  ...
+# Subtest: diagnostics distinguish gateway, CLI, JSON and shape without echoing remote messages
+ok 48 - diagnostics distinguish gateway, CLI, JSON and shape without echoing remote messages
+  ---
+  duration_ms: 1.2864
+  type: 'test'
+  ...
+# Subtest: untested schools precede retries, with an explicit retry turn and no leased/blocked work
+ok 49 - untested schools precede retries, with an explicit retry turn and no leased/blocked work
+  ---
+  duration_ms: 4.074
+  type: 'test'
+  ...
+# Subtest: a timed-out batch retries individual headlines after one minute
+ok 50 - a timed-out batch retries individual headlines after one minute
+  ---
+  duration_ms: 130.5427
+  type: 'test'
+  ...
+# Subtest: eight leases include vision and expire independently
+ok 51 - eight leases include vision and expire independently
+  ---
+  duration_ms: 3.7794
+  type: 'test'
+  ...
+# Subtest: parallel workers skip claimed titles and release on error
+ok 52 - parallel workers skip claimed titles and release on error
+  ---
+  duration_ms: 90.3203
+  type: 'test'
+  ...
+# Subtest: parallel queue can lend eight slots to either producer
+ok 53 - parallel queue can lend eight slots to either producer
+  ---
+  duration_ms: 15.7748
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6076.6463

@@ -1,0 +1,96 @@
+TAP version 13
+# Q900175 updated
+# Q900175 updated
+# (node:69280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 175 daily refresh is idempotent across a restart and does not duplicate the same canonical URL
+ok 1 - 175 daily refresh is idempotent across a restart and does not duplicate the same canonical URL
+  ---
+  duration_ms: 62.4061
+  type: 'test'
+  ...
+# Subtest: 175 stale Gazette is parsed while an unapproved department subdomain remains outside discovery
+ok 2 - 175 stale Gazette is parsed while an unapproved department subdomain remains outside discovery
+  ---
+  duration_ms: 18.4123
+  type: 'test'
+  ...
+# Subtest: [known-gap] 175 acceptance gap: fresh SEAS department story is collected even when Gazette only has an older valid story
+ok 3 - [known-gap] 175 acceptance gap: fresh SEAS department story is collected even when Gazette only has an older valid story
+  ---
+  duration_ms: 0.9379
+  type: 'test'
+  ...
+# baseline gap: Invalid source
+# Subtest: 175 cross-host ownership rejects look-alike domains and canonical mismatches
+ok 4 - 175 cross-host ownership rejects look-alike domains and canonical mismatches
+  ---
+  duration_ms: 0.4821
+  type: 'test'
+  ...
+# Subtest: 175 proxy timeout persists exponential backoff and survives reopening the state database
+ok 5 - 175 proxy timeout persists exponential backoff and survives reopening the state database
+  ---
+  duration_ms: 44.0229
+  type: 'test'
+  ...
+# Subtest: 175 stale discovery leases are interrupted after a restart or day boundary
+ok 6 - 175 stale discovery leases are interrupted after a restart or day boundary
+  ---
+  duration_ms: 59.9642
+  type: 'test'
+  ...
+# validation title missing-or-invalid
+# Subtest: 175 quarantined pending and rejected items have zero model calls, translations or public API output
+ok 7 - 175 quarantined pending and rejected items have zero model calls, translations or public API output
+  ---
+  duration_ms: 114.8921
+  type: 'test'
+  ...
+# Subtest: 175 neutral China coverage and unrelated negative controls are not keyword-overblocked after approval
+ok 8 - 175 neutral China coverage and unrelated negative controls are not keyword-overblocked after approval
+  ---
+  duration_ms: 216.1961
+  type: 'test'
+  ...
+# Subtest: [known-gap] 175 acceptance gap: collector-level geo-integrity decision exists before approval and translation
+ok 9 - [known-gap] 175 acceptance gap: collector-level geo-integrity decision exists before approval and translation
+  ---
+  duration_ms: 47.6729
+  type: 'test'
+  ...
+# baseline gap: Expected values to be strictly equal:\\n\\n1 !== 0\\n
+# Subtest: 175 prompt-injection output cannot create URLs, HTML or unvalidated translations
+ok 10 - 175 prompt-injection output cannot create URLs, HTML or unvalidated translations
+  ---
+  duration_ms: 64.7465
+  type: 'test'
+  ...
+# Subtest: 175 article content refresh replaces extracted summaries but a changed headline does not inherit old translations
+ok 11 - 175 article content refresh replaces extracted summaries but a changed headline does not inherit old translations
+  ---
+  duration_ms: 53.1113
+  type: 'test'
+  ...
+# Subtest: 175 response cache expires instead of treating an old successful body as forever fresh
+ok 12 - 175 response cache expires instead of treating an old successful body as forever fresh
+  ---
+  duration_ms: 51.8599
+  type: 'test'
+  ...
+# Subtest: [known-gap] 175 acceptance gap: same story from Gazette and SEAS is one cross-source cluster, not two public cards
+ok 13 - [known-gap] 175 acceptance gap: same story from Gazette and SEAS is one cross-source cluster, not two public cards
+  ---
+  duration_ms: 27.5068
+  type: 'test'
+  ...
+# baseline gap: Expected values to be strictly equal:\\n\\n2 !== 1\\n
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1148.9945
