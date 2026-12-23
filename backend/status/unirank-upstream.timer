@@ -1,0 +1,9 @@
+[Unit]
+Description=Poll UniRank upstream counters
+
+[Timer]
+OnStartupSec=5
+OnUnitInactiveSec=25
+AccuracySec=1
+[Install]
+WantedBy=timers.target

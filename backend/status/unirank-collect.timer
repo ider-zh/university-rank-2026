@@ -1,0 +1,9 @@
+[Unit]
+Description=Sample UniRank counters
+
+[Timer]
+OnStartupSec=5
+OnUnitInactiveSec=20
+AccuracySec=1
+[Install]
+WantedBy=timers.target
