@@ -5,6 +5,7 @@ import { articleURL, selectItems } from './items.mjs';
 import { openState } from './state.mjs';
 import { downloader } from './network.mjs';
 import { verifiedItems } from './verified.mjs';
+import { dedupeArticles } from './aggregate.mjs';
 
 export { identity, selectItems };
 
@@ -49,13 +50,68 @@ export async function collectNews(qid, options = {}) {
       if (school && entry) steps.unshift(['discovered', entry.url, () =>
         verifiedItems(entry, school, load.discovered || load, now)]);
     }
+    const evaluate = async ([stage, url, read, profile]) => {
+      const rows = await read();
+      const items = profile ? selectItems(rows, profile, now) : rows;
+      const stale = !items.length && !!profile && selectItems(rows, profile, now, { maxAgeMs: Infinity }).length > 0;
+      onAttempt({ stage, url, count: items.length, ...(stale && { stale }) });
+      return { url, items };
+    };
+
+    if (options.allSources) {
+      const outcomes = await Promise.allSettled(steps.map(step => evaluate(step)));
+      const collected = [];
+      const successfulURLs = [];
+      let failed = false;
+      outcomes.forEach((outcome, index) => {
+        const [stage, url] = steps[index];
+        if (outcome.status === 'fulfilled') {
+          if (outcome.value.items.length) {
+            collected.push(...outcome.value.items.map(item => ({
+              ...item, provider: item.sourceType === 'official' ? 'official_parallel' : 'media_parallel',
+            })));
+            successfulURLs.push(outcome.value.url);
+          }
+        } else {
+          failed = true;
+          onAttempt({ stage, url, error: outcome.reason.message });
+          onError(stage, outcome.reason);
+        }
+      });
+      if (collected.length) {
+        const newest = collected.map(item => Date.parse(item.publishedAt)).sort((a, b) => b - a)[0];
+        store.update(qid, () => ({ lastSuccess: now, lastSource: successfulURLs[0], sourceFailures: 0,
+          latestPublished: newest, emptySince: null, checkedAt: now }));
+      } else if (steps.length) {
+        store.update(qid, data => ({
+          checkedAt: now, sourceFailures: failed ? (data.sourceFailures || 0) + 1 : 0,
+          emptySince: data.emptySince ?? now,
+        }));
+      }
+      if (school && options.media !== false) {
+        const mediaOutcomes = await Promise.allSettled([futurity, eureka].map(async profile => {
+          const items = selectItems(await mediaSearch(school, load, profile), profile, now)
+            .map(item => ({ ...item, provider: 'media_parallel' }));
+          onAttempt({ stage: 'media', url: profile.list, count: items.length });
+          return items;
+        }));
+        mediaOutcomes.forEach((outcome, index) => {
+          if (outcome.status === 'fulfilled') collected.push(...outcome.value);
+          else {
+            const profile = [futurity, eureka][index];
+            onAttempt({ stage: 'media', url: profile.list, error: outcome.reason.message });
+            onError('media', outcome.reason);
+          }
+        });
+      }
+      return dedupeArticles(collected, school || { owns: () => false }).items;
+    }
+
     let failed = false;
-    for (const [stage, url, read, profile] of steps) {
+    for (const step of steps) {
+      const [stage, url] = step;
       try {
-        const rows = await read();
-        const items = profile ? selectItems(rows, profile, now) : rows;
-        const stale = !items.length && !!profile && selectItems(rows, profile, now, { maxAgeMs: Infinity }).length > 0;
-        onAttempt({ stage, url, count: items.length, ...(stale && { stale }) });
+        const { items } = await evaluate(step);
         if (!items.length) continue;
         store.update(qid, () => ({ lastSuccess: now, lastSource: url, sourceFailures: 0,
           latestPublished: Date.parse(items[0].publishedAt), emptySince: null, checkedAt: now }));

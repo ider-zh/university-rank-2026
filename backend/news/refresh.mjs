@@ -6,22 +6,33 @@ import { openStore } from './store.mjs';
 
 // Bound the collector's lifetime even if an upstream request hangs.
 if (!isMainThread) {
-  const { collectNews } = await import('../../scripts/news/collect.mjs');
+  const params = typeof workerData === 'string' ? { qid: workerData } : workerData;
   const { failureCode } = await import('../../scripts/news/network.mjs');
   const started = Date.now();
   const attempts = [];
-  const rows = await collectNews(workerData, {
+  const hooks = {
     onAttempt: ({stage,count,stale}) => {
       if (count !== undefined) attempts.push([stage,stale ? 'stale' : count]);
     },
     onError: (stage,error) => attempts.push([stage,failureCode(error)]),
-  });
-  if (!rows.length) console.warn('empty',workerData,Date.now()-started,JSON.stringify(attempts));
-  parentPort.postMessage(rows);
+  };
+  let payload;
+  if (params.aggregate) {
+    const { collectAggregatedBundle } = await import('../../scripts/news/aggregate-runner.mjs');
+    payload = await collectAggregatedBundle(params.qid, hooks);
+  } else {
+    const { collectNews } = await import('../../scripts/news/collect.mjs');
+    payload = await collectNews(params.qid, hooks);
+  }
+  const rows = Array.isArray(payload) ? payload : payload.items;
+  if (!rows.length) console.warn('empty', params.qid, Date.now()-started, JSON.stringify(attempts));
+  parentPort.postMessage(payload);
 }
 
-function collect(qid) {
-  const worker = new Worker(new URL(import.meta.url), { workerData: qid });
+function collect(qid, options = {}) {
+  const worker = new Worker(new URL(import.meta.url), {
+    workerData: { qid, aggregate: !!options.aggregate },
+  });
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(Error('Collector timeout')), 120_000);
     worker.once('message', resolve);
@@ -35,6 +46,7 @@ function collect(qid) {
 
 export async function refresh(store, ids, {
   fetchItems = collect, ttl = 0, pending = false, now = Date.now, scheduled = false,
+  aggregate = false, aggregateStore = null, leases = null,
 } = {}) {
   if (!ids.length) throw Error('Supply one or more catalog QIDs');
   if (!scheduled) ids.forEach(store.check);
@@ -42,10 +54,59 @@ export async function refresh(store, ids, {
   for (const id of new Set(ids)) {
     if (scheduled && !store.has(id)) continue;
     if (now() - Date.parse(store.updatedAt(id)) < ttl) continue;
+    const lease = leases?.get(id);
     try {
-      store.ingest(id, await fetchItems(id), { pending, now: new Date(now()) });
-      console.log(id, 'updated');
+      const fetched = await fetchItems(id, { aggregate });
+      const bundle = Array.isArray(fetched) ? { items: fetched } : fetched;
+      let rows = Array.isArray(bundle.items) ? bundle.items : [];
+      if (aggregate && !rows.length && bundle.errors?.length) {
+        const error = new Error(bundle.rateLimited ? 'aggregator-rate-limited' : 'aggregate-failed');
+        error.retryAfterMs = bundle.rateLimited?.retryAfterMs;
+        error.bundle = bundle;
+        throw error;
+      }
+      let duplicateCount = bundle.duplicates || 0;
+      if (aggregateStore) {
+        const before = rows.length;
+        rows = aggregateStore.filterNew(id, rows);
+        duplicateCount += before - rows.length;
+      }
+      if (!rows.length && aggregate && aggregateStore && lease) {
+        aggregateStore.completeRun(lease.runId, {
+          finishedAt: now(), status: 'ok', fetched: bundle.items?.length || 0,
+          accepted: 0, duplicates: duplicateCount, candidates: bundle.candidates?.length || 0,
+          google: bundle.providerCounts?.google || 0, gdelt: bundle.providerCounts?.gdelt || 0,
+          official: bundle.providerCounts?.official || 0,
+        });
+        aggregateStore.succeed(id, lease.token, { now: now(), accepted: 0, duplicates: duplicateCount });
+        leases.delete(id);
+        continue;
+      }
+      // Aggregator and newly discovered external items always wait for review.
+      store.ingest(id, rows, { pending: aggregate || pending, now: new Date(now()) });
+      aggregateStore?.remember(id, rows, now());
+      if (aggregateStore && lease) {
+        aggregateStore.completeRun(lease.runId, {
+          finishedAt: now(), status: 'ok', fetched: bundle.items?.length || rows.length,
+          accepted: rows.length, duplicates: duplicateCount, candidates: bundle.candidates?.length || 0,
+          google: bundle.providerCounts?.google || 0, gdelt: bundle.providerCounts?.gdelt || 0,
+          official: bundle.providerCounts?.official || 0,
+        });
+        aggregateStore.succeed(id, lease.token, {
+          now: now(), accepted: rows.length, duplicates: duplicateCount,
+        });
+        leases.delete(id);
+      }
+      console.log(id, aggregate ? 'aggregate pending' : 'updated', rows.length);
     } catch (error) {
+      const retryAfterMs = error.retryAfterMs || error.bundle?.rateLimited?.retryAfterMs || 0;
+      if (aggregateStore && lease) {
+        aggregateStore.completeRun(lease.runId, {
+          finishedAt: now(), status: 'failed', errorCode: error.message.slice(0, 64),
+        });
+        aggregateStore.fail(id, lease.token, { now: now(), retryAfterMs, errorCode: error.message });
+        leases.delete(id);
+      }
       console.error(id, 'refresh failed', error.name);
       failed.push(id);
     }
@@ -67,6 +128,9 @@ async function run(store, [command, ...args]) {
     const catalog = await import('../../scripts/news/catalog.mjs');
     const { sources } = await import('../../scripts/news/sources.mjs');
     const state = openState();
+    const { openAggregateStore } = await import('../../scripts/news/aggregate-store.mjs');
+    let aggregateStore;
+    let aggregateRunning = false;
     let regularAt = 0;
     let version;
     const seen = new Map();
@@ -86,6 +150,39 @@ async function run(store, [command, ...args]) {
         seen.set(id,active.verifiedAt);
       }
       if (due.size) await refresh(store, [...due], { pending, scheduled:true, ttl: regular ? 6 * 3600_000 : 0 });
+      if (process.env.NEWS_AGGREGATE_ENABLED === '1' && !aggregateRunning) {
+        aggregateStore ??= openAggregateStore();
+        const eligibleIds = [...schools.keys()].filter(id => store.has(id));
+        aggregateStore.ensureSchedule(
+          eligibleIds,
+          Date.now(),
+          Number(process.env.NEWS_AGGREGATE_SPREAD_MS) || 86400_000,
+        );
+        const limit = Math.max(1, Math.min(10, Number(process.env.NEWS_AGGREGATE_BATCH) || 3));
+        const claimed = aggregateStore.claim(Date.now(), { limit });
+        if (claimed.length) {
+          aggregateRunning = true;
+          const leases = new Map();
+          const nowMs = Date.now();
+          for (const { qid, token } of claimed) {
+            leases.set(qid, { token, runId: aggregateStore.startRun(qid, nowMs) });
+          }
+          try {
+            await refresh(store, claimed.map(c => c.qid), {
+              pending: true, scheduled: true, aggregate: true, aggregateStore, leases,
+              now: Date.now, ttl: 0,
+            });
+          } finally {
+            for (const [qid, lease] of leases) {
+              aggregateStore.completeRun(lease.runId, {
+                status: 'deferred', errorCode: 'lease-released',
+              });
+              aggregateStore.fail(qid, lease.token, { errorCode: 'lease-released' });
+            }
+            aggregateRunning = false;
+          }
+        }
+      }
       if (!regular) { await sleep(30000); continue; }
       try {
         const { enrich } = await import('./details.mjs');
