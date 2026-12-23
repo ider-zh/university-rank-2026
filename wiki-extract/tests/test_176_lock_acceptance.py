@@ -15,6 +15,7 @@ The suite intentionally separates three kinds of evidence:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import tempfile
 import threading
@@ -25,10 +26,13 @@ from pathlib import Path
 from unittest import mock
 
 import src
-from src.adapters import RateLimited
-from src.locks import BatchLock, LockError
+from src.adapters import CachedWikipediaAdapter, Page, RateLimited
+from src.atomicio import atomic_write_text
+from src.cache_locks import CacheKeyLocks
+from src.locks import BatchLock, CacheContention, LockError
+from src.model import select as model_select
 from src.production import _health, _process_pass, _school_status, build_context, run_school
-from src.queue import DEAD, DONE, PENDING, DurableQueue, digest_item
+from src.queue import DEAD, DONE, LEASED, PENDING, DurableQueue, digest_item
 
 ROOT = Path(src.__file__).resolve().parent.parent
 QID = "Q1760001"
@@ -191,6 +195,46 @@ class QueueLeaseAndRetryTests(unittest.TestCase):
         finally:
             queue.close()
 
+    def test_confirmed_cache_contention_defers_without_business_attempt(self):
+        self.queue.enqueue([queue_item()], VERSION)
+        self.queue.claim("worker", 10)
+
+        status = self.queue.defer_cache_contention(
+            QID, "cache_key: synthetic wait", owner="worker"
+        )
+
+        self.assertEqual(status, PENDING)
+        row = self.queue.get(QID)
+        self.assertEqual(row.status, PENDING)
+        self.assertEqual(row.attempts, 0)
+        self.assertEqual(row.defer_count, 1)
+        self.assertIsNone(row.lease_owner)
+        self.assertGreater(row.lease_expires_at, self.clock_value)
+        self.assertIn("CACHE_BUSY", row.last_error)
+
+        self.assertIsNone(self.queue.claim("worker", 10))
+        self.advance(301)
+        retried = self.queue.claim("worker-2", 10)
+        self.assertIsNotNone(retried)
+        self.assertEqual(retried.attempts, 0)
+
+    def test_defer_is_owner_fenced(self):
+        self.queue.enqueue([queue_item()], VERSION)
+        old = self.queue.claim("old", 10)
+        self.advance(11)
+        self.queue.recover_expired()
+        new = self.queue.claim("new", 10)
+
+        status = self.queue.defer_cache_contention(
+            old.qid, "late old worker", owner=old.lease_owner
+        )
+
+        self.assertEqual(status, LEASED)
+        row = self.queue.get(QID)
+        self.assertEqual(row.lease_owner, "new")
+        self.assertEqual(row.defer_count, 0)
+        self.assertEqual(row.updated_at, new.updated_at)
+
 
 class ProcessPassRetryTests(unittest.TestCase):
     def setUp(self):
@@ -213,25 +257,43 @@ class ProcessPassRetryTests(unittest.TestCase):
         self.assertEqual(row.attempts, 1)
         self.assertGreaterEqual(self.ctx.queue.throttle_until(), time.time() + 6.5)
 
-    def test_lock_timeout_currently_consumes_business_attempts_and_can_dead_letter(self):
-        """Baseline characterization/counterexample.
-
-        Cache-lock contention is an execution-environment wait, not evidence
-        that the school's page/model/business processing failed. On 24970c2 the
-        generic exception path still calls nack(); with a small attempt budget
-        repeated lock timeouts therefore become dead letters.
-        """
+    def test_confirmed_cache_contention_is_deferred_without_attempt_or_dead_letter(self):
         self.ctx.close()
-        lock_batch = self.tmp / "lock-timeout-live"
+        batch = self.tmp / "cache-busy-live"
+        ctx = build_context(make_args(batch, max_attempts=1, lease_seconds=600))
+        try:
+            ctx.queue.enqueue([queue_item()], VERSION)
+            with mock.patch("src.production.run_school",
+                            side_effect=CacheContention("synthetic key wait",
+                                                        scope="cache_key")):
+                summary = _process_pass(ctx, 1)
+
+            result = summary["results"][0]
+            self.assertEqual(result["deferred"], "cache_contention")
+            self.assertEqual(result["run_id"], ctx.run_id)
+            row = ctx.queue.get(QID)
+            self.assertEqual(row.status, PENDING)
+            self.assertEqual(row.attempts, 0)
+            self.assertEqual(row.defer_count, 1)
+            self.assertGreater(row.lease_expires_at, time.time())
+            self.assertIn("CACHE_BUSY[cache_key]", row.last_error)
+        finally:
+            ctx.close()
+
+    def test_unclassified_lock_error_still_uses_business_retry_path(self):
+        """Only explicitly classified cache contention may bypass nack()."""
+        self.ctx.close()
+        lock_batch = self.tmp / "unknown-lock-live"
         ctx = build_context(make_args(lock_batch, max_attempts=1, lease_seconds=600))
         try:
             ctx.queue.enqueue([queue_item()], VERSION)
             with mock.patch("src.production.run_school",
-                            side_effect=LockError("synthetic cache lock timeout")):
+                            side_effect=LockError("synthetic unknown lock failure")):
                 _process_pass(ctx, 1)
             row = ctx.queue.get(QID)
             self.assertEqual(row.status, DEAD)
-            self.assertIn("cache lock timeout", row.last_error)
+            self.assertEqual(row.defer_count, 0)
+            self.assertIn("unknown lock failure", row.last_error)
         finally:
             ctx.close()
 
@@ -332,6 +394,166 @@ class LockConcurrencyTests(unittest.TestCase):
         finally:
             release_pipeline.set()
             ctx.close()
+
+
+class CacheAtomicityTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="issue176-cache-"))
+        self.cache = self.tmp / "cache"
+
+    def _page(self, title: str, revision: int = 10) -> Page:
+        body = f"wikitext body for {title} revision {revision}\n"
+        return Page(
+            language="en", title=title, page_id=revision, revision_id=revision,
+            source_url="https://example.invalid/", retrieved_at="2026-12-23T00:00:00Z",
+            body=body, body_sha256=hashlib.sha256(body.encode()).hexdigest(),
+        )
+
+    def test_concurrent_distinct_titles_preserve_every_index_entry(self):
+        class Inner:
+            version = "fake-test"
+
+            def __init__(self):
+                self.calls = 0
+                self.lock = threading.Lock()
+
+            def peek_revision(self, language, title):
+                return 10
+
+            def get_wikipedia(self, language, title):
+                with self.lock:
+                    self.calls += 1
+                time.sleep(0.01)
+                return test_case._page(title)
+
+        test_case = self
+        inner = Inner()
+        errors = []
+
+        def worker(index):
+            try:
+                adapter = CachedWikipediaAdapter(inner, test_case.cache, owner=f"w{index}")
+                adapter.get_wikipedia("en", f"Concurrent {index}")
+            except BaseException as exc:  # pragma: no cover - reported by join assertion
+                errors.append(exc)
+
+        threads = [threading.Thread(target=worker, args=(i,)) for i in range(8)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(10)
+
+        self.assertEqual(errors, [])
+        self.assertEqual(inner.calls, 8)
+        index = json.loads((self.cache / "wikipedia" / "_index.json").read_text("utf-8"))
+        self.assertEqual(len(index), 8)
+        pages = list((self.cache / "wikipedia" / "en").glob("*.json"))
+        self.assertEqual(len(pages), 8)
+
+    def test_same_title_concurrent_misses_single_flight_fetch(self):
+        class Inner:
+            version = "fake-test"
+
+            def __init__(self):
+                self.calls = 0
+                self.lock = threading.Lock()
+
+            def peek_revision(self, language, title):
+                return 10
+
+            def get_wikipedia(self, language, title):
+                with self.lock:
+                    self.calls += 1
+                time.sleep(0.05)
+                return test_case._page(title)
+
+        test_case = self
+        inner = Inner()
+        errors = []
+
+        def worker(index):
+            try:
+                adapter = CachedWikipediaAdapter(inner, test_case.cache, owner=f"same-{index}")
+                page = adapter.get_wikipedia("en", "Same Title")
+                self.assertEqual(page.revision_id, 10)
+            except BaseException as exc:  # pragma: no cover
+                errors.append(exc)
+
+        threads = [threading.Thread(target=worker, args=(i,)) for i in range(6)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(10)
+
+        self.assertEqual(errors, [])
+        self.assertEqual(inner.calls, 1)
+        index = json.loads((self.cache / "wikipedia" / "_index.json").read_text("utf-8"))
+        self.assertEqual(index, {"en\0Same Title": 10})
+
+    def test_atomic_writers_use_unique_temporary_files_and_leave_no_partials(self):
+        target = self.cache / "model" / "same-key.json"
+        target.parent.mkdir(parents=True)
+
+        errors = []
+
+        def worker(index):
+            try:
+                atomic_write_text(target, json.dumps({"writer": index, "ok": True}))
+            except BaseException as exc:  # pragma: no cover
+                errors.append(exc)
+
+        threads = [threading.Thread(target=worker, args=(i,)) for i in range(12)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(5)
+
+        self.assertEqual(errors, [])
+        data = json.loads(target.read_text("utf-8"))
+        self.assertTrue(data["ok"])
+        leftovers = [p.name for p in target.parent.iterdir()
+                     if p != target and p.name.endswith(".tmp")]
+        self.assertEqual(leftovers, [])
+
+    def test_same_model_prompt_key_is_single_flighted_and_written_once(self):
+        blocks = [{
+            "language": "en", "title": "Same Model Page", "revision_id": 10,
+            "body": "No countable row in this deterministic concurrency test.",
+            "evidence_id": "ev-176",
+        }]
+        errors = []
+
+        def worker():
+            try:
+                model_select(
+                    "facts", "test instruction", QID, blocks, [], self.cache, False
+                )
+            except BaseException as exc:  # pragma: no cover
+                errors.append(exc)
+
+        with mock.patch("src.model.local_call") as local_call:
+            local_call.return_value = ({"facts": []}, [], {})
+            threads = [threading.Thread(target=worker) for _ in range(4)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join(10)
+
+        self.assertEqual(errors, [])
+        self.assertEqual(local_call.call_count, 1)
+        self.assertEqual(len(list((self.cache / "facts").glob("*.json"))), 1)
+
+    def test_key_lock_timeout_is_classified_cache_contention(self):
+        locks = CacheKeyLocks(self.cache / ".locks", "waiter", wait=0.05, poll=0.01)
+        holder_path = locks.lock_path("model", "facts:same")
+        holder = BatchLock(holder_path, "holder").acquire()
+        try:
+            with self.assertRaises(CacheContention) as caught:
+                with locks.acquire("model", "facts:same"):
+                    pass
+            self.assertEqual(caught.exception.scope, "cache_key")
+        finally:
+            holder.release()
 
 
 class ConcurrentClaimTests(unittest.TestCase):

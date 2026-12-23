@@ -8,7 +8,8 @@ import subprocess
 import tempfile
 
 from .adapters import AdapterError, PINNED_MODEL, INJECTION_RE
-from .pipeline import write_json
+from .atomicio import atomic_write_text
+from .cache_locks import CacheKeyLocks
 
 
 def session_answer(output, session_id, prompt):
@@ -92,33 +93,45 @@ def select(kind, instruction, qid, blocks, rows, cache, replay):
               json.dumps(dict(subject=qid, pages=binding, rows=rows), ensure_ascii=False, sort_keys=True))
     key = hashlib.sha256((PINNED_MODEL + prompt).encode()).hexdigest()
     path = Path(cache) / kind / (key + ".json")
-    if path.is_file():
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if data["key"] != key or data["model"] != PINNED_MODEL:
-            raise AdapterError("model cache mismatch")
-        selections = data["selections"]
-    else:
-        if replay:
-            raise AdapterError("missing offline model selection")
-        answer, events, meta = local_call(prompt)
-        selections = answer.get(kind)
-    if not isinstance(selections, list):
-        raise AdapterError("invalid OpenCode selections")
-    # A single malformed row must not pollute the other valid selections: keep
-    # only in-range integer rows; anything uncertain/invalid is dropped and
-    # stays pending review instead of aborting the whole school.
-    valid = []
-    for s in selections:
-        if not isinstance(s, dict):
-            continue
-        row = s.get("row")
-        if type(row) is not int or not (0 <= row < len(rows)):
-            continue
-        valid.append(s)
-    selections = valid
-    if not path.is_file():
-        write_json(path, {"model": PINNED_MODEL, "key": key, "pages": binding,
-                          "selections": selections, "cli_events": events, "provenance": meta})
+    locks = CacheKeyLocks(Path(cache) / ".locks", f"model-{os.getpid()}")
+    # Same prompt/model key is single-flighted across scan and consumer
+    # processes. Different extraction keys do not block each other.
+    with locks.acquire("model", f"{kind}:{key}"):
+        events: list = []
+        meta: dict = {}
+        if path.is_file():
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                data = {}
+            if data.get("key") != key or data.get("model") != PINNED_MODEL:
+                raise AdapterError("model cache mismatch")
+            selections = data["selections"]
+        else:
+            if replay:
+                raise AdapterError("missing offline model selection")
+            answer, events, meta = local_call(prompt)
+            selections = answer.get(kind)
+        if not isinstance(selections, list):
+            raise AdapterError("invalid OpenCode selections")
+        # A single malformed row must not pollute the other valid selections: keep
+        # only in-range integer rows; anything uncertain/invalid is dropped and
+        # stays pending review instead of aborting the whole school.
+        valid = []
+        for s in selections:
+            if not isinstance(s, dict):
+                continue
+            row = s.get("row")
+            if type(row) is not int or not (0 <= row < len(rows)):
+                continue
+            valid.append(s)
+        selections = valid
+        if not path.is_file():
+            payload = {"model": PINNED_MODEL, "key": key, "pages": binding,
+                       "selections": selections, "cli_events": events, "provenance": meta}
+            atomic_write_text(
+                path, json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+            )
     return selections
 
 

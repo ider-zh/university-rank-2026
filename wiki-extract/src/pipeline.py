@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 from .adapters import AdapterError, MissingPage, Page, RateLimited
+from .atomicio import atomic_write_text
 from .sitelinks import choose_primary, wikipedia_sitelinks
 
 VERSION = "1.0.0-draft.4-item101"
@@ -33,13 +33,6 @@ def sha256_bytes(data: bytes) -> str:
 
 def canonical_bytes(obj) -> bytes:
     return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-
-
-def atomic_write_text(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
 
 
 def write_json(path: Path, obj) -> None:

@@ -357,21 +357,20 @@ class ScanLockTests(unittest.TestCase):
         holder.release()
         acquire_with_wait(waited, 0.3, poll=0.05).release()
 
-    def test_discovery_holds_the_cache_lock_only_for_its_own_probe(self):
+    def test_discovery_does_not_hold_batch_global_cache_lock_across_network(self):
         from tests.test_round4_fixes import make_args
 
         ctx = build_context(make_args(self.batch))
-        ctx.cache_lock_wait = 0.2
         try:
             entry = import_ranking(FIXTURES / "ranking.json")[0].as_item()
-            holder = BatchLock(self.batch / "state" / CACHE_LOCK, "other").acquire()
+            # cache.lock now protects only explicit local cache seeding. A
+            # held seed lock must not block normal per-key discovery.
+            holder = BatchLock(self.batch / "state" / CACHE_LOCK, "seed-holder").acquire()
             try:
-                with self.assertRaises(LockError):
-                    discover(ctx, entry)  # gives up instead of stealing the cache
+                disc = discover(ctx, entry)
+                self.assertTrue(disc["revisions"])
             finally:
                 holder.release()
-            self.assertTrue(discover(ctx, entry)["revisions"])  # lock is free again
-            # and it was released after that probe, not held for the batch
             BatchLock(self.batch / "state" / CACHE_LOCK, "next").acquire().release()
         finally:
             ctx.close()

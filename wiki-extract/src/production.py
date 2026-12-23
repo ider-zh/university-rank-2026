@@ -40,6 +40,7 @@ import shutil
 import sqlite3
 import threading
 import time
+import uuid
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -62,7 +63,7 @@ from .batch import validate_profiles
 from .consumer import DEFAULT_POLICY, build_input
 from .fields import EXTRACTION_VERSION, FIELD_BY_KEY, FIELD_KEYS
 from .importer import import_ranking, resolve_ranking_path
-from .locks import BatchLock, LockError
+from .locks import BatchLock, CacheContention, LockError
 from .pipeline import VERSION, canonical_bytes, now_iso, run_pipeline, sha256_bytes, write_json
 from .profile_model import FixtureProfileExtractor, OpenCodeProfileExtractor
 from .profile_store import ProfileStore
@@ -80,14 +81,16 @@ MODEL = "newapi/qwen4-35b-a3b"
 #   consumer.lock — the resident consumer, held for its whole lifetime; it is
 #                   the "one consumer per batch" mutex, nothing else takes it.
 #   scan.lock     — one scan at a time; scan and consume no longer share a lock.
-#   cache.lock    — the shared 220 cache; taken only around the actual cache
-#                   read/write of one school's discovery, then released. Never
-#                   held for a whole scan, a whole pass or the whole service.
+#   cache.lock    — one-off local cache seeding only. Normal discovery uses
+#                   per-key locks inside CachedWikipediaAdapter and never holds
+#                   a batch-global lock across network/model work.
 CONSUMER_LOCK = "consumer.lock"
 SCAN_LOCK = "scan.lock"
 CACHE_LOCK = "cache.lock"
 CACHE_LOCK_WAIT = 300.0
 CACHE_LOCK_POLL = 0.2
+CACHE_DEFER_BASE = 5.0
+CACHE_DEFER_CAP = 300.0
 
 
 def _utc_ts(value: str) -> float:
@@ -115,6 +118,7 @@ class Context:
     baseline: Path | None
     input_epoch: int | None = None
     cache_lock_wait: float = CACHE_LOCK_WAIT
+    run_id: str = ""
 
     @property
     def cache(self) -> Path:
@@ -201,9 +205,11 @@ def build_context(args) -> Context:
                       outbox_path=batch / "status-outbox.local.jsonl")
     projection = Path(args.projection) if getattr(args, "projection", None) else None
     baseline = Path(args.baseline) if getattr(args, "baseline", None) else None
+    run_id = f"{args.owner}:{os.getpid()}:{uuid.uuid4().hex[:8]}"
     ctx = Context(batch=batch, adapter=adapter, inner=inner, facts=facts, profile=profile,
                   queue=queue, emitter=emitter, owner=args.owner, lease_seconds=args.lease_seconds,
-                  dictionary=Path(args.dictionary), projection=projection, baseline=baseline)
+                  dictionary=Path(args.dictionary), projection=projection, baseline=baseline,
+                  run_id=run_id)
     scan_path = batch / "scan.json"
     if scan_path.is_file():
         try:
@@ -241,18 +247,13 @@ def _versions(ctx: Context) -> dict[str, str]:
 def discover(ctx: Context, item: dict[str, Any]) -> dict[str, Any]:
     """Resolve sitelinks and probe the latest revision for one school.
 
-    The shared 220 cache is the only cross-process resource touched here, so
-    the process lock is taken for **this one school's** probe (waiting and
-    retrying if another process is inside its own probe) and released before
-    the caller moves on. It is never held for a whole scan, a whole pass or the
-    lifetime of the resident consumer.
+    Discovery performs network I/O and must not hold a batch-global cache
+    lock. The adapter takes short per-entity/per-title locks only around
+    same-key single-flight fetch and index commit; different schools proceed
+    concurrently. A timeout raises :class:`CacheContention` for the queue
+    layer to defer without consuming a business attempt.
     """
-    lock = cache_lock(ctx)
-    acquire_with_wait(lock, getattr(ctx, "cache_lock_wait", CACHE_LOCK_WAIT))
-    try:
-        return _discover_locked(ctx, item)
-    finally:
-        lock.release()
+    return _discover_locked(ctx, item)
 
 
 def _discover_locked(ctx: Context, item: dict[str, Any]) -> dict[str, Any]:
@@ -685,6 +686,14 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
     observation_count = 0
     result: dict[str, Any] = {}
     ok = False
+    phase = "discover"
+
+    def persist_phase(next_phase: str) -> None:
+        nonlocal phase
+        phase = next_phase
+        if meta_path is not None and meta:
+            meta.update(phase=phase, phase_at=now_iso())
+            write_json(meta_path, meta)
 
     try:
         # Discovery belongs to the attempt: a MissingPage/AdapterError here is a
@@ -721,9 +730,12 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
         persisted_input = existing.get("input") or run_item
         started_at = existing.get("started_at") or now_iso()
 
+        phase = "pipeline"
         meta = {
             "contract_version": VERSION, "production_version": PRODUCTION_VERSION,
             "qid": qid, "fingerprint": fp, "status": "running",
+            "run_id": ctx.run_id, "attempts": getattr(msg, "attempts", None),
+            "phase": phase, "phase_at": now_iso(),
             "started_at": started_at, "input": persisted_input,
             "input_epoch": ctx.input_epoch, "revisions": disc["revisions"],
             "languages": disc["languages"], "primary_language": disc["primary"],
@@ -740,6 +752,7 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
         resolved = qid in checkpoint.get("done", {}) and qid not in checkpoint.get("failed", {})
 
         if resolved:
+            persist_phase("profile")
             blocks = _blocks(ctx, school, qid)
             supplement = _profile_supplement(_prior_school_dir(ctx, qid, school), disc, blocks)
             if supplement is None:
@@ -770,6 +783,7 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
                                       "replaced": merged["replaced"]}
             profile_ok = validate_profiles(school)["ok"]
             candidate_count = len(ProfileStore(school).load_candidates())
+            persist_phase("tags")
             try:
                 _run_tags(ctx, school, qid, _pages(ctx, school, qid))
                 tag_count = len(tag_query(school, qid=qid))
@@ -783,9 +797,23 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
         records = read_jsonl(school / "records.jsonl")
         observation_count = sum(1 for r in records if r["kind"] == "Observation")
         ok = bool(validation["ok"] and profile_ok and resolved)
+    except CacheContention as exc:
+        # A bounded same-key cache wait is not a failed extraction attempt.
+        # Persist the phase for sampling but do not emit a terminal task event;
+        # _process_pass asks the queue to delay this QID without nack attempts.
+        if school is not None and meta_path is not None and meta:
+            meta.update(status="deferred_cache", deferred_at=now_iso(),
+                        phase=phase, defer_scope=exc.scope,
+                        error=f"{type(exc).__name__}: {exc}", validation=validation,
+                        profile=profile_counts, profile_mode=profile_mode,
+                        tags=tag_count, resolved=resolved, pipeline=result)
+            write_json(meta_path, meta)
+        for call in _persisted_calls(ctx, before):
+            ctx.emitter.usage(call["tokens"], call["call_id"])
+        raise
     except Exception as exc:
         if school is not None and meta_path is not None and meta:
-            meta.update(status="failed", ended_at=now_iso(),
+            meta.update(status="failed", ended_at=now_iso(), phase=phase,
                         error=f"{type(exc).__name__}: {exc}", validation=validation,
                         profile=profile_counts, profile_mode=profile_mode,
                         tags=tag_count, resolved=resolved, pipeline=result)
@@ -799,6 +827,7 @@ def run_school(ctx: Context, msg) -> dict[str, Any]:
         raise
 
     meta.update(status="complete" if ok else "failed", ended_at=now_iso(),
+                phase="complete" if ok else phase,
                 validation=validation, profile=profile_counts, profile_mode=profile_mode,
                 tags=tag_count, resolved=resolved, pipeline=result)
     write_json(meta_path, meta)
@@ -921,7 +950,7 @@ def cmd_scan(args) -> int:
         # school that already finished.
         insert_only = bool(args.defer_discovery)
         counts: dict[str, int] = {}
-        scanned, deferred, blocked = [], [], []
+        scanned, deferred, blocked, cache_busy = [], [], [], []
 
         def _enqueue(entry: dict[str, Any]) -> None:
             # Each school is queued as soon as it is known: a scan interrupted
@@ -944,6 +973,13 @@ def cmd_scan(args) -> int:
                 continue
             try:
                 disc = discover(ctx, roster_item)
+            except CacheContention as exc:
+                # A same-key cache wait is not a bad school and must not be
+                # dead-lettered by a scan. Keep the already durable queue state
+                # and report it separately for a later scan/consumer pass.
+                cache_busy.append({"qid": item.qid, "scope": exc.scope,
+                                   "detail": str(exc)[:200]})
+                continue
             except (MissingPage, AdapterError, RateLimited) as exc:
                 blocked.append({"qid": item.qid, "error": type(exc).__name__, "detail": str(exc)[:200]})
                 continue
@@ -959,11 +995,13 @@ def cmd_scan(args) -> int:
             "reused_pilot": len(reused & {i.qid for i in items}),
             "defer_discovery": bool(args.defer_discovery),
             "discovered": len(scanned), "deferred": len(deferred),
-            "blocked": blocked, "enqueue": counts,
+            "blocked": blocked, "cache_busy": cache_busy, "enqueue": counts,
+            "run_id": ctx.run_id,
             "seeded_cache_files": seeded, "checked_at": now_iso(),
         })
         print(json.dumps({"imported": len(items), "discovered": len(scanned),
                           "deferred": len(deferred), "blocked": len(blocked),
+                          "cache_busy": len(cache_busy),
                           "enqueue": counts}, ensure_ascii=False, indent=2))
         return 0 if not blocked else 1
     finally:
@@ -981,23 +1019,52 @@ def _process_pass(ctx: Context, limit: int) -> dict[str, Any]:
             break
         claimed.append(msg)
     for msg in claimed:
-        # run_school emits exactly one task event per real attempt, including a
-        # discovery failure, so nothing here may emit another one.
+        started = time.monotonic()
+        # run_school emits exactly one task event per real business attempt,
+        # including discovery failure. Cache contention is not a business
+        # attempt and is deferred before the generic failure path.
         try:
-            results.append(run_school(ctx, msg))
+            result = run_school(ctx, msg)
+            result["duration_ms"] = round((time.monotonic() - started) * 1000)
+            results.append(result)
+        except CacheContention as exc:
+            status = ctx.queue.defer_cache_contention(
+                msg.qid,
+                f"{exc.scope}: {exc}",
+                retry_after=exc.retry_after,
+                owner=ctx.owner,
+                category=exc.scope,
+            )
+            row = ctx.queue.get(msg.qid)
+            results.append({
+                "qid": msg.qid,
+                "ok": False,
+                "deferred": "cache_contention",
+                "queue_status": status,
+                "phase": exc.scope,
+                "run_id": ctx.run_id,
+                "attempts": msg.attempts,
+                "defer_count": row.defer_count if row else None,
+                "retry_after": (row.lease_expires_at - time.time()) if row and row.lease_expires_at else None,
+                "duration_ms": round((time.monotonic() - started) * 1000),
+            })
         except RateLimited as exc:
             ctx.queue.set_throttle(exc.retry_after)
             ctx.queue.nack(msg.qid, "429", backoff=exc.retry_after, owner=ctx.owner)
             results.append({"qid": msg.qid, "ok": False, "rate_limited": True,
-                            "retry_after": exc.retry_after})
+                            "retry_after": exc.retry_after,
+                            "duration_ms": round((time.monotonic() - started) * 1000)})
         except (MissingPage, AdapterError) as exc:
             ctx.queue.nack(msg.qid, f"{type(exc).__name__}: {exc}", owner=ctx.owner)
-            results.append({"qid": msg.qid, "ok": False, "error": type(exc).__name__})
+            results.append({"qid": msg.qid, "ok": False, "error": type(exc).__name__,
+                            "duration_ms": round((time.monotonic() - started) * 1000)})
         except Exception as exc:  # per-school isolation
             ctx.queue.nack(msg.qid, f"{type(exc).__name__}: {exc}", owner=ctx.owner)
-            results.append({"qid": msg.qid, "ok": False, "error": type(exc).__name__})
+            results.append({"qid": msg.qid, "ok": False, "error": type(exc).__name__,
+                            "duration_ms": round((time.monotonic() - started) * 1000)})
     counts = ctx.queue.counts()
     summary = {"processed": len(claimed), "results": results, "counts": counts,
+               "run_id": ctx.run_id,
                "throttle_until": ctx.queue.throttle_until(), "checked_at": now_iso()}
     write_json(ctx.batch / "last-pass.json", summary)
     return summary

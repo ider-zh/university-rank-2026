@@ -16,7 +16,6 @@ import html as html_mod
 import json
 import os
 import re
-import threading
 import time
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
@@ -25,6 +24,9 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+
+from .atomicio import atomic_write_text
+from .cache_locks import CacheKeyLocks
 
 PINNED_MODEL = "newapi/qwen4-35b-a3b"
 DEFAULT_USER_AGENT = "UniRankWikiExtract/1.0 (+227 body extraction; evidence-bound)"
@@ -293,7 +295,8 @@ class Http220Adapter:
 class CachedWikipediaAdapter:
     """227 request-layer cache keyed by (language, title, oldid)."""
 
-    def __init__(self, inner, cache_dir: str | Path, limiter: RateLimiter | None = None):
+    def __init__(self, inner, cache_dir: str | Path, limiter: RateLimiter | None = None,
+                 *, owner: str = "cached-wikipedia", lock_wait: float | None = None):
         self.inner = inner
         self.version = inner.version
         self.cache_dir = Path(cache_dir)
@@ -301,34 +304,67 @@ class CachedWikipediaAdapter:
         self.cache_hits = 0
         self.cache_misses = 0
         self._events = 0
-        # Guard the wikipedia index read-modify-write so concurrent scan/
-        # consumer work cannot drop or corrupt index entries.
-        self._index_lock = threading.Lock()
+        # Cross-process per-key locks.  The small index RMW gets its own lock;
+        # network fetches are serialized only for the same title.
+        wait_kwargs = {} if lock_wait is None else {"wait": lock_wait}
+        self._locks = CacheKeyLocks(self.cache_dir / ".locks", owner, **wait_kwargs)
 
     @property
     def rate_limit_events(self):
         return self.inner.limiter.events if isinstance(self.inner, Http220Adapter) else self._events
 
+    @staticmethod
+    def _read_json(path: Path) -> dict:
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            # A replaced file is never partially written; this only handles an
+            # externally truncated/corrupt file. Callers refetch and overwrite.
+            return {}
+
     def get_wikidata(self, qid: str) -> dict:
         mapping = self.cache_dir / "wikidata" / f"{qid}.json"
         if isinstance(self.inner, Http220Adapter) and self.inner.pins.get(qid) and mapping.is_file():
-            return self.inner.bind(qid, json.loads(mapping.read_text(encoding="utf-8")))
-        return self.inner.get_wikidata(qid)
+            return self.inner.bind(qid, self._read_json(mapping))
+        with self._locks.acquire("wikidata", qid):
+            if isinstance(self.inner, Http220Adapter) and self.inner.pins.get(qid) and mapping.is_file():
+                entity = self._read_json(mapping)
+                if entity:
+                    return self.inner.bind(qid, entity)
+            entity = self.inner.get_wikidata(qid)
+            atomic_write_text(
+                mapping, json.dumps(entity, ensure_ascii=False, sort_keys=True)
+            )
+            if isinstance(self.inner, Http220Adapter):
+                return self.inner.bind(qid, entity)
+            return entity
 
     def _path(self, language: str, title: str, revision: int) -> Path:
         return self.cache_dir / "wikipedia" / language / f"{cache_key(language, title, revision)}.json"
 
     def get_wikipedia(self, language: str, title: str) -> Page:
+        # Peek + body fetch + cache commit for one title form a same-key
+        # single-flight section. Other schools and the model phase never take
+        # this lock.
+        lock_key = f"{language.lower()}\0{title}"
+        with self._locks.acquire("wikipedia-title", lock_key):
+            return self._get_wikipedia_locked(language, title)
+
+    def _get_wikipedia_locked(self, language: str, title: str) -> Page:
         revision = self.inner.peek_revision(language, title)
         path = self._path(language, title, revision) if revision else None
         if path and path.is_file():
-            payload = json.loads(path.read_text(encoding="utf-8"))
-            if (payload["language"], payload["title"], payload["revision_id"]) != (language, title, revision):
+            payload = self._read_json(path)
+            if not payload:
+                # Fall through to refetch instead of raising on a corrupt cache.
+                pass
+            elif (payload["language"], payload["title"], payload["revision_id"]) != (language, title, revision):
                 raise AdapterError("cached page identity mismatch")
-            if isinstance(self.inner, Http220Adapter) and payload.get("source") != self.inner.version:
+            elif isinstance(self.inner, Http220Adapter) and payload.get("source") != self.inner.version:
                 raise AdapterError("mixed fixture/live cache")
-            self.cache_hits += 1
-            return Page.from_payload(payload, from_cache=True)
+            else:
+                self.cache_hits += 1
+                return Page.from_payload(payload, from_cache=True)
         self.cache_misses += 1
         if self.limiter and not isinstance(self.inner, Http220Adapter):
             self.limiter.wait()
@@ -347,17 +383,15 @@ class CachedWikipediaAdapter:
             "wikitext": page.body, "body_sha256": page.body_sha256,
             "qid": page.qid, "redirected_from": page.redirected_from,
         }
-        path.parent.mkdir(parents=True, exist_ok=True)
-        temp = path.with_name(path.name + ".tmp")
-        temp.write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-        os.replace(temp, path)
+        atomic_write_text(path, json.dumps(payload, ensure_ascii=False, sort_keys=True))
         index_path = self.cache_dir / "wikipedia" / "_index.json"
-        with self._index_lock:
-            index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.is_file() else {}
-            index[f"{language.lower()}\0{title}"] = page.revision_id
-            index_temp = index_path.with_name(index_path.name + ".tmp")
-            index_temp.write_text(json.dumps(index, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-            os.replace(index_temp, index_path)
+        index_key = f"{language.lower()}\0{title}"
+        with self._locks.acquire("wikipedia-index", "_index.json"):
+            index = self._read_json(index_path) if index_path.is_file() else {}
+            index[index_key] = page.revision_id
+            atomic_write_text(
+                index_path, json.dumps(index, ensure_ascii=False, sort_keys=True)
+            )
         return page
 
 

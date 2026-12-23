@@ -40,6 +40,21 @@ class LockError(RuntimeError):
     pass
 
 
+class CacheContention(LockError):
+    """A bounded cache key/index wait expired; the work may be deferred safely.
+
+    This is intentionally distinct from an unknown lock failure.  Queue
+    consumers may retry this class without charging a business attempt, while
+    ordinary ``LockError`` call sites keep their existing failure semantics.
+    """
+
+    def __init__(self, message: str, *, scope: str = "cache_key",
+                 retry_after: float | None = None):
+        super().__init__(message)
+        self.scope = scope
+        self.retry_after = retry_after
+
+
 def _try_lock(fd: int) -> bool:
     if fcntl is not None:
         try:

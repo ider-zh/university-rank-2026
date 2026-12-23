@@ -67,6 +67,7 @@ class QueueMessage:
     updated_at: float
     last_extraction_version: str | None
     last_revisions: dict[str, int]
+    defer_count: int = 0
 
     def as_input(self) -> dict[str, Any]:
         item: dict[str, Any] = {"qid": self.qid}
@@ -114,9 +115,15 @@ class DurableQueue:
                 first_seen REAL NOT NULL,
                 updated_at REAL NOT NULL,
                 last_extraction_version TEXT,
-                last_revisions TEXT
+                last_revisions TEXT,
+                defer_count INTEGER NOT NULL DEFAULT 0
             )"""
         )
+        columns = {row["name"] for row in self._conn.execute("PRAGMA table_info(messages)")}
+        if "defer_count" not in columns:
+            self._conn.execute(
+                "ALTER TABLE messages ADD COLUMN defer_count INTEGER NOT NULL DEFAULT 0"
+            )
         self._conn.execute("CREATE INDEX IF NOT EXISTS idx_status ON messages(status)")
         # Global throttle (HTTP 429 / Retry-After) shared across every school in
         # this queue. Persisted so a restart cannot bypass the wait.
@@ -249,6 +256,7 @@ class DurableQueue:
             last_error=row["last_error"], digest=row["digest"], first_seen=row["first_seen"],
             updated_at=row["updated_at"], last_extraction_version=row["last_extraction_version"],
             last_revisions=json.loads(row["last_revisions"] or "{}"),
+            defer_count=row["defer_count"] if "defer_count" in row.keys() else 0,
         )
 
     def recover_expired(self) -> int:
@@ -385,6 +393,55 @@ class DurableQueue:
             self.set_throttle(backoff)
         return status
 
+    def defer_cache_contention(self, qid: str, error: str, *,
+                              retry_after: float | None = None,
+                              owner: str | None = None,
+                              category: str = "cache_lock") -> str:
+        """Delay a leased message because a shared cache resource was busy.
+
+        This is intentionally not :meth:`nack`: cache-lock contention is an
+        execution-environment wait, so ``attempts``/``max_attempts`` and dead
+        lettering are untouched.  ``defer_count`` is retained for sampling and
+        alerting.  The delay is row-local; no global HTTP throttle is set.
+
+        Owner fencing matches :meth:`nack`, so a worker whose lease has moved
+        on cannot reschedule the new generation.
+        """
+        now = self._now()
+        row = self._conn.execute(
+            "SELECT lease_owner, status, defer_count FROM messages WHERE qid=?", (qid,)
+        ).fetchone()
+        if row is None:
+            return PENDING
+        if owner is not None and (row["status"] != LEASED or row["lease_owner"] != owner):
+            return row["status"]
+
+        deferred = int(row["defer_count"] or 0) + 1
+        if retry_after is None:
+            retry_after = min(300.0, 5.0 * (2 ** min(deferred - 1, 6)))
+        lease_expires = now + max(0.0, float(retry_after))
+        tagged_error = f"CACHE_BUSY[{category}] {error}"[:300]
+        sql = (
+            "UPDATE messages SET status=?, lease_owner=?, lease_expires_at=?, "
+            "defer_count=?, last_error=?, updated_at=? WHERE qid=?"
+        )
+        params: list[Any] = [
+            PENDING, None, lease_expires, deferred, tagged_error, now, qid
+        ]
+        if owner is not None:
+            sql += " AND lease_owner=? AND status=?"
+            params += [owner, LEASED]
+        cur = self._conn.execute(sql, params)
+        self._conn.commit()
+        return PENDING if cur.rowcount == 1 else row["status"]
+
+    # Leo-facing short alias for the queue delay contract.
+    def defer(self, qid: str, reason: str, retry_after: float | None = None,
+              owner: str | None = None, *, category: str = "cache_lock") -> str:
+        return self.defer_cache_contention(
+            qid, reason, retry_after=retry_after, owner=owner, category=category
+        )
+
     def requeue_dead(self) -> int:
         cur = self._conn.execute(
             "UPDATE messages SET status=?, attempts=0, last_error=?, lease_owner=?, lease_expires_at=? "
@@ -416,11 +473,15 @@ class DurableQueue:
         active = self._conn.execute(
             "SELECT DISTINCT lease_owner FROM messages WHERE status=?", (LEASED,)
         ).fetchall()
+        cache_defers = self._conn.execute(
+            "SELECT COALESCE(SUM(defer_count), 0) AS n FROM messages"
+        ).fetchone()["n"]
         return {
             "status": "ok" if counts[DEAD] == 0 or counts[PENDING] + counts[LEASED] == 0 else "degraded",
             "counts": counts,
             "backlog": counts[PENDING] + counts[LEASED],
             "stale_leases": stale,
+            "cache_defers": int(cache_defers or 0),
             "active_owners": [r["lease_owner"] for r in active if r["lease_owner"]],
             "checked_at": now,
         }
