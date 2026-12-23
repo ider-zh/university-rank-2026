@@ -155,6 +155,52 @@ test('profile API falls back to qualified legacy introductions without source me
   assert.equal(body.sourceHash, undefined);
 });
 
+test('pinned current release uses qualified introductions on cold and warm reads only for missing profiles', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'profile-pinned-'));
+  const store = new ProfileStore({ root, release: RELEASE, cacheDir: join(root, 'cache') });
+  const server = createApiServer({ profiles: store });
+  const base = await listen(server);
+  t.after(() => {
+    server.close();
+    rmSync(root, { recursive: true, force: true });
+  });
+
+  const qid = 'Q49117';
+  const legacy = {
+    schemaVersion: '1.0.0', release: RELEASE, id: qid,
+    status: 'ai-generated-source-grounded-unreviewed',
+    introductions: { zh: { text: 'Intro.' }, en: { text: 'Legacy introduction.' } },
+  };
+  const old = 'catalog-older';
+  const url = `${base}/api/v1/universities/${qid}/profile`;
+  const pinned = `${url}?release=${RELEASE}`;
+  const file = store.legacyFile(RELEASE, qid);
+  writeJson(file, legacy);
+  writeJson(store.profileFile(old, qid), profile(qid, old));
+  for (const attempt of ['cold', 'warm']) {
+    const response = await fetch(pinned);
+    assert.equal(response.status, 200, attempt);
+    assert.equal(response.headers.get('x-profile-fallback'), 'legacy-introductions');
+    const body = await response.json();
+    assert.equal(body.release, RELEASE);
+    assert.equal(body.qid, qid);
+    assert.equal(body.locales.en.descriptionMd, 'Legacy introduction.');
+  }
+  for (const bad of [{ release: old }, { id: QID }, { status: 'draft' }, { introductions: {} }]) {
+    writeJson(file, { ...legacy, ...bad });
+    assert.equal((await fetch(pinned)).status, 404);
+  }
+
+  writeJson(file, legacy);
+  writeJson(store.profileFile(RELEASE, qid), { broken: true });
+  assert.equal((await fetch(pinned)).status, 503);
+  assert.equal(new ProfileStore({ root, release: RELEASE }).get(qid, { release: RELEASE }).status, 503);
+  writeJson(store.legacyFile('other', qid), { ...legacy, release: 'other' });
+  assert.equal((await fetch(`${url}?release=other`)).status, 404);
+  writeJson(store.profileFile(RELEASE, qid), profile(qid));
+  assert.equal((await (await fetch(pinned)).json()).schemaVersion, 'school-profile-v1');
+});
+
 test('committed pilot profiles contain only the public school-profile-v1 shape', () => {
   const release = JSON.parse(readFileSync(resolve('src/data/catalog.json'), 'utf8')).release;
   const dir = resolve('public/school-profiles/v1', release);

@@ -19,6 +19,7 @@ import {
 import { Slider } from "./ui/Slider";
 import { Checkbox } from "./ui/Checkbox";
 import { admissionSchools, profilePath } from "../lib/gaokao-schools";
+import { localizedName } from "../lib/locale-routing.mjs";
 import SchoolLogo from "./SchoolLogo";
 import {
   DEFAULT_WEIGHTS,
@@ -39,7 +40,7 @@ import {
 
 type Ranked = CatalogUniversity & { rank: number; score: number };
 interface Props {
-  locale: Locale;
+  locale: Locale | "ja";
   url: string;
   release: string;
   count: number;
@@ -62,6 +63,7 @@ export default function Rankings({
   logos,
   subjects,
 }: Props) {
+  const ja = locale === "ja";
   const zh = locale === "zh";
   const [data, setData] = useState(initial);
   const [ready, setReady] = useState(false);
@@ -75,8 +77,8 @@ export default function Rankings({
     if (initialName) setSearch(initialName);
   }, []);
   useEffect(() => {
-    if (query.trim() && !admissions) admissionSchools().then(setAdmissions).catch(() => {});
-  }, [query, admissions]);
+    if (zh && query.trim() && !admissions) admissionSchools().then(setAdmissions).catch(() => {});
+  }, [query, admissions, zh]);
   const matches = useMemo(() => {
     const text = query.trim().replaceAll("(", "（").replaceAll(")", "）");
     return !text || !admissions ? [] : Object.entries(admissions).filter(([code, name]) =>
@@ -241,13 +243,13 @@ export default function Rankings({
         id: "compare",
         header: () => (
           <span className="sr-only">
-            {zh ? "选择对比" : "Select to compare"}
+            {zh ? "选择对比" : ja ? "比較する大学を選択" : "Select to compare"}
           </span>
         ),
         enableSorting: false,
         cell: ({ row }) => (
           <Checkbox
-            aria-label={`${zh ? "对比" : "Compare"} ${row.original.names[locale]}`}
+            aria-label={`${zh ? "对比" : ja ? "比較" : "Compare"} ${localizedName(row.original.names, locale)}`}
             checked={selected.includes(row.original.id)}
             onCheckedChange={(checked) =>
               choose(row.original.id, checked === true)
@@ -276,8 +278,8 @@ export default function Rankings({
       },
       {
         id: "name",
-        accessorFn: (u) => u.names[locale],
-        header: zh ? "大学" : "University",
+        accessorFn: (u) => localizedName(u.names, locale),
+        header: zh ? "大学" : ja ? "大学" : "University",
         cell: ({ row }) => {
           const u = row.original;
           const f = featured.find((x) => x.id === u.id);
@@ -292,12 +294,12 @@ export default function Rankings({
             >
               <SchoolLogo
                 url={logos[u.id]}
-                name={u.names[locale]}
-                locale={locale}
+                name={localizedName(u.names, locale)}
+                locale={ja ? "en" : locale}
                 list
               />
               <span>
-                <span className="block font-medium">{u.names[locale]}</span>
+                <span className="block font-medium">{localizedName(u.names, locale)}</span>
                 {zh && u.names.zh !== u.names.en && (
                   <span className="mt-1 block text-xs text-muted">
                     {u.names.en}
@@ -311,16 +313,16 @@ export default function Rankings({
       {
         id: "country",
         accessorFn: (u) => (u.countryCode ? regions.of(u.countryCode) : ""),
-        header: zh ? "国家 / 地区" : "Country / region",
+        header: zh ? "国家 / 地区" : ja ? "国・地域" : "Country / region",
         cell: ({ getValue }) => (
           <span className="whitespace-nowrap text-muted">
-            {getValue<string>() || (zh ? "未知" : "Unknown")}
+            {getValue<string>() || (zh ? "未知" : ja ? "不明" : "Unknown")}
           </span>
         ),
       },
       {
         accessorKey: "score",
-        header: zh ? "综合分" : "Score",
+        header: zh ? "综合分" : ja ? "総合得点" : "Score",
         cell: ({ getValue }) => (
           <span className="font-semibold tabular-nums">
             {getValue<number>().toFixed(2)}
@@ -389,10 +391,10 @@ export default function Rankings({
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="mb-2 text-xs tracking-widest text-muted uppercase">
-            {zh ? "01 / 榜单索引" : "01 / THE RANKINGS"}
+            {zh ? "01 / 榜单索引" : ja ? "01 / 大学ランキング" : "01 / THE RANKINGS"}
           </p>
           <h2 className="display text-3xl font-semibold">
-            {zh ? "世界大学排名" : "World university rankings"}
+            {zh ? "世界大学排名" : ja ? "世界大学ランキング" : "World university rankings"}
           </h2>
         </div>
         <button
@@ -401,18 +403,19 @@ export default function Rankings({
           onClick={reset}
         >
           <RotateCcw size={14} />
-          {zh ? "重置" : "Reset"}
+          {zh ? "重置" : ja ? "リセット" : "Reset"}
         </button>
       </div>
       <p className="mb-6 text-sm leading-7 text-muted">
         {zh
           ? `探索本站收录的 ${count.toLocaleString("zh")} 所大学，按你关注的维度调整权重，比较院校特色。排名在全部收录院校中计算，地区与名称筛选帮助你聚焦感兴趣的学校。`
+          : ja ? `世界の${count.toLocaleString("ja")}大学を比較できます。評価指標の重みを調整したり、国・地域や大学名で絞り込んだりできます。順位は全大学を対象に算出します。`
           : `Explore the ${count.toLocaleString("en")} universities in our collection. Adjust the weights to reflect your priorities and compare institutions. Ranks are calculated across the full collection; region and name filters help you focus on schools of interest.`}
       </p>
       <div className="ranking-filters mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <label className="relative">
           <span className="sr-only">
-            {zh ? "搜索大学" : "Search universities"}
+            {zh ? "搜索大学" : ja ? "大学を検索" : "Search universities"}
           </span>
           <Search size={16} className="absolute top-3 left-3 text-muted" />
           <input
@@ -423,11 +426,11 @@ export default function Rankings({
               firstPage();
             }}
             className={`${control} w-full pl-9`}
-            placeholder={zh ? "校名或校区 / English" : "University or campus"}
+            placeholder={zh ? "校名或校区 / English" : ja ? "大学名" : "University or campus"}
           />
         </label>
         <label>
-          <span className="sr-only">{zh ? "大洲" : "Continent"}</span>
+          <span className="sr-only">{zh ? "大洲" : ja ? "大陸" : "Continent"}</span>
           <select
             disabled={!ready}
             value={continent}
@@ -438,7 +441,7 @@ export default function Rankings({
             }}
             className={`${control} w-full`}
           >
-            <option value="">{zh ? "所有大洲" : "All continents"}</option>
+            <option value="">{zh ? "所有大洲" : ja ? "すべての大陸" : "All continents"}</option>
             {continentOptions.map((c) => (
               <option key={c} value={c}>
                 {zh ? continentNames[c] || c : c}
@@ -448,7 +451,7 @@ export default function Rankings({
         </label>
         <label>
           <span className="sr-only">
-            {zh ? "国家 / 地区" : "Country / region"}
+            {zh ? "国家 / 地区" : ja ? "国・地域" : "Country / region"}
           </span>
           <select
             disabled={!ready}
@@ -460,7 +463,7 @@ export default function Rankings({
             className={`${control} w-full`}
           >
             <option value="">
-              {zh ? "所有国家 / 地区" : "All countries / regions"}
+              {zh ? "所有国家 / 地区" : ja ? "すべての国・地域" : "All countries / regions"}
             </option>
             {countryOptions.map((c) => (
               <option key={c} value={c}>
@@ -470,7 +473,7 @@ export default function Rankings({
           </select>
         </label>
         <label>
-          <span className="sr-only">{zh ? "学科" : "Subject"}</span>
+          <span className="sr-only">{zh ? "学科" : ja ? "分野" : "Subject"}</span>
           <select
             disabled={!ready}
             value={subject}
@@ -481,7 +484,7 @@ export default function Rankings({
             }}
             className={`${control} w-full`}
           >
-            <option value="">{zh ? "综合排名" : "Overall ranking"}</option>
+            <option value="">{zh ? "综合排名" : ja ? "総合ランキング" : "Overall ranking"}</option>
             {subjects.map((s) => (
               <option key={s.id} value={s.id}>
                 {zh ? subjectNames[s.name] || s.name : s.name}
@@ -503,7 +506,7 @@ export default function Rankings({
         className="weight-panel mb-5 border-y border-line p-5"
       >
         <summary className="font-medium">
-          {zh ? "自定义五维权重" : "Customize your weights"}{" "}
+          {zh ? "自定义五维权重" : ja ? "評価指標の重みを調整" : "Customize your weights"}{" "}
           <span className="ml-2 text-xs font-normal text-muted">
             {subject
               ? zh
@@ -533,7 +536,7 @@ export default function Rankings({
                     <Checkbox
                       checked={enabled[key]}
                       disabled={!ready}
-                      aria-label={`${zh ? "启用" : "Enable"} ${names[key]}`}
+                      aria-label={`${zh ? "启用" : ja ? "有効にする" : "Enable"} ${names[key]}`}
                       onCheckedChange={(v) => {
                         setEnabled((x) => ({ ...x, [key]: v === true }));
                         setCustom(true);
@@ -546,7 +549,7 @@ export default function Rankings({
                     type="number"
                     min={0}
                     max={100}
-                    aria-label={`${names[key]} ${zh ? "权重" : "weight"}`}
+                    aria-label={`${names[key]} ${zh ? "权重" : ja ? "重み" : "weight"}`}
                     disabled={!ready || !enabled[key]}
                     value={weights[key]}
                     className="w-14 rounded border border-line bg-white px-1 py-1 text-right text-xs tabular-nums"
@@ -569,7 +572,7 @@ export default function Rankings({
                   step={1}
                   value={[weights[key]]}
                   disabled={!ready || !enabled[key]}
-                  aria-label={`${names[key]} ${zh ? "权重滑块" : "weight slider"}`}
+                  aria-label={`${names[key]} ${zh ? "权重滑块" : ja ? "重みの調整" : "weight slider"}`}
                   onValueChange={([v]) => {
                     setWeights((w) => ({ ...w, [key]: v }));
                     setCustom(true);
@@ -596,11 +599,11 @@ export default function Rankings({
             subjectError ||
             (zh
               ? `找到 ${filtered.length.toLocaleString("zh")} 所大学`
-              : `${filtered.length.toLocaleString("en")} universities found`)}
+              : ja ? `${filtered.length.toLocaleString("ja")}大学` : `${filtered.length.toLocaleString("en")} universities found`)}
       </div>
       {error && (
         <button className={control} onClick={() => setAttempt((a) => a + 1)}>
-          {zh ? "重新加载" : "Retry"}
+          {zh ? "重新加载" : ja ? "再試行" : "Retry"}
         </button>
       )}
       {subjectError && (
@@ -697,9 +700,9 @@ export default function Rankings({
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
         <label className="flex items-center gap-2 text-muted">
-          {zh ? "每页" : "Rows per page"}
+          {zh ? "每页" : ja ? "表示件数" : "Rows per page"}
           <select
-            aria-label={zh ? "每页条数" : "Rows per page"}
+            aria-label={zh ? "每页条数" : ja ? "表示件数" : "Rows per page"}
             className={control}
             value={pagination.pageSize}
             onChange={(e) =>
@@ -713,7 +716,7 @@ export default function Rankings({
         </label>
         <div className="flex items-center gap-4">
           <button
-            aria-label={zh ? "上一页" : "Previous page"}
+            aria-label={zh ? "上一页" : ja ? "前のページ" : "Previous page"}
             className={`${control} disabled:opacity-30`}
             onClick={() => table.previousPage()}
             disabled={busy || !table.getCanPreviousPage()}
@@ -725,7 +728,7 @@ export default function Rankings({
             {table.getPageCount()}
           </span>
           <button
-            aria-label={zh ? "下一页" : "Next page"}
+            aria-label={zh ? "下一页" : ja ? "次のページ" : "Next page"}
             className={`${control} disabled:opacity-30`}
             onClick={() => table.nextPage()}
             disabled={busy || !table.getCanNextPage()}
@@ -737,11 +740,11 @@ export default function Rankings({
       {compared.length > 0 && (
         <section
           className="mt-8 rounded-lg border border-line bg-white/60 p-5"
-          aria-label={zh ? "大学对比" : "University comparison"}
+          aria-label={zh ? "大学对比" : ja ? "大学比較" : "University comparison"}
         >
           <div className="mb-4 flex items-center justify-between">
             <h3 className="font-semibold">
-              {zh ? "大学对比" : "Compare universities"} ({compared.length}/4)
+              {zh ? "大学对比" : ja ? "大学を比較" : "Compare universities"} ({compared.length}/4)
             </h3>
             <button
               className="text-xs underline"
@@ -750,7 +753,7 @@ export default function Rankings({
                 setSelectionNotice("");
               }}
             >
-              {zh ? "清空" : "Clear"}
+              {zh ? "清空" : ja ? "クリア" : "Clear"}
             </button>
           </div>
           <div className="overflow-x-auto">
@@ -758,14 +761,14 @@ export default function Rankings({
               <thead>
                 <tr>
                   <th className="p-3 text-left">
-                    {zh ? "维度 / 源指标" : "Dimension / source metric"}
+                    {zh ? "维度 / 源指标" : ja ? "評価指標" : "Dimension / source metric"}
                   </th>
                   {compared.map((u) => (
                     <th key={u.id} className="min-w-40 p-3">
-                      <span>{u.names[locale]}</span>
+                      <span>{localizedName(u.names, locale)}</span>
                       <button
                         className="ml-2"
-                        aria-label={`${zh ? "移除" : "Remove"} ${u.names[locale]}`}
+                        aria-label={`${zh ? "移除" : ja ? "削除" : "Remove"} ${localizedName(u.names, locale)}`}
                         onClick={() => choose(u.id, false)}
                       >
                         <X size={13} />

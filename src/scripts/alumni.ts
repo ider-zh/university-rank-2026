@@ -4,7 +4,8 @@ interface AlumniPayload {
   people: { id: string; names: { en: string; zh: string }; description: string; rect: { x: number; y: number; width: number; height: number } }[];
 }
 
-for (const details of document.querySelectorAll<HTMLDetailsElement>('[data-alumni]')) {
+export function bindAlumni(details: HTMLDetailsElement) {
+  const controller = new AbortController();
   const status = details.querySelector<HTMLElement>('[data-status]')!;
   const grid = details.querySelector<HTMLElement>('[data-people]')!;
   const retry = details.querySelector<HTMLButtonElement>('[data-retry]')!;
@@ -16,7 +17,7 @@ for (const details of document.querySelectorAll<HTMLDetailsElement>('[data-alumn
     retry.hidden = true;
     status.textContent = zh ? '正在加载人物故事…' : 'Loading people…';
     try {
-      const response = await fetch(details.dataset.url!, { signal: AbortSignal.timeout(15000) });
+      const response = await fetch(details.dataset.url!, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data: AlumniPayload = await response.json();
       if (data.release !== details.dataset.release || !Array.isArray(data.people)) throw new Error('Invalid alumni release');
@@ -63,6 +64,8 @@ for (const details of document.querySelectorAll<HTMLDetailsElement>('[data-alumn
       state = 'idle';
     }
   }
-  details.addEventListener('toggle', () => { if (details.open) void load(); });
-  retry.addEventListener('click', () => void load());
+  if (details.open) void load();
+  details.addEventListener('toggle', () => { if (details.open) void load(); }, {signal:controller.signal});
+  retry.addEventListener('click', () => void load(), {signal:controller.signal});
+  return () => controller.abort();
 }

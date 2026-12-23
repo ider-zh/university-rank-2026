@@ -12,7 +12,7 @@ import UsSupplement from '../../../components/UsSupplement';
 import Gaokao from '../../../components/Gaokao';
 import SchoolProfileView from '../../../components/SchoolProfile';
 import { schoolProfileFor } from '../../../lib/school-profile-node';
-import { copyFor, profileDisplayName } from '../../../lib/school-profile.mjs';
+import { profileDisplayName } from '../../../lib/school-profile.mjs';
 import { schoolFor } from '../../../lib/gaokao-schools';
 import { gaokaoAllowed } from '../../../lib/gaokao-gate.mjs';
 import { overviewFor } from '../../../lib/supplements';
@@ -49,23 +49,23 @@ const heroName =
   (schoolProfile ? profileDisplayName(schoolProfile, locale, '', university.names.en) : '') ||
   profile.name;
 const profileSample = import.meta.env.PUBLIC_SCHOOL_PROFILE_SAMPLE === 'true';
-const copy = copyFor(locale);
+
 ---
-<Layout title={heroName} locale={locale} locales={['zh', 'en', 'ja']} alternate={`/${zh ? 'en' : 'zh'}/university/${university.id}/`}>
+<Layout title={heroName} locale={locale}>
   <a href={`/${locale}/#rankings`} class="mt-10 inline-block text-sm text-muted underline-offset-4 hover:underline">← {zh ? '大学排名' : locale === 'ja' ? '大学ランキング' : 'University rankings'}</a>
   <SchoolHeader name={heroName} englishName={university.names.en}
     country={countryName(university.countryCode, catalogLocale) || ''} locale={catalogLocale}
     description={teaser.text||profile.description} descriptionLanguage={teaser.text?teaser.language:profile.descriptionLanguage}
     website={profile.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
-    showSummary={!schoolProfile} client:load />
+    showSummary={false} client:load />
   <script is:inline set:html={`document.documentElement.dataset.profileLoad='${schoolProfile ? 'ok' : lookup.status === 'invalid' ? 'invalid' : 'missing'}';`} />
-  {schoolProfile
-    ? <SchoolProfileView profile={schoolProfile} locale={locale} sample={profileSample} sourceUrl={profile.wikiUrl} />
-    : locale === 'ja' && <p lang="ja" class="mt-6 text-sm text-muted">{copy.pending}</p>}
+  <SchoolProfileView profile={schoolProfile} locale={locale} sample={profileSample}
+    catalog={catalogDetail.profiles[catalogLocale]} qid={university.id} release={catalogRelease}
+    fallbackText={teaser.text || profile.description} refresh client:load />
   {showGaokao && <Gaokao school={school} locale={locale} countryCode={university.countryCode} profileApiBase={profileApiBase} client:load />}
   {!schoolProfile && <SchoolOverview value={overview} locale={catalogLocale} />}
   {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={catalogLocale} client:visible />}
-  <Infobox profile={catalogDetail.profiles[catalogLocale]} locale={catalogLocale} mode={schoolProfile?'rankings-only':'full'} />
+  <Infobox profile={catalogDetail.profiles[catalogLocale]} locale={catalogLocale} mode="rankings-only" />
   <SchoolGallery id={university.id} locale={locale} release={catalogRelease} client:load />
   <SchoolNews id={university.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} client:load />
   <section class="border-t border-line py-9">
@@ -84,14 +84,15 @@ const copy = copyFor(locale);
     </div>
   </section>
   {featured && <section class="border-t border-line py-9">
-    <details data-alumni data-url={`${dataUrl}/universities/${university.id}/alumni.json`} data-locale={catalogLocale} data-release={dataUrl.split('/').pop()}>
-      <summary class="flex items-center justify-between gap-4 py-2 text-lg font-semibold"><span>{zh ? '校友与人物' : locale === 'ja' ? '卒業生と人物' : 'Alumni & people'}</span><span class="text-sm font-normal text-muted">{zh ? '展开查看 ↓' : locale === 'ja' ? '開く ↓' : 'Explore ↓'}</span></summary>
+    <details open class="group" data-alumni data-url={`${dataUrl}/universities/${university.id}/alumni.json`} data-locale={catalogLocale} data-release={dataUrl.split('/').pop()}>
+      <summary class="flex items-center justify-between gap-4 py-2 text-lg font-semibold"><span>{zh ? '校友与人物' : locale === 'ja' ? '卒業生と人物' : 'Alumni & people'}</span><span class="text-sm font-normal text-muted"><span class="group-open:hidden">{zh ? '展开查看 ↓' : locale === 'ja' ? '開く ↓' : 'Explore ↓'}</span><span class="hidden group-open:inline">{zh ? '收起 ↑' : locale === 'ja' ? '閉じる ↑' : 'Collapse ↑'}</span></span></summary>
       <div data-status role="status" aria-live="polite" class="py-6 text-sm text-muted"></div>
       <button data-retry type="button" hidden class="mb-6 rounded border border-line px-4 py-2 text-sm">{zh ? '重新加载' : locale === 'ja' ? '再読み込み' : 'Try again'}</button>
       <div data-people class="alumni-grid mt-4"></div>
     </details>
   </section>}
   <script>
-    import '../../../scripts/alumni';
+    import { bindAlumni } from '../../../scripts/alumni';
+    document.querySelectorAll<HTMLDetailsElement>('[data-alumni]').forEach(bindAlumni);
   </script>
 </Layout>

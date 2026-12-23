@@ -1,4 +1,7 @@
-import { copyFor } from '../lib/school-profile.mjs';
+import { useEffect, useState } from 'react';
+import { browserProfileApiBase } from '../lib/runtime-config.mjs';
+import type { CatalogProfile } from '../lib/catalog-types';
+import { copyFor, requestSchoolProfile } from '../lib/school-profile.mjs';
 import type { ProfileLocale, SchoolProfile } from '../lib/school-profile-types';
 import Markdown, { MarkdownLines } from './Markdown';
 
@@ -12,19 +15,39 @@ export default function SchoolProfileView({
   profile,
   locale,
   sample = false,
-  sourceUrl,
+  catalog, qid, release, fallbackText, refresh = false,
 }: {
-  profile: SchoolProfile;
+  profile: SchoolProfile | null;
   locale: ProfileLocale;
   sample?: boolean;
-  sourceUrl?: string | null;
+  catalog: CatalogProfile;
+  qid: string;
+  release: string;
+  fallbackText: string;
+  refresh?: boolean;
 }) {
   const copy = copyFor(locale);
-  const entry = profile.locales[locale];
-  if (!entry) return null;
-  const visible = entry.infobox.slice(0, VISIBLE_FIELDS);
-  const rest = entry.infobox.slice(VISIBLE_FIELDS);
-  const row = (field: (typeof entry.infobox)[number]) => (
+  const [remote, setRemote] = useState<SchoolProfile | null>(null);
+  useEffect(() => {
+    if (!refresh) return;
+    const controller = new AbortController();
+    requestSchoolProfile(browserProfileApiBase(), qid, release, controller.signal, false).then(result => {
+      if (controller.signal.aborted || !result.profile) return;
+      setRemote(result.profile);
+      document.documentElement.dataset.profileLoad = 'ok';
+    });
+    return () => controller.abort();
+  }, [refresh, qid, release]);
+  const active = remote?.qid === qid && remote.release === release ? remote : profile;
+  const entry = active?.locales[locale] ?? active?.locales.en;
+  const generated = entry?.infobox.length ? entry.infobox : profile?.locales[locale]?.infobox;
+  const catalogFacts = !generated?.length;
+  const fields = catalogFacts ? catalog.infobox.map(f => ({
+    key:f.key, label:f.label, valueMd:f.value
+  })) : generated;
+  const visible = fields.slice(0, VISIBLE_FIELDS);
+  const rest = fields.slice(VISIBLE_FIELDS);
+  const row = (field: (typeof fields)[number]) => (
     <div
       key={field.key}
       data-profile-field={field.key}
@@ -32,7 +55,7 @@ export default function SchoolProfileView({
     >
       <dt className="font-medium text-ink/80">{field.label}</dt>
       <dd className="min-w-0 break-words text-muted">
-        {field.key === 'website' ? (
+        {catalogFacts ? <span className="whitespace-pre-line">{field.valueMd}</span> : field.key === 'website' ? (
           <a
             href={field.valueMd}
             target="_blank"
@@ -49,9 +72,9 @@ export default function SchoolProfileView({
   );
   return (
     <section
-      data-school-profile={profile.qid}
-      data-profile-schema={profile.schemaVersion}
-      data-profile-locale={locale}
+      data-school-profile={qid}
+      data-profile-schema={active?.schemaVersion ?? 'catalog'}
+      data-profile-locale={locale} data-facts={catalogFacts ? 'catalog' : 'workflow'}
       lang={locale}
       aria-labelledby="school-intro-heading"
       className="mt-8 border-t border-line pt-8 md:mt-10"
@@ -68,34 +91,16 @@ export default function SchoolProfileView({
               </span>
             )}
           </div>
-          <Markdown
-            text={entry.descriptionMd}
-            className="max-w-3xl text-sm leading-8 text-ink/90 md:text-base md:leading-8"
-          />
-          <p className="mt-5 max-w-3xl text-xs leading-6 text-muted">
-            {copy.sourceNote}
-            {sourceUrl && (
-              <>
-                {' · '}
-                <a
-                  href={sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline underline-offset-4"
-                >
-                  {locale === 'zh' ? '百科来源与修订历史' : locale === 'ja' ? '出典と版履歴' : 'Source and revision history'}
-                </a>
-              </>
-            )}
-          </p>
+          {entry ? <Markdown text={entry.descriptionMd}
+            className="max-w-3xl text-sm leading-8 text-ink/90 md:text-base md:leading-8" />
+            : <p className="max-w-3xl text-sm leading-8 text-ink/90 md:text-base">{fallbackText}</p>}
         </div>
-        <aside className="mt-8 md:mt-0">
+        {fields.length > 0 && <aside className="mt-8 min-w-0 md:mt-0" lang={catalogFacts && locale==='ja'?'en':locale}>
           <div className="border border-line bg-white/70">
             <p className="border-b border-line bg-ink/[0.04] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
               {copy.infoboxHeading}
             </p>
-            {entry.infobox.length ? (
-              <>
+
                 <dl>{visible.map(row)}</dl>
                 {rest.length > 0 && (
                   <details className="border-t border-line">
@@ -105,12 +110,9 @@ export default function SchoolProfileView({
                     <dl>{rest.map(row)}</dl>
                   </details>
                 )}
-              </>
-            ) : (
-              <p className="px-4 py-3 text-sm leading-6 text-muted">{copy.emptyInfobox}</p>
-            )}
+
           </div>
-        </aside>
+        </aside>}
       </div>
     </section>
   );

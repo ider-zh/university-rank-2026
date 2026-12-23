@@ -27,7 +27,7 @@ export function installLocaleSwitchContext(doc = globalThis.document, win = glob
   if (!doc || !doc.addEventListener || doc.__unirankLocaleSwitchInstalled) return;
   Object.defineProperty(doc, '__unirankLocaleSwitchInstalled', { value: true });
   const sync = (anchor) => {
-    if (!win?.location || !anchor?.getAttribute?.('data-locale-switch')) return;
+    if (!win?.location || anchor?.getAttribute?.('data-locale-switch') == null) return;
     try {
       const url = new URL(anchor.href, win.location.origin);
       url.search = win.location.search;
@@ -38,15 +38,21 @@ export function installLocaleSwitchContext(doc = globalThis.document, win = glob
     }
   };
   const syncAll = () => doc.querySelectorAll('a[data-locale-switch]').forEach(sync);
-  doc.addEventListener('click', (event) => {
+  const syncTarget = (event) => {
     const anchor = event.target?.closest?.('a[data-locale-switch]');
     if (anchor) sync(anchor);
-  }, true);
+  };
+  for (const event of ['click', 'auxclick', 'contextmenu', 'focusin']) doc.addEventListener(event, syncTarget, true);
   if (win) {
+    win.addEventListener('unirank:locationchange', syncAll);
     win.addEventListener('popstate', syncAll);
     win.addEventListener('hashchange', syncAll);
   }
   syncAll();
+}
+
+export function localizedName(names, locale) {
+  return names?.[locale]?.trim() || names?.en?.trim() || '';
 }
 
 export const siteCopy = {

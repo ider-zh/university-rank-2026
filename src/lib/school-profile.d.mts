@@ -31,3 +31,6 @@ export function validateSchoolProfile(
   value: unknown,
   expected: { release: string; qid: string },
 ): ProfileValidation;
+export function requestSchoolProfile(apiBase:string, id:string, release:string, signal:AbortSignal, staticFallback?:boolean): Promise<{
+  status:'ok'|'invalid'|'missing'; profile:import('./school-profile-types').SchoolProfile|null;
+}>;

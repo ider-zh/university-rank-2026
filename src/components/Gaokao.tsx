@@ -71,11 +71,7 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
   }, [school.qid]);
   useEffect(() => {
     if (!query) return;
-    const link = document.querySelector<HTMLAnchorElement>('[data-locale-switch]');
-    if (link) {
-      link.search = query.toString();
-      link.hash = location.hash;
-    }
+    window.dispatchEvent(new Event('unirank:locationchange'));
   }, [query]);
   useEffect(() => {
     let active = true;
@@ -153,12 +149,6 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
           </h2>
           <small lang="zh">{school.title}</small>
         </div>
-        <a
-          href={profilePath(locale === 'ja' ? 'en' : 'ja', code, query ?? undefined)}
-          hrefLang={locale === 'ja' ? 'en' : 'ja'}
-        >
-          {locale === 'ja' ? 'English' : '日本語'}
-        </a>
       </div>
       {!!notes.length && (
         <div className="g-campus">

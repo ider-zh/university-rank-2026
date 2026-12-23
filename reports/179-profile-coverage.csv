@@ -1,0 +1,1001 @@
+﻿QID,school,profile_source,workflow_zh,workflow_en,workflow_ja,catalog_zh,catalog_en,catalog_ja,alumni_available
+Q13371,Harvard University,workflow,13,13,13,19,19,0,1
+Q41506,Stanford University,legacy-intro,0,0,0,18,18,0,1
+Q49088,Columbia University,workflow,14,14,14,19,19,0,0
+Q49108,Massachusetts Institute of Technology,legacy-intro,0,0,0,17,17,0,0
+Q34433,University of Oxford,workflow,13,13,13,12,12,0,1
+Q49112,Yale University,legacy-intro,0,0,0,17,17,0,0
+Q168756,"University of California, Berkeley",catalog,0,0,0,16,16,0,0
+Q230492,University of Michigan,catalog,0,0,0,18,18,0,0
+Q35794,University of Cambridge,legacy-intro,0,0,0,14,14,0,0
+Q174710,"University of California, Los Angeles",legacy-intro,0,0,0,19,19,0,0
+Q21578,Princeton University,legacy-intro,0,0,0,19,19,0,0
+Q49115,Cornell University,catalog,0,0,0,18,18,0,0
+Q49117,University of Pennsylvania,legacy-intro,0,0,0,18,18,0,0
+Q193727,Johns Hopkins University,catalog,0,0,0,17,17,0,0
+Q16952,Peking University,workflow,11,11,11,12,12,0,1
+Q131252,University of Chicago,legacy-intro,0,0,0,17,17,0,0
+Q180865,University of Toronto,legacy-intro,0,0,0,15,15,0,0
+Q49210,New York University,legacy-intro,0,0,0,19,19,0,0
+Q16955,Tsinghua University,workflow,14,14,14,19,19,0,1
+Q838330,University of Wisconsin–Madison,legacy-intro,0,0,0,18,18,0,0
+Q193196,University College London,catalog,0,0,0,13,13,0,0
+Q1074103,University of Science and Technology of China,catalog,0,0,0,11,11,0,0
+Q219563,University of Washington,catalog,0,0,0,18,18,0,0
+Q309350,Northwestern University,catalog,0,0,0,17,17,0,0
+Q49213,University of Texas at Austin,catalog,0,0,0,19,19,0,0
+Q4614,University of Southern California,catalog,0,0,0,17,17,0,0
+Q197543,Zhejiang University,catalog,0,0,0,15,15,0,0
+Q7842,University of Tokyo,catalog,0,0,0,15,15,0,0
+Q238101,University of Minnesota,catalog,0,0,0,19,19,0,0
+Q457281,University of Illinois Urbana–Champaign,catalog,0,0,0,18,18,0,0
+Q160302,University of Edinburgh,catalog,0,0,0,12,12,0,0
+Q622664,"University of California, San Diego",catalog,0,0,0,17,17,0,0
+Q525169,Shanghai Jiao Tong University,catalog,0,0,0,12,12,0,0
+Q168751,Duke University,catalog,0,0,0,19,19,0,0
+Q495015,Fudan University,catalog,0,0,0,14,14,0,0
+Q161562,California Institute of Technology,catalog,0,0,0,18,18,0,0
+Q683580,Nanjing University,catalog,0,0,0,12,12,0,0
+Q309331,Ohio State University,catalog,0,0,0,18,18,0,0
+Q192334,University of North Carolina at Chapel Hill,catalog,0,0,0,20,20,0,0
+Q777403,Washington University in St. Louis,catalog,0,0,0,17,17,0,0
+Q739627,Pennsylvania State University,catalog,0,0,0,19,19,0,0
+Q178972,Sun Yat-sen University,catalog,0,0,0,14,14,0,0
+Q1061104,"University of California, San Francisco",catalog,0,0,0,14,14,0,0
+Q201492,McGill University,catalog,0,0,0,18,18,0,0
+Q49110,Boston University,catalog,0,0,0,17,17,0,0
+Q235034,University of Pittsburgh,catalog,0,0,0,18,18,0,0
+Q391028,University of British Columbia,catalog,0,0,0,16,16,0,0
+Q503415,University of Maryland,catalog,0,0,0,18,18,0,0
+Q15568,University of Hong Kong,catalog,0,0,0,16,16,0,0
+Q487556,University of Sydney,catalog,0,0,0,17,17,0,0
+Q319078,University of Melbourne,catalog,0,0,0,16,16,0,0
+Q499451,Rutgers University,catalog,0,0,0,17,17,0,0
+Q11942,ETH Zurich,workflow,13,13,13,16,16,0,0
+Q151510,Heidelberg University,catalog,0,0,0,13,13,0,0
+Q2281517,Sichuan University,catalog,0,0,0,10,10,0,0
+Q230899,University of Manchester,catalog,0,0,0,14,14,0,0
+Q738236,National University of Singapore,workflow,12,12,12,14,14,0,1
+Q6544465,University of Chinese Academy of Sciences,catalog,0,0,0,11,11,0,0
+Q336264,Kyoto University,workflow,12,12,12,13,13,0,0
+Q186285,University of Copenhagen,catalog,0,0,0,13,13,0,0
+Q503419,University of Arizona,catalog,0,0,0,17,17,0,0
+Q245247,King's College London,catalog,0,0,0,14,14,0,0
+Q49212,Texas A&M University,catalog,0,0,0,18,18,0,0
+Q49114,Brown University,catalog,0,0,0,18,18,0,0
+Q270222,Michigan State University,catalog,0,0,0,17,17,0,0
+Q55044,Ludwig-Maximilians-Universität München,catalog,0,0,0,9,9,0,0
+Q501758,University of Florida,catalog,0,0,0,19,19,0,0
+Q736674,University of Colorado Boulder,catalog,0,0,0,16,16,0,0
+Q192775,University of Glasgow,catalog,0,0,0,12,12,0,0
+Q29052,Vanderbilt University,catalog,0,0,0,17,17,0,0
+Q1711196,Huazhong University of Science and Technology,catalog,0,0,0,8,8,0,0
+Q129421,"University of California, Davis",catalog,0,0,0,19,19,0,0
+Q213439,University of Virginia,catalog,0,0,0,18,18,0,0
+Q621043,Emory University,catalog,0,0,0,16,16,0,0
+Q217741,Purdue University,catalog,0,0,0,18,18,0,0
+Q190080,Carnegie Mellon University,catalog,0,0,0,17,17,0,0
+Q168515,University of Utah,catalog,0,0,0,19,19,0,0
+Q182973,University of Iowa,catalog,0,0,0,16,16,0,0
+Q189022,Imperial College London,catalog,0,0,0,12,13,0,0
+Q263064,"University of California, Santa Barbara",catalog,0,0,0,17,17,0,0
+Q866012,University of Queensland,catalog,0,0,0,15,15,0,0
+Q254204,Nankai University,catalog,0,0,0,12,12,0,0
+Q152087,Humboldt-Universität zu Berlin,catalog,0,0,0,14,14,0,0
+Q864855,Georgia Tech,catalog,0,0,0,17,17,0,0
+Q170027,University of London,catalog,0,0,0,10,10,0,0
+Q604470,Shandong University,catalog,0,0,0,12,12,0,0
+Q670897,Arizona State University,catalog,0,0,0,18,18,0,0
+Q1432030,Jilin University,catalog,0,0,0,13,13,0,0
+Q459506,University of Bristol,catalog,0,0,0,10,11,0,0
+Q15570,The Chinese University of Hong Kong,workflow,10,10,10,14,14,0,0
+Q39913,Seoul National University,catalog,0,0,0,13,13,0,0
+Q868421,"University of California, Irvine",catalog,0,0,0,18,18,0,0
+Q598841,Monash University,catalog,0,0,0,15,15,0,0
+Q185246,Uppsala University,catalog,0,0,0,13,13,0,0
+Q262760,Swiss Federal Institute of Technology in Lausanne,catalog,0,0,0,12,12,0,0
+Q1079140,Indiana University Bloomington,catalog,0,0,0,16,16,0,0
+Q223429,University of Birmingham,catalog,0,0,0,8,9,0,0
+Q640694,University of Alberta,catalog,0,0,0,14,14,0,0
+Q157808,Technical University of Munich,catalog,0,0,0,12,12,0,0
+Q165980,University of Vienna,catalog,0,0,0,12,12,0,0
+Q333886,Georgetown University,catalog,0,0,0,19,19,0,0
+Q178848,University of Notre Dame,catalog,0,0,0,18,18,0,0
+Q258464,"Trinity College, Dublin",catalog,0,0,0,12,12,0,0
+Q206702,University of Zurich,catalog,0,0,0,10,10,0,0
+Q734764,University of New South Wales,catalog,0,0,0,17,17,0,0
+Q49116,Dartmouth College,catalog,0,0,0,18,18,0,0
+Q221653,Utrecht University,workflow,10,10,10,12,12,0,0
+Q2031560,Tianjin University,catalog,0,0,0,13,13,0,0
+Q761534,University of Georgia,catalog,0,0,0,17,17,0,0
+Q174158,Hebrew University of Jerusalem,catalog,0,0,0,14,14,0,0
+Q32746,National Taiwan University,catalog,0,0,0,16,16,0,0
+Q721064,Nanyang Technological University,catalog,0,0,0,14,14,0,0
+Q127990,Australian National University,catalog,0,0,0,15,15,0,0
+Q2892284,Baylor College of Medicine,catalog,0,0,0,8,8,0,0
+Q651233,Osaka University,catalog,0,0,0,14,14,0,0
+Q149990,University of Rochester,catalog,0,0,0,17,17,0,0
+Q1153539,Xiamen University,catalog,0,0,0,14,14,0,0
+Q7418428,Sanjay Gandhi Post Graduate Institute of Medical Sciences,catalog,0,0,0,9,9,0,0
+Q2725999,University of Texas Southwestern Medical Center,catalog,0,0,0,10,10,0,0
+Q842909,Rice University,catalog,0,0,0,19,19,0,0
+Q503424,University of Leeds,catalog,0,0,0,9,10,0,0
+Q432637,George Washington University,catalog,0,0,0,17,17,0,0
+Q486156,University of Oslo,catalog,0,0,0,7,7,0,0
+Q156598,Leiden University,catalog,0,0,0,14,14,0,0
+Q218506,Lund University,catalog,0,0,0,10,10,0,0
+Q152838,University of Göttingen,workflow,9,9,9,12,12,0,0
+Q319239,Tel Aviv University,catalog,0,0,0,12,12,0,0
+Q6911272,Morehouse School of Medicine,catalog,0,0,0,5,5,0,0
+Q16947,Tongji University,catalog,0,0,0,11,11,0,0
+Q738258,University of Miami,catalog,0,0,0,18,18,0,0
+Q152171,University of Bonn,catalog,0,0,0,10,10,0,0
+Q1047060,Case Western Reserve University,catalog,0,0,0,18,18,0,0
+Q49120,Tufts University,catalog,0,0,0,17,17,0,0
+Q1150105,University of Tennessee,catalog,0,0,0,18,18,0,0
+Q1144951,Texas A&M University at Qatar,catalog,0,0,0,13,13,0,0
+Q156725,University of Hamburg,catalog,0,0,0,12,12,0,0
+Q174570,London School of Economics and Political Science,catalog,0,0,0,14,14,0,0
+Q3519221,Bangalore University,catalog,0,0,0,12,12,0,0
+Q632004,Radboud University,catalog,0,0,0,10,10,0,0
+Q3521052,Andhra University,catalog,0,0,0,8,8,0,0
+Q209344,Sapienza University of Rome,catalog,0,0,0,12,12,0,0
+Q15142,University of Massachusetts Amherst,catalog,0,0,0,17,17,0,0
+Q1950740,Icahn School of Medicine at Mount Sinai,catalog,0,0,0,8,8,0,0
+Q1132346,North Carolina State University,catalog,0,0,0,17,17,0,0
+Q617433,Syracuse University,catalog,0,0,0,18,18,0,0
+Q1136919,Iowa State University,catalog,0,0,0,17,17,0,0
+Q632891,McMaster University,catalog,0,0,0,15,15,0,0
+Q671642,University of Malawi,catalog,0,0,0,3,3,0,0
+Q5088072,Chaudhary Charan Singh University,catalog,0,0,0,8,8,0,0
+Q850730,University of Groningen,catalog,0,0,0,11,11,0,0
+Q153006,Freie Universität Berlin,catalog,0,0,0,15,15,0,0
+Q1940803,Mid Sweden University,catalog,0,0,0,4,4,0,0
+Q632558,Harbin Institute of Technology,workflow,13,13,13,10,10,0,0
+Q503473,University of Geneva,catalog,0,0,0,10,10,0,0
+Q3631316,Punjabi University,catalog,0,0,0,7,7,0,0
+Q861548,Florida State University,catalog,0,0,0,19,19,0,0
+Q499510,University of Liverpool,catalog,0,0,0,14,14,0,0
+Q153978,University of Tübingen,catalog,0,0,0,12,12,0,0
+Q4182,Weizmann Institute of Science,catalog,0,0,0,13,13,0,0
+Q3443159,University of the Sciences in Philadelphia,catalog,0,0,0,11,11,0,0
+Q787360,City University of Hong Kong,catalog,0,0,0,12,12,0,0
+Q823917,University of Sheffield,catalog,0,0,0,13,13,0,0
+Q65379,Virginia Tech,catalog,0,0,0,18,18,0,0
+Q153987,University of Freiburg,catalog,0,0,0,10,10,0,0
+Q1521725,Louisiana State University,catalog,0,0,0,17,17,0,0
+Q52413,University of Kansas,catalog,0,0,0,17,17,0,0
+Q392189,Université de Montréal,catalog,0,0,0,14,14,0,0
+Q924265,Aarhus University,catalog,0,0,0,10,10,0,0
+Q153265,University of Cincinnati,catalog,0,0,0,18,18,0,0
+Q472316,University of Nottingham,catalog,0,0,0,12,12,0,0
+Q1604022,Beijing Normal University,catalog,0,0,0,10,10,0,0
+Q219615,University of Barcelona,catalog,0,0,0,11,11,0,0
+Q5094823,Chhatrapati Shahu Ji Maharaj University,catalog,0,0,0,6,6,0,0
+Q8047333,Yale-NUS,catalog,0,0,0,10,10,0,0
+Q214341,University of Amsterdam,catalog,0,0,0,11,11,0,0
+Q458393,Durham University,catalog,0,0,0,11,11,0,0
+Q193510,University of Padua,catalog,0,0,0,14,14,0,0
+Q270272,The Rockefeller University,catalog,0,0,0,13,13,0,0
+Q45612,University of Limpopo,catalog,0,0,0,5,5,0,0
+Q766145,University of Oregon,catalog,0,0,0,18,18,0,0
+Q15574,University of Adelaide,catalog,0,0,0,16,16,0,0
+Q579968,University of Missouri,catalog,0,0,0,19,19,0,0
+Q969850,Stony Brook University,catalog,0,0,0,16,16,0,0
+Q49206,University of Connecticut,catalog,0,0,0,17,17,0,0
+Q131262,University of Bologna,catalog,0,0,0,13,13,0,0
+Q10994963,Hemwati Nandan Bahuguna Garhwal University (A Central University),catalog,0,0,0,7,7,0,0
+Q835960,University of São Paulo,catalog,0,0,0,11,11,0,0
+Q50662,Goethe University Frankfurt,catalog,0,0,0,13,13,0,0
+Q222738,National Autonomous University of Mexico,catalog,0,0,0,13,13,0,0
+Q154804,Leipzig University,catalog,0,0,0,11,11,0,0
+Q640652,University of Oklahoma,catalog,0,0,0,16,16,0,0
+Q1360303,University of Kentucky,catalog,0,0,0,18,18,0,0
+Q221645,Stockholm University,catalog,0,0,0,10,10,0,0
+Q1137665,Ghent University,catalog,0,0,0,10,10,0,0
+Q1144262,Western University,catalog,0,0,0,16,16,0,0
+Q3551770,Southeast University,catalog,0,0,0,12,12,0,0
+Q1067471,University of Calgary,catalog,0,0,0,15,15,0,0
+Q1047293,"University of California, Santa Cruz",catalog,0,0,0,15,15,0,0
+Q1187271,Hong Kong Polytechnic University,catalog,0,0,0,10,10,0,0
+Q39988,Yonsei University,catalog,0,0,0,12,12,0,0
+Q492467,University of Auckland,catalog,0,0,0,16,16,0,0
+Q627969,University of Ottawa,catalog,0,0,0,16,16,0,0
+Q1353679,University of Nebraska–Lincoln,catalog,0,0,0,15,15,0,0
+Q13164,Lomonosov Moscow State University,catalog,0,0,0,12,12,0,0
+Q955764,University of Illinois at Chicago,catalog,0,0,0,17,17,0,0
+Q861888,Oregon State University,catalog,0,0,0,18,18,0,0
+Q1111640,Colorado State University,catalog,0,0,0,17,17,0,0
+Q659080,University of Bern,catalog,0,0,0,9,9,0,0
+Q1035745,Cardiff University,catalog,0,0,0,11,12,0,0
+Q372608,University of Basel,catalog,0,0,0,9,9,0,0
+Q1065414,Vrije Universiteit Amsterdam,catalog,0,0,0,11,11,0,0
+Q681025,University at Buffalo,catalog,0,0,0,17,17,0,0
+Q39949,KAIST,catalog,0,0,0,13,13,0,0
+Q865528,University of Warwick,catalog,0,0,0,13,13,0,0
+Q1190812,University of New Mexico,catalog,0,0,0,16,16,0,0
+Q1191132,Nagoya University,catalog,0,0,0,10,10,0,0
+Q273263,RWTH Aachen University,catalog,0,0,0,9,9,0,0
+Q309988,Karlsruhe Institute of Technology,catalog,0,0,0,14,14,0,0
+Q837164,Newcastle University,catalog,0,0,0,11,12,0,0
+Q161976,University of Würzburg,catalog,0,0,0,13,13,0,0
+Q1472663,University of Alabama at Birmingham,catalog,0,0,0,17,17,0,0
+Q40025,Friedrich-Alexander-Universität Erlangen-Nürnberg,catalog,0,0,0,13,13,0,0
+Q216273,University of St Andrews,catalog,0,0,0,11,12,0,0
+Q1269766,Technical University of Denmark,catalog,0,0,0,14,14,0,0
+Q31519,Charles University,catalog,0,0,0,12,12,0,0
+Q1517021,University of Western Australia,catalog,0,0,0,16,16,0,0
+Q492318,University of Alabama,catalog,0,0,0,14,14,0,0
+Q1049470,University of Waterloo,catalog,0,0,0,15,15,0,0
+Q1420239,Temple University,catalog,0,0,0,18,18,0,0
+Q54096,University of Cologne,catalog,0,0,0,9,9,0,0
+Q371522,University of Gothenburg,catalog,0,0,0,10,10,0,0
+Q1068072,University of Delaware,catalog,0,0,0,18,18,0,0
+Q1075148,"University of California, Riverside",catalog,0,0,0,18,18,0,0
+Q2034790,East China Normal University,catalog,0,0,0,12,12,0,0
+Q41085,Sungkyunkwan University,catalog,0,0,0,11,11,0,0
+Q168426,University of Münster,catalog,0,0,0,14,14,0,0
+Q332498,Brigham Young University,catalog,0,0,0,16,16,0,0
+Q195668,Queen Mary University of London,catalog,0,0,0,8,8,0,0
+Q76473,University of Southampton,catalog,0,0,0,11,12,0,0
+Q1193547,Tulane University of Louisiana,catalog,0,0,0,17,17,0,0
+Q46210,University of Milan,catalog,0,0,0,13,13,0,0
+Q1414861,University of Exeter,catalog,0,0,0,14,14,0,0
+Q633529,Erasmus University Rotterdam,catalog,0,0,0,12,12,0,0
+Q158158,TUD Dresden University of Technology,catalog,0,0,0,12,12,0,0
+Q219694,Complutense University of Madrid,catalog,0,0,0,12,12,0,0
+Q333705,Technion – Israel Institute of Technology,catalog,0,0,0,13,13,0,0
+Q270532,University of Aberdeen,catalog,0,0,0,11,12,0,0
+Q349055,Wayne State University,catalog,0,0,0,17,17,0,0
+Q1068258,University College Dublin,catalog,0,0,0,17,17,0,0
+Q4119470,"University of Maryland, Baltimore",catalog,0,0,0,9,9,0,0
+Q282097,Oregon Health and Science University,catalog,0,0,0,15,15,0,0
+Q37548,Northeastern University,catalog,0,0,0,17,17,0,0
+Q1463036,King Abdullah University of Science and Technology,catalog,0,0,0,9,9,0,0
+Q597236,Washington State University,catalog,0,0,0,18,18,0,0
+Q1420038,Queen's University,catalog,0,0,0,14,14,0,0
+Q1057199,Hokkaido University,catalog,0,0,0,12,12,0,0
+Q967165,University of York,catalog,0,0,0,10,11,0,0
+Q1024426,University of South Carolina,catalog,0,0,0,15,15,0,0
+Q658975,University of Lausanne,catalog,0,0,0,10,10,0,0
+Q39997,Korea University,catalog,0,0,0,15,15,0,0
+Q49118,Boston College,catalog,0,0,0,17,17,0,0
+Q392667,Wake Forest University,catalog,0,0,0,18,18,0,0
+Q1067935,Laval University,catalog,0,0,0,10,10,0,0
+Q1472358,University of Houston,catalog,0,0,0,19,19,0,0
+Q2030894,Albert Einstein College of Medicine,catalog,0,0,0,7,7,0,0
+Q2000129,University of Hawaiʻi at Mānoa,catalog,0,0,0,13,13,0,0
+Q951305,University of Cape Town,catalog,0,0,0,15,15,0,0
+Q1108197,Wuhan University,catalog,0,0,0,13,13,0,0
+Q500606,University of South Florida,catalog,0,0,0,17,17,0,0
+Q1191833,University of Manitoba,catalog,0,0,0,14,14,0,0
+Q1201513,University of Otago,catalog,0,0,0,15,15,0,0
+Q1161297,University of Sussex,catalog,0,0,0,14,14,0,0
+Q854280,Royal Institute of Technology,catalog,0,0,0,12,12,0,0
+Q815432,Keio University,catalog,0,0,0,14,14,0,0
+Q945876,Grenoble Alpes University,catalog,0,0,0,12,12,0,0
+Q274486,Waseda University,catalog,0,0,0,14,14,0,0
+Q877925,Queen's University Belfast,catalog,0,0,0,13,13,0,0
+Q603034,Drexel University,catalog,0,0,0,16,16,0,0
+Q1045828,University of East Anglia,catalog,0,0,0,10,11,0,0
+Q645663,University of Pisa,catalog,0,0,0,9,9,0,0
+Q115376,West Virginia University,catalog,0,0,0,19,19,0,0
+Q499911,University of Turin,catalog,0,0,0,15,15,0,0
+Q788091,Autonomous University of Madrid,catalog,0,0,0,12,12,0,0
+Q157575,University of Strasbourg,catalog,0,0,0,10,10,0,0
+Q51985,Technische Universität Berlin,catalog,0,0,0,11,11,0,0
+Q579321,Dalhousie University,catalog,0,0,0,15,15,0,0
+Q691851,University of Naples Federico II,catalog,0,0,0,12,12,0,0
+Q378134,UCLouvain,catalog,0,0,0,10,10,0,0
+Q2302586,Aix-Marseille University,catalog,0,0,0,10,10,0,0
+Q49119,Brandeis University,catalog,0,0,0,17,17,0,0
+Q849751,York University,catalog,0,0,0,15,15,0,0
+Q540672,Auburn University,catalog,0,0,0,18,18,0,0
+Q1333399,University of Leicester,catalog,0,0,0,11,12,0,0
+Q820887,University of Florence,catalog,0,0,0,7,7,0,0
+Q743615,University of Tsukuba,catalog,0,0,0,12,12,0,0
+Q154561,Friedrich Schiller University Jena,catalog,0,0,0,10,10,0,0
+Q631066,Clemson University,catalog,0,0,0,17,17,0,0
+Q309948,Ruhr University Bochum,catalog,0,0,0,15,15,0,0
+Q2303536,Virginia Commonwealth University,catalog,0,0,0,18,18,0,0
+Q156737,Kiel University,catalog,0,0,0,10,10,0,0
+Q144488,University of Warsaw,catalog,0,0,0,16,16,0,0
+Q317032,University of Düsseldorf,catalog,0,0,0,8,8,0,0
+Q1048898,University of Vermont,catalog,0,0,0,16,16,0,0
+Q1468161,University of Colorado Denver,catalog,0,0,0,16,16,0,0
+Q1317143,University of Louisville,catalog,0,0,0,19,19,0,0
+Q574606,Université Libre de Bruxelles,catalog,0,0,0,9,9,0,0
+Q155354,University of Marburg,catalog,0,0,0,10,10,0,0
+Q547867,National and Kapodistrian University of Athens,catalog,0,0,0,10,10,0,0
+Q1432632,University of Reading,catalog,0,0,0,9,10,0,0
+Q31249,Kansas State University,catalog,0,0,0,19,19,0,0
+Q1423756,Texas Tech University,catalog,0,0,0,18,18,0,0
+Q162684,Charité,catalog,0,0,0,10,10,0,0
+Q913861,San Diego State University,catalog,0,0,0,19,19,0,0
+Q204457,University of Bergen,catalog,0,0,0,7,7,0,0
+Q43452,Autonomous University of Barcelona,catalog,0,0,0,10,10,0,0
+Q201603,Simon Fraser University,catalog,0,0,0,14,14,0,0
+Q194223,University of Buenos Aires,catalog,0,0,0,10,10,0,0
+Q232141,University of Chile,catalog,0,0,0,11,11,0,0
+Q383568,University of Valencia,catalog,0,0,0,9,9,0,0
+Q314536,Norwegian University of Science and Technology,catalog,0,0,0,9,9,0,0
+Q1070333,University of Arkansas,catalog,0,0,0,19,19,0,0
+Q219317,University of Pavia,catalog,0,0,0,11,11,0,0
+Q1249005,University of Dundee,catalog,0,0,0,11,11,0,0
+Q13344,University of Bordeaux,catalog,0,0,0,9,9,0,0
+Q875788,University of Innsbruck,catalog,0,0,0,7,7,0,0
+Q1122926,University of Lisbon,catalog,0,0,0,11,11,0,0
+Q689400,TU Wien,catalog,0,0,0,9,9,0,0
+Q1514848,University of Saskatchewan,catalog,0,0,0,13,13,0,0
+Q1144565,Umeå University,catalog,0,0,0,7,7,0,0
+Q1093910,City College of New York,catalog,0,0,0,19,19,0,0
+Q948720,"Indian Institute of Science, Bengaluru",catalog,0,0,0,13,13,0,0
+Q2471216,Thomas Jefferson University,catalog,0,0,0,15,15,0,0
+Q280824,Eindhoven University of Technology,catalog,0,0,0,11,11,0,0
+Q1422458,University of Bath,catalog,0,0,0,9,10,0,0
+Q812573,Baylor University,catalog,0,0,0,16,16,0,0
+Q1458113,University of Victoria,catalog,0,0,0,16,16,0,0
+Q875637,College of William & Mary,catalog,0,0,0,15,15,0,0
+Q204181,University of Tartu,catalog,0,0,0,15,15,0,0
+Q49211,Rensselaer Polytechnic Institute,catalog,0,0,0,18,18,0,0
+Q749718,Oklahoma State University,catalog,0,0,0,18,18,0,0
+Q43406,National Tsing Hua University,catalog,0,0,0,14,14,0,0
+Q262854,University of Lancaster,catalog,0,0,0,11,12,0,0
+Q122453,University of Stuttgart,catalog,0,0,0,14,14,0,0
+Q175241,University of Antwerp,catalog,0,0,0,8,8,0,0
+Q782600,Linköping University,catalog,0,0,0,8,8,0,0
+Q32120,Martin Luther University Halle-Wittenberg,catalog,0,0,0,11,11,0,0
+Q1144750,Queensland University of Technology,catalog,0,0,0,16,16,0,0
+Q534643,University of the Witwatersrand,catalog,0,0,0,15,15,0,0
+Q83259,École Normale Supérieure,catalog,0,0,0,13,13,0,0
+Q40006,Hanyang University,catalog,0,0,0,9,9,0,0
+Q7896431,University of Texas Health Science Center at Houston,catalog,0,0,0,9,9,0,0
+Q143451,University of Central Florida,catalog,0,0,0,19,19,0,0
+Q1536258,Southern Methodist University,catalog,0,0,0,18,18,0,0
+Q27621,Saint Petersburg State University,catalog,0,0,0,11,11,0,0
+Q317053,University of Giessen,catalog,0,0,0,6,6,0,0
+Q1574185,University College Cork,catalog,0,0,0,10,10,0,0
+Q1057890,RMIT University,catalog,0,0,0,15,15,0,0
+Q1137652,Maastricht University,catalog,0,0,0,11,11,0,0
+Q1138384,University of Mississippi,catalog,0,0,0,11,11,0,0
+Q1334582,University of Liège,catalog,0,0,0,10,10,0,0
+Q1411222,George Mason University,catalog,0,0,0,18,18,0,0
+Q741082,Macquarie University,catalog,0,0,0,18,18,0,0
+Q1068752,Howard University,catalog,0,0,0,15,15,0,0
+Q836805,Chalmers University of Technology,catalog,0,0,0,11,11,0,0
+Q587326,Tokyo Institute of Technology,catalog,0,0,0,12,12,0,0
+Q678982,Leibniz University Hannover,catalog,0,0,0,11,11,0,0
+Q4005868,University of Texas Health Science Center at San Antonio,catalog,0,0,0,13,13,0,0
+Q326342,Concordia University,catalog,0,0,0,17,17,0,0
+Q189441,Jagiellonian University,catalog,0,0,0,12,12,0,0
+Q795988,University of Guelph,catalog,0,0,0,12,12,0,0
+Q1755318,University of Wisconsin–Milwaukee,catalog,0,0,0,15,15,0,0
+Q1145731,University of Technology Sydney,catalog,0,0,0,15,15,0,0
+Q1150437,Victoria University of Wellington,catalog,0,0,0,13,13,0,0
+Q6039999,Institute of Cancer Research,catalog,0,0,0,10,10,0,0
+Q734774,Saint Louis University,catalog,0,0,0,18,18,0,0
+Q1041737,Carleton University,catalog,0,0,0,15,15,0,0
+Q6806307,Medical College of Wisconsin,catalog,0,0,0,8,8,0,0
+Q1232428,University of the Basque Country,catalog,0,0,0,11,11,0,0
+Q1859178,University of Strathclyde,catalog,0,0,0,10,11,0,0
+Q1145497,Curtin University,catalog,0,0,0,16,16,0,0
+Q390287,Eötvös Loránd University,catalog,0,0,0,13,13,0,0
+Q1052614,Utah State University,catalog,0,0,0,19,19,0,0
+Q1350021,University of Wollongong,catalog,0,0,0,16,16,0,0
+Q1780816,State University of New York at Albany,catalog,0,0,0,15,15,0,0
+Q665105,University of Delhi,catalog,0,0,0,14,14,0,0
+Q593321,University of Genoa,catalog,0,0,0,7,7,0,0
+Q574571,University of Regensburg,catalog,0,0,0,9,9,0,0
+Q1180978,Deakin University,catalog,0,0,0,14,14,0,0
+Q1185955,"University of Nevada, Reno",catalog,0,0,0,17,17,0,0
+Q1333303,Hong Kong University of Science and Technology,catalog,0,0,0,14,14,0,0
+Q737332,Ben-Gurion University of the Negev,catalog,0,0,0,14,14,0,0
+Q1434547,Loughborough University,catalog,0,0,0,10,11,0,0
+Q432475,University of Canterbury,catalog,0,0,0,15,15,0,0
+Q1509333,Georgia State University,catalog,0,0,0,20,20,0,0
+Q1473615,Kent State University,catalog,0,0,0,13,13,0,0
+Q130965,Fordham University,catalog,0,0,0,18,18,0,0
+Q392904,Polytechnic University of Milan,catalog,0,0,0,10,10,0,0
+Q1861687,Montana State University,catalog,0,0,0,17,17,0,0
+Q1232180,University of Granada,catalog,0,0,0,9,9,0,0
+Q484108,Ulsan National Institute of Science and Technology,catalog,0,0,0,11,11,0,0
+Q986087,Zhejiang University of Technology,catalog,0,0,0,12,12,0,0
+Q1202292,Griffith University,catalog,0,0,0,14,14,0,0
+Q1547084,University of Twente,catalog,0,0,0,10,10,0,0
+Q1326975,University of Wyoming,catalog,0,0,0,16,16,0,0
+Q1422903,University of Porto,catalog,0,0,0,9,9,0,0
+Q696757,University of Duisburg-Essen,catalog,0,0,0,12,12,0,0
+Q115220,Hiroshima University,catalog,0,0,0,12,12,0,0
+Q49207,University of New Hampshire,catalog,0,0,0,18,18,0,0
+Q179036,The Catholic University of America,catalog,0,0,0,15,15,0,0
+Q835662,Ulm University,catalog,0,0,0,9,9,0,0
+Q748085,University of Perugia,catalog,0,0,0,11,11,0,0
+Q496536,Kyung Hee University,catalog,0,0,0,14,14,0,0
+Q1065809,Florida International University,catalog,0,0,0,19,19,0,0
+Q1142924,Universiti Malaya,catalog,0,0,0,13,13,0,0
+Q6806451,Medical University of South Carolina,catalog,0,0,0,17,17,0,0
+Q1124657,Bar-Ilan University,catalog,0,0,0,12,12,0,0
+Q1439629,Providence College,catalog,0,0,0,15,15,0,0
+Q860527,University of North Texas,catalog,0,0,0,18,18,0,0
+Q962011,University of Tasmania,catalog,0,0,0,13,13,0,0
+Q1129925,Pontifical Catholic University of Chile,catalog,0,0,0,12,12,0,0
+Q622137,Lehigh University,catalog,0,0,0,13,13,0,0
+Q1939211,Mississippi State University,catalog,0,0,0,14,14,0,0
+Q300980,Aalto University,catalog,0,0,0,15,15,0,0
+Q168000,American University,catalog,0,0,0,16,16,0,0
+Q546976,University of Surrey,catalog,0,0,0,9,10,0,0
+Q1781394,University of Texas at Dallas,catalog,0,0,0,19,19,0,0
+Q586904,Federal University of Rio de Janeiro,catalog,0,0,0,14,14,0,0
+Q2302336,University of Montana,catalog,0,0,0,15,15,0,0
+Q501841,University of Turku,catalog,0,0,0,11,11,0,0
+Q2060678,University of Campinas,catalog,0,0,0,11,11,0,0
+Q310695,Technical University of Darmstadt,catalog,0,0,0,12,12,0,0
+Q1478723,La Trobe University,catalog,0,0,0,14,14,0,0
+Q7895888,University of Nebraska Medical Center,catalog,0,0,0,9,9,0,0
+Q1377,University of Ljubljana,catalog,0,0,0,9,9,0,0
+Q603686,Hong Kong Baptist University,catalog,0,0,0,14,14,0,0
+Q1074117,Renmin University of China,catalog,0,0,0,13,13,0,0
+Q1420500,Swansea University,catalog,0,0,0,14,14,0,0
+Q700758,Saarland University,catalog,0,0,0,10,10,0,0
+Q1145306,University of Calcutta,catalog,0,0,0,15,15,0,0
+Q2413375,The Open University,catalog,0,0,0,11,11,0,0
+Q24543,Pompeu Fabra University,catalog,0,0,0,8,8,0,0
+Q1192597,Kobe University,catalog,0,0,0,12,12,0,0
+Q590643,Miami University,catalog,0,0,0,17,17,0,0
+Q921264,University of Texas Medical Branch,catalog,0,0,0,9,9,0,0
+Q519427,University of Denver,catalog,0,0,0,13,13,0,0
+Q49167,Wesleyan University,catalog,0,0,0,13,13,0,0
+Q737835,University of Tehran,catalog,0,0,0,14,14,0,0
+Q622683,University of Graz,catalog,0,0,0,10,10,0,0
+Q368643,University of Coimbra,catalog,0,0,0,12,12,0,0
+Q1256981,San Francisco State University,catalog,0,0,0,19,19,0,0
+Q194445,Cairo University,catalog,0,0,0,11,11,0,0
+Q1641788,University of Rhode Island,catalog,0,0,0,17,17,0,0
+Q531285,University of Newcastle,catalog,0,0,0,15,15,0,0
+Q1661242,Indian Institute of Technology Bombay,catalog,0,0,0,12,12,0,0
+Q1353248,New Mexico State University,catalog,0,0,0,19,19,0,0
+Q1640731,Polytechnic University of Catalonia,catalog,0,0,0,9,9,0,0
+Q1854488,University of Idaho,catalog,0,0,0,15,15,0,0
+Q1312762,Swedish University of Agricultural Sciences,catalog,0,0,0,10,10,0,0
+Q601956,Aalborg University,catalog,0,0,0,11,11,0,0
+Q835440,University of Konstanz,catalog,0,0,0,9,9,0,0
+Q229022,Catholic University of the Sacred Heart,catalog,0,0,0,8,8,0,0
+Q2302311,"University of Nevada, Las Vegas",catalog,0,0,0,18,18,0,0
+Q49165,Amherst College,catalog,0,0,0,13,13,0,0
+Q1307345,University of Maine,catalog,0,0,0,16,16,0,0
+Q675848,University of Zagreb,catalog,0,0,0,13,13,0,0
+Q667568,Aristotle University of Thessaloniki,catalog,0,0,0,14,14,0,0
+Q183170,University of Texas at San Antonio,catalog,0,0,0,17,17,0,0
+Q1473677,University of Santiago de Compostela,catalog,0,0,0,10,10,0,0
+Q787234,Swinburne University of Technology,catalog,0,0,0,15,15,0,0
+Q1229996,University of Seville,catalog,0,0,0,7,7,0,0
+Q1537759,Loyola University Chicago,catalog,0,0,0,17,17,0,0
+Q955609,University of Ferrara,catalog,0,0,0,7,7,0,0
+Q153012,University of Potsdam,catalog,0,0,0,9,9,0,0
+Q1321803,Chiba University,catalog,0,0,0,8,8,0,0
+Q633561,University of Zaragoza,catalog,0,0,0,9,9,0,0
+Q49166,Williams College,catalog,0,0,0,16,16,0,0
+Q941298,University of Arkansas for Medical Sciences,catalog,0,0,0,9,9,0,0
+Q536512,James Cook University,catalog,0,0,0,14,14,0,0
+Q612665,Vrije Universiteit Brussel,catalog,0,0,0,9,9,0,0
+Q1357517,University of Oulu,catalog,0,0,0,6,6,0,0
+Q1752043,King Saud University,catalog,0,0,0,12,12,0,0
+Q1751060,University of Trieste,catalog,0,0,0,9,9,0,0
+Q1516684,University of Kent,catalog,0,0,0,10,10,0,0
+Q685557,Technical University of Dortmund,catalog,0,0,0,10,10,0,0
+Q375606,"Birkbeck, University of London",catalog,0,0,0,8,8,0,0
+Q1134606,Massey University,catalog,0,0,0,12,12,0,0
+Q644478,University of Galway,catalog,0,0,0,15,15,0,0
+Q1758474,University of Parma,catalog,0,0,0,7,7,0,0
+Q196559,University of Iceland,catalog,0,0,0,11,11,0,0
+Q1326230,Nihon University,catalog,0,0,0,12,12,0,0
+Q616591,Oberlin College,catalog,0,0,0,12,12,0,0
+Q15576,University of South Australia,catalog,0,0,0,15,15,0,0
+Q2579532,University of Sherbrooke,catalog,0,0,0,10,10,0,0
+Q132140,Federal University of Minas Gerais,catalog,0,0,0,9,9,0,0
+Q2302319,University of Toledo,catalog,0,0,0,15,15,0,0
+Q24382,Bielefeld University,catalog,0,0,0,8,8,0,0
+Q500692,University of Bremen,catalog,0,0,0,8,8,0,0
+Q1480421,University of Dhaka,catalog,0,0,0,16,16,0,0
+Q1230739,University of Texas at Arlington,catalog,0,0,0,18,18,0,0
+Q2093794,Vassar College,catalog,0,0,0,11,11,0,0
+Q1202039,"Royal Holloway, University of London",catalog,0,0,0,11,11,0,0
+Q702482,University of Bayreuth,catalog,0,0,0,12,12,0,0
+Q15575,Flinders University,catalog,0,0,0,12,12,0,0
+Q766447,Federal University of Rio Grande do Sul,catalog,0,0,0,11,11,0,0
+Q36188,University of Fribourg,catalog,0,0,0,8,8,0,0
+Q188370,Marquette University,catalog,0,0,0,17,17,0,0
+Q7896420,University of Tennessee Health Science Center,catalog,0,0,0,6,6,0,0
+Q308963,University of Salamanca,catalog,0,0,0,10,10,0,0
+Q1446181,Hunter College,catalog,0,0,0,15,15,0,0
+Q1795928,King Abdulaziz University,catalog,0,0,0,12,12,0,0
+Q1285262,University of Alaska Fairbanks,catalog,0,0,0,17,17,0,0
+Q790029,Bangor University,catalog,0,0,0,9,9,0,0
+Q863813,Binghamton University,catalog,0,0,0,17,17,0,0
+Q2096524,Ulster University,catalog,0,0,0,10,10,0,0
+Q1075104,University of Essex,catalog,0,0,0,13,13,0,0
+Q139901,Northern Arizona University,catalog,0,0,0,17,17,0,0
+Q1634522,Université du Québec à Montréal,catalog,0,0,0,15,15,0,0
+Q735049,"University of Maryland, Baltimore County",catalog,0,0,0,16,16,0,0
+Q41790,Chung-Ang University,catalog,0,0,0,11,11,0,0
+Q315658,University of Wrocław,catalog,0,0,0,8,8,0,0
+Q1895354,Memorial University of Newfoundland,catalog,0,0,0,14,14,0,0
+Q1346135,University of Akron,catalog,0,0,0,14,14,0,0
+Q615873,Seattle University,catalog,0,0,0,16,16,0,0
+Q1378320,Swarthmore College,catalog,0,0,0,11,11,0,0
+Q498526,San José State University,catalog,0,0,0,19,19,0,0
+Q1817137,São Paulo State University,catalog,0,0,0,10,10,0,0
+Q2094177,University of Memphis,catalog,0,0,0,18,18,0,0
+Q49205,Wellesley College,catalog,0,0,0,13,13,0,0
+Q932411,Brunel University London,catalog,0,0,0,10,10,0,0
+Q1474100,Old Dominion University,catalog,0,0,0,16,16,0,0
+Q1474019,University of Hull,catalog,0,0,0,11,11,0,0
+Q1641504,University of Palermo,catalog,0,0,0,7,7,0,0
+Q727516,University of KwaZulu-Natal,catalog,0,0,0,11,11,0,0
+Q159895,University of Rostock,catalog,0,0,0,12,12,0,0
+Q1466001,Villanova University,catalog,0,0,0,17,17,0,0
+Q261506,Makerere University,catalog,0,0,0,9,9,0,0
+Q1661243,Indian Institute of Technology Kharagpur,catalog,0,0,0,12,12,0,0
+Q940690,University of Missouri–Kansas City,catalog,0,0,0,17,17,0,0
+Q41114,Ewha Womans University,catalog,0,0,0,12,12,0,0
+Q1191344,Northern Illinois University,catalog,0,0,0,13,13,0,0
+Q591115,University of Haifa,catalog,0,0,0,11,11,0,0
+Q7227384,Pomona College,catalog,0,0,0,11,11,0,0
+Q4173330,University of Lorraine,catalog,0,0,0,14,14,0,0
+Q319761,Aberystwyth University,catalog,0,0,0,13,16,0,0
+Q1111367,Colorado School of Mines,catalog,0,0,0,16,16,0,0
+Q1141452,Western Sydney University,catalog,0,0,0,14,14,0,0
+Q689775,Graz University of Technology,catalog,0,0,0,9,9,0,0
+Q855730,Chulalongkorn University,catalog,0,0,0,14,14,0,0
+Q2303432,University of Oviedo,catalog,0,0,0,10,10,0,0
+Q392897,Polytechnic University of Turin,catalog,0,0,0,14,14,0,0
+Q659706,Illinois Institute of Technology,catalog,0,0,0,18,18,0,0
+Q1245999,University of Siena,catalog,0,0,0,6,6,0,0
+Q714891,National Central University,catalog,0,0,0,12,12,0,0
+Q772421,"St George's, University of London",catalog,0,0,0,8,8,0,0
+Q1277776,East Carolina University,catalog,0,0,0,16,16,0,0
+Q165528,University of Greifswald,catalog,0,0,0,10,10,0,0
+Q1610024,Heriot-Watt University,catalog,0,0,0,12,14,0,0
+Q578326,University of Jyväskylä,catalog,0,0,0,11,11,0,0
+Q2093110,University of Texas at El Paso,catalog,0,0,0,18,18,0,0
+Q1771717,Portland State University,catalog,0,0,0,17,17,0,0
+Q626804,Mahidol University,catalog,0,0,0,10,10,0,0
+Q706712,National Taiwan Normal University,catalog,0,0,0,14,14,0,0
+Q429863,Florida Atlantic University,catalog,0,0,0,19,19,0,0
+Q895457,Bowling Green State University,catalog,0,0,0,15,15,0,0
+Q469482,American University of Beirut,catalog,0,0,0,14,14,0,0
+Q770544,Creighton University,catalog,0,0,0,16,16,0,0
+Q734324,TU Braunschweig,catalog,0,0,0,11,11,0,0
+Q1248821,University of Catania,catalog,0,0,0,6,6,0,0
+Q2140778,Rochester Institute of Technology,catalog,0,0,0,15,15,0,0
+Q1979891,NOVA University Lisbon,catalog,0,0,0,12,12,0,0
+Q1243705,University of Modena and Reggio Emilia,catalog,0,0,0,5,5,0,0
+Q611723,Toronto Metropolitan University,catalog,0,0,0,15,15,0,0
+Q806116,Banaras Hindu University,catalog,0,0,0,13,13,0,0
+Q25864,Technical University of Madrid,catalog,0,0,0,8,8,0,0
+Q712849,National Chengchi University,catalog,0,0,0,18,18,0,0
+Q3272013,New Jersey Institute of Technology,catalog,0,0,0,17,17,0,0
+Q1737734,University of Keele,catalog,0,0,0,13,16,0,0
+Q1623314,Hofstra University,catalog,0,0,0,17,17,0,0
+Q763586,Masaryk University,catalog,0,0,0,8,8,0,0
+Q4114428,Uniformed Services University of the Health Sciences,catalog,0,0,0,12,12,0,0
+Q1112515,University of New Brunswick,catalog,0,0,0,13,13,0,0
+Q4115972,New York Medical College,catalog,0,0,0,8,8,0,0
+Q5547686,Augusta University,catalog,0,0,0,16,16,0,0
+Q1783178,University of North Carolina at Charlotte,catalog,0,0,0,16,16,0,0
+Q3551621,University of Lille,catalog,0,0,0,13,13,0,0
+Q181177,Cranfield University,catalog,0,0,0,10,10,0,0
+Q1026926,"California State University, Long Beach",catalog,0,0,0,18,18,0,0
+Q1888771,Manchester Metropolitan University,catalog,0,0,0,8,11,0,0
+Q19370961,University of Côte d'Azur,catalog,0,0,0,14,14,0,0
+Q1179603,DePaul University,catalog,0,0,0,15,15,0,0
+Q595668,Tilburg University,catalog,0,0,0,7,7,0,0
+Q41497113,Sorbonne University,catalog,0,0,0,12,12,0,0
+Q968559,University of North Dakota,catalog,0,0,0,17,17,0,0
+Q963530,University of Stirling,catalog,0,0,0,10,10,0,0
+Q2003976,Technical University of Valencia,catalog,0,0,0,9,9,0,0
+Q2744209,University of Portsmouth,catalog,0,0,0,12,15,0,0
+Q1546191,Western Michigan University,catalog,0,0,0,15,15,0,0
+Q599316,The New School,catalog,0,0,0,16,16,0,0
+Q29673,University of Minho,catalog,0,0,0,12,12,0,0
+Q1026939,"California State University, Northridge",catalog,0,0,0,20,20,0,0
+Q2302280,Texas Christian University,catalog,0,0,0,17,17,0,0
+Q1024543,CUNY Graduate School and University Center,catalog,0,0,0,12,12,0,0
+Q528231,"Goldsmiths, University of London",catalog,0,0,0,9,9,0,0
+Q2067315,University of Cagliari,catalog,0,0,0,6,6,0,0
+Q15144,University of Massachusetts Boston,catalog,0,0,0,16,16,0,0
+Q1075339,Ohio University,catalog,0,0,0,17,17,0,0
+Q3366382,Indian Institute of Technology Roorkee,catalog,0,0,0,11,11,0,0
+Q1718656,Warsaw University of Technology,catalog,0,0,0,8,8,0,0
+Q1245318,University of Messina,catalog,0,0,0,7,7,0,0
+Q1095773,Clark University,catalog,0,0,0,16,16,0,0
+Q608338,University of Bucharest,catalog,0,0,0,12,12,0,0
+Q12432,Michigan Technological University,catalog,0,0,0,16,16,0,0
+Q1048851,Yeshiva University,catalog,0,0,0,13,13,0,0
+Q926068,University of Navarre,catalog,0,0,0,10,10,0,0
+Q6395480,Kettering University,catalog,0,0,0,12,12,0,0
+Q447953,University of Wuppertal,catalog,0,0,0,11,11,0,0
+Q1458579,University of Putra Malaysia,catalog,0,0,0,14,14,0,0
+Q1711558,University of Plymouth,catalog,0,0,0,15,15,0,0
+Q1887879,University of San Francisco,catalog,0,0,0,18,18,0,0
+Q597758,University of Oldenburg,catalog,0,0,0,11,11,0,0
+Q784171,National University of La Plata,catalog,0,0,0,7,7,0,0
+Q196544,Aligarh Muslim University,catalog,0,0,0,12,12,0,0
+Q2303765,University of Ghana,catalog,0,0,0,10,10,0,0
+Q41765,Konkuk University,catalog,0,0,0,9,9,0,0
+Q1745633,University of Hertfordshire,catalog,0,0,0,10,10,0,0
+Q2000624,North Dakota State University,catalog,0,0,0,15,15,0,0
+Q4380853,Missouri University of Science and Technology,catalog,0,0,0,17,17,0,0
+Q1472347,Southern Illinois University Carbondale,catalog,0,0,0,16,16,0,0
+Q1329478,Czech Technical University in Prague,catalog,0,0,0,6,6,0,0
+Q992830,Santa Clara University,catalog,0,0,0,15,15,0,0
+Q1444125,National University of Malaysia,catalog,0,0,0,12,12,0,0
+Q756126,Middle East Technical University,catalog,0,0,0,12,12,0,0
+Q707573,National Chung Hsing University,catalog,0,0,0,13,13,0,0
+Q1848657,University of Tulsa,catalog,0,0,0,16,16,0,0
+Q2738622,University of Salford,catalog,0,0,0,9,9,0,0
+Q1627967,Liverpool John Moores University,catalog,0,0,0,9,9,0,0
+Q1138374,St. John's University,catalog,0,0,0,14,14,0,0
+Q5021159,PennWest California,catalog,0,0,0,13,13,0,0
+Q963709,Tokai University,catalog,0,0,0,11,11,0,0
+Q606140,University of Waikato,catalog,0,0,0,10,10,0,0
+Q2503794,Northumbria University,catalog,0,0,0,11,11,0,0
+Q344334,Istanbul Technical University,catalog,0,0,0,12,12,0,0
+Q624090,University of Southern Mississippi,catalog,0,0,0,16,16,0,0
+Q488851,Inha University,catalog,0,0,0,12,12,0,0
+Q1973130,University of Science Malaysia,catalog,0,0,0,11,11,0,0
+Q1124228,Royal College of Surgeons in Ireland,catalog,0,0,0,8,8,0,0
+Q573954,University of Limerick,catalog,0,0,0,12,12,0,0
+Q1567050,Hacettepe University,catalog,0,0,0,10,10,0,0
+Q24401,University of Technology Malaysia,catalog,0,0,0,12,12,0,0
+Q1026925,"California State University, Fullerton",catalog,0,0,0,18,18,0,0
+Q750066,Aston University,catalog,0,0,0,13,13,0,0
+Q558922,Illinois State University,catalog,0,0,0,17,17,0,0
+Q1495387,Texas State University,catalog,0,0,0,13,13,0,0
+Q15177600,"All India Institute of Medical Sciences, New Delhi",catalog,0,0,0,14,14,0,0
+Q3518863,Indian Institute of Technology Guwahati,catalog,0,0,0,11,11,0,0
+Q3297997,State University of New York Upstate Medical University,catalog,0,0,0,11,11,0,0
+Q655866,University of Magdeburg,catalog,0,0,0,10,10,0,0
+Q685664,Fu Jen Catholic University,catalog,0,0,0,10,10,0,0
+Q995265,Bryn Mawr College,catalog,0,0,0,14,14,0,0
+Q658192,Vilnius University,catalog,0,0,0,15,15,0,0
+Q487804,Dongguk University,catalog,0,0,0,11,11,0,0
+Q1321380,University of North Carolina at Greensboro,catalog,0,0,0,18,18,0,0
+Q1760438,Queens College,catalog,0,0,0,13,13,0,0
+Q1060621,Ankara University,catalog,0,0,0,10,10,0,0
+Q1549932,University of the Punjab,catalog,0,0,0,9,9,0,0
+Q13572981,University of South Alabama,catalog,0,0,0,15,15,0,0
+Q567899,Panjab University,catalog,0,0,0,14,14,0,0
+Q348402,Adam Mickiewicz University in Poznań,catalog,0,0,0,10,10,0,0
+Q1474157,University of New Orleans,catalog,0,0,0,17,17,0,0
+Q1375146,Murdoch University,catalog,0,0,0,14,14,0,0
+Q369839,University of Szeged,catalog,0,0,0,14,14,0,0
+Q491711,Sejong University,catalog,0,0,0,12,12,0,0
+Q195046,Worcester Polytechnic Institute,catalog,0,0,0,15,15,0,0
+Q876520,"University of Natural Resources and Life Sciences, Vienna",catalog,0,0,0,8,8,0,0
+Q15143,University of Massachusetts Lowell,catalog,0,0,0,15,15,0,0
+Q1481050,London Business School,catalog,0,0,0,11,11,0,0
+Q2002619,Nottingham Trent University,catalog,0,0,0,10,10,0,0
+Q1026919,"California State University, Fresno",catalog,0,0,0,17,17,0,0
+Q10159,École Normale Supérieure de Lyon,catalog,0,0,0,13,13,0,0
+Q406402,University of Mumbai,catalog,0,0,0,11,12,0,0
+Q835075,Shantou University,catalog,0,0,0,10,10,0,0
+Q1814435,University of New England,catalog,0,0,0,16,16,0,0
+Q782682,Indian Institute of Technology Kanpur,catalog,0,0,0,11,11,0,0
+Q46492,Meiji University,catalog,0,0,0,11,11,0,0
+Q32751,National Sun Yat-sen University,catalog,0,0,0,13,13,0,0
+Q2579702,Jadavpur University,catalog,0,0,0,15,15,0,0
+Q2096604,Sharif University of Technology,catalog,0,0,0,13,13,0,0
+Q250205,Central Michigan University,catalog,0,0,0,15,15,0,0
+Q2723670,Ain Shams University,catalog,0,0,0,7,7,0,0
+Q699543,National Taiwan University of Science and Technology,catalog,0,0,0,17,17,0,0
+Q2002085,Wright State University,catalog,0,0,0,16,16,0,0
+Q1057447,Loma Linda University,catalog,0,0,0,14,14,0,0
+Q1728622,"University of California, Merced",catalog,0,0,0,18,18,0,0
+Q1243904,University of Alcalá,catalog,0,0,0,10,10,0,0
+Q1972050,University of Johannesburg,catalog,0,0,0,14,14,0,0
+Q1760791,Middlesex University,catalog,0,0,0,9,9,0,0
+Q2065769,University of Windsor,catalog,0,0,0,16,16,0,0
+Q568554,University of Caen Normandy,catalog,0,0,0,11,11,0,0
+Q1462246,University of Patras,catalog,0,0,0,9,9,0,0
+Q766962,University of Cantabria,catalog,0,0,0,10,10,0,0
+Q1725075,Norwegian University of Life Sciences,catalog,0,0,0,6,6,0,0
+Q1343885,Monterrey Institute of Technology and Higher Education,catalog,0,0,0,12,12,0,0
+Q1515048,Naval Postgraduate School,catalog,0,0,0,10,10,0,0
+Q491082,Ajou University,catalog,0,0,0,13,13,0,0
+Q1100801,Cleveland State University,catalog,0,0,0,17,17,0,0
+Q1202897,Dublin City University,catalog,0,0,0,10,10,0,0
+Q616905,University of Augsburg,catalog,0,0,0,9,9,0,0
+Q1783148,University of Alabama in Huntsville,catalog,0,0,0,15,15,0,0
+Q782116,Oakland University,catalog,0,0,0,15,15,0,0
+Q891082,Boise State University,catalog,0,0,0,18,18,0,0
+Q2092392,University of Dayton,catalog,0,0,0,15,15,0,0
+Q690912,University of Hohenheim,catalog,0,0,0,7,7,0,0
+Q1637611,Palacký University Olomouc,catalog,0,0,0,7,7,0,0
+Q657222,Stevens Institute of Technology,catalog,0,0,0,16,16,0,0
+Q861904,Bilkent University,catalog,0,0,0,12,12,0,0
+Q1305521,University of South Dakota,catalog,0,0,0,17,17,0,0
+Q896267,Boğaziçi University,catalog,0,0,0,14,14,0,0
+Q317070,University of Mannheim,catalog,0,0,0,14,14,0,0
+Q1026932,"California State University, Los Angeles",catalog,0,0,0,18,18,0,0
+Q959524,Bocconi University,catalog,0,0,0,9,9,0,0
+Q1186843,Budapest University of Technology and Economics,catalog,0,0,0,8,8,0,0
+Q758659,Auckland University of Technology,catalog,0,0,0,14,14,0,0
+Q1115878,University of Richmond,catalog,0,0,0,15,15,0,0
+Q27265,University of Salzburg,catalog,0,0,0,7,7,0,0
+Q2302260,South Dakota State University,catalog,0,0,0,17,17,0,0
+Q805122,Ball State University,catalog,0,0,0,17,17,0,0
+Q132478,Oxford Brookes University,catalog,0,0,0,10,10,0,0
+Q1797768,Kenyon College,catalog,0,0,0,10,10,0,0
+Q1284960,Edith Cowan University,catalog,0,0,0,17,17,0,0
+Q6423659,Knoxville College,catalog,0,0,0,9,9,0,0
+Q1026846,California Polytechnic State University,catalog,0,0,0,17,17,0,0
+Q429561,Wichita State University,catalog,0,0,0,17,17,0,0
+Q661056,University of Poitiers,catalog,0,0,0,11,11,0,0
+Q841581,Sofia University,catalog,0,0,0,8,8,0,0
+Q84151,Taras Shevchenko National University of Kyiv,catalog,0,0,0,8,8,0,0
+Q1538727,University of Angers,catalog,0,0,0,9,9,0,0
+Q1797817,Hampton University,catalog,0,0,0,14,14,0,0
+Q3104287,University of Regina,catalog,0,0,0,15,15,0,0
+Q1872239,Louisiana Tech University,catalog,0,0,0,14,14,0,0
+Q768224,University of Valladolid,catalog,0,0,0,5,5,0,0
+Q954035,University of Bradford,catalog,0,0,0,14,14,0,0
+Q1147063,Jawaharlal Nehru University,catalog,0,0,0,14,14,0,0
+Q1570489,National University of Córdoba,catalog,0,0,0,12,12,0,0
+Q1309998,University of Insubria,catalog,0,0,0,5,5,0,0
+Q2297486,Università degli Studi Roma Tre,catalog,0,0,0,9,9,0,0
+Q5952880,Tamkang University,catalog,0,0,0,16,16,0,0
+Q534515,University of Indonesia,catalog,0,0,0,11,11,0,0
+Q707140,Chinese Culture University,catalog,0,0,0,15,15,0,0
+Q504723,University of Siegen,catalog,0,0,0,10,10,0,0
+Q1247544,University of Westminster,catalog,0,0,0,9,9,0,0
+Q541548,University of Neuchâtel,catalog,0,0,0,9,9,0,0
+Q673354,University of St. Gallen,catalog,0,0,0,14,14,0,0
+Q3540690,Ithaca College,catalog,0,0,0,13,13,0,0
+Q703620,Copenhagen Business School,catalog,0,0,0,12,12,0,0
+Q1367256,Moscow Institute of Physics and Technology,catalog,0,0,0,10,10,0,0
+Q262663,University of San Diego,catalog,0,0,0,13,13,0,0
+Q116485,University of Louisiana at Lafayette,catalog,0,0,0,15,15,0,0
+Q1330634,University of Brasília,catalog,0,0,0,10,10,0,0
+Q1640648,University of Canberra,catalog,0,0,0,13,13,0,0
+Q917874,Åbo Akademi University,catalog,0,0,0,8,8,0,0
+Q2166701,Wilfrid Laurier University,catalog,0,0,0,13,13,0,0
+Q931865,Clarkson University,catalog,0,0,0,16,16,0,0
+Q1998811,North-West University,catalog,0,0,0,12,12,0,0
+Q1232831,Universidade Federal do Paraná,catalog,0,0,0,11,11,0,0
+Q679134,University of Paderborn,catalog,0,0,0,12,12,0,0
+Q1247135,Universidad Carlos III de Madrid,catalog,0,0,0,12,12,0,0
+Q2620177,College of the Holy Cross,catalog,0,0,0,13,13,0,0
+Q1278221,Eastern Michigan University,catalog,0,0,0,18,18,0,0
+Q2047109,Quaid-i-Azam University,catalog,0,0,0,15,15,0,0
+Q1191166,University of Hyderabad,catalog,0,0,0,10,10,0,0
+Q2601879,Maynooth University,catalog,0,0,0,12,12,0,0
+Q56837,National Research Nuclear University,catalog,0,0,0,4,4,0,0
+Q2495890,University of Nebraska Omaha,catalog,0,0,0,13,13,0,0
+Q7685655,Tarbiat Modares University,catalog,0,0,0,6,6,0,0
+Q781371,Australian Catholic University,catalog,0,0,0,14,14,0,0
+Q3273657,Kuwait University,catalog,0,0,0,8,8,0,0
+Q13334,University of Orléans,catalog,0,0,0,9,9,0,0
+Q579611,Haverford College,catalog,0,0,0,12,12,0,0
+Q1665121,Grenoble Institute of Technology,catalog,0,0,0,7,7,0,0
+Q2495874,University of Minnesota Duluth,catalog,0,0,0,15,15,0,0
+Q956780,University of Puget Sound,catalog,0,0,0,13,13,0,0
+Q625103,University of Missouri–St. Louis,catalog,0,0,0,11,11,0,0
+Q3135913,Savitribai Phule Pune University,catalog,0,0,0,10,10,0,0
+Q3551402,De Montfort University,catalog,0,0,0,9,9,0,0
+Q1138080,Coventry University,catalog,0,0,0,10,10,0,0
+Q6223569,John Brown University,catalog,0,0,0,15,15,0,0
+Q491127,Dankook University,catalog,0,0,0,9,9,0,0
+Q702499,Osnabrück University,catalog,0,0,0,10,10,0,0
+Q374457,Sogang University,catalog,0,0,0,15,15,0,0
+Q1136829,INSEAD,catalog,0,0,0,8,8,0,0
+Q774609,Sant'Anna School of Advanced Studies,catalog,0,0,0,8,8,0,0
+Q649998,University of Nairobi,catalog,0,0,0,9,9,0,0
+Q199948,University of Concepción,catalog,0,0,0,11,11,0,0
+Q666128,Indiana State University,catalog,0,0,0,13,13,0,0
+Q4746780,Amirkabir University of Technology,catalog,0,0,0,10,10,0,0
+Q1192619,Yokohama National University,catalog,0,0,0,8,8,0,0
+Q3056813,University of Brighton,catalog,0,0,0,10,10,0,0
+Q1520608,University of Cyprus,catalog,0,0,0,7,7,0,0
+Q1856423,University of the Republic,catalog,0,0,0,6,6,0,0
+Q1143235,Rikkyo University,catalog,0,0,0,11,11,0,0
+Q1140775,Reed College,catalog,0,0,0,12,12,0,0
+Q258943,James Madison University,catalog,0,0,0,17,17,0,0
+Q1152190,Ritsumeikan University,catalog,0,0,0,14,14,0,0
+Q173959,Al-Azhar University,catalog,0,0,0,7,7,0,0
+Q4709390,Albany State University,catalog,0,0,0,10,10,0,0
+Q620640,Appalachian State University,catalog,0,0,0,15,15,0,0
+Q950609,Singapore Management University,catalog,0,0,0,11,11,0,0
+Q1959511,National Research University – Higher School of Economics,catalog,0,0,0,13,13,0,0
+Q1066188,Charles Sturt University,catalog,0,0,0,13,13,0,0
+Q2322256,Federal University of Pernambuco,catalog,0,0,0,10,10,0,0
+Q2002420,Örebro University,catalog,0,0,0,8,8,0,0
+Q923624,Brock University,catalog,0,0,0,16,16,0,0
+Q1323040,Hosei University,catalog,0,0,0,11,11,0,0
+Q1061504,Stockholm School of Economics,catalog,0,0,0,11,11,0,0
+Q750639,Rush University,catalog,0,0,0,11,11,0,0
+Q2119752,University of Urbino,catalog,0,0,0,10,10,0,0
+Q2503809,Kingston University,catalog,0,0,0,8,8,0,0
+Q1391755,University of Namur,catalog,0,0,0,4,4,0,0
+Q1379613,Marshall University,catalog,0,0,0,16,16,0,0
+Q1496662,Gazi University,catalog,0,0,0,9,9,0,0
+Q532822,University of Sassari,catalog,0,0,0,8,8,0,0
+Q1238770,Addis Ababa University,catalog,0,0,0,8,8,0,0
+Q1786078,Loyola Marymount University,catalog,0,0,0,15,15,0,0
+Q1544739,United Arab Emirates University,catalog,0,0,0,9,9,0,0
+Q538452,Babeș-Bolyai University,catalog,0,0,0,12,12,0,0
+Q164028,University of Guadalajara,catalog,0,0,0,10,10,0,0
+Q137503,University of Łódź,catalog,0,0,0,6,6,0,0
+Q630226,University of the Pacific,catalog,0,0,0,14,14,0,0
+Q1758009,University of Gdańsk,catalog,0,0,0,5,5,0,0
+Q3152650,Florida Institute of Technology,catalog,0,0,0,16,16,0,0
+Q1036470,Kwansei Gakuin University,catalog,0,0,0,16,16,0,0
+Q2340211,Jamia Millia Islamia,catalog,0,0,0,12,12,0,0
+Q978124,University of Southern Queensland,catalog,0,0,0,14,14,0,0
+Q4115110,Iran University of Science and Technology,catalog,0,0,0,11,11,0,0
+Q5330559,Eastern Virginia Medical School,catalog,0,0,0,12,12,0,0
+Q1927705,Trinity College,catalog,0,0,0,15,15,0,0
+Q7813941,Tokyo Medical University,catalog,0,0,0,14,14,0,0
+Q3075124,Trent University,catalog,0,0,0,13,13,0,0
+Q689617,Università della Svizzera italiana,catalog,0,0,0,12,12,0,0
+Q4507421,College of Charleston,catalog,0,0,0,15,15,0,0
+Q1075116,Colby College,catalog,0,0,0,14,14,0,0
+Q1682329,Tuskegee University,catalog,0,0,0,15,15,0,0
+Q1783603,Long Island University,catalog,0,0,0,11,11,0,0
+Q55849612,Paris Cité University,catalog,0,0,0,8,8,0,0
+Q3444679,Bucknell University,catalog,0,0,0,13,13,0,0
+Q1424081,Marmara University,catalog,0,0,0,8,8,0,0
+Q2840233,Rio de Janeiro State University,catalog,0,0,0,11,11,0,0
+Q1752117,Sheffield Hallam University,catalog,0,0,0,14,14,0,0
+Q1091287,Chuo University,catalog,0,0,0,13,13,0,0
+Q1353139,Glasgow Caledonian University,catalog,0,0,0,8,8,0,0
+Q1474129,Towson University,catalog,0,0,0,14,14,0,0
+Q1060,Hamburg University of Technology,catalog,0,0,0,11,11,0,0
+Q1258413,University of Antioquia,catalog,0,0,0,12,12,0,0
+Q284777,Western Washington University,catalog,0,0,0,17,17,0,0
+Q3182943,Bournemouth University,catalog,0,0,0,9,9,0,0
+Q1798499,Nova Southeastern University,catalog,0,0,0,17,17,0,0
+Q1474105,Western Kentucky University,catalog,0,0,0,15,15,0,0
+Q581046,Fukuoka University,catalog,0,0,0,10,10,0,0
+Q1052208,New Mexico Institute of Mining and Technology,catalog,0,0,0,10,10,0,0
+Q159630,Chemnitz University of Technology,catalog,0,0,0,7,7,0,0
+Q624959,Georgia Southern University,catalog,0,0,0,19,19,0,0
+Q2392351,Leeds Beckett University,catalog,0,0,0,10,10,0,0
+Q1305486,University of Costa Rica,catalog,0,0,0,10,10,0,0
+Q3176886,University of the Philippines Diliman,catalog,0,0,0,11,11,0,0
+Q1896148,University of Greenwich,catalog,0,0,0,8,8,0,0
+Q2002703,University of Tabriz,catalog,0,0,0,15,15,0,0
+Q475700,University of the Western Cape,catalog,0,0,0,11,11,0,0
+Q1048626,Lincoln University,catalog,0,0,0,13,13,0,0
+Q1654025,Kwame Nkrumah University of Science and Technology,catalog,0,0,0,11,11,0,0
+Q12060891,Johnson University,catalog,0,0,0,11,11,0,0
+Q1064071,Charles Darwin University,catalog,0,0,0,13,13,0,0
+Q2001798,Shiraz University,catalog,0,0,0,13,13,0,0
+Q892188,Bond University,catalog,0,0,0,16,16,0,0
+Q1752712,Nicolaus Copernicus University in Toruń,catalog,0,0,0,5,5,0,0
+Q5018694,Montclair State University,catalog,0,0,0,17,17,0,0
+Q1747601,Jackson State University,catalog,0,0,0,16,16,0,0
+Q1153094,Sophia University,catalog,0,0,0,15,15,0,0
+Q3056815,University of Huddersfield,catalog,0,0,0,9,9,0,0
+Q74343,Duquesne University,catalog,0,0,0,16,16,0,0
+Q1805085,Chapman University,catalog,0,0,0,17,17,0,0
+Q1476484,North Carolina Agricultural and Technical State University,catalog,0,0,0,18,18,0,0
+Q14712798,Marymount University,catalog,0,0,0,15,15,0,0
+Q278044,Vienna University of Economics and Business,catalog,0,0,0,8,8,0,0
+Q1378,University of Maribor,catalog,0,0,0,5,5,0,0
+Q4119816,Texas Tech University Health Sciences Center,catalog,0,0,0,12,12,0,0
+Q1689439,University of Lethbridge,catalog,0,0,0,12,12,0,0
+Q1678733,University of the Free State,catalog,0,0,0,10,10,0,0
+Q1769401,Norwegian School of Sport Sciences,catalog,0,0,0,4,4,0,0
+Q280247,Fluminense Federal University,catalog,0,0,0,12,12,0,0
+Q113788,Kazan Federal University,catalog,0,0,0,8,8,0,0
+Q426045,University of Malta,catalog,0,0,0,11,11,0,0
+Q465922,Gdańsk University of Technology,catalog,0,0,0,11,11,0,0
+Q936476,Central University of Venezuela,catalog,0,0,0,8,8,0,0
+Q702486,Trier University,catalog,0,0,0,8,8,0,0
+Q1784748,Middle Tennessee State University,catalog,0,0,0,15,15,0,0
+Q1187444,University of Pécs,catalog,0,0,0,8,8,0,0
+Q4568903,Park University,catalog,0,0,0,8,8,0,0
+Q1857293,Pontifical Catholic University of Rio de Janeiro,catalog,0,0,0,10,10,0,0
+Q729391,University of Extremadura,catalog,0,0,0,7,7,0,0
+Q1700617,John Jay College of Criminal Justice,catalog,0,0,0,13,13,0,0
+Q634669,East Tennessee State University,catalog,0,0,0,15,15,0,0
+Q1277357,Edinburgh Napier University,catalog,0,0,0,10,10,0,0
+Q1546906,Ca' Foscari University of Venice,catalog,0,0,0,5,5,0,0
+Q2393647,Lamar University,catalog,0,0,0,13,13,0,0
+Q2092358,Osmania University,catalog,0,0,0,13,13,0,0
+Q7082022,Okinawa Institute of Science and Technology,catalog,0,0,0,11,11,0,0
+Q7895024,University of Agriculture Faisalabad,catalog,0,0,0,10,10,0,0
+Q502545,Ferdowsi University of Mashhad,catalog,0,0,0,7,7,0,0
+Q1799872,Rowan University,catalog,0,0,0,20,20,0,0
+Q505170,Leuphana University of Lüneburg,catalog,0,0,0,9,9,0,0
+Q921088,Doshisha University,catalog,0,0,0,11,11,0,0
+Q556098,Pace University,catalog,0,0,0,16,16,0,0
+Q4810943,Erciyes University,catalog,0,0,0,10,10,0,0
+Q1782980,University of Lagos,catalog,0,0,0,11,11,0,0
+Q1263535,University of Novi Sad,catalog,0,0,0,11,11,0,0
+Q1656608,Idaho State University,catalog,0,0,0,16,16,0,0
+Q17028121,University of Texas Rio Grande Valley,catalog,0,0,0,19,19,0,0
+Q1122171,Brno University of Technology,catalog,0,0,0,7,7,0,0
+Q540751,Anglia Ruskin University,catalog,0,0,0,9,9,0,0
+Q610253,University of Jordan,catalog,0,0,0,12,12,0,0
+Q1798612,Mercer University,catalog,0,0,0,15,15,0,0
+Q65153823,Gustave Eiffel University,catalog,0,0,0,9,9,0,0
+Q1781094,University of Northern Iowa,catalog,0,0,0,17,17,0,0
+Q4095278,Manipal Academy of Higher Education,catalog,0,0,0,8,8,0,0
+Q1783608,University of Northern Colorado,catalog,0,0,0,16,16,0,0
+Q7082377,Oklahoma State University Center for Health Sciences,catalog,0,0,0,11,11,0,0
+Q809633,Baruch College,catalog,0,0,0,18,18,0,0
+Q917899,University of New Haven,catalog,0,0,0,15,15,0,0
+Q1782948,Tennessee State University,catalog,0,0,0,15,15,0,0
+Q650167,Babson College,catalog,0,0,0,11,11,0,0
+Q7895109,University of Baltimore,catalog,0,0,0,15,15,0,0
+Q616359,Aoyama Gakuin University,catalog,0,0,0,11,11,0,0
+Q7896167,"University of Puerto Rico, Río Piedras Campus",catalog,0,0,0,15,15,0,0
+Q1296153,University of the West of Scotland,catalog,0,0,0,8,8,0,0
+Q498401,University of Stavanger,catalog,0,0,0,9,9,0,0
+Q6689304,Louisiana State University Health Sciences Center Shreveport,catalog,0,0,0,7,7,0,0
+Q1278780,Southern Cross University,catalog,0,0,0,13,13,0,0
+Q7894375,Universidade Federal de Goiás,catalog,0,0,0,9,9,0,0
+Q1164229,University of St. Thomas,catalog,0,0,0,19,19,0,0
+Q1916637,Carol Davila University of Medicine and Pharmacy,catalog,0,0,0,8,8,0,0
+Q1465448,Politehnica University of Bucharest,catalog,0,0,0,9,9,0,0
+Q5698693,Heidelberg University,catalog,0,0,0,8,8,0,0
+Q2038889,St. Francis Xavier University,catalog,0,0,0,12,12,0,0
+Q1474005,Western Illinois University,catalog,0,0,0,13,13,0,0
+Q401034,Ahmadu Bello University,catalog,0,0,0,8,8,0,0
+Q3275551,Annamalai University,catalog,0,0,0,15,15,0,0
+Q609586,Shahid Beheshti University,catalog,0,0,0,11,11,0,0
+Q289348,London South Bank University,catalog,0,0,0,8,8,0,0
+Q1815710,De La Salle University,catalog,0,0,0,11,11,0,0
+Q29716,Universidad Autónoma Nuevo León,catalog,0,0,0,12,12,0,0
+Q689854,Freiberg University of Mining and Technology,catalog,0,0,0,6,6,0,0
+Q1661751,University of Karachi,catalog,0,0,0,9,9,0,0
+Q4118040,University of Massachusetts Dartmouth,catalog,0,0,0,16,16,0,0
+Q972553,Universidad Autónoma Metropolitana,catalog,0,0,0,13,13,0,0
+Q1422594,Sam Houston State University,catalog,0,0,0,14,14,0,0
+Q837320,University of Havana,catalog,0,0,0,5,5,0,0
+Q129195,Technische Universität Ilmenau,catalog,0,0,0,7,7,0,0
+Q2495841,"University of Colorado, at Colorado Springs",catalog,0,0,0,13,13,0,0
+Q7894365,Universidade Estadual de Maringá (UEM),catalog,0,0,0,8,8,0,0
+Q1311379,Trinity University,catalog,0,0,0,13,13,0,0
+Q1971174,University of South Wales,catalog,0,0,0,9,9,0,0
+Q487177,Kookmin University,catalog,0,0,0,13,13,0,0
+Q7367225,Rosalind Franklin University of Medicine and Science,catalog,0,0,0,9,9,0,0
+Q615154,University of Silesia in Katowice,catalog,0,0,0,8,8,0,0
+Q624560,"California State Polytechnic University, Humboldt",catalog,0,0,0,18,18,0,0
+Q1430048,Florida A&M University,catalog,0,0,0,15,15,0,0
+Q50015,Claremont Graduate University,catalog,0,0,0,10,10,0,0
+Q1345942,University of East London,catalog,0,0,0,7,7,0,0
+Q1781384,University of Tennessee at Chattanooga,catalog,0,0,0,14,14,0,0
+Q1394262,Paris Nanterre University,catalog,0,0,0,10,10,0,0
+Q337382,Acadia University,catalog,0,0,0,13,13,0,0
+Q604487,Tallinn University of Technology,catalog,0,0,0,7,7,0,0
+Q2738646,University of Lincoln,catalog,0,0,0,9,9,0,0
+Q4572296,Clark Atlanta University,catalog,0,0,0,11,11,0,0
+Q1360237,Mohammed V University,catalog,0,0,0,2,2,0,0
+Q1145992,Universitas Gadjah Mada,catalog,0,0,0,11,11,0,0
+Q581954,University of Zimbabwe,catalog,0,0,0,10,10,0,0
+Q1026868,"California State Polytechnic University, Pomona",catalog,0,0,0,16,16,0,0
+Q447354,Clausthal University of Technology,catalog,0,0,0,7,7,0,0
+Q1379834,Peter the Great Saint Petersburg State Polytechnical University,catalog,0,0,0,10,10,0,0
+Q1531014,University of Évry Val d'Essonne,catalog,0,0,0,13,13,0,0
+Q707948,Tunghai University,catalog,0,0,0,13,13,0,0
+Q829449,Marie and Louis Pasteur University,catalog,0,0,0,8,8,0,0
+Q7566983,South Dakota School of Mines and Technology,catalog,0,0,0,15,15,0,0
+Q693674,Bentley University,catalog,0,0,0,14,14,0,0
+Q4118834,Weill Cornell Medical College in Qatar,catalog,0,0,0,7,7,0,0
+Q7895977,University of North Texas Health Science Center,catalog,0,0,0,10,10,0,0
+Q7726772,The College of New Jersey,catalog,0,0,0,16,16,0,0
+Q506330,Bangladesh University of Engineering and Technology,catalog,0,0,0,14,14,0,0
+Q927304,University of Nigeria,catalog,0,0,0,11,11,0,0
+Q421739,National University of Distance Education,catalog,0,0,0,12,12,0,0
+Q483032,Myongji University,catalog,0,0,0,8,8,0,0
+Q1423677,University of the Sunshine Coast,catalog,0,0,0,13,13,0,0
+Q1575044,Visva-Bharati University,catalog,0,0,0,16,16,0,0
+Q5038449,Cardiff Metropolitan University,catalog,0,0,0,8,8,0,0
+Q1209733,Thammasat University,catalog,0,0,0,15,15,0,0
+Q2407584,East Texas A&M University,catalog,0,0,0,13,13,0,0
+Q3042433,Open University of Catalonia,catalog,0,0,0,9,9,0,0
+Q469476,The American University in Cairo,catalog,0,0,0,14,14,0,0
+Q1388301,FH Aachen,catalog,0,0,0,9,9,0,0

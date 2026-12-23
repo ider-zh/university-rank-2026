@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { bindAlumni } from "../scripts/alumni";
+import { useEffect, useRef, useState } from "react";
 import Infobox from "./Infobox";
 import SchoolHeader, { type Introduction } from "./SchoolHeader";
 import SchoolOverview,{overviewTeaser,type Overview} from './SchoolOverview';
@@ -7,7 +8,7 @@ import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
 import Gaokao from './Gaokao';
 import SchoolProfileView from './SchoolProfile';
-import { copyFor, profileApiUrl, profileDisplayName, profileUrl, validateSchoolProfile } from '../lib/school-profile.mjs';
+import { profileDisplayName, requestSchoolProfile } from '../lib/school-profile.mjs';
 import type { SchoolProfile } from '../lib/school-profile-types';
 import { schoolFor, schoolByCode, admissionSchools, profilePath } from '../lib/gaokao-schools';
 import { gaokaoAllowed } from '../lib/gaokao-gate.mjs';
@@ -30,6 +31,8 @@ type Props = {
   release: string;
   mediaUrl: string;
   introductionIds?: string[];
+  alumniIds?: string[];
+  alumniBase?: string;
 };
 
 export default function UniversityDetail(props: Props) {
@@ -43,8 +46,6 @@ export default function UniversityDetail(props: Props) {
         location.replace(profilePath(props.locale, code, query));
         return;
       }
-      const alternate = document.querySelector<HTMLAnchorElement>('[data-locale-switch]');
-      if (alternate) alternate.search = location.search;
       setRoute({ id, code });
     };
     read();
@@ -91,8 +92,25 @@ function AdmissionProfile({ code, locale }: { code:string; locale:Language }) {
   </>;
 }
 
-function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, introductionIds = EMPTY_INTRODUCTION_IDS }: Props & {id:string}) {
-  const locale: Locale = language === 'ja' ? 'zh' : language;
+function Alumni({ id, base, language }: {id:string; base:string; language:Language}) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (ref.current) return bindAlumni(ref.current);
+  }, [id,base]);
+  const zh = language==='zh', ja = language==='ja';
+  return <section className="border-t border-line py-9">
+    <details ref={ref} open data-alumni data-url={`${base}/universities/${id}/alumni.json`}
+      data-locale={language} data-release={base.split('/').pop()}>
+      <summary className="cursor-pointer py-2 text-lg font-semibold">{zh?'校友与人物':ja?'卒業生と人物':'Alumni & people'}</summary>
+      <div data-status role="status" aria-live="polite" className="py-6 text-sm text-muted" />
+      <button data-retry type="button" hidden className="mb-6 rounded border border-line px-4 py-2 text-sm">{zh?'重新加载':ja?'再読み込み':'Try again'}</button>
+      <div data-people className="alumni-grid mt-4" />
+    </details>
+  </section>;
+}
+
+function CatalogProfile({ id, alumniIds, alumniBase, locale:language, baseUrl, release, mediaUrl, introductionIds = EMPTY_INTRODUCTION_IDS }: Props & {id:string}) {
+  const locale: Locale = language === 'ja' ? 'en' : language;
   const zh = locale === "zh";
   const [data, setData] = useState<CatalogDetail | null>(null);
   const [error, setError] = useState("");
@@ -123,34 +141,11 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
     setSchoolProfile(null);
     setProfileState('loading');
     const apiBase = browserProfileApiBase();
-    const requestProfile = async () => {
-      if (apiBase !== undefined) {
-        try {
-          const response = await fetch(profileApiUrl(apiBase, id, release), { signal: controller.signal });
-          if (response.ok) return { value: await response.json(), viaApi: true };
-        } catch (error) {
-          if ((error as Error).name === 'AbortError') throw error;
-          // The read-only API is optional at runtime; static release files remain the fallback.
-        }
-      }
-      const response = await fetch(profileUrl(release, id), { signal: controller.signal });
-      return { value: response.ok ? await response.json() : null, viaApi: false };
-    };
-    requestProfile()
-      .then(({ value, viaApi }) => {
-        if (controller.signal.aborted) return;
-        if (!value) { setProfileState('missing'); return; }
-        const result = validateSchoolProfile(
-          value,
-          { qid: id, release: viaApi ? value.release : release },
-          { fallbackLocale: 'en', allowReleaseFallback: viaApi },
-        );
-        if (result.ok) { setSchoolProfile(result.profile); setProfileState('ok'); }
-        else { setProfileState('invalid'); console.warn('school-profile contract rejected', id, result.issues); }
-      })
-      .catch((error) => {
-        if (!controller.signal.aborted && (error as Error).name !== 'AbortError') setProfileState('missing');
-      });
+    requestSchoolProfile(apiBase, id, release, controller.signal).then(({profile,status}) => {
+      if (controller.signal.aborted) return;
+      setSchoolProfile(profile);
+      setProfileState(status);
+    });
     fetch(`/overviews/${release}/${id}.json`,{signal:controller.signal})
       .then(async r=>r.ok?r.json():null).then(value=>{if(value?.id===id&&value.release===release)setOverview(value);}).catch(()=>{});
     if (introductionIds.includes(id)) {
@@ -240,10 +235,9 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
       <SchoolHeader name={heroName} englishName={u.names.en} country={country || ""}
         locale={locale} description={teaser.text||shown.description} descriptionLanguage={teaser.text?teaser.language:shown.descriptionLanguage}
         website={shown.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
-        showSummary={!schoolProfile} />
-      {schoolProfile
-        ? <SchoolProfileView profile={schoolProfile} locale={language} sample={SAMPLE_PROFILE} sourceUrl={shown.wikiUrl} />
-        : language === 'ja' && <p lang="ja" className="mt-6 text-sm text-muted">{copyFor('ja').pending}</p>}
+        showSummary={false} />
+      <SchoolProfileView profile={schoolProfile} locale={language} sample={SAMPLE_PROFILE}
+        catalog={shown} qid={id} release={release} fallbackText={teaser.text || shown.description} />
       {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
         <Gaokao
           school={school}
@@ -254,7 +248,7 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
       )}
       {!schoolProfile && <SchoolOverview value={overview} locale={locale} />}
       {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={locale} />}
-      <Infobox profile={shown} locale={locale} mode={schoolProfile?'rankings-only':'full'} />
+      <Infobox profile={shown} locale={locale} mode="rankings-only" />
       <SchoolGallery id={u.id} locale={language} release={release} />
       <SchoolNews id={u.id} locale={language} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} />
       <section className="border-t border-line py-9">
@@ -281,6 +275,7 @@ function CatalogProfile({ id, locale:language, baseUrl, release, mediaUrl, intro
           ))}
         </div>
       </section>
+      {alumniBase && alumniIds?.includes(id) && <Alumni id={id} base={alumniBase} language={language} />}
     </>
   );
 }

@@ -129,11 +129,6 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
   useEffect(() => {
     if (!items.length) return;
     if (location.hash === '#news') section.current?.scrollIntoView({ behavior: 'instant' });
-    const link = document.querySelector<HTMLAnchorElement>('[data-locale-switch]');
-    const sync = () => { if (link) link.hash = location.hash; };
-    sync();
-    window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
   }, [items]);
   if (!items.length) return null;
   const lead = path && loaded === path ? candidate : undefined;

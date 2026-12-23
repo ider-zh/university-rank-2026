@@ -19,6 +19,8 @@ button, summary { cursor: pointer; }
 .masthead { border-top: 5px solid var(--color-ink); border-bottom: 1px solid var(--color-ink); background: #fff; }
 .masthead-inner { min-height: 112px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .wordmark { width: 224px; }
+.locale-switch { flex-shrink: 0; white-space: nowrap; }
+.locale-switch > * { display: inline-flex; align-items: center; min-height: 44px; }
 .masthead-links { display: flex; gap: 28px; align-items: center; }
 .edition { font-size: 11px; letter-spacing: .12em; border-right: 1px solid var(--color-line); padding-right: 28px; color: var(--color-muted); }
 .atlas-intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; padding-block: 48px 36px; align-items: center; }
@@ -54,7 +56,8 @@ button, summary { cursor: pointer; }
 @media (max-width: 767px) {
   .page-shell { padding-inline: 20px; }
   .masthead-inner { min-height: 95px; gap: 12px; }
-  .wordmark { width: 168px; }
+  .wordmark { width: min(168px, 39vw); min-width: 0; }
+  .wordmark img { max-width: 100%; height: auto; }
   .masthead-links { gap: 12px; }
   .masthead-links > a:first-of-type, .edition { display: none; }
   .atlas-intro { grid-template-columns: 1fr; gap: 28px; padding-block: 30px 24px; }

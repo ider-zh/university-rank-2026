@@ -1,16 +1,14 @@
 ---
 import '../styles/global.css';
 import type { Locale } from '../lib/data';
-import { copyForLocale, localePath } from '../lib/locale-routing.mjs';
+import { copyForLocale, localePath, SITE_LOCALES } from '../lib/locale-routing.mjs';
 interface Props {
   title: string;
   locale?: Locale | 'ja';
-  alternate?: string;
-  locales?: Array<Locale | 'ja'>;
 }
-const { title, locale = 'zh', locales = ['zh', 'en'] } = Astro.props;
+const { title, locale = 'zh' } = Astro.props;
 const copy = copyForLocale(locale);
-const home = locale === 'ja' ? 'zh' : locale;
+const home = locale;
 const switchPath = Astro.url.pathname;
 ---
 <!doctype html>
@@ -33,12 +31,12 @@ const switchPath = Astro.url.pathname;
         <div class="masthead-links">
           <span class="edition">{copy.edition}</span>
           <a href={`/${home}/#rankings`} class="text-sm hover:underline">{copy.rankings}</a>
-          <span class="flex items-center gap-2" role="group" aria-label={copy.languageLabel}>
-            {locales.map((target) => target === locale ? (
+          <span class="locale-switch flex items-center gap-2" role="group" aria-label={copy.languageLabel}>
+            {SITE_LOCALES.map((target) => target === locale ? (
               <span aria-current="page" class="text-sm font-semibold">{copy.languageNames[target]}</span>
             ) : (
               <a
-                data-locale-switch
+                data-locale-switch={target}
                 href={localePath(switchPath, target)}
                 lang={target}
                 class="text-sm underline-offset-4 hover:underline"

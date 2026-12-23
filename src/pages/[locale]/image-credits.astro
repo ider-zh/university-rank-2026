@@ -7,10 +7,11 @@ import type { Locale } from '../../lib/catalog-types';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { SITE_LOCALES, localizedName } from '../../lib/locale-routing.mjs';
 export function getStaticPaths() {
-  return ['zh', 'en'].map(locale => ({ params: { locale } }));
+  return SITE_LOCALES.map(locale => ({ params: { locale } }));
 }
-const locale = Astro.params.locale as Locale;
+const locale = Astro.params.locale as Locale | 'ja';
 const zh = locale === 'zh';
 // Some logo attributions embed Commons file references inside the artist list.
 const creditText = (value: string) => value.replace(/\bfile\s*:\s*/gi, '');
@@ -53,14 +54,14 @@ const campusGroups = [...campusBySchool.values()];
 // Keep required text attribution alongside the existing image licenses.
 const articleCredits = catalogUniversities.map(university => {
   const { profiles } = catalogProfileFor(university.id);
-  return { name: university.names[locale], zh: profiles.zh.wikiUrl, en: profiles.en.wikiUrl };
+  return { name: localizedName(university.names, locale), zh: profiles.zh.wikiUrl, en: profiles.en.wikiUrl };
 });
 const campusPhotoCount = campusGroups.reduce((sum, group) => sum + group.photos.length, 0);
 ---
-<Layout title={zh ? '图片来源与授权' : 'Image credits & licenses'} locale={locale} alternate={`/${zh ? 'en' : 'zh'}/image-credits/`}>
-  <a href={`/${locale}/`} class="mt-10 inline-block text-sm text-muted underline underline-offset-4">← {zh ? '大学排名' : 'University rankings'}</a>
+<Layout title={zh ? '图片来源与授权' : locale === 'ja' ? '画像のクレジットとライセンス' : 'Image credits & licenses'} locale={locale}>
+  <a href={`/${locale}/`} class="mt-10 inline-block text-sm text-muted underline underline-offset-4">← {zh ? '大学排名' : locale === 'ja' ? '大学ランキング' : 'University rankings'}</a>
   <header class="max-w-3xl py-10">
-    <h1 class="display text-3xl md:text-4xl">{zh ? '图片来源与授权' : 'Image credits & licenses'}</h1>
+    <h1 class="display text-3xl md:text-4xl">{zh ? '图片来源与授权' : locale === 'ja' ? '画像のクレジットとライセンス' : 'Image credits & licenses'}</h1>
     <p class="mt-3 text-sm text-muted">{zh ? `校徽与主图 ${entries.length} 张 · 校园相册 ${campusPhotoCount} 张` : `Logos and cover images · ${entries.length} · Campus photographs · ${campusPhotoCount}`}</p>
   </header>
   <section class="mb-6 text-sm leading-7">
@@ -72,7 +73,7 @@ const campusPhotoCount = campusGroups.reduce((sum, group) => sum + group.photos.
       {entries.map(({ university, kind, asset }) => (
         <section id={`${university.id}-${kind}`} class="grid scroll-mt-6 gap-4 py-6 md:grid-cols-[1fr_2fr]">
           <div>
-            <h2 class="font-semibold">{university.names[locale]}</h2>
+            <h2 class="font-semibold">{localizedName(university.names, locale)}</h2>
             <p class="mt-1 text-xs text-muted">{kind === 'logo' ? (zh ? '校徽 / Logo' : 'Logo / emblem') : (zh ? '校园照片' : 'Campus photograph')}</p>
           </div>
           <div class="min-w-0 text-sm leading-7 [overflow-wrap:anywhere]">
@@ -95,12 +96,12 @@ const campusPhotoCount = campusGroups.reduce((sum, group) => sum + group.photos.
       <h2 class="text-lg font-semibold">{zh ? '校园相册照片署名' : 'Campus gallery credits'}</h2>
       {campusGroups.map(group => (
         <div class="mt-6">
-          <h3 id={group.university.id} class="scroll-mt-6 font-medium">{group.university.names[locale]}</h3>
+          <h3 id={group.university.id} class="scroll-mt-6 font-medium">{localizedName(group.university.names, locale)}</h3>
           <ol class="mt-3 divide-y divide-line border-y border-line">
             {group.photos.map((photo, index) => photo.credits.map((credit, creditIndex) => (
               <li id={`${group.university.id}-${index}-${creditIndex}`} class="grid scroll-mt-6 gap-2 py-5 md:grid-cols-[1fr_2fr]">
                 <div>
-                  <p class="text-sm">{captionFor(photo, locale === 'zh' ? 0 : 1)}</p>
+                  <p class="text-sm">{captionFor(photo, locale === 'zh' ? 0 : locale === 'ja' ? 2 : 1)}</p>
                   <p class="mt-1 text-xs text-muted">#{index + 1}</p>
                 </div>
                 <div class="min-w-0 text-sm leading-7 [overflow-wrap:anywhere]">

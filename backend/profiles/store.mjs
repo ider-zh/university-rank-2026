@@ -218,7 +218,9 @@ export class ProfileStore {
 
     // A failed replacement must not discard the last qualified response for
     // this release/QID while the process is still serving.
-    if (cached) {
+    // Pinned requests must revalidate the legacy file, even if an unpinned
+    // lookup populated this key. Only actual profiles qualify as last-good.
+    if (cached && !(options.release && cached.source === 'legacy-introductions')) {
       return { status: 200, ...cached, fallback: 'last-good' };
     }
 
@@ -237,7 +239,9 @@ export class ProfileStore {
         const entry = this.remember(previous.release, qid, previous.body, 'previous-release');
         return { status: 200, ...entry, fallback: 'previous-release' };
       }
+    }
 
+    if (!options.release || (release === this.release && current.status === 'missing')) {
       const legacy = this.readLegacy(release, qid);
       if (legacy) {
         const entry = this.remember(release, qid, legacy, 'legacy-introductions');

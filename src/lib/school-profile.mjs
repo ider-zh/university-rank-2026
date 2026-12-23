@@ -369,3 +369,33 @@ export function validateSchoolProfile(value, expected, options = {}) {
   };
   return { ok: true, profile, warnings };
 }
+// A legacy endpoint can supply prose, but cannot certify generated fields.
+export function validateRuntimeProfile(value, expected) {
+  if (value?.schemaVersion === 'school-profile-api-v1' &&
+      value.profileVersion === 'legacy-introductions-v1' && value.fallback === 'legacy-introductions' &&
+      isPlainObject(value.locales) && Object.values(value.locales).every(
+        entry => Array.isArray(entry?.infobox) && entry.infobox.length === 0)) {
+    value = { ...value, schemaVersion: PROFILE_SCHEMA };
+  }
+  return validateSchoolProfile(value, expected, { fallbackLocale: 'en' });
+}
+
+export async function requestSchoolProfile(apiBase, id, release, signal, staticFallback = true) {
+  let status = 'missing';
+  for (const viaApi of staticFallback ? [true, false] : [true]) {
+    if (signal.aborted) break;
+    try {
+      const url = viaApi ? profileApiUrl(apiBase, id, release) : profileUrl(release, id);
+      const response = await fetch(url, {signal: AbortSignal.any([signal, AbortSignal.timeout(8000)])});
+      if (!response.ok) continue;
+      const value = await response.json();
+      const result = viaApi ? validateRuntimeProfile(value, {qid:id, release})
+        : validateSchoolProfile(value, {qid:id, release}, {fallbackLocale:'en'});
+      if (result.ok) return {status:'ok', profile:result.profile};
+      status = 'invalid';
+    } catch {
+      if (signal.aborted) break;
+    }
+  }
+  return { status, profile:null };
+}
