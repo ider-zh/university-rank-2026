@@ -1,0 +1,16 @@
+{
+  "listen_host": "192.168.1.220",
+  "listen_port": 8899,
+  "allowed_clients": ["192.168.1.227"],
+  "upstream_proxy": "http://127.0.0.1:7890",
+  "user_agent": "UnivRankWikiGate/1.0 (university-rank-2026; LAN-only; contact: internal)",
+  "cache_dir": "/home/ider/.local/state/wiki-gate-220/cache",
+  "content_ttl_seconds": 604800,
+  "soft_ttl_seconds": 3600,
+  "negative_ttl_seconds": 600,
+  "rate_per_second": 4.0,
+  "rate_burst": 8,
+  "max_upstream_attempts": 3,
+  "request_timeout_seconds": 20,
+  "log_file": "/home/ider/.local/state/wiki-gate-220/gate.log"
+}
