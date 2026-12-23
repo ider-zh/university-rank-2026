@@ -1,0 +1,213 @@
+{
+ "parserVersion": "us-edu-admissions-1.0",
+ "checks": [
+  {
+   "check": "batch_display_only",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "batch_item_118",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "universe_350",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "matched_347",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "unmapped_stable",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "no_one_to_many",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "metric_count_50",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "record_count_17350",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "source_hash_scorecard_mrc",
+   "status": "PASS",
+   "detail": "f6337c0038c0eee6"
+  },
+  {
+   "check": "source_hash_ipeds_adm",
+   "status": "PASS",
+   "detail": "9f4f86bd355cbf69"
+  },
+  {
+   "check": "source_hash_ipeds_gr",
+   "status": "PASS",
+   "detail": "7c48ed1d329eb3fd"
+  },
+  {
+   "check": "source_hash_ipeds_ef",
+   "status": "PASS",
+   "detail": "d2dbe945d51feb21"
+  },
+  {
+   "check": "download_http_200",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "zip_hash_ADM2024",
+   "status": "PASS",
+   "detail": "26ac2aa1fd44a849"
+  },
+  {
+   "check": "zip_hash_GR2024",
+   "status": "PASS",
+   "detail": "7cd2cc6bf10920c4"
+  },
+  {
+   "check": "zip_hash_EF2024D",
+   "status": "PASS",
+   "detail": "cfe8f5961b9e9f99"
+  },
+  {
+   "check": "zip_hash_ADM2024_Dict",
+   "status": "PASS",
+   "detail": "3fceb66b57d77280"
+  },
+  {
+   "check": "zip_hash_GR2024_Dict",
+   "status": "PASS",
+   "detail": "6e43a858c3301285"
+  },
+  {
+   "check": "zip_hash_EF2024D_Dict",
+   "status": "PASS",
+   "detail": "63898b3c93b30c60"
+  },
+  {
+   "check": "generated_350_files",
+   "status": "PASS",
+   "detail": "350"
+  },
+  {
+   "check": "jsonl_17350_records",
+   "status": "PASS",
+   "detail": "17350"
+  },
+  {
+   "check": "index_350_qids",
+   "status": "PASS",
+   "detail": "350"
+  },
+  {
+   "check": "index_lines_consistent",
+   "status": "PASS",
+   "detail": "50 metrics per unitid"
+  },
+  {
+   "check": "admit_rate_value",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "applicants_value",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "grad_zero_or_value",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "missing_present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "suppressed_none_ipeds",
+   "status": "PASS",
+   "detail": "IPEDS ADM/GR/EF and Scorecard MRC carry no PrivacySuppressed marker for these fields"
+  },
+  {
+   "check": "missing_rates_bounded",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "harvard_admit_rate",
+   "status": "PASS",
+   "detail": "3.65"
+  },
+  {
+   "check": "harvard_applicants",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "harvard_sat_avg",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "harvard_act_median",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "harvard_grad_rate",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "harvard_context_private",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "ucb_test_blind_sat_missing",
+   "status": "PASS",
+   "detail": "missing"
+  },
+  {
+   "check": "sat_act_mrc_equals_ipeds",
+   "status": "PASS",
+   "detail": "0 differing pairs"
+  },
+  {
+   "check": "admit_rate_recon_312",
+   "status": "PASS",
+   "detail": "312"
+  },
+  {
+   "check": "admit_rate_max_diff_tiny",
+   "status": "PASS",
+   "detail": "0.005"
+  },
+  {
+   "check": "grad_rate_recon_315",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "published_files_untouched",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "passed": 41,
+ "failed": 0,
+ "overall": "PASS"
+}

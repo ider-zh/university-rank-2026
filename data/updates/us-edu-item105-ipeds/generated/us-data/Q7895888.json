@@ -1,0 +1,168 @@
+{
+ "id": "Q7895888",
+ "release": "us-edu-item105-ipeds",
+ "item": "105",
+ "sourceRelease": "IPEDS 2023-24 complete data files (Finance FY2024, SFA AY2023-24)",
+ "institutions": [
+  {
+   "unitid": "181428",
+   "name": "University of Nebraska Medical Center",
+   "mappingVersion": "baseline-20251201",
+   "finance": {
+    "table": "F2324_F1A",
+    "standard": "GASB",
+    "fiscalYear": "2024"
+   },
+   "giftRevenue": [
+    {
+     "field": "F1B16",
+     "title": "Gifts, including contributions from affiliated organizations",
+     "unit": "usd",
+     "raw": "110432187",
+     "status": "value",
+     "value": 110432187.0,
+     "imputationFlag": "R",
+     "scope": "gifts-including-affiliated-organizations"
+    }
+   ],
+   "endowmentIpeds": {
+    "ownsEndowmentAssets": "1",
+    "begin": {
+     "field": "F1H01",
+     "title": "Value of endowment assets at the beginning of the fiscal year",
+     "unit": "usd",
+     "raw": "431448517",
+     "status": "value",
+     "value": 431448517.0,
+     "imputationFlag": "R"
+    },
+    "end": {
+     "field": "F1H02",
+     "title": "Value of endowment assets at the end of the fiscal year",
+     "unit": "usd",
+     "raw": "495847983",
+     "status": "value",
+     "value": 495847983.0,
+     "imputationFlag": "R"
+    }
+   },
+   "studentAid": {
+    "pell": {
+     "PGRNT_N": {
+      "field": "PGRNT_N",
+      "title": "Number of full-time first-time undergraduates awarded Pell grants",
+      "unit": "count",
+      "raw": "",
+      "status": "missing",
+      "value": null,
+      "imputationFlag": "A"
+     },
+     "PGRNT_P": {
+      "field": "PGRNT_P",
+      "title": "Percent of full-time first-time undergraduates awarded Pell grants",
+      "unit": "percent",
+      "raw": "",
+      "status": "missing",
+      "value": null,
+      "imputationFlag": "A"
+     },
+     "PGRNT_T": {
+      "field": "PGRNT_T",
+      "title": "Total amount of Pell grant aid awarded to full-time first-time undergraduates",
+      "unit": "usd",
+      "raw": "",
+      "status": "missing",
+      "value": null,
+      "imputationFlag": "A"
+     },
+     "PGRNT_A": {
+      "field": "PGRNT_A",
+      "title": "Average amount of Pell grant aid awarded to full-time first-time undergraduates",
+      "unit": "usd",
+      "raw": "",
+      "status": "missing",
+      "value": null,
+      "imputationFlag": "A"
+     }
+    },
+    "federalGrant": {
+     "FGRNT_N": {
+      "field": "FGRNT_N",
+      "title": "Number of full-time first-time undergraduates awarded federal grant aid",
+      "unit": "count",
+      "raw": "",
+      "status": "missing",
+      "value": null,
+      "imputationFlag": "A"
+     },
+     "FGRNT_P": {
+      "field": "FGRNT_P",
+      "title": "Percent of full-time first-time undergraduates awarded federal grant aid",
+      "unit": "percent",
+      "raw": "",
+      "status": "missing",
+      "value": null,
+      "imputationFlag": "A"
+     },
+     "FGRNT_T": {
+      "field": "FGRNT_T",
+      "title": "Total amount of federal grant aid awarded to full-time first-time undergraduates",
+      "unit": "usd",
+      "raw": "",
+      "status": "missing",
+      "value": null,
+      "imputationFlag": "A"
+     },
+     "FGRNT_A": {
+      "field": "FGRNT_A",
+      "title": "Average amount of federal grant aid awarded to full-time first-time undergraduates",
+      "unit": "usd",
+      "raw": "",
+      "status": "missing",
+      "value": null,
+      "imputationFlag": "A"
+     }
+    },
+    "anyAid": {
+     "ANYAIDN": {
+      "field": "ANYAIDN",
+      "title": "Number of full-time first-time undergraduates awarded any financial aid",
+      "unit": "count",
+      "raw": "",
+      "status": "missing",
+      "value": null,
+      "imputationFlag": "A"
+     },
+     "ANYAIDP": {
+      "field": "ANYAIDP",
+      "title": "Percent of full-time first-time undergraduates awarded any financial aid",
+      "unit": "percent",
+      "raw": "",
+      "status": "missing",
+      "value": null,
+      "imputationFlag": "A"
+     }
+    }
+   },
+   "studentAidAcademicYear": "2023-24"
+  }
+ ],
+ "sources": {
+  "finance": "https://nces.ed.gov/ipeds/complete-data-files/",
+  "studentAid": "https://nces.ed.gov/ipeds/complete-data-files/",
+  "financeFiles": [
+   "F2324_F1A.zip",
+   "F2324_F2.zip",
+   "F2324_F3.zip"
+  ],
+  "studentAidFile": "SFA2324.zip"
+ },
+ "status": "display-only-not-scored",
+ "displayRules": [
+  "GASB / FASB / for-profit use different non-overlapping columns.",
+  "Mixed revenue lines (gifts+grants+contracts) are never presented as pure donations.",
+  "Zero, missing (blank/not-applicable), and imputed values are distinct states.",
+  "IPEDS percentages are kept on the 0-100 scale as published.",
+  "No one-to-many allocation; unmapped QIDs remain listed."
+ ]
+}

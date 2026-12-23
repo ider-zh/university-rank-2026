@@ -1,0 +1,201 @@
+{
+  "query": "/v1/coverage?school_id=140",
+  "response": {
+    "school_id": 140,
+    "qid": null,
+    "provinces": [
+      {
+        "province_id": 11,
+        "province": "北京",
+        "school_lines": 4,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 12,
+        "province": "天津",
+        "school_lines": 4,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 13,
+        "province": "河北",
+        "school_lines": 6,
+        "major_lines": 31,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 14,
+        "province": "山西",
+        "school_lines": 8,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 15,
+        "province": "内蒙古",
+        "school_lines": 7,
+        "major_lines": 29,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 21,
+        "province": "辽宁",
+        "school_lines": 6,
+        "major_lines": 13,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 22,
+        "province": "吉林",
+        "school_lines": 8,
+        "major_lines": 23,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 23,
+        "province": "黑龙江",
+        "school_lines": 7,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 32,
+        "province": "江苏",
+        "school_lines": 6,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 33,
+        "province": "浙江",
+        "school_lines": 1,
+        "major_lines": 3,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 34,
+        "province": "安徽",
+        "school_lines": 6,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 35,
+        "province": "福建",
+        "school_lines": 4,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 37,
+        "province": "山东",
+        "school_lines": 3,
+        "major_lines": 25,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 41,
+        "province": "河南",
+        "school_lines": 4,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 42,
+        "province": "湖北",
+        "school_lines": 8,
+        "major_lines": 1,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 43,
+        "province": "湖南",
+        "school_lines": 7,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 44,
+        "province": "广东",
+        "school_lines": 5,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 45,
+        "province": "广西",
+        "school_lines": 7,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 46,
+        "province": "海南",
+        "school_lines": 6,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 50,
+        "province": "重庆",
+        "school_lines": 9,
+        "major_lines": 22,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 52,
+        "province": "贵州",
+        "school_lines": 8,
+        "major_lines": 32,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 53,
+        "province": "云南",
+        "school_lines": 4,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 62,
+        "province": "甘肃",
+        "school_lines": 8,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      },
+      {
+        "province_id": 65,
+        "province": "新疆",
+        "school_lines": 10,
+        "major_lines": 0,
+        "first_year": 2026,
+        "last_year": 2026
+      }
+    ]
+  }
+}

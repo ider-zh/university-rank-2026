@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1700617",
+ "institutions": [
+  {
+   "directory": [
+    "002693",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "190600"
+   ],
+   "name": "CUNY John Jay College of Criminal Justice",
+   "opeid6": "002693",
+   "ranges": {
+    "CTOTALT_1": [
+     20299354,
+     61
+    ],
+    "CTOTALT_2": [
+     2460534,
+     9
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     14964036,
+     54
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15053923,
+     54
+    ],
+    "EARN_MDN_1YR": [
+     15203578,
+     54
+    ],
+    "EARN_MDN_4YR": [
+     15205424,
+     54
+    ],
+    "EARN_MDN_5YR": [
+     15206103,
+     54
+    ],
+    "EARN_MDN_7YR": [
+     15207496,
+     54
+    ],
+    "EARN_MDN_HI_1YR": [
+     15464970,
+     54
+    ],
+    "EARN_MDN_HI_2YR": [
+     15462299,
+     54
+    ],
+    "EARN_NE_MDN_3YR": [
+     15466428,
+     54
+    ]
+   },
+   "unitid": "190600",
+   "valid": {
+    "CTOTALT_1": 61,
+    "CTOTALT_2": 9,
+    "DEBT_ALL_STGP_ANY_MDN": 11,
+    "DEBT_ALL_STGP_EVAL_MDN": 14,
+    "EARN_MDN_1YR": 25,
+    "EARN_MDN_4YR": 22,
+    "EARN_MDN_5YR": 23,
+    "EARN_MDN_7YR": 21,
+    "EARN_MDN_HI_1YR": 20,
+    "EARN_MDN_HI_2YR": 18,
+    "EARN_NE_MDN_3YR": 18
+   }
+  }
+ ],
+ "item": "119",
+ "name": "CUNY John Jay College of Criminal Justice",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

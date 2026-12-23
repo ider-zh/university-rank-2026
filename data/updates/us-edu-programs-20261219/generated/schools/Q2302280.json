@@ -1,0 +1,43 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2302280",
+ "institutions": [
+  {
+   "directory": [
+    "003636",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "228875",
+    "450304"
+   ],
+   "name": "Texas Christian University",
+   "opeid6": "003636",
+   "ranges": {
+    "CTOTALT_1": [
+     31735182,
+     191
+    ],
+    "CTOTALT_2": [
+     3807351,
+     37
+    ]
+   },
+   "unitid": "228875",
+   "valid": {
+    "CTOTALT_1": 191,
+    "CTOTALT_2": 37
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Texas Christian University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

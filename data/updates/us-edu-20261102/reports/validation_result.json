@@ -1,0 +1,103 @@
+{
+ "parserVersion": "us-edu-update-1.0",
+ "checks": [
+  {
+   "check": "batch_accepted",
+   "status": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check": "coverage_universe_350",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "coverage_before_347_343",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "coverage_after_no_regression",
+   "status": "PASS",
+   "detail": "after=347/346"
+  },
+  {
+   "check": "unmapped_qids_stable",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "no_auto_one_to_many",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "ope_source_hash",
+   "status": "PASS",
+   "detail": "a551998e560cd48b9bff0b3a4ca8a8f09d8a2d4e81a3c8d04d87ca2ebd4284d2"
+  },
+  {
+   "check": "hash_scorecard_merged",
+   "status": "PASS",
+   "detail": "04b7a4e4cf6864ba24342968962c7983319a69c6d398373ab4a656f1eb6445e9"
+  },
+  {
+   "check": "hash_scorecard_mrc",
+   "status": "PASS",
+   "detail": "f6337c0038c0eee635d56d05ffb3e9a58105984af63c2e69b4230ced93a8c072"
+  },
+  {
+   "check": "hash_scorecard_merged_reexport",
+   "status": "PASS",
+   "detail": "59d492c480ad42dbeddbe68ca796e55b22aa0ffbaa79e5f8d7b6fc41dfccb59b"
+  },
+  {
+   "check": "hash_ope_safety",
+   "status": "PASS",
+   "detail": "a551998e560cd48b9bff0b3a4ca8a8f09d8a2d4e81a3c8d04d87ca2ebd4284d2"
+  },
+  {
+   "check": "generated_manifest_files",
+   "status": "PASS",
+   "detail": "count=350 bad=[]"
+  },
+  {
+   "check": "manifest_display_only",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "211440_conflict_regression",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "211440_generated_nulled",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "state_zero_present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "state_missing_present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "state_conflict_present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "published_files_untouched",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "passed": 19,
+ "failed": 0,
+ "overall": "PASS"
+}

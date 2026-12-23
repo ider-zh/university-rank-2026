@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q432637",
+ "institutions": [
+  {
+   "directory": [
+    "001444",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "131469"
+   ],
+   "name": "George Washington University",
+   "opeid6": "001444",
+   "ranges": {
+    "CTOTALT_1": [
+     5844788,
+     340
+    ],
+    "CTOTALT_2": [
+     810155,
+     57
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     4475802,
+     309
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     4502738,
+     309
+    ],
+    "EARN_MDN_1YR": [
+     4547434,
+     309
+    ],
+    "EARN_MDN_4YR": [
+     4548159,
+     309
+    ],
+    "EARN_MDN_5YR": [
+     4548350,
+     309
+    ],
+    "EARN_MDN_7YR": [
+     4548866,
+     309
+    ],
+    "EARN_MDN_HI_1YR": [
+     4625828,
+     309
+    ],
+    "EARN_MDN_HI_2YR": [
+     4624913,
+     309
+    ],
+    "EARN_NE_MDN_3YR": [
+     4626240,
+     309
+    ]
+   },
+   "unitid": "131469",
+   "valid": {
+    "CTOTALT_1": 340,
+    "CTOTALT_2": 57,
+    "DEBT_ALL_STGP_ANY_MDN": 33,
+    "DEBT_ALL_STGP_EVAL_MDN": 72,
+    "EARN_MDN_1YR": 100,
+    "EARN_MDN_4YR": 104,
+    "EARN_MDN_5YR": 99,
+    "EARN_MDN_7YR": 84,
+    "EARN_MDN_HI_1YR": 92,
+    "EARN_MDN_HI_2YR": 99,
+    "EARN_NE_MDN_3YR": 74
+   }
+  }
+ ],
+ "item": "119",
+ "name": "George Washington University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q616591",
+ "institutions": [
+  {
+   "directory": [
+    "003086",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "204501"
+   ],
+   "name": "Oberlin College",
+   "opeid6": "003086",
+   "ranges": {
+    "CTOTALT_1": [
+     25036703,
+     58
+    ],
+    "CTOTALT_2": [
+     3075052,
+     44
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     17974662,
+     39
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     18082553,
+     39
+    ],
+    "EARN_MDN_1YR": [
+     18262248,
+     39
+    ],
+    "EARN_MDN_4YR": [
+     18264420,
+     39
+    ],
+    "EARN_MDN_5YR": [
+     18265225,
+     39
+    ],
+    "EARN_MDN_7YR": [
+     18266982,
+     39
+    ],
+    "EARN_MDN_HI_1YR": [
+     18576263,
+     39
+    ],
+    "EARN_MDN_HI_2YR": [
+     18573109,
+     39
+    ],
+    "EARN_NE_MDN_3YR": [
+     18578090,
+     39
+    ]
+   },
+   "unitid": "204501",
+   "valid": {
+    "CTOTALT_1": 58,
+    "CTOTALT_2": 44,
+    "DEBT_ALL_STGP_ANY_MDN": 15,
+    "DEBT_ALL_STGP_EVAL_MDN": 15,
+    "EARN_MDN_1YR": 13,
+    "EARN_MDN_4YR": 11,
+    "EARN_MDN_5YR": 8,
+    "EARN_MDN_7YR": 11,
+    "EARN_MDN_HI_1YR": 12,
+    "EARN_MDN_HI_2YR": 16,
+    "EARN_NE_MDN_3YR": 7
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Oberlin College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

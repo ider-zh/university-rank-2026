@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q738258",
+ "institutions": [
+  {
+   "directory": [
+    "001536",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "135726"
+   ],
+   "name": "University of Miami",
+   "opeid6": "001536",
+   "ranges": {
+    "CTOTALT_1": [
+     7034065,
+     326
+    ],
+    "CTOTALT_2": [
+     934952,
+     62
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     5292159,
+     249
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     5323929,
+     249
+    ],
+    "EARN_MDN_1YR": [
+     5376865,
+     249
+    ],
+    "EARN_MDN_4YR": [
+     5377738,
+     249
+    ],
+    "EARN_MDN_5YR": [
+     5378000,
+     249
+    ],
+    "EARN_MDN_7YR": [
+     5378634,
+     249
+    ],
+    "EARN_MDN_HI_1YR": [
+     5469613,
+     249
+    ],
+    "EARN_MDN_HI_2YR": [
+     5468568,
+     249
+    ],
+    "EARN_NE_MDN_3YR": [
+     5470122,
+     249
+    ]
+   },
+   "unitid": "135726",
+   "valid": {
+    "CTOTALT_1": 326,
+    "CTOTALT_2": 62,
+    "DEBT_ALL_STGP_ANY_MDN": 44,
+    "DEBT_ALL_STGP_EVAL_MDN": 67,
+    "EARN_MDN_1YR": 65,
+    "EARN_MDN_4YR": 53,
+    "EARN_MDN_5YR": 56,
+    "EARN_MDN_7YR": 46,
+    "EARN_MDN_HI_1YR": 48,
+    "EARN_MDN_HI_2YR": 55,
+    "EARN_NE_MDN_3YR": 35
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Miami",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

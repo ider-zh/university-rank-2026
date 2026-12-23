@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q556098",
+ "institutions": [
+  {
+   "directory": [
+    "002791",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "194310"
+   ],
+   "name": "Pace University",
+   "opeid6": "002791",
+   "ranges": {
+    "CTOTALT_1": [
+     21131407,
+     175
+    ],
+    "CTOTALT_2": [
+     2566635,
+     24
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     15549379,
+     142
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15642764,
+     142
+    ],
+    "EARN_MDN_1YR": [
+     15798290,
+     142
+    ],
+    "EARN_MDN_4YR": [
+     15800173,
+     142
+    ],
+    "EARN_MDN_5YR": [
+     15800880,
+     142
+    ],
+    "EARN_MDN_7YR": [
+     15802314,
+     142
+    ],
+    "EARN_MDN_HI_1YR": [
+     16070023,
+     142
+    ],
+    "EARN_MDN_HI_2YR": [
+     16067258,
+     142
+    ],
+    "EARN_NE_MDN_3YR": [
+     16071520,
+     142
+    ]
+   },
+   "unitid": "194310",
+   "valid": {
+    "CTOTALT_1": 175,
+    "CTOTALT_2": 24,
+    "DEBT_ALL_STGP_ANY_MDN": 26,
+    "DEBT_ALL_STGP_EVAL_MDN": 43,
+    "EARN_MDN_1YR": 54,
+    "EARN_MDN_4YR": 43,
+    "EARN_MDN_5YR": 49,
+    "EARN_MDN_7YR": 48,
+    "EARN_MDN_HI_1YR": 40,
+    "EARN_MDN_HI_2YR": 54,
+    "EARN_NE_MDN_3YR": 42
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Pace University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

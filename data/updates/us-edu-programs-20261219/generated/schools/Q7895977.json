@@ -1,0 +1,81 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q7895977",
+ "institutions": [
+  {
+   "directory": [
+    "009768",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "228909"
+   ],
+   "name": "University of North Texas Health Science Center",
+   "opeid6": "009768",
+   "ranges": {
+    "CTOTALT_1": [
+     31825903,
+     32
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     22134206,
+     27
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     22266954,
+     27
+    ],
+    "EARN_MDN_1YR": [
+     22488114,
+     27
+    ],
+    "EARN_MDN_4YR": [
+     22490815,
+     27
+    ],
+    "EARN_MDN_5YR": [
+     22491777,
+     27
+    ],
+    "EARN_MDN_7YR": [
+     22493901,
+     27
+    ],
+    "EARN_MDN_HI_1YR": [
+     22874349,
+     27
+    ],
+    "EARN_MDN_HI_2YR": [
+     22870430,
+     27
+    ],
+    "EARN_NE_MDN_3YR": [
+     22876520,
+     27
+    ]
+   },
+   "unitid": "228909",
+   "valid": {
+    "CTOTALT_1": 32,
+    "DEBT_ALL_STGP_EVAL_MDN": 7,
+    "EARN_MDN_1YR": 7,
+    "EARN_MDN_4YR": 7,
+    "EARN_MDN_5YR": 9,
+    "EARN_MDN_7YR": 7,
+    "EARN_MDN_HI_1YR": 6,
+    "EARN_MDN_HI_2YR": 7,
+    "EARN_NE_MDN_3YR": 4
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of North Texas Health Science Center",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

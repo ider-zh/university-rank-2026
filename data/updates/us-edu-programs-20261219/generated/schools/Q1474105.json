@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1474105",
+ "institutions": [
+  {
+   "directory": [
+    "002002",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "157951"
+   ],
+   "name": "Western Kentucky University",
+   "opeid6": "002002",
+   "ranges": {
+    "CTOTALT_1": [
+     12048804,
+     223
+    ],
+    "CTOTALT_2": [
+     1488534,
+     42
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     9147888,
+     195
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     9202820,
+     195
+    ],
+    "EARN_MDN_1YR": [
+     9294251,
+     195
+    ],
+    "EARN_MDN_4YR": [
+     9295449,
+     195
+    ],
+    "EARN_MDN_5YR": [
+     9295859,
+     195
+    ],
+    "EARN_MDN_7YR": [
+     9296834,
+     195
+    ],
+    "EARN_MDN_HI_1YR": [
+     9454452,
+     195
+    ],
+    "EARN_MDN_HI_2YR": [
+     9452696,
+     195
+    ],
+    "EARN_NE_MDN_3YR": [
+     9455340,
+     195
+    ]
+   },
+   "unitid": "157951",
+   "valid": {
+    "CTOTALT_1": 223,
+    "CTOTALT_2": 42,
+    "DEBT_ALL_STGP_ANY_MDN": 52,
+    "DEBT_ALL_STGP_EVAL_MDN": 60,
+    "EARN_MDN_1YR": 68,
+    "EARN_MDN_4YR": 69,
+    "EARN_MDN_5YR": 71,
+    "EARN_MDN_7YR": 72,
+    "EARN_MDN_HI_1YR": 62,
+    "EARN_MDN_HI_2YR": 72,
+    "EARN_NE_MDN_3YR": 58
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Western Kentucky University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

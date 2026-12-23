@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q130965",
+ "institutions": [
+  {
+   "directory": [
+    "002722",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "191241"
+   ],
+   "name": "Fordham University",
+   "opeid6": "002722",
+   "ranges": {
+    "CTOTALT_1": [
+     20426564,
+     192
+    ],
+    "CTOTALT_2": [
+     2480450,
+     44
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     15046984,
+     147
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15137364,
+     147
+    ],
+    "EARN_MDN_1YR": [
+     15287847,
+     147
+    ],
+    "EARN_MDN_4YR": [
+     15289701,
+     147
+    ],
+    "EARN_MDN_5YR": [
+     15290381,
+     147
+    ],
+    "EARN_MDN_7YR": [
+     15291773,
+     147
+    ],
+    "EARN_MDN_HI_1YR": [
+     15550714,
+     147
+    ],
+    "EARN_MDN_HI_2YR": [
+     15548033,
+     147
+    ],
+    "EARN_NE_MDN_3YR": [
+     15552172,
+     147
+    ]
+   },
+   "unitid": "191241",
+   "valid": {
+    "CTOTALT_1": 192,
+    "CTOTALT_2": 44,
+    "DEBT_ALL_STGP_ANY_MDN": 31,
+    "DEBT_ALL_STGP_EVAL_MDN": 48,
+    "EARN_MDN_1YR": 57,
+    "EARN_MDN_4YR": 52,
+    "EARN_MDN_5YR": 50,
+    "EARN_MDN_7YR": 40,
+    "EARN_MDN_HI_1YR": 45,
+    "EARN_MDN_HI_2YR": 43,
+    "EARN_NE_MDN_3YR": 31
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Fordham University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

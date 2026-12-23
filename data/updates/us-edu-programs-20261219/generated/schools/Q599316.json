@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q599316",
+ "institutions": [
+  {
+   "directory": [
+    "020662",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "193654"
+   ],
+   "name": "The New School",
+   "opeid6": "020662",
+   "ranges": {
+    "CTOTALT_1": [
+     20846261,
+     112
+    ],
+    "CTOTALT_2": [
+     2537790,
+     15
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     15342161,
+     81
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15434305,
+     81
+    ],
+    "EARN_MDN_1YR": [
+     15587759,
+     81
+    ],
+    "EARN_MDN_4YR": [
+     15589617,
+     81
+    ],
+    "EARN_MDN_5YR": [
+     15590318,
+     81
+    ],
+    "EARN_MDN_7YR": [
+     15591729,
+     81
+    ],
+    "EARN_MDN_HI_1YR": [
+     15855803,
+     81
+    ],
+    "EARN_MDN_HI_2YR": [
+     15853064,
+     81
+    ],
+    "EARN_NE_MDN_3YR": [
+     15857277,
+     81
+    ]
+   },
+   "unitid": "193654",
+   "valid": {
+    "CTOTALT_1": 112,
+    "CTOTALT_2": 15,
+    "DEBT_ALL_STGP_ANY_MDN": 15,
+    "DEBT_ALL_STGP_EVAL_MDN": 26,
+    "EARN_MDN_1YR": 26,
+    "EARN_MDN_4YR": 30,
+    "EARN_MDN_5YR": 30,
+    "EARN_MDN_7YR": 27,
+    "EARN_MDN_HI_1YR": 27,
+    "EARN_MDN_HI_2YR": 30,
+    "EARN_NE_MDN_3YR": 24
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The New School",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

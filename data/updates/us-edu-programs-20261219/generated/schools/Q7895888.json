@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q7895888",
+ "institutions": [
+  {
+   "directory": [
+    "006895",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "181428"
+   ],
+   "name": "University of Nebraska Medical Center",
+   "opeid6": "006895",
+   "ranges": {
+    "CTOTALT_1": [
+     18174824,
+     65
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     13801312,
+     46
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     13884224,
+     46
+    ],
+    "EARN_MDN_1YR": [
+     14022235,
+     46
+    ],
+    "EARN_MDN_4YR": [
+     14023914,
+     46
+    ],
+    "EARN_MDN_5YR": [
+     14024518,
+     46
+    ],
+    "EARN_MDN_7YR": [
+     14025848,
+     46
+    ],
+    "EARN_MDN_HI_1YR": [
+     14263479,
+     46
+    ],
+    "EARN_MDN_HI_2YR": [
+     14260956,
+     46
+    ],
+    "EARN_NE_MDN_3YR": [
+     14264822,
+     46
+    ]
+   },
+   "unitid": "181428",
+   "valid": {
+    "CTOTALT_1": 65,
+    "DEBT_ALL_STGP_ANY_MDN": 4,
+    "DEBT_ALL_STGP_EVAL_MDN": 14,
+    "EARN_MDN_1YR": 16,
+    "EARN_MDN_4YR": 12,
+    "EARN_MDN_5YR": 11,
+    "EARN_MDN_7YR": 10,
+    "EARN_MDN_HI_1YR": 10,
+    "EARN_MDN_HI_2YR": 10,
+    "EARN_NE_MDN_3YR": 9
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Nebraska Medical Center",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

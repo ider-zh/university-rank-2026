@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1939211",
+ "institutions": [
+  {
+   "directory": [
+    "002423",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "176080"
+   ],
+   "name": "Mississippi State University",
+   "opeid6": "002423",
+   "ranges": {
+    "CTOTALT_1": [
+     16838283,
+     205
+    ],
+    "CTOTALT_2": [
+     2161729,
+     20
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     12587593,
+     187
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     12663197,
+     187
+    ],
+    "EARN_MDN_1YR": [
+     12789036,
+     187
+    ],
+    "EARN_MDN_4YR": [
+     12790662,
+     187
+    ],
+    "EARN_MDN_5YR": [
+     12791209,
+     187
+    ],
+    "EARN_MDN_7YR": [
+     12792453,
+     187
+    ],
+    "EARN_MDN_HI_1YR": [
+     13009365,
+     187
+    ],
+    "EARN_MDN_HI_2YR": [
+     13007066,
+     187
+    ],
+    "EARN_NE_MDN_3YR": [
+     13010590,
+     187
+    ]
+   },
+   "unitid": "176080",
+   "valid": {
+    "CTOTALT_1": 205,
+    "CTOTALT_2": 20,
+    "DEBT_ALL_STGP_ANY_MDN": 57,
+    "DEBT_ALL_STGP_EVAL_MDN": 70,
+    "EARN_MDN_1YR": 59,
+    "EARN_MDN_4YR": 60,
+    "EARN_MDN_5YR": 60,
+    "EARN_MDN_7YR": 53,
+    "EARN_MDN_HI_1YR": 57,
+    "EARN_MDN_HI_2YR": 57,
+    "EARN_NE_MDN_3YR": 46
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Mississippi State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

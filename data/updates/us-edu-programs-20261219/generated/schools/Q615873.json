@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q615873",
+ "institutions": [
+  {
+   "directory": [
+    "003790",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "236595"
+   ],
+   "name": "Seattle University",
+   "opeid6": "003790",
+   "ranges": {
+    "CTOTALT_1": [
+     33685862,
+     233
+    ],
+    "CTOTALT_2": [
+     4009690,
+     29
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23704310,
+     148
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23846422,
+     148
+    ],
+    "EARN_MDN_1YR": [
+     24083346,
+     148
+    ],
+    "EARN_MDN_4YR": [
+     24086278,
+     148
+    ],
+    "EARN_MDN_5YR": [
+     24087341,
+     148
+    ],
+    "EARN_MDN_7YR": [
+     24089671,
+     148
+    ],
+    "EARN_MDN_HI_1YR": [
+     24496646,
+     148
+    ],
+    "EARN_MDN_HI_2YR": [
+     24492481,
+     148
+    ],
+    "EARN_NE_MDN_3YR": [
+     24498974,
+     148
+    ]
+   },
+   "unitid": "236595",
+   "valid": {
+    "CTOTALT_1": 233,
+    "CTOTALT_2": 29,
+    "DEBT_ALL_STGP_ANY_MDN": 18,
+    "DEBT_ALL_STGP_EVAL_MDN": 31,
+    "EARN_MDN_1YR": 34,
+    "EARN_MDN_4YR": 46,
+    "EARN_MDN_5YR": 44,
+    "EARN_MDN_7YR": 35,
+    "EARN_MDN_HI_1YR": 44,
+    "EARN_MDN_HI_2YR": 48,
+    "EARN_NE_MDN_3YR": 38
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Seattle University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

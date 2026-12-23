@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q777403",
+ "institutions": [
+  {
+   "directory": [
+    "002520",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "179867"
+   ],
+   "name": "Washington University in St Louis",
+   "opeid6": "002520",
+   "ranges": {
+    "CTOTALT_1": [
+     17589924,
+     338
+    ],
+    "CTOTALT_2": [
+     2205289,
+     72
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     13283421,
+     280
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     13363199,
+     280
+    ],
+    "EARN_MDN_1YR": [
+     13496015,
+     280
+    ],
+    "EARN_MDN_4YR": [
+     13497676,
+     280
+    ],
+    "EARN_MDN_5YR": [
+     13498262,
+     280
+    ],
+    "EARN_MDN_7YR": [
+     13499580,
+     280
+    ],
+    "EARN_MDN_HI_1YR": [
+     13728367,
+     280
+    ],
+    "EARN_MDN_HI_2YR": [
+     13725950,
+     280
+    ],
+    "EARN_NE_MDN_3YR": [
+     13729658,
+     280
+    ]
+   },
+   "unitid": "179867",
+   "valid": {
+    "CTOTALT_1": 338,
+    "CTOTALT_2": 72,
+    "DEBT_ALL_STGP_ANY_MDN": 16,
+    "DEBT_ALL_STGP_EVAL_MDN": 24,
+    "EARN_MDN_1YR": 38,
+    "EARN_MDN_4YR": 34,
+    "EARN_MDN_5YR": 32,
+    "EARN_MDN_7YR": 15,
+    "EARN_MDN_HI_1YR": 34,
+    "EARN_MDN_HI_2YR": 23,
+    "EARN_NE_MDN_3YR": 13
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Washington University in St Louis",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q519427",
+ "institutions": [
+  {
+   "directory": [
+    "001371",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "127060"
+   ],
+   "name": "University of Denver",
+   "opeid6": "001371",
+   "ranges": {
+    "CTOTALT_1": [
+     4758950,
+     300
+    ],
+    "CTOTALT_2": [
+     633542,
+     44
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     3747648,
+     257
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     3770229,
+     257
+    ],
+    "EARN_MDN_1YR": [
+     3807689,
+     257
+    ],
+    "EARN_MDN_4YR": [
+     3808338,
+     257
+    ],
+    "EARN_MDN_5YR": [
+     3808492,
+     257
+    ],
+    "EARN_MDN_7YR": [
+     3808921,
+     257
+    ],
+    "EARN_MDN_HI_1YR": [
+     3873482,
+     257
+    ],
+    "EARN_MDN_HI_2YR": [
+     3872646,
+     257
+    ],
+    "EARN_NE_MDN_3YR": [
+     3873802,
+     257
+    ]
+   },
+   "unitid": "127060",
+   "valid": {
+    "CTOTALT_1": 300,
+    "CTOTALT_2": 44,
+    "DEBT_ALL_STGP_ANY_MDN": 26,
+    "DEBT_ALL_STGP_EVAL_MDN": 57,
+    "EARN_MDN_1YR": 52,
+    "EARN_MDN_4YR": 56,
+    "EARN_MDN_5YR": 59,
+    "EARN_MDN_7YR": 51,
+    "EARN_MDN_HI_1YR": 54,
+    "EARN_MDN_HI_2YR": 67,
+    "EARN_NE_MDN_3YR": 48
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Denver",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

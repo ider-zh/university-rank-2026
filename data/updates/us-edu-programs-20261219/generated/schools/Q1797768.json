@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1797768",
+ "institutions": [
+  {
+   "directory": [
+    "003065",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "203535"
+   ],
+   "name": "Kenyon College",
+   "opeid6": "003065",
+   "ranges": {
+    "CTOTALT_1": [
+     24904437,
+     36
+    ],
+    "CTOTALT_2": [
+     3035748,
+     27
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     17959355,
+     31
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     18067152,
+     31
+    ],
+    "EARN_MDN_1YR": [
+     18246691,
+     31
+    ],
+    "EARN_MDN_4YR": [
+     18248860,
+     31
+    ],
+    "EARN_MDN_5YR": [
+     18249669,
+     31
+    ],
+    "EARN_MDN_7YR": [
+     18251421,
+     31
+    ],
+    "EARN_MDN_HI_1YR": [
+     18560428,
+     31
+    ],
+    "EARN_MDN_HI_2YR": [
+     18557285,
+     31
+    ],
+    "EARN_NE_MDN_3YR": [
+     18562252,
+     31
+    ]
+   },
+   "unitid": "203535",
+   "valid": {
+    "CTOTALT_1": 36,
+    "CTOTALT_2": 27,
+    "DEBT_ALL_STGP_ANY_MDN": 7,
+    "DEBT_ALL_STGP_EVAL_MDN": 6,
+    "EARN_MDN_1YR": 5,
+    "EARN_MDN_4YR": 4,
+    "EARN_MDN_5YR": 6,
+    "EARN_MDN_7YR": 3,
+    "EARN_MDN_HI_1YR": 6,
+    "EARN_MDN_HI_2YR": 8,
+    "EARN_NE_MDN_3YR": 3
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Kenyon College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

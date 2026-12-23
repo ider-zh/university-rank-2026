@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q333886",
+ "institutions": [
+  {
+   "directory": [
+    "001445",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "131496"
+   ],
+   "name": "Georgetown University",
+   "opeid6": "001445",
+   "ranges": {
+    "CTOTALT_1": [
+     6005729,
+     242
+    ],
+    "CTOTALT_2": [
+     837089,
+     34
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     4627797,
+     173
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     4655631,
+     173
+    ],
+    "EARN_MDN_1YR": [
+     4701865,
+     173
+    ],
+    "EARN_MDN_4YR": [
+     4702638,
+     173
+    ],
+    "EARN_MDN_5YR": [
+     4702842,
+     173
+    ],
+    "EARN_MDN_7YR": [
+     4703375,
+     173
+    ],
+    "EARN_MDN_HI_1YR": [
+     4782940,
+     173
+    ],
+    "EARN_MDN_HI_2YR": [
+     4782003,
+     173
+    ],
+    "EARN_NE_MDN_3YR": [
+     4783370,
+     173
+    ]
+   },
+   "unitid": "131496",
+   "valid": {
+    "CTOTALT_1": 242,
+    "CTOTALT_2": 34,
+    "DEBT_ALL_STGP_ANY_MDN": 24,
+    "DEBT_ALL_STGP_EVAL_MDN": 58,
+    "EARN_MDN_1YR": 41,
+    "EARN_MDN_4YR": 53,
+    "EARN_MDN_5YR": 50,
+    "EARN_MDN_7YR": 52,
+    "EARN_MDN_HI_1YR": 56,
+    "EARN_MDN_HI_2YR": 59,
+    "EARN_NE_MDN_3YR": 47
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Georgetown University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

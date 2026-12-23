@@ -1,0 +1,22 @@
+{
+ "id": "Q6423659",
+ "release": "us-edu-20261102",
+ "sourceRelease": "College Scorecard 2026-11-02 / OPE CSS custom 2026-12-18",
+ "institutions": [],
+ "sources": {
+  "scorecard": "https://collegescorecard.ed.gov/data/",
+  "safety": "https://ope.ed.gov/campussafety/",
+  "scorecardFiles": [
+   "MERGED2025_26_PP.csv",
+   "Most-Recent-Cohorts-Institution_20261102.csv"
+  ],
+  "safetyArchive": "OPE_CSS_Custom_Data_20261218.zip"
+ },
+ "status": "display-only-not-scored",
+ "displayRules": [
+  "Housing/ dormitory rows are a subset of on-campus; never summed across geographies.",
+  "Blank, PrivacySuppressed, conflict and true zero are distinct states.",
+  "One-to-many UNITID mappings are flagged, not auto-allocated.",
+  "Metrics are not back-filled from another field or cohort length."
+ ]
+}

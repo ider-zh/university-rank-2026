@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1476484",
+ "institutions": [
+  {
+   "directory": [
+    "002905",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "199102"
+   ],
+   "name": "North Carolina A & T State University",
+   "opeid6": "002905",
+   "ranges": {
+    "CTOTALT_1": [
+     22940235,
+     142
+    ],
+    "CTOTALT_2": [
+     2812959,
+     8
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     16882420,
+     129
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     16983779,
+     129
+    ],
+    "EARN_MDN_1YR": [
+     17152614,
+     129
+    ],
+    "EARN_MDN_4YR": [
+     17154682,
+     129
+    ],
+    "EARN_MDN_5YR": [
+     17155452,
+     129
+    ],
+    "EARN_MDN_7YR": [
+     17157063,
+     129
+    ],
+    "EARN_MDN_HI_1YR": [
+     17447664,
+     129
+    ],
+    "EARN_MDN_HI_2YR": [
+     17444699,
+     129
+    ],
+    "EARN_NE_MDN_3YR": [
+     17449307,
+     129
+    ]
+   },
+   "unitid": "199102",
+   "valid": {
+    "CTOTALT_1": 142,
+    "CTOTALT_2": 8,
+    "DEBT_ALL_STGP_ANY_MDN": 36,
+    "DEBT_ALL_STGP_EVAL_MDN": 41,
+    "EARN_MDN_1YR": 44,
+    "EARN_MDN_4YR": 48,
+    "EARN_MDN_5YR": 45,
+    "EARN_MDN_7YR": 36,
+    "EARN_MDN_HI_1YR": 43,
+    "EARN_MDN_HI_2YR": 36,
+    "EARN_NE_MDN_3YR": 31
+   }
+  }
+ ],
+ "item": "119",
+ "name": "North Carolina A & T State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

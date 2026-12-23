@@ -1,0 +1,158 @@
+{
+  "conflict_groups": 0,
+  "dataset": "gaokao-cn-admission-lines",
+  "dedup_key_fields": [
+    "qid-or-raw-name",
+    "campus",
+    "province",
+    "year",
+    "batch",
+    "subject_category+subject_requirement",
+    "special_group",
+    "admission_type",
+    "line_type",
+    "major_code"
+  ],
+  "duplicate_groups": 0,
+  "field_dictionary": {
+    "admission_type": "招生类型（普通类/专项/中外合作等）",
+    "batch": "招生批次",
+    "campus": "校区；空字符串表示官方文档未标校区，而非无校区",
+    "line_type": "投档线|录取线|省控线|特殊招生",
+    "major_code": "专业代号（浙江/山东院校+专业投档省份；与学校共同定位记录）",
+    "major_name": "专业名称原文（含招生类型括注，如中外合作办学）",
+    "province": "招生省份（官方发布省份）",
+    "qid": "Wikidata QID; null when unresolved or not school-specific (省控线)",
+    "qid_status": "not-applicable|exact-name|alias|unresolved",
+    "rank_min": "最低位次；仅 rank_status=numeric 时有值",
+    "rank_status": "numeric|suppressed|blank|zero|not-applicable|conflict",
+    "release_year": "来源发布年份",
+    "score_display": "官方抑制展示的原文本（如 580分及以上），不与数值分混同",
+    "score_min": "最低分数值；仅 score_status=numeric 时有值",
+    "score_status": "numeric|suppressed|blank|zero|not-applicable|conflict",
+    "source_page_date": "官方页面标注日期",
+    "source_sha256": "原始官方文件哈希",
+    "special_group": "专业组代码",
+    "statistics_year": "数据统计年份",
+    "subject_category": "科类（物理/历史/综合）",
+    "subject_requirement": "选科要求（再选科目/选考科目）",
+    "year": "统计年份"
+  },
+  "files": [
+    {
+      "bytes": 52659272,
+      "path": "admission_lines.jsonl",
+      "sha256": "20392ad4a84c33d8841291072591c4ec27b5e68a50d8beb4948f8e5ac813d6fa"
+    },
+    {
+      "bytes": 26885638,
+      "path": "admission_lines.csv",
+      "sha256": "602314509a91fc4da2aeeec8decaec3cf7b822655d00ccfa8c4c5756a09fb872"
+    },
+    {
+      "bytes": 3343,
+      "path": "quality.json",
+      "sha256": "3976f8898c88ab689c560a12da1beb0faeda593a6ed4ea37c22faff3eb5995ef"
+    }
+  ],
+  "generated_by": "scripts/gaokao_import.py",
+  "invariants": [
+    "空白(blank)、抑制(suppressed)、无投档(not-applicable)、0(zero)、冲突(conflict)分别存储，绝不互相转换",
+    "投档线与省控线、特殊招生线分表区分（line_type 字段）",
+    "同一 QID 的不同校区、专业组、招生类型、科类不合并"
+  ],
+  "limitations": [
+    "本导入器按版本逐批导入官方公开文件；未导入省份不代表未发布，见 coverage 表",
+    "河北本批官方文件仅物理科目组合；辽宁按历史/物理分表；海南按院校专业组且选科要求为官方代码",
+    "河北/辽宁/海南官方表格未公布最低位次，rank_status=blank（不是 0）",
+    "河北部分中外合作办学专业组官方未公布投档分，按 score_status=blank 存储，不推断分数",
+    "高考网 229 数据库分省分数（第三方、止于 2025）与高绩捐赠收入均未作为官方数据导入"
+  ],
+  "qid_mapping": {
+    "method": "exact full name; conservative unique aliases only; unresolved kept as raw name",
+    "resolved_records": 35788,
+    "source": "gaokao_links_refactored_2025.csv + catalog ranking.json (25 CN QIDs)",
+    "unresolved_or_na": 3226
+  },
+  "record_count": 39014,
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "document": "2026年河北省普通高校招生本科批平行志愿投档情况统计",
+      "http_status": 200,
+      "license_note": "河北省教育考试院官方 file 域名公开的本科批投档情况统计 xlsx。",
+      "local_path": "data/gaokao-cn/raw/v1-2026-batch3/he-2026-undergrad-batch.xlsx",
+      "page_date": "2026-07-22",
+      "page_url": "https://www.hebeea.edu.cn/",
+      "province": "河北",
+      "publisher": "河北省教育考试院",
+      "record_count": 21042,
+      "release_year": 2026,
+      "robots_can_fetch": null,
+      "robots_status": 404,
+      "sha256": "ddb4f93b9a950c680894db02b9d44742a207a3a9ec8ade900806e933513e06e5",
+      "source_id": "he-2026-undergrad-batch",
+      "statistics_year": 2026,
+      "url": "https://file.hebeea.edu.cn/upload/resources/file/2026/07/22/27220.xlsx"
+    },
+    {
+      "content_type": "application/octet-stream",
+      "document": "辽宁省2026年普通高等学校招生录取普通类本科批(历史学科类)投档最低分",
+      "http_status": 200,
+      "license_note": "辽宁招生考试之窗官网公开的本科批投档最低分 xlsx（历史学科类）。",
+      "local_path": "data/gaokao-cn/raw/v1-2026-batch3/ln-2026-undergrad-history.xlsx",
+      "page_date": "2026-07-21",
+      "page_url": "https://www.lnzsks.com/",
+      "province": "辽宁",
+      "publisher": "辽宁省教育招生考试院",
+      "record_count": 3418,
+      "release_year": 2026,
+      "robots_can_fetch": null,
+      "robots_status": 404,
+      "sha256": "a816ae1bf43ba33811f03d0b55f28a901b0bd01548e62965151cc48bff5e6d4e",
+      "source_id": "ln-2026-undergrad-history",
+      "statistics_year": 2026,
+      "url": "https://www.lnzsks.com/lnzkbfiles/2026/2026gklubkfsz0721w.xlsx"
+    },
+    {
+      "content_type": "application/octet-stream",
+      "document": "辽宁省2026年普通高等学校招生录取普通类本科批(物理学科类)投档最低分",
+      "http_status": 200,
+      "license_note": "辽宁招生考试之窗官网公开的本科批投档最低分 xlsx（物理学科类）。",
+      "local_path": "data/gaokao-cn/raw/v1-2026-batch3/ln-2026-undergrad-physics.xlsx",
+      "page_date": "2026-07-21",
+      "page_url": "https://www.lnzsks.com/",
+      "province": "辽宁",
+      "publisher": "辽宁省教育招生考试院",
+      "record_count": 11596,
+      "release_year": 2026,
+      "robots_can_fetch": null,
+      "robots_status": 404,
+      "sha256": "6fc525da6faeb36b20cbd314fa1942d4ce5922c95e6857a6c9c5937ec88d572c",
+      "source_id": "ln-2026-undergrad-physics",
+      "statistics_year": 2026,
+      "url": "https://www.lnzsks.com/lnzkbfiles/2026/2026gklubkfsz0721l.xlsx"
+    },
+    {
+      "content_type": "application/vnd.ms-excel",
+      "document": "2026年海南省普通高校招生录取本科普通批(含少数民族班)平行志愿院校专业组投档最低分",
+      "http_status": 200,
+      "license_note": "海南省考试局官网公开的本科普通批院校专业组投档最低分 xls。",
+      "local_path": "data/gaokao-cn/raw/v1-2026-batch3/hi-2026-undergrad-batch.xls",
+      "page_date": "2026-07-23",
+      "page_url": "https://ea.hainan.gov.cn/",
+      "province": "海南",
+      "publisher": "海南省考试局",
+      "record_count": 2958,
+      "release_year": 2026,
+      "robots_can_fetch": true,
+      "robots_status": 200,
+      "sha256": "5939d0ebbfee29f511289ade5c96e267ce45d97c225dc5d41f87172b70f94aa6",
+      "source_id": "hi-2026-undergrad-batch",
+      "statistics_year": 2026,
+      "url": "https://ea.hainan.gov.cn/ywdt/ptgkyjszsb/202607/P020260723552145578469.xls"
+    }
+  ],
+  "version": "v1-2026-batch3"
+}

@@ -1,0 +1,658 @@
+{
+ "endowment": [
+  {
+   "table": "F2324_F1A",
+   "var": "F1B22",
+   "title": "Additions to permanent endowments"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1H01",
+   "title": "Value of endowment assets at the beginning of the fiscal year"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1H02",
+   "title": "Value of endowment assets at the end of the fiscal year"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1FHA",
+   "title": "Does this institution or any of its foundations or other affiliated organizations own endowment assets ?"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1E16",
+   "title": "Total discounts and allowances from endowments and gifts"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1E161",
+   "title": "Discounts and allowances from endowments and gifts applied to tuition and fees"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1E162",
+   "title": "Discounts and allowances from endowments and gifts applied to auxiliary enterprises"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1H03",
+   "title": "Change in value of endowment net assets"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1H03B",
+   "title": "Endowment net investment return"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1H03D",
+   "title": "Other changes in value of endowment net assets"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2H01",
+   "title": "Value of endowment assets at the beginning of the fiscal year"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2H02",
+   "title": "Value of endowment assets at the end of the fiscal year"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2FHA",
+   "title": "Does this institution or any of its foundations or other affiliated organizations own endowment assets ?"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2C16",
+   "title": "Total discounts and allowances from endowments and gifts"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2C161",
+   "title": "Discounts and allowances from endowments and gifts applied to tuition and fees"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2C162",
+   "title": "Discounts and allowances from endowments and gifts applied to auxiliary enterprises"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2H03",
+   "title": "Change in value of endowment net assets"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2H03B",
+   "title": "Endowment net investment return"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2H03D",
+   "title": "Other changes in value of endowment net assets"
+  },
+  {
+   "table": "F2324_F3",
+   "var": "F3C16",
+   "title": "Total discounts and   allowances from endowments and gifts"
+  },
+  {
+   "table": "F2324_F3",
+   "var": "F3C161",
+   "title": "Discounts and   allowances from endowments and gifts applied to tuition and fees"
+  },
+  {
+   "table": "F2324_F3",
+   "var": "F3C162",
+   "title": "Discounts and allowances from endowments and gifts applied to auxiliary enterprises"
+  }
+ ],
+ "gift_revenue": [
+  {
+   "table": "F2324_F1A",
+   "var": "F1B04",
+   "title": "Local/private operating grants and contracts"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1B16",
+   "title": "Gifts, including contributions from affiliated organizations"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1B21",
+   "title": "Capital grants and gifts"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1E16",
+   "title": "Total discounts and allowances from endowments and gifts"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1E161",
+   "title": "Discounts and allowances from endowments and gifts applied to tuition and fees"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1E162",
+   "title": "Discounts and allowances from endowments and gifts applied to auxiliary enterprises"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1H03A",
+   "title": "New gifts and additions"
+  },
+  {
+   "table": "F2324_F1A",
+   "var": "F1B04B",
+   "title": "Private operating grants and contracts"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D08",
+   "title": "Private gifts, grants, and contracts - Total"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D09",
+   "title": "Contributions from affiliated entities - Total"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2C16",
+   "title": "Total discounts and allowances from endowments and gifts"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2C161",
+   "title": "Discounts and allowances from endowments and gifts applied to tuition and fees"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2C162",
+   "title": "Discounts and allowances from endowments and gifts applied to auxiliary enterprises"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2H03A",
+   "title": "New gifts and additions"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D082",
+   "title": "Private gifts, grants, and contracts - Unrestricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D082A",
+   "title": "Private gifts - Unrestricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D082B",
+   "title": "Private grants and contracts - Unrestricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D083",
+   "title": "Private gifts, grants and contracts - Temporarily restricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D083A",
+   "title": "Private gifts - Temporarily restricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D083B",
+   "title": "Private grants and contracts - Temporarily restricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D084",
+   "title": "Private gifts, grants, and contracts - Permanently restricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D084A",
+   "title": "Private gifts - Permanentlly restricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D084B",
+   "title": "Private grants, and contracts - Permanently restricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D08A",
+   "title": "Private gifts - Total"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D08B",
+   "title": "Private grants and contracts - Total"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D092",
+   "title": "Contributions from affiliated entities - Unrestricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D093",
+   "title": "Contributions from affiliated entities - Temporarily restricted"
+  },
+  {
+   "table": "F2324_F2",
+   "var": "F2D094",
+   "title": "Contributions from affiliated entities - Permanently restricted"
+  },
+  {
+   "table": "F2324_F3",
+   "var": "F3D04",
+   "title": "Private gifts, grants, and contracts"
+  },
+  {
+   "table": "F2324_F3",
+   "var": "F3C16",
+   "title": "Total discounts and   allowances from endowments and gifts"
+  },
+  {
+   "table": "F2324_F3",
+   "var": "F3C161",
+   "title": "Discounts and   allowances from endowments and gifts applied to tuition and fees"
+  },
+  {
+   "table": "F2324_F3",
+   "var": "F3C162",
+   "title": "Discounts and allowances from endowments and gifts applied to auxiliary enterprises"
+  }
+ ],
+ "sfa": [
+  {
+   "table": "SFA2324",
+   "var": "ANYAIDN",
+   "title": "Number of full-time first-time undergraduates awarded any financial aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "ANYAIDP",
+   "title": "Percent of full-time first-time undergraduates awarded any financial aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "FGRNT_N",
+   "title": "Number of full-time first-time undergraduates awarded federal grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "FGRNT_P",
+   "title": "Percent of full-time first-time undergraduates awarded federal grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "FGRNT_A",
+   "title": "Average amount of federal grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "SGRNT_N",
+   "title": "Number of full-time first-time undergraduates awarded state/local grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "SGRNT_P",
+   "title": "Percent of full-time first-time undergraduates awarded state/local grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "SGRNT_A",
+   "title": "Average amount of state/local grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "IGRNT_N",
+   "title": "Number of full-time first-time undergraduates awarded  institutional grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "IGRNT_P",
+   "title": "Percent of full-time first-time undergraduates awarded institutional grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "IGRNT_A",
+   "title": "Average amount of institutional grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "LOAN_N",
+   "title": "Number of full-time first-time undergraduates awarded student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "LOAN_P",
+   "title": "Percent of full-time first-time undergraduates awarded student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "LOAN_A",
+   "title": "Average amount of student loans awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UAGRNTT",
+   "title": "Total amount of federal, state, local, institutional or other sources of grant aid awarded to undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UPGRNTN",
+   "title": "Number of undergraduate students awarded Federal Pell grants"
+  },
+  {
+   "table": "SFA2324",
+   "var": "AGRNT_N",
+   "title": "Number of full-time first-time undergraduates awarded federal, state, local or institutional grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "AGRNT_P",
+   "title": "Percent of full-time first-time undergraduates awarded federal, state, local or institutional grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "AGRNT_A",
+   "title": "Average amount of federal, state, local or institutional grant aid awarded"
+  },
+  {
+   "table": "SFA2324",
+   "var": "PGRNT_N",
+   "title": "Number of full-time first-time undergraduates awarded Pell grants"
+  },
+  {
+   "table": "SFA2324",
+   "var": "PGRNT_P",
+   "title": "Percent of full-time first-time undergraduates awarded Pell grants"
+  },
+  {
+   "table": "SFA2324",
+   "var": "PGRNT_A",
+   "title": "Average amount of Pell grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "OFGRT_N",
+   "title": "Number of full-time first-time undergraduates awarded other federal grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "OFGRT_P",
+   "title": "Percent of full-time first-time undergraduates awarded other federal grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "OFGRT_A",
+   "title": "Average amount of other federal grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "FLOAN_N",
+   "title": "Number of full-time first-time undergraduates awarded federal student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "FLOAN_P",
+   "title": "Percent of full-time first-time undergraduates awarded federal student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "FLOAN_A",
+   "title": "Average amount of federal student loans awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "OLOAN_N",
+   "title": "Number of full-time first-time undergraduates awarded other student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "OLOAN_P",
+   "title": "Percent of full-time first-time undergraduates awarded other student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "OLOAN_A",
+   "title": "Average amount of other student loans awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UAGRNTN",
+   "title": "Number of undergraduate students awarded federal, state, local, institutional or other sources of grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UAGRNTP",
+   "title": "Percent of undergraduate students awarded federal, state, local, institutional or other sources of grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UAGRNTA",
+   "title": "Average amount of federal, state, local, institutional or other sources of grant aid awarded to undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UPGRNTP",
+   "title": "Percent of undergraduate students awarded Federal Pell grants"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UPGRNTT",
+   "title": "Total amount of Federal Pell grant aid awarded to undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UPGRNTA",
+   "title": "Average amount Federal Pell grant aid awarded to undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UFLOANN",
+   "title": "Number of undergraduate students awarded federal student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UFLOANP",
+   "title": "Percent of undergraduate students awarded federal student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UFLOANT",
+   "title": "Total amount of federal student loans awarded to undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UFLOANA",
+   "title": "Average amount of federal student loans awarded to undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "AGRNT_T",
+   "title": "Total amount of federal, state, local or institutional grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "FGRNT_T",
+   "title": "Total amount of federal grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "PGRNT_T",
+   "title": "Total amount of Pell grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "OFGRT_T",
+   "title": "Total amount of other federal grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "SGRNT_T",
+   "title": "Total amount of state/local grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "IGRNT_T",
+   "title": "Total amount of institutional grant aid awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "LOAN_T",
+   "title": "Total amount of student loans awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "FLOAN_T",
+   "title": "Total amount of federal student loans awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "OLOAN_T",
+   "title": "Total amount of other student loans awarded to full-time first-time undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "AIDFSIN",
+   "title": "Number of full-time first-time undergraduates awarded any loans to students or grant aid  from federal state/local government or the institution"
+  },
+  {
+   "table": "SFA2324",
+   "var": "AIDFSIP",
+   "title": "Percent of full-time first-time undergraduates awarded any loans to students or grant aid  from federal state/local government or the institution"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGAGRNTN",
+   "title": "Number of degree/certificate-seeking undergraduate students awarded federal, state, local, institutional or other sources of grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGAGRNTP",
+   "title": "Percent of degree/certificate-seeking undergraduate students awarded federal, state, local, institutional or other sources of grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGAGRNTT",
+   "title": "Total amount of federal, state, local, institutional or other sources of grant aid awarded to degree/certificate-seeking undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGAGRNTA",
+   "title": "Average amount of federal, state, local, institutional or other sources of grant aid awarded to degree/certificate-seeking undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDAGRNTN",
+   "title": "Number of non-degree/non-certificate-seeking undergraduate students awarded federal, state, local, institutional or other sources of grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDAGRNTP",
+   "title": "Percent of non-degree/non-certificate-seeking undergraduate students awarded federal, state, local, institutional or other sources of grant aid"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDAGRNTT",
+   "title": "Total amount of federal, state, local, institutional or other sources of grant aid awarded to non-degree/non-certificate-seeking undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDAGRNTA",
+   "title": "Average amount of federal, state, local, institutional or other sources of grant aid awarded to non-degree/non-certificate-seeking undergraduates"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGPGRNTN",
+   "title": "Number of degree/certificate-seeking undergraduate students awarded Federal Pell Grants"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGPGRNTP",
+   "title": "Percent of degree/certificate-seeking undergraduate students awarded Federal Pell Grants"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGPGRNTT",
+   "title": "Total amount of Federal Pell Grant aid awarded to degree/certificate-seeking undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGPGRNTA",
+   "title": "Average amount of Federal Pell Grant aid awarded to degree/certificate-seeking undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDPGRNTN",
+   "title": "Number of non-degree/non-certificate-seeking undergraduate students awarded Federal Pell Grants"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDPGRNTP",
+   "title": "Percent of non-degree/non-certificate-seeking undergraduate students awarded Federal Pell Grants"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDPGRNTT",
+   "title": "Total amount of Federal Pell Grant aid awarded to non-degree/non-certificate-seeking undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDPGRNTA",
+   "title": "Average amount of Federal Pell Grant aid awarded to non-degree/non-certificate-seeking undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGFLOANN",
+   "title": "Number of degree/certificate-seeking undergraduate students awarded federal student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGFLOANP",
+   "title": "Percent of degree/certificate-seeking undergraduate students awarded federal student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGFLOANT",
+   "title": "Total amount of federal student loans awarded to degree/certificate-seeking undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UDGFLOANA",
+   "title": "Average amount of federal student loans awarded to degree/certificate-seeking undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDFLOANN",
+   "title": "Number of non-degree/non-certificate-seeking undergraduate students awarded federal student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDFLOANP",
+   "title": "Percent of non-degree/non-certificate-seeking undergraduate students awarded federal student loans"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDFLOANT",
+   "title": "Total amount of federal student loans awarded to non-degree/non-certificate-seeking undergraduate students"
+  },
+  {
+   "table": "SFA2324",
+   "var": "UNDFLOANA",
+   "title": "Average amount of federal student loans awarded to non-degree/non-certificate-seeking undergraduate students"
+  }
+ ]
+}

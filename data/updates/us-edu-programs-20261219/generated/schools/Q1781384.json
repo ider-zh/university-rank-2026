@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1781384",
+ "institutions": [
+  {
+   "directory": [
+    "003529",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "221740"
+   ],
+   "name": "The University of Tennessee-Chattanooga",
+   "opeid6": "003529",
+   "ranges": {
+    "CTOTALT_1": [
+     29547514,
+     98
+    ],
+    "CTOTALT_2": [
+     3596048,
+     1
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20485913,
+     85
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20608894,
+     85
+    ],
+    "EARN_MDN_1YR": [
+     20813660,
+     85
+    ],
+    "EARN_MDN_4YR": [
+     20816097,
+     85
+    ],
+    "EARN_MDN_5YR": [
+     20817009,
+     85
+    ],
+    "EARN_MDN_7YR": [
+     20818953,
+     85
+    ],
+    "EARN_MDN_HI_1YR": [
+     21171248,
+     85
+    ],
+    "EARN_MDN_HI_2YR": [
+     21167636,
+     85
+    ],
+    "EARN_NE_MDN_3YR": [
+     21173277,
+     85
+    ]
+   },
+   "unitid": "221740",
+   "valid": {
+    "CTOTALT_1": 98,
+    "CTOTALT_2": 1,
+    "DEBT_ALL_STGP_ANY_MDN": 29,
+    "DEBT_ALL_STGP_EVAL_MDN": 35,
+    "EARN_MDN_1YR": 41,
+    "EARN_MDN_4YR": 38,
+    "EARN_MDN_5YR": 36,
+    "EARN_MDN_7YR": 33,
+    "EARN_MDN_HI_1YR": 36,
+    "EARN_MDN_HI_2YR": 37,
+    "EARN_NE_MDN_3YR": 32
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The University of Tennessee-Chattanooga",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q14712798",
+ "institutions": [
+  {
+   "directory": [
+    "003724",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "232706"
+   ],
+   "name": "Marymount University",
+   "opeid6": "003724",
+   "ranges": {
+    "CTOTALT_1": [
+     33105448,
+     90
+    ],
+    "CTOTALT_2": [
+     3934328,
+     3
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23269986,
+     77
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23409501,
+     77
+    ],
+    "EARN_MDN_1YR": [
+     23642062,
+     77
+    ],
+    "EARN_MDN_4YR": [
+     23644914,
+     77
+    ],
+    "EARN_MDN_5YR": [
+     23645957,
+     77
+    ],
+    "EARN_MDN_7YR": [
+     23648226,
+     77
+    ],
+    "EARN_MDN_HI_1YR": [
+     24047747,
+     77
+    ],
+    "EARN_MDN_HI_2YR": [
+     24043642,
+     77
+    ],
+    "EARN_NE_MDN_3YR": [
+     24050035,
+     77
+    ]
+   },
+   "unitid": "232706",
+   "valid": {
+    "CTOTALT_1": 90,
+    "CTOTALT_2": 3,
+    "DEBT_ALL_STGP_ANY_MDN": 8,
+    "DEBT_ALL_STGP_EVAL_MDN": 14,
+    "EARN_MDN_1YR": 22,
+    "EARN_MDN_4YR": 22,
+    "EARN_MDN_5YR": 19,
+    "EARN_MDN_7YR": 16,
+    "EARN_MDN_HI_1YR": 20,
+    "EARN_MDN_HI_2YR": 20,
+    "EARN_NE_MDN_3YR": 16
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Marymount University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

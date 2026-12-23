@@ -1,0 +1,76 @@
+{
+  "C2025_A.zip": {
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2025_A.zip",
+    "bytes": 4456174,
+    "sha256": "555c6522ccf011d54b06520b128badb8558aba3d0038c97f231f5efaa7161183",
+    "retrievedBJT": "2026-12-18"
+  },
+  "C2025_A_Dict.zip": {
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2025_A_Dict.zip",
+    "bytes": 80178,
+    "sha256": "aa6b6df87f730389754327722eb75b92dd43013b9a0622bb8d75c855e5df81f8",
+    "retrievedBJT": "2026-12-18"
+  },
+  "CollegeScorecardDataDictionary.xlsx": {
+    "url": "https://collegescorecard.ed.gov/files/CollegeScorecardDataDictionary.xlsx",
+    "bytes": 769715,
+    "sha256": "8d258487f252aedc8c87bace61556446d49245bfe374734548bd861118e5cc4c",
+    "retrievedBJT": "2026-12-19"
+  },
+  "FieldOfStudyDataDocumentation.pdf": {
+    "url": "https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf",
+    "bytes": 2261537,
+    "sha256": "2afd04a36d884be04082ed450af060cdbe7d3a35d674c07c10c1c5b3dff3ba43",
+    "retrievedBJT": "2026-12-19"
+  },
+  "CIPCode2020.csv": {
+    "url": "https://nces.ed.gov/ipeds/cipcode/resources.aspx?y=56",
+    "bytes": 1099448,
+    "sha256": "6cf0882c1f5beb94981d0a1a72285ab5cf633759f45433fb909afbfb6d6b2657",
+    "retrievedBJT": "2026-12-19",
+    "action": "CIPCode 2020 / EXCEL Download (LinkButton_CurrentExcel)"
+  },
+  "scorecard.html": {
+    "url": "https://collegescorecard.ed.gov/data/index.html",
+    "bytes": 35990,
+    "sha256": "ccdd5b0eda6373e61667817b86170f77817083b815ec841693101cec957ad728",
+    "retrievedBJT": "2026-12-18",
+    "cache": "verification-only"
+  },
+  "changes.html": {
+    "url": "https://collegescorecard.ed.gov/data/changelog/",
+    "bytes": 168933,
+    "sha256": "65b2dc57eade0c9d3fde1f373b7ec6d080eb54dd52faf2032f9bf09ae53a07a4",
+    "retrievedBJT": "2026-12-19",
+    "cache": "verification-only"
+  },
+  "docs.html": {
+    "url": "https://collegescorecard.ed.gov/data/data-documentation/",
+    "bytes": 38314,
+    "sha256": "a31b9b41d4e91ab9ab9b379e8af7a0d893efa930185067b69b6f91b140856191",
+    "retrievedBJT": "2026-12-19",
+    "cache": "verification-only"
+  },
+  "Most-Recent-Cohorts-Field-of-Study_10152026.zip": {
+    "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
+    "bytes": 33857926,
+    "sha256": "d42cd9ec5ffb4868e0f87f988fdbe10dc6c78adf427f9f6e5026a706d715be06",
+    "retrievedBJT": "2026-12-19",
+    "cache": "verification-only",
+    "member": "Most-Recent-Cohorts-Field-of-Study.csv",
+    "memberSha256": "2559922449453b6cc137c65d1a4e84c3202c89617b955b60c34ea6cefb89c6cc"
+  },
+  "College_Scorecard_Raw_Data_11022026.zip": {
+    "url": "https://ed-public-download.scorecard.network/downloads/College_Scorecard_Raw_Data_11022026.zip",
+    "bytes": 561612763,
+    "sha256": "ec66842e4c788a77818b81f23f2262020127d0524cc7132cf96e3207da463ec7",
+    "retrievedBJT": "2026-12-18",
+    "cache": "data/updates/us-edu-20261102/raw/College_Scorecard_Raw_Data_11022026.zip",
+    "member": "Most-Recent-Cohorts-Field-of-Study.csv",
+    "memberSha256": "2559922449453b6cc137c65d1a4e84c3202c89617b955b60c34ea6cefb89c6cc"
+  },
+  "baseline_mapping.json": {
+    "cache": "data/updates/us-edu-20261102/reports/baseline_mapping.json",
+    "sha256LF": "dbb30048ae734e0f6f564c33281d1b8f5867be77559dc87d7b963790950e26ad"
+  }
+}

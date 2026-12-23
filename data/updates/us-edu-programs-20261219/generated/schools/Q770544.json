@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q770544",
+ "institutions": [
+  {
+   "directory": [
+    "002542",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "181002"
+   ],
+   "name": "Creighton University",
+   "opeid6": "002542",
+   "ranges": {
+    "CTOTALT_1": [
+     18019686,
+     158
+    ],
+    "CTOTALT_2": [
+     2258357,
+     41
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     13656739,
+     118
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     13738780,
+     118
+    ],
+    "EARN_MDN_1YR": [
+     13875338,
+     118
+    ],
+    "EARN_MDN_4YR": [
+     13877006,
+     118
+    ],
+    "EARN_MDN_5YR": [
+     13877607,
+     118
+    ],
+    "EARN_MDN_7YR": [
+     13878922,
+     118
+    ],
+    "EARN_MDN_HI_1YR": [
+     14114046,
+     118
+    ],
+    "EARN_MDN_HI_2YR": [
+     14111534,
+     118
+    ],
+    "EARN_NE_MDN_3YR": [
+     14115369,
+     118
+    ]
+   },
+   "unitid": "181002",
+   "valid": {
+    "CTOTALT_1": 158,
+    "CTOTALT_2": 41,
+    "DEBT_ALL_STGP_ANY_MDN": 19,
+    "DEBT_ALL_STGP_EVAL_MDN": 30,
+    "EARN_MDN_1YR": 33,
+    "EARN_MDN_4YR": 28,
+    "EARN_MDN_5YR": 28,
+    "EARN_MDN_7YR": 25,
+    "EARN_MDN_HI_1YR": 24,
+    "EARN_MDN_HI_2YR": 26,
+    "EARN_NE_MDN_3YR": 21
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Creighton University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

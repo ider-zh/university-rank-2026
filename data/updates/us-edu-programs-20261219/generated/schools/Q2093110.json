@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2093110",
+ "institutions": [
+  {
+   "directory": [
+    "003661",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "228796"
+   ],
+   "name": "The University of Texas at El Paso",
+   "opeid6": "003661",
+   "ranges": {
+    "CTOTALT_1": [
+     31649609,
+     180
+    ],
+    "CTOTALT_2": [
+     3799767,
+     16
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     22048290,
+     174
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     22180532,
+     174
+    ],
+    "EARN_MDN_1YR": [
+     22400824,
+     174
+    ],
+    "EARN_MDN_4YR": [
+     22403521,
+     174
+    ],
+    "EARN_MDN_5YR": [
+     22404486,
+     174
+    ],
+    "EARN_MDN_7YR": [
+     22406597,
+     174
+    ],
+    "EARN_MDN_HI_1YR": [
+     22785568,
+     174
+    ],
+    "EARN_MDN_HI_2YR": [
+     22781656,
+     174
+    ],
+    "EARN_NE_MDN_3YR": [
+     22787727,
+     174
+    ]
+   },
+   "unitid": "228796",
+   "valid": {
+    "CTOTALT_1": 180,
+    "CTOTALT_2": 16,
+    "DEBT_ALL_STGP_ANY_MDN": 40,
+    "DEBT_ALL_STGP_EVAL_MDN": 58,
+    "EARN_MDN_1YR": 59,
+    "EARN_MDN_4YR": 57,
+    "EARN_MDN_5YR": 56,
+    "EARN_MDN_7YR": 51,
+    "EARN_MDN_HI_1YR": 55,
+    "EARN_MDN_HI_2YR": 60,
+    "EARN_NE_MDN_3YR": 45
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The University of Texas at El Paso",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

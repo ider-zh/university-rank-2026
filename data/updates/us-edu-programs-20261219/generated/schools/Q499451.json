@@ -1,0 +1,11 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q499451",
+ "institutions": [],
+ "item": "119",
+ "name": null,
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "no_unitid"
+}

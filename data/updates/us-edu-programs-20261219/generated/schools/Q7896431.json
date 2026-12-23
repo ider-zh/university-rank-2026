@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q7896431",
+ "institutions": [
+  {
+   "directory": [
+    "004951",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "229300"
+   ],
+   "name": "The University of Texas Health Science Center at Houston",
+   "opeid6": "004951",
+   "ranges": {
+    "CTOTALT_1": [
+     32166878,
+     66
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     22434228,
+     50
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     22568756,
+     50
+    ],
+    "EARN_MDN_1YR": [
+     22792929,
+     50
+    ],
+    "EARN_MDN_4YR": [
+     22795632,
+     50
+    ],
+    "EARN_MDN_5YR": [
+     22796627,
+     50
+    ],
+    "EARN_MDN_7YR": [
+     22798795,
+     50
+    ],
+    "EARN_MDN_HI_1YR": [
+     23184172,
+     50
+    ],
+    "EARN_MDN_HI_2YR": [
+     23180237,
+     50
+    ],
+    "EARN_NE_MDN_3YR": [
+     23186378,
+     50
+    ]
+   },
+   "unitid": "229300",
+   "valid": {
+    "CTOTALT_1": 66,
+    "DEBT_ALL_STGP_ANY_MDN": 2,
+    "DEBT_ALL_STGP_EVAL_MDN": 12,
+    "EARN_MDN_1YR": 14,
+    "EARN_MDN_4YR": 12,
+    "EARN_MDN_5YR": 13,
+    "EARN_MDN_7YR": 11,
+    "EARN_MDN_HI_1YR": 12,
+    "EARN_MDN_HI_2YR": 12,
+    "EARN_NE_MDN_3YR": 10
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The University of Texas Health Science Center at Houston",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

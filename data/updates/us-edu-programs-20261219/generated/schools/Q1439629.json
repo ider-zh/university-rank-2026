@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1439629",
+ "institutions": [
+  {
+   "directory": [
+    "003406",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "217402"
+   ],
+   "name": "Providence College",
+   "opeid6": "003406",
+   "ranges": {
+    "CTOTALT_1": [
+     28504137,
+     89
+    ],
+    "CTOTALT_2": [
+     3473726,
+     27
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     19589580,
+     84
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     19707194,
+     84
+    ],
+    "EARN_MDN_1YR": [
+     19903068,
+     84
+    ],
+    "EARN_MDN_4YR": [
+     19905431,
+     84
+    ],
+    "EARN_MDN_5YR": [
+     19906309,
+     84
+    ],
+    "EARN_MDN_7YR": [
+     19908141,
+     84
+    ],
+    "EARN_MDN_HI_1YR": [
+     20245103,
+     84
+    ],
+    "EARN_MDN_HI_2YR": [
+     20241653,
+     84
+    ],
+    "EARN_NE_MDN_3YR": [
+     20247061,
+     84
+    ]
+   },
+   "unitid": "217402",
+   "valid": {
+    "CTOTALT_1": 89,
+    "CTOTALT_2": 27,
+    "DEBT_ALL_STGP_ANY_MDN": 14,
+    "DEBT_ALL_STGP_EVAL_MDN": 17,
+    "EARN_MDN_1YR": 19,
+    "EARN_MDN_4YR": 21,
+    "EARN_MDN_5YR": 22,
+    "EARN_MDN_7YR": 21,
+    "EARN_MDN_HI_1YR": 21,
+    "EARN_MDN_HI_2YR": 23,
+    "EARN_NE_MDN_3YR": 17
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Providence College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

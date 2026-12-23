@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2495874",
+ "institutions": [
+  {
+   "directory": [
+    "002388",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "174233"
+   ],
+   "name": "University of Minnesota-Duluth",
+   "opeid6": "002388",
+   "ranges": {
+    "CTOTALT_1": [
+     16517780,
+     136
+    ],
+    "CTOTALT_2": [
+     2117635,
+     40
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     12401820,
+     133
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     12476308,
+     133
+    ],
+    "EARN_MDN_1YR": [
+     12600302,
+     133
+    ],
+    "EARN_MDN_4YR": [
+     12601927,
+     133
+    ],
+    "EARN_MDN_5YR": [
+     12602466,
+     133
+    ],
+    "EARN_MDN_7YR": [
+     12603683,
+     133
+    ],
+    "EARN_MDN_HI_1YR": [
+     12817371,
+     133
+    ],
+    "EARN_MDN_HI_2YR": [
+     12815105,
+     133
+    ],
+    "EARN_NE_MDN_3YR": [
+     12818577,
+     133
+    ]
+   },
+   "unitid": "174233",
+   "valid": {
+    "CTOTALT_1": 136,
+    "CTOTALT_2": 40,
+    "DEBT_ALL_STGP_ANY_MDN": 38,
+    "DEBT_ALL_STGP_EVAL_MDN": 39,
+    "EARN_MDN_1YR": 43,
+    "EARN_MDN_4YR": 48,
+    "EARN_MDN_5YR": 47,
+    "EARN_MDN_7YR": 37,
+    "EARN_MDN_HI_1YR": 46,
+    "EARN_MDN_HI_2YR": 41,
+    "EARN_NE_MDN_3YR": 31
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Minnesota-Duluth",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

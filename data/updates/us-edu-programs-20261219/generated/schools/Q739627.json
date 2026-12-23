@@ -1,0 +1,58 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q739627",
+ "institutions": [
+  {
+   "directory": [
+    "003329",
+    "21",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "214591",
+    "214607",
+    "214625",
+    "214634",
+    "214643",
+    "214652",
+    "214670",
+    "214689",
+    "214698",
+    "214704",
+    "214713",
+    "214731",
+    "214740",
+    "214759",
+    "214768",
+    "214777",
+    "214786",
+    "214795",
+    "214801",
+    "214810",
+    "214829",
+    "479956"
+   ],
+   "name": "Pennsylvania State University-Main Campus",
+   "opeid6": "003329",
+   "ranges": {
+    "CTOTALT_1": [
+     27253836,
+     469
+    ]
+   },
+   "unitid": "214777",
+   "valid": {
+    "CTOTALT_1": 469
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Pennsylvania State University-Main Campus",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

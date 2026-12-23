@@ -269,6 +269,27 @@ def cmd_validate_batch(args) -> int:
     return 0 if report["ok"] else 1
 
 
+def cmd_live_cases(args) -> int:
+    from .tag_normalize import write_live_cases
+    cases = write_live_cases(args.proof, args.tag_records, args.out)
+    print(json.dumps({
+        "count": len(cases),
+        "cases": [
+            {"case_id": c["case_id"], "qid": c["qid"], "label": c["label"],
+             "decision": c["decision"], "evidence_state": c["evidence_state"]}
+            for c in cases
+        ],
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_normalize_compare(args) -> int:
+    from .tag_normalize import compare_records
+    report = compare_records(args.a, args.b)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -362,6 +383,16 @@ def build_parser() -> argparse.ArgumentParser:
     validate_batch = sub.add_parser("validate-batch", help="validate base + profile + isolation")
     validate_batch.add_argument("--batch", required=True)
     validate_batch.set_defaults(func=cmd_validate_batch)
+    live_cases = sub.add_parser("live-cases", help="build the five live tag cases from the upstream 227 proof (read-only)")
+    live_cases.add_argument("--proof", default="fixtures/live-227/proof.json")
+    live_cases.add_argument("--tag-records", default="fixtures/live-227/tag-records.jsonl")
+    live_cases.add_argument("--out", required=True)
+    live_cases.set_defaults(func=cmd_live_cases)
+
+    normalize_compare = sub.add_parser("normalize-compare", help="normalize and diff two tag record files record-by-record")
+    normalize_compare.add_argument("--a", required=True)
+    normalize_compare.add_argument("--b", required=True)
+    normalize_compare.set_defaults(func=cmd_normalize_compare)
     return parser
 
 

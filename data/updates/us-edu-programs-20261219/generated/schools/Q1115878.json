@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1115878",
+ "institutions": [
+  {
+   "directory": [
+    "003744",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "233374"
+   ],
+   "name": "University of Richmond",
+   "opeid6": "003744",
+   "ranges": {
+    "CTOTALT_1": [
+     33258897,
+     77
+    ],
+    "CTOTALT_2": [
+     3943339,
+     43
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23308093,
+     60
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23447835,
+     60
+    ],
+    "EARN_MDN_1YR": [
+     23680766,
+     60
+    ],
+    "EARN_MDN_4YR": [
+     23683624,
+     60
+    ],
+    "EARN_MDN_5YR": [
+     23684672,
+     60
+    ],
+    "EARN_MDN_7YR": [
+     23686938,
+     60
+    ],
+    "EARN_MDN_HI_1YR": [
+     24087081,
+     60
+    ],
+    "EARN_MDN_HI_2YR": [
+     24082971,
+     60
+    ],
+    "EARN_NE_MDN_3YR": [
+     24089373,
+     60
+    ]
+   },
+   "unitid": "233374",
+   "valid": {
+    "CTOTALT_1": 77,
+    "CTOTALT_2": 43,
+    "DEBT_ALL_STGP_ANY_MDN": 10,
+    "DEBT_ALL_STGP_EVAL_MDN": 12,
+    "EARN_MDN_1YR": 13,
+    "EARN_MDN_4YR": 15,
+    "EARN_MDN_5YR": 15,
+    "EARN_MDN_7YR": 17,
+    "EARN_MDN_HI_1YR": 16,
+    "EARN_MDN_HI_2YR": 21,
+    "EARN_NE_MDN_3YR": 14
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Richmond",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,457 @@
+{
+ "batchId": "us-edu-admissions-20261102",
+ "item": "118",
+ "parserVersion": "us-edu-admissions-1.0",
+ "status": "display-only-not-scored",
+ "intake": "display-only; not injected into scoring",
+ "mapping": {
+  "universe": 350,
+  "matched": 347,
+  "unmapped": [
+   "Q4114428",
+   "Q499451",
+   "Q6423659"
+  ],
+  "oneToMany": {}
+ },
+ "sources": [
+  {
+   "role": "scorecard_mrc",
+   "file": "data\\updates\\us-edu-20261102\\imported\\Most-Recent-Cohorts-Institution_20261102.csv",
+   "sha256": "f6337c0038c0eee635d56d05ffb3e9a58105984af63c2e69b4230ced93a8c072",
+   "rows": 6272,
+   "columns": 3379,
+   "reused": true
+  },
+  {
+   "role": "ipeds_adm",
+   "file": "data\\updates\\us-edu-admissions-20261102\\imported\\adm2024.csv",
+   "sha256": "9f4f86bd355cbf692db9c2310276973f66da7eaa620f1eee51106dec0fc60ae8",
+   "rows": 1956,
+   "columns": 101,
+   "reused": false
+  },
+  {
+   "role": "ipeds_gr",
+   "file": "data\\updates\\us-edu-admissions-20261102\\imported\\gr2024.csv",
+   "sha256": "7c48ed1d329eb3fdf559d9e2d2a44911d6727942d05d0175b818a7775340d29e",
+   "rows": 51011,
+   "columns": 66,
+   "reused": false
+  },
+  {
+   "role": "ipeds_ef",
+   "file": "data\\updates\\us-edu-admissions-20261102\\imported\\ef2024d.csv",
+   "sha256": "d2dbe945d51feb21887f752d98cab34814774281f613057620f72cda82528b19",
+   "rows": 5578,
+   "columns": 33,
+   "reused": false
+  }
+ ],
+ "fieldStates": {
+  "admit_rate": {
+   "value": 312,
+   "zero": 0,
+   "missing": 35,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "admit_rate_all": {
+   "value": 312,
+   "zero": 0,
+   "missing": 35,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "applicants": {
+   "value": 312,
+   "zero": 0,
+   "missing": 35,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "admissions": {
+   "value": 312,
+   "zero": 0,
+   "missing": 35,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "enrolled_total": {
+   "value": 312,
+   "zero": 0,
+   "missing": 35,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "enrolled_fulltime": {
+   "value": 312,
+   "zero": 0,
+   "missing": 35,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "enrolled_parttime": {
+   "value": 255,
+   "zero": 17,
+   "missing": 75,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "sat_avg": {
+   "value": 264,
+   "zero": 0,
+   "missing": 83,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "sat_erw_25": {
+   "value": 258,
+   "zero": 0,
+   "missing": 89,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "sat_erw_75": {
+   "value": 258,
+   "zero": 0,
+   "missing": 89,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "sat_math_25": {
+   "value": 258,
+   "zero": 0,
+   "missing": 89,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "sat_math_75": {
+   "value": 258,
+   "zero": 0,
+   "missing": 89,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "sat_writing_25": {
+   "value": 180,
+   "zero": 0,
+   "missing": 167,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "sat_writing_75": {
+   "value": 180,
+   "zero": 0,
+   "missing": 167,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "act_composite_median": {
+   "value": 243,
+   "zero": 0,
+   "missing": 104,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "act_composite_25": {
+   "value": 254,
+   "zero": 0,
+   "missing": 93,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "act_composite_75": {
+   "value": 254,
+   "zero": 0,
+   "missing": 93,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "sat_submit_pct": {
+   "value": 260,
+   "zero": 6,
+   "missing": 81,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "act_submit_pct": {
+   "value": 255,
+   "zero": 11,
+   "missing": 81,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "grad_rate_150_4yr": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "grad_rate_150_lt4yr": {
+   "value": 0,
+   "zero": 0,
+   "missing": 347,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "grad_rate_200_4yr": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "grad_rate_200_lt4yr": {
+   "value": 0,
+   "zero": 0,
+   "missing": 347,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "grad_cohort_150": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "grad_cohort_ipeds": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "grad_completers_150_ipeds": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_pub": {
+   "value": 202,
+   "zero": 0,
+   "missing": 145,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_priv": {
+   "value": 115,
+   "zero": 0,
+   "missing": 232,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_pub_0_30k": {
+   "value": 196,
+   "zero": 0,
+   "missing": 151,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_pub_30_48k": {
+   "value": 200,
+   "zero": 0,
+   "missing": 147,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_pub_48_75k": {
+   "value": 201,
+   "zero": 0,
+   "missing": 146,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_pub_75_110k": {
+   "value": 199,
+   "zero": 0,
+   "missing": 148,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_pub_110k_plus": {
+   "value": 201,
+   "zero": 0,
+   "missing": 146,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_priv_0_30k": {
+   "value": 111,
+   "zero": 0,
+   "missing": 236,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_priv_30_48k": {
+   "value": 108,
+   "zero": 0,
+   "missing": 239,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_priv_48_75k": {
+   "value": 112,
+   "zero": 0,
+   "missing": 235,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_priv_75_110k": {
+   "value": 112,
+   "zero": 0,
+   "missing": 235,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "net_price_priv_110k_plus": {
+   "value": 114,
+   "zero": 0,
+   "missing": 233,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "tuition_in_state": {
+   "value": 317,
+   "zero": 0,
+   "missing": 30,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "tuition_out_state": {
+   "value": 317,
+   "zero": 0,
+   "missing": 30,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "cost_of_attendance": {
+   "value": 317,
+   "zero": 0,
+   "missing": 30,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "books_supplies": {
+   "value": 314,
+   "zero": 3,
+   "missing": 30,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "room_board_on": {
+   "value": 311,
+   "zero": 0,
+   "missing": 36,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "room_board_off": {
+   "value": 301,
+   "zero": 0,
+   "missing": 46,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "retention_fulltime_4yr": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "retention_fulltime_lt4yr": {
+   "value": 0,
+   "zero": 0,
+   "missing": 347,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "retention_parttime_4yr": {
+   "value": 249,
+   "zero": 8,
+   "missing": 90,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "retention_parttime_lt4yr": {
+   "value": 0,
+   "zero": 0,
+   "missing": 347,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "retention_fulltime_ipeds": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "retention_parttime_ipeds": {
+   "value": 249,
+   "zero": 8,
+   "missing": 90,
+   "suppressed": 0,
+   "invalid": 0
+  }
+ },
+ "fieldMissingRates": {
+  "admit_rate": 0.1009,
+  "admit_rate_all": 0.1009,
+  "applicants": 0.1009,
+  "admissions": 0.1009,
+  "enrolled_total": 0.1009,
+  "enrolled_fulltime": 0.1009,
+  "enrolled_parttime": 0.2161,
+  "sat_avg": 0.2392,
+  "sat_erw_25": 0.2565,
+  "sat_erw_75": 0.2565,
+  "sat_math_25": 0.2565,
+  "sat_math_75": 0.2565,
+  "sat_writing_25": 0.4813,
+  "sat_writing_75": 0.4813,
+  "act_composite_median": 0.2997,
+  "act_composite_25": 0.268,
+  "act_composite_75": 0.268,
+  "sat_submit_pct": 0.2334,
+  "act_submit_pct": 0.2334,
+  "grad_rate_150_4yr": 0.0922,
+  "grad_rate_150_lt4yr": 1.0,
+  "grad_rate_200_4yr": 0.0922,
+  "grad_rate_200_lt4yr": 1.0,
+  "grad_cohort_150": 0.0922,
+  "grad_cohort_ipeds": 0.0922,
+  "grad_completers_150_ipeds": 0.0922,
+  "net_price_pub": 0.4179,
+  "net_price_priv": 0.6686,
+  "net_price_pub_0_30k": 0.4352,
+  "net_price_pub_30_48k": 0.4236,
+  "net_price_pub_48_75k": 0.4207,
+  "net_price_pub_75_110k": 0.4265,
+  "net_price_pub_110k_plus": 0.4207,
+  "net_price_priv_0_30k": 0.6801,
+  "net_price_priv_30_48k": 0.6888,
+  "net_price_priv_48_75k": 0.6772,
+  "net_price_priv_75_110k": 0.6772,
+  "net_price_priv_110k_plus": 0.6715,
+  "tuition_in_state": 0.0865,
+  "tuition_out_state": 0.0865,
+  "cost_of_attendance": 0.0865,
+  "books_supplies": 0.0865,
+  "room_board_on": 0.1037,
+  "room_board_off": 0.1326,
+  "retention_fulltime_4yr": 0.0922,
+  "retention_fulltime_lt4yr": 1.0,
+  "retention_parttime_4yr": 0.2594,
+  "retention_parttime_lt4yr": 1.0,
+  "retention_fulltime_ipeds": 0.0922,
+  "retention_parttime_ipeds": 0.2594
+ },
+ "metricCount": 50,
+ "recordCount": 17350
+}

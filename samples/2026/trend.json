@@ -1,0 +1,80 @@
+{
+  "query": "/v1/trend?school_id=140&province=33&kind=major",
+  "response": {
+    "series": [
+      {
+        "series_key": "major|140||33|普通类一段|综合|-||001|临床医学类（含临床医学（协和）、临床医学（卓越医师科学班）专业）",
+        "kind": "major",
+        "points": {
+          "2026": {
+            "score_min": 700.0,
+            "score_min_status": "numeric",
+            "rank_min": 80.0,
+            "rank_min_status": "numeric"
+          }
+        },
+        "batch_name": "普通类一段",
+        "subject_category": "综合",
+        "admission_type": "-",
+        "special_group": null,
+        "major_code": "001",
+        "major_name": "临床医学类（含临床医学（协和）、临床医学（卓越医师科学班）专业）",
+        "years": [
+          2026
+        ],
+        "gaps": [],
+        "interpolated": false,
+        "comparable": false
+      },
+      {
+        "series_key": "major|140||33|普通类一段|综合|-||002|理科试验班（理科各专业）（含交叉工程等专业）",
+        "kind": "major",
+        "points": {
+          "2026": {
+            "score_min": 701.0,
+            "score_min_status": "numeric",
+            "rank_min": 75.0,
+            "rank_min_status": "numeric"
+          }
+        },
+        "batch_name": "普通类一段",
+        "subject_category": "综合",
+        "admission_type": "-",
+        "special_group": null,
+        "major_code": "002",
+        "major_name": "理科试验班（理科各专业）（含交叉工程等专业）",
+        "years": [
+          2026
+        ],
+        "gaps": [],
+        "interpolated": false,
+        "comparable": false
+      },
+      {
+        "series_key": "major|140||33|普通类一段|综合|-||003|文科试验班类（文科各专业）（含社会学等专业）",
+        "kind": "major",
+        "points": {
+          "2026": {
+            "score_min": 700.0,
+            "score_min_status": "numeric",
+            "rank_min": 77.0,
+            "rank_min_status": "numeric"
+          }
+        },
+        "batch_name": "普通类一段",
+        "subject_category": "综合",
+        "admission_type": "-",
+        "special_group": null,
+        "major_code": "003",
+        "major_name": "文科试验班类（文科各专业）（含社会学等专业）",
+        "years": [
+          2026
+        ],
+        "gaps": [],
+        "interpolated": false,
+        "comparable": false
+      }
+    ],
+    "count": 3
+  }
+}

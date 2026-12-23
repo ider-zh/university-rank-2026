@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q149990",
+ "institutions": [
+  {
+   "directory": [
+    "002894",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "195030"
+   ],
+   "name": "University of Rochester",
+   "opeid6": "002894",
+   "ranges": {
+    "CTOTALT_1": [
+     21380771,
+     326
+    ],
+    "CTOTALT_2": [
+     2592683,
+     46
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     15708238,
+     197
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15802570,
+     197
+    ],
+    "EARN_MDN_1YR": [
+     15959696,
+     197
+    ],
+    "EARN_MDN_4YR": [
+     15961627,
+     197
+    ],
+    "EARN_MDN_5YR": [
+     15962337,
+     197
+    ],
+    "EARN_MDN_7YR": [
+     15963802,
+     197
+    ],
+    "EARN_MDN_HI_1YR": [
+     16234198,
+     197
+    ],
+    "EARN_MDN_HI_2YR": [
+     16231404,
+     197
+    ],
+    "EARN_NE_MDN_3YR": [
+     16235703,
+     197
+    ]
+   },
+   "unitid": "195030",
+   "valid": {
+    "CTOTALT_1": 326,
+    "CTOTALT_2": 46,
+    "DEBT_ALL_STGP_ANY_MDN": 22,
+    "DEBT_ALL_STGP_EVAL_MDN": 30,
+    "EARN_MDN_1YR": 38,
+    "EARN_MDN_4YR": 34,
+    "EARN_MDN_5YR": 36,
+    "EARN_MDN_7YR": 24,
+    "EARN_MDN_HI_1YR": 32,
+    "EARN_MDN_HI_2YR": 27,
+    "EARN_NE_MDN_3YR": 20
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Rochester",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

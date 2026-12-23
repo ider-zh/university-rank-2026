@@ -1,0 +1,94 @@
+{
+ "baseUrl": "https://nces.ed.gov/ipeds/complete-data-files/",
+ "downloadedUtc": "2026-12-18T11:52:47Z",
+ "files": [
+  {
+   "table": "F2324_F1A",
+   "description": "Finance GASB (F1A), fiscal year ending 2024",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/F2324_F1A.zip",
+   "httpStatus": 200,
+   "bytes": 810532,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Tue, 30 Dec 2025 22:54:37 GMT",
+   "sha256": "1c82bfa01c4147ff9e8f9a0941d6abdba0f4a589ad7d1e65f388c6721af20f3b",
+   "file": "data\\updates\\us-edu-item105-ipeds\\raw\\F2324_F1A.zip"
+  },
+  {
+   "table": "F2324_F2",
+   "description": "Finance FASB (F2), fiscal year ending 2024",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/F2324_F2.zip",
+   "httpStatus": 200,
+   "bytes": 633332,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Tue, 30 Dec 2025 22:54:38 GMT",
+   "sha256": "80125175487e68790afb079d74a925aa7b81797d2406034829386dec3b71dc21",
+   "file": "data\\updates\\us-edu-item105-ipeds\\raw\\F2324_F2.zip"
+  },
+  {
+   "table": "F2324_F3",
+   "description": "Finance for-profit (F3), fiscal year ending 2024",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/F2324_F3.zip",
+   "httpStatus": 200,
+   "bytes": 255833,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Tue, 30 Dec 2025 22:54:39 GMT",
+   "sha256": "efd891edb557cd2d58ca7b8f75e0d79b34e796c003129191a37a45d370ea837e",
+   "file": "data\\updates\\us-edu-item105-ipeds\\raw\\F2324_F3.zip"
+  },
+  {
+   "table": "SFA2324",
+   "description": "Student Financial Aid, academic year 2023-24",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324.zip",
+   "httpStatus": 200,
+   "bytes": 791653,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Thu, 11 Dec 2025 16:17:13 GMT",
+   "sha256": "1cbcfb3194e68ce1fbca17812327c37c3a20c4cd03654c934dd50d02b18060bc",
+   "file": "data\\updates\\us-edu-item105-ipeds\\raw\\SFA2324.zip"
+  },
+  {
+   "table": "F2324_F1A_Dict",
+   "description": "Dictionary for F2324_F1A",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/F2324_F1A_Dict.zip",
+   "httpStatus": 200,
+   "bytes": 37876,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Tue, 30 Dec 2025 22:54:37 GMT",
+   "sha256": "09c87aa780fb836ffebe78d17462d50dbfaffa0a62a33a720febd4e2223c489e",
+   "file": "data\\updates\\us-edu-item105-ipeds\\raw\\F2324_F1A_Dict.zip"
+  },
+  {
+   "table": "F2324_F2_Dict",
+   "description": "Dictionary for F2324_F2",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/F2324_F2_Dict.zip",
+   "httpStatus": 200,
+   "bytes": 35983,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Tue, 30 Dec 2025 22:54:38 GMT",
+   "sha256": "72938fe5276033e274ea210530bbd750dfc40b986f879b3c5e3d98e944188862",
+   "file": "data\\updates\\us-edu-item105-ipeds\\raw\\F2324_F2_Dict.zip"
+  },
+  {
+   "table": "F2324_F3_Dict",
+   "description": "Dictionary for F2324_F3",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/F2324_F3_Dict.zip",
+   "httpStatus": 200,
+   "bytes": 26769,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Thu, 01 Jan 2026 22:26:08 GMT",
+   "sha256": "ee7283072de72853ab03dd85eaee03b4aea85f0ec7ab16e3a442c952dfe0bc73",
+   "file": "data\\updates\\us-edu-item105-ipeds\\raw\\F2324_F3_Dict.zip"
+  },
+  {
+   "table": "SFA2324_Dict",
+   "description": "Dictionary for SFA2324",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/SFA2324_Dict.zip",
+   "httpStatus": 200,
+   "bytes": 21107,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Wed, 10 Dec 2025 18:54:01 GMT",
+   "sha256": "2f65a2d1887dbd5286f4ea59dfab9fc0d21f0783df9c0c3ba48f73b4636d9bab",
+   "file": "data\\updates\\us-edu-item105-ipeds\\raw\\SFA2324_Dict.zip"
+  }
+ ]
+}

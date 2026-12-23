@@ -1,0 +1,2560 @@
+{
+  "version": 2,
+  "supersedes": "excluded-requirement-17.json",
+  "supersedesNote": "旧 17 条来自 1fb1a5d 的精确字符串比较，只保留实质差异；本文件从独立复跑 req24.jsonl 的原始 requirement 数组重建，共 24 条，其中同一集合仅顺序不同的条目单列，不能当作选科变化。旧文件保留不删，本文件为当前附件。",
+  "method": "按选科要求数组展开为科目与代码集合：中文按“、/，”切分，纯代码串按逗号切分；集合相同仅顺序不同记为 order_only，集合不同记为 substantive。",
+  "source": {
+    "path": "G:\\Users\\ider\\AppData\\Local\\gaokao-125-repro-38d5d0eb2114\\req24.jsonl",
+    "sha256": "8cdcb00aae32e474376f08aec060f860b4930e5585da37c4029c3d7ce79040a4",
+    "rows": 24
+  },
+  "counts": {
+    "total": 24,
+    "substantive": 21,
+    "orderOnly": 3,
+    "groupMin": 13,
+    "majorLine": 11
+  },
+  "items": [
+    {
+      "pair": 343,
+      "school": 581,
+      "province": 11,
+      "label": "group-min",
+      "diffType": "order_only",
+      "y2025": {
+        "path": "parts/special/school-581/year-2025/rows.jsonl",
+        "line": 120,
+        "shard": "public/data/gaokao-2025/11.json",
+        "shard_row": 3813,
+        "batch": "本科提前批A段",
+        "subject": "综合",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "477605",
+        "name": "（04）",
+        "requirement": [
+          "思想政治、历史(2科必选)",
+          "70003,70004",
+          ""
+        ],
+        "min": 616,
+        "rank": 8526,
+        "major": "国际事务与国际关系（以上专业办学地点:第一、二、三年在沙河校区，第四年在展览馆路校区）",
+        "code": "40",
+        "ids": [
+          1108,
+          1510678
+        ],
+        "campus_text": "（以上专业办学地点:第一、二、三年在沙河校区，第四年在展览馆路校区）",
+        "group_lines": [
+          {
+            "line": 35,
+            "shard": "public/data/gaokao-2025/11.json",
+            "shard_row": 1423,
+            "min": 616,
+            "rank": 8526,
+            "type": "普通类",
+            "name": "（04）",
+            "requirement": [
+              "思想政治、历史(2科必选)",
+              "70003,70004",
+              0
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-581/year-2026/rows.jsonl",
+        "line": 52,
+        "shard": "public/data/gaokao-2026/11.json",
+        "shard_row": 1894,
+        "batch": "本科提前批A段",
+        "subject": "综合",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "794954",
+        "name": "（04）",
+        "requirement": [
+          "历史、思想政治(2科必选)",
+          "70004,70003",
+          ""
+        ],
+        "min": 621,
+        "rank": 7683,
+        "major": "国际事务与国际关系（办学地点：第一、二、三年在沙河校区，第四年在展览馆路校区）",
+        "code": "40",
+        "ids": [
+          1108,
+          1510678
+        ],
+        "campus_text": "（办学地点：第一、二、三年在沙河校区，第四年在展览馆路校区）",
+        "group_lines": [
+          {
+            "line": 21,
+            "shard": "public/data/gaokao-2026/11.json",
+            "shard_row": 1511,
+            "min": 621,
+            "rank": 7903,
+            "type": "普通类",
+            "name": "（04）",
+            "requirement": [
+              "历史、思想政治(2科必选)",
+              "70004,70003",
+              0
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70003",
+        "70004",
+        "历史",
+        "思想政治"
+      ],
+      "normalizedTokens2026": [
+        "70003",
+        "70004",
+        "历史",
+        "思想政治"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "同一选科集合的不同书写顺序，不构成选科要求变化。"
+    },
+    {
+      "pair": 11441,
+      "school": 2554,
+      "province": 14,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-2554/year-2025/rows.jsonl",
+        "line": 156,
+        "shard": "public/data/gaokao-2025/14.json",
+        "shard_row": 12753,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "537778",
+        "name": "（302）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 443,
+        "rank": 104130,
+        "major": "新能源材料与器件（张家港）",
+        "code": "06",
+        "ids": [
+          1151,
+          82357
+        ],
+        "campus_text": "（张家港）",
+        "group_lines": [
+          {
+            "line": 33,
+            "shard": "public/data/gaokao-2025/14.json",
+            "shard_row": 3558,
+            "min": 443,
+            "rank": 104130,
+            "type": "普通类",
+            "name": "（302）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-2554/year-2026/rows.jsonl",
+        "line": 145,
+        "shard": "public/data/gaokao-2026/14.json",
+        "shard_row": 3744,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "748296",
+        "name": "（302）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 449,
+        "rank": 103240,
+        "major": "新能源材料与器件（张家港）",
+        "code": "06",
+        "ids": [
+          1151,
+          1748103
+        ],
+        "campus_text": "（张家港）",
+        "group_lines": [
+          {
+            "line": 34,
+            "shard": "public/data/gaokao-2026/14.json",
+            "shard_row": 3975,
+            "min": 438,
+            "rank": 109920,
+            "type": "普通类",
+            "name": "（302）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 11444,
+      "school": 2554,
+      "province": 14,
+      "label": "major-line",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-2554/year-2025/rows.jsonl",
+        "line": 147,
+        "shard": "public/data/gaokao-2025/14.json",
+        "shard_row": 12748,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "537778",
+        "name": "（302）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 449,
+        "rank": 99650,
+        "major": "机械电子工程（张家港）",
+        "code": "04",
+        "ids": [
+          149,
+          82359
+        ],
+        "campus_text": "（张家港）",
+        "group_lines": [
+          {
+            "line": 33,
+            "shard": "public/data/gaokao-2025/14.json",
+            "shard_row": 3558,
+            "min": 443,
+            "rank": 104130,
+            "type": "普通类",
+            "name": "（302）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-2554/year-2026/rows.jsonl",
+        "line": 158,
+        "shard": "public/data/gaokao-2026/14.json",
+        "shard_row": 3750,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "748296",
+        "name": "（302）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 443,
+        "rank": 106877,
+        "major": "机械电子工程（张家港）",
+        "code": "04",
+        "ids": [
+          149,
+          1748093
+        ],
+        "campus_text": "（张家港）",
+        "group_lines": [
+          {
+            "line": 34,
+            "shard": "public/data/gaokao-2026/14.json",
+            "shard_row": 3975,
+            "min": 438,
+            "rank": 109920,
+            "type": "普通类",
+            "name": "（302）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 11445,
+      "school": 2554,
+      "province": 14,
+      "label": "major-line",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-2554/year-2025/rows.jsonl",
+        "line": 151,
+        "shard": "public/data/gaokao-2025/14.json",
+        "shard_row": 12749,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "537778",
+        "name": "（302）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 444,
+        "rank": 103356,
+        "major": "焊接技术与工程（张家港）",
+        "code": "05",
+        "ids": [
+          1148,
+          82360
+        ],
+        "campus_text": "（张家港）",
+        "group_lines": [
+          {
+            "line": 33,
+            "shard": "public/data/gaokao-2025/14.json",
+            "shard_row": 3558,
+            "min": 443,
+            "rank": 104130,
+            "type": "普通类",
+            "name": "（302）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-2554/year-2026/rows.jsonl",
+        "line": 167,
+        "shard": "public/data/gaokao-2026/14.json",
+        "shard_row": 3752,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "748296",
+        "name": "（302）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 439,
+        "rank": 109313,
+        "major": "焊接技术与工程（张家港）",
+        "code": "05",
+        "ids": [
+          1148,
+          1748102
+        ],
+        "campus_text": "（张家港）",
+        "group_lines": [
+          {
+            "line": 34,
+            "shard": "public/data/gaokao-2026/14.json",
+            "shard_row": 3975,
+            "min": 438,
+            "rank": 109920,
+            "type": "普通类",
+            "name": "（302）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 11446,
+      "school": 2554,
+      "province": 14,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-2554/year-2025/rows.jsonl",
+        "line": 152,
+        "shard": "public/data/gaokao-2025/14.json",
+        "shard_row": 12750,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "537778",
+        "name": "（302）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 444,
+        "rank": 103356,
+        "major": "能源与动力工程（张家港）",
+        "code": "07",
+        "ids": [
+          163,
+          82353
+        ],
+        "campus_text": "（张家港）",
+        "group_lines": [
+          {
+            "line": 33,
+            "shard": "public/data/gaokao-2025/14.json",
+            "shard_row": 3558,
+            "min": 443,
+            "rank": 104130,
+            "type": "普通类",
+            "name": "（302）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-2554/year-2026/rows.jsonl",
+        "line": 171,
+        "shard": "public/data/gaokao-2026/14.json",
+        "shard_row": 3754,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "748296",
+        "name": "（302）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 438,
+        "rank": 109920,
+        "major": "能源与动力工程（张家港）",
+        "code": "07",
+        "ids": [
+          163,
+          1748094
+        ],
+        "campus_text": "（张家港）",
+        "group_lines": [
+          {
+            "line": 34,
+            "shard": "public/data/gaokao-2026/14.json",
+            "shard_row": 3975,
+            "min": 438,
+            "rank": 109920,
+            "type": "普通类",
+            "name": "（302）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 12575,
+      "school": 106,
+      "province": 15,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-106/year-2025/rows.jsonl",
+        "line": 591,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 595,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "539176",
+        "name": "（005）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 601,
+        "rank": 6027,
+        "major": "工业工程（珠海校区）（外语语种：不限）",
+        "code": "5E",
+        "ids": [
+          319,
+          4812
+        ],
+        "campus_text": "（珠海校区）（外语语种：不限）",
+        "group_lines": [
+          {
+            "line": 104,
+            "shard": "public/data/gaokao-2025/15.json",
+            "shard_row": 229,
+            "min": 601,
+            "rank": 6184,
+            "type": "普通类",
+            "name": "（005）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-106/year-2026/rows.jsonl",
+        "line": 259,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 650,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "634571",
+        "name": "（009）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 587,
+        "rank": 8340,
+        "major": "工业工程（珠海校区）",
+        "code": "5E",
+        "ids": [
+          319,
+          4812
+        ],
+        "campus_text": "（珠海校区）",
+        "group_lines": [
+          {
+            "line": 178,
+            "shard": "public/data/gaokao-2026/15.json",
+            "shard_row": 243,
+            "min": 585,
+            "rank": 8683,
+            "type": "普通类",
+            "name": "（009）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 14972,
+      "school": 3271,
+      "province": 15,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-3271/year-2025/rows.jsonl",
+        "line": 131,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 11720,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group_status": "present",
+        "special_group": "545124",
+        "name": "（040）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 319,
+        "rank": 79099,
+        "major": "民族预科班（专项类）（办学地点：康巴什校区：鄂尔多斯大街东1号；东胜校区：科技教育创业园。）（预科培养地点：康巴什校区）（专项类）",
+        "code": "F9",
+        "ids": [
+          2732,
+          2170186
+        ],
+        "campus_text": "（专项类）（办学地点：康巴什校区：鄂尔多斯大街东1号；东胜校区：科技教育创业园。）（预科培养地点：康巴什校区）",
+        "group_lines": [
+          {
+            "line": 39,
+            "shard": "public/data/gaokao-2025/15.json",
+            "shard_row": 3590,
+            "min": 319,
+            "rank": 79099,
+            "type": "专项类",
+            "name": "（040）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-3271/year-2026/rows.jsonl",
+        "line": 65,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 12001,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group_status": "present",
+        "special_group": "640669",
+        "name": "（045）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 323,
+        "rank": 77895,
+        "major": "民族预科班（专项类）（康巴什校区：康巴什区鄂尔多斯大街东1号；东胜校区：东胜区科技教育创业园。预科培养地点：康巴什校区）（专项类）",
+        "code": "F9",
+        "ids": [
+          2732,
+          2170186
+        ],
+        "campus_text": "（专项类）（康巴什校区：康巴什区鄂尔多斯大街东1号；东胜校区：东胜区科技教育创业园。预科培养地点：康巴什校区）",
+        "group_lines": [
+          {
+            "line": 54,
+            "shard": "public/data/gaokao-2026/15.json",
+            "shard_row": 4070,
+            "min": 323,
+            "rank": 77895,
+            "type": "预科（专项类）",
+            "name": "（045）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 16570,
+      "school": 86,
+      "province": 15,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-86/year-2025/rows.jsonl",
+        "line": 1012,
+        "shard": "public/data/gaokao-2025/15.json",
+        "shard_row": 19861,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group_status": "present",
+        "special_group": "539096",
+        "name": "（018）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 546,
+        "rank": 17327,
+        "major": "民族预科班（专项类）（纺织工程）（办学地点：江南大学蠡湖校区）（预科培养地点：江南大学蠡湖校区）（专项类）",
+        "code": "F1",
+        "ids": [
+          2732,
+          2170174
+        ],
+        "campus_text": "（专项类）（纺织工程）（办学地点：江南大学蠡湖校区）（预科培养地点：江南大学蠡湖校区）",
+        "group_lines": [
+          {
+            "line": 450,
+            "shard": "public/data/gaokao-2025/15.json",
+            "shard_row": 6273,
+            "min": 546,
+            "rank": 17327,
+            "type": "专项类",
+            "name": "（018）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-86/year-2026/rows.jsonl",
+        "line": 1044,
+        "shard": "public/data/gaokao-2026/15.json",
+        "shard_row": 20580,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "专项类",
+        "group_status": "present",
+        "special_group": "634469",
+        "name": "（019）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 548,
+        "rank": 16198,
+        "major": "民族预科班（纺织工程）（专项类）（江南大学蠡湖校区预科培养地点：江南大学蠡湖校区）（专项类）",
+        "code": "F1",
+        "ids": [
+          2732,
+          2170174
+        ],
+        "campus_text": "（纺织工程）（专项类）（江南大学蠡湖校区预科培养地点：江南大学蠡湖校区）",
+        "group_lines": [
+          {
+            "line": 509,
+            "shard": "public/data/gaokao-2026/15.json",
+            "shard_row": 7088,
+            "min": 548,
+            "rank": 16198,
+            "type": "预科（专项类）",
+            "name": "（019）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 22877,
+      "school": 1139,
+      "province": 22,
+      "label": "major-line",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-1139/year-2025/rows.jsonl",
+        "line": 265,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 928,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "481477",
+        "name": "（003）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 483,
+        "rank": 31004,
+        "major": "治安学（只招男生）",
+        "code": "005",
+        "ids": [
+          24,
+          48715
+        ],
+        "campus_text": "（只招男生）",
+        "group_lines": [
+          {
+            "line": 28,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 275,
+            "min": 453,
+            "rank": 39671,
+            "type": "普通类",
+            "name": "（003）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-1139/year-2026/rows.jsonl",
+        "line": 79,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 950,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "649979",
+        "name": "（003政）",
+        "requirement": [
+          "首选物理，再选思想政治",
+          "70003",
+          "70000"
+        ],
+        "min": 467,
+        "rank": 33429,
+        "major": "治安学（面向地方公安机关入警就业）（只招男生）",
+        "code": "005",
+        "ids": [
+          24,
+          48715
+        ],
+        "campus_text": "（面向地方公安机关入警就业）（只招男生）",
+        "group_lines": [
+          {
+            "line": 106,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 292,
+            "min": 464,
+            "rank": 34219,
+            "type": "男生",
+            "name": "（003政）",
+            "requirement": [
+              "首选物理，再选思想政治",
+              "70003",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70003",
+        "再选思想政治",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 23017,
+      "school": 1226,
+      "province": 22,
+      "label": "major-line",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-1226/year-2025/rows.jsonl",
+        "line": 242,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 1534,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "481563",
+        "name": "（001）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 583,
+        "rank": 8123,
+        "major": "物流管理（只招男生）（军事物流管理初级指挥与技术军官）",
+        "code": "011",
+        "ids": [
+          317,
+          2167006
+        ],
+        "campus_text": "（只招男生）（军事物流管理初级指挥与技术军官）",
+        "group_lines": [
+          {
+            "line": 77,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 427,
+            "min": 549,
+            "rank": 14551,
+            "type": "普通类",
+            "name": "（001）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-1226/year-2026/rows.jsonl",
+        "line": 35,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 1572,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "650185",
+        "name": "（001不限）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 587,
+        "rank": 7910,
+        "major": "物流管理（军事物流仓储管理初级指挥与技术军官）（只招英语考生）（只招男生）（通用标准合格,执行特殊类型控制线）",
+        "code": "011",
+        "ids": [
+          317,
+          2167006
+        ],
+        "campus_text": "（军事物流仓储管理初级指挥与技术军官）（只招英语考生）（只招男生）（通用标准合格,执行特殊类型控制线）",
+        "group_lines": [
+          {
+            "line": 59,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 458,
+            "min": 586,
+            "rank": 8049,
+            "type": "男生",
+            "name": "（001不限）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 23137,
+      "school": 1311,
+      "province": 22,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-1311/year-2025/rows.jsonl",
+        "line": 145,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 2417,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "481685",
+        "name": "（001）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 577,
+        "rank": 9138,
+        "major": "大数据管理与应用（只招男生）（数据管理初级技术军官）",
+        "code": "005",
+        "ids": [
+          8428,
+          2167398
+        ],
+        "campus_text": "（只招男生）（数据管理初级技术军官）",
+        "group_lines": [
+          {
+            "line": 82,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 641,
+            "min": 577,
+            "rank": 8978,
+            "type": "男生",
+            "name": "（001）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-1311/year-2026/rows.jsonl",
+        "line": 16,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 2434,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "650197",
+        "name": "（001不限）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 605,
+        "rank": 5473,
+        "major": "大数据管理与应用（数据管理初级技术军官）（只招英语考生）（只招男生）（通用标准合格,执行特殊类型控制线）",
+        "code": "005",
+        "ids": [
+          8428,
+          2167398
+        ],
+        "campus_text": "（数据管理初级技术军官）（只招英语考生）（只招男生）（通用标准合格,执行特殊类型控制线）",
+        "group_lines": [
+          {
+            "line": 26,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 713,
+            "min": 605,
+            "rank": 5473,
+            "type": "男生",
+            "name": "（001不限）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 23140,
+      "school": 1312,
+      "province": 22,
+      "label": "major-line",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-1312/year-2025/rows.jsonl",
+        "line": 625,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 2428,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "481686",
+        "name": "（001）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 539,
+        "rank": 16646,
+        "major": "工程管理",
+        "code": "007",
+        "ids": [
+          294,
+          1733484
+        ],
+        "campus_text": null,
+        "group_lines": [
+          {
+            "line": 136,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 645,
+            "min": 524,
+            "rank": 20217,
+            "type": "普通类",
+            "name": "（001）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-1312/year-2026/rows.jsonl",
+        "line": 143,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 2443,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "650189",
+        "name": "（001不限）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 559,
+        "rank": 12430,
+        "major": "工程管理（只招英语考生）（全国人防建筑施工组织管理与监理工程师,全国人防系统定向招生对象应当符合生源地高考报名条件且为中共党员或者共青团员的普通高中应届毕业生,学员入校后不参军,毕业后面向人防系统自主就业）",
+        "code": "007",
+        "ids": [
+          294,
+          1733484
+        ],
+        "campus_text": "（只招英语考生）（全国人防建筑施工组织管理与监理工程师,全国人防系统定向招生对象应当符合生源地高考报名条件且为中共党员或者共青团员的普通高中应届毕业生,学员入校后不参军,毕业后面向人防系统自主就业）",
+        "group_lines": [
+          {
+            "line": 110,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 716,
+            "min": 543,
+            "rank": 15527,
+            "type": "定向",
+            "name": "（001不限）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "req",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 23141,
+      "school": 1312,
+      "province": 22,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-1312/year-2025/rows.jsonl",
+        "line": 631,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 2430,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "481686",
+        "name": "（001）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 533,
+        "rank": 18072,
+        "major": "建筑学",
+        "code": "006",
+        "ids": [
+          241,
+          1599149
+        ],
+        "campus_text": null,
+        "group_lines": [
+          {
+            "line": 136,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 645,
+            "min": 524,
+            "rank": 20217,
+            "type": "普通类",
+            "name": "（001）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-1312/year-2026/rows.jsonl",
+        "line": 145,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 2445,
+        "batch": "提前批A段",
+        "subject": "物理类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "650189",
+        "name": "（001不限）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 543,
+        "rank": 15527,
+        "major": "建筑学（学制5年）（只招英语考生）（全国人防工程建筑设计工程师,全国人防系统定向招生对象应当符合生源地高考报名条件且为中共党员或者共青团员的普通高中应届毕业生,学员入校后不参军,毕业后面向人防系统自主就业）",
+        "code": "006",
+        "ids": [
+          241,
+          1599149
+        ],
+        "campus_text": "（学制5年）（只招英语考生）（全国人防工程建筑设计工程师,全国人防系统定向招生对象应当符合生源地高考报名条件且为中共党员或者共青团员的普通高中应届毕业生,学员入校后不参军,毕业后面向人防系统自主就业）",
+        "group_lines": [
+          {
+            "line": 110,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 716,
+            "min": 543,
+            "rank": 15527,
+            "type": "定向",
+            "name": "（001不限）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "req",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 23241,
+      "school": 142,
+      "province": 22,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-142/year-2025/rows.jsonl",
+        "line": 181,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 3038,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "国家公费师范生",
+        "group_status": "present",
+        "special_group": "478938",
+        "name": "（002）",
+        "requirement": [
+          "首选历史，再选思想政治",
+          "70003",
+          "70004"
+        ],
+        "min": 618,
+        "rank": 657,
+        "major": "心理学（国家公费师范生）（师范类）（国家公费师范生）",
+        "code": "009",
+        "ids": [
+          140,
+          7372
+        ],
+        "campus_text": "（国家公费师范生）（师范类）",
+        "group_lines": [
+          {
+            "line": 82,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 773,
+            "min": 618,
+            "rank": 657,
+            "type": "国家公费师范生",
+            "name": "（002）",
+            "requirement": [
+              "首选历史，再选思想政治",
+              "70003",
+              70004
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-142/year-2026/rows.jsonl",
+        "line": 319,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 3058,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "国家公费师范生",
+        "group_status": "present",
+        "special_group": "650012",
+        "name": "（002不限）",
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "min": 605,
+        "rank": 863,
+        "major": "心理学（师范类）（国家公费师范生）（国家公费师范生）",
+        "code": "009",
+        "ids": [
+          140,
+          7372
+        ],
+        "campus_text": "（师范类）（国家公费师范生）",
+        "group_lines": [
+          {
+            "line": 129,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 872,
+            "min": 605,
+            "rank": 863,
+            "type": "国家公费师范生",
+            "name": "（002不限）",
+            "requirement": [
+              "首选历史，再选不限",
+              "70008",
+              70004
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70003",
+        "70004",
+        "再选思想政治",
+        "首选历史"
+      ],
+      "normalizedTokens2026": [
+        "70004",
+        "70008",
+        "再选不限",
+        "首选历史"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 25802,
+      "school": 581,
+      "province": 22,
+      "label": "major-line",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-581/year-2025/rows.jsonl",
+        "line": 83,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 15536,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "480652",
+        "name": "（001）",
+        "requirement": [
+          "首选历史，再选思想政治",
+          "70003",
+          "70004"
+        ],
+        "min": 621,
+        "rank": 583,
+        "major": "法学",
+        "code": "001",
+        "ids": [
+          14,
+          31172
+        ],
+        "campus_text": null,
+        "group_lines": [
+          {
+            "line": 81,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 4004,
+            "min": 594,
+            "rank": 1386,
+            "type": "普通类",
+            "name": "（001）",
+            "requirement": [
+              "首选历史，再选思想政治",
+              "70003",
+              70004
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-581/year-2026/rows.jsonl",
+        "line": 73,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 15256,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "650152",
+        "name": "（001不限）",
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "min": 617,
+        "rank": 582,
+        "major": "法学（需口试）",
+        "code": "001",
+        "ids": [
+          14,
+          31172
+        ],
+        "campus_text": "（需口试）",
+        "group_lines": [
+          {
+            "line": 74,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 4463,
+            "min": 584,
+            "rank": 1537,
+            "type": "普通类",
+            "name": "（001不限）",
+            "requirement": [
+              "首选历史，再选不限",
+              "70008",
+              70004
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70003",
+        "70004",
+        "再选思想政治",
+        "首选历史"
+      ],
+      "normalizedTokens2026": [
+        "70004",
+        "70008",
+        "再选不限",
+        "首选历史"
+      ],
+      "sourceReason": "req",
+      "jackReason": "req",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 25803,
+      "school": 581,
+      "province": 22,
+      "label": "major-line",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-581/year-2025/rows.jsonl",
+        "line": 176,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 15539,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "480652",
+        "name": "（001）",
+        "requirement": [
+          "首选历史，再选思想政治",
+          "70003",
+          "70004"
+        ],
+        "min": 600,
+        "rank": 1175,
+        "major": "翻译",
+        "code": "007",
+        "ids": [
+          105,
+          31169
+        ],
+        "campus_text": null,
+        "group_lines": [
+          {
+            "line": 81,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 4004,
+            "min": 594,
+            "rank": 1386,
+            "type": "普通类",
+            "name": "（001）",
+            "requirement": [
+              "首选历史，再选思想政治",
+              "70003",
+              70004
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-581/year-2026/rows.jsonl",
+        "line": 108,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 15257,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "650152",
+        "name": "（001不限）",
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "min": 612,
+        "rank": 681,
+        "major": "翻译（只招英语考生）（需口试）",
+        "code": "007",
+        "ids": [
+          105,
+          31169
+        ],
+        "campus_text": "（只招英语考生）（需口试）",
+        "group_lines": [
+          {
+            "line": 74,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 4463,
+            "min": 584,
+            "rank": 1537,
+            "type": "普通类",
+            "name": "（001不限）",
+            "requirement": [
+              "首选历史，再选不限",
+              "70008",
+              70004
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70003",
+        "70004",
+        "再选思想政治",
+        "首选历史"
+      ],
+      "normalizedTokens2026": [
+        "70004",
+        "70008",
+        "再选不限",
+        "首选历史"
+      ],
+      "sourceReason": "req",
+      "jackReason": "req",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 25805,
+      "school": 581,
+      "province": 22,
+      "label": "major-line",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-581/year-2025/rows.jsonl",
+        "line": 181,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 15541,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "480652",
+        "name": "（001）",
+        "requirement": [
+          "首选历史，再选思想政治",
+          "70003",
+          "70004"
+        ],
+        "min": 598,
+        "rank": 1249,
+        "major": "法语",
+        "code": "004",
+        "ids": [
+          48,
+          31170
+        ],
+        "campus_text": null,
+        "group_lines": [
+          {
+            "line": 81,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 4004,
+            "min": 594,
+            "rank": 1386,
+            "type": "普通类",
+            "name": "（001）",
+            "requirement": [
+              "首选历史，再选思想政治",
+              "70003",
+              70004
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-581/year-2026/rows.jsonl",
+        "line": 138,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 15259,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "650152",
+        "name": "（001不限）",
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "min": 605,
+        "rank": 863,
+        "major": "法语（法语国家研究）（需口试）",
+        "code": "004",
+        "ids": [
+          48,
+          31170
+        ],
+        "campus_text": "（法语国家研究）（需口试）",
+        "group_lines": [
+          {
+            "line": 74,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 4463,
+            "min": 584,
+            "rank": 1537,
+            "type": "普通类",
+            "name": "（001不限）",
+            "requirement": [
+              "首选历史，再选不限",
+              "70008",
+              70004
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70003",
+        "70004",
+        "再选思想政治",
+        "首选历史"
+      ],
+      "normalizedTokens2026": [
+        "70004",
+        "70008",
+        "再选不限",
+        "首选历史"
+      ],
+      "sourceReason": "req",
+      "jackReason": "req",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 25806,
+      "school": 581,
+      "province": 22,
+      "label": "major-line",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-581/year-2025/rows.jsonl",
+        "line": 180,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 15540,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "480652",
+        "name": "（001）",
+        "requirement": [
+          "首选历史，再选思想政治",
+          "70003",
+          "70004"
+        ],
+        "min": 599,
+        "rank": 1213,
+        "major": "西班牙语",
+        "code": "005",
+        "ids": [
+          49,
+          31168
+        ],
+        "campus_text": null,
+        "group_lines": [
+          {
+            "line": 81,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 4004,
+            "min": 594,
+            "rank": 1386,
+            "type": "普通类",
+            "name": "（001）",
+            "requirement": [
+              "首选历史，再选思想政治",
+              "70003",
+              70004
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-581/year-2026/rows.jsonl",
+        "line": 160,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 15261,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "650152",
+        "name": "（001不限）",
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "min": 598,
+        "rank": 1082,
+        "major": "西班牙语（西语国家研究）（需口试）",
+        "code": "005",
+        "ids": [
+          49,
+          31168
+        ],
+        "campus_text": "（西语国家研究）（需口试）",
+        "group_lines": [
+          {
+            "line": 74,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 4463,
+            "min": 584,
+            "rank": 1537,
+            "type": "普通类",
+            "name": "（001不限）",
+            "requirement": [
+              "首选历史，再选不限",
+              "70008",
+              70004
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70003",
+        "70004",
+        "再选思想政治",
+        "首选历史"
+      ],
+      "normalizedTokens2026": [
+        "70004",
+        "70008",
+        "再选不限",
+        "首选历史"
+      ],
+      "sourceReason": "req",
+      "jackReason": "req",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 25807,
+      "school": 581,
+      "province": 22,
+      "label": "major-line",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-581/year-2025/rows.jsonl",
+        "line": 145,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 15538,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "480652",
+        "name": "（001）",
+        "requirement": [
+          "首选历史，再选思想政治",
+          "70003",
+          "70004"
+        ],
+        "min": 611,
+        "rank": 848,
+        "major": "英语",
+        "code": "003",
+        "ids": [
+          45,
+          31167
+        ],
+        "campus_text": null,
+        "group_lines": [
+          {
+            "line": 81,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 4004,
+            "min": 594,
+            "rank": 1386,
+            "type": "普通类",
+            "name": "（001）",
+            "requirement": [
+              "首选历史，再选思想政治",
+              "70003",
+              70004
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-581/year-2026/rows.jsonl",
+        "line": 162,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 15262,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "650152",
+        "name": "（001不限）",
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "min": 596,
+        "rank": 1140,
+        "major": "英语（只招英语考生）（需口试）",
+        "code": "003",
+        "ids": [
+          45,
+          31167
+        ],
+        "campus_text": "（只招英语考生）（需口试）",
+        "group_lines": [
+          {
+            "line": 74,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 4463,
+            "min": 584,
+            "rank": 1537,
+            "type": "普通类",
+            "name": "（001不限）",
+            "requirement": [
+              "首选历史，再选不限",
+              "70008",
+              70004
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70003",
+        "70004",
+        "再选思想政治",
+        "首选历史"
+      ],
+      "normalizedTokens2026": [
+        "70004",
+        "70008",
+        "再选不限",
+        "首选历史"
+      ],
+      "sourceReason": "req",
+      "jackReason": "req",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 25808,
+      "school": 581,
+      "province": 22,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-581/year-2025/rows.jsonl",
+        "line": 190,
+        "shard": "public/data/gaokao-2025/22.json",
+        "shard_row": 15542,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "480652",
+        "name": "（001）",
+        "requirement": [
+          "首选历史，再选思想政治",
+          "70003",
+          "70004"
+        ],
+        "min": 594,
+        "rank": 1386,
+        "major": "日语",
+        "code": "006",
+        "ids": [
+          51,
+          31171
+        ],
+        "campus_text": null,
+        "group_lines": [
+          {
+            "line": 81,
+            "shard": "public/data/gaokao-2025/22.json",
+            "shard_row": 4004,
+            "min": 594,
+            "rank": 1386,
+            "type": "普通类",
+            "name": "（001）",
+            "requirement": [
+              "首选历史，再选思想政治",
+              "70003",
+              70004
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-581/year-2026/rows.jsonl",
+        "line": 169,
+        "shard": "public/data/gaokao-2026/22.json",
+        "shard_row": 15263,
+        "batch": "提前批A段",
+        "subject": "历史类",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "650152",
+        "name": "（001不限）",
+        "requirement": [
+          "首选历史，再选不限",
+          "70008",
+          "70004"
+        ],
+        "min": 584,
+        "rank": 1537,
+        "major": "日语（日本研究）（需口试）",
+        "code": "006",
+        "ids": [
+          51,
+          31171
+        ],
+        "campus_text": "（日本研究）（需口试）",
+        "group_lines": [
+          {
+            "line": 74,
+            "shard": "public/data/gaokao-2026/22.json",
+            "shard_row": 4463,
+            "min": 584,
+            "rank": 1537,
+            "type": "普通类",
+            "name": "（001不限）",
+            "requirement": [
+              "首选历史，再选不限",
+              "70008",
+              70004
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70003",
+        "70004",
+        "再选思想政治",
+        "首选历史"
+      ],
+      "normalizedTokens2026": [
+        "70004",
+        "70008",
+        "再选不限",
+        "首选历史"
+      ],
+      "sourceReason": "req",
+      "jackReason": "req",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 51041,
+      "school": 464,
+      "province": 41,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-464/year-2025/rows.jsonl",
+        "line": 477,
+        "shard": "public/data/gaokao-2025/41.json",
+        "shard_row": 31195,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "少数民族预科班",
+        "group_status": "present",
+        "special_group": "501712",
+        "name": "（801）",
+        "requirement": [
+          "首选物理，再选化学",
+          "70001",
+          "70000"
+        ],
+        "min": 505,
+        "rank": 199910,
+        "major": "预科班（少数民族预科班）（预科培养地点、可升入的本科专业及学费标准等，请咨询院校）（少数民族预科班）",
+        "code": "YK",
+        "ids": [
+          2740,
+          145149
+        ],
+        "campus_text": "（少数民族预科班）（预科培养地点、可升入的本科专业及学费标准等，请咨询院校）",
+        "group_lines": [
+          {
+            "line": 73,
+            "shard": "public/data/gaokao-2025/41.json",
+            "shard_row": 7631,
+            "min": 505,
+            "rank": 199910,
+            "type": "少数民族预科班",
+            "name": "（801）",
+            "requirement": [
+              "首选物理，再选化学",
+              "70001",
+              70000
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-464/year-2026/rows.jsonl",
+        "line": 601,
+        "shard": "public/data/gaokao-2026/41.json",
+        "shard_row": 11031,
+        "batch": "本科批",
+        "subject": "物理类",
+        "type": "少数民族预科班",
+        "group_status": "present",
+        "special_group": "753132",
+        "name": "（801）",
+        "requirement": [
+          "首选物理，再选不限",
+          "70008",
+          "70000"
+        ],
+        "min": 469,
+        "rank": 257166,
+        "major": "预科班（少数民族预科班）（预科组）（预科培养地点、可升入的本科专业及学费标准等，请咨询院校）（少数民族预科班）",
+        "code": "YK",
+        "ids": [
+          2740,
+          145149
+        ],
+        "campus_text": "（少数民族预科班）（预科组）（预科培养地点、可升入的本科专业及学费标准等，请咨询院校）",
+        "group_lines": [
+          {
+            "line": 103,
+            "shard": "public/data/gaokao-2026/41.json",
+            "shard_row": 6190,
+            "min": 469,
+            "rank": 257166,
+            "type": "少数民族预科班",
+            "name": "（801）",
+            "requirement": [
+              "首选物理，再选不限",
+              "70008",
+              70000
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70001",
+        "再选化学",
+        "首选物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70008",
+        "再选不限",
+        "首选物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    },
+    {
+      "pair": 56628,
+      "school": 142,
+      "province": 46,
+      "label": "major-line",
+      "diffType": "order_only",
+      "y2025": {
+        "path": "parts/special/school-142/year-2025/rows.jsonl",
+        "line": 8,
+        "shard": "public/data/gaokao-2025/46.json",
+        "shard_row": 2261,
+        "batch": "本科提前批",
+        "subject": "综合",
+        "type": "国家公费师范生",
+        "group_status": "present",
+        "special_group": "524956",
+        "name": "（04）",
+        "requirement": [
+          "化学、物理(2科必选)",
+          "70001,70000",
+          ""
+        ],
+        "min": 677,
+        "rank": 2962,
+        "major": "化学（国家公费师范生）",
+        "code": "07",
+        "ids": [
+          121,
+          101707
+        ],
+        "campus_text": null,
+        "group_lines": [
+          {
+            "line": 293,
+            "shard": "public/data/gaokao-2025/46.json",
+            "shard_row": 601,
+            "min": 631,
+            "rank": 7322,
+            "type": "普通类",
+            "name": "（04）",
+            "requirement": [
+              "化学、物理(2科必选)",
+              "70001,70000",
+              0
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-142/year-2026/rows.jsonl",
+        "line": 4,
+        "shard": "public/data/gaokao-2026/46.json",
+        "shard_row": 670,
+        "batch": "本科提前批",
+        "subject": "综合",
+        "type": "国家公费师范生",
+        "group_status": "present",
+        "special_group": "802419",
+        "name": "（05）",
+        "requirement": [
+          "物理、化学(2科必选)",
+          "70000,70001",
+          ""
+        ],
+        "min": 725,
+        "rank": 991,
+        "major": "化学（国家公费师范生）（属国家公费师范生计划;本研衔接;履约任教到三亚市、屯昌县）（国家公费师范生）",
+        "code": "07",
+        "ids": [
+          121,
+          101707
+        ],
+        "campus_text": "（国家公费师范生）（属国家公费师范生计划;本研衔接;履约任教到三亚市、屯昌县）",
+        "group_lines": [
+          {
+            "line": 3,
+            "shard": "public/data/gaokao-2026/46.json",
+            "shard_row": 697,
+            "min": 710,
+            "rank": 1435,
+            "type": "国家公费师范生",
+            "name": "（05）",
+            "requirement": [
+              "物理、化学(2科必选)",
+              "70000,70001",
+              0
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70001",
+        "化学",
+        "物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70001",
+        "化学",
+        "物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "同一选科集合的不同书写顺序，不构成选科要求变化。"
+    },
+    {
+      "pair": 56629,
+      "school": 142,
+      "province": 46,
+      "label": "group-min",
+      "diffType": "order_only",
+      "y2025": {
+        "path": "parts/special/school-142/year-2025/rows.jsonl",
+        "line": 9,
+        "shard": "public/data/gaokao-2025/46.json",
+        "shard_row": 2262,
+        "batch": "本科提前批",
+        "subject": "综合",
+        "type": "国家公费师范生",
+        "group_status": "present",
+        "special_group": "524956",
+        "name": "（04）",
+        "requirement": [
+          "化学、物理(2科必选)",
+          "70001,70000",
+          ""
+        ],
+        "min": 658,
+        "rank": 4406,
+        "major": "数学与应用数学（国家公费师范生）",
+        "code": "06",
+        "ids": [
+          116,
+          7370
+        ],
+        "campus_text": null,
+        "group_lines": [
+          {
+            "line": 293,
+            "shard": "public/data/gaokao-2025/46.json",
+            "shard_row": 601,
+            "min": 631,
+            "rank": 7322,
+            "type": "普通类",
+            "name": "（04）",
+            "requirement": [
+              "化学、物理(2科必选)",
+              "70001,70000",
+              0
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-142/year-2026/rows.jsonl",
+        "line": 5,
+        "shard": "public/data/gaokao-2026/46.json",
+        "shard_row": 671,
+        "batch": "本科提前批",
+        "subject": "综合",
+        "type": "国家公费师范生",
+        "group_status": "present",
+        "special_group": "802419",
+        "name": "（05）",
+        "requirement": [
+          "物理、化学(2科必选)",
+          "70000,70001",
+          ""
+        ],
+        "min": 710,
+        "rank": 1435,
+        "major": "数学与应用数学（国家公费师范生）（属国家公费师范生计划;本研衔接;履约任教到海口市、五指山市、定安县）（国家公费师范生）",
+        "code": "06",
+        "ids": [
+          116,
+          7370
+        ],
+        "campus_text": "（国家公费师范生）（属国家公费师范生计划;本研衔接;履约任教到海口市、五指山市、定安县）",
+        "group_lines": [
+          {
+            "line": 3,
+            "shard": "public/data/gaokao-2026/46.json",
+            "shard_row": 697,
+            "min": 710,
+            "rank": 1435,
+            "type": "国家公费师范生",
+            "name": "（05）",
+            "requirement": [
+              "物理、化学(2科必选)",
+              "70000,70001",
+              0
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70000",
+        "70001",
+        "化学",
+        "物理"
+      ],
+      "normalizedTokens2026": [
+        "70000",
+        "70001",
+        "化学",
+        "物理"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "同一选科集合的不同书写顺序，不构成选科要求变化。"
+    },
+    {
+      "pair": 56993,
+      "school": 408,
+      "province": 46,
+      "label": "group-min",
+      "diffType": "substantive",
+      "y2025": {
+        "path": "parts/special/school-408/year-2025/rows.jsonl",
+        "line": 1,
+        "shard": "public/data/gaokao-2025/46.json",
+        "shard_row": 9304,
+        "batch": "本科批",
+        "subject": "综合",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "525568",
+        "name": "（04）",
+        "requirement": [
+          "地理必选",
+          "70005",
+          ""
+        ],
+        "min": 571,
+        "rank": 18255,
+        "major": "地理科学（师范类）",
+        "code": "15",
+        "ids": [
+          124,
+          21268
+        ],
+        "campus_text": "（师范类）",
+        "group_lines": [
+          {
+            "line": 1,
+            "shard": "public/data/gaokao-2025/46.json",
+            "shard_row": 2248,
+            "min": 571,
+            "rank": 18255,
+            "type": "普通类",
+            "name": "（04）",
+            "requirement": [
+              "地理必选",
+              "70005",
+              0
+            ]
+          }
+        ]
+      },
+      "y2026": {
+        "path": "parts/special/school-408/year-2026/rows.jsonl",
+        "line": 4,
+        "shard": "public/data/gaokao-2026/46.json",
+        "shard_row": 2550,
+        "batch": "本科批",
+        "subject": "综合",
+        "type": "-",
+        "group_status": "present",
+        "special_group": "780546",
+        "name": "（05）",
+        "requirement": [
+          "生物必选",
+          "70002",
+          ""
+        ],
+        "min": 563,
+        "rank": 20975,
+        "major": "地理科学（师范类）",
+        "code": "15",
+        "ids": [
+          124,
+          21268
+        ],
+        "campus_text": "（师范类）",
+        "group_lines": [
+          {
+            "line": 3,
+            "shard": "public/data/gaokao-2026/46.json",
+            "shard_row": 2620,
+            "min": 563,
+            "rank": 20975,
+            "type": "普通类",
+            "name": "（05）",
+            "requirement": [
+              "生物必选",
+              "70002",
+              0
+            ]
+          }
+        ]
+      },
+      "normalizedTokens2025": [
+        "70005",
+        "地理必选"
+      ],
+      "normalizedTokens2026": [
+        "70002",
+        "生物必选"
+      ],
+      "sourceReason": "req",
+      "jackReason": "skipped",
+      "note": "选科集合不同，构成实质差异。"
+    }
+  ]
+}

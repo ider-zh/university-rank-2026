@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2495841",
+ "institutions": [
+  {
+   "directory": [
+    "004509",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "126580"
+   ],
+   "name": "University of Colorado Colorado Springs",
+   "opeid6": "004509",
+   "ranges": {
+    "CTOTALT_1": [
+     4405277,
+     105
+    ],
+    "CTOTALT_2": [
+     574424,
+     14
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     3409352,
+     98
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     3429897,
+     98
+    ],
+    "EARN_MDN_1YR": [
+     3463975,
+     98
+    ],
+    "EARN_MDN_4YR": [
+     3464552,
+     98
+    ],
+    "EARN_MDN_5YR": [
+     3464703,
+     98
+    ],
+    "EARN_MDN_7YR": [
+     3465085,
+     98
+    ],
+    "EARN_MDN_HI_1YR": [
+     3523923,
+     98
+    ],
+    "EARN_MDN_HI_2YR": [
+     3523123,
+     98
+    ],
+    "EARN_NE_MDN_3YR": [
+     3524216,
+     98
+    ]
+   },
+   "unitid": "126580",
+   "valid": {
+    "CTOTALT_1": 105,
+    "CTOTALT_2": 14,
+    "DEBT_ALL_STGP_ANY_MDN": 25,
+    "DEBT_ALL_STGP_EVAL_MDN": 27,
+    "EARN_MDN_1YR": 41,
+    "EARN_MDN_4YR": 32,
+    "EARN_MDN_5YR": 34,
+    "EARN_MDN_7YR": 28,
+    "EARN_MDN_HI_1YR": 31,
+    "EARN_MDN_HI_2YR": 29,
+    "EARN_NE_MDN_3YR": 25
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Colorado Colorado Springs",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49116",
+ "institutions": [
+  {
+   "directory": [
+    "002573",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "182670"
+   ],
+   "name": "Dartmouth College",
+   "opeid6": "002573",
+   "ranges": {
+    "CTOTALT_1": [
+     18598043,
+     131
+    ],
+    "CTOTALT_2": [
+     2325208,
+     33
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     14038343,
+     99
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     14122672,
+     99
+    ],
+    "EARN_MDN_1YR": [
+     14263054,
+     99
+    ],
+    "EARN_MDN_4YR": [
+     14264756,
+     99
+    ],
+    "EARN_MDN_5YR": [
+     14265376,
+     99
+    ],
+    "EARN_MDN_7YR": [
+     14266713,
+     99
+    ],
+    "EARN_MDN_HI_1YR": [
+     14508403,
+     99
+    ],
+    "EARN_MDN_HI_2YR": [
+     14505833,
+     99
+    ],
+    "EARN_NE_MDN_3YR": [
+     14509766,
+     99
+    ]
+   },
+   "unitid": "182670",
+   "valid": {
+    "CTOTALT_1": 131,
+    "CTOTALT_2": 33,
+    "DEBT_ALL_STGP_ANY_MDN": 13,
+    "DEBT_ALL_STGP_EVAL_MDN": 18,
+    "EARN_MDN_1YR": 23,
+    "EARN_MDN_4YR": 22,
+    "EARN_MDN_5YR": 21,
+    "EARN_MDN_7YR": 16,
+    "EARN_MDN_HI_1YR": 22,
+    "EARN_MDN_HI_2YR": 22,
+    "EARN_NE_MDN_3YR": 16
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Dartmouth College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

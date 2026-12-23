@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1360303",
+ "institutions": [
+  {
+   "directory": [
+    "001989",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "157085"
+   ],
+   "name": "University of Kentucky",
+   "opeid6": "001989",
+   "ranges": {
+    "CTOTALT_1": [
+     11708858,
+     464
+    ],
+    "CTOTALT_2": [
+     1463445,
+     36
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     8876841,
+     349
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     8930150,
+     349
+    ],
+    "EARN_MDN_1YR": [
+     9018860,
+     349
+    ],
+    "EARN_MDN_4YR": [
+     9020034,
+     349
+    ],
+    "EARN_MDN_5YR": [
+     9020433,
+     349
+    ],
+    "EARN_MDN_7YR": [
+     9021378,
+     349
+    ],
+    "EARN_MDN_HI_1YR": [
+     9174340,
+     349
+    ],
+    "EARN_MDN_HI_2YR": [
+     9172646,
+     349
+    ],
+    "EARN_NE_MDN_3YR": [
+     9175206,
+     349
+    ]
+   },
+   "unitid": "157085",
+   "valid": {
+    "CTOTALT_1": 464,
+    "CTOTALT_2": 36,
+    "DEBT_ALL_STGP_ANY_MDN": 67,
+    "DEBT_ALL_STGP_EVAL_MDN": 90,
+    "EARN_MDN_1YR": 94,
+    "EARN_MDN_4YR": 96,
+    "EARN_MDN_5YR": 91,
+    "EARN_MDN_7YR": 82,
+    "EARN_MDN_HI_1YR": 85,
+    "EARN_MDN_HI_2YR": 87,
+    "EARN_NE_MDN_3YR": 73
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Kentucky",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q863813",
+ "institutions": [
+  {
+   "directory": [
+    "002836",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "196079"
+   ],
+   "name": "Binghamton University",
+   "opeid6": "002836",
+   "ranges": {
+    "CTOTALT_1": [
+     21773955,
+     240
+    ],
+    "CTOTALT_2": [
+     2636275,
+     40
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     15990528,
+     177
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     16086547,
+     177
+    ],
+    "EARN_MDN_1YR": [
+     16246484,
+     177
+    ],
+    "EARN_MDN_4YR": [
+     16248442,
+     177
+    ],
+    "EARN_MDN_5YR": [
+     16249171,
+     177
+    ],
+    "EARN_MDN_7YR": [
+     16250658,
+     177
+    ],
+    "EARN_MDN_HI_1YR": [
+     16525984,
+     177
+    ],
+    "EARN_MDN_HI_2YR": [
+     16523131,
+     177
+    ],
+    "EARN_NE_MDN_3YR": [
+     16527523,
+     177
+    ]
+   },
+   "unitid": "196079",
+   "valid": {
+    "CTOTALT_1": 240,
+    "CTOTALT_2": 40,
+    "DEBT_ALL_STGP_ANY_MDN": 36,
+    "DEBT_ALL_STGP_EVAL_MDN": 45,
+    "EARN_MDN_1YR": 49,
+    "EARN_MDN_4YR": 47,
+    "EARN_MDN_5YR": 48,
+    "EARN_MDN_7YR": 48,
+    "EARN_MDN_HI_1YR": 45,
+    "EARN_MDN_HI_2YR": 49,
+    "EARN_NE_MDN_3YR": 40
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Binghamton University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

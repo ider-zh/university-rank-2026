@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q168751",
+ "institutions": [
+  {
+   "directory": [
+    "002920",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "198419"
+   ],
+   "name": "Duke University",
+   "opeid6": "002920",
+   "ranges": {
+    "CTOTALT_1": [
+     22665892,
+     312
+    ],
+    "CTOTALT_2": [
+     2776004,
+     49
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     16645630,
+     263
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     16745580,
+     263
+    ],
+    "EARN_MDN_1YR": [
+     16912029,
+     263
+    ],
+    "EARN_MDN_4YR": [
+     16914072,
+     263
+    ],
+    "EARN_MDN_5YR": [
+     16914834,
+     263
+    ],
+    "EARN_MDN_7YR": [
+     16916428,
+     263
+    ],
+    "EARN_MDN_HI_1YR": [
+     17203086,
+     263
+    ],
+    "EARN_MDN_HI_2YR": [
+     17200187,
+     263
+    ],
+    "EARN_NE_MDN_3YR": [
+     17204726,
+     263
+    ]
+   },
+   "unitid": "198419",
+   "valid": {
+    "CTOTALT_1": 312,
+    "CTOTALT_2": 49,
+    "DEBT_ALL_STGP_ANY_MDN": 16,
+    "DEBT_ALL_STGP_EVAL_MDN": 41,
+    "EARN_MDN_1YR": 52,
+    "EARN_MDN_4YR": 53,
+    "EARN_MDN_5YR": 45,
+    "EARN_MDN_7YR": 52,
+    "EARN_MDN_HI_1YR": 42,
+    "EARN_MDN_HI_2YR": 52,
+    "EARN_NE_MDN_3YR": 40
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Duke University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

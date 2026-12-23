@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q52413",
+ "institutions": [
+  {
+   "directory": [
+    "001948",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "155317"
+   ],
+   "name": "University of Kansas",
+   "opeid6": "001948",
+   "ranges": {
+    "CTOTALT_1": [
+     11221312,
+     423
+    ],
+    "CTOTALT_2": [
+     1406396,
+     43
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     8434349,
+     365
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     8484984,
+     365
+    ],
+    "EARN_MDN_1YR": [
+     8569277,
+     365
+    ],
+    "EARN_MDN_4YR": [
+     8570445,
+     365
+    ],
+    "EARN_MDN_5YR": [
+     8570834,
+     365
+    ],
+    "EARN_MDN_7YR": [
+     8571726,
+     365
+    ],
+    "EARN_MDN_HI_1YR": [
+     8717282,
+     365
+    ],
+    "EARN_MDN_HI_2YR": [
+     8715642,
+     365
+    ],
+    "EARN_NE_MDN_3YR": [
+     8718092,
+     365
+    ]
+   },
+   "unitid": "155317",
+   "valid": {
+    "CTOTALT_1": 423,
+    "CTOTALT_2": 43,
+    "DEBT_ALL_STGP_ANY_MDN": 42,
+    "DEBT_ALL_STGP_EVAL_MDN": 58,
+    "EARN_MDN_1YR": 68,
+    "EARN_MDN_4YR": 74,
+    "EARN_MDN_5YR": 82,
+    "EARN_MDN_7YR": 59,
+    "EARN_MDN_HI_1YR": 69,
+    "EARN_MDN_HI_2YR": 68,
+    "EARN_NE_MDN_3YR": 48
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Kansas",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

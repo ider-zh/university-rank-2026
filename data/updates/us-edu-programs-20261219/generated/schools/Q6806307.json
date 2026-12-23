@@ -1,0 +1,81 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q6806307",
+ "institutions": [
+  {
+   "directory": [
+    "024535",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "239169"
+   ],
+   "name": "Medical College of Wisconsin",
+   "opeid6": "024535",
+   "ranges": {
+    "CTOTALT_1": [
+     34686283,
+     34
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     24020383,
+     31
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     24164400,
+     31
+    ],
+    "EARN_MDN_1YR": [
+     24404477,
+     31
+    ],
+    "EARN_MDN_4YR": [
+     24407422,
+     31
+    ],
+    "EARN_MDN_5YR": [
+     24408495,
+     31
+    ],
+    "EARN_MDN_7YR": [
+     24410864,
+     31
+    ],
+    "EARN_MDN_HI_1YR": [
+     24823188,
+     31
+    ],
+    "EARN_MDN_HI_2YR": [
+     24818991,
+     31
+    ],
+    "EARN_NE_MDN_3YR": [
+     24825546,
+     31
+    ]
+   },
+   "unitid": "239169",
+   "valid": {
+    "CTOTALT_1": 34,
+    "DEBT_ALL_STGP_EVAL_MDN": 3,
+    "EARN_MDN_1YR": 4,
+    "EARN_MDN_4YR": 1,
+    "EARN_MDN_5YR": 2,
+    "EARN_MDN_7YR": 2,
+    "EARN_MDN_HI_1YR": 2,
+    "EARN_MDN_HI_2YR": 2,
+    "EARN_NE_MDN_3YR": 1
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Medical College of Wisconsin",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

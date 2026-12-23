@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1782948",
+ "institutions": [
+  {
+   "directory": [
+    "003522",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "221838"
+   ],
+   "name": "Tennessee State University",
+   "opeid6": "003522",
+   "ranges": {
+    "CTOTALT_1": [
+     29765609,
+     86
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20661199,
+     82
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20785225,
+     82
+    ],
+    "EARN_MDN_1YR": [
+     20991712,
+     82
+    ],
+    "EARN_MDN_4YR": [
+     20994180,
+     82
+    ],
+    "EARN_MDN_5YR": [
+     20995090,
+     82
+    ],
+    "EARN_MDN_7YR": [
+     20997071,
+     82
+    ],
+    "EARN_MDN_HI_1YR": [
+     21352394,
+     82
+    ],
+    "EARN_MDN_HI_2YR": [
+     21348725,
+     82
+    ],
+    "EARN_NE_MDN_3YR": [
+     21354435,
+     82
+    ]
+   },
+   "unitid": "221838",
+   "valid": {
+    "CTOTALT_1": 86,
+    "DEBT_ALL_STGP_ANY_MDN": 14,
+    "DEBT_ALL_STGP_EVAL_MDN": 19,
+    "EARN_MDN_1YR": 27,
+    "EARN_MDN_4YR": 28,
+    "EARN_MDN_5YR": 28,
+    "EARN_MDN_7YR": 28,
+    "EARN_MDN_HI_1YR": 26,
+    "EARN_MDN_HI_2YR": 37,
+    "EARN_NE_MDN_3YR": 22
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Tennessee State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

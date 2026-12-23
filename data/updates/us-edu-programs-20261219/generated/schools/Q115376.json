@@ -1,0 +1,39 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q115376",
+ "institutions": [
+  {
+   "directory": [
+    "003827",
+    "3",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "237701",
+    "237950",
+    "238032"
+   ],
+   "name": "West Virginia University",
+   "opeid6": "003827",
+   "ranges": {
+    "CTOTALT_1": [
+     34478104,
+     244
+    ]
+   },
+   "unitid": "238032",
+   "valid": {
+    "CTOTALT_1": 244
+   }
+  }
+ ],
+ "item": "119",
+ "name": "West Virginia University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

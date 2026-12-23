@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1798612",
+ "institutions": [
+  {
+   "directory": [
+    "001580",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "140447"
+   ],
+   "name": "Mercer University",
+   "opeid6": "001580",
+   "ranges": {
+    "CTOTALT_1": [
+     8140724,
+     169
+    ],
+    "CTOTALT_2": [
+     1045048,
+     32
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     6016893,
+     130
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     6052985,
+     130
+    ],
+    "EARN_MDN_1YR": [
+     6113179,
+     130
+    ],
+    "EARN_MDN_4YR": [
+     6114144,
+     130
+    ],
+    "EARN_MDN_5YR": [
+     6114434,
+     130
+    ],
+    "EARN_MDN_7YR": [
+     6115117,
+     130
+    ],
+    "EARN_MDN_HI_1YR": [
+     6218745,
+     130
+    ],
+    "EARN_MDN_HI_2YR": [
+     6217533,
+     130
+    ],
+    "EARN_NE_MDN_3YR": [
+     6219330,
+     130
+    ]
+   },
+   "unitid": "140447",
+   "valid": {
+    "CTOTALT_1": 169,
+    "CTOTALT_2": 32,
+    "DEBT_ALL_STGP_ANY_MDN": 22,
+    "DEBT_ALL_STGP_EVAL_MDN": 42,
+    "EARN_MDN_1YR": 48,
+    "EARN_MDN_4YR": 45,
+    "EARN_MDN_5YR": 41,
+    "EARN_MDN_7YR": 36,
+    "EARN_MDN_HI_1YR": 37,
+    "EARN_MDN_HI_2YR": 38,
+    "EARN_NE_MDN_3YR": 31
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Mercer University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

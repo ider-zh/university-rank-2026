@@ -1,0 +1,43 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2002085",
+ "institutions": [
+  {
+   "directory": [
+    "003078",
+    "2",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "206604",
+    "206613"
+   ],
+   "name": "Wright State University-Main Campus",
+   "opeid6": "003078",
+   "ranges": {
+    "CTOTALT_1": [
+     25630195,
+     269
+    ],
+    "CTOTALT_2": [
+     3146128,
+     12
+    ]
+   },
+   "unitid": "206604",
+   "valid": {
+    "CTOTALT_1": 269,
+    "CTOTALT_2": 12
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Wright State University-Main Campus",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

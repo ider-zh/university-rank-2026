@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q309350",
+ "institutions": [
+  {
+   "directory": [
+    "001739",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "147767"
+   ],
+   "name": "Northwestern University",
+   "opeid6": "001739",
+   "ranges": {
+    "CTOTALT_1": [
+     9866469,
+     454
+    ],
+    "CTOTALT_2": [
+     1219572,
+     54
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     7382747,
+     343
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     7427047,
+     343
+    ],
+    "EARN_MDN_1YR": [
+     7500811,
+     343
+    ],
+    "EARN_MDN_4YR": [
+     7501932,
+     343
+    ],
+    "EARN_MDN_5YR": [
+     7502284,
+     343
+    ],
+    "EARN_MDN_7YR": [
+     7503107,
+     343
+    ],
+    "EARN_MDN_HI_1YR": [
+     7630158,
+     343
+    ],
+    "EARN_MDN_HI_2YR": [
+     7628749,
+     343
+    ],
+    "EARN_NE_MDN_3YR": [
+     7630891,
+     343
+    ]
+   },
+   "unitid": "147767",
+   "valid": {
+    "CTOTALT_1": 454,
+    "CTOTALT_2": 54,
+    "DEBT_ALL_STGP_ANY_MDN": 26,
+    "DEBT_ALL_STGP_EVAL_MDN": 48,
+    "EARN_MDN_1YR": 66,
+    "EARN_MDN_4YR": 73,
+    "EARN_MDN_5YR": 67,
+    "EARN_MDN_7YR": 58,
+    "EARN_MDN_HI_1YR": 70,
+    "EARN_MDN_HI_2YR": 76,
+    "EARN_NE_MDN_3YR": 54
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Northwestern University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1472347",
+ "institutions": [
+  {
+   "directory": [
+    "001758",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "149222"
+   ],
+   "name": "Southern Illinois University-Carbondale",
+   "opeid6": "001758",
+   "ranges": {
+    "CTOTALT_1": [
+     10095759,
+     281
+    ],
+    "CTOTALT_2": [
+     1245116,
+     29
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     7565251,
+     235
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     7610661,
+     235
+    ],
+    "EARN_MDN_1YR": [
+     7686265,
+     235
+    ],
+    "EARN_MDN_4YR": [
+     7687415,
+     235
+    ],
+    "EARN_MDN_5YR": [
+     7687781,
+     235
+    ],
+    "EARN_MDN_7YR": [
+     7688609,
+     235
+    ],
+    "EARN_MDN_HI_1YR": [
+     7818874,
+     235
+    ],
+    "EARN_MDN_HI_2YR": [
+     7817405,
+     235
+    ],
+    "EARN_NE_MDN_3YR": [
+     7819625,
+     235
+    ]
+   },
+   "unitid": "149222",
+   "valid": {
+    "CTOTALT_1": 281,
+    "CTOTALT_2": 29,
+    "DEBT_ALL_STGP_ANY_MDN": 42,
+    "DEBT_ALL_STGP_EVAL_MDN": 48,
+    "EARN_MDN_1YR": 63,
+    "EARN_MDN_4YR": 77,
+    "EARN_MDN_5YR": 77,
+    "EARN_MDN_7YR": 76,
+    "EARN_MDN_HI_1YR": 69,
+    "EARN_MDN_HI_2YR": 81,
+    "EARN_NE_MDN_3YR": 65
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Southern Illinois University-Carbondale",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

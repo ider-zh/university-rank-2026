@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q15142",
+ "institutions": [
+  {
+   "directory": [
+    "002221",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "166629"
+   ],
+   "name": "University of Massachusetts-Amherst",
+   "opeid6": "002221",
+   "ranges": {
+    "CTOTALT_1": [
+     14201010,
+     355
+    ],
+    "CTOTALT_2": [
+     1784033,
+     54
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10812606,
+     300
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     10877510,
+     300
+    ],
+    "EARN_MDN_1YR": [
+     10985541,
+     300
+    ],
+    "EARN_MDN_4YR": [
+     10986992,
+     300
+    ],
+    "EARN_MDN_5YR": [
+     10987474,
+     300
+    ],
+    "EARN_MDN_7YR": [
+     10988550,
+     300
+    ],
+    "EARN_MDN_HI_1YR": [
+     11175002,
+     300
+    ],
+    "EARN_MDN_HI_2YR": [
+     11173006,
+     300
+    ],
+    "EARN_NE_MDN_3YR": [
+     11176063,
+     300
+    ]
+   },
+   "unitid": "166629",
+   "valid": {
+    "CTOTALT_1": 355,
+    "CTOTALT_2": 54,
+    "DEBT_ALL_STGP_ANY_MDN": 65,
+    "DEBT_ALL_STGP_EVAL_MDN": 77,
+    "EARN_MDN_1YR": 59,
+    "EARN_MDN_4YR": 64,
+    "EARN_MDN_5YR": 75,
+    "EARN_MDN_7YR": 64,
+    "EARN_MDN_HI_1YR": 75,
+    "EARN_MDN_HI_2YR": 71,
+    "EARN_NE_MDN_3YR": 56
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Massachusetts-Amherst",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

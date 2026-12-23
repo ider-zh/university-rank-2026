@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q750639",
+ "institutions": [
+  {
+   "directory": [
+    "009800",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "148511"
+   ],
+   "name": "Rush University",
+   "opeid6": "009800",
+   "ranges": {
+    "CTOTALT_1": [
+     10081066,
+     31
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     7551477,
+     28
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     7596804,
+     28
+    ],
+    "EARN_MDN_1YR": [
+     7672273,
+     28
+    ],
+    "EARN_MDN_4YR": [
+     7673419,
+     28
+    ],
+    "EARN_MDN_5YR": [
+     7673783,
+     28
+    ],
+    "EARN_MDN_7YR": [
+     7674609,
+     28
+    ],
+    "EARN_MDN_HI_1YR": [
+     7804634,
+     28
+    ],
+    "EARN_MDN_HI_2YR": [
+     7803170,
+     28
+    ],
+    "EARN_NE_MDN_3YR": [
+     7805385,
+     28
+    ]
+   },
+   "unitid": "148511",
+   "valid": {
+    "CTOTALT_1": 31,
+    "DEBT_ALL_STGP_ANY_MDN": 2,
+    "DEBT_ALL_STGP_EVAL_MDN": 11,
+    "EARN_MDN_1YR": 14,
+    "EARN_MDN_4YR": 12,
+    "EARN_MDN_5YR": 10,
+    "EARN_MDN_7YR": 10,
+    "EARN_MDN_HI_1YR": 10,
+    "EARN_MDN_HI_2YR": 14,
+    "EARN_NE_MDN_3YR": 10
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Rush University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

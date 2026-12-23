@@ -1,0 +1,1402 @@
+{
+ "mapping": {
+  "Q1024426": [
+   "218663"
+  ],
+  "Q1024543": [
+   "190576"
+  ],
+  "Q1026846": [
+   "110422"
+  ],
+  "Q1026868": [
+   "110529"
+  ],
+  "Q1026919": [
+   "110556"
+  ],
+  "Q1026925": [
+   "110565"
+  ],
+  "Q1026926": [
+   "110583"
+  ],
+  "Q1026932": [
+   "110592"
+  ],
+  "Q1026939": [
+   "110608"
+  ],
+  "Q1047060": [
+   "201645"
+  ],
+  "Q1047293": [
+   "110714"
+  ],
+  "Q1048851": [
+   "197708"
+  ],
+  "Q1048898": [
+   "231174"
+  ],
+  "Q1052208": [
+   "187967"
+  ],
+  "Q1052614": [
+   "230728"
+  ],
+  "Q1057447": [
+   "117636"
+  ],
+  "Q1061104": [
+   "110699"
+  ],
+  "Q1065809": [
+   "133951"
+  ],
+  "Q1068072": [
+   "130943"
+  ],
+  "Q1068752": [
+   "131520"
+  ],
+  "Q1070333": [
+   "106397"
+  ],
+  "Q1075116": [
+   "161086"
+  ],
+  "Q1075148": [
+   "110671"
+  ],
+  "Q1075339": [
+   "204857"
+  ],
+  "Q1079140": [
+   "151351"
+  ],
+  "Q1093910": [
+   "190567"
+  ],
+  "Q1095773": [
+   "165334"
+  ],
+  "Q1100801": [
+   "202134"
+  ],
+  "Q1111367": [
+   "126775"
+  ],
+  "Q1111640": [
+   "126818"
+  ],
+  "Q1115878": [
+   "233374"
+  ],
+  "Q1132346": [
+   "199193"
+  ],
+  "Q1136919": [
+   "153603"
+  ],
+  "Q1138374": [
+   "195809"
+  ],
+  "Q1138384": [
+   "176017"
+  ],
+  "Q1140775": [
+   "209922"
+  ],
+  "Q1150105": [
+   "221759"
+  ],
+  "Q115376": [
+   "238032"
+  ],
+  "Q1164229": [
+   "174914"
+  ],
+  "Q116485": [
+   "160658"
+  ],
+  "Q1179603": [
+   "144740"
+  ],
+  "Q1185955": [
+   "182290"
+  ],
+  "Q1190812": [
+   "187985"
+  ],
+  "Q1191344": [
+   "147703"
+  ],
+  "Q1193547": [
+   "160755"
+  ],
+  "Q12060891": [
+   "220473"
+  ],
+  "Q1230739": [
+   "228769"
+  ],
+  "Q12432": [
+   "171128"
+  ],
+  "Q1256981": [
+   "122597"
+  ],
+  "Q1277776": [
+   "198464"
+  ],
+  "Q1278221": [
+   "169798"
+  ],
+  "Q1285262": [
+   "102614"
+  ],
+  "Q129421": [
+   "110644"
+  ],
+  "Q1305521": [
+   "219471"
+  ],
+  "Q1307345": [
+   "161253"
+  ],
+  "Q130965": [
+   "191241"
+  ],
+  "Q1311379": [
+   "229267"
+  ],
+  "Q131252": [
+   "144050"
+  ],
+  "Q1317143": [
+   "157289"
+  ],
+  "Q1321380": [
+   "199148"
+  ],
+  "Q1326975": [
+   "240727"
+  ],
+  "Q13371": [
+   "166027"
+  ],
+  "Q1346135": [
+   "200800"
+  ],
+  "Q1353248": [
+   "188030"
+  ],
+  "Q1353679": [
+   "181464"
+  ],
+  "Q13572981": [
+   "102094"
+  ],
+  "Q1360303": [
+   "157085"
+  ],
+  "Q1378320": [
+   "216287"
+  ],
+  "Q1379613": [
+   "237525"
+  ],
+  "Q139901": [
+   "105330"
+  ],
+  "Q1411222": [
+   "232186"
+  ],
+  "Q1420239": [
+   "216339"
+  ],
+  "Q1422594": [
+   "227881"
+  ],
+  "Q1423756": [
+   "229115"
+  ],
+  "Q1430048": [
+   "133650"
+  ],
+  "Q143451": [
+   "132903"
+  ],
+  "Q1439629": [
+   "217402"
+  ],
+  "Q1446181": [
+   "190594"
+  ],
+  "Q1466001": [
+   "216597"
+  ],
+  "Q1468161": [
+   "126562"
+  ],
+  "Q14712798": [
+   "232706"
+  ],
+  "Q1472347": [
+   "149222"
+  ],
+  "Q1472358": [
+   "225511"
+  ],
+  "Q1472663": [
+   "100663"
+  ],
+  "Q1473615": [
+   "203517"
+  ],
+  "Q1474005": [
+   "149772"
+  ],
+  "Q1474100": [
+   "232982"
+  ],
+  "Q1474105": [
+   "157951"
+  ],
+  "Q1474129": [
+   "164076"
+  ],
+  "Q1474157": [
+   "159939"
+  ],
+  "Q1476484": [
+   "199102"
+  ],
+  "Q1495387": [
+   "228459"
+  ],
+  "Q149990": [
+   "195030"
+  ],
+  "Q1509333": [
+   "139940"
+  ],
+  "Q15142": [
+   "166629"
+  ],
+  "Q15143": [
+   "166513"
+  ],
+  "Q15144": [
+   "166638"
+  ],
+  "Q1515048": [
+   "119678"
+  ],
+  "Q1521725": [
+   "159391"
+  ],
+  "Q153265": [
+   "201885"
+  ],
+  "Q1536258": [
+   "228246"
+  ],
+  "Q1537759": [
+   "146719"
+  ],
+  "Q1546191": [
+   "172699"
+  ],
+  "Q161562": [
+   "110404"
+  ],
+  "Q1623314": [
+   "191649"
+  ],
+  "Q1641788": [
+   "217484"
+  ],
+  "Q1656608": [
+   "142276"
+  ],
+  "Q168000": [
+   "131159"
+  ],
+  "Q1682329": [
+   "102377"
+  ],
+  "Q168515": [
+   "230764"
+  ],
+  "Q168751": [
+   "198419"
+  ],
+  "Q168756": [
+   "110635"
+  ],
+  "Q1700617": [
+   "190600"
+  ],
+  "Q17028121": [
+   "227368"
+  ],
+  "Q1728622": [
+   "445188"
+  ],
+  "Q174710": [
+   "110662"
+  ],
+  "Q1747601": [
+   "175856"
+  ],
+  "Q1755318": [
+   "240453"
+  ],
+  "Q1760438": [
+   "190664"
+  ],
+  "Q1771717": [
+   "209807"
+  ],
+  "Q1780816": [
+   "196060"
+  ],
+  "Q1781094": [
+   "154095"
+  ],
+  "Q1781384": [
+   "221740"
+  ],
+  "Q1781394": [
+   "228787"
+  ],
+  "Q1782948": [
+   "221838"
+  ],
+  "Q1783148": [
+   "100706"
+  ],
+  "Q1783178": [
+   "199139"
+  ],
+  "Q1783603": [
+   "192448"
+  ],
+  "Q1783608": [
+   "127741"
+  ],
+  "Q1784748": [
+   "220978"
+  ],
+  "Q1786078": [
+   "117946"
+  ],
+  "Q178848": [
+   "152080"
+  ],
+  "Q179036": [
+   "131283"
+  ],
+  "Q1797768": [
+   "203535"
+  ],
+  "Q1797817": [
+   "232265"
+  ],
+  "Q1798499": [
+   "136215"
+  ],
+  "Q1798612": [
+   "140447"
+  ],
+  "Q1799872": [
+   "184782"
+  ],
+  "Q1805085": [
+   "111948"
+  ],
+  "Q182973": [
+   "153658"
+  ],
+  "Q183170": [
+   "229027"
+  ],
+  "Q1848657": [
+   "207971"
+  ],
+  "Q1854488": [
+   "142285"
+  ],
+  "Q1861687": [
+   "180461"
+  ],
+  "Q1872239": [
+   "159647"
+  ],
+  "Q188370": [
+   "239105"
+  ],
+  "Q1887879": [
+   "122612"
+  ],
+  "Q190080": [
+   "211440"
+  ],
+  "Q192334": [
+   "199120"
+  ],
+  "Q1927705": [
+   "130590"
+  ],
+  "Q193727": [
+   "162928"
+  ],
+  "Q1939211": [
+   "176080"
+  ],
+  "Q195046": [
+   "168421"
+  ],
+  "Q1950740": [
+   "193405"
+  ],
+  "Q2000129": [
+   "141574"
+  ],
+  "Q2000624": [
+   "200332"
+  ],
+  "Q2002085": [
+   "206604"
+  ],
+  "Q2030894": [
+   "385415"
+  ],
+  "Q2092392": [
+   "202480"
+  ],
+  "Q2093110": [
+   "228796"
+  ],
+  "Q2093794": [
+   "197133"
+  ],
+  "Q2094177": [
+   "220862"
+  ],
+  "Q213439": [
+   "234076"
+  ],
+  "Q2140778": [
+   "195003"
+  ],
+  "Q21578": [
+   "186131"
+  ],
+  "Q217741": [
+   "243780"
+  ],
+  "Q219563": [
+   "236948"
+  ],
+  "Q2302260": [
+   "219356"
+  ],
+  "Q2302280": [
+   "228875"
+  ],
+  "Q2302311": [
+   "182281"
+  ],
+  "Q2302319": [
+   "206084"
+  ],
+  "Q2302336": [
+   "180489"
+  ],
+  "Q2303536": [
+   "234030"
+  ],
+  "Q230492": [
+   "170976"
+  ],
+  "Q235034": [
+   "215293"
+  ],
+  "Q238101": [
+   "174066"
+  ],
+  "Q2393647": [
+   "226091"
+  ],
+  "Q2407584": [
+   "224554"
+  ],
+  "Q2471216": [
+   "216366"
+  ],
+  "Q2495841": [
+   "126580"
+  ],
+  "Q2495874": [
+   "174233"
+  ],
+  "Q2495890": [
+   "181394"
+  ],
+  "Q250205": [
+   "169248"
+  ],
+  "Q258943": [
+   "232423"
+  ],
+  "Q2620177": [
+   "166124"
+  ],
+  "Q262663": [
+   "122436"
+  ],
+  "Q263064": [
+   "110705"
+  ],
+  "Q270222": [
+   "171100"
+  ],
+  "Q270272": [
+   "195049"
+  ],
+  "Q2725999": [
+   "228635"
+  ],
+  "Q282097": [
+   "209490"
+  ],
+  "Q284777": [
+   "237011"
+  ],
+  "Q2892284": [
+   "223223"
+  ],
+  "Q29052": [
+   "221999"
+  ],
+  "Q309331": [
+   "204796"
+  ],
+  "Q309350": [
+   "147767"
+  ],
+  "Q31249": [
+   "155399"
+  ],
+  "Q3152650": [
+   "133881"
+  ],
+  "Q3272013": [
+   "185828"
+  ],
+  "Q3297997": [
+   "196307"
+  ],
+  "Q332498": [
+   "230038"
+  ],
+  "Q333886": [
+   "131496"
+  ],
+  "Q3443159": [
+   "215132"
+  ],
+  "Q3444679": [
+   "211291"
+  ],
+  "Q349055": [
+   "172644"
+  ],
+  "Q3540690": [
+   "191968"
+  ],
+  "Q37548": [
+   "167358"
+  ],
+  "Q392667": [
+   "199847"
+  ],
+  "Q4005868": [
+   "228644"
+  ],
+  "Q4114428": [],
+  "Q4115972": [
+   "193830"
+  ],
+  "Q4118040": [
+   "167987"
+  ],
+  "Q4119470": [
+   "163259"
+  ],
+  "Q4119816": [
+   "229337"
+  ],
+  "Q41506": [
+   "243744"
+  ],
+  "Q429561": [
+   "156125"
+  ],
+  "Q429863": [
+   "133669"
+  ],
+  "Q432637": [
+   "131469"
+  ],
+  "Q4380853": [
+   "178411"
+  ],
+  "Q4507421": [
+   "217819"
+  ],
+  "Q4568903": [
+   "178721"
+  ],
+  "Q4572296": [
+   "138947"
+  ],
+  "Q457281": [
+   "145637"
+  ],
+  "Q4614": [
+   "123961"
+  ],
+  "Q4709390": [
+   "138716"
+  ],
+  "Q49088": [
+   "190150"
+  ],
+  "Q49108": [
+   "166683"
+  ],
+  "Q49110": [
+   "164988"
+  ],
+  "Q49112": [
+   "130794"
+  ],
+  "Q49114": [
+   "217156"
+  ],
+  "Q49115": [
+   "190415"
+  ],
+  "Q49116": [
+   "182670"
+  ],
+  "Q49117": [
+   "215062"
+  ],
+  "Q49118": [
+   "164924"
+  ],
+  "Q49119": [
+   "165015"
+  ],
+  "Q49120": [
+   "168148"
+  ],
+  "Q49165": [
+   "164465"
+  ],
+  "Q49166": [
+   "168342"
+  ],
+  "Q49167": [
+   "130697"
+  ],
+  "Q49205": [
+   "168218"
+  ],
+  "Q49206": [
+   "129020"
+  ],
+  "Q49207": [
+   "183044"
+  ],
+  "Q49210": [
+   "193900"
+  ],
+  "Q49211": [
+   "194824"
+  ],
+  "Q49212": [
+   "228723"
+  ],
+  "Q49213": [
+   "228778"
+  ],
+  "Q492318": [
+   "100751"
+  ],
+  "Q498526": [
+   "122755"
+  ],
+  "Q499451": [],
+  "Q50015": [
+   "112251"
+  ],
+  "Q500606": [
+   "137351"
+  ],
+  "Q501758": [
+   "134130"
+  ],
+  "Q5018694": [
+   "185590"
+  ],
+  "Q5021159": [
+   "211361"
+  ],
+  "Q503415": [
+   "163286"
+  ],
+  "Q503419": [
+   "104179"
+  ],
+  "Q519427": [
+   "127060"
+  ],
+  "Q52413": [
+   "155317"
+  ],
+  "Q5330559": [
+   "231970"
+  ],
+  "Q540672": [
+   "100858"
+  ],
+  "Q5547686": [
+   "482149"
+  ],
+  "Q556098": [
+   "194310"
+  ],
+  "Q558922": [
+   "145813"
+  ],
+  "Q5698693": [
+   "203085"
+  ],
+  "Q579611": [
+   "212911"
+  ],
+  "Q579968": [
+   "178396"
+  ],
+  "Q590643": [
+   "204024"
+  ],
+  "Q597236": [
+   "236939"
+  ],
+  "Q599316": [
+   "193654"
+  ],
+  "Q603034": [
+   "212054"
+  ],
+  "Q615873": [
+   "236595"
+  ],
+  "Q616591": [
+   "204501"
+  ],
+  "Q617433": [
+   "196413"
+  ],
+  "Q620640": [
+   "197869"
+  ],
+  "Q621043": [
+   "139658"
+  ],
+  "Q622137": [
+   "213543"
+  ],
+  "Q6223569": [
+   "107141"
+  ],
+  "Q622664": [
+   "110680"
+  ],
+  "Q624090": [
+   "176372"
+  ],
+  "Q624560": [
+   "115755"
+  ],
+  "Q624959": [
+   "139931"
+  ],
+  "Q625103": [
+   "178420"
+  ],
+  "Q630226": [
+   "120883"
+  ],
+  "Q631066": [
+   "217882"
+  ],
+  "Q634669": [
+   "220075"
+  ],
+  "Q6395480": [
+   "169983"
+  ],
+  "Q640652": [
+   "207500"
+  ],
+  "Q6423659": [],
+  "Q650167": [
+   "164580"
+  ],
+  "Q65379": [
+   "233921"
+  ],
+  "Q657222": [
+   "186867"
+  ],
+  "Q659706": [
+   "145725"
+  ],
+  "Q666128": [
+   "151324"
+  ],
+  "Q6689304": [
+   "435000"
+  ],
+  "Q670897": [
+   "104151"
+  ],
+  "Q6806307": [
+   "239169"
+  ],
+  "Q6806451": [
+   "218335"
+  ],
+  "Q681025": [
+   "196088"
+  ],
+  "Q6911272": [
+   "140562"
+  ],
+  "Q693674": [
+   "164739"
+  ],
+  "Q7082377": [
+   "207315"
+  ],
+  "Q7227384": [
+   "121345"
+  ],
+  "Q734774": [
+   "179159"
+  ],
+  "Q735049": [
+   "163268"
+  ],
+  "Q736674": [
+   "126614"
+  ],
+  "Q7367225": [
+   "145558"
+  ],
+  "Q738258": [
+   "135726"
+  ],
+  "Q739627": [
+   "214777"
+  ],
+  "Q74343": [
+   "212106"
+  ],
+  "Q749718": [
+   "207388"
+  ],
+  "Q750639": [
+   "148511"
+  ],
+  "Q7566983": [
+   "219347"
+  ],
+  "Q761534": [
+   "139959"
+  ],
+  "Q766145": [
+   "209551"
+  ],
+  "Q770544": [
+   "181002"
+  ],
+  "Q7726772": [
+   "187134"
+  ],
+  "Q777403": [
+   "179867"
+  ],
+  "Q782116": [
+   "171571"
+  ],
+  "Q7895109": [
+   "161873"
+  ],
+  "Q7895888": [
+   "181428"
+  ],
+  "Q7895977": [
+   "228909"
+  ],
+  "Q7896167": [
+   "243221"
+  ],
+  "Q7896420": [
+   "487010"
+  ],
+  "Q7896431": [
+   "229300"
+  ],
+  "Q805122": [
+   "150136"
+  ],
+  "Q809633": [
+   "190512"
+  ],
+  "Q812573": [
+   "223232"
+  ],
+  "Q838330": [
+   "240444"
+  ],
+  "Q842909": [
+   "227757"
+  ],
+  "Q860527": [
+   "227216"
+  ],
+  "Q861548": [
+   "134097"
+  ],
+  "Q861888": [
+   "209542"
+  ],
+  "Q863813": [
+   "196079"
+  ],
+  "Q864855": [
+   "139755"
+  ],
+  "Q868421": [
+   "110653"
+  ],
+  "Q875637": [
+   "231624"
+  ],
+  "Q891082": [
+   "142115"
+  ],
+  "Q895457": [
+   "201441"
+  ],
+  "Q913861": [
+   "122409"
+  ],
+  "Q917899": [
+   "129941"
+  ],
+  "Q921264": [
+   "228653"
+  ],
+  "Q931865": [
+   "190044"
+  ],
+  "Q940690": [
+   "178402"
+  ],
+  "Q941298": [
+   "106263"
+  ],
+  "Q955764": [
+   "145600"
+  ],
+  "Q956780": [
+   "236328"
+  ],
+  "Q968559": [
+   "200280"
+  ],
+  "Q969850": [
+   "196097"
+  ],
+  "Q992830": [
+   "122931"
+  ],
+  "Q995265": [
+   "211273"
+  ]
+ },
+ "multi": {
+  "Q4114428": [],
+  "Q499451": [],
+  "Q6423659": []
+ },
+ "names": {
+  "Q1024426": "University of South Carolina-Columbia",
+  "Q1024543": "CUNY Graduate School and University Center",
+  "Q1026846": "California Polytechnic State University-San Luis Obispo",
+  "Q1026868": "California State Polytechnic University-Pomona",
+  "Q1026919": "California State University-Fresno",
+  "Q1026925": "California State University-Fullerton",
+  "Q1026926": "California State University-Long Beach",
+  "Q1026932": "California State University-Los Angeles",
+  "Q1026939": "California State University-Northridge",
+  "Q1047060": "Case Western Reserve University",
+  "Q1047293": "University of California-Santa Cruz",
+  "Q1048851": "Yeshiva University",
+  "Q1048898": "University of Vermont",
+  "Q1052208": "New Mexico Institute of Mining and Technology",
+  "Q1052614": "Utah State University",
+  "Q1057447": "Loma Linda University",
+  "Q1061104": "University of California-San Francisco",
+  "Q1065809": "Florida International University",
+  "Q1068072": "University of Delaware",
+  "Q1068752": "Howard University",
+  "Q1070333": "University of Arkansas",
+  "Q1075116": "Colby College",
+  "Q1075148": "University of California-Riverside",
+  "Q1075339": "Ohio University-Main Campus",
+  "Q1079140": "Indiana University-Bloomington",
+  "Q1093910": "CUNY City College",
+  "Q1095773": "Clark University",
+  "Q1100801": "Cleveland State University",
+  "Q1111367": "Colorado School of Mines",
+  "Q1111640": "Colorado State University-Fort Collins",
+  "Q1115878": "University of Richmond",
+  "Q1132346": "North Carolina State University at Raleigh",
+  "Q1136919": "Iowa State University",
+  "Q1138374": "St. John's University-New York",
+  "Q1138384": "University of Mississippi",
+  "Q1140775": "Reed College",
+  "Q1150105": "The University of Tennessee-Knoxville",
+  "Q115376": "West Virginia University",
+  "Q1164229": "University of St Thomas",
+  "Q116485": "University of Louisiana at Lafayette",
+  "Q1179603": "DePaul University",
+  "Q1185955": "University of Nevada-Reno",
+  "Q1190812": "University of New Mexico-Main Campus",
+  "Q1191344": "Northern Illinois University",
+  "Q1193547": "Tulane University of Louisiana",
+  "Q12060891": "Johnson University",
+  "Q1230739": "The University of Texas at Arlington",
+  "Q12432": "Michigan Technological University",
+  "Q1256981": "San Francisco State University",
+  "Q1277776": "East Carolina University",
+  "Q1278221": "Eastern Michigan University",
+  "Q1285262": "University of Alaska Fairbanks",
+  "Q129421": "University of California-Davis",
+  "Q1305521": "University of South Dakota",
+  "Q1307345": "University of Maine",
+  "Q130965": "Fordham University",
+  "Q1311379": "Trinity University",
+  "Q131252": "University of Chicago",
+  "Q1317143": "University of Louisville",
+  "Q1321380": "University of North Carolina at Greensboro",
+  "Q1326975": "University of Wyoming",
+  "Q13371": "Harvard University",
+  "Q1346135": "University of Akron Main Campus",
+  "Q1353248": "New Mexico State University-Main Campus",
+  "Q1353679": "University of Nebraska-Lincoln",
+  "Q13572981": "University of South Alabama",
+  "Q1360303": "University of Kentucky",
+  "Q1378320": "Swarthmore College",
+  "Q1379613": "Marshall University",
+  "Q139901": "Northern Arizona University",
+  "Q1411222": "George Mason University",
+  "Q1420239": "Temple University",
+  "Q1422594": "Sam Houston State University",
+  "Q1423756": "Texas Tech University",
+  "Q1430048": "Florida Agricultural and Mechanical University",
+  "Q143451": "University of Central Florida",
+  "Q1439629": "Providence College",
+  "Q1446181": "CUNY Hunter College",
+  "Q1466001": "Villanova University",
+  "Q1468161": "University of Colorado Denver/Anschutz Medical Campus",
+  "Q14712798": "Marymount University",
+  "Q1472347": "Southern Illinois University-Carbondale",
+  "Q1472358": "University of Houston",
+  "Q1472663": "University of Alabama at Birmingham",
+  "Q1473615": "Kent State University at Kent",
+  "Q1474005": "Western Illinois University",
+  "Q1474100": "Old Dominion University",
+  "Q1474105": "Western Kentucky University",
+  "Q1474129": "Towson University",
+  "Q1474157": "University of New Orleans",
+  "Q1476484": "North Carolina A & T State University",
+  "Q1495387": "Texas State University",
+  "Q149990": "University of Rochester",
+  "Q1509333": "Georgia State University",
+  "Q15142": "University of Massachusetts-Amherst",
+  "Q15143": "University of Massachusetts-Lowell",
+  "Q15144": "University of Massachusetts-Boston",
+  "Q1515048": "Naval Postgraduate School",
+  "Q1521725": "Louisiana State University and Agricultural & Mechanical College",
+  "Q153265": "University of Cincinnati-Main Campus",
+  "Q1536258": "Southern Methodist University",
+  "Q1537759": "Loyola University Chicago",
+  "Q1546191": "Western Michigan University",
+  "Q161562": "California Institute of Technology",
+  "Q1623314": "Hofstra University",
+  "Q1641788": "University of Rhode Island",
+  "Q1656608": "Idaho State University",
+  "Q168000": "American University",
+  "Q1682329": "Tuskegee University",
+  "Q168515": "University of Utah",
+  "Q168751": "Duke University",
+  "Q168756": "University of California-Berkeley",
+  "Q1700617": "CUNY John Jay College of Criminal Justice",
+  "Q17028121": "The University of Texas Rio Grande Valley",
+  "Q1728622": "University of California-Merced",
+  "Q174710": "University of California-Los Angeles",
+  "Q1747601": "Jackson State University",
+  "Q1755318": "University of Wisconsin-Milwaukee",
+  "Q1760438": "CUNY Queens College",
+  "Q1771717": "Portland State University",
+  "Q1780816": "University at Albany",
+  "Q1781094": "University of Northern Iowa",
+  "Q1781384": "The University of Tennessee-Chattanooga",
+  "Q1781394": "The University of Texas at Dallas",
+  "Q1782948": "Tennessee State University",
+  "Q1783148": "University of Alabama in Huntsville",
+  "Q1783178": "University of North Carolina at Charlotte",
+  "Q1783603": "Long Island University",
+  "Q1783608": "University of Northern Colorado",
+  "Q1784748": "Middle Tennessee State University",
+  "Q1786078": "Loyola Marymount University",
+  "Q178848": "University of Notre Dame",
+  "Q179036": "The Catholic University of America",
+  "Q1797768": "Kenyon College",
+  "Q1797817": "Hampton University",
+  "Q1798499": "Nova Southeastern University",
+  "Q1798612": "Mercer University",
+  "Q1799872": "Rowan University",
+  "Q1805085": "Chapman University",
+  "Q182973": "University of Iowa",
+  "Q183170": "The University of Texas at San Antonio",
+  "Q1848657": "University of Tulsa",
+  "Q1854488": "University of Idaho",
+  "Q1861687": "Montana State University",
+  "Q1872239": "Louisiana Tech University",
+  "Q188370": "Marquette University",
+  "Q1887879": "University of San Francisco",
+  "Q190080": "Carnegie Mellon University",
+  "Q192334": "University of North Carolina at Chapel Hill",
+  "Q1927705": "Trinity College",
+  "Q193727": "Johns Hopkins University",
+  "Q1939211": "Mississippi State University",
+  "Q195046": "Worcester Polytechnic Institute",
+  "Q1950740": "Icahn School of Medicine at Mount Sinai",
+  "Q2000129": "University of Hawaii at Manoa",
+  "Q2000624": "North Dakota State University-Main Campus",
+  "Q2002085": "Wright State University-Main Campus",
+  "Q2030894": "Albert Einstein College of Medicine",
+  "Q2092392": "University of Dayton",
+  "Q2093110": "The University of Texas at El Paso",
+  "Q2093794": "Vassar College",
+  "Q2094177": "University of Memphis",
+  "Q213439": "University of Virginia-Main Campus",
+  "Q2140778": "Rochester Institute of Technology",
+  "Q21578": "Princeton University",
+  "Q217741": "Purdue University-Main Campus",
+  "Q219563": "University of Washington-Seattle Campus",
+  "Q2302260": "South Dakota State University",
+  "Q2302280": "Texas Christian University",
+  "Q2302311": "University of Nevada-Las Vegas",
+  "Q2302319": "University of Toledo",
+  "Q2302336": "The University of Montana",
+  "Q2303536": "Virginia Commonwealth University",
+  "Q230492": "University of Michigan-Ann Arbor",
+  "Q235034": "University of Pittsburgh-Pittsburgh Campus",
+  "Q238101": "University of Minnesota-Twin Cities",
+  "Q2393647": "Lamar University",
+  "Q2407584": "Texas A & M University-Commerce",
+  "Q2471216": "Thomas Jefferson University",
+  "Q2495841": "University of Colorado Colorado Springs",
+  "Q2495874": "University of Minnesota-Duluth",
+  "Q2495890": "University of Nebraska at Omaha",
+  "Q250205": "Central Michigan University",
+  "Q258943": "James Madison University",
+  "Q2620177": "College of the Holy Cross",
+  "Q262663": "University of San Diego",
+  "Q263064": "University of California-Santa Barbara",
+  "Q270222": "Michigan State University",
+  "Q270272": "The Rockefeller University",
+  "Q2725999": "University of Texas Southwestern Medical Center",
+  "Q282097": "Oregon Health & Science University",
+  "Q284777": "Western Washington University",
+  "Q2892284": "Baylor College of Medicine",
+  "Q29052": "Vanderbilt University",
+  "Q309331": "Ohio State University-Main Campus",
+  "Q309350": "Northwestern University",
+  "Q31249": "Kansas State University",
+  "Q3152650": "Florida Institute of Technology",
+  "Q3272013": "New Jersey Institute of Technology",
+  "Q3297997": "Upstate Medical University",
+  "Q332498": "Brigham Young University",
+  "Q333886": "Georgetown University",
+  "Q3443159": "",
+  "Q3444679": "Bucknell University",
+  "Q349055": "Wayne State University",
+  "Q3540690": "Ithaca College",
+  "Q37548": "Northeastern University",
+  "Q392667": "Wake Forest University",
+  "Q4005868": "The University of Texas Health Science Center at San Antonio",
+  "Q4115972": "New York Medical College",
+  "Q4118040": "University of Massachusetts-Dartmouth",
+  "Q4119470": "University of Maryland Baltimore",
+  "Q4119816": "Texas Tech University Health Sciences Center",
+  "Q41506": "Stanford University",
+  "Q429561": "Wichita State University",
+  "Q429863": "Florida Atlantic University",
+  "Q432637": "George Washington University",
+  "Q4380853": "Missouri University of Science and Technology",
+  "Q4507421": "College of Charleston",
+  "Q4568903": "Park University",
+  "Q4572296": "Clark Atlanta University",
+  "Q457281": "University of Illinois Urbana-Champaign",
+  "Q4614": "University of Southern California",
+  "Q4709390": "Albany State University",
+  "Q49088": "Columbia University in the City of New York",
+  "Q49108": "Massachusetts Institute of Technology",
+  "Q49110": "Boston University",
+  "Q49112": "Yale University",
+  "Q49114": "Brown University",
+  "Q49115": "Cornell University",
+  "Q49116": "Dartmouth College",
+  "Q49117": "University of Pennsylvania",
+  "Q49118": "Boston College",
+  "Q49119": "Brandeis University",
+  "Q49120": "Tufts University",
+  "Q49165": "Amherst College",
+  "Q49166": "Williams College",
+  "Q49167": "Wesleyan University",
+  "Q49205": "Wellesley College",
+  "Q49206": "University of Connecticut",
+  "Q49207": "University of New Hampshire-Main Campus",
+  "Q49210": "New York University",
+  "Q49211": "Rensselaer Polytechnic Institute",
+  "Q49212": "Texas A & M University-College Station",
+  "Q49213": "The University of Texas at Austin",
+  "Q492318": "The University of Alabama",
+  "Q498526": "San Jose State University",
+  "Q50015": "Claremont Graduate University",
+  "Q500606": "University of South Florida",
+  "Q501758": "University of Florida",
+  "Q5018694": "Montclair State University",
+  "Q5021159": "",
+  "Q503415": "University of Maryland-College Park",
+  "Q503419": "University of Arizona",
+  "Q519427": "University of Denver",
+  "Q52413": "University of Kansas",
+  "Q5330559": "Eastern Virginia Medical School",
+  "Q540672": "Auburn University",
+  "Q5547686": "Augusta University",
+  "Q556098": "Pace University",
+  "Q558922": "Illinois State University",
+  "Q5698693": "Heidelberg University",
+  "Q579611": "Haverford College",
+  "Q579968": "University of Missouri-Columbia",
+  "Q590643": "Miami University-Oxford",
+  "Q597236": "Washington State University",
+  "Q599316": "The New School",
+  "Q603034": "Drexel University",
+  "Q615873": "Seattle University",
+  "Q616591": "Oberlin College",
+  "Q617433": "Syracuse University",
+  "Q620640": "Appalachian State University",
+  "Q621043": "Emory University",
+  "Q622137": "Lehigh University",
+  "Q6223569": "John Brown University",
+  "Q622664": "University of California-San Diego",
+  "Q624090": "University of Southern Mississippi",
+  "Q624560": "California State Polytechnic University-Humboldt",
+  "Q624959": "Georgia Southern University",
+  "Q625103": "University of Missouri-St Louis",
+  "Q630226": "University of the Pacific",
+  "Q631066": "Clemson University",
+  "Q634669": "East Tennessee State University",
+  "Q6395480": "Kettering University",
+  "Q640652": "University of Oklahoma-Norman Campus",
+  "Q650167": "Babson College",
+  "Q65379": "Virginia Polytechnic Institute and State University",
+  "Q657222": "Stevens Institute of Technology",
+  "Q659706": "Illinois Institute of Technology",
+  "Q666128": "Indiana State University",
+  "Q6689304": "Louisiana State University Health Sciences Center-Shreveport",
+  "Q670897": "Arizona State University Campus Immersion",
+  "Q6806307": "Medical College of Wisconsin",
+  "Q6806451": "Medical University of South Carolina",
+  "Q681025": "University at Buffalo",
+  "Q6911272": "Morehouse School of Medicine",
+  "Q693674": "Bentley University",
+  "Q7082377": "Oklahoma State University Center for Health Sciences",
+  "Q7227384": "Pomona College",
+  "Q734774": "Saint Louis University",
+  "Q735049": "University of Maryland-Baltimore County",
+  "Q736674": "University of Colorado Boulder",
+  "Q7367225": "Rosalind Franklin University of Medicine and Science",
+  "Q738258": "University of Miami",
+  "Q739627": "Pennsylvania State University-Main Campus",
+  "Q74343": "Duquesne University",
+  "Q749718": "Oklahoma State University-Main Campus",
+  "Q750639": "Rush University",
+  "Q7566983": "South Dakota School of Mines and Technology",
+  "Q761534": "University of Georgia",
+  "Q766145": "University of Oregon",
+  "Q770544": "Creighton University",
+  "Q7726772": "The College of New Jersey",
+  "Q777403": "Washington University in St Louis",
+  "Q782116": "Oakland University",
+  "Q7895109": "University of Baltimore",
+  "Q7895888": "University of Nebraska Medical Center",
+  "Q7895977": "University of North Texas Health Science Center",
+  "Q7896167": "University of Puerto Rico-Rio Piedras",
+  "Q7896420": "The University of Tennessee Health Science Center",
+  "Q7896431": "The University of Texas Health Science Center at Houston",
+  "Q805122": "Ball State University",
+  "Q809633": "CUNY Bernard M Baruch College",
+  "Q812573": "Baylor University",
+  "Q838330": "University of Wisconsin-Madison",
+  "Q842909": "Rice University",
+  "Q860527": "University of North Texas",
+  "Q861548": "Florida State University",
+  "Q861888": "Oregon State University",
+  "Q863813": "Binghamton University",
+  "Q864855": "Georgia Institute of Technology-Main Campus",
+  "Q868421": "University of California-Irvine",
+  "Q875637": "William & Mary",
+  "Q891082": "Boise State University",
+  "Q895457": "Bowling Green State University-Main Campus",
+  "Q913861": "San Diego State University",
+  "Q917899": "University of New Haven",
+  "Q921264": "The University of Texas Medical Branch at Galveston",
+  "Q931865": "Clarkson University",
+  "Q940690": "University of Missouri-Kansas City",
+  "Q941298": "University of Arkansas for Medical Sciences",
+  "Q955764": "University of Illinois Chicago",
+  "Q956780": "University of Puget Sound",
+  "Q968559": "University of North Dakota",
+  "Q969850": "Stony Brook University",
+  "Q992830": "Santa Clara University",
+  "Q995265": "Bryn Mawr College"
+ }
+}

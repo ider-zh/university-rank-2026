@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1093910",
+ "institutions": [
+  {
+   "directory": [
+    "002688",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "190567"
+   ],
+   "name": "CUNY City College",
+   "opeid6": "002688",
+   "ranges": {
+    "CTOTALT_1": [
+     19949222,
+     175
+    ],
+    "CTOTALT_2": [
+     2432540,
+     18
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     14677570,
+     154
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     14765734,
+     154
+    ],
+    "EARN_MDN_1YR": [
+     14912546,
+     154
+    ],
+    "EARN_MDN_4YR": [
+     14914366,
+     154
+    ],
+    "EARN_MDN_5YR": [
+     14915022,
+     154
+    ],
+    "EARN_MDN_7YR": [
+     14916407,
+     154
+    ],
+    "EARN_MDN_HI_1YR": [
+     15168854,
+     154
+    ],
+    "EARN_MDN_HI_2YR": [
+     15166266,
+     154
+    ],
+    "EARN_NE_MDN_3YR": [
+     15170297,
+     154
+    ]
+   },
+   "unitid": "190567",
+   "valid": {
+    "CTOTALT_1": 175,
+    "CTOTALT_2": 18,
+    "DEBT_ALL_STGP_ANY_MDN": 14,
+    "DEBT_ALL_STGP_EVAL_MDN": 19,
+    "EARN_MDN_1YR": 49,
+    "EARN_MDN_4YR": 44,
+    "EARN_MDN_5YR": 40,
+    "EARN_MDN_7YR": 40,
+    "EARN_MDN_HI_1YR": 43,
+    "EARN_MDN_HI_2YR": 49,
+    "EARN_NE_MDN_3YR": 39
+   }
+  }
+ ],
+ "item": "119",
+ "name": "CUNY City College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

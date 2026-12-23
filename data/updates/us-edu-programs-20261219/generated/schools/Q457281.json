@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q457281",
+ "institutions": [
+  {
+   "directory": [
+    "001775",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "145637"
+   ],
+   "name": "University of Illinois Urbana-Champaign",
+   "opeid6": "001775",
+   "ranges": {
+    "CTOTALT_1": [
+     9229650,
+     390
+    ],
+    "CTOTALT_2": [
+     1155726,
+     47
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     6891042,
+     307
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     6932392,
+     307
+    ],
+    "EARN_MDN_1YR": [
+     7001275,
+     307
+    ],
+    "EARN_MDN_4YR": [
+     7002340,
+     307
+    ],
+    "EARN_MDN_5YR": [
+     7002654,
+     307
+    ],
+    "EARN_MDN_7YR": [
+     7003408,
+     307
+    ],
+    "EARN_MDN_HI_1YR": [
+     7122014,
+     307
+    ],
+    "EARN_MDN_HI_2YR": [
+     7120624,
+     307
+    ],
+    "EARN_NE_MDN_3YR": [
+     7122672,
+     307
+    ]
+   },
+   "unitid": "145637",
+   "valid": {
+    "CTOTALT_1": 390,
+    "CTOTALT_2": 47,
+    "DEBT_ALL_STGP_ANY_MDN": 68,
+    "DEBT_ALL_STGP_EVAL_MDN": 91,
+    "EARN_MDN_1YR": 102,
+    "EARN_MDN_4YR": 103,
+    "EARN_MDN_5YR": 103,
+    "EARN_MDN_7YR": 81,
+    "EARN_MDN_HI_1YR": 95,
+    "EARN_MDN_HI_2YR": 92,
+    "EARN_NE_MDN_3YR": 74
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Illinois Urbana-Champaign",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.cache/
 .astro/
 __pycache__/
 .env
@@ -14,3 +15,7 @@ scripts/content.config.json
 
 # 趋势联调生成物：体积大，可复跑生成
 reports/gaokao-trend-2025/*.jsonl
+
+# Source archives retained in the offline US education snapshot
+/data/updates/us-edu-20261102/raw/
+/data/updates/us-edu-20261102/imported/

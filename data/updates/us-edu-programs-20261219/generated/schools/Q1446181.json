@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1446181",
+ "institutions": [
+  {
+   "directory": [
+    "002689",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "190594"
+   ],
+   "name": "CUNY Hunter College",
+   "opeid6": "002689",
+   "ranges": {
+    "CTOTALT_1": [
+     20190685,
+     229
+    ],
+    "CTOTALT_2": [
+     2441550,
+     40
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     14892432,
+     145
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     14981895,
+     145
+    ],
+    "EARN_MDN_1YR": [
+     15130838,
+     145
+    ],
+    "EARN_MDN_4YR": [
+     15132674,
+     145
+    ],
+    "EARN_MDN_5YR": [
+     15133349,
+     145
+    ],
+    "EARN_MDN_7YR": [
+     15134739,
+     145
+    ],
+    "EARN_MDN_HI_1YR": [
+     15390953,
+     145
+    ],
+    "EARN_MDN_HI_2YR": [
+     15388301,
+     145
+    ],
+    "EARN_NE_MDN_3YR": [
+     15392409,
+     145
+    ]
+   },
+   "unitid": "190594",
+   "valid": {
+    "CTOTALT_1": 229,
+    "CTOTALT_2": 40,
+    "DEBT_ALL_STGP_ANY_MDN": 18,
+    "DEBT_ALL_STGP_EVAL_MDN": 31,
+    "EARN_MDN_1YR": 52,
+    "EARN_MDN_4YR": 44,
+    "EARN_MDN_5YR": 44,
+    "EARN_MDN_7YR": 49,
+    "EARN_MDN_HI_1YR": 43,
+    "EARN_MDN_HI_2YR": 53,
+    "EARN_NE_MDN_3YR": 43
+   }
+  }
+ ],
+ "item": "119",
+ "name": "CUNY Hunter College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

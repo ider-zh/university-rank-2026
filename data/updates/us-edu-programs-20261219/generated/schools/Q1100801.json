@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1100801",
+ "institutions": [
+  {
+   "directory": [
+    "003032",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "202134"
+   ],
+   "name": "Cleveland State University",
+   "opeid6": "003032",
+   "ranges": {
+    "CTOTALT_1": [
+     24455822,
+     241
+    ],
+    "CTOTALT_2": [
+     2992592,
+     46
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     17786530,
+     158
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     17893295,
+     158
+    ],
+    "EARN_MDN_1YR": [
+     18071125,
+     158
+    ],
+    "EARN_MDN_4YR": [
+     18073285,
+     158
+    ],
+    "EARN_MDN_5YR": [
+     18074085,
+     158
+    ],
+    "EARN_MDN_7YR": [
+     18075810,
+     158
+    ],
+    "EARN_MDN_HI_1YR": [
+     18381812,
+     158
+    ],
+    "EARN_MDN_HI_2YR": [
+     18378691,
+     158
+    ],
+    "EARN_NE_MDN_3YR": [
+     18383612,
+     158
+    ]
+   },
+   "unitid": "202134",
+   "valid": {
+    "CTOTALT_1": 241,
+    "CTOTALT_2": 46,
+    "DEBT_ALL_STGP_ANY_MDN": 38,
+    "DEBT_ALL_STGP_EVAL_MDN": 50,
+    "EARN_MDN_1YR": 58,
+    "EARN_MDN_4YR": 68,
+    "EARN_MDN_5YR": 70,
+    "EARN_MDN_7YR": 62,
+    "EARN_MDN_HI_1YR": 68,
+    "EARN_MDN_HI_2YR": 59,
+    "EARN_NE_MDN_3YR": 49
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Cleveland State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

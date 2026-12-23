@@ -1,0 +1,43 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q238101",
+ "institutions": [
+  {
+   "directory": [
+    "003969",
+    "2",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "174066",
+    "456959"
+   ],
+   "name": "University of Minnesota-Twin Cities",
+   "opeid6": "003969",
+   "ranges": {
+    "CTOTALT_1": [
+     16269289,
+     524
+    ],
+    "CTOTALT_2": [
+     2082601,
+     74
+    ]
+   },
+   "unitid": "174066",
+   "valid": {
+    "CTOTALT_1": 524,
+    "CTOTALT_2": 74
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Minnesota-Twin Cities",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

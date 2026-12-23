@@ -1,0 +1,1693 @@
+[
+ {
+  "cip": "130101",
+  "cipDigits": 6,
+  "cipRaw": "13.0101",
+  "cipVersion": "2020",
+  "cohort": "2024-25",
+  "degree": "7",
+  "field": "CTOTALT",
+  "imputation": "R",
+  "key": "UNITID|100663|2020|130101|7|CTOTALT_1|2024-25|2024-07-01/2025-06-30|",
+  "major": "1",
+  "mappingVersion": "baseline-20251201",
+  "metric": "CTOTALT_1",
+  "observation": "2024-07-01/2025-06-30",
+  "opeid6": null,
+  "qid": "Q1472663",
+  "raw": "0",
+  "scope": "UNITID",
+  "sourceRows": [
+   [
+    "100663",
+    86
+   ]
+  ],
+  "status": "zero",
+  "unit": "awards",
+  "unitid": "100663",
+  "value": 0
+ },
+ {
+  "cip": "0502",
+  "cipDigits": 4,
+  "cipRaw": "0502",
+  "cipVersion": "FOS20261015",
+  "cohort": "2020-21+2021-22",
+  "degree": "3",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_1YR",
+  "key": "OPEID6|001052|FOS20261015|0502|3|EARN_MDN_1YR|2020-21+2021-22|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_1YR",
+  "observation": "2022+2023",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    63
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "0502",
+  "cipDigits": 4,
+  "cipRaw": "0502",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "3",
+  "dollarYear": 2020,
+  "field": "EARN_MDN_HI_1YR",
+  "key": "OPEID6|001052|FOS20261015|0502|3|EARN_MDN_HI_1YR|2016-17+2017-18|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_1YR",
+  "observation": "2018+2019",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    63
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "0502",
+  "cipDigits": 4,
+  "cipRaw": "0502",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "3",
+  "dollarYear": 2019,
+  "field": "EARN_MDN_HI_2YR",
+  "key": "OPEID6|001052|FOS20261015|0502|3|EARN_MDN_HI_2YR|2014-15+2015-16|2017+2018|2019",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_2YR",
+  "observation": "2017+2018",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    63
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 2
+ },
+ {
+  "cip": "0502",
+  "cipDigits": 4,
+  "cipRaw": "0502",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "3",
+  "dollarYear": 2020,
+  "field": "EARN_NE_MDN_3YR",
+  "key": "OPEID6|001052|FOS20261015|0502|3|EARN_NE_MDN_3YR|2014-15+2015-16|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_NE_MDN_3YR",
+  "observation": "2018+2019",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    63
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 3
+ },
+ {
+  "cip": "0502",
+  "cipDigits": 4,
+  "cipRaw": "0502",
+  "cipVersion": "FOS20261015",
+  "cohort": "2017-18+2018-19",
+  "degree": "3",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_4YR",
+  "key": "OPEID6|001052|FOS20261015|0502|3|EARN_MDN_4YR|2017-18+2018-19|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_4YR",
+  "observation": "2022+2023",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    63
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 4
+ },
+ {
+  "cip": "0502",
+  "cipDigits": 4,
+  "cipRaw": "0502",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "3",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_5YR",
+  "key": "OPEID6|001052|FOS20261015|0502|3|EARN_MDN_5YR|2016-17+2017-18|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_5YR",
+  "observation": "2022+2023",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    63
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 5
+ },
+ {
+  "cip": "0502",
+  "cipDigits": 4,
+  "cipRaw": "0502",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "3",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_7YR",
+  "key": "OPEID6|001052|FOS20261015|0502|3|EARN_MDN_7YR|2014-15+2015-16|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_7YR",
+  "observation": "2022+2023",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    63
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 7
+ },
+ {
+  "cip": "0502",
+  "cipDigits": 4,
+  "cipRaw": "0502",
+  "cipVersion": "FOS20261015",
+  "cohort": "2022-23+2023-24",
+  "degree": "3",
+  "field": "DEBT_ALL_STGP_ANY_MDN",
+  "key": "OPEID6|001052|FOS20261015|0502|3|DEBT_ALL_STGP_ANY_MDN|2022-23+2023-24|completion|",
+  "mappingVersion": "baseline-20251201",
+  "metric": "DEBT_ALL_STGP_ANY_MDN",
+  "observation": "completion",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    63
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null
+ },
+ {
+  "cip": "0502",
+  "cipDigits": 4,
+  "cipRaw": "0502",
+  "cipVersion": "FOS20261015",
+  "cohort": "2022-23+2023-24",
+  "degree": "3",
+  "field": "DEBT_ALL_STGP_EVAL_MDN",
+  "key": "OPEID6|001052|FOS20261015|0502|3|DEBT_ALL_STGP_EVAL_MDN|2022-23+2023-24|completion|",
+  "mappingVersion": "baseline-20251201",
+  "metric": "DEBT_ALL_STGP_EVAL_MDN",
+  "observation": "completion",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    63
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null
+ },
+ {
+  "cip": "0909",
+  "cipDigits": 4,
+  "cipRaw": "0909",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "8",
+  "dollarYear": 2020,
+  "field": "EARN_MDN_HI_1YR",
+  "key": "OPEID6|001052|FOS20261015|0909|8|EARN_MDN_HI_1YR|2016-17+2017-18|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_1YR",
+  "observation": "2018+2019",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "NA",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    66
+   ]
+  ],
+  "status": "missing",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "0909",
+  "cipDigits": 4,
+  "cipRaw": "0909",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "8",
+  "dollarYear": 2019,
+  "field": "EARN_MDN_HI_2YR",
+  "key": "OPEID6|001052|FOS20261015|0909|8|EARN_MDN_HI_2YR|2014-15+2015-16|2017+2018|2019",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_2YR",
+  "observation": "2017+2018",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "NA",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    66
+   ]
+  ],
+  "status": "missing",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 2
+ },
+ {
+  "cip": "0909",
+  "cipDigits": 4,
+  "cipRaw": "0909",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "8",
+  "dollarYear": 2020,
+  "field": "EARN_NE_MDN_3YR",
+  "key": "OPEID6|001052|FOS20261015|0909|8|EARN_NE_MDN_3YR|2014-15+2015-16|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_NE_MDN_3YR",
+  "observation": "2018+2019",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "NA",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    66
+   ]
+  ],
+  "status": "missing",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 3
+ },
+ {
+  "cip": "1419",
+  "cipDigits": 4,
+  "cipRaw": "1419",
+  "cipVersion": "FOS20261015",
+  "cohort": "2020-21+2021-22",
+  "degree": "6",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_1YR",
+  "key": "OPEID6|001052|FOS20261015|1419|6|EARN_MDN_1YR|2020-21+2021-22|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_1YR",
+  "observation": "2022+2023",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "NA",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    107
+   ]
+  ],
+  "status": "missing",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "1419",
+  "cipDigits": 4,
+  "cipRaw": "1419",
+  "cipVersion": "FOS20261015",
+  "cohort": "2017-18+2018-19",
+  "degree": "6",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_4YR",
+  "key": "OPEID6|001052|FOS20261015|1419|6|EARN_MDN_4YR|2017-18+2018-19|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_4YR",
+  "observation": "2022+2023",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "NA",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    107
+   ]
+  ],
+  "status": "missing",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 4
+ },
+ {
+  "cip": "1419",
+  "cipDigits": 4,
+  "cipRaw": "1419",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "6",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_5YR",
+  "key": "OPEID6|001052|FOS20261015|1419|6|EARN_MDN_5YR|2016-17+2017-18|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_5YR",
+  "observation": "2022+2023",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "NA",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    107
+   ]
+  ],
+  "status": "missing",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 5
+ },
+ {
+  "cip": "1419",
+  "cipDigits": 4,
+  "cipRaw": "1419",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "6",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_7YR",
+  "key": "OPEID6|001052|FOS20261015|1419|6|EARN_MDN_7YR|2014-15+2015-16|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_7YR",
+  "observation": "2022+2023",
+  "opeid6": "001052",
+  "qid": "Q1472663",
+  "raw": "NA",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "100663",
+    107
+   ]
+  ],
+  "status": "missing",
+  "unit": "USD",
+  "unitid": "100663",
+  "value": null,
+  "yearsAfter": 7
+ },
+ {
+  "cip": "011106",
+  "cipDigits": 6,
+  "cipRaw": "01.1106",
+  "cipVersion": "2020",
+  "cohort": "2024-25",
+  "degree": "7",
+  "field": "CTOTALT",
+  "imputation": "R",
+  "key": "UNITID|110635|2020|011106|7|CTOTALT_1|2024-25|2024-07-01/2025-06-30|",
+  "major": "1",
+  "mappingVersion": "baseline-20251201",
+  "metric": "CTOTALT_1",
+  "observation": "2024-07-01/2025-06-30",
+  "opeid6": null,
+  "qid": "Q168756",
+  "raw": "1",
+  "scope": "UNITID",
+  "sourceRows": [
+   [
+    "110635",
+    17306
+   ]
+  ],
+  "status": "value",
+  "unit": "awards",
+  "unitid": "110635",
+  "value": 1
+ },
+ {
+  "cip": "030101",
+  "cipDigits": 6,
+  "cipRaw": "03.0101",
+  "cipVersion": "2020",
+  "cohort": "2024-25",
+  "degree": "5",
+  "field": "CTOTALT",
+  "imputation": "R",
+  "key": "UNITID|110635|2020|030101|5|CTOTALT_2|2024-25|2024-07-01/2025-06-30|",
+  "major": "2",
+  "mappingVersion": "baseline-20251201",
+  "metric": "CTOTALT_2",
+  "observation": "2024-07-01/2025-06-30",
+  "opeid6": null,
+  "qid": "Q168756",
+  "raw": "9",
+  "scope": "UNITID",
+  "sourceRows": [
+   [
+    "110635",
+    17311
+   ]
+  ],
+  "status": "value",
+  "unit": "awards",
+  "unitid": "110635",
+  "value": 9
+ },
+ {
+  "cip": "0301",
+  "cipDigits": 4,
+  "cipRaw": "0301",
+  "cipVersion": "FOS20261015",
+  "cohort": "2020-21+2021-22",
+  "degree": "3",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_1YR",
+  "key": "OPEID6|001312|FOS20261015|0301|3|EARN_MDN_1YR|2020-21+2021-22|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_1YR",
+  "observation": "2022+2023",
+  "opeid6": "001312",
+  "qid": "Q168756",
+  "raw": "56111",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "110635",
+    12413
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "110635",
+  "value": 56111,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "0301",
+  "cipDigits": 4,
+  "cipRaw": "0301",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "3",
+  "dollarYear": 2020,
+  "field": "EARN_MDN_HI_1YR",
+  "key": "OPEID6|001312|FOS20261015|0301|3|EARN_MDN_HI_1YR|2016-17+2017-18|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_1YR",
+  "observation": "2018+2019",
+  "opeid6": "001312",
+  "qid": "Q168756",
+  "raw": "41250",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "110635",
+    12413
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "110635",
+  "value": 41250,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "0301",
+  "cipDigits": 4,
+  "cipRaw": "0301",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "3",
+  "dollarYear": 2019,
+  "field": "EARN_MDN_HI_2YR",
+  "key": "OPEID6|001312|FOS20261015|0301|3|EARN_MDN_HI_2YR|2014-15+2015-16|2017+2018|2019",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_2YR",
+  "observation": "2017+2018",
+  "opeid6": "001312",
+  "qid": "Q168756",
+  "raw": "46673",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "110635",
+    12413
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "110635",
+  "value": 46673,
+  "yearsAfter": 2
+ },
+ {
+  "cip": "0301",
+  "cipDigits": 4,
+  "cipRaw": "0301",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "3",
+  "dollarYear": 2020,
+  "field": "EARN_NE_MDN_3YR",
+  "key": "OPEID6|001312|FOS20261015|0301|3|EARN_NE_MDN_3YR|2014-15+2015-16|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_NE_MDN_3YR",
+  "observation": "2018+2019",
+  "opeid6": "001312",
+  "qid": "Q168756",
+  "raw": "61273",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "110635",
+    12413
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "110635",
+  "value": 61273,
+  "yearsAfter": 3
+ },
+ {
+  "cip": "0301",
+  "cipDigits": 4,
+  "cipRaw": "0301",
+  "cipVersion": "FOS20261015",
+  "cohort": "2017-18+2018-19",
+  "degree": "3",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_4YR",
+  "key": "OPEID6|001312|FOS20261015|0301|3|EARN_MDN_4YR|2017-18+2018-19|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_4YR",
+  "observation": "2022+2023",
+  "opeid6": "001312",
+  "qid": "Q168756",
+  "raw": "78624",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "110635",
+    12413
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "110635",
+  "value": 78624,
+  "yearsAfter": 4
+ },
+ {
+  "cip": "0301",
+  "cipDigits": 4,
+  "cipRaw": "0301",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "3",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_5YR",
+  "key": "OPEID6|001312|FOS20261015|0301|3|EARN_MDN_5YR|2016-17+2017-18|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_5YR",
+  "observation": "2022+2023",
+  "opeid6": "001312",
+  "qid": "Q168756",
+  "raw": "81665",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "110635",
+    12413
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "110635",
+  "value": 81665,
+  "yearsAfter": 5
+ },
+ {
+  "cip": "0301",
+  "cipDigits": 4,
+  "cipRaw": "0301",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "3",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_7YR",
+  "key": "OPEID6|001312|FOS20261015|0301|3|EARN_MDN_7YR|2014-15+2015-16|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_7YR",
+  "observation": "2022+2023",
+  "opeid6": "001312",
+  "qid": "Q168756",
+  "raw": "99390",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "110635",
+    12413
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "110635",
+  "value": 99390,
+  "yearsAfter": 7
+ },
+ {
+  "cip": "0301",
+  "cipDigits": 4,
+  "cipRaw": "0301",
+  "cipVersion": "FOS20261015",
+  "cohort": "2022-23+2023-24",
+  "degree": "3",
+  "field": "DEBT_ALL_STGP_ANY_MDN",
+  "key": "OPEID6|001312|FOS20261015|0301|3|DEBT_ALL_STGP_ANY_MDN|2022-23+2023-24|completion|",
+  "mappingVersion": "baseline-20251201",
+  "metric": "DEBT_ALL_STGP_ANY_MDN",
+  "observation": "completion",
+  "opeid6": "001312",
+  "qid": "Q168756",
+  "raw": "12000",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "110635",
+    12413
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "110635",
+  "value": 12000
+ },
+ {
+  "cip": "0301",
+  "cipDigits": 4,
+  "cipRaw": "0301",
+  "cipVersion": "FOS20261015",
+  "cohort": "2022-23+2023-24",
+  "degree": "3",
+  "field": "DEBT_ALL_STGP_EVAL_MDN",
+  "key": "OPEID6|001312|FOS20261015|0301|3|DEBT_ALL_STGP_EVAL_MDN|2022-23+2023-24|completion|",
+  "mappingVersion": "baseline-20251201",
+  "metric": "DEBT_ALL_STGP_EVAL_MDN",
+  "observation": "completion",
+  "opeid6": "001312",
+  "qid": "Q168756",
+  "raw": "12000",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "110635",
+    12413
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "110635",
+  "value": 12000
+ },
+ {
+  "cip": "040201",
+  "cipDigits": 6,
+  "cipRaw": "04.0201",
+  "cipVersion": "2020",
+  "cohort": "2024-25",
+  "degree": "17",
+  "field": "CTOTALT",
+  "imputation": "R",
+  "key": "UNITID|166683|2020|040201|17|CTOTALT_1|2024-25|2024-07-01/2025-06-30|",
+  "major": "1",
+  "mappingVersion": "baseline-20251201",
+  "metric": "CTOTALT_1",
+  "observation": "2024-07-01/2025-06-30",
+  "opeid6": null,
+  "qid": "Q49108",
+  "raw": "6",
+  "scope": "UNITID",
+  "sourceRows": [
+   [
+    "166683",
+    116157
+   ]
+  ],
+  "status": "value",
+  "unit": "awards",
+  "unitid": "166683",
+  "value": 6
+ },
+ {
+  "cip": "040201",
+  "cipDigits": 6,
+  "cipRaw": "04.0201",
+  "cipVersion": "2020",
+  "cohort": "2024-25",
+  "degree": "5",
+  "field": "CTOTALT",
+  "imputation": "R",
+  "key": "UNITID|166683|2020|040201|5|CTOTALT_2|2024-25|2024-07-01/2025-06-30|",
+  "major": "2",
+  "mappingVersion": "baseline-20251201",
+  "metric": "CTOTALT_2",
+  "observation": "2024-07-01/2025-06-30",
+  "opeid6": null,
+  "qid": "Q49108",
+  "raw": "1",
+  "scope": "UNITID",
+  "sourceRows": [
+   [
+    "166683",
+    116158
+   ]
+  ],
+  "status": "value",
+  "unit": "awards",
+  "unitid": "166683",
+  "value": 1
+ },
+ {
+  "cip": "0402",
+  "cipDigits": 4,
+  "cipRaw": "0402",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "5",
+  "dollarYear": 2020,
+  "field": "EARN_MDN_HI_1YR",
+  "key": "OPEID6|002178|FOS20261015|0402|5|EARN_MDN_HI_1YR|2016-17+2017-18|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_1YR",
+  "observation": "2018+2019",
+  "opeid6": "002178",
+  "qid": "Q49108",
+  "raw": "59989",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "166683",
+    79400
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "166683",
+  "value": 59989,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "0402",
+  "cipDigits": 4,
+  "cipRaw": "0402",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "5",
+  "dollarYear": 2019,
+  "field": "EARN_MDN_HI_2YR",
+  "key": "OPEID6|002178|FOS20261015|0402|5|EARN_MDN_HI_2YR|2014-15+2015-16|2017+2018|2019",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_2YR",
+  "observation": "2017+2018",
+  "opeid6": "002178",
+  "qid": "Q49108",
+  "raw": "65238",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "166683",
+    79400
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "166683",
+  "value": 65238,
+  "yearsAfter": 2
+ },
+ {
+  "cip": "0402",
+  "cipDigits": 4,
+  "cipRaw": "0402",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "5",
+  "dollarYear": 2020,
+  "field": "EARN_NE_MDN_3YR",
+  "key": "OPEID6|002178|FOS20261015|0402|5|EARN_NE_MDN_3YR|2014-15+2015-16|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_NE_MDN_3YR",
+  "observation": "2018+2019",
+  "opeid6": "002178",
+  "qid": "Q49108",
+  "raw": "67989",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "166683",
+    79400
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "166683",
+  "value": 67989,
+  "yearsAfter": 3
+ },
+ {
+  "cip": "0402",
+  "cipDigits": 4,
+  "cipRaw": "0402",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "5",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_5YR",
+  "key": "OPEID6|002178|FOS20261015|0402|5|EARN_MDN_5YR|2016-17+2017-18|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_5YR",
+  "observation": "2022+2023",
+  "opeid6": "002178",
+  "qid": "Q49108",
+  "raw": "83317",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "166683",
+    79400
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "166683",
+  "value": 83317,
+  "yearsAfter": 5
+ },
+ {
+  "cip": "0402",
+  "cipDigits": 4,
+  "cipRaw": "0402",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "5",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_7YR",
+  "key": "OPEID6|002178|FOS20261015|0402|5|EARN_MDN_7YR|2014-15+2015-16|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_7YR",
+  "observation": "2022+2023",
+  "opeid6": "002178",
+  "qid": "Q49108",
+  "raw": "107344",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "166683",
+    79400
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "166683",
+  "value": 107344,
+  "yearsAfter": 7
+ },
+ {
+  "cip": "0403",
+  "cipDigits": 4,
+  "cipRaw": "0403",
+  "cipVersion": "FOS20261015",
+  "cohort": "2020-21+2021-22",
+  "degree": "5",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_1YR",
+  "key": "OPEID6|002178|FOS20261015|0403|5|EARN_MDN_1YR|2020-21+2021-22|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_1YR",
+  "observation": "2022+2023",
+  "opeid6": "002178",
+  "qid": "Q49108",
+  "raw": "89910",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "166683",
+    79403
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "166683",
+  "value": 89910,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "0403",
+  "cipDigits": 4,
+  "cipRaw": "0403",
+  "cipVersion": "FOS20261015",
+  "cohort": "2017-18+2018-19",
+  "degree": "5",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_4YR",
+  "key": "OPEID6|002178|FOS20261015|0403|5|EARN_MDN_4YR|2017-18+2018-19|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_4YR",
+  "observation": "2022+2023",
+  "opeid6": "002178",
+  "qid": "Q49108",
+  "raw": "100130",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "166683",
+    79403
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "166683",
+  "value": 100130,
+  "yearsAfter": 4
+ },
+ {
+  "cip": "0403",
+  "cipDigits": 4,
+  "cipRaw": "0403",
+  "cipVersion": "FOS20261015",
+  "cohort": "2022-23+2023-24",
+  "degree": "5",
+  "field": "DEBT_ALL_STGP_EVAL_MDN",
+  "key": "OPEID6|002178|FOS20261015|0403|5|DEBT_ALL_STGP_EVAL_MDN|2022-23+2023-24|completion|",
+  "mappingVersion": "baseline-20251201",
+  "metric": "DEBT_ALL_STGP_EVAL_MDN",
+  "observation": "completion",
+  "opeid6": "002178",
+  "qid": "Q49108",
+  "raw": "38500",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "166683",
+    79403
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "166683",
+  "value": 38500
+ },
+ {
+  "cip": "1107",
+  "cipDigits": 4,
+  "cipRaw": "1107",
+  "cipVersion": "FOS20261015",
+  "cohort": "2022-23+2023-24",
+  "degree": "3",
+  "field": "DEBT_ALL_STGP_ANY_MDN",
+  "key": "OPEID6|002178|FOS20261015|1107|3|DEBT_ALL_STGP_ANY_MDN|2022-23+2023-24|completion|",
+  "mappingVersion": "baseline-20251201",
+  "metric": "DEBT_ALL_STGP_ANY_MDN",
+  "observation": "completion",
+  "opeid6": "002178",
+  "qid": "Q49108",
+  "raw": "10000",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "166683",
+    79416
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "166683",
+  "value": 10000
+ },
+ {
+  "cip": "030199",
+  "cipDigits": 6,
+  "cipRaw": "03.0199",
+  "cipVersion": "2020",
+  "cohort": "2024-25",
+  "degree": "17",
+  "field": "CTOTALT",
+  "imputation": "R",
+  "key": "UNITID|243744|2020|030199|17|CTOTALT_1|2024-25|2024-07-01/2025-06-30|",
+  "major": "1",
+  "mappingVersion": "baseline-20251201",
+  "metric": "CTOTALT_1",
+  "observation": "2024-07-01/2025-06-30",
+  "opeid6": null,
+  "qid": "Q41506",
+  "raw": "5",
+  "scope": "UNITID",
+  "sourceRows": [
+   [
+    "243744",
+    283589
+   ]
+  ],
+  "status": "value",
+  "unit": "awards",
+  "unitid": "243744",
+  "value": 5
+ },
+ {
+  "cip": "030199",
+  "cipDigits": 6,
+  "cipRaw": "03.0199",
+  "cipVersion": "2020",
+  "cohort": "2024-25",
+  "degree": "7",
+  "field": "CTOTALT",
+  "imputation": "R",
+  "key": "UNITID|243744|2020|030199|7|CTOTALT_2|2024-25|2024-07-01/2025-06-30|",
+  "major": "2",
+  "mappingVersion": "baseline-20251201",
+  "metric": "CTOTALT_2",
+  "observation": "2024-07-01/2025-06-30",
+  "opeid6": null,
+  "qid": "Q41506",
+  "raw": "1",
+  "scope": "UNITID",
+  "sourceRows": [
+   [
+    "243744",
+    283590
+   ]
+  ],
+  "status": "value",
+  "unit": "awards",
+  "unitid": "243744",
+  "value": 1
+ },
+ {
+  "cip": "0501",
+  "cipDigits": 4,
+  "cipRaw": "0501",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "5",
+  "dollarYear": 2020,
+  "field": "EARN_MDN_HI_1YR",
+  "key": "OPEID6|001305|FOS20261015|0501|5|EARN_MDN_HI_1YR|2016-17+2017-18|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_1YR",
+  "observation": "2018+2019",
+  "opeid6": "001305",
+  "qid": "Q41506",
+  "raw": "48121",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "243744",
+    196980
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "243744",
+  "value": 48121,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "0501",
+  "cipDigits": 4,
+  "cipRaw": "0501",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "5",
+  "dollarYear": 2019,
+  "field": "EARN_MDN_HI_2YR",
+  "key": "OPEID6|001305|FOS20261015|0501|5|EARN_MDN_HI_2YR|2014-15+2015-16|2017+2018|2019",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_2YR",
+  "observation": "2017+2018",
+  "opeid6": "001305",
+  "qid": "Q41506",
+  "raw": "57318",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "243744",
+    196980
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "243744",
+  "value": 57318,
+  "yearsAfter": 2
+ },
+ {
+  "cip": "0501",
+  "cipDigits": 4,
+  "cipRaw": "0501",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "5",
+  "dollarYear": 2020,
+  "field": "EARN_NE_MDN_3YR",
+  "key": "OPEID6|001305|FOS20261015|0501|5|EARN_NE_MDN_3YR|2014-15+2015-16|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_NE_MDN_3YR",
+  "observation": "2018+2019",
+  "opeid6": "001305",
+  "qid": "Q41506",
+  "raw": "73536",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "243744",
+    196980
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "243744",
+  "value": 73536,
+  "yearsAfter": 3
+ },
+ {
+  "cip": "0501",
+  "cipDigits": 4,
+  "cipRaw": "0501",
+  "cipVersion": "FOS20261015",
+  "cohort": "2017-18+2018-19",
+  "degree": "5",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_4YR",
+  "key": "OPEID6|001305|FOS20261015|0501|5|EARN_MDN_4YR|2017-18+2018-19|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_4YR",
+  "observation": "2022+2023",
+  "opeid6": "001305",
+  "qid": "Q41506",
+  "raw": "116125",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "243744",
+    196980
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "243744",
+  "value": 116125,
+  "yearsAfter": 4
+ },
+ {
+  "cip": "0501",
+  "cipDigits": 4,
+  "cipRaw": "0501",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "5",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_5YR",
+  "key": "OPEID6|001305|FOS20261015|0501|5|EARN_MDN_5YR|2016-17+2017-18|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_5YR",
+  "observation": "2022+2023",
+  "opeid6": "001305",
+  "qid": "Q41506",
+  "raw": "85177",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "243744",
+    196980
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "243744",
+  "value": 85177,
+  "yearsAfter": 5
+ },
+ {
+  "cip": "0501",
+  "cipDigits": 4,
+  "cipRaw": "0501",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "5",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_7YR",
+  "key": "OPEID6|001305|FOS20261015|0501|5|EARN_MDN_7YR|2014-15+2015-16|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_7YR",
+  "observation": "2022+2023",
+  "opeid6": "001305",
+  "qid": "Q41506",
+  "raw": "121332",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "243744",
+    196980
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "243744",
+  "value": 121332,
+  "yearsAfter": 7
+ },
+ {
+  "cip": "0502",
+  "cipDigits": 4,
+  "cipRaw": "0502",
+  "cipVersion": "FOS20261015",
+  "cohort": "2020-21+2021-22",
+  "degree": "3",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_1YR",
+  "key": "OPEID6|001305|FOS20261015|0502|3|EARN_MDN_1YR|2020-21+2021-22|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_1YR",
+  "observation": "2022+2023",
+  "opeid6": "001305",
+  "qid": "Q41506",
+  "raw": "48283",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "243744",
+    196982
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "243744",
+  "value": 48283,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "1107",
+  "cipDigits": 4,
+  "cipRaw": "1107",
+  "cipVersion": "FOS20261015",
+  "cohort": "2022-23+2023-24",
+  "degree": "3",
+  "field": "DEBT_ALL_STGP_ANY_MDN",
+  "key": "OPEID6|001305|FOS20261015|1107|3|DEBT_ALL_STGP_ANY_MDN|2022-23+2023-24|completion|",
+  "mappingVersion": "baseline-20251201",
+  "metric": "DEBT_ALL_STGP_ANY_MDN",
+  "observation": "completion",
+  "opeid6": "001305",
+  "qid": "Q41506",
+  "raw": "12000",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "243744",
+    196988
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "243744",
+  "value": 12000
+ },
+ {
+  "cip": "1107",
+  "cipDigits": 4,
+  "cipRaw": "1107",
+  "cipVersion": "FOS20261015",
+  "cohort": "2022-23+2023-24",
+  "degree": "3",
+  "field": "DEBT_ALL_STGP_EVAL_MDN",
+  "key": "OPEID6|001305|FOS20261015|1107|3|DEBT_ALL_STGP_EVAL_MDN|2022-23+2023-24|completion|",
+  "mappingVersion": "baseline-20251201",
+  "metric": "DEBT_ALL_STGP_EVAL_MDN",
+  "observation": "completion",
+  "opeid6": "001305",
+  "qid": "Q41506",
+  "raw": "12000",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "243744",
+    196988
+   ]
+  ],
+  "status": "value",
+  "unit": "USD",
+  "unitid": "243744",
+  "value": 12000
+ },
+ {
+  "cip": "0103",
+  "cipDigits": 4,
+  "cipRaw": "0103",
+  "cipVersion": "FOS20261015",
+  "cohort": "2020-21+2021-22",
+  "degree": "1",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_1YR",
+  "key": "OPEID6|001081|FOS20261015|0103|1|EARN_MDN_1YR|2020-21+2021-22|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_1YR",
+  "observation": "2022+2023",
+  "opeid6": "001081",
+  "qid": null,
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "104151",
+    3600
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": null,
+  "value": null,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "0103",
+  "cipDigits": 4,
+  "cipRaw": "0103",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "1",
+  "dollarYear": 2020,
+  "field": "EARN_MDN_HI_1YR",
+  "key": "OPEID6|001081|FOS20261015|0103|1|EARN_MDN_HI_1YR|2016-17+2017-18|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_1YR",
+  "observation": "2018+2019",
+  "opeid6": "001081",
+  "qid": null,
+  "raw": "NA",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "104151",
+    3600
+   ]
+  ],
+  "status": "missing",
+  "unit": "USD",
+  "unitid": null,
+  "value": null,
+  "yearsAfter": 1
+ },
+ {
+  "cip": "0103",
+  "cipDigits": 4,
+  "cipRaw": "0103",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "1",
+  "dollarYear": 2019,
+  "field": "EARN_MDN_HI_2YR",
+  "key": "OPEID6|001081|FOS20261015|0103|1|EARN_MDN_HI_2YR|2014-15+2015-16|2017+2018|2019",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_HI_2YR",
+  "observation": "2017+2018",
+  "opeid6": "001081",
+  "qid": null,
+  "raw": "NA",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "104151",
+    3600
+   ]
+  ],
+  "status": "missing",
+  "unit": "USD",
+  "unitid": null,
+  "value": null,
+  "yearsAfter": 2
+ },
+ {
+  "cip": "0103",
+  "cipDigits": 4,
+  "cipRaw": "0103",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "1",
+  "dollarYear": 2020,
+  "field": "EARN_NE_MDN_3YR",
+  "key": "OPEID6|001081|FOS20261015|0103|1|EARN_NE_MDN_3YR|2014-15+2015-16|2018+2019|2020",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_NE_MDN_3YR",
+  "observation": "2018+2019",
+  "opeid6": "001081",
+  "qid": null,
+  "raw": "NA",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "104151",
+    3600
+   ]
+  ],
+  "status": "missing",
+  "unit": "USD",
+  "unitid": null,
+  "value": null,
+  "yearsAfter": 3
+ },
+ {
+  "cip": "0103",
+  "cipDigits": 4,
+  "cipRaw": "0103",
+  "cipVersion": "FOS20261015",
+  "cohort": "2017-18+2018-19",
+  "degree": "1",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_4YR",
+  "key": "OPEID6|001081|FOS20261015|0103|1|EARN_MDN_4YR|2017-18+2018-19|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_4YR",
+  "observation": "2022+2023",
+  "opeid6": "001081",
+  "qid": null,
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "104151",
+    3600
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": null,
+  "value": null,
+  "yearsAfter": 4
+ },
+ {
+  "cip": "0103",
+  "cipDigits": 4,
+  "cipRaw": "0103",
+  "cipVersion": "FOS20261015",
+  "cohort": "2016-17+2017-18",
+  "degree": "1",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_5YR",
+  "key": "OPEID6|001081|FOS20261015|0103|1|EARN_MDN_5YR|2016-17+2017-18|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_5YR",
+  "observation": "2022+2023",
+  "opeid6": "001081",
+  "qid": null,
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "104151",
+    3600
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": null,
+  "value": null,
+  "yearsAfter": 5
+ },
+ {
+  "cip": "0103",
+  "cipDigits": 4,
+  "cipRaw": "0103",
+  "cipVersion": "FOS20261015",
+  "cohort": "2014-15+2015-16",
+  "degree": "1",
+  "dollarYear": 2024,
+  "field": "EARN_MDN_7YR",
+  "key": "OPEID6|001081|FOS20261015|0103|1|EARN_MDN_7YR|2014-15+2015-16|2022+2023|2024",
+  "mappingVersion": "baseline-20251201",
+  "metric": "EARN_MDN_7YR",
+  "observation": "2022+2023",
+  "opeid6": "001081",
+  "qid": null,
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "104151",
+    3600
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": null,
+  "value": null,
+  "yearsAfter": 7
+ },
+ {
+  "cip": "0103",
+  "cipDigits": 4,
+  "cipRaw": "0103",
+  "cipVersion": "FOS20261015",
+  "cohort": "2022-23+2023-24",
+  "degree": "1",
+  "field": "DEBT_ALL_STGP_ANY_MDN",
+  "key": "OPEID6|001081|FOS20261015|0103|1|DEBT_ALL_STGP_ANY_MDN|2022-23+2023-24|completion|",
+  "mappingVersion": "baseline-20251201",
+  "metric": "DEBT_ALL_STGP_ANY_MDN",
+  "observation": "completion",
+  "opeid6": "001081",
+  "qid": null,
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "104151",
+    3600
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": null,
+  "value": null
+ },
+ {
+  "cip": "0103",
+  "cipDigits": 4,
+  "cipRaw": "0103",
+  "cipVersion": "FOS20261015",
+  "cohort": "2022-23+2023-24",
+  "degree": "1",
+  "field": "DEBT_ALL_STGP_EVAL_MDN",
+  "key": "OPEID6|001081|FOS20261015|0103|1|DEBT_ALL_STGP_EVAL_MDN|2022-23+2023-24|completion|",
+  "mappingVersion": "baseline-20251201",
+  "metric": "DEBT_ALL_STGP_EVAL_MDN",
+  "observation": "completion",
+  "opeid6": "001081",
+  "qid": null,
+  "raw": "PS",
+  "scope": "OPEID6",
+  "sourceRows": [
+   [
+    "104151",
+    3600
+   ]
+  ],
+  "status": "suppressed",
+  "unit": "USD",
+  "unitid": null,
+  "value": null
+ }
+]

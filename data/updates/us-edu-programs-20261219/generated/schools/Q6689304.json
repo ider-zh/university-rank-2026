@@ -1,0 +1,81 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q6689304",
+ "institutions": [
+  {
+   "directory": [
+    "008067",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "435000"
+   ],
+   "name": "Louisiana State University Health Sciences Center-Shreveport",
+   "opeid6": "008067",
+   "ranges": {
+    "CTOTALT_1": [
+     35622818,
+     18
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     24476934,
+     16
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     24623698,
+     16
+    ],
+    "EARN_MDN_1YR": [
+     24868355,
+     16
+    ],
+    "EARN_MDN_4YR": [
+     24871342,
+     16
+    ],
+    "EARN_MDN_5YR": [
+     24872413,
+     16
+    ],
+    "EARN_MDN_7YR": [
+     24874823,
+     16
+    ],
+    "EARN_MDN_HI_1YR": [
+     25295140,
+     16
+    ],
+    "EARN_MDN_HI_2YR": [
+     25290797,
+     16
+    ],
+    "EARN_NE_MDN_3YR": [
+     25297518,
+     16
+    ]
+   },
+   "unitid": "435000",
+   "valid": {
+    "CTOTALT_1": 18,
+    "DEBT_ALL_STGP_EVAL_MDN": 3,
+    "EARN_MDN_1YR": 6,
+    "EARN_MDN_4YR": 6,
+    "EARN_MDN_5YR": 4,
+    "EARN_MDN_7YR": 5,
+    "EARN_MDN_HI_1YR": 6,
+    "EARN_MDN_HI_2YR": 6,
+    "EARN_NE_MDN_3YR": 5
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Louisiana State University Health Sciences Center-Shreveport",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

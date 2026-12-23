@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1191344",
+ "institutions": [
+  {
+   "directory": [
+    "001737",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "147703"
+   ],
+   "name": "Northern Illinois University",
+   "opeid6": "001737",
+   "ranges": {
+    "CTOTALT_1": [
+     9786299,
+     169
+    ],
+    "CTOTALT_2": [
+     1209166,
+     22
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     7313273,
+     141
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     7357165,
+     141
+    ],
+    "EARN_MDN_1YR": [
+     7430234,
+     141
+    ],
+    "EARN_MDN_4YR": [
+     7431355,
+     141
+    ],
+    "EARN_MDN_5YR": [
+     7431700,
+     141
+    ],
+    "EARN_MDN_7YR": [
+     7432517,
+     141
+    ],
+    "EARN_MDN_HI_1YR": [
+     7558342,
+     141
+    ],
+    "EARN_MDN_HI_2YR": [
+     7556950,
+     141
+    ],
+    "EARN_NE_MDN_3YR": [
+     7559072,
+     141
+    ]
+   },
+   "unitid": "147703",
+   "valid": {
+    "CTOTALT_1": 169,
+    "CTOTALT_2": 22,
+    "DEBT_ALL_STGP_ANY_MDN": 39,
+    "DEBT_ALL_STGP_EVAL_MDN": 54,
+    "EARN_MDN_1YR": 64,
+    "EARN_MDN_4YR": 68,
+    "EARN_MDN_5YR": 67,
+    "EARN_MDN_7YR": 65,
+    "EARN_MDN_HI_1YR": 68,
+    "EARN_MDN_HI_2YR": 72,
+    "EARN_NE_MDN_3YR": 63
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Northern Illinois University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

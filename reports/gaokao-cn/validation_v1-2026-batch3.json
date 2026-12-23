@@ -1,0 +1,34 @@
+{
+  "version": "v1-2026-batch3",
+  "checked_at_utc": "2026-12-19T08:52:55.541281+00:00",
+  "record_count": 39014,
+  "errors": [],
+  "warnings": [],
+  "distribution": {
+    "by_province": {
+      "河北": 21042,
+      "海南": 2958,
+      "辽宁": 15014
+    },
+    "by_line_type": {
+      "投档线": 39014
+    },
+    "by_score_status": {
+      "numeric": 38636,
+      "blank": 378
+    },
+    "by_rank_status": {
+      "blank": 39014
+    },
+    "by_qid_status": {
+      "exact-name": 35788,
+      "unresolved": 3226
+    }
+  },
+  "rerun": {
+    "returncode": 0,
+    "stdout_tail": "version: data/gaokao-cn/versions/v1-2026-batch3\nrecords: 39014 conflicts: 0\n  identical data/gaokao-cn/versions/v1-2026-batch3/admission_lines.jsonl\n  identical data/gaokao-cn/versions/v1-2026-batch3/admission_lines.csv\n  identical data/gaokao-cn/versions/v1-2026-batch3/quality.json\n  identical data/gaokao-cn/versions/v1-2026-batch3/manifest.json\nby province: {\"河北\": 21042, \"海南\": 2958, \"辽宁\": 15014}\n",
+    "stderr_tail": "",
+    "hashes_identical": true
+  }
+}

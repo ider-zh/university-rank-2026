@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1798499",
+ "institutions": [
+  {
+   "directory": [
+    "001509",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "136215"
+   ],
+   "name": "Nova Southeastern University",
+   "opeid6": "001509",
+   "ranges": {
+    "CTOTALT_1": [
+     7188267,
+     236
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     5414623,
+     192
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     5447139,
+     192
+    ],
+    "EARN_MDN_1YR": [
+     5501293,
+     192
+    ],
+    "EARN_MDN_4YR": [
+     5502198,
+     192
+    ],
+    "EARN_MDN_5YR": [
+     5502465,
+     192
+    ],
+    "EARN_MDN_7YR": [
+     5503109,
+     192
+    ],
+    "EARN_MDN_HI_1YR": [
+     5596206,
+     192
+    ],
+    "EARN_MDN_HI_2YR": [
+     5595141,
+     192
+    ],
+    "EARN_NE_MDN_3YR": [
+     5596730,
+     192
+    ]
+   },
+   "unitid": "136215",
+   "valid": {
+    "CTOTALT_1": 236,
+    "DEBT_ALL_STGP_ANY_MDN": 22,
+    "DEBT_ALL_STGP_EVAL_MDN": 71,
+    "EARN_MDN_1YR": 60,
+    "EARN_MDN_4YR": 56,
+    "EARN_MDN_5YR": 61,
+    "EARN_MDN_7YR": 63,
+    "EARN_MDN_HI_1YR": 56,
+    "EARN_MDN_HI_2YR": 66,
+    "EARN_NE_MDN_3YR": 56
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Nova Southeastern University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

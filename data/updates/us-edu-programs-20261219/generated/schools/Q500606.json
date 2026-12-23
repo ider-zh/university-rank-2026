@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q500606",
+ "institutions": [
+  {
+   "directory": [
+    "001537",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "137351"
+   ],
+   "name": "University of South Florida",
+   "opeid6": "001537",
+   "ranges": {
+    "CTOTALT_1": [
+     7300146,
+     279
+    ],
+    "CTOTALT_2": [
+     964256,
+     30
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     5509257,
+     219
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     5542334,
+     219
+    ],
+    "EARN_MDN_1YR": [
+     5597440,
+     219
+    ],
+    "EARN_MDN_4YR": [
+     5598359,
+     219
+    ],
+    "EARN_MDN_5YR": [
+     5598627,
+     219
+    ],
+    "EARN_MDN_7YR": [
+     5599269,
+     219
+    ],
+    "EARN_MDN_HI_1YR": [
+     5694021,
+     219
+    ],
+    "EARN_MDN_HI_2YR": [
+     5692925,
+     219
+    ],
+    "EARN_NE_MDN_3YR": [
+     5694553,
+     219
+    ]
+   },
+   "unitid": "137351",
+   "valid": {
+    "CTOTALT_1": 279,
+    "CTOTALT_2": 30,
+    "DEBT_ALL_STGP_ANY_MDN": 47,
+    "DEBT_ALL_STGP_EVAL_MDN": 78,
+    "EARN_MDN_1YR": 92,
+    "EARN_MDN_4YR": 99,
+    "EARN_MDN_5YR": 101,
+    "EARN_MDN_7YR": 95,
+    "EARN_MDN_HI_1YR": 98,
+    "EARN_MDN_HI_2YR": 110,
+    "EARN_NE_MDN_3YR": 89
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of South Florida",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,364 @@
+{
+  "query": "/v1/school-lines?school_id=140&province=46",
+  "response": {
+    "rows": [
+      {
+        "kind": "group",
+        "major_form": null,
+        "school": {
+          "id": 140,
+          "qid": null,
+          "title": "清华大学",
+          "province": "北京",
+          "campus": null,
+          "campus_text": null
+        },
+        "admission": {
+          "province_id": 46,
+          "province": "海南",
+          "year": 2026,
+          "batch_id": "14",
+          "batch_name": "本科批",
+          "subject_category": "综合",
+          "admission_type": "普通类",
+          "group": "779804",
+          "group_name": "（04）",
+          "group_subject": "不限"
+        },
+        "major": null,
+        "line_type": "院校录取线",
+        "score_min": {
+          "value": 879,
+          "status": "numeric",
+          "display": "879"
+        },
+        "rank_min": {
+          "value": 111,
+          "status": "numeric",
+          "display": "111"
+        },
+        "plan_count": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_max": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_average": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_proscore": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "diff": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "source_record_id": "row:130c289b98af19d5ced15f077340b31c32b60c5198700b25b263ac3b83520497",
+        "match_key": "group|140||46|2026|本科批|综合|普通类|779804",
+        "compare_key": "group|140||46|本科批|综合|普通类|779804"
+      },
+      {
+        "kind": "group",
+        "major_form": null,
+        "school": {
+          "id": 140,
+          "qid": null,
+          "title": "清华大学",
+          "province": "北京",
+          "campus": null,
+          "campus_text": null
+        },
+        "admission": {
+          "province_id": 46,
+          "province": "海南",
+          "year": 2026,
+          "batch_id": "14",
+          "batch_name": "本科批",
+          "subject_category": "综合",
+          "admission_type": "普通类",
+          "group": "779806",
+          "group_name": "（05）",
+          "group_subject": "物理、化学(2科必选)"
+        },
+        "major": null,
+        "line_type": "院校录取线",
+        "score_min": {
+          "value": 834,
+          "status": "numeric",
+          "display": "834"
+        },
+        "rank_min": {
+          "value": 111,
+          "status": "numeric",
+          "display": "111"
+        },
+        "plan_count": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_max": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_average": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_proscore": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "diff": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "source_record_id": "row:1699e6a5065c6719de32e33afab212f72461ee3c1b4503a972d5d056e561ab8a",
+        "match_key": "group|140||46|2026|本科批|综合|普通类|779806",
+        "compare_key": "group|140||46|本科批|综合|普通类|779806"
+      },
+      {
+        "kind": "group",
+        "major_form": null,
+        "school": {
+          "id": 140,
+          "qid": null,
+          "title": "清华大学",
+          "province": "北京",
+          "campus": null,
+          "campus_text": null
+        },
+        "admission": {
+          "province_id": 46,
+          "province": "海南",
+          "year": 2026,
+          "batch_id": "14",
+          "batch_name": "本科批",
+          "subject_category": "综合",
+          "admission_type": "定向",
+          "group": "779808",
+          "group_name": "（06）",
+          "group_subject": "物理、化学(2科必选)"
+        },
+        "major": null,
+        "line_type": "院校录取线",
+        "score_min": {
+          "value": 869,
+          "status": "numeric",
+          "display": "869"
+        },
+        "rank_min": {
+          "value": 111,
+          "status": "numeric",
+          "display": "111"
+        },
+        "plan_count": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_max": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_average": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_proscore": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "diff": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "source_record_id": "row:ba1c66eebbd8ce829a333239ee19877b460e7b1dc5a0e0176d209a9867a13bec",
+        "match_key": "group|140||46|2026|本科批|综合|定向|779808",
+        "compare_key": "group|140||46|本科批|综合|定向|779808"
+      },
+      {
+        "kind": "group",
+        "major_form": null,
+        "school": {
+          "id": 140,
+          "qid": null,
+          "title": "清华大学",
+          "province": "北京",
+          "campus": null,
+          "campus_text": null
+        },
+        "admission": {
+          "province_id": 46,
+          "province": "海南",
+          "year": 2026,
+          "batch_id": "4073",
+          "batch_name": "高校专项计划批",
+          "subject_category": "综合",
+          "admission_type": "高校专项计划",
+          "group": "802467",
+          "group_name": "（03）",
+          "group_subject": "物理、化学(2科必选)"
+        },
+        "major": null,
+        "line_type": "院校录取线",
+        "score_min": {
+          "value": 793,
+          "status": "numeric",
+          "display": "793"
+        },
+        "rank_min": {
+          "value": 137,
+          "status": "numeric",
+          "display": "137"
+        },
+        "plan_count": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_max": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_average": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_proscore": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "diff": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "source_record_id": "row:6a7e0810121e7e01ea23f1aec2e8a152754f5dbb2def8ffd5647da60a3b121ad",
+        "match_key": "group|140||46|2026|高校专项计划批|综合|高校专项计划|802467",
+        "compare_key": "group|140||46|高校专项计划批|综合|高校专项计划|802467"
+      },
+      {
+        "kind": "group",
+        "major_form": null,
+        "school": {
+          "id": 140,
+          "qid": null,
+          "title": "清华大学",
+          "province": "北京",
+          "campus": null,
+          "campus_text": null
+        },
+        "admission": {
+          "province_id": 46,
+          "province": "海南",
+          "year": 2026,
+          "batch_id": "99",
+          "batch_name": "国家专项计划批",
+          "subject_category": "综合",
+          "admission_type": "国家专项计划",
+          "group": "802551",
+          "group_name": "（02）",
+          "group_subject": "物理、化学(2科必选)"
+        },
+        "major": null,
+        "line_type": "院校录取线",
+        "score_min": {
+          "value": 821,
+          "status": "numeric",
+          "display": "821"
+        },
+        "rank_min": {
+          "value": 111,
+          "status": "numeric",
+          "display": "111"
+        },
+        "plan_count": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_max": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_average": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_proscore": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "diff": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "source_record_id": "row:811635ddb4c28730aca49a7d60d1c4b1a4a446719e393b3e1f313ef3fe02a6ea",
+        "match_key": "group|140||46|2026|国家专项计划批|综合|国家专项计划|802551",
+        "compare_key": "group|140||46|国家专项计划批|综合|国家专项计划|802551"
+      },
+      {
+        "kind": "group",
+        "major_form": null,
+        "school": {
+          "id": 140,
+          "qid": null,
+          "title": "清华大学",
+          "province": "北京",
+          "campus": null,
+          "campus_text": null
+        },
+        "admission": {
+          "province_id": 46,
+          "province": "海南",
+          "year": 2026,
+          "batch_id": "99",
+          "batch_name": "国家专项计划批",
+          "subject_category": "综合",
+          "admission_type": "国家专项计划",
+          "group": "802680",
+          "group_name": "（01）",
+          "group_subject": "不限"
+        },
+        "major": null,
+        "line_type": "院校录取线",
+        "score_min": {
+          "value": 735,
+          "status": "numeric",
+          "display": "735"
+        },
+        "rank_min": {
+          "value": 756,
+          "status": "numeric",
+          "display": "756"
+        },
+        "plan_count": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_max": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_average": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "score_proscore": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "diff": {
+          "value": null,
+          "status": "not-applicable"
+        },
+        "source_record_id": "row:7a8d69b43fec00d6cf8f18b8be1a471725591a98834e1a630d1a07d56fc321c8",
+        "match_key": "group|140||46|2026|国家专项计划批|综合|国家专项计划|802680",
+        "compare_key": "group|140||46|国家专项计划批|综合|国家专项计划|802680"
+      }
+    ],
+    "count": 6,
+    "total": 6,
+    "truncated": false
+  }
+}

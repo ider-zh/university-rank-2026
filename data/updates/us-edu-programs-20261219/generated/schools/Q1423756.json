@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1423756",
+ "institutions": [
+  {
+   "directory": [
+    "003644",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "229115"
+   ],
+   "name": "Texas Tech University",
+   "opeid6": "003644",
+   "ranges": {
+    "CTOTALT_1": [
+     31957280,
+     373
+    ],
+    "CTOTALT_2": [
+     3837684,
+     33
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     22252011,
+     313
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     22385457,
+     313
+    ],
+    "EARN_MDN_1YR": [
+     22607793,
+     313
+    ],
+    "EARN_MDN_4YR": [
+     22610502,
+     313
+    ],
+    "EARN_MDN_5YR": [
+     22611477,
+     313
+    ],
+    "EARN_MDN_7YR": [
+     22613617,
+     313
+    ],
+    "EARN_MDN_HI_1YR": [
+     22996050,
+     313
+    ],
+    "EARN_MDN_HI_2YR": [
+     22992127,
+     313
+    ],
+    "EARN_NE_MDN_3YR": [
+     22998234,
+     313
+    ]
+   },
+   "unitid": "229115",
+   "valid": {
+    "CTOTALT_1": 373,
+    "CTOTALT_2": 33,
+    "DEBT_ALL_STGP_ANY_MDN": 58,
+    "DEBT_ALL_STGP_EVAL_MDN": 81,
+    "EARN_MDN_1YR": 69,
+    "EARN_MDN_4YR": 89,
+    "EARN_MDN_5YR": 85,
+    "EARN_MDN_7YR": 72,
+    "EARN_MDN_HI_1YR": 80,
+    "EARN_MDN_HI_2YR": 80,
+    "EARN_NE_MDN_3YR": 66
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Texas Tech University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

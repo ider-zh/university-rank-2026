@@ -1,0 +1,43 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q913861",
+ "institutions": [
+  {
+   "directory": [
+    "001151",
+    "2",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "122409",
+    "12240901"
+   ],
+   "name": "San Diego State University",
+   "opeid6": "001151",
+   "ranges": {
+    "CTOTALT_1": [
+     3594263,
+     274
+    ],
+    "CTOTALT_2": [
+     460191,
+     40
+    ]
+   },
+   "unitid": "122409",
+   "valid": {
+    "CTOTALT_1": 274,
+    "CTOTALT_2": 40
+   }
+  }
+ ],
+ "item": "119",
+ "name": "San Diego State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,789 @@
+{
+ "sample": [
+  {
+   "unitid": "166027",
+   "qid": "Q13371",
+   "name": "Harvard University",
+   "sector": "private, 4yr",
+   "satNote": "SAT+ACT",
+   "checks": [
+    {
+     "metric": "admit_rate",
+     "field": "ADM_RATE",
+     "src": "MRC",
+     "generated": 3.65,
+     "source": 3.65,
+     "match": true
+    },
+    {
+     "metric": "applicants",
+     "field": "APPLCN",
+     "src": "ADM",
+     "generated": 54008,
+     "source": 54008,
+     "match": true
+    },
+    {
+     "metric": "admissions",
+     "field": "ADMSSN",
+     "src": "ADM",
+     "generated": 1970,
+     "source": 1970,
+     "match": true
+    },
+    {
+     "metric": "sat_erw_25",
+     "field": "SATVR25",
+     "src": "MRC",
+     "generated": 740,
+     "source": 740,
+     "match": true
+    },
+    {
+     "metric": "sat_submit_pct",
+     "field": "SATPCT",
+     "src": "ADM",
+     "generated": 54.0,
+     "source": 54.0,
+     "match": true
+    },
+    {
+     "metric": "grad_rate_150_4yr",
+     "field": "C150_4",
+     "src": "MRC",
+     "generated": 97.08,
+     "source": 97.08,
+     "match": true
+    },
+    {
+     "metric": "grad_cohort_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 1653,
+     "source": 1653,
+     "match": true
+    },
+    {
+     "metric": "grad_completers_150_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 1613,
+     "source": 1613,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_4yr",
+     "field": "RET_FT4",
+     "src": "MRC",
+     "generated": 98.3,
+     "source": 98.3,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_ipeds",
+     "field": "RET_PCF",
+     "src": "EF",
+     "generated": 98.0,
+     "source": 98.0,
+     "match": true
+    },
+    {
+     "metric": "tuition_in_state",
+     "field": "TUITIONFEE_IN",
+     "src": "MRC",
+     "generated": 64796.0,
+     "source": 64796.0,
+     "match": true
+    }
+   ],
+   "allMatch": true
+  },
+  {
+   "unitid": "211440",
+   "qid": "Q190080",
+   "name": "Carnegie Mellon University",
+   "sector": "private, 4yr",
+   "satNote": "SAT+ACT",
+   "checks": [
+    {
+     "metric": "admit_rate",
+     "field": "ADM_RATE",
+     "src": "MRC",
+     "generated": 11.66,
+     "source": 11.66,
+     "match": true
+    },
+    {
+     "metric": "applicants",
+     "field": "APPLCN",
+     "src": "ADM",
+     "generated": 33941,
+     "source": 33941,
+     "match": true
+    },
+    {
+     "metric": "admissions",
+     "field": "ADMSSN",
+     "src": "ADM",
+     "generated": 3959,
+     "source": 3959,
+     "match": true
+    },
+    {
+     "metric": "sat_erw_25",
+     "field": "SATVR25",
+     "src": "MRC",
+     "generated": 730,
+     "source": 730,
+     "match": true
+    },
+    {
+     "metric": "sat_submit_pct",
+     "field": "SATPCT",
+     "src": "ADM",
+     "generated": 53.0,
+     "source": 53.0,
+     "match": true
+    },
+    {
+     "metric": "grad_rate_150_4yr",
+     "field": "C150_4",
+     "src": "MRC",
+     "generated": 94.31,
+     "source": 94.31,
+     "match": true
+    },
+    {
+     "metric": "grad_cohort_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 1567,
+     "source": 1567,
+     "match": true
+    },
+    {
+     "metric": "grad_completers_150_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 1475,
+     "source": 1475,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_4yr",
+     "field": "RET_FT4",
+     "src": "MRC",
+     "generated": 98.0,
+     "source": 98.0,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_ipeds",
+     "field": "RET_PCF",
+     "src": "EF",
+     "generated": 98.0,
+     "source": 98.0,
+     "match": true
+    },
+    {
+     "metric": "tuition_in_state",
+     "field": "TUITIONFEE_IN",
+     "src": "MRC",
+     "generated": 68776.0,
+     "source": 68776.0,
+     "match": true
+    }
+   ],
+   "allMatch": true
+  },
+  {
+   "unitid": "243744",
+   "qid": "Q41506",
+   "name": "Stanford University",
+   "sector": "private, 4yr",
+   "satNote": "SAT+ACT",
+   "checks": [
+    {
+     "metric": "admit_rate",
+     "field": "ADM_RATE",
+     "src": "MRC",
+     "generated": 3.61,
+     "source": 3.61,
+     "match": true
+    },
+    {
+     "metric": "applicants",
+     "field": "APPLCN",
+     "src": "ADM",
+     "generated": 57326,
+     "source": 57326,
+     "match": true
+    },
+    {
+     "metric": "admissions",
+     "field": "ADMSSN",
+     "src": "ADM",
+     "generated": 2067,
+     "source": 2067,
+     "match": true
+    },
+    {
+     "metric": "sat_erw_25",
+     "field": "SATVR25",
+     "src": "MRC",
+     "generated": 740,
+     "source": 740,
+     "match": true
+    },
+    {
+     "metric": "sat_submit_pct",
+     "field": "SATPCT",
+     "src": "ADM",
+     "generated": 51.0,
+     "source": 51.0,
+     "match": true
+    },
+    {
+     "metric": "grad_rate_150_4yr",
+     "field": "C150_4",
+     "src": "MRC",
+     "generated": 91.64,
+     "source": 91.64,
+     "match": true
+    },
+    {
+     "metric": "grad_cohort_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 1696,
+     "source": 1696,
+     "match": true
+    },
+    {
+     "metric": "grad_completers_150_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 1559,
+     "source": 1559,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_4yr",
+     "field": "RET_FT4",
+     "src": "MRC",
+     "generated": 98.18,
+     "source": 98.18,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_ipeds",
+     "field": "RET_PCF",
+     "src": "EF",
+     "generated": 98.0,
+     "source": 98.0,
+     "match": true
+    },
+    {
+     "metric": "tuition_in_state",
+     "field": "TUITIONFEE_IN",
+     "src": "MRC",
+     "generated": 68544.0,
+     "source": 68544.0,
+     "match": true
+    }
+   ],
+   "allMatch": true
+  },
+  {
+   "unitid": "228778",
+   "qid": "Q49213",
+   "name": "UT Austin",
+   "sector": "public, 4yr, in-state",
+   "satNote": "SAT+ACT",
+   "checks": [
+    {
+     "metric": "admit_rate",
+     "field": "ADM_RATE",
+     "src": "MRC",
+     "generated": 26.64,
+     "source": 26.64,
+     "match": true
+    },
+    {
+     "metric": "applicants",
+     "field": "APPLCN",
+     "src": "ADM",
+     "generated": 72885,
+     "source": 72885,
+     "match": true
+    },
+    {
+     "metric": "admissions",
+     "field": "ADMSSN",
+     "src": "ADM",
+     "generated": 19417,
+     "source": 19417,
+     "match": true
+    },
+    {
+     "metric": "sat_erw_25",
+     "field": "SATVR25",
+     "src": "MRC",
+     "generated": 630,
+     "source": 630,
+     "match": true
+    },
+    {
+     "metric": "sat_submit_pct",
+     "field": "SATPCT",
+     "src": "ADM",
+     "generated": 56.0,
+     "source": 56.0,
+     "match": true
+    },
+    {
+     "metric": "grad_rate_150_4yr",
+     "field": "C150_4",
+     "src": "MRC",
+     "generated": 89.2,
+     "source": 89.2,
+     "match": true
+    },
+    {
+     "metric": "grad_cohort_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 8817,
+     "source": 8817,
+     "match": true
+    },
+    {
+     "metric": "grad_completers_150_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 7838,
+     "source": 7838,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_4yr",
+     "field": "RET_FT4",
+     "src": "MRC",
+     "generated": 96.74,
+     "source": 96.74,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_ipeds",
+     "field": "RET_PCF",
+     "src": "EF",
+     "generated": 97.0,
+     "source": 97.0,
+     "match": true
+    },
+    {
+     "metric": "tuition_in_state",
+     "field": "TUITIONFEE_IN",
+     "src": "MRC",
+     "generated": 11656.0,
+     "source": 11656.0,
+     "match": true
+    }
+   ],
+   "allMatch": true
+  },
+  {
+   "unitid": "110635",
+   "qid": "Q168756",
+   "name": "UC Berkeley",
+   "sector": "public, 4yr",
+   "satNote": "no SAT/ACT (test-blind)",
+   "checks": [
+    {
+     "metric": "admit_rate",
+     "field": "ADM_RATE",
+     "src": "MRC",
+     "generated": 10.98,
+     "source": 10.98,
+     "match": true
+    },
+    {
+     "metric": "applicants",
+     "field": "APPLCN",
+     "src": "ADM",
+     "generated": 124242,
+     "source": 124242,
+     "match": true
+    },
+    {
+     "metric": "admissions",
+     "field": "ADMSSN",
+     "src": "ADM",
+     "generated": 13639,
+     "source": 13639,
+     "match": true
+    },
+    {
+     "metric": "sat_erw_25",
+     "field": "SATVR25",
+     "src": "MRC",
+     "generated": null,
+     "source": null,
+     "match": true
+    },
+    {
+     "metric": "sat_submit_pct",
+     "field": "SATPCT",
+     "src": "ADM",
+     "generated": null,
+     "source": null,
+     "match": true
+    },
+    {
+     "metric": "grad_rate_150_4yr",
+     "field": "C150_4",
+     "src": "MRC",
+     "generated": 93.68,
+     "source": 93.68,
+     "match": true
+    },
+    {
+     "metric": "grad_cohort_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 5988,
+     "source": 5988,
+     "match": true
+    },
+    {
+     "metric": "grad_completers_150_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 5559,
+     "source": 5559,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_4yr",
+     "field": "RET_FT4",
+     "src": "MRC",
+     "generated": 96.79,
+     "source": 96.79,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_ipeds",
+     "field": "RET_PCF",
+     "src": "EF",
+     "generated": 97.0,
+     "source": 97.0,
+     "match": true
+    },
+    {
+     "metric": "tuition_in_state",
+     "field": "TUITIONFEE_IN",
+     "src": "MRC",
+     "generated": 17198.0,
+     "source": 17198.0,
+     "match": true
+    }
+   ],
+   "allMatch": true
+  },
+  {
+   "unitid": "100751",
+   "qid": "Q492318",
+   "name": "University of Alabama",
+   "sector": "public, 4yr",
+   "satNote": "SAT+ACT",
+   "checks": [
+    {
+     "metric": "admit_rate",
+     "field": "ADM_RATE",
+     "src": "MRC",
+     "generated": 76.65,
+     "source": 76.65,
+     "match": true
+    },
+    {
+     "metric": "applicants",
+     "field": "APPLCN",
+     "src": "ADM",
+     "generated": 56795,
+     "source": 56795,
+     "match": true
+    },
+    {
+     "metric": "admissions",
+     "field": "ADMSSN",
+     "src": "ADM",
+     "generated": 43531,
+     "source": 43531,
+     "match": true
+    },
+    {
+     "metric": "sat_erw_25",
+     "field": "SATVR25",
+     "src": "MRC",
+     "generated": 590,
+     "source": 590,
+     "match": true
+    },
+    {
+     "metric": "sat_submit_pct",
+     "field": "SATPCT",
+     "src": "ADM",
+     "generated": 15.0,
+     "source": 15.0,
+     "match": true
+    },
+    {
+     "metric": "grad_rate_150_4yr",
+     "field": "C150_4",
+     "src": "MRC",
+     "generated": 73.66,
+     "source": 73.66,
+     "match": true
+    },
+    {
+     "metric": "grad_cohort_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 6628,
+     "source": 6628,
+     "match": true
+    },
+    {
+     "metric": "grad_completers_150_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 4863,
+     "source": 4863,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_4yr",
+     "field": "RET_FT4",
+     "src": "MRC",
+     "generated": 89.49,
+     "source": 89.49,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_ipeds",
+     "field": "RET_PCF",
+     "src": "EF",
+     "generated": 89.0,
+     "source": 89.0,
+     "match": true
+    },
+    {
+     "metric": "tuition_in_state",
+     "field": "TUITIONFEE_IN",
+     "src": "MRC",
+     "generated": 12484.0,
+     "source": 12484.0,
+     "match": true
+    }
+   ],
+   "allMatch": true
+  },
+  {
+   "unitid": "203517",
+   "qid": "Q1473615",
+   "name": "Kent State University",
+   "sector": "public, 4yr",
+   "satNote": "SAT+ACT, grad differs",
+   "checks": [
+    {
+     "metric": "admit_rate",
+     "field": "ADM_RATE",
+     "src": "MRC",
+     "generated": 86.34,
+     "source": 86.34,
+     "match": true
+    },
+    {
+     "metric": "applicants",
+     "field": "APPLCN",
+     "src": "ADM",
+     "generated": 24611,
+     "source": 24611,
+     "match": true
+    },
+    {
+     "metric": "admissions",
+     "field": "ADMSSN",
+     "src": "ADM",
+     "generated": 21248,
+     "source": 21248,
+     "match": true
+    },
+    {
+     "metric": "sat_erw_25",
+     "field": "SATVR25",
+     "src": "MRC",
+     "generated": 510,
+     "source": 510,
+     "match": true
+    },
+    {
+     "metric": "sat_submit_pct",
+     "field": "SATPCT",
+     "src": "ADM",
+     "generated": 17.0,
+     "source": 17.0,
+     "match": true
+    },
+    {
+     "metric": "grad_rate_150_4yr",
+     "field": "C150_4",
+     "src": "MRC",
+     "generated": 51.03,
+     "source": 51.03,
+     "match": true
+    },
+    {
+     "metric": "grad_cohort_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 4325,
+     "source": 4325,
+     "match": true
+    },
+    {
+     "metric": "grad_completers_150_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 2756,
+     "source": 2756,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_4yr",
+     "field": "RET_FT4",
+     "src": "MRC",
+     "generated": 80.94,
+     "source": 80.94,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_ipeds",
+     "field": "RET_PCF",
+     "src": "EF",
+     "generated": 81.0,
+     "source": 81.0,
+     "match": true
+    },
+    {
+     "metric": "tuition_in_state",
+     "field": "TUITIONFEE_IN",
+     "src": "MRC",
+     "generated": 13628.0,
+     "source": 13628.0,
+     "match": true
+    }
+   ],
+   "allMatch": true
+  },
+  {
+   "unitid": "138947",
+   "qid": "Q4572296",
+   "name": "Clark Atlanta University",
+   "sector": "private, HBCU, 4yr",
+   "satNote": "SAT+ACT, grad differs",
+   "checks": [
+    {
+     "metric": "admit_rate",
+     "field": "ADM_RATE",
+     "src": "MRC",
+     "generated": 64.22,
+     "source": 64.22,
+     "match": true
+    },
+    {
+     "metric": "applicants",
+     "field": "APPLCN",
+     "src": "ADM",
+     "generated": 27245,
+     "source": 27245,
+     "match": true
+    },
+    {
+     "metric": "admissions",
+     "field": "ADMSSN",
+     "src": "ADM",
+     "generated": 17497,
+     "source": 17497,
+     "match": true
+    },
+    {
+     "metric": "sat_erw_25",
+     "field": "SATVR25",
+     "src": "MRC",
+     "generated": null,
+     "source": null,
+     "match": true
+    },
+    {
+     "metric": "sat_submit_pct",
+     "field": "SATPCT",
+     "src": "ADM",
+     "generated": null,
+     "source": null,
+     "match": true
+    },
+    {
+     "metric": "grad_rate_150_4yr",
+     "field": "C150_4",
+     "src": "MRC",
+     "generated": 38.7,
+     "source": 38.7,
+     "match": true
+    },
+    {
+     "metric": "grad_cohort_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 918,
+     "source": 918,
+     "match": true
+    },
+    {
+     "metric": "grad_completers_150_ipeds",
+     "field": "GRTOTLT",
+     "src": "GR",
+     "generated": 450,
+     "source": 450,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_4yr",
+     "field": "RET_FT4",
+     "src": "MRC",
+     "generated": 70.7,
+     "source": 70.7,
+     "match": true
+    },
+    {
+     "metric": "retention_fulltime_ipeds",
+     "field": "RET_PCF",
+     "src": "EF",
+     "generated": 71.0,
+     "source": 71.0,
+     "match": true
+    },
+    {
+     "metric": "tuition_in_state",
+     "field": "TUITIONFEE_IN",
+     "src": "MRC",
+     "generated": 30270.0,
+     "source": 30270.0,
+     "match": true
+    }
+   ],
+   "allMatch": true
+  }
+ ],
+ "note": "Every sampled raw source cell equals the generated JSON value. Scorecard admission rate equals IPEDS admissions/applicants; graduation rate differs between Scorecard and IPEDS by cohort definition."
+}

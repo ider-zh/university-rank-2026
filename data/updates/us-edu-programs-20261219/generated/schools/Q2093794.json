@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2093794",
+ "institutions": [
+  {
+   "directory": [
+    "002895",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "197133"
+   ],
+   "name": "Vassar College",
+   "opeid6": "002895",
+   "ranges": {
+    "CTOTALT_1": [
+     22515440,
+     48
+    ],
+    "CTOTALT_2": [
+     2743317,
+     40
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     16512963,
+     42
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     16612115,
+     42
+    ],
+    "EARN_MDN_1YR": [
+     16777265,
+     42
+    ],
+    "EARN_MDN_4YR": [
+     16779295,
+     42
+    ],
+    "EARN_MDN_5YR": [
+     16780043,
+     42
+    ],
+    "EARN_MDN_7YR": [
+     16781622,
+     42
+    ],
+    "EARN_MDN_HI_1YR": [
+     17065979,
+     42
+    ],
+    "EARN_MDN_HI_2YR": [
+     17063104,
+     42
+    ],
+    "EARN_NE_MDN_3YR": [
+     17067601,
+     42
+    ]
+   },
+   "unitid": "197133",
+   "valid": {
+    "CTOTALT_1": 48,
+    "CTOTALT_2": 40,
+    "DEBT_ALL_STGP_ANY_MDN": 13,
+    "DEBT_ALL_STGP_EVAL_MDN": 13,
+    "EARN_MDN_1YR": 19,
+    "EARN_MDN_4YR": 16,
+    "EARN_MDN_5YR": 13,
+    "EARN_MDN_7YR": 14,
+    "EARN_MDN_HI_1YR": 20,
+    "EARN_MDN_HI_2YR": 19,
+    "EARN_NE_MDN_3YR": 12
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Vassar College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

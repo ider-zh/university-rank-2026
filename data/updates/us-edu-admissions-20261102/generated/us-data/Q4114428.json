@@ -1,0 +1,27 @@
+{
+ "id": "Q4114428",
+ "release": "us-edu-admissions-20261102",
+ "item": "118",
+ "sourceRelease": "Scorecard MRC 2026-11-02 / IPEDS ADM2024, GR2024, EF2024D (2024-25 provisional)",
+ "institutions": [],
+ "sources": {
+  "scorecard": "https://collegescorecard.ed.gov/data/",
+  "ipeds": "https://nces.ed.gov/ipeds/complete-data-files/",
+  "scorecardFile": "Most-Recent-Cohorts-Institution_20261102.csv",
+  "ipedsFiles": [
+   "adm2024.csv",
+   "gr2024.csv",
+   "ef2024d.csv"
+  ]
+ },
+ "status": "display-only-not-scored",
+ "displayRules": [
+  "Scorecard rates (fractions) are standardized to percent; IPEDS percents stay 0-100.",
+  "Zero, missing, suppressed and invalid are distinct states.",
+  "MRC does not publish a per-metric observation year; it is marked unknown, not back-filled.",
+  "Scorecard SATVR/SATMT == new-SAT ERW/Math (cross-comparable with IPEDS ADM); SATWR is legacy old-SAT Writing.",
+  "Graduation entering cohort (denominator) and graduating cohort (completers) are kept separate.",
+  "Public/private and in/out-of-state strata are only the officially published fields; nothing is derived from other strata.",
+  "One-to-many UNITID mappings are flagged, not auto-allocated."
+ ]
+}

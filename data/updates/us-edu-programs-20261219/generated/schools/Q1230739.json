@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1230739",
+ "institutions": [
+  {
+   "directory": [
+    "003656",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "228769"
+   ],
+   "name": "The University of Texas at Arlington",
+   "opeid6": "003656",
+   "ranges": {
+    "CTOTALT_1": [
+     31238617,
+     213
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     21707245,
+     200
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21837456,
+     200
+    ],
+    "EARN_MDN_1YR": [
+     22054363,
+     200
+    ],
+    "EARN_MDN_4YR": [
+     22057004,
+     200
+    ],
+    "EARN_MDN_5YR": [
+     22057951,
+     200
+    ],
+    "EARN_MDN_7YR": [
+     22060024,
+     200
+    ],
+    "EARN_MDN_HI_1YR": [
+     22433251,
+     200
+    ],
+    "EARN_MDN_HI_2YR": [
+     22429385,
+     200
+    ],
+    "EARN_NE_MDN_3YR": [
+     22435382,
+     200
+    ]
+   },
+   "unitid": "228769",
+   "valid": {
+    "CTOTALT_1": 213,
+    "DEBT_ALL_STGP_ANY_MDN": 43,
+    "DEBT_ALL_STGP_EVAL_MDN": 56,
+    "EARN_MDN_1YR": 68,
+    "EARN_MDN_4YR": 60,
+    "EARN_MDN_5YR": 62,
+    "EARN_MDN_7YR": 58,
+    "EARN_MDN_HI_1YR": 59,
+    "EARN_MDN_HI_2YR": 65,
+    "EARN_NE_MDN_3YR": 49
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The University of Texas at Arlington",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q190080",
+ "institutions": [
+  {
+   "directory": [
+    "003242",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "211440"
+   ],
+   "name": "Carnegie Mellon University",
+   "opeid6": "003242",
+   "ranges": {
+    "CTOTALT_1": [
+     26631259,
+     356
+    ],
+    "CTOTALT_2": [
+     3256035,
+     37
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     18654538,
+     247
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     18766523,
+     247
+    ],
+    "EARN_MDN_1YR": [
+     18953002,
+     247
+    ],
+    "EARN_MDN_4YR": [
+     18955217,
+     247
+    ],
+    "EARN_MDN_5YR": [
+     18956062,
+     247
+    ],
+    "EARN_MDN_7YR": [
+     18957863,
+     247
+    ],
+    "EARN_MDN_HI_1YR": [
+     19278843,
+     247
+    ],
+    "EARN_MDN_HI_2YR": [
+     19275575,
+     247
+    ],
+    "EARN_NE_MDN_3YR": [
+     19280742,
+     247
+    ]
+   },
+   "unitid": "211440",
+   "valid": {
+    "CTOTALT_1": 356,
+    "CTOTALT_2": 37,
+    "DEBT_ALL_STGP_ANY_MDN": 18,
+    "DEBT_ALL_STGP_EVAL_MDN": 30,
+    "EARN_MDN_1YR": 35,
+    "EARN_MDN_4YR": 38,
+    "EARN_MDN_5YR": 43,
+    "EARN_MDN_7YR": 33,
+    "EARN_MDN_HI_1YR": 31,
+    "EARN_MDN_HI_2YR": 40,
+    "EARN_NE_MDN_3YR": 28
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Carnegie Mellon University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

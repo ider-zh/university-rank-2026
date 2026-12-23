@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q921264",
+ "institutions": [
+  {
+   "directory": [
+    "004952",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "228653"
+   ],
+   "name": "The University of Texas Medical Branch at Galveston",
+   "opeid6": "004952",
+   "ranges": {
+    "CTOTALT_1": [
+     30969078,
+     51
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     21681118,
+     53
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21811175,
+     53
+    ],
+    "EARN_MDN_1YR": [
+     22027819,
+     53
+    ],
+    "EARN_MDN_4YR": [
+     22030459,
+     53
+    ],
+    "EARN_MDN_5YR": [
+     22031404,
+     53
+    ],
+    "EARN_MDN_7YR": [
+     22033473,
+     53
+    ],
+    "EARN_MDN_HI_1YR": [
+     22406250,
+     53
+    ],
+    "EARN_MDN_HI_2YR": [
+     22402386,
+     53
+    ],
+    "EARN_NE_MDN_3YR": [
+     22408374,
+     53
+    ]
+   },
+   "unitid": "228653",
+   "valid": {
+    "CTOTALT_1": 51,
+    "DEBT_ALL_STGP_ANY_MDN": 2,
+    "DEBT_ALL_STGP_EVAL_MDN": 9,
+    "EARN_MDN_1YR": 12,
+    "EARN_MDN_4YR": 11,
+    "EARN_MDN_5YR": 9,
+    "EARN_MDN_7YR": 3,
+    "EARN_MDN_HI_1YR": 10,
+    "EARN_MDN_HI_2YR": 3,
+    "EARN_NE_MDN_3YR": 3
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The University of Texas Medical Branch at Galveston",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

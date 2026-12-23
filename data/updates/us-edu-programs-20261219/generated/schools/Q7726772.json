@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q7726772",
+ "institutions": [
+  {
+   "directory": [
+    "002642",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "187134"
+   ],
+   "name": "The College of New Jersey",
+   "opeid6": "002642",
+   "ranges": {
+    "CTOTALT_1": [
+     19193677,
+     105
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     14397313,
+     81
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     14483795,
+     81
+    ],
+    "EARN_MDN_1YR": [
+     14627807,
+     81
+    ],
+    "EARN_MDN_4YR": [
+     14629565,
+     81
+    ],
+    "EARN_MDN_5YR": [
+     14630213,
+     81
+    ],
+    "EARN_MDN_7YR": [
+     14631558,
+     81
+    ],
+    "EARN_MDN_HI_1YR": [
+     14879192,
+     81
+    ],
+    "EARN_MDN_HI_2YR": [
+     14876598,
+     81
+    ],
+    "EARN_NE_MDN_3YR": [
+     14880595,
+     81
+    ]
+   },
+   "unitid": "187134",
+   "valid": {
+    "CTOTALT_1": 105,
+    "DEBT_ALL_STGP_ANY_MDN": 25,
+    "DEBT_ALL_STGP_EVAL_MDN": 27,
+    "EARN_MDN_1YR": 35,
+    "EARN_MDN_4YR": 33,
+    "EARN_MDN_5YR": 32,
+    "EARN_MDN_7YR": 28,
+    "EARN_MDN_HI_1YR": 26,
+    "EARN_MDN_HI_2YR": 31,
+    "EARN_NE_MDN_3YR": 26
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The College of New Jersey",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

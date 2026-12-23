@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q4568903",
+ "institutions": [
+  {
+   "directory": [
+    "002498",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "178721"
+   ],
+   "name": "Park University",
+   "opeid6": "002498",
+   "ranges": {
+    "CTOTALT_1": [
+     17408808,
+     104
+    ],
+    "CTOTALT_2": [
+     2183511,
+     6
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     13134796,
+     94
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     13213681,
+     94
+    ],
+    "EARN_MDN_1YR": [
+     13345006,
+     94
+    ],
+    "EARN_MDN_4YR": [
+     13346665,
+     94
+    ],
+    "EARN_MDN_5YR": [
+     13347239,
+     94
+    ],
+    "EARN_MDN_7YR": [
+     13348547,
+     94
+    ],
+    "EARN_MDN_HI_1YR": [
+     13574775,
+     94
+    ],
+    "EARN_MDN_HI_2YR": [
+     13572366,
+     94
+    ],
+    "EARN_NE_MDN_3YR": [
+     13576037,
+     94
+    ]
+   },
+   "unitid": "178721",
+   "valid": {
+    "CTOTALT_1": 104,
+    "CTOTALT_2": 6,
+    "DEBT_ALL_STGP_ANY_MDN": 19,
+    "DEBT_ALL_STGP_EVAL_MDN": 23,
+    "EARN_MDN_1YR": 26,
+    "EARN_MDN_4YR": 29,
+    "EARN_MDN_5YR": 27,
+    "EARN_MDN_7YR": 16,
+    "EARN_MDN_HI_1YR": 21,
+    "EARN_MDN_HI_2YR": 10,
+    "EARN_NE_MDN_3YR": 8
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Park University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

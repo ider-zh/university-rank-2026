@@ -1,0 +1,46 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49206",
+ "institutions": [
+  {
+   "directory": [
+    "001417",
+    "5",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "129020",
+    "436818",
+    "436827",
+    "436836",
+    "463056"
+   ],
+   "name": "University of Connecticut",
+   "opeid6": "001417",
+   "ranges": {
+    "CTOTALT_1": [
+     4962374,
+     430
+    ],
+    "CTOTALT_2": [
+     661892,
+     46
+    ]
+   },
+   "unitid": "129020",
+   "valid": {
+    "CTOTALT_1": 430,
+    "CTOTALT_2": 46
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Connecticut",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1430048",
+ "institutions": [
+  {
+   "directory": [
+    "001480",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "133650"
+   ],
+   "name": "Florida Agricultural and Mechanical University",
+   "opeid6": "001480",
+   "ranges": {
+    "CTOTALT_1": [
+     6308003,
+     106
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     4895463,
+     95
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     4924886,
+     95
+    ],
+    "EARN_MDN_1YR": [
+     4973832,
+     95
+    ],
+    "EARN_MDN_4YR": [
+     4974662,
+     95
+    ],
+    "EARN_MDN_5YR": [
+     4974879,
+     95
+    ],
+    "EARN_MDN_7YR": [
+     4975472,
+     95
+    ],
+    "EARN_MDN_HI_1YR": [
+     5059561,
+     95
+    ],
+    "EARN_MDN_HI_2YR": [
+     5058588,
+     95
+    ],
+    "EARN_NE_MDN_3YR": [
+     5060032,
+     95
+    ]
+   },
+   "unitid": "133650",
+   "valid": {
+    "CTOTALT_1": 106,
+    "DEBT_ALL_STGP_ANY_MDN": 21,
+    "DEBT_ALL_STGP_EVAL_MDN": 26,
+    "EARN_MDN_1YR": 30,
+    "EARN_MDN_4YR": 25,
+    "EARN_MDN_5YR": 27,
+    "EARN_MDN_7YR": 29,
+    "EARN_MDN_HI_1YR": 27,
+    "EARN_MDN_HI_2YR": 34,
+    "EARN_NE_MDN_3YR": 29
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Florida Agricultural and Mechanical University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

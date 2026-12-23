@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1472663",
+ "institutions": [
+  {
+   "directory": [
+    "001052",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "100663"
+   ],
+   "name": "University of Alabama at Birmingham",
+   "opeid6": "001052",
+   "ranges": {
+    "CTOTALT_1": [
+     0,
+     233
+    ],
+    "CTOTALT_2": [
+     0,
+     22
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     0,
+     189
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     0,
+     189
+    ],
+    "EARN_MDN_1YR": [
+     0,
+     189
+    ],
+    "EARN_MDN_4YR": [
+     0,
+     189
+    ],
+    "EARN_MDN_5YR": [
+     0,
+     189
+    ],
+    "EARN_MDN_7YR": [
+     0,
+     189
+    ],
+    "EARN_MDN_HI_1YR": [
+     0,
+     189
+    ],
+    "EARN_MDN_HI_2YR": [
+     0,
+     189
+    ],
+    "EARN_NE_MDN_3YR": [
+     0,
+     189
+    ]
+   },
+   "unitid": "100663",
+   "valid": {
+    "CTOTALT_1": 233,
+    "CTOTALT_2": 22,
+    "DEBT_ALL_STGP_ANY_MDN": 35,
+    "DEBT_ALL_STGP_EVAL_MDN": 59,
+    "EARN_MDN_1YR": 66,
+    "EARN_MDN_4YR": 71,
+    "EARN_MDN_5YR": 64,
+    "EARN_MDN_7YR": 58,
+    "EARN_MDN_HI_1YR": 60,
+    "EARN_MDN_HI_2YR": 57,
+    "EARN_NE_MDN_3YR": 51
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Alabama at Birmingham",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

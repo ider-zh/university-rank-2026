@@ -1,0 +1,86 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q995265",
+ "institutions": [
+  {
+   "directory": [
+    "003237",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "211273"
+   ],
+   "name": "Bryn Mawr College",
+   "opeid6": "003237",
+   "ranges": {
+    "CTOTALT_1": [
+     26565359,
+     56
+    ],
+    "CTOTALT_2": [
+     3233759,
+     16
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     18592366,
+     59
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     18703974,
+     59
+    ],
+    "EARN_MDN_1YR": [
+     18889823,
+     59
+    ],
+    "EARN_MDN_4YR": [
+     18892037,
+     59
+    ],
+    "EARN_MDN_5YR": [
+     18892876,
+     59
+    ],
+    "EARN_MDN_7YR": [
+     18894680,
+     59
+    ],
+    "EARN_MDN_HI_1YR": [
+     19214561,
+     59
+    ],
+    "EARN_MDN_HI_2YR": [
+     19211303,
+     59
+    ],
+    "EARN_NE_MDN_3YR": [
+     19216463,
+     59
+    ]
+   },
+   "unitid": "211273",
+   "valid": {
+    "CTOTALT_1": 56,
+    "CTOTALT_2": 16,
+    "DEBT_ALL_STGP_ANY_MDN": 1,
+    "DEBT_ALL_STGP_EVAL_MDN": 2,
+    "EARN_MDN_4YR": 4,
+    "EARN_MDN_5YR": 8,
+    "EARN_MDN_7YR": 11,
+    "EARN_MDN_HI_1YR": 2,
+    "EARN_MDN_HI_2YR": 4,
+    "EARN_NE_MDN_3YR": 4
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Bryn Mawr College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

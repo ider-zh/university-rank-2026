@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q29052",
+ "institutions": [
+  {
+   "directory": [
+    "003535",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "221999"
+   ],
+   "name": "Vanderbilt University",
+   "opeid6": "003535",
+   "ranges": {
+    "CTOTALT_1": [
+     29806466,
+     293
+    ],
+    "CTOTALT_2": [
+     3612652,
+     56
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20701693,
+     186
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20825960,
+     186
+    ],
+    "EARN_MDN_1YR": [
+     21032851,
+     186
+    ],
+    "EARN_MDN_4YR": [
+     21035318,
+     186
+    ],
+    "EARN_MDN_5YR": [
+     21036228,
+     186
+    ],
+    "EARN_MDN_7YR": [
+     21038209,
+     186
+    ],
+    "EARN_MDN_HI_1YR": [
+     21394240,
+     186
+    ],
+    "EARN_MDN_HI_2YR": [
+     21390554,
+     186
+    ],
+    "EARN_NE_MDN_3YR": [
+     21396285,
+     186
+    ]
+   },
+   "unitid": "221999",
+   "valid": {
+    "CTOTALT_1": 293,
+    "CTOTALT_2": 56,
+    "DEBT_ALL_STGP_ANY_MDN": 12,
+    "DEBT_ALL_STGP_EVAL_MDN": 34,
+    "EARN_MDN_1YR": 45,
+    "EARN_MDN_4YR": 44,
+    "EARN_MDN_5YR": 44,
+    "EARN_MDN_7YR": 42,
+    "EARN_MDN_HI_1YR": 42,
+    "EARN_MDN_HI_2YR": 54,
+    "EARN_NE_MDN_3YR": 34
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Vanderbilt University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

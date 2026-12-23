@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2302260",
+ "institutions": [
+  {
+   "directory": [
+    "003471",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "219356"
+   ],
+   "name": "South Dakota State University",
+   "opeid6": "003471",
+   "ranges": {
+    "CTOTALT_1": [
+     29073072,
+     232
+    ],
+    "CTOTALT_2": [
+     3546759,
+     26
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20091015,
+     201
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20211634,
+     201
+    ],
+    "EARN_MDN_1YR": [
+     20412494,
+     201
+    ],
+    "EARN_MDN_4YR": [
+     20414907,
+     201
+    ],
+    "EARN_MDN_5YR": [
+     20415808,
+     201
+    ],
+    "EARN_MDN_7YR": [
+     20417714,
+     201
+    ],
+    "EARN_MDN_HI_1YR": [
+     20763265,
+     201
+    ],
+    "EARN_MDN_HI_2YR": [
+     20759743,
+     201
+    ],
+    "EARN_NE_MDN_3YR": [
+     20765264,
+     201
+    ]
+   },
+   "unitid": "219356",
+   "valid": {
+    "CTOTALT_1": 232,
+    "CTOTALT_2": 26,
+    "DEBT_ALL_STGP_ANY_MDN": 39,
+    "DEBT_ALL_STGP_EVAL_MDN": 42,
+    "EARN_MDN_1YR": 42,
+    "EARN_MDN_4YR": 45,
+    "EARN_MDN_5YR": 40,
+    "EARN_MDN_7YR": 42,
+    "EARN_MDN_HI_1YR": 34,
+    "EARN_MDN_HI_2YR": 45,
+    "EARN_NE_MDN_3YR": 35
+   }
+  }
+ ],
+ "item": "119",
+ "name": "South Dakota State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q631066",
+ "institutions": [
+  {
+   "directory": [
+    "003425",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "217882"
+   ],
+   "name": "Clemson University",
+   "opeid6": "003425",
+   "ranges": {
+    "CTOTALT_1": [
+     28718812,
+     296
+    ],
+    "CTOTALT_2": [
+     3520200,
+     17
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     19789552,
+     251
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     19908370,
+     251
+    ],
+    "EARN_MDN_1YR": [
+     20106210,
+     251
+    ],
+    "EARN_MDN_4YR": [
+     20108594,
+     251
+    ],
+    "EARN_MDN_5YR": [
+     20109480,
+     251
+    ],
+    "EARN_MDN_7YR": [
+     20111343,
+     251
+    ],
+    "EARN_MDN_HI_1YR": [
+     20451677,
+     251
+    ],
+    "EARN_MDN_HI_2YR": [
+     20448202,
+     251
+    ],
+    "EARN_NE_MDN_3YR": [
+     20453652,
+     251
+    ]
+   },
+   "unitid": "217882",
+   "valid": {
+    "CTOTALT_1": 296,
+    "CTOTALT_2": 17,
+    "DEBT_ALL_STGP_ANY_MDN": 52,
+    "DEBT_ALL_STGP_EVAL_MDN": 70,
+    "EARN_MDN_1YR": 65,
+    "EARN_MDN_4YR": 76,
+    "EARN_MDN_5YR": 67,
+    "EARN_MDN_7YR": 61,
+    "EARN_MDN_HI_1YR": 70,
+    "EARN_MDN_HI_2YR": 72,
+    "EARN_NE_MDN_3YR": 63
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Clemson University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

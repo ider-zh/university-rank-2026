@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q17028121",
+ "institutions": [
+  {
+   "directory": [
+    "003599",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "227368"
+   ],
+   "name": "The University of Texas Rio Grande Valley",
+   "opeid6": "003599",
+   "ranges": {
+    "CTOTALT_1": [
+     30440401,
+     159
+    ],
+    "CTOTALT_2": [
+     3702160,
+     24
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     21222352,
+     169
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21349691,
+     169
+    ],
+    "EARN_MDN_1YR": [
+     21561759,
+     169
+    ],
+    "EARN_MDN_4YR": [
+     21564326,
+     169
+    ],
+    "EARN_MDN_5YR": [
+     21565271,
+     169
+    ],
+    "EARN_MDN_7YR": [
+     21567303,
+     169
+    ],
+    "EARN_MDN_HI_1YR": [
+     21932256,
+     169
+    ],
+    "EARN_MDN_HI_2YR": [
+     21928467,
+     169
+    ],
+    "EARN_NE_MDN_3YR": [
+     21934346,
+     169
+    ]
+   },
+   "unitid": "227368",
+   "valid": {
+    "CTOTALT_1": 159,
+    "CTOTALT_2": 24,
+    "DEBT_ALL_STGP_ANY_MDN": 40,
+    "DEBT_ALL_STGP_EVAL_MDN": 62,
+    "EARN_MDN_1YR": 75,
+    "EARN_MDN_4YR": 58,
+    "EARN_MDN_5YR": 59,
+    "EARN_MDN_7YR": 55,
+    "EARN_MDN_HI_1YR": 55,
+    "EARN_MDN_HI_2YR": 65,
+    "EARN_NE_MDN_3YR": 51
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The University of Texas Rio Grande Valley",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

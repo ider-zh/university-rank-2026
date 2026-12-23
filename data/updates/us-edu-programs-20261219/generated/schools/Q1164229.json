@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1164229",
+ "institutions": [
+  {
+   "directory": [
+    "002345",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "174914"
+   ],
+   "name": "University of St Thomas",
+   "opeid6": "002345",
+   "ranges": {
+    "CTOTALT_1": [
+     16582360,
+     209
+    ],
+    "CTOTALT_2": [
+     2136601,
+     53
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     12467351,
+     153
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     12542237,
+     153
+    ],
+    "EARN_MDN_1YR": [
+     12666880,
+     153
+    ],
+    "EARN_MDN_4YR": [
+     12668502,
+     153
+    ],
+    "EARN_MDN_5YR": [
+     12669040,
+     153
+    ],
+    "EARN_MDN_7YR": [
+     12670277,
+     153
+    ],
+    "EARN_MDN_HI_1YR": [
+     12885083,
+     153
+    ],
+    "EARN_MDN_HI_2YR": [
+     12882810,
+     153
+    ],
+    "EARN_NE_MDN_3YR": [
+     12886304,
+     153
+    ]
+   },
+   "unitid": "174914",
+   "valid": {
+    "CTOTALT_1": 209,
+    "CTOTALT_2": 53,
+    "DEBT_ALL_STGP_ANY_MDN": 29,
+    "DEBT_ALL_STGP_EVAL_MDN": 38,
+    "EARN_MDN_1YR": 46,
+    "EARN_MDN_4YR": 38,
+    "EARN_MDN_5YR": 36,
+    "EARN_MDN_7YR": 36,
+    "EARN_MDN_HI_1YR": 33,
+    "EARN_MDN_HI_2YR": 44,
+    "EARN_NE_MDN_3YR": 31
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of St Thomas",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

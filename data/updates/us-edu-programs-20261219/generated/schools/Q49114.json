@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49114",
+ "institutions": [
+  {
+   "directory": [
+    "003401",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "217156"
+   ],
+   "name": "Brown University",
+   "opeid6": "003401",
+   "ranges": {
+    "CTOTALT_1": [
+     28393942,
+     233
+    ],
+    "CTOTALT_2": [
+     3444898,
+     61
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     19499563,
+     183
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     19616632,
+     183
+    ],
+    "EARN_MDN_1YR": [
+     19811588,
+     183
+    ],
+    "EARN_MDN_4YR": [
+     19813944,
+     183
+    ],
+    "EARN_MDN_5YR": [
+     19814825,
+     183
+    ],
+    "EARN_MDN_7YR": [
+     19816647,
+     183
+    ],
+    "EARN_MDN_HI_1YR": [
+     20152008,
+     183
+    ],
+    "EARN_MDN_HI_2YR": [
+     20148567,
+     183
+    ],
+    "EARN_NE_MDN_3YR": [
+     20153965,
+     183
+    ]
+   },
+   "unitid": "217156",
+   "valid": {
+    "CTOTALT_1": 233,
+    "CTOTALT_2": 61,
+    "DEBT_ALL_STGP_ANY_MDN": 13,
+    "DEBT_ALL_STGP_EVAL_MDN": 21,
+    "EARN_MDN_1YR": 29,
+    "EARN_MDN_4YR": 26,
+    "EARN_MDN_5YR": 29,
+    "EARN_MDN_7YR": 27,
+    "EARN_MDN_HI_1YR": 26,
+    "EARN_MDN_HI_2YR": 33,
+    "EARN_NE_MDN_3YR": 23
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Brown University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

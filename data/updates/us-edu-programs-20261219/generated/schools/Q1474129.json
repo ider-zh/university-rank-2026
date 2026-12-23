@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1474129",
+ "institutions": [
+  {
+   "directory": [
+    "002099",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "164076"
+   ],
+   "name": "Towson University",
+   "opeid6": "002099",
+   "ranges": {
+    "CTOTALT_1": [
+     13287095,
+     160
+    ],
+    "CTOTALT_2": [
+     1634079,
+     25
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10109570,
+     126
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     10170260,
+     126
+    ],
+    "EARN_MDN_1YR": [
+     10271310,
+     126
+    ],
+    "EARN_MDN_4YR": [
+     10272623,
+     126
+    ],
+    "EARN_MDN_5YR": [
+     10273072,
+     126
+    ],
+    "EARN_MDN_7YR": [
+     10274116,
+     126
+    ],
+    "EARN_MDN_HI_1YR": [
+     10448474,
+     126
+    ],
+    "EARN_MDN_HI_2YR": [
+     10446559,
+     126
+    ],
+    "EARN_NE_MDN_3YR": [
+     10449457,
+     126
+    ]
+   },
+   "unitid": "164076",
+   "valid": {
+    "CTOTALT_1": 160,
+    "CTOTALT_2": 25,
+    "DEBT_ALL_STGP_ANY_MDN": 35,
+    "DEBT_ALL_STGP_EVAL_MDN": 42,
+    "EARN_MDN_1YR": 54,
+    "EARN_MDN_4YR": 56,
+    "EARN_MDN_5YR": 60,
+    "EARN_MDN_7YR": 58,
+    "EARN_MDN_HI_1YR": 51,
+    "EARN_MDN_HI_2YR": 61,
+    "EARN_NE_MDN_3YR": 51
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Towson University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

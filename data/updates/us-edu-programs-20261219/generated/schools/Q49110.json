@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49110",
+ "institutions": [
+  {
+   "directory": [
+    "002130",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "164988"
+   ],
+   "name": "Boston University",
+   "opeid6": "002130",
+   "ranges": {
+    "CTOTALT_1": [
+     13497966,
+     566
+    ],
+    "CTOTALT_2": [
+     1688963,
+     48
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10286582,
+     350
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     10348333,
+     350
+    ],
+    "EARN_MDN_1YR": [
+     10451149,
+     350
+    ],
+    "EARN_MDN_4YR": [
+     10452528,
+     350
+    ],
+    "EARN_MDN_5YR": [
+     10452987,
+     350
+    ],
+    "EARN_MDN_7YR": [
+     10454048,
+     350
+    ],
+    "EARN_MDN_HI_1YR": [
+     10631449,
+     350
+    ],
+    "EARN_MDN_HI_2YR": [
+     10629491,
+     350
+    ],
+    "EARN_NE_MDN_3YR": [
+     10632448,
+     350
+    ]
+   },
+   "unitid": "164988",
+   "valid": {
+    "CTOTALT_1": 566,
+    "CTOTALT_2": 48,
+    "DEBT_ALL_STGP_ANY_MDN": 37,
+    "DEBT_ALL_STGP_EVAL_MDN": 78,
+    "EARN_MDN_1YR": 89,
+    "EARN_MDN_4YR": 93,
+    "EARN_MDN_5YR": 95,
+    "EARN_MDN_7YR": 91,
+    "EARN_MDN_HI_1YR": 94,
+    "EARN_MDN_HI_2YR": 103,
+    "EARN_NE_MDN_3YR": 83
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Boston University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

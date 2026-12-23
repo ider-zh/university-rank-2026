@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1378320",
+ "institutions": [
+  {
+   "directory": [
+    "003370",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "216287"
+   ],
+   "name": "Swarthmore College",
+   "opeid6": "003370",
+   "ranges": {
+    "CTOTALT_1": [
+     27951411,
+     67
+    ],
+    "CTOTALT_2": [
+     3410266,
+     37
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     19139543,
+     70
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     19254454,
+     70
+    ],
+    "EARN_MDN_1YR": [
+     19445830,
+     70
+    ],
+    "EARN_MDN_4YR": [
+     19448113,
+     70
+    ],
+    "EARN_MDN_5YR": [
+     19448978,
+     70
+    ],
+    "EARN_MDN_7YR": [
+     19450788,
+     70
+    ],
+    "EARN_MDN_HI_1YR": [
+     19780043,
+     70
+    ],
+    "EARN_MDN_HI_2YR": [
+     19776687,
+     70
+    ],
+    "EARN_NE_MDN_3YR": [
+     19781973,
+     70
+    ]
+   },
+   "unitid": "216287",
+   "valid": {
+    "CTOTALT_1": 67,
+    "CTOTALT_2": 37,
+    "DEBT_ALL_STGP_ANY_MDN": 2,
+    "DEBT_ALL_STGP_EVAL_MDN": 2,
+    "EARN_MDN_1YR": 5,
+    "EARN_MDN_4YR": 5,
+    "EARN_MDN_5YR": 4,
+    "EARN_MDN_7YR": 6,
+    "EARN_MDN_HI_1YR": 6,
+    "EARN_MDN_HI_2YR": 7,
+    "EARN_NE_MDN_3YR": 5
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Swarthmore College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

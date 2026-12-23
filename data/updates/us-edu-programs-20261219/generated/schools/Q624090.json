@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q624090",
+ "institutions": [
+  {
+   "directory": [
+    "002441",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "176372"
+   ],
+   "name": "University of Southern Mississippi",
+   "opeid6": "002441",
+   "ranges": {
+    "CTOTALT_1": [
+     16935742,
+     166
+    ],
+    "CTOTALT_2": [
+     2171213,
+     15
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     12679727,
+     159
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     12755883,
+     159
+    ],
+    "EARN_MDN_1YR": [
+     12882648,
+     159
+    ],
+    "EARN_MDN_4YR": [
+     12884279,
+     159
+    ],
+    "EARN_MDN_5YR": [
+     12884828,
+     159
+    ],
+    "EARN_MDN_7YR": [
+     12886083,
+     159
+    ],
+    "EARN_MDN_HI_1YR": [
+     13104579,
+     159
+    ],
+    "EARN_MDN_HI_2YR": [
+     13102277,
+     159
+    ],
+    "EARN_NE_MDN_3YR": [
+     13105815,
+     159
+    ]
+   },
+   "unitid": "176372",
+   "valid": {
+    "CTOTALT_1": 166,
+    "CTOTALT_2": 15,
+    "DEBT_ALL_STGP_ANY_MDN": 41,
+    "DEBT_ALL_STGP_EVAL_MDN": 55,
+    "EARN_MDN_1YR": 56,
+    "EARN_MDN_4YR": 59,
+    "EARN_MDN_5YR": 63,
+    "EARN_MDN_7YR": 43,
+    "EARN_MDN_HI_1YR": 32,
+    "EARN_MDN_HI_2YR": 40,
+    "EARN_NE_MDN_3YR": 30
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Southern Mississippi",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

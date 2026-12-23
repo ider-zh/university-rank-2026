@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1150105",
+ "institutions": [
+  {
+   "directory": [
+    "003530",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "221759"
+   ],
+   "name": "The University of Tennessee-Knoxville",
+   "opeid6": "003530",
+   "ranges": {
+    "CTOTALT_1": [
+     29594099,
+     361
+    ],
+    "CTOTALT_2": [
+     3596522,
+     34
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20527874,
+     270
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20651104,
+     270
+    ],
+    "EARN_MDN_1YR": [
+     20856290,
+     270
+    ],
+    "EARN_MDN_4YR": [
+     20858734,
+     270
+    ],
+    "EARN_MDN_5YR": [
+     20859648,
+     270
+    ],
+    "EARN_MDN_7YR": [
+     20861599,
+     270
+    ],
+    "EARN_MDN_HI_1YR": [
+     21214625,
+     270
+    ],
+    "EARN_MDN_HI_2YR": [
+     21210988,
+     270
+    ],
+    "EARN_NE_MDN_3YR": [
+     21216658,
+     270
+    ]
+   },
+   "unitid": "221759",
+   "valid": {
+    "CTOTALT_1": 361,
+    "CTOTALT_2": 34,
+    "DEBT_ALL_STGP_ANY_MDN": 55,
+    "DEBT_ALL_STGP_EVAL_MDN": 71,
+    "EARN_MDN_1YR": 89,
+    "EARN_MDN_4YR": 87,
+    "EARN_MDN_5YR": 91,
+    "EARN_MDN_7YR": 77,
+    "EARN_MDN_HI_1YR": 74,
+    "EARN_MDN_HI_2YR": 80,
+    "EARN_NE_MDN_3YR": 68
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The University of Tennessee-Knoxville",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

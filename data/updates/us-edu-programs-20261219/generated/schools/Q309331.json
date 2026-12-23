@@ -1,0 +1,47 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q309331",
+ "institutions": [
+  {
+   "directory": [
+    "003090",
+    "6",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "204662",
+    "204671",
+    "204680",
+    "204699",
+    "204705",
+    "204796"
+   ],
+   "name": "Ohio State University-Main Campus",
+   "opeid6": "003090",
+   "ranges": {
+    "CTOTALT_1": [
+     25064180,
+     474
+    ],
+    "CTOTALT_2": [
+     3095886,
+     58
+    ]
+   },
+   "unitid": "204796",
+   "valid": {
+    "CTOTALT_1": 474,
+    "CTOTALT_2": 58
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Ohio State University-Main Campus",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

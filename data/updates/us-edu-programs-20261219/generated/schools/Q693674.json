@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q693674",
+ "institutions": [
+  {
+   "directory": [
+    "002124",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "164739"
+   ],
+   "name": "Bentley University",
+   "opeid6": "002124",
+   "ranges": {
+    "CTOTALT_1": [
+     13386301,
+     70
+    ],
+    "CTOTALT_2": [
+     1662475,
+     12
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10191785,
+     66
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     10252970,
+     66
+    ],
+    "EARN_MDN_1YR": [
+     10354841,
+     66
+    ],
+    "EARN_MDN_4YR": [
+     10356163,
+     66
+    ],
+    "EARN_MDN_5YR": [
+     10356616,
+     66
+    ],
+    "EARN_MDN_7YR": [
+     10357667,
+     66
+    ],
+    "EARN_MDN_HI_1YR": [
+     10533451,
+     66
+    ],
+    "EARN_MDN_HI_2YR": [
+     10531527,
+     66
+    ],
+    "EARN_NE_MDN_3YR": [
+     10534437,
+     66
+    ]
+   },
+   "unitid": "164739",
+   "valid": {
+    "CTOTALT_1": 70,
+    "CTOTALT_2": 12,
+    "DEBT_ALL_STGP_ANY_MDN": 10,
+    "DEBT_ALL_STGP_EVAL_MDN": 14,
+    "EARN_MDN_1YR": 29,
+    "EARN_MDN_4YR": 19,
+    "EARN_MDN_5YR": 18,
+    "EARN_MDN_7YR": 16,
+    "EARN_MDN_HI_1YR": 16,
+    "EARN_MDN_HI_2YR": 19,
+    "EARN_NE_MDN_3YR": 17
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Bentley University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

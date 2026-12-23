@@ -1,0 +1,25 @@
+{
+ "id": "Q6423659",
+ "release": "us-edu-item105-ipeds",
+ "item": "105",
+ "sourceRelease": "IPEDS 2023-24 complete data files (Finance FY2024, SFA AY2023-24)",
+ "institutions": [],
+ "sources": {
+  "finance": "https://nces.ed.gov/ipeds/complete-data-files/",
+  "studentAid": "https://nces.ed.gov/ipeds/complete-data-files/",
+  "financeFiles": [
+   "F2324_F1A.zip",
+   "F2324_F2.zip",
+   "F2324_F3.zip"
+  ],
+  "studentAidFile": "SFA2324.zip"
+ },
+ "status": "display-only-not-scored",
+ "displayRules": [
+  "GASB / FASB / for-profit use different non-overlapping columns.",
+  "Mixed revenue lines (gifts+grants+contracts) are never presented as pure donations.",
+  "Zero, missing (blank/not-applicable), and imputed values are distinct states.",
+  "IPEDS percentages are kept on the 0-100 scale as published.",
+  "No one-to-many allocation; unmapped QIDs remain listed."
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q168756",
+ "institutions": [
+  {
+   "directory": [
+    "001312",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "110635"
+   ],
+   "name": "University of California-Berkeley",
+   "opeid6": "001312",
+   "ranges": {
+    "CTOTALT_1": [
+     2134879,
+     335
+    ],
+    "CTOTALT_2": [
+     216681,
+     61
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     1694872,
+     271
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     1705062,
+     271
+    ],
+    "EARN_MDN_1YR": [
+     1721814,
+     271
+    ],
+    "EARN_MDN_4YR": [
+     1722053,
+     271
+    ],
+    "EARN_MDN_5YR": [
+     1722126,
+     271
+    ],
+    "EARN_MDN_7YR": [
+     1722337,
+     271
+    ],
+    "EARN_MDN_HI_1YR": [
+     1751475,
+     271
+    ],
+    "EARN_MDN_HI_2YR": [
+     1751091,
+     271
+    ],
+    "EARN_NE_MDN_3YR": [
+     1751616,
+     271
+    ]
+   },
+   "unitid": "110635",
+   "valid": {
+    "CTOTALT_1": 335,
+    "CTOTALT_2": 61,
+    "DEBT_ALL_STGP_ANY_MDN": 47,
+    "DEBT_ALL_STGP_EVAL_MDN": 66,
+    "EARN_MDN_1YR": 69,
+    "EARN_MDN_4YR": 68,
+    "EARN_MDN_5YR": 63,
+    "EARN_MDN_7YR": 65,
+    "EARN_MDN_HI_1YR": 63,
+    "EARN_MDN_HI_2YR": 74,
+    "EARN_NE_MDN_3YR": 61
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of California-Berkeley",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,442 @@
+{
+ "parserVersion": "us-edu-admissions-1.0",
+ "sources": {
+  "scorecard_mrc": {
+   "file": "Most-Recent-Cohorts-Institution_20261102.csv",
+   "sha256": "f6337c0038c0eee635d56d05ffb3e9a58105984af63c2e69b4230ced93a8c072",
+   "release": "College Scorecard 2026-11-02 (Most Recent Cohorts, institution level)",
+   "observationYear": "unknown (MRC does not publish per-metric observation year)"
+  },
+  "ipeds_adm": {
+   "file": "adm2024.csv",
+   "sha256": "9f4f86bd355cbf692db9c2310276973f66da7eaa620f1eee51106dec0fc60ae8",
+   "release": "IPEDS ADM2024 (2024-25 provisional), Fall 2024",
+   "observationYear": 2024
+  },
+  "ipeds_gr": {
+   "file": "gr2024.csv",
+   "sha256": "7c48ed1d329eb3fdf559d9e2d2a44911d6727942d05d0175b818a7775340d29e",
+   "release": "IPEDS GR2024 (2024-25 provisional), cohort as of 2024-08-31",
+   "observationYear": 2024
+  },
+  "ipeds_ef": {
+   "file": "ef2024d.csv",
+   "sha256": "d2dbe945d51feb21887f752d98cab34814774281f613057620f72cda82528b19",
+   "release": "IPEDS EF2024D (2024-25 provisional), Fall 2024",
+   "observationYear": 2024
+  }
+ },
+ "metrics": {
+  "admit_rate": {
+   "field": "ADM_RATE",
+   "source": "scorecard_mrc",
+   "unit": "percent",
+   "kind": "rate",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "Scorecard admission rate (admitted / applicants)"
+  },
+  "admit_rate_all": {
+   "field": "ADM_RATE_ALL",
+   "source": "scorecard_mrc",
+   "unit": "percent",
+   "kind": "rate",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "Scorecard admission rate, all students"
+  },
+  "applicants": {
+   "field": "APPLCN",
+   "source": "ipeds_adm",
+   "unit": "count",
+   "kind": "count",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "IPEDS ADM applicants total (Fall 2024)"
+  },
+  "admissions": {
+   "field": "ADMSSN",
+   "source": "ipeds_adm",
+   "unit": "count",
+   "kind": "count",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "IPEDS ADM admissions total (Fall 2024)"
+  },
+  "enrolled_total": {
+   "field": "ENRLT",
+   "source": "ipeds_adm",
+   "unit": "count",
+   "kind": "count",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "IPEDS ADM enrolled total (Fall 2024)"
+  },
+  "enrolled_fulltime": {
+   "field": "ENRLFT",
+   "source": "ipeds_adm",
+   "unit": "count",
+   "kind": "count",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "IPEDS ADM enrolled full-time total (Fall 2024)"
+  },
+  "enrolled_parttime": {
+   "field": "ENRLPT",
+   "source": "ipeds_adm",
+   "unit": "count",
+   "kind": "count",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "IPEDS ADM enrolled part-time total (Fall 2024)"
+  },
+  "sat_avg": {
+   "field": "SAT_AVG",
+   "source": "scorecard_mrc",
+   "unit": "score",
+   "kind": "score",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "NEW SAT total average (1600 scale)"
+  },
+  "sat_erw_25": {
+   "field": "SATVR25",
+   "source": "scorecard_mrc",
+   "unit": "score",
+   "kind": "score",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "NEW SAT Evidence-Based Reading and Writing 25th pct (200-800; == IPEDS ADM SATVR25)"
+  },
+  "sat_erw_75": {
+   "field": "SATVR75",
+   "source": "scorecard_mrc",
+   "unit": "score",
+   "kind": "score",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "NEW SAT Evidence-Based Reading and Writing 75th pct (200-800; == IPEDS ADM SATVR75)"
+  },
+  "sat_math_25": {
+   "field": "SATMT25",
+   "source": "scorecard_mrc",
+   "unit": "score",
+   "kind": "score",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "NEW SAT Math 25th pct (200-800; == IPEDS ADM SATMT25)"
+  },
+  "sat_math_75": {
+   "field": "SATMT75",
+   "source": "scorecard_mrc",
+   "unit": "score",
+   "kind": "score",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "NEW SAT Math 75th pct (200-800; == IPEDS ADM SATMT75)"
+  },
+  "sat_writing_25": {
+   "field": "SATWR25",
+   "source": "scorecard_mrc",
+   "unit": "score",
+   "kind": "score",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "LEGACY old-SAT Writing 25th pct (200-800, discontinued 2016; no current IPEDS counterpart)"
+  },
+  "sat_writing_75": {
+   "field": "SATWR75",
+   "source": "scorecard_mrc",
+   "unit": "score",
+   "kind": "score",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "LEGACY old-SAT Writing 75th pct (200-800, discontinued 2016; no current IPEDS counterpart)"
+  },
+  "act_composite_median": {
+   "field": "ACTCMMID",
+   "source": "scorecard_mrc",
+   "unit": "score",
+   "kind": "score",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "ACT composite median (== IPEDS ADM ACTCM50)"
+  },
+  "act_composite_25": {
+   "field": "ACTCM25",
+   "source": "scorecard_mrc",
+   "unit": "score",
+   "kind": "score",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "ACT composite 25th pct (== IPEDS ADM ACTCM25)"
+  },
+  "act_composite_75": {
+   "field": "ACTCM75",
+   "source": "scorecard_mrc",
+   "unit": "score",
+   "kind": "score",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "ACT composite 75th pct (== IPEDS ADM ACTCM75)"
+  },
+  "sat_submit_pct": {
+   "field": "SATPCT",
+   "source": "ipeds_adm",
+   "unit": "percent",
+   "kind": "percent",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "IPEDS ADM percent submitting SAT (Fall 2024)"
+  },
+  "act_submit_pct": {
+   "field": "ACTPCT",
+   "source": "ipeds_adm",
+   "unit": "percent",
+   "kind": "percent",
+   "cohort": "first-time-degree-certificate-seeking",
+   "caliber": "IPEDS ADM percent submitting ACT (Fall 2024)"
+  },
+  "grad_rate_150_4yr": {
+   "field": "C150_4",
+   "source": "scorecard_mrc",
+   "unit": "percent",
+   "kind": "rate",
+   "cohort": "4-year entering cohort",
+   "caliber": "Scorecard completion within 150% time, 4-year institutions (6-year rate)"
+  },
+  "grad_rate_150_lt4yr": {
+   "field": "C150_L4",
+   "source": "scorecard_mrc",
+   "unit": "percent",
+   "kind": "rate",
+   "cohort": "<4-year entering cohort",
+   "caliber": "Scorecard completion within 150% time, less-than-4-year institutions"
+  },
+  "grad_rate_200_4yr": {
+   "field": "C200_4",
+   "source": "scorecard_mrc",
+   "unit": "percent",
+   "kind": "rate",
+   "cohort": "4-year entering cohort",
+   "caliber": "Scorecard completion within 200% time, 4-year institutions (8-year rate)"
+  },
+  "grad_rate_200_lt4yr": {
+   "field": "C200_L4",
+   "source": "scorecard_mrc",
+   "unit": "percent",
+   "kind": "rate",
+   "cohort": "<4-year entering cohort",
+   "caliber": "Scorecard completion within 200% time, less-than-4-year institutions"
+  },
+  "grad_cohort_150": {
+   "field": "D150_4",
+   "source": "scorecard_mrc",
+   "unit": "count",
+   "kind": "count",
+   "cohort": "4-year entering cohort",
+   "caliber": "Scorecard denominator of the 150% completion rate (entering cohort)"
+  },
+  "grad_cohort_ipeds": {
+   "field": "GRTOTLT",
+   "source": "ipeds_gr",
+   "unit": "count",
+   "kind": "count",
+   "cohort": "adjusted entering cohort (4yr or 2yr)",
+   "caliber": "IPEDS GR adjusted cohort (GRTYPE 2/29) = entering cohort denominator"
+  },
+  "grad_completers_150_ipeds": {
+   "field": "GRTOTLT",
+   "source": "ipeds_gr",
+   "unit": "count",
+   "kind": "count",
+   "cohort": "completers within 150% (4yr or 2yr)",
+   "caliber": "IPEDS GR completers within 150% (GRTYPE 3/30) = graduating cohort numerator"
+  },
+  "net_price_pub": {
+   "field": "NPT4_PUB",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "public, full-time first-time, Title IV",
+   "caliber": "Scorecard average net price, public institutions"
+  },
+  "net_price_priv": {
+   "field": "NPT4_PRIV",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "private, full-time first-time, Title IV",
+   "caliber": "Scorecard average net price, private institutions"
+  },
+  "net_price_pub_0_30k": {
+   "field": "NPT41_PUB",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "public, income $0-30,000",
+   "caliber": "Scorecard net price by income band $0-30k, public"
+  },
+  "net_price_pub_30_48k": {
+   "field": "NPT42_PUB",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "public, income $30,001-48,000",
+   "caliber": "Scorecard net price by income band $30-48k, public"
+  },
+  "net_price_pub_48_75k": {
+   "field": "NPT43_PUB",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "public, income $48,001-75,000",
+   "caliber": "Scorecard net price by income band $48-75k, public"
+  },
+  "net_price_pub_75_110k": {
+   "field": "NPT44_PUB",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "public, income $75,001-110,000",
+   "caliber": "Scorecard net price by income band $75-110k, public"
+  },
+  "net_price_pub_110k_plus": {
+   "field": "NPT45_PUB",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "public, income $110,001+",
+   "caliber": "Scorecard net price by income band $110k+, public"
+  },
+  "net_price_priv_0_30k": {
+   "field": "NPT41_PRIV",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "private, income $0-30,000",
+   "caliber": "Scorecard net price by income band $0-30k, private"
+  },
+  "net_price_priv_30_48k": {
+   "field": "NPT42_PRIV",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "private, income $30,001-48,000",
+   "caliber": "Scorecard net price by income band $30-48k, private"
+  },
+  "net_price_priv_48_75k": {
+   "field": "NPT43_PRIV",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "private, income $48,001-75,000",
+   "caliber": "Scorecard net price by income band $48-75k, private"
+  },
+  "net_price_priv_75_110k": {
+   "field": "NPT44_PRIV",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "private, income $75,001-110,000",
+   "caliber": "Scorecard net price by income band $75-110k, private"
+  },
+  "net_price_priv_110k_plus": {
+   "field": "NPT45_PRIV",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "private, income $110,001+",
+   "caliber": "Scorecard net price by income band $110k+, private"
+  },
+  "tuition_in_state": {
+   "field": "TUITIONFEE_IN",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "in-state, academic year",
+   "caliber": "Scorecard in-state tuition and fees"
+  },
+  "tuition_out_state": {
+   "field": "TUITIONFEE_OUT",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "out-of-state, academic year",
+   "caliber": "Scorecard out-of-state tuition and fees"
+  },
+  "cost_of_attendance": {
+   "field": "COSTT4_A",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "full-time first-time, academic year",
+   "caliber": "Scorecard total cost of attendance (academic year)"
+  },
+  "books_supplies": {
+   "field": "BOOKSUPPLY",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "academic year",
+   "caliber": "Scorecard books and supplies"
+  },
+  "room_board_on": {
+   "field": "ROOMBOARD_ON",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "on-campus, academic year",
+   "caliber": "Scorecard room and board, on-campus"
+  },
+  "room_board_off": {
+   "field": "ROOMBOARD_OFF",
+   "source": "scorecard_mrc",
+   "unit": "usd",
+   "kind": "usd",
+   "cohort": "off-campus (with family), academic year",
+   "caliber": "Scorecard room and board, off-campus (with family)"
+  },
+  "retention_fulltime_4yr": {
+   "field": "RET_FT4",
+   "source": "scorecard_mrc",
+   "unit": "percent",
+   "kind": "rate",
+   "cohort": "full-time, 4-year institutions",
+   "caliber": "Scorecard full-time retention rate, 4-year"
+  },
+  "retention_fulltime_lt4yr": {
+   "field": "RET_FTL4",
+   "source": "scorecard_mrc",
+   "unit": "percent",
+   "kind": "rate",
+   "cohort": "full-time, <4-year institutions",
+   "caliber": "Scorecard full-time retention rate, less-than-4-year"
+  },
+  "retention_parttime_4yr": {
+   "field": "RET_PT4",
+   "source": "scorecard_mrc",
+   "unit": "percent",
+   "kind": "rate",
+   "cohort": "part-time, 4-year institutions",
+   "caliber": "Scorecard part-time retention rate, 4-year"
+  },
+  "retention_parttime_lt4yr": {
+   "field": "RET_PTL4",
+   "source": "scorecard_mrc",
+   "unit": "percent",
+   "kind": "rate",
+   "cohort": "part-time, <4-year institutions",
+   "caliber": "Scorecard part-time retention rate, less-than-4-year"
+  },
+  "retention_fulltime_ipeds": {
+   "field": "RET_PCF",
+   "source": "ipeds_ef",
+   "unit": "percent",
+   "kind": "percent",
+   "cohort": "full-time fall cohort",
+   "caliber": "IPEDS EF full-time retention rate (Fall 2024)"
+  },
+  "retention_parttime_ipeds": {
+   "field": "RET_PCP",
+   "source": "ipeds_ef",
+   "unit": "percent",
+   "kind": "percent",
+   "cohort": "part-time fall cohort",
+   "caliber": "IPEDS EF part-time retention rate (Fall 2024)"
+  }
+ },
+ "caliberTraps": [
+  "SATVR25/75 and SATMT25/75 in Scorecard MRC equal IPEDS ADM2024 SATVR25/75 and SATMT25/75 (NEW SAT ERW and Math, 200-800 each); verified 0 differing value pairs across the 347-unit universe.",
+  "SATWR25/75 (Scorecard only) are the LEGACY old-SAT Writing section (discontinued 2016); do not merge with new-SAT ERW.",
+  "SAT_AVG is the NEW SAT total (1600 scale), Scorecard only.",
+  "ACTCMMID (Scorecard) equals ACTCM50 (IPEDS) — the ACT composite median.",
+  "Scorecard admission/graduation/retention rates are fractions in [0,1]; IPEDS percents (SATPCT/ACTPCT/RET_PCF/RET_PCP) are already 0-100.",
+  "Scorecard C150_4 (150% time) is a 6-year rate for 4-year institutions; C150_L4 is the less-than-4-year counterpart.  C200_* is the 200% (8-year) rate.",
+  "Graduation cohort: Scorecard D150_4 and IPEDS GRTYPE 2/29 (adjusted cohort) are the entering-cohort denominator; IPEDS GRTYPE 3/30 are the graduating-cohort completers within 150%.",
+  "Net price NPT4_PUB/NPT4_PRIV are average net price for full-time first-time Title IV students; income bands NPT41-45 are $0-30k, $30-48k, $48-75k, $75-110k, $110k+ (official Scorecard bands).",
+  "Net price (Scorecard) and student aid (IPEDS SFA2324, item 105) are different calibres: net price is the cost-of-attendance minus aid for a defined cohort; SFA is awarded-aid counts/amounts.  They are not merged."
+ ]
+}

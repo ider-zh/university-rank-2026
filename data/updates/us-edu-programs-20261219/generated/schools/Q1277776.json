@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1277776",
+ "institutions": [
+  {
+   "directory": [
+    "002923",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "198464"
+   ],
+   "name": "East Carolina University",
+   "opeid6": "002923",
+   "ranges": {
+    "CTOTALT_1": [
+     22813821,
+     266
+    ],
+    "CTOTALT_2": [
+     2799209,
+     29
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     16775273,
+     217
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     16876001,
+     217
+    ],
+    "EARN_MDN_1YR": [
+     17043755,
+     217
+    ],
+    "EARN_MDN_4YR": [
+     17045821,
+     217
+    ],
+    "EARN_MDN_5YR": [
+     17046581,
+     217
+    ],
+    "EARN_MDN_7YR": [
+     17048190,
+     217
+    ],
+    "EARN_MDN_HI_1YR": [
+     17336993,
+     217
+    ],
+    "EARN_MDN_HI_2YR": [
+     17334043,
+     217
+    ],
+    "EARN_NE_MDN_3YR": [
+     17338637,
+     217
+    ]
+   },
+   "unitid": "198464",
+   "valid": {
+    "CTOTALT_1": 266,
+    "CTOTALT_2": 29,
+    "DEBT_ALL_STGP_ANY_MDN": 51,
+    "DEBT_ALL_STGP_EVAL_MDN": 75,
+    "EARN_MDN_1YR": 81,
+    "EARN_MDN_4YR": 79,
+    "EARN_MDN_5YR": 75,
+    "EARN_MDN_7YR": 75,
+    "EARN_MDN_HI_1YR": 68,
+    "EARN_MDN_HI_2YR": 82,
+    "EARN_NE_MDN_3YR": 69
+   }
+  }
+ ],
+ "item": "119",
+ "name": "East Carolina University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

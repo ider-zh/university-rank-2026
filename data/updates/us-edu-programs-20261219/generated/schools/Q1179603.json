@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1179603",
+ "institutions": [
+  {
+   "directory": [
+    "001671",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "144740"
+   ],
+   "name": "DePaul University",
+   "opeid6": "001671",
+   "ranges": {
+    "CTOTALT_1": [
+     8900593,
+     368
+    ],
+    "CTOTALT_2": [
+     1122629,
+     43
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     6658658,
+     215
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     6698619,
+     215
+    ],
+    "EARN_MDN_1YR": [
+     6765185,
+     215
+    ],
+    "EARN_MDN_4YR": [
+     6766194,
+     215
+    ],
+    "EARN_MDN_5YR": [
+     6766494,
+     215
+    ],
+    "EARN_MDN_7YR": [
+     6767230,
+     215
+    ],
+    "EARN_MDN_HI_1YR": [
+     6881793,
+     215
+    ],
+    "EARN_MDN_HI_2YR": [
+     6880445,
+     215
+    ],
+    "EARN_NE_MDN_3YR": [
+     6882423,
+     215
+    ]
+   },
+   "unitid": "144740",
+   "valid": {
+    "CTOTALT_1": 368,
+    "CTOTALT_2": 43,
+    "DEBT_ALL_STGP_ANY_MDN": 40,
+    "DEBT_ALL_STGP_EVAL_MDN": 70,
+    "EARN_MDN_1YR": 84,
+    "EARN_MDN_4YR": 81,
+    "EARN_MDN_5YR": 82,
+    "EARN_MDN_7YR": 72,
+    "EARN_MDN_HI_1YR": 79,
+    "EARN_MDN_HI_2YR": 82,
+    "EARN_NE_MDN_3YR": 70
+   }
+  }
+ ],
+ "item": "119",
+ "name": "DePaul University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

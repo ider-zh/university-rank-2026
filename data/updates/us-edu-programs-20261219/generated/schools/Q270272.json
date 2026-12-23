@@ -1,0 +1,73 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q270272",
+ "institutions": [
+  {
+   "directory": [
+    "002807",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "195049"
+   ],
+   "name": "The Rockefeller University",
+   "opeid6": "002807",
+   "ranges": {
+    "CTOTALT_1": [
+     21535221,
+     2
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     15805337,
+     2
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15900254,
+     2
+    ],
+    "EARN_MDN_1YR": [
+     16058337,
+     2
+    ],
+    "EARN_MDN_4YR": [
+     16060282,
+     2
+    ],
+    "EARN_MDN_5YR": [
+     16061002,
+     2
+    ],
+    "EARN_MDN_7YR": [
+     16062467,
+     2
+    ],
+    "EARN_MDN_HI_1YR": [
+     16334573,
+     2
+    ],
+    "EARN_MDN_HI_2YR": [
+     16331766,
+     2
+    ],
+    "EARN_NE_MDN_3YR": [
+     16336094,
+     2
+    ]
+   },
+   "unitid": "195049",
+   "valid": {
+    "CTOTALT_1": 2
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The Rockefeller University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

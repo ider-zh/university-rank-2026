@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q4380853",
+ "institutions": [
+  {
+   "directory": [
+    "002517",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "178411"
+   ],
+   "name": "Missouri University of Science and Technology",
+   "opeid6": "002517",
+   "ranges": {
+    "CTOTALT_1": [
+     17250353,
+     160
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     12994961,
+     148
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     13073003,
+     148
+    ],
+    "EARN_MDN_1YR": [
+     13202932,
+     148
+    ],
+    "EARN_MDN_4YR": [
+     13204580,
+     148
+    ],
+    "EARN_MDN_5YR": [
+     13205138,
+     148
+    ],
+    "EARN_MDN_7YR": [
+     13206441,
+     148
+    ],
+    "EARN_MDN_HI_1YR": [
+     13430306,
+     148
+    ],
+    "EARN_MDN_HI_2YR": [
+     13427945,
+     148
+    ],
+    "EARN_NE_MDN_3YR": [
+     13431563,
+     148
+    ]
+   },
+   "unitid": "178411",
+   "valid": {
+    "CTOTALT_1": 160,
+    "DEBT_ALL_STGP_ANY_MDN": 19,
+    "DEBT_ALL_STGP_EVAL_MDN": 20,
+    "EARN_MDN_1YR": 31,
+    "EARN_MDN_4YR": 29,
+    "EARN_MDN_5YR": 29,
+    "EARN_MDN_7YR": 26,
+    "EARN_MDN_HI_1YR": 23,
+    "EARN_MDN_HI_2YR": 31,
+    "EARN_NE_MDN_3YR": 24
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Missouri University of Science and Technology",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

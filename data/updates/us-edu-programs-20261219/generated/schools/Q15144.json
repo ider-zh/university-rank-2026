@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q15144",
+ "institutions": [
+  {
+   "directory": [
+    "002222",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "166638"
+   ],
+   "name": "University of Massachusetts-Boston",
+   "opeid6": "002222",
+   "ranges": {
+    "CTOTALT_1": [
+     14369079,
+     169
+    ],
+    "CTOTALT_2": [
+     1809549,
+     19
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10959841,
+     148
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     11025633,
+     148
+    ],
+    "EARN_MDN_1YR": [
+     11135177,
+     148
+    ],
+    "EARN_MDN_4YR": [
+     11136633,
+     148
+    ],
+    "EARN_MDN_5YR": [
+     11137114,
+     148
+    ],
+    "EARN_MDN_7YR": [
+     11138207,
+     148
+    ],
+    "EARN_MDN_HI_1YR": [
+     11327181,
+     148
+    ],
+    "EARN_MDN_HI_2YR": [
+     11325157,
+     148
+    ],
+    "EARN_NE_MDN_3YR": [
+     11328261,
+     148
+    ]
+   },
+   "unitid": "166638",
+   "valid": {
+    "CTOTALT_1": 169,
+    "CTOTALT_2": 19,
+    "DEBT_ALL_STGP_ANY_MDN": 27,
+    "DEBT_ALL_STGP_EVAL_MDN": 35,
+    "EARN_MDN_1YR": 47,
+    "EARN_MDN_4YR": 39,
+    "EARN_MDN_5YR": 39,
+    "EARN_MDN_7YR": 44,
+    "EARN_MDN_HI_1YR": 37,
+    "EARN_MDN_HI_2YR": 45,
+    "EARN_NE_MDN_3YR": 38
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Massachusetts-Boston",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

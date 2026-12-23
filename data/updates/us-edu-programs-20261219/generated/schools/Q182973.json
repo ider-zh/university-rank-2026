@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q182973",
+ "institutions": [
+  {
+   "directory": [
+    "001892",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "153658"
+   ],
+   "name": "University of Iowa",
+   "opeid6": "001892",
+   "ranges": {
+    "CTOTALT_1": [
+     10934050,
+     435
+    ],
+    "CTOTALT_2": [
+     1343496,
+     67
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     8217854,
+     326
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     8267187,
+     326
+    ],
+    "EARN_MDN_1YR": [
+     8349301,
+     326
+    ],
+    "EARN_MDN_4YR": [
+     8350459,
+     326
+    ],
+    "EARN_MDN_5YR": [
+     8350833,
+     326
+    ],
+    "EARN_MDN_7YR": [
+     8351711,
+     326
+    ],
+    "EARN_MDN_HI_1YR": [
+     8493435,
+     326
+    ],
+    "EARN_MDN_HI_2YR": [
+     8491832,
+     326
+    ],
+    "EARN_NE_MDN_3YR": [
+     8494229,
+     326
+    ]
+   },
+   "unitid": "153658",
+   "valid": {
+    "CTOTALT_1": 435,
+    "CTOTALT_2": 67,
+    "DEBT_ALL_STGP_ANY_MDN": 65,
+    "DEBT_ALL_STGP_EVAL_MDN": 88,
+    "EARN_MDN_1YR": 97,
+    "EARN_MDN_4YR": 92,
+    "EARN_MDN_5YR": 89,
+    "EARN_MDN_7YR": 76,
+    "EARN_MDN_HI_1YR": 74,
+    "EARN_MDN_HI_2YR": 76,
+    "EARN_NE_MDN_3YR": 59
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Iowa",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

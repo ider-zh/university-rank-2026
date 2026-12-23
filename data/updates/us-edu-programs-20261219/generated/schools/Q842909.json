@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q842909",
+ "institutions": [
+  {
+   "directory": [
+    "003604",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "227757"
+   ],
+   "name": "Rice University",
+   "opeid6": "003604",
+   "ranges": {
+    "CTOTALT_1": [
+     30516149,
+     163
+    ],
+    "CTOTALT_2": [
+     3713560,
+     39
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     21305965,
+     135
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21433787,
+     135
+    ],
+    "EARN_MDN_1YR": [
+     21646697,
+     135
+    ],
+    "EARN_MDN_4YR": [
+     21649281,
+     135
+    ],
+    "EARN_MDN_5YR": [
+     21650225,
+     135
+    ],
+    "EARN_MDN_7YR": [
+     21652261,
+     135
+    ],
+    "EARN_MDN_HI_1YR": [
+     22018611,
+     135
+    ],
+    "EARN_MDN_HI_2YR": [
+     22014805,
+     135
+    ],
+    "EARN_NE_MDN_3YR": [
+     22020707,
+     135
+    ]
+   },
+   "unitid": "227757",
+   "valid": {
+    "CTOTALT_1": 163,
+    "CTOTALT_2": 39,
+    "DEBT_ALL_STGP_ANY_MDN": 4,
+    "DEBT_ALL_STGP_EVAL_MDN": 6,
+    "EARN_MDN_1YR": 15,
+    "EARN_MDN_4YR": 13,
+    "EARN_MDN_5YR": 13,
+    "EARN_MDN_7YR": 18,
+    "EARN_MDN_HI_1YR": 11,
+    "EARN_MDN_HI_2YR": 21,
+    "EARN_NE_MDN_3YR": 11
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Rice University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

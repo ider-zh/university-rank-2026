@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1047293",
+ "institutions": [
+  {
+   "directory": [
+    "001321",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "110714"
+   ],
+   "name": "University of California-Santa Cruz",
+   "opeid6": "001321",
+   "ranges": {
+    "CTOTALT_1": [
+     3122580,
+     185
+    ],
+    "CTOTALT_2": [
+     383554,
+     40
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     2477992,
+     139
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     2492908,
+     139
+    ],
+    "EARN_MDN_1YR": [
+     2517641,
+     139
+    ],
+    "EARN_MDN_4YR": [
+     2518083,
+     139
+    ],
+    "EARN_MDN_5YR": [
+     2518209,
+     139
+    ],
+    "EARN_MDN_7YR": [
+     2518489,
+     139
+    ],
+    "EARN_MDN_HI_1YR": [
+     2561345,
+     139
+    ],
+    "EARN_MDN_HI_2YR": [
+     2560808,
+     139
+    ],
+    "EARN_NE_MDN_3YR": [
+     2561558,
+     139
+    ]
+   },
+   "unitid": "110714",
+   "valid": {
+    "CTOTALT_1": 185,
+    "CTOTALT_2": 40,
+    "DEBT_ALL_STGP_ANY_MDN": 34,
+    "DEBT_ALL_STGP_EVAL_MDN": 35,
+    "EARN_MDN_1YR": 37,
+    "EARN_MDN_4YR": 37,
+    "EARN_MDN_5YR": 34,
+    "EARN_MDN_7YR": 35,
+    "EARN_MDN_HI_1YR": 35,
+    "EARN_MDN_HI_2YR": 38,
+    "EARN_NE_MDN_3YR": 32
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of California-Santa Cruz",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

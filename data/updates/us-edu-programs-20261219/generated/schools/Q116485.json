@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q116485",
+ "institutions": [
+  {
+   "directory": [
+    "002031",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "160658"
+   ],
+   "name": "University of Louisiana at Lafayette",
+   "opeid6": "002031",
+   "ranges": {
+    "CTOTALT_1": [
+     12378714,
+     118
+    ],
+    "CTOTALT_2": [
+     1513670,
+     11
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     9464734,
+     108
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     9521563,
+     108
+    ],
+    "EARN_MDN_1YR": [
+     9616161,
+     108
+    ],
+    "EARN_MDN_4YR": [
+     9617387,
+     108
+    ],
+    "EARN_MDN_5YR": [
+     9617823,
+     108
+    ],
+    "EARN_MDN_7YR": [
+     9618816,
+     108
+    ],
+    "EARN_MDN_HI_1YR": [
+     9781943,
+     108
+    ],
+    "EARN_MDN_HI_2YR": [
+     9780132,
+     108
+    ],
+    "EARN_NE_MDN_3YR": [
+     9782866,
+     108
+    ]
+   },
+   "unitid": "160658",
+   "valid": {
+    "CTOTALT_1": 118,
+    "CTOTALT_2": 11,
+    "DEBT_ALL_STGP_ANY_MDN": 30,
+    "DEBT_ALL_STGP_EVAL_MDN": 35,
+    "EARN_MDN_1YR": 43,
+    "EARN_MDN_4YR": 42,
+    "EARN_MDN_5YR": 47,
+    "EARN_MDN_7YR": 40,
+    "EARN_MDN_HI_1YR": 46,
+    "EARN_MDN_HI_2YR": 43,
+    "EARN_NE_MDN_3YR": 37
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Louisiana at Lafayette",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

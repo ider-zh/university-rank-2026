@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q4119816",
+ "institutions": [
+  {
+   "directory": [
+    "010674",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "229337"
+   ],
+   "name": "Texas Tech University Health Sciences Center",
+   "opeid6": "010674",
+   "ranges": {
+    "CTOTALT_1": [
+     32198262,
+     48
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     22458926,
+     36
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     22593600,
+     36
+    ],
+    "EARN_MDN_1YR": [
+     22818025,
+     36
+    ],
+    "EARN_MDN_4YR": [
+     22820732,
+     36
+    ],
+    "EARN_MDN_5YR": [
+     22821728,
+     36
+    ],
+    "EARN_MDN_7YR": [
+     22823900,
+     36
+    ],
+    "EARN_MDN_HI_1YR": [
+     23209701,
+     36
+    ],
+    "EARN_MDN_HI_2YR": [
+     23205771,
+     36
+    ],
+    "EARN_NE_MDN_3YR": [
+     23211905,
+     36
+    ]
+   },
+   "unitid": "229337",
+   "valid": {
+    "CTOTALT_1": 48,
+    "DEBT_ALL_STGP_ANY_MDN": 5,
+    "DEBT_ALL_STGP_EVAL_MDN": 17,
+    "EARN_MDN_1YR": 17,
+    "EARN_MDN_4YR": 15,
+    "EARN_MDN_5YR": 15,
+    "EARN_MDN_7YR": 14,
+    "EARN_MDN_HI_1YR": 15,
+    "EARN_MDN_HI_2YR": 15,
+    "EARN_NE_MDN_3YR": 14
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Texas Tech University Health Sciences Center",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1026919",
+ "institutions": [
+  {
+   "directory": [
+    "001147",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "110556"
+   ],
+   "name": "California State University-Fresno",
+   "opeid6": "001147",
+   "ranges": {
+    "CTOTALT_1": [
+     1738847,
+     148
+    ],
+    "CTOTALT_2": [
+     155636,
+     16
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     1292318,
+     155
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     1300106,
+     155
+    ],
+    "EARN_MDN_1YR": [
+     1312848,
+     155
+    ],
+    "EARN_MDN_4YR": [
+     1313005,
+     155
+    ],
+    "EARN_MDN_5YR": [
+     1313050,
+     155
+    ],
+    "EARN_MDN_7YR": [
+     1313191,
+     155
+    ],
+    "EARN_MDN_HI_1YR": [
+     1335346,
+     155
+    ],
+    "EARN_MDN_HI_2YR": [
+     1335061,
+     155
+    ],
+    "EARN_NE_MDN_3YR": [
+     1335435,
+     155
+    ]
+   },
+   "unitid": "110556",
+   "valid": {
+    "CTOTALT_1": 148,
+    "CTOTALT_2": 16,
+    "DEBT_ALL_STGP_ANY_MDN": 41,
+    "DEBT_ALL_STGP_EVAL_MDN": 43,
+    "EARN_MDN_1YR": 71,
+    "EARN_MDN_4YR": 68,
+    "EARN_MDN_5YR": 67,
+    "EARN_MDN_7YR": 69,
+    "EARN_MDN_HI_1YR": 64,
+    "EARN_MDN_HI_2YR": 73,
+    "EARN_NE_MDN_3YR": 59
+   }
+  }
+ ],
+ "item": "119",
+ "name": "California State University-Fresno",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

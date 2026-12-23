@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q392667",
+ "institutions": [
+  {
+   "directory": [
+    "002978",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "199847"
+   ],
+   "name": "Wake Forest University",
+   "opeid6": "002978",
+   "ranges": {
+    "CTOTALT_1": [
+     23481993,
+     120
+    ],
+    "CTOTALT_2": [
+     2875580,
+     34
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     17381907,
+     99
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     17486225,
+     99
+    ],
+    "EARN_MDN_1YR": [
+     17660030,
+     99
+    ],
+    "EARN_MDN_4YR": [
+     17662164,
+     99
+    ],
+    "EARN_MDN_5YR": [
+     17662959,
+     99
+    ],
+    "EARN_MDN_7YR": [
+     17664640,
+     99
+    ],
+    "EARN_MDN_HI_1YR": [
+     17963794,
+     99
+    ],
+    "EARN_MDN_HI_2YR": [
+     17960751,
+     99
+    ],
+    "EARN_NE_MDN_3YR": [
+     17965553,
+     99
+    ]
+   },
+   "unitid": "199847",
+   "valid": {
+    "CTOTALT_1": 120,
+    "CTOTALT_2": 34,
+    "DEBT_ALL_STGP_ANY_MDN": 11,
+    "DEBT_ALL_STGP_EVAL_MDN": 21,
+    "EARN_MDN_1YR": 22,
+    "EARN_MDN_4YR": 24,
+    "EARN_MDN_5YR": 25,
+    "EARN_MDN_7YR": 25,
+    "EARN_MDN_HI_1YR": 26,
+    "EARN_MDN_HI_2YR": 25,
+    "EARN_NE_MDN_3YR": 21
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Wake Forest University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

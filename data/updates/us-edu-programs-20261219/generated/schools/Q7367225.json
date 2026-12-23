@@ -1,0 +1,81 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q7367225",
+ "institutions": [
+  {
+   "directory": [
+    "001659",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "145558"
+   ],
+   "name": "Rosalind Franklin University of Medicine and Science",
+   "opeid6": "001659",
+   "ranges": {
+    "CTOTALT_1": [
+     9074835,
+     40
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     6764613,
+     36
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     6805195,
+     36
+    ],
+    "EARN_MDN_1YR": [
+     6872815,
+     36
+    ],
+    "EARN_MDN_4YR": [
+     6873851,
+     36
+    ],
+    "EARN_MDN_5YR": [
+     6874150,
+     36
+    ],
+    "EARN_MDN_7YR": [
+     6874902,
+     36
+    ],
+    "EARN_MDN_HI_1YR": [
+     6991283,
+     36
+    ],
+    "EARN_MDN_HI_2YR": [
+     6989904,
+     36
+    ],
+    "EARN_NE_MDN_3YR": [
+     6991924,
+     36
+    ]
+   },
+   "unitid": "145558",
+   "valid": {
+    "CTOTALT_1": 40,
+    "DEBT_ALL_STGP_EVAL_MDN": 7,
+    "EARN_MDN_1YR": 8,
+    "EARN_MDN_4YR": 10,
+    "EARN_MDN_5YR": 10,
+    "EARN_MDN_7YR": 9,
+    "EARN_MDN_HI_1YR": 9,
+    "EARN_MDN_HI_2YR": 9,
+    "EARN_NE_MDN_3YR": 7
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Rosalind Franklin University of Medicine and Science",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

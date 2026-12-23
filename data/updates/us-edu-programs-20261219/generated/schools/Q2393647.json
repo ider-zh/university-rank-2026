@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2393647",
+ "institutions": [
+  {
+   "directory": [
+    "003581",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "226091"
+   ],
+   "name": "Lamar University",
+   "opeid6": "003581",
+   "ranges": {
+    "CTOTALT_1": [
+     30250528,
+     116
+    ],
+    "CTOTALT_2": [
+     3686066,
+     8
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     21052732,
+     116
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21179080,
+     116
+    ],
+    "EARN_MDN_1YR": [
+     21389483,
+     116
+    ],
+    "EARN_MDN_4YR": [
+     21392012,
+     116
+    ],
+    "EARN_MDN_5YR": [
+     21392932,
+     116
+    ],
+    "EARN_MDN_7YR": [
+     21394956,
+     116
+    ],
+    "EARN_MDN_HI_1YR": [
+     21757003,
+     116
+    ],
+    "EARN_MDN_HI_2YR": [
+     21753264,
+     116
+    ],
+    "EARN_NE_MDN_3YR": [
+     21759093,
+     116
+    ]
+   },
+   "unitid": "226091",
+   "valid": {
+    "CTOTALT_1": 116,
+    "CTOTALT_2": 8,
+    "DEBT_ALL_STGP_ANY_MDN": 29,
+    "DEBT_ALL_STGP_EVAL_MDN": 43,
+    "EARN_MDN_1YR": 46,
+    "EARN_MDN_4YR": 44,
+    "EARN_MDN_5YR": 25,
+    "EARN_MDN_7YR": 33,
+    "EARN_MDN_HI_1YR": 25,
+    "EARN_MDN_HI_2YR": 43,
+    "EARN_NE_MDN_3YR": 29
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Lamar University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

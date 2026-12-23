@@ -1,0 +1,85 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q498526",
+ "institutions": [
+  {
+   "directory": [
+    "001155",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "122755"
+   ],
+   "name": "San Jose State University",
+   "opeid6": "001155",
+   "ranges": {
+    "CTOTALT_1": [
+     3944551,
+     220
+    ],
+    "CTOTALT_2": [
+     519274,
+     21
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     3077357,
+     178
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     3095913,
+     178
+    ],
+    "EARN_MDN_1YR": [
+     3126618,
+     178
+    ],
+    "EARN_MDN_4YR": [
+     3127123,
+     178
+    ],
+    "EARN_MDN_5YR": [
+     3127277,
+     178
+    ],
+    "EARN_MDN_7YR": [
+     3127625,
+     178
+    ],
+    "EARN_MDN_HI_1YR": [
+     3180726,
+     178
+    ],
+    "EARN_MDN_HI_2YR": [
+     3180012,
+     178
+    ],
+    "EARN_NE_MDN_3YR": [
+     3180984,
+     178
+    ]
+   },
+   "unitid": "122755",
+   "valid": {
+    "CTOTALT_1": 220,
+    "CTOTALT_2": 21,
+    "DEBT_ALL_STGP_ANY_MDN": 19,
+    "DEBT_ALL_STGP_EVAL_MDN": 21,
+    "EARN_MDN_5YR": 58,
+    "EARN_MDN_7YR": 53,
+    "EARN_MDN_HI_1YR": 52,
+    "EARN_MDN_HI_2YR": 63,
+    "EARN_NE_MDN_3YR": 49
+   }
+  }
+ ],
+ "item": "119",
+ "name": "San Jose State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

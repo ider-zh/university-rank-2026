@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2302311",
+ "institutions": [
+  {
+   "directory": [
+    "002569",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "182281"
+   ],
+   "name": "University of Nevada-Las Vegas",
+   "opeid6": "002569",
+   "ranges": {
+    "CTOTALT_1": [
+     18342065,
+     308
+    ],
+    "CTOTALT_2": [
+     2303858,
+     20
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     13824032,
+     232
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     13907078,
+     232
+    ],
+    "EARN_MDN_1YR": [
+     14045315,
+     232
+    ],
+    "EARN_MDN_4YR": [
+     14047002,
+     232
+    ],
+    "EARN_MDN_5YR": [
+     14047607,
+     232
+    ],
+    "EARN_MDN_7YR": [
+     14048934,
+     232
+    ],
+    "EARN_MDN_HI_1YR": [
+     14286954,
+     232
+    ],
+    "EARN_MDN_HI_2YR": [
+     14284425,
+     232
+    ],
+    "EARN_NE_MDN_3YR": [
+     14288300,
+     232
+    ]
+   },
+   "unitid": "182281",
+   "valid": {
+    "CTOTALT_1": 308,
+    "CTOTALT_2": 20,
+    "DEBT_ALL_STGP_ANY_MDN": 46,
+    "DEBT_ALL_STGP_EVAL_MDN": 62,
+    "EARN_MDN_1YR": 72,
+    "EARN_MDN_4YR": 68,
+    "EARN_MDN_5YR": 59,
+    "EARN_MDN_7YR": 57,
+    "EARN_MDN_HI_1YR": 61,
+    "EARN_MDN_HI_2YR": 63,
+    "EARN_NE_MDN_3YR": 51
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Nevada-Las Vegas",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

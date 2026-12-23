@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q809633",
+ "institutions": [
+  {
+   "directory": [
+    "007273",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "190512"
+   ],
+   "name": "CUNY Bernard M Baruch College",
+   "opeid6": "007273",
+   "ranges": {
+    "CTOTALT_1": [
+     19915068,
+     72
+    ],
+    "CTOTALT_2": [
+     2426391,
+     13
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     14637166,
+     82
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     14725090,
+     82
+    ],
+    "EARN_MDN_1YR": [
+     14871508,
+     82
+    ],
+    "EARN_MDN_4YR": [
+     14873309,
+     82
+    ],
+    "EARN_MDN_5YR": [
+     14873970,
+     82
+    ],
+    "EARN_MDN_7YR": [
+     14875333,
+     82
+    ],
+    "EARN_MDN_HI_1YR": [
+     15127100,
+     82
+    ],
+    "EARN_MDN_HI_2YR": [
+     15124508,
+     82
+    ],
+    "EARN_NE_MDN_3YR": [
+     15128532,
+     82
+    ]
+   },
+   "unitid": "190512",
+   "valid": {
+    "CTOTALT_1": 72,
+    "CTOTALT_2": 13,
+    "DEBT_ALL_STGP_ANY_MDN": 16,
+    "DEBT_ALL_STGP_EVAL_MDN": 24,
+    "EARN_MDN_1YR": 39,
+    "EARN_MDN_4YR": 38,
+    "EARN_MDN_5YR": 41,
+    "EARN_MDN_7YR": 33,
+    "EARN_MDN_HI_1YR": 39,
+    "EARN_MDN_HI_2YR": 37,
+    "EARN_NE_MDN_3YR": 34
+   }
+  }
+ ],
+ "item": "119",
+ "name": "CUNY Bernard M Baruch College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,43 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1307345",
+ "institutions": [
+  {
+   "directory": [
+    "002053",
+    "2",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "161253",
+    "16125301"
+   ],
+   "name": "University of Maine",
+   "opeid6": "002053",
+   "ranges": {
+    "CTOTALT_1": [
+     12615518,
+     293
+    ],
+    "CTOTALT_2": [
+     1564445,
+     31
+    ]
+   },
+   "unitid": "161253",
+   "valid": {
+    "CTOTALT_1": 293,
+    "CTOTALT_2": 31
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Maine",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

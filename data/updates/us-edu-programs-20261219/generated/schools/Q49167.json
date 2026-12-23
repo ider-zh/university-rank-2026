@@ -1,0 +1,85 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49167",
+ "institutions": [
+  {
+   "directory": [
+    "001424",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "130697"
+   ],
+   "name": "Wesleyan University",
+   "opeid6": "001424",
+   "ranges": {
+    "CTOTALT_1": [
+     5297201,
+     84
+    ],
+    "CTOTALT_2": [
+     699656,
+     45
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     4036039,
+     71
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     4060333,
+     71
+    ],
+    "EARN_MDN_1YR": [
+     4100630,
+     71
+    ],
+    "EARN_MDN_4YR": [
+     4101297,
+     71
+    ],
+    "EARN_MDN_5YR": [
+     4101468,
+     71
+    ],
+    "EARN_MDN_7YR": [
+     4101924,
+     71
+    ],
+    "EARN_MDN_HI_1YR": [
+     4171327,
+     71
+    ],
+    "EARN_MDN_HI_2YR": [
+     4170469,
+     71
+    ],
+    "EARN_NE_MDN_3YR": [
+     4171683,
+     71
+    ]
+   },
+   "unitid": "130697",
+   "valid": {
+    "CTOTALT_1": 84,
+    "CTOTALT_2": 45,
+    "EARN_MDN_1YR": 2,
+    "EARN_MDN_4YR": 1,
+    "EARN_MDN_5YR": 1,
+    "EARN_MDN_7YR": 1,
+    "EARN_MDN_HI_1YR": 1,
+    "EARN_MDN_HI_2YR": 1,
+    "EARN_NE_MDN_3YR": 1
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Wesleyan University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

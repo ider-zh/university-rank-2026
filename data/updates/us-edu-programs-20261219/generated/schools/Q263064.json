@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q263064",
+ "institutions": [
+  {
+   "directory": [
+    "001320",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "110705"
+   ],
+   "name": "University of California-Santa Barbara",
+   "opeid6": "001320",
+   "ranges": {
+    "CTOTALT_1": [
+     3030752,
+     194
+    ],
+    "CTOTALT_2": [
+     360874,
+     48
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     2405218,
+     148
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     2419691,
+     148
+    ],
+    "EARN_MDN_1YR": [
+     2443680,
+     148
+    ],
+    "EARN_MDN_4YR": [
+     2444113,
+     148
+    ],
+    "EARN_MDN_5YR": [
+     2444230,
+     148
+    ],
+    "EARN_MDN_7YR": [
+     2444503,
+     148
+    ],
+    "EARN_MDN_HI_1YR": [
+     2486068,
+     148
+    ],
+    "EARN_MDN_HI_2YR": [
+     2485539,
+     148
+    ],
+    "EARN_NE_MDN_3YR": [
+     2486277,
+     148
+    ]
+   },
+   "unitid": "110705",
+   "valid": {
+    "CTOTALT_1": 194,
+    "CTOTALT_2": 48,
+    "DEBT_ALL_STGP_ANY_MDN": 36,
+    "DEBT_ALL_STGP_EVAL_MDN": 39,
+    "EARN_MDN_1YR": 45,
+    "EARN_MDN_4YR": 46,
+    "EARN_MDN_5YR": 47,
+    "EARN_MDN_7YR": 46,
+    "EARN_MDN_HI_1YR": 42,
+    "EARN_MDN_HI_2YR": 42,
+    "EARN_NE_MDN_3YR": 36
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of California-Santa Barbara",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

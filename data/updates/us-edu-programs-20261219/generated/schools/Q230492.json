@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q230492",
+ "institutions": [
+  {
+   "directory": [
+    "002325",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "170976"
+   ],
+   "name": "University of Michigan-Ann Arbor",
+   "opeid6": "002325",
+   "ranges": {
+    "CTOTALT_1": [
+     15275601,
+     480
+    ],
+    "CTOTALT_2": [
+     1964187,
+     59
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     11582863,
+     370
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     11652425,
+     370
+    ],
+    "EARN_MDN_1YR": [
+     11768202,
+     370
+    ],
+    "EARN_MDN_4YR": [
+     11769727,
+     370
+    ],
+    "EARN_MDN_5YR": [
+     11770231,
+     370
+    ],
+    "EARN_MDN_7YR": [
+     11771364,
+     370
+    ],
+    "EARN_MDN_HI_1YR": [
+     11971122,
+     370
+    ],
+    "EARN_MDN_HI_2YR": [
+     11969005,
+     370
+    ],
+    "EARN_NE_MDN_3YR": [
+     11972256,
+     370
+    ]
+   },
+   "unitid": "170976",
+   "valid": {
+    "CTOTALT_1": 480,
+    "CTOTALT_2": 59,
+    "DEBT_ALL_STGP_ANY_MDN": 59,
+    "DEBT_ALL_STGP_EVAL_MDN": 91,
+    "EARN_MDN_1YR": 111,
+    "EARN_MDN_4YR": 110,
+    "EARN_MDN_5YR": 106,
+    "EARN_MDN_7YR": 100,
+    "EARN_MDN_HI_1YR": 95,
+    "EARN_MDN_HI_2YR": 103,
+    "EARN_NE_MDN_3YR": 86
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Michigan-Ann Arbor",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1784748",
+ "institutions": [
+  {
+   "directory": [
+    "003510",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "220978"
+   ],
+   "name": "Middle Tennessee State University",
+   "opeid6": "003510",
+   "ranges": {
+    "CTOTALT_1": [
+     29476189,
+     150
+    ],
+    "CTOTALT_2": [
+     3595574,
+     1
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20419268,
+     135
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20541853,
+     135
+    ],
+    "EARN_MDN_1YR": [
+     20745957,
+     135
+    ],
+    "EARN_MDN_4YR": [
+     20748390,
+     135
+    ],
+    "EARN_MDN_5YR": [
+     20749293,
+     135
+    ],
+    "EARN_MDN_7YR": [
+     20751227,
+     135
+    ],
+    "EARN_MDN_HI_1YR": [
+     21102360,
+     135
+    ],
+    "EARN_MDN_HI_2YR": [
+     21098763,
+     135
+    ],
+    "EARN_NE_MDN_3YR": [
+     21104380,
+     135
+    ]
+   },
+   "unitid": "220978",
+   "valid": {
+    "CTOTALT_1": 150,
+    "CTOTALT_2": 1,
+    "DEBT_ALL_STGP_ANY_MDN": 45,
+    "DEBT_ALL_STGP_EVAL_MDN": 54,
+    "EARN_MDN_1YR": 67,
+    "EARN_MDN_4YR": 67,
+    "EARN_MDN_5YR": 66,
+    "EARN_MDN_7YR": 62,
+    "EARN_MDN_HI_1YR": 67,
+    "EARN_MDN_HI_2YR": 67,
+    "EARN_NE_MDN_3YR": 58
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Middle Tennessee State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q193727",
+ "institutions": [
+  {
+   "directory": [
+    "002077",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "162928"
+   ],
+   "name": "Johns Hopkins University",
+   "opeid6": "002077",
+   "ranges": {
+    "CTOTALT_1": [
+     12789714,
+     422
+    ],
+    "CTOTALT_2": [
+     1579147,
+     43
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     9709097,
+     286
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     9767401,
+     286
+    ],
+    "EARN_MDN_1YR": [
+     9864429,
+     286
+    ],
+    "EARN_MDN_4YR": [
+     9865667,
+     286
+    ],
+    "EARN_MDN_5YR": [
+     9866097,
+     286
+    ],
+    "EARN_MDN_7YR": [
+     9867117,
+     286
+    ],
+    "EARN_MDN_HI_1YR": [
+     10034477,
+     286
+    ],
+    "EARN_MDN_HI_2YR": [
+     10032631,
+     286
+    ],
+    "EARN_NE_MDN_3YR": [
+     10035430,
+     286
+    ]
+   },
+   "unitid": "162928",
+   "valid": {
+    "CTOTALT_1": 422,
+    "CTOTALT_2": 43,
+    "DEBT_ALL_STGP_ANY_MDN": 9,
+    "DEBT_ALL_STGP_EVAL_MDN": 56,
+    "EARN_MDN_1YR": 72,
+    "EARN_MDN_4YR": 77,
+    "EARN_MDN_5YR": 67,
+    "EARN_MDN_7YR": 56,
+    "EARN_MDN_HI_1YR": 67,
+    "EARN_MDN_HI_2YR": 63,
+    "EARN_NE_MDN_3YR": 49
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Johns Hopkins University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

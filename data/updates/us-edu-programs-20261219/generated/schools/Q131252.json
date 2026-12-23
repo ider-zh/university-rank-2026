@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q131252",
+ "institutions": [
+  {
+   "directory": [
+    "001774",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "144050"
+   ],
+   "name": "University of Chicago",
+   "opeid6": "001774",
+   "ranges": {
+    "CTOTALT_1": [
+     8791764,
+     230
+    ],
+    "CTOTALT_2": [
+     1093289,
+     62
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     6568136,
+     184
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     6607557,
+     184
+    ],
+    "EARN_MDN_1YR": [
+     6673204,
+     184
+    ],
+    "EARN_MDN_4YR": [
+     6674199,
+     184
+    ],
+    "EARN_MDN_5YR": [
+     6674495,
+     184
+    ],
+    "EARN_MDN_7YR": [
+     6675229,
+     184
+    ],
+    "EARN_MDN_HI_1YR": [
+     6788217,
+     184
+    ],
+    "EARN_MDN_HI_2YR": [
+     6786895,
+     184
+    ],
+    "EARN_NE_MDN_3YR": [
+     6788837,
+     184
+    ]
+   },
+   "unitid": "144050",
+   "valid": {
+    "CTOTALT_1": 230,
+    "CTOTALT_2": 62,
+    "DEBT_ALL_STGP_ANY_MDN": 6,
+    "DEBT_ALL_STGP_EVAL_MDN": 22,
+    "EARN_MDN_1YR": 33,
+    "EARN_MDN_4YR": 31,
+    "EARN_MDN_5YR": 31,
+    "EARN_MDN_7YR": 29,
+    "EARN_MDN_HI_1YR": 33,
+    "EARN_MDN_HI_2YR": 37,
+    "EARN_NE_MDN_3YR": 23
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Chicago",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

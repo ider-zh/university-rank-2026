@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1474005",
+ "institutions": [
+  {
+   "directory": [
+    "001780",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "149772"
+   ],
+   "name": "Western Illinois University",
+   "opeid6": "001780",
+   "ranges": {
+    "CTOTALT_1": [
+     10228860,
+     120
+    ],
+    "CTOTALT_2": [
+     1258833,
+     12
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     7681064,
+     115
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     7727175,
+     115
+    ],
+    "EARN_MDN_1YR": [
+     7803942,
+     115
+    ],
+    "EARN_MDN_4YR": [
+     7805082,
+     115
+    ],
+    "EARN_MDN_5YR": [
+     7805448,
+     115
+    ],
+    "EARN_MDN_7YR": [
+     7806277,
+     115
+    ],
+    "EARN_MDN_HI_1YR": [
+     7938593,
+     115
+    ],
+    "EARN_MDN_HI_2YR": [
+     7937107,
+     115
+    ],
+    "EARN_NE_MDN_3YR": [
+     7939346,
+     115
+    ]
+   },
+   "unitid": "149772",
+   "valid": {
+    "CTOTALT_1": 120,
+    "CTOTALT_2": 12,
+    "DEBT_ALL_STGP_ANY_MDN": 18,
+    "DEBT_ALL_STGP_EVAL_MDN": 19,
+    "EARN_MDN_1YR": 41,
+    "EARN_MDN_4YR": 53,
+    "EARN_MDN_5YR": 55,
+    "EARN_MDN_7YR": 49,
+    "EARN_MDN_HI_1YR": 49,
+    "EARN_MDN_HI_2YR": 59,
+    "EARN_NE_MDN_3YR": 41
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Western Illinois University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

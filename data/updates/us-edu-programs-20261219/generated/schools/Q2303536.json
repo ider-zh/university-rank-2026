@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2303536",
+ "institutions": [
+  {
+   "directory": [
+    "003735",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "234030"
+   ],
+   "name": "Virginia Commonwealth University",
+   "opeid6": "003735",
+   "ranges": {
+    "CTOTALT_1": [
+     33427585,
+     268
+    ],
+    "CTOTALT_2": [
+     3966091,
+     29
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23463614,
+     218
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23604295,
+     218
+    ],
+    "EARN_MDN_1YR": [
+     23838789,
+     218
+    ],
+    "EARN_MDN_4YR": [
+     23841683,
+     218
+    ],
+    "EARN_MDN_5YR": [
+     23842745,
+     218
+    ],
+    "EARN_MDN_7YR": [
+     23845032,
+     218
+    ],
+    "EARN_MDN_HI_1YR": [
+     24247836,
+     218
+    ],
+    "EARN_MDN_HI_2YR": [
+     24243704,
+     218
+    ],
+    "EARN_NE_MDN_3YR": [
+     24250132,
+     218
+    ]
+   },
+   "unitid": "234030",
+   "valid": {
+    "CTOTALT_1": 268,
+    "CTOTALT_2": 29,
+    "DEBT_ALL_STGP_ANY_MDN": 50,
+    "DEBT_ALL_STGP_EVAL_MDN": 73,
+    "EARN_MDN_1YR": 84,
+    "EARN_MDN_4YR": 79,
+    "EARN_MDN_5YR": 80,
+    "EARN_MDN_7YR": 73,
+    "EARN_MDN_HI_1YR": 75,
+    "EARN_MDN_HI_2YR": 88,
+    "EARN_NE_MDN_3YR": 69
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Virginia Commonwealth University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

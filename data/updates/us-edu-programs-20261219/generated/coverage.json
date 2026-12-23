@@ -1,0 +1,212 @@
+{
+ "denominator": 350,
+ "excluded": {
+  "duplicate_ope_copies": 24,
+  "grand_total": 2514
+ },
+ "fosUniquePrograms": 61633,
+ "fosUnits": 345,
+ "generatedBJT": "2026-12-19",
+ "ipedsProgramsByMajor": 84409,
+ "ipedsUnits": 344,
+ "mapped": 347,
+ "metrics": {
+  "CTOTALT_1": {
+   "linked": {
+    "value": 58912,
+    "zero": 16518
+   },
+   "linkedValid": 75430,
+   "linkedValidFraction": 1.0,
+   "rows": 75430,
+   "schoolCoverage": 0.982857,
+   "unallocated": {},
+   "unallocatedValid": 0,
+   "validSchools": 344
+  },
+  "CTOTALT_2": {
+   "linked": {
+    "value": 8979
+   },
+   "linkedValid": 8979,
+   "linkedValidFraction": 1.0,
+   "rows": 8979,
+   "schoolCoverage": 0.78,
+   "unallocated": {},
+   "unallocatedValid": 0,
+   "validSchools": 273
+  },
+  "DEBT_ALL_STGP_ANY_MDN": {
+   "linked": {
+    "suppressed": 41323,
+    "value": 8628
+   },
+   "linkedValid": 8628,
+   "linkedValidFraction": 0.172729,
+   "rows": 61633,
+   "schoolCoverage": 0.802857,
+   "unallocated": {
+    "suppressed": 9401,
+    "value": 2281
+   },
+   "unallocatedValid": 2281,
+   "validSchools": 281
+  },
+  "DEBT_ALL_STGP_EVAL_MDN": {
+   "linked": {
+    "suppressed": 37913,
+    "value": 12038
+   },
+   "linkedValid": 12038,
+   "linkedValidFraction": 0.240996,
+   "rows": 61633,
+   "schoolCoverage": 0.842857,
+   "unallocated": {
+    "suppressed": 8682,
+    "value": 3000
+   },
+   "unallocatedValid": 3000,
+   "validSchools": 295
+  },
+  "EARN_MDN_1YR": {
+   "linked": {
+    "missing": 1107,
+    "suppressed": 34596,
+    "value": 14248
+   },
+   "linkedValid": 14248,
+   "linkedValidFraction": 0.28524,
+   "rows": 61633,
+   "schoolCoverage": 0.845714,
+   "unallocated": {
+    "missing": 194,
+    "suppressed": 8003,
+    "value": 3485
+   },
+   "unallocatedValid": 3485,
+   "validSchools": 296
+  },
+  "EARN_MDN_4YR": {
+   "linked": {
+    "missing": 1107,
+    "suppressed": 34727,
+    "value": 14117
+   },
+   "linkedValid": 14117,
+   "linkedValidFraction": 0.282617,
+   "rows": 61633,
+   "schoolCoverage": 0.851429,
+   "unallocated": {
+    "missing": 194,
+    "suppressed": 8056,
+    "value": 3432
+   },
+   "unallocatedValid": 3432,
+   "validSchools": 298
+  },
+  "EARN_MDN_5YR": {
+   "linked": {
+    "missing": 1107,
+    "suppressed": 34796,
+    "value": 14048
+   },
+   "linkedValid": 14048,
+   "linkedValidFraction": 0.281236,
+   "rows": 61633,
+   "schoolCoverage": 0.848571,
+   "unallocated": {
+    "missing": 194,
+    "suppressed": 8085,
+    "value": 3403
+   },
+   "unallocatedValid": 3403,
+   "validSchools": 297
+  },
+  "EARN_MDN_7YR": {
+   "linked": {
+    "missing": 1107,
+    "suppressed": 36254,
+    "value": 12590
+   },
+   "linkedValid": 12590,
+   "linkedValidFraction": 0.252047,
+   "rows": 61633,
+   "schoolCoverage": 0.848571,
+   "unallocated": {
+    "missing": 194,
+    "suppressed": 8502,
+    "value": 2986
+   },
+   "unallocatedValid": 2986,
+   "validSchools": 297
+  },
+  "EARN_MDN_HI_1YR": {
+   "linked": {
+    "missing": 7816,
+    "suppressed": 28973,
+    "value": 13162
+   },
+   "linkedValid": 13162,
+   "linkedValidFraction": 0.263498,
+   "rows": 61633,
+   "schoolCoverage": 0.848571,
+   "unallocated": {
+    "missing": 1756,
+    "suppressed": 6827,
+    "value": 3099
+   },
+   "unallocatedValid": 3099,
+   "validSchools": 297
+  },
+  "EARN_MDN_HI_2YR": {
+   "linked": {
+    "missing": 8976,
+    "suppressed": 26805,
+    "value": 14170
+   },
+   "linkedValid": 14170,
+   "linkedValidFraction": 0.283678,
+   "rows": 61633,
+   "schoolCoverage": 0.848571,
+   "unallocated": {
+    "missing": 2112,
+    "suppressed": 6313,
+    "value": 3257
+   },
+   "unallocatedValid": 3257,
+   "validSchools": 297
+  },
+  "EARN_NE_MDN_3YR": {
+   "linked": {
+    "missing": 7816,
+    "suppressed": 31041,
+    "value": 11094
+   },
+   "linkedValid": 11094,
+   "linkedValidFraction": 0.222098,
+   "rows": 61633,
+   "schoolCoverage": 0.84,
+   "unallocated": {
+    "missing": 1756,
+    "suppressed": 7286,
+    "value": 2640
+   },
+   "unallocatedValid": 2640,
+   "validSchools": 294
+  }
+ },
+ "noUnitid": [
+  "Q4114428",
+  "Q499451",
+  "Q6423659"
+ ],
+ "rejected": [],
+ "release": "us-edu-programs-20261219",
+ "scopeCounts": {
+  "no_fos": 2,
+  "one_to_one": 301,
+  "shared_opeid6": 44
+ },
+ "systemGroups": 43,
+ "total": 639106
+}

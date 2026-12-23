@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1075116",
+ "institutions": [
+  {
+   "directory": [
+    "002039",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "161086"
+   ],
+   "name": "Colby College",
+   "opeid6": "002039",
+   "ranges": {
+    "CTOTALT_1": [
+     12591785,
+     50
+    ],
+    "CTOTALT_2": [
+     1544991,
+     41
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     9636629,
+     38
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     9694492,
+     38
+    ],
+    "EARN_MDN_1YR": [
+     9790804,
+     38
+    ],
+    "EARN_MDN_4YR": [
+     9792055,
+     38
+    ],
+    "EARN_MDN_5YR": [
+     9792483,
+     38
+    ],
+    "EARN_MDN_7YR": [
+     9793488,
+     38
+    ],
+    "EARN_MDN_HI_1YR": [
+     9959579,
+     38
+    ],
+    "EARN_MDN_HI_2YR": [
+     9957741,
+     38
+    ],
+    "EARN_NE_MDN_3YR": [
+     9960521,
+     38
+    ]
+   },
+   "unitid": "161086",
+   "valid": {
+    "CTOTALT_1": 50,
+    "CTOTALT_2": 41,
+    "DEBT_ALL_STGP_ANY_MDN": 2,
+    "DEBT_ALL_STGP_EVAL_MDN": 2,
+    "EARN_MDN_1YR": 8,
+    "EARN_MDN_4YR": 4,
+    "EARN_MDN_5YR": 5,
+    "EARN_MDN_7YR": 7,
+    "EARN_MDN_HI_1YR": 5,
+    "EARN_MDN_HI_2YR": 8,
+    "EARN_NE_MDN_3YR": 5
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Colby College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

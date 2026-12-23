@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1797817",
+ "institutions": [
+  {
+   "directory": [
+    "003714",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "232265"
+   ],
+   "name": "Hampton University",
+   "opeid6": "003714",
+   "ranges": {
+    "CTOTALT_1": [
+     32999639,
+     111
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23176766,
+     96
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23315725,
+     96
+    ],
+    "EARN_MDN_1YR": [
+     23547340,
+     96
+    ],
+    "EARN_MDN_4YR": [
+     23550186,
+     96
+    ],
+    "EARN_MDN_5YR": [
+     23551223,
+     96
+    ],
+    "EARN_MDN_7YR": [
+     23553480,
+     96
+    ],
+    "EARN_MDN_HI_1YR": [
+     23951363,
+     96
+    ],
+    "EARN_MDN_HI_2YR": [
+     23947280,
+     96
+    ],
+    "EARN_NE_MDN_3YR": [
+     23953651,
+     96
+    ]
+   },
+   "unitid": "232265",
+   "valid": {
+    "CTOTALT_1": 111,
+    "DEBT_ALL_STGP_ANY_MDN": 11,
+    "DEBT_ALL_STGP_EVAL_MDN": 15,
+    "EARN_MDN_1YR": 17,
+    "EARN_MDN_4YR": 17,
+    "EARN_MDN_5YR": 19,
+    "EARN_MDN_7YR": 22,
+    "EARN_MDN_HI_1YR": 12,
+    "EARN_MDN_HI_2YR": 20,
+    "EARN_NE_MDN_3YR": 16
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Hampton University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

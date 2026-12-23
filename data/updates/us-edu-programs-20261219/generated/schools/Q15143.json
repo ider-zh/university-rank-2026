@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q15143",
+ "institutions": [
+  {
+   "directory": [
+    "002161",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "166513"
+   ],
+   "name": "University of Massachusetts-Lowell",
+   "opeid6": "002161",
+   "ranges": {
+    "CTOTALT_1": [
+     14115335,
+     181
+    ],
+    "CTOTALT_2": [
+     1778369,
+     12
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10731134,
+     166
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     10795550,
+     166
+    ],
+    "EARN_MDN_1YR": [
+     10902762,
+     166
+    ],
+    "EARN_MDN_4YR": [
+     10904192,
+     166
+    ],
+    "EARN_MDN_5YR": [
+     10904668,
+     166
+    ],
+    "EARN_MDN_7YR": [
+     10905741,
+     166
+    ],
+    "EARN_MDN_HI_1YR": [
+     11090797,
+     166
+    ],
+    "EARN_MDN_HI_2YR": [
+     11088808,
+     166
+    ],
+    "EARN_NE_MDN_3YR": [
+     11091838,
+     166
+    ]
+   },
+   "unitid": "166513",
+   "valid": {
+    "CTOTALT_1": 181,
+    "CTOTALT_2": 12,
+    "DEBT_ALL_STGP_ANY_MDN": 34,
+    "DEBT_ALL_STGP_EVAL_MDN": 44,
+    "EARN_MDN_1YR": 57,
+    "EARN_MDN_4YR": 58,
+    "EARN_MDN_5YR": 56,
+    "EARN_MDN_7YR": 37,
+    "EARN_MDN_HI_1YR": 48,
+    "EARN_MDN_HI_2YR": 43,
+    "EARN_NE_MDN_3YR": 28
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Massachusetts-Lowell",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

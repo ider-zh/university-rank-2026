@@ -1,0 +1,46 @@
+{
+  "version": "v1-2026-batch1",
+  "checked_at_utc": "2026-12-18T11:29:41.800972+00:00",
+  "record_count": 17496,
+  "errors": [],
+  "warnings": [
+    "conflicting duplicate groups present; see quality.json",
+    "suppressed scores present (expected for Shanghai 580+ groups)"
+  ],
+  "distribution": {
+    "by_province": {
+      "上海": 1593,
+      "北京": 1483,
+      "广东": 5990,
+      "江苏": 3633,
+      "黑龙江": 4797
+    },
+    "by_line_type": {
+      "投档线": 17488,
+      "省控线": 6,
+      "特殊招生": 2
+    },
+    "by_score_status": {
+      "suppressed": 24,
+      "numeric": 17367,
+      "not-applicable": 4,
+      "blank": 101
+    },
+    "by_rank_status": {
+      "blank": 11514,
+      "numeric": 5978,
+      "not-applicable": 4
+    },
+    "by_qid_status": {
+      "exact-name": 13877,
+      "unresolved": 3611,
+      "not-applicable": 8
+    }
+  },
+  "rerun": {
+    "returncode": 0,
+    "stdout_tail": "version: data/gaokao-cn/versions/v1-2026-batch1\nrecords: 17496 conflicts: 7\n  identical data/gaokao-cn/versions/v1-2026-batch1/admission_lines.jsonl\n  identical data/gaokao-cn/versions/v1-2026-batch1/admission_lines.csv\n  identical data/gaokao-cn/versions/v1-2026-batch1/quality.json\n  identical data/gaokao-cn/versions/v1-2026-batch1/manifest.json\nby province: {\"上海\": 1593, \"北京\": 1483, \"广东\": 5990, \"江苏\": 3633, \"黑龙江\": 4797}\n",
+    "stderr_tail": "",
+    "hashes_identical": true
+  }
+}

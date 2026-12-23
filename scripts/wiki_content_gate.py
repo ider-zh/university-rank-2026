@@ -183,7 +183,21 @@ class Gate:
         tmp = f"{path}.tmp.{threading.get_ident()}.{random.random():.6f}"
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(record, fh, ensure_ascii=False)
-        os.replace(tmp, path)
+        try:
+            # A concurrent Windows reader can briefly prevent atomic replacement.
+            for attempt in range(7):
+                try:
+                    os.replace(tmp, path)
+                    break
+                except PermissionError as exc:
+                    if getattr(exc, "winerror", None) not in (5, 32) or attempt == 6:
+                        raise
+                    time.sleep(0.01 * 2**attempt)
+        finally:
+            try:
+                os.unlink(tmp)
+            except FileNotFoundError:
+                pass
 
     @staticmethod
     def cache_key(namespace: str, params: dict[str, Any]) -> str:

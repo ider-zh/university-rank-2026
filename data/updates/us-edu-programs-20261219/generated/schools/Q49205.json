@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49205",
+ "institutions": [
+  {
+   "directory": [
+    "002224",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "168218"
+   ],
+   "name": "Wellesley College",
+   "opeid6": "002224",
+   "ranges": {
+    "CTOTALT_1": [
+     14822592,
+     54
+    ],
+    "CTOTALT_2": [
+     1878077,
+     42
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     11243810,
+     39
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     11311320,
+     39
+    ],
+    "EARN_MDN_1YR": [
+     11423711,
+     39
+    ],
+    "EARN_MDN_4YR": [
+     11425204,
+     39
+    ],
+    "EARN_MDN_5YR": [
+     11425691,
+     39
+    ],
+    "EARN_MDN_7YR": [
+     11426803,
+     39
+    ],
+    "EARN_MDN_HI_1YR": [
+     11620713,
+     39
+    ],
+    "EARN_MDN_HI_2YR": [
+     11618669,
+     39
+    ],
+    "EARN_NE_MDN_3YR": [
+     11621818,
+     39
+    ]
+   },
+   "unitid": "168218",
+   "valid": {
+    "CTOTALT_1": 54,
+    "CTOTALT_2": 42,
+    "DEBT_ALL_STGP_ANY_MDN": 8,
+    "DEBT_ALL_STGP_EVAL_MDN": 7,
+    "EARN_MDN_1YR": 14,
+    "EARN_MDN_4YR": 8,
+    "EARN_MDN_5YR": 11,
+    "EARN_MDN_7YR": 8,
+    "EARN_MDN_HI_1YR": 13,
+    "EARN_MDN_HI_2YR": 13,
+    "EARN_NE_MDN_3YR": 6
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Wellesley College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

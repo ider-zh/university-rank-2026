@@ -1,0 +1,86 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q50015",
+ "institutions": [
+  {
+   "directory": [
+    "001169",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "112251"
+   ],
+   "name": "Claremont Graduate University",
+   "opeid6": "001169",
+   "ranges": {
+    "CTOTALT_1": [
+     3259633,
+     89
+    ],
+    "CTOTALT_2": [
+     413381,
+     3
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     2593296,
+     68
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     2608918,
+     68
+    ],
+    "EARN_MDN_1YR": [
+     2634790,
+     68
+    ],
+    "EARN_MDN_4YR": [
+     2635252,
+     68
+    ],
+    "EARN_MDN_5YR": [
+     2635387,
+     68
+    ],
+    "EARN_MDN_7YR": [
+     2635679,
+     68
+    ],
+    "EARN_MDN_HI_1YR": [
+     2680522,
+     68
+    ],
+    "EARN_MDN_HI_2YR": [
+     2679940,
+     68
+    ],
+    "EARN_NE_MDN_3YR": [
+     2680748,
+     68
+    ]
+   },
+   "unitid": "112251",
+   "valid": {
+    "CTOTALT_1": 89,
+    "CTOTALT_2": 3,
+    "DEBT_ALL_STGP_EVAL_MDN": 5,
+    "EARN_MDN_1YR": 9,
+    "EARN_MDN_4YR": 7,
+    "EARN_MDN_5YR": 9,
+    "EARN_MDN_7YR": 8,
+    "EARN_MDN_HI_1YR": 9,
+    "EARN_MDN_HI_2YR": 11,
+    "EARN_NE_MDN_3YR": 9
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Claremont Graduate University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

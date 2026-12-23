@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1474157",
+ "institutions": [
+  {
+   "directory": [
+    "002015",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "159939"
+   ],
+   "name": "University of New Orleans",
+   "opeid6": "002015",
+   "ranges": {
+    "CTOTALT_1": [
+     12329331,
+     104
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     9415450,
+     100
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     9471984,
+     100
+    ],
+    "EARN_MDN_1YR": [
+     9566091,
+     100
+    ],
+    "EARN_MDN_4YR": [
+     9567313,
+     100
+    ],
+    "EARN_MDN_5YR": [
+     9567745,
+     100
+    ],
+    "EARN_MDN_7YR": [
+     9568738,
+     100
+    ],
+    "EARN_MDN_HI_1YR": [
+     9730999,
+     100
+    ],
+    "EARN_MDN_HI_2YR": [
+     9729215,
+     100
+    ],
+    "EARN_NE_MDN_3YR": [
+     9731922,
+     100
+    ]
+   },
+   "unitid": "159939",
+   "valid": {
+    "CTOTALT_1": 104,
+    "DEBT_ALL_STGP_ANY_MDN": 16,
+    "DEBT_ALL_STGP_EVAL_MDN": 21,
+    "EARN_MDN_1YR": 30,
+    "EARN_MDN_4YR": 28,
+    "EARN_MDN_5YR": 26,
+    "EARN_MDN_7YR": 30,
+    "EARN_MDN_HI_1YR": 26,
+    "EARN_MDN_HI_2YR": 38,
+    "EARN_NE_MDN_3YR": 26
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of New Orleans",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q838330",
+ "institutions": [
+  {
+   "directory": [
+    "003895",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "240444"
+   ],
+   "name": "University of Wisconsin-Madison",
+   "opeid6": "003895",
+   "ranges": {
+    "CTOTALT_1": [
+     34702425,
+     527
+    ],
+    "CTOTALT_2": [
+     4109133,
+     117
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     24035697,
+     383
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     24179810,
+     383
+    ],
+    "EARN_MDN_1YR": [
+     24420037,
+     383
+    ],
+    "EARN_MDN_4YR": [
+     24422985,
+     383
+    ],
+    "EARN_MDN_5YR": [
+     24424057,
+     383
+    ],
+    "EARN_MDN_7YR": [
+     24426426,
+     383
+    ],
+    "EARN_MDN_HI_1YR": [
+     24839009,
+     383
+    ],
+    "EARN_MDN_HI_2YR": [
+     24834809,
+     383
+    ],
+    "EARN_NE_MDN_3YR": [
+     24841368,
+     383
+    ]
+   },
+   "unitid": "240444",
+   "valid": {
+    "CTOTALT_1": 527,
+    "CTOTALT_2": 117,
+    "DEBT_ALL_STGP_ANY_MDN": 69,
+    "DEBT_ALL_STGP_EVAL_MDN": 94,
+    "EARN_MDN_1YR": 117,
+    "EARN_MDN_4YR": 115,
+    "EARN_MDN_5YR": 105,
+    "EARN_MDN_7YR": 105,
+    "EARN_MDN_HI_1YR": 92,
+    "EARN_MDN_HI_2YR": 127,
+    "EARN_NE_MDN_3YR": 94
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Wisconsin-Madison",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

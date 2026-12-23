@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1111367",
+ "institutions": [
+  {
+   "directory": [
+    "001348",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "126775"
+   ],
+   "name": "Colorado School of Mines",
+   "opeid6": "001348",
+   "ranges": {
+    "CTOTALT_1": [
+     4562619,
+     93
+    ],
+    "CTOTALT_2": [
+     604204,
+     11
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     3584032,
+     93
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     3605631,
+     93
+    ],
+    "EARN_MDN_1YR": [
+     3641456,
+     93
+    ],
+    "EARN_MDN_4YR": [
+     3642081,
+     93
+    ],
+    "EARN_MDN_5YR": [
+     3642226,
+     93
+    ],
+    "EARN_MDN_7YR": [
+     3642627,
+     93
+    ],
+    "EARN_MDN_HI_1YR": [
+     3704438,
+     93
+    ],
+    "EARN_MDN_HI_2YR": [
+     3703614,
+     93
+    ],
+    "EARN_NE_MDN_3YR": [
+     3704744,
+     93
+    ]
+   },
+   "unitid": "126775",
+   "valid": {
+    "CTOTALT_1": 93,
+    "CTOTALT_2": 11,
+    "DEBT_ALL_STGP_ANY_MDN": 13,
+    "DEBT_ALL_STGP_EVAL_MDN": 15,
+    "EARN_MDN_1YR": 20,
+    "EARN_MDN_4YR": 19,
+    "EARN_MDN_5YR": 17,
+    "EARN_MDN_7YR": 21,
+    "EARN_MDN_HI_1YR": 19,
+    "EARN_MDN_HI_2YR": 24,
+    "EARN_NE_MDN_3YR": 19
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Colorado School of Mines",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

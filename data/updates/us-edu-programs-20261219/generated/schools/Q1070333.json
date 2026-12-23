@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1070333",
+ "institutions": [
+  {
+   "directory": [
+    "001108",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "106397"
+   ],
+   "name": "University of Arkansas",
+   "opeid6": "001108",
+   "ranges": {
+    "CTOTALT_1": [
+     1426711,
+     261
+    ],
+    "CTOTALT_2": [
+     110722,
+     37
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     989666,
+     259
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     995627,
+     259
+    ],
+    "EARN_MDN_1YR": [
+     1005331,
+     259
+    ],
+    "EARN_MDN_4YR": [
+     1005424,
+     259
+    ],
+    "EARN_MDN_5YR": [
+     1005442,
+     259
+    ],
+    "EARN_MDN_7YR": [
+     1005552,
+     259
+    ],
+    "EARN_MDN_HI_1YR": [
+     1022497,
+     259
+    ],
+    "EARN_MDN_HI_2YR": [
+     1022302,
+     259
+    ],
+    "EARN_NE_MDN_3YR": [
+     1022563,
+     259
+    ]
+   },
+   "unitid": "106397",
+   "valid": {
+    "CTOTALT_1": 261,
+    "CTOTALT_2": 37,
+    "DEBT_ALL_STGP_ANY_MDN": 56,
+    "DEBT_ALL_STGP_EVAL_MDN": 65,
+    "EARN_MDN_1YR": 79,
+    "EARN_MDN_4YR": 70,
+    "EARN_MDN_5YR": 69,
+    "EARN_MDN_7YR": 64,
+    "EARN_MDN_HI_1YR": 64,
+    "EARN_MDN_HI_2YR": 72,
+    "EARN_NE_MDN_3YR": 62
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Arkansas",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

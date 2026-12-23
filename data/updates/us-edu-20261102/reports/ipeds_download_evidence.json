@@ -1,0 +1,13 @@
+{
+ "url": "https://nces.ed.gov/ipeds/tablefiles/zipfiles/IPEDS_2024-25_Provisional.zip",
+ "download_time_utc": "2026-12-18T11:02:28Z",
+ "http_status": 200,
+ "bytes": 67487516,
+ "sha256": "ef134955ba5003a07d37e46fae6286a76dca4c15767c3c4cd9086b1887896713",
+ "file": "data/updates/us-edu-20261102/raw/IPEDS_2024-25_Provisional.zip",
+ "entries": [
+  "IPEDS202425.accdb",
+  "ReadMe2024-25.docx",
+  "IPEDS202425Tablesdoc.xlsx"
+ ]
+}

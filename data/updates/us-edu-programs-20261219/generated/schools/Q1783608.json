@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1783608",
+ "institutions": [
+  {
+   "directory": [
+    "001349",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "127741"
+   ],
+   "name": "University of Northern Colorado",
+   "opeid6": "001349",
+   "ranges": {
+    "CTOTALT_1": [
+     4900747,
+     130
+    ],
+    "CTOTALT_2": [
+     654324,
+     16
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     3874066,
+     116
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     3897393,
+     116
+    ],
+    "EARN_MDN_1YR": [
+     3936134,
+     116
+    ],
+    "EARN_MDN_4YR": [
+     3936797,
+     116
+    ],
+    "EARN_MDN_5YR": [
+     3936964,
+     116
+    ],
+    "EARN_MDN_7YR": [
+     3937399,
+     116
+    ],
+    "EARN_MDN_HI_1YR": [
+     4004010,
+     116
+    ],
+    "EARN_MDN_HI_2YR": [
+     4003158,
+     116
+    ],
+    "EARN_NE_MDN_3YR": [
+     4004336,
+     116
+    ]
+   },
+   "unitid": "127741",
+   "valid": {
+    "CTOTALT_1": 130,
+    "CTOTALT_2": 16,
+    "DEBT_ALL_STGP_ANY_MDN": 24,
+    "DEBT_ALL_STGP_EVAL_MDN": 35,
+    "EARN_MDN_1YR": 46,
+    "EARN_MDN_4YR": 50,
+    "EARN_MDN_5YR": 50,
+    "EARN_MDN_7YR": 43,
+    "EARN_MDN_HI_1YR": 51,
+    "EARN_MDN_HI_2YR": 47,
+    "EARN_NE_MDN_3YR": 38
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Northern Colorado",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

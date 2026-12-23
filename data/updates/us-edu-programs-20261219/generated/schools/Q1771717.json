@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1771717",
+ "institutions": [
+  {
+   "directory": [
+    "003216",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "209807"
+   ],
+   "name": "Portland State University",
+   "opeid6": "003216",
+   "ranges": {
+    "CTOTALT_1": [
+     26393026,
+     328
+    ],
+    "CTOTALT_2": [
+     3219519,
+     28
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     18438286,
+     278
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     18548970,
+     278
+    ],
+    "EARN_MDN_1YR": [
+     18733266,
+     278
+    ],
+    "EARN_MDN_4YR": [
+     18735478,
+     278
+    ],
+    "EARN_MDN_5YR": [
+     18736314,
+     278
+    ],
+    "EARN_MDN_7YR": [
+     18738114,
+     278
+    ],
+    "EARN_MDN_HI_1YR": [
+     19055372,
+     278
+    ],
+    "EARN_MDN_HI_2YR": [
+     19052136,
+     278
+    ],
+    "EARN_NE_MDN_3YR": [
+     19057260,
+     278
+    ]
+   },
+   "unitid": "209807",
+   "valid": {
+    "CTOTALT_1": 328,
+    "CTOTALT_2": 28,
+    "DEBT_ALL_STGP_ANY_MDN": 47,
+    "DEBT_ALL_STGP_EVAL_MDN": 59,
+    "EARN_MDN_1YR": 69,
+    "EARN_MDN_4YR": 73,
+    "EARN_MDN_5YR": 76,
+    "EARN_MDN_7YR": 67,
+    "EARN_MDN_HI_1YR": 79,
+    "EARN_MDN_HI_2YR": 76,
+    "EARN_NE_MDN_3YR": 64
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Portland State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

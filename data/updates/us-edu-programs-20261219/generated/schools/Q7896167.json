@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q7896167",
+ "institutions": [
+  {
+   "directory": [
+    "007108",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "243221"
+   ],
+   "name": "University of Puerto Rico-Rio Piedras",
+   "opeid6": "007108",
+   "ranges": {
+    "CTOTALT_1": [
+     35208317,
+     129
+    ],
+    "CTOTALT_2": [
+     4205870,
+     17
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     24318270,
+     110
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     24464073,
+     110
+    ],
+    "EARN_MDN_1YR": [
+     24707125,
+     110
+    ],
+    "EARN_MDN_4YR": [
+     24710121,
+     110
+    ],
+    "EARN_MDN_5YR": [
+     24711192,
+     110
+    ],
+    "EARN_MDN_7YR": [
+     24713595,
+     110
+    ],
+    "EARN_MDN_HI_1YR": [
+     25131090,
+     110
+    ],
+    "EARN_MDN_HI_2YR": [
+     25126819,
+     110
+    ],
+    "EARN_NE_MDN_3YR": [
+     25133459,
+     110
+    ]
+   },
+   "unitid": "243221",
+   "valid": {
+    "CTOTALT_1": 129,
+    "CTOTALT_2": 17,
+    "DEBT_ALL_STGP_ANY_MDN": 6,
+    "DEBT_ALL_STGP_EVAL_MDN": 12,
+    "EARN_MDN_1YR": 21,
+    "EARN_MDN_4YR": 40,
+    "EARN_MDN_5YR": 34,
+    "EARN_MDN_7YR": 30,
+    "EARN_MDN_HI_1YR": 16,
+    "EARN_MDN_HI_2YR": 18,
+    "EARN_NE_MDN_3YR": 16
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Puerto Rico-Rio Piedras",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

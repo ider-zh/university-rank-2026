@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q969850",
+ "institutions": [
+  {
+   "directory": [
+    "002838",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "196097"
+   ],
+   "name": "Stony Brook University",
+   "opeid6": "002838",
+   "ranges": {
+    "CTOTALT_1": [
+     22162307,
+     296
+    ],
+    "CTOTALT_2": [
+     2686946,
+     47
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     16245328,
+     225
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     16342870,
+     225
+    ],
+    "EARN_MDN_1YR": [
+     16505353,
+     225
+    ],
+    "EARN_MDN_4YR": [
+     16507353,
+     225
+    ],
+    "EARN_MDN_5YR": [
+     16508082,
+     225
+    ],
+    "EARN_MDN_7YR": [
+     16509609,
+     225
+    ],
+    "EARN_MDN_HI_1YR": [
+     16789333,
+     225
+    ],
+    "EARN_MDN_HI_2YR": [
+     16786434,
+     225
+    ],
+    "EARN_NE_MDN_3YR": [
+     16790899,
+     225
+    ]
+   },
+   "unitid": "196097",
+   "valid": {
+    "CTOTALT_1": 296,
+    "CTOTALT_2": 47,
+    "DEBT_ALL_STGP_ANY_MDN": 31,
+    "DEBT_ALL_STGP_EVAL_MDN": 51,
+    "EARN_MDN_1YR": 59,
+    "EARN_MDN_4YR": 68,
+    "EARN_MDN_5YR": 64,
+    "EARN_MDN_7YR": 51,
+    "EARN_MDN_HI_1YR": 63,
+    "EARN_MDN_HI_2YR": 60,
+    "EARN_NE_MDN_3YR": 43
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Stony Brook University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

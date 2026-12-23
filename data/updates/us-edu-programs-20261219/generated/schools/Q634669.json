@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q634669",
+ "institutions": [
+  {
+   "directory": [
+    "003487",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "220075"
+   ],
+   "name": "East Tennessee State University",
+   "opeid6": "003487",
+   "ranges": {
+    "CTOTALT_1": [
+     29252141,
+     161
+    ],
+    "CTOTALT_2": [
+     3572359,
+     22
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20258916,
+     132
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20380547,
+     132
+    ],
+    "EARN_MDN_1YR": [
+     20583063,
+     132
+    ],
+    "EARN_MDN_4YR": [
+     20585483,
+     132
+    ],
+    "EARN_MDN_5YR": [
+     20586388,
+     132
+    ],
+    "EARN_MDN_7YR": [
+     20588294,
+     132
+    ],
+    "EARN_MDN_HI_1YR": [
+     20936689,
+     132
+    ],
+    "EARN_MDN_HI_2YR": [
+     20933124,
+     132
+    ],
+    "EARN_NE_MDN_3YR": [
+     20938690,
+     132
+    ]
+   },
+   "unitid": "220075",
+   "valid": {
+    "CTOTALT_1": 161,
+    "CTOTALT_2": 22,
+    "DEBT_ALL_STGP_ANY_MDN": 29,
+    "DEBT_ALL_STGP_EVAL_MDN": 41,
+    "EARN_MDN_1YR": 48,
+    "EARN_MDN_4YR": 51,
+    "EARN_MDN_5YR": 52,
+    "EARN_MDN_7YR": 44,
+    "EARN_MDN_HI_1YR": 51,
+    "EARN_MDN_HI_2YR": 52,
+    "EARN_NE_MDN_3YR": 42
+   }
+  }
+ ],
+ "item": "119",
+ "name": "East Tennessee State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1872239",
+ "institutions": [
+  {
+   "directory": [
+    "002008",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "159647"
+   ],
+   "name": "Louisiana Tech University",
+   "opeid6": "002008",
+   "ranges": {
+    "CTOTALT_1": [
+     12269920,
+     125
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     9356320,
+     120
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     9412496,
+     120
+    ],
+    "EARN_MDN_1YR": [
+     9506028,
+     120
+    ],
+    "EARN_MDN_4YR": [
+     9507248,
+     120
+    ],
+    "EARN_MDN_5YR": [
+     9507669,
+     120
+    ],
+    "EARN_MDN_7YR": [
+     9508655,
+     120
+    ],
+    "EARN_MDN_HI_1YR": [
+     9669906,
+     120
+    ],
+    "EARN_MDN_HI_2YR": [
+     9668114,
+     120
+    ],
+    "EARN_NE_MDN_3YR": [
+     9670807,
+     120
+    ]
+   },
+   "unitid": "159647",
+   "valid": {
+    "CTOTALT_1": 125,
+    "DEBT_ALL_STGP_ANY_MDN": 30,
+    "DEBT_ALL_STGP_EVAL_MDN": 32,
+    "EARN_MDN_1YR": 39,
+    "EARN_MDN_4YR": 41,
+    "EARN_MDN_5YR": 38,
+    "EARN_MDN_7YR": 33,
+    "EARN_MDN_HI_1YR": 35,
+    "EARN_MDN_HI_2YR": 24,
+    "EARN_NE_MDN_3YR": 13
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Louisiana Tech University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

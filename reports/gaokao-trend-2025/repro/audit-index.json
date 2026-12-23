@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-19T15:07:10.3276707+08:00",
+  "trendState": "closed",
+  "note": "离线核验索引；不恢复趋势，不发布新趋势数据。",
+  "artifacts": [
+    {
+      "name": "pair-lineage-30871.jsonl",
+      "bytes": 50223369,
+      "sha256": "f197b4ea9f6c0c0d21ded481f9d49909977516f1d743c1ba720a9132afbe3c98"
+    },
+    {
+      "name": "pair-lineage-30871.summary.json",
+      "bytes": 1205,
+      "sha256": "16d89a49b1461360ee713d80d3f38ba26a153464e228ab96c3bf899fdd823f68"
+    },
+    {
+      "name": "old141-audit.jsonl",
+      "bytes": 301915,
+      "sha256": "ed6badd0753133a43839f4d1cdce630692e93971f8e3766f45ae7c6267c3199e"
+    },
+    {
+      "name": "old141-audit.json",
+      "bytes": 6014,
+      "sha256": "753f94ab2f023631e5ed73492c15be280c989aeb62da86d562c3b05bbadb2e48"
+    },
+    {
+      "name": "known20-audit.jsonl",
+      "bytes": 39557,
+      "sha256": "47d4d411f31ae55ec942c78cfe72c3af2acf9e17e75050cbfe3423397bca7247"
+    },
+    {
+      "name": "known20-audit.json",
+      "bytes": 56387,
+      "sha256": "63eb092cb8e89a0a66482ee9ad22b0087c9e79feddc4fc96e5425f2e618cc36d"
+    },
+    {
+      "name": "excluded-requirement-24.json",
+      "bytes": 71768,
+      "sha256": "ae82aff52833f812803f3f9971bd58752e1f8eb1ac4a077ab6513a1323d4ab9a"
+    },
+    {
+      "name": "excluded-requirement-17.SUPERSEDED.md",
+      "bytes": 457,
+      "sha256": "a0b2c61fa55e35e39cf9732da6415d613057dfe8976914fd490332f210898d83"
+    }
+  ]
+}

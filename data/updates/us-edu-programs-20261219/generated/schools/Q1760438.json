@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1760438",
+ "institutions": [
+  {
+   "directory": [
+    "002690",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "190664"
+   ],
+   "name": "CUNY Queens College",
+   "opeid6": "002690",
+   "ranges": {
+    "CTOTALT_1": [
+     20328368,
+     207
+    ],
+    "CTOTALT_2": [
+     2464802,
+     33
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     14990695,
+     114
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15080739,
+     114
+    ],
+    "EARN_MDN_1YR": [
+     15230658,
+     114
+    ],
+    "EARN_MDN_4YR": [
+     15232507,
+     114
+    ],
+    "EARN_MDN_5YR": [
+     15233187,
+     114
+    ],
+    "EARN_MDN_7YR": [
+     15234582,
+     114
+    ],
+    "EARN_MDN_HI_1YR": [
+     15492532,
+     114
+    ],
+    "EARN_MDN_HI_2YR": [
+     15489863,
+     114
+    ],
+    "EARN_NE_MDN_3YR": [
+     15493992,
+     114
+    ]
+   },
+   "unitid": "190664",
+   "valid": {
+    "CTOTALT_1": 207,
+    "CTOTALT_2": 33,
+    "DEBT_ALL_STGP_ANY_MDN": 17,
+    "DEBT_ALL_STGP_EVAL_MDN": 21,
+    "EARN_MDN_1YR": 41,
+    "EARN_MDN_4YR": 38,
+    "EARN_MDN_5YR": 40,
+    "EARN_MDN_7YR": 43,
+    "EARN_MDN_HI_1YR": 38,
+    "EARN_MDN_HI_2YR": 44,
+    "EARN_NE_MDN_3YR": 40
+   }
+  }
+ ],
+ "item": "119",
+ "name": "CUNY Queens College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

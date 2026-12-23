@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q617433",
+ "institutions": [
+  {
+   "directory": [
+    "002882",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "196413"
+   ],
+   "name": "Syracuse University",
+   "opeid6": "002882",
+   "ranges": {
+    "CTOTALT_1": [
+     22326383,
+     399
+    ],
+    "CTOTALT_2": [
+     2709203,
+     72
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     16369558,
+     291
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     16467845,
+     291
+    ],
+    "EARN_MDN_1YR": [
+     16631554,
+     291
+    ],
+    "EARN_MDN_4YR": [
+     16633565,
+     291
+    ],
+    "EARN_MDN_5YR": [
+     16634304,
+     291
+    ],
+    "EARN_MDN_7YR": [
+     16635851,
+     291
+    ],
+    "EARN_MDN_HI_1YR": [
+     16917717,
+     291
+    ],
+    "EARN_MDN_HI_2YR": [
+     16914827,
+     291
+    ],
+    "EARN_NE_MDN_3YR": [
+     16919302,
+     291
+    ]
+   },
+   "unitid": "196413",
+   "valid": {
+    "CTOTALT_1": 399,
+    "CTOTALT_2": 72,
+    "DEBT_ALL_STGP_ANY_MDN": 58,
+    "DEBT_ALL_STGP_EVAL_MDN": 70,
+    "EARN_MDN_1YR": 85,
+    "EARN_MDN_4YR": 80,
+    "EARN_MDN_5YR": 85,
+    "EARN_MDN_7YR": 49,
+    "EARN_MDN_HI_1YR": 76,
+    "EARN_MDN_HI_2YR": 55,
+    "EARN_NE_MDN_3YR": 39
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Syracuse University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

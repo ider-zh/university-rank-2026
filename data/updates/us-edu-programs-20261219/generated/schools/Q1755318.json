@@ -1,0 +1,43 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1755318",
+ "institutions": [
+  {
+   "directory": [
+    "003896",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "240453",
+    "491288"
+   ],
+   "name": "University of Wisconsin-Milwaukee",
+   "opeid6": "003896",
+   "ranges": {
+    "CTOTALT_1": [
+     34952727,
+     303
+    ],
+    "CTOTALT_2": [
+     4164608,
+     43
+    ]
+   },
+   "unitid": "240453",
+   "valid": {
+    "CTOTALT_1": 303,
+    "CTOTALT_2": 43
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Wisconsin-Milwaukee",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

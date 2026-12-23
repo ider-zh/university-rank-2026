@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q735049",
+ "institutions": [
+  {
+   "directory": [
+    "002105",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "163268"
+   ],
+   "name": "University of Maryland-Baltimore County",
+   "opeid6": "002105",
+   "ranges": {
+    "CTOTALT_1": [
+     13031037,
+     179
+    ],
+    "CTOTALT_2": [
+     1599516,
+     18
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     9884794,
+     161
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     9944130,
+     161
+    ],
+    "EARN_MDN_1YR": [
+     10042919,
+     161
+    ],
+    "EARN_MDN_4YR": [
+     10044203,
+     161
+    ],
+    "EARN_MDN_5YR": [
+     10044639,
+     161
+    ],
+    "EARN_MDN_7YR": [
+     10045657,
+     161
+    ],
+    "EARN_MDN_HI_1YR": [
+     10216102,
+     161
+    ],
+    "EARN_MDN_HI_2YR": [
+     10214227,
+     161
+    ],
+    "EARN_NE_MDN_3YR": [
+     10217075,
+     161
+    ]
+   },
+   "unitid": "163268",
+   "valid": {
+    "CTOTALT_1": 179,
+    "CTOTALT_2": 18,
+    "DEBT_ALL_STGP_ANY_MDN": 23,
+    "DEBT_ALL_STGP_EVAL_MDN": 26,
+    "EARN_MDN_1YR": 32,
+    "EARN_MDN_4YR": 30,
+    "EARN_MDN_5YR": 33,
+    "EARN_MDN_7YR": 32,
+    "EARN_MDN_HI_1YR": 31,
+    "EARN_MDN_HI_2YR": 32,
+    "EARN_NE_MDN_3YR": 28
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Maryland-Baltimore County",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

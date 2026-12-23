@@ -1,0 +1,168 @@
+{
+ "parserVersion": "us-edu-ipeds-1.0",
+ "checks": [
+  {
+   "check": "batch_display_only",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "batch_item_105",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "universe_350",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "matched_347",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "unmapped_stable",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "no_one_to_many",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "finance_gasb_fasb",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "finance_no_filing",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "student_aid_331",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "csv_hash_F2324_F1A",
+   "status": "PASS",
+   "detail": "1dc5640f5a3134fe"
+  },
+  {
+   "check": "csv_hash_F2324_F2",
+   "status": "PASS",
+   "detail": "40a5cb8c79ad823f"
+  },
+  {
+   "check": "csv_hash_F2324_F3",
+   "status": "PASS",
+   "detail": "6ac08e9ebf3108ed"
+  },
+  {
+   "check": "csv_hash_SFA2324",
+   "status": "PASS",
+   "detail": "6ec14944821acec3"
+  },
+  {
+   "check": "zip_hash_F2324_F1A",
+   "status": "PASS",
+   "detail": "1c82bfa01c4147ff"
+  },
+  {
+   "check": "zip_hash_F2324_F2",
+   "status": "PASS",
+   "detail": "80125175487e6879"
+  },
+  {
+   "check": "zip_hash_F2324_F3",
+   "status": "PASS",
+   "detail": "efd891edb557cd2d"
+  },
+  {
+   "check": "zip_hash_SFA2324",
+   "status": "PASS",
+   "detail": "1cbcfb3194e68ce1"
+  },
+  {
+   "check": "zip_hash_F2324_F1A_Dict",
+   "status": "PASS",
+   "detail": "09c87aa780fb836f"
+  },
+  {
+   "check": "zip_hash_F2324_F2_Dict",
+   "status": "PASS",
+   "detail": "72938fe5276033e2"
+  },
+  {
+   "check": "zip_hash_F2324_F3_Dict",
+   "status": "PASS",
+   "detail": "ee7283072de72853"
+  },
+  {
+   "check": "zip_hash_SFA2324_Dict",
+   "status": "PASS",
+   "detail": "2f65a2d1887dbd52"
+  },
+  {
+   "check": "download_http_200",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "generated_350_files",
+   "status": "PASS",
+   "detail": "350"
+  },
+  {
+   "check": "gift_zero_present",
+   "status": "PASS",
+   "detail": "{'value': 331, 'zero': 13, 'missing': 3, 'suppressed': 0, 'invalid': 0}"
+  },
+  {
+   "check": "gift_missing_present",
+   "status": "PASS",
+   "detail": "{'value': 331, 'zero': 13, 'missing': 3, 'suppressed': 0, 'invalid': 0}"
+  },
+  {
+   "check": "suppressed_none",
+   "status": "PASS",
+   "detail": "IPEDS Finance/SFA has no explicit suppression marker"
+  },
+  {
+   "check": "cmu_fasb_pure_gift",
+   "status": "PASS",
+   "detail": "172435531.0"
+  },
+  {
+   "check": "cmu_endow_end",
+   "status": "PASS",
+   "detail": "3231995579.0"
+  },
+  {
+   "check": "ut_gasb_gift",
+   "status": "PASS",
+   "detail": "268194875.0"
+  },
+  {
+   "check": "recon_count_20",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "recon_ipeds_newer",
+   "status": "PASS",
+   "detail": "20 mismatches"
+  },
+  {
+   "check": "published_files_untouched",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "passed": 32,
+ "failed": 0,
+ "overall": "PASS"
+}

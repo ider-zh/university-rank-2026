@@ -1,0 +1,42 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q597236",
+ "institutions": [
+  {
+   "directory": [
+    "003800",
+    "6",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "236939",
+    "23693901",
+    "23693902",
+    "23693903",
+    "23693904",
+    "23693905"
+   ],
+   "name": "Washington State University",
+   "opeid6": "003800",
+   "ranges": {
+    "CTOTALT_1": [
+     33796088,
+     380
+    ]
+   },
+   "unitid": "236939",
+   "valid": {
+    "CTOTALT_1": 380
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Washington State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

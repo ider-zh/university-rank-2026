@@ -34,6 +34,99 @@ POS_RE = {
 }
 
 
+# Two disjoint axes describe the same case. The conclusion axis is `decision`
+# (supported / unknown / conflict); the evidence-strength axis is
+# `evidence_state` (single_source / dual_source / review / unknown). The token
+# "unknown" is a valid value on BOTH axes but means different things: on
+# `decision` it means "conclusion not established", on `evidence_state` it
+# means "no evidence". They are never interchangeable; each lives under its own
+# key. This mapping is machine-readable and mirrored in tag-output.schema.json.
+VOCABULARY = {
+    "field_rename": {
+        "outcome": "decision",
+        "evidence_status": "evidence_state",
+        "deprecated": "outcome / evidence_status are no longer produced; read decision / evidence_state instead",
+    },
+    "period_forms": {
+        "object": {
+            "key": "period",
+            "fields": ["start", "end", "verified"],
+            "maps_to": ["period_from", "period_to", "period_verified"],
+            "note": "record-level period object used by the integration live tag-records and by this branch's aggregate(); the normalizer expands it to the flat canonical fields",
+        },
+        "flat": {
+            "keys": ["period_from", "period_to", "period_verified"],
+            "note": "case-level flat period fields used by judge()/decide(); already canonical",
+        },
+        "canonical": ["period_from", "period_to", "period_verified"],
+    },
+    "integration_vocabulary": {
+        "branch": "jack/wiki-gate-integration",
+        "commit": "018269352cbc9ce4c0ff6521094d061fcc4ef8cd",
+        "contract_version": "1.0.0-draft.4-item101",
+        "snapshot_version": "20261026",
+        "snapshot_verified": True,
+        "publication_allowed": False,
+        "stats_rename": {"outcomes": "decisions", "statuses": "evidence_states"},
+        "period_form": "object {start, end, verified}",
+        "note": "integration live run writes outcome/evidence_status (see field_rename) and the period object; the normalizer maps both to decision/evidence_state and flat period fields",
+    },
+    "axes": {
+        "decision": {
+            "key": "decision",
+            "description": "Conclusion axis: whether the rule is established. unknown means not established, never a proven negative.",
+            "enum": ["supported", "unknown", "conflict"],
+            "values": {
+                "supported": "at least one channel of direct evidence; rule established",
+                "unknown": "conclusion not established (no direct evidence, or only negative/ambiguous without an opposing assertion); no negative inference",
+                "conflict": "two channels conflict or subject ambiguity; must be reviewed",
+            },
+        },
+        "evidence_state": {
+            "key": "evidence_state",
+            "description": "Evidence axis: strength of evidence. unknown means no evidence.",
+            "enum": ["single_source", "dual_source", "review", "unknown"],
+            "values": {
+                "single_source": "exactly one channel of direct evidence",
+                "dual_source": "Wikidata and Wikipedia agree as two independent channels",
+                "review": "evidence conflict or subject ambiguity; routed to review",
+                "unknown": "no evidence (absence); no inference",
+            },
+        },
+    },
+    "expected_mapping": {
+        "supported": {
+            "expected": "supported",
+            "note": "decision=supported maps to validation expected=supported: the rule is established.",
+        },
+        "unknown": {
+            "expected": "not_supported",
+            "note": "decision=unknown maps to validation expected=not_supported; not_supported means the rule is not established, NOT that it is proven absent (absence/negation/ambiguity never proves a negative).",
+        },
+        "conflict": {
+            "expected": "review",
+            "note": "decision=conflict maps to validation expected=review: conflict or subject ambiguity goes to human review.",
+        },
+    },
+    "cross_combinations": {
+        "supported_x_single_source": {"decision": "supported", "evidence_state": "single_source", "produced": True,
+                                      "meaning": "one channel of direct evidence (Wikidata assertion or Wikipedia positive alone)"},
+        "supported_x_dual_source": {"decision": "supported", "evidence_state": "dual_source", "produced": True,
+                                    "meaning": "Wikidata and Wikipedia agree"},
+        "unknown_x_unknown": {"decision": "unknown", "evidence_state": "unknown", "produced": True,
+                              "meaning": "conclusion not established and no evidence (includes negation/ambiguity/mention without an opposing assertion)"},
+        "conflict_x_review": {"decision": "conflict", "evidence_state": "review", "produced": True,
+                              "meaning": "Wikidata assertion conflicts with Wikipedia negation/ambiguity; routed to review"},
+    },
+    "not_produced": (
+        "All other decision x evidence_state combinations are not produced by the current rules: "
+        "supported_x_review, supported_x_unknown, unknown_x_single_source, unknown_x_dual_source, "
+        "unknown_x_review, conflict_x_single_source, conflict_x_dual_source, conflict_x_unknown. "
+        "The token unknown is a legal value on each axis under its own key and must never be mixed across axes."
+    ),
+}
+
+
 def load_dictionary(path: str | Path) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
@@ -207,6 +300,7 @@ def save_report(dictionary, results, out, snapshot=None):
         }
 
     report = {
+        "vocabulary": VOCABULARY,
         "contract_version": VERSION,
         "dictionary_schema": dictionary["schemaVersion"],
         "snapshot_version": SNAPSHOT,

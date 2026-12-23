@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1783603",
+ "institutions": [
+  {
+   "directory": [
+    "002751",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "192448"
+   ],
+   "name": "Long Island University",
+   "opeid6": "002751",
+   "ranges": {
+    "CTOTALT_1": [
+     20718680,
+     257
+    ],
+    "CTOTALT_2": [
+     2531154,
+     14
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     15242880,
+     189
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15334422,
+     189
+    ],
+    "EARN_MDN_1YR": [
+     15486892,
+     189
+    ],
+    "EARN_MDN_4YR": [
+     15488757,
+     189
+    ],
+    "EARN_MDN_5YR": [
+     15489456,
+     189
+    ],
+    "EARN_MDN_7YR": [
+     15490866,
+     189
+    ],
+    "EARN_MDN_HI_1YR": [
+     15753190,
+     189
+    ],
+    "EARN_MDN_HI_2YR": [
+     15750466,
+     189
+    ],
+    "EARN_NE_MDN_3YR": [
+     15754665,
+     189
+    ]
+   },
+   "unitid": "192448",
+   "valid": {
+    "CTOTALT_1": 257,
+    "CTOTALT_2": 14,
+    "DEBT_ALL_STGP_ANY_MDN": 13,
+    "DEBT_ALL_STGP_EVAL_MDN": 33,
+    "EARN_MDN_1YR": 38,
+    "EARN_MDN_4YR": 54,
+    "EARN_MDN_5YR": 55,
+    "EARN_MDN_7YR": 59,
+    "EARN_MDN_HI_1YR": 50,
+    "EARN_MDN_HI_2YR": 65,
+    "EARN_NE_MDN_3YR": 54
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Long Island University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

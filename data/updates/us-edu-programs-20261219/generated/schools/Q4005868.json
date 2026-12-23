@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q4005868",
+ "institutions": [
+  {
+   "directory": [
+    "003659",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "228644"
+   ],
+   "name": "The University of Texas Health Science Center at San Antonio",
+   "opeid6": "003659",
+   "ranges": {
+    "CTOTALT_1": [
+     30938198,
+     65
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     21661362,
+     40
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21791300,
+     40
+    ],
+    "EARN_MDN_1YR": [
+     22007743,
+     40
+    ],
+    "EARN_MDN_4YR": [
+     22010378,
+     40
+    ],
+    "EARN_MDN_5YR": [
+     22011324,
+     40
+    ],
+    "EARN_MDN_7YR": [
+     22013391,
+     40
+    ],
+    "EARN_MDN_HI_1YR": [
+     22385841,
+     40
+    ],
+    "EARN_MDN_HI_2YR": [
+     22381972,
+     40
+    ],
+    "EARN_NE_MDN_3YR": [
+     22387960,
+     40
+    ]
+   },
+   "unitid": "228644",
+   "valid": {
+    "CTOTALT_1": 65,
+    "DEBT_ALL_STGP_ANY_MDN": 4,
+    "DEBT_ALL_STGP_EVAL_MDN": 11,
+    "EARN_MDN_1YR": 12,
+    "EARN_MDN_4YR": 11,
+    "EARN_MDN_5YR": 12,
+    "EARN_MDN_7YR": 12,
+    "EARN_MDN_HI_1YR": 11,
+    "EARN_MDN_HI_2YR": 12,
+    "EARN_NE_MDN_3YR": 10
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The University of Texas Health Science Center at San Antonio",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

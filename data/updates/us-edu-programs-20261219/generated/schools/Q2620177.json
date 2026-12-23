@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2620177",
+ "institutions": [
+  {
+   "directory": [
+    "002141",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "166124"
+   ],
+   "name": "College of the Holy Cross",
+   "opeid6": "002141",
+   "ranges": {
+    "CTOTALT_1": [
+     14100611,
+     31
+    ],
+    "CTOTALT_2": [
+     1766505,
+     25
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10709456,
+     44
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     10773740,
+     44
+    ],
+    "EARN_MDN_1YR": [
+     10880733,
+     44
+    ],
+    "EARN_MDN_4YR": [
+     10882159,
+     44
+    ],
+    "EARN_MDN_5YR": [
+     10882629,
+     44
+    ],
+    "EARN_MDN_7YR": [
+     10883699,
+     44
+    ],
+    "EARN_MDN_HI_1YR": [
+     11068374,
+     44
+    ],
+    "EARN_MDN_HI_2YR": [
+     11066390,
+     44
+    ],
+    "EARN_NE_MDN_3YR": [
+     11069412,
+     44
+    ]
+   },
+   "unitid": "166124",
+   "valid": {
+    "CTOTALT_1": 31,
+    "CTOTALT_2": 25,
+    "DEBT_ALL_STGP_ANY_MDN": 14,
+    "DEBT_ALL_STGP_EVAL_MDN": 14,
+    "EARN_MDN_1YR": 15,
+    "EARN_MDN_4YR": 15,
+    "EARN_MDN_5YR": 13,
+    "EARN_MDN_7YR": 12,
+    "EARN_MDN_HI_1YR": 14,
+    "EARN_MDN_HI_2YR": 13,
+    "EARN_NE_MDN_3YR": 11
+   }
+  }
+ ],
+ "item": "119",
+ "name": "College of the Holy Cross",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

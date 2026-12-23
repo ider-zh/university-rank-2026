@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1317143",
+ "institutions": [
+  {
+   "directory": [
+    "001999",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "157289"
+   ],
+   "name": "University of Louisville",
+   "opeid6": "001999",
+   "ranges": {
+    "CTOTALT_1": [
+     11928836,
+     253
+    ],
+    "CTOTALT_2": [
+     1480485,
+     17
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     9048831,
+     201
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     9103170,
+     201
+    ],
+    "EARN_MDN_1YR": [
+     9193615,
+     201
+    ],
+    "EARN_MDN_4YR": [
+     9194801,
+     201
+    ],
+    "EARN_MDN_5YR": [
+     9195209,
+     201
+    ],
+    "EARN_MDN_7YR": [
+     9196177,
+     201
+    ],
+    "EARN_MDN_HI_1YR": [
+     9352093,
+     201
+    ],
+    "EARN_MDN_HI_2YR": [
+     9350363,
+     201
+    ],
+    "EARN_NE_MDN_3YR": [
+     9352975,
+     201
+    ]
+   },
+   "unitid": "157289",
+   "valid": {
+    "CTOTALT_1": 253,
+    "CTOTALT_2": 17,
+    "DEBT_ALL_STGP_ANY_MDN": 34,
+    "DEBT_ALL_STGP_EVAL_MDN": 52,
+    "EARN_MDN_1YR": 59,
+    "EARN_MDN_4YR": 61,
+    "EARN_MDN_5YR": 63,
+    "EARN_MDN_7YR": 58,
+    "EARN_MDN_HI_1YR": 60,
+    "EARN_MDN_HI_2YR": 64,
+    "EARN_NE_MDN_3YR": 54
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Louisville",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

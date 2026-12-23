@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1546191",
+ "institutions": [
+  {
+   "directory": [
+    "002330",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "172699"
+   ],
+   "name": "Western Michigan University",
+   "opeid6": "002330",
+   "ranges": {
+    "CTOTALT_1": [
+     16088491,
+     381
+    ],
+    "CTOTALT_2": [
+     2056997,
+     54
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     12281578,
+     244
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     12355342,
+     244
+    ],
+    "EARN_MDN_1YR": [
+     12478136,
+     244
+    ],
+    "EARN_MDN_4YR": [
+     12479763,
+     244
+    ],
+    "EARN_MDN_5YR": [
+     12480293,
+     244
+    ],
+    "EARN_MDN_7YR": [
+     12481500,
+     244
+    ],
+    "EARN_MDN_HI_1YR": [
+     12693096,
+     244
+    ],
+    "EARN_MDN_HI_2YR": [
+     12690858,
+     244
+    ],
+    "EARN_NE_MDN_3YR": [
+     12694297,
+     244
+    ]
+   },
+   "unitid": "172699",
+   "valid": {
+    "CTOTALT_1": 381,
+    "CTOTALT_2": 54,
+    "DEBT_ALL_STGP_ANY_MDN": 50,
+    "DEBT_ALL_STGP_EVAL_MDN": 60,
+    "EARN_MDN_1YR": 73,
+    "EARN_MDN_4YR": 75,
+    "EARN_MDN_5YR": 72,
+    "EARN_MDN_7YR": 74,
+    "EARN_MDN_HI_1YR": 74,
+    "EARN_MDN_HI_2YR": 81,
+    "EARN_NE_MDN_3YR": 69
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Western Michigan University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

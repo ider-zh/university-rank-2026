@@ -1,0 +1,139 @@
+{
+  "by_line_type": {
+    "投档线": 39014
+  },
+  "by_province": {
+    "河北": 21042,
+    "海南": 2958,
+    "辽宁": 15014
+  },
+  "by_qid_status": {
+    "exact-name": 35788,
+    "unresolved": 3226
+  },
+  "by_rank_status": {
+    "blank": 39014
+  },
+  "by_score_status": {
+    "blank": 378,
+    "numeric": 38636
+  },
+  "by_source": {
+    "he-2026-undergrad-batch": 21042,
+    "hi-2026-undergrad-batch": 2958,
+    "ln-2026-undergrad-history": 3418,
+    "ln-2026-undergrad-physics": 11596
+  },
+  "conflict_count": 0,
+  "reconciliation_sample": [
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 6,
+      "school_name_raw": "安徽财经大学",
+      "score_display": null,
+      "score_min": 570,
+      "source_id": "he-2026-undergrad-batch"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 3252,
+      "school_name_raw": "广西科技大学",
+      "score_display": null,
+      "score_min": 560,
+      "source_id": "he-2026-undergrad-batch"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 6508,
+      "school_name_raw": "华北电力大学",
+      "score_display": null,
+      "score_min": 652,
+      "source_id": "he-2026-undergrad-batch"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 9759,
+      "school_name_raw": "南阳师范学院",
+      "score_display": null,
+      "score_min": 524,
+      "source_id": "he-2026-undergrad-batch"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 13007,
+      "school_name_raw": "唐山学院",
+      "score_display": null,
+      "score_min": 506,
+      "source_id": "he-2026-undergrad-batch"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 16259,
+      "school_name_raw": "郑州轻工业大学",
+      "score_display": null,
+      "score_min": 570,
+      "source_id": "he-2026-undergrad-batch"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 19512,
+      "school_name_raw": "辽宁对外经贸学院",
+      "score_display": null,
+      "score_min": null,
+      "source_id": "he-2026-undergrad-batch"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 1718,
+      "school_name_raw": "荆州学院",
+      "score_display": null,
+      "score_min": 522,
+      "source_id": "hi-2026-undergrad-batch"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 1799,
+      "school_name_raw": "陇东学院",
+      "score_display": null,
+      "score_min": 496,
+      "source_id": "ln-2026-undergrad-history"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 1731,
+      "school_name_raw": "大连交通大学",
+      "score_display": null,
+      "score_min": 591,
+      "source_id": "ln-2026-undergrad-physics"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 3670,
+      "school_name_raw": "河南理工大学",
+      "score_display": null,
+      "score_min": 461,
+      "source_id": "ln-2026-undergrad-physics"
+    },
+    {
+      "page": 1,
+      "rank_min": null,
+      "row": 11344,
+      "school_name_raw": "中国石油大学(北京)",
+      "score_display": null,
+      "score_min": 613,
+      "source_id": "ln-2026-undergrad-physics"
+    }
+  ],
+  "record_count": 39014
+}

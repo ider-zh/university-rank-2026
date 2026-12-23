@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q734774",
+ "institutions": [
+  {
+   "directory": [
+    "002506",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "179159"
+   ],
+   "name": "Saint Louis University",
+   "opeid6": "002506",
+   "ranges": {
+    "CTOTALT_1": [
+     17458214,
+     278
+    ],
+    "CTOTALT_2": [
+     2186355,
+     40
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     13181117,
+     208
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     13260282,
+     208
+    ],
+    "EARN_MDN_1YR": [
+     13392071,
+     208
+    ],
+    "EARN_MDN_4YR": [
+     13393727,
+     208
+    ],
+    "EARN_MDN_5YR": [
+     13394303,
+     208
+    ],
+    "EARN_MDN_7YR": [
+     13395624,
+     208
+    ],
+    "EARN_MDN_HI_1YR": [
+     13622637,
+     208
+    ],
+    "EARN_MDN_HI_2YR": [
+     13620236,
+     208
+    ],
+    "EARN_NE_MDN_3YR": [
+     13623912,
+     208
+    ]
+   },
+   "unitid": "179159",
+   "valid": {
+    "CTOTALT_1": 278,
+    "CTOTALT_2": 40,
+    "DEBT_ALL_STGP_ANY_MDN": 32,
+    "DEBT_ALL_STGP_EVAL_MDN": 47,
+    "EARN_MDN_1YR": 46,
+    "EARN_MDN_4YR": 49,
+    "EARN_MDN_5YR": 49,
+    "EARN_MDN_7YR": 42,
+    "EARN_MDN_HI_1YR": 43,
+    "EARN_MDN_HI_2YR": 46,
+    "EARN_NE_MDN_3YR": 31
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Saint Louis University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

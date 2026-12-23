@@ -1,0 +1,242 @@
+{
+ "environment": "local, isolated HOME and USERPROFILE, STATUS_ENABLED=0",
+ "firstRunReceiver": {
+  "accepted": 17,
+  "duplicate": 17,
+  "maxEventBytes": 162,
+  "verified": 17
+ },
+ "outputsSha256": "8da628de2bdd3606e2ab90b9afcc5e1f184cde81376d85c04fdddb6aef689c93",
+ "result": "639106 new / 639106 unchanged",
+ "runs": [
+  {
+   "counts": {
+    "heartbeat": 4,
+    "output": 11,
+    "task": 2
+   },
+   "events": [
+    {
+     "active": 0,
+     "at": 1797610074,
+     "backlog": 2,
+     "id": "ea164099d7440a8da04f84cbe44cdfb5744938f7c987ec62537e79b7bd34ccd6",
+     "kind": "heartbeat",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "active": 1,
+     "at": 1797610104,
+     "backlog": 1,
+     "id": "5331af4e621dcbd80c96daefbac9cf136d63c75a9a34fb8aabf3dc868e28f7a5",
+     "kind": "heartbeat",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "at": 1797610127,
+     "id": "44e65e14b0ef60935aca6e061fe0b1be2c4a802fab045de80c19e06da37bb811",
+     "kind": "task",
+     "module": "pipeline",
+     "ok": true,
+     "v": 1
+    },
+    {
+     "active": 1,
+     "at": 1797610134,
+     "backlog": 0,
+     "id": "cd2cf2ea6fb68fef357c045fc15930c450bfc1ef6bdb6cb14ad70962df6d50ec",
+     "kind": "heartbeat",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "active": 1,
+     "at": 1797610164,
+     "backlog": 0,
+     "id": "a46029671b33edde00576f1d39053f4d031762f136df9bee3efcaab1c3ac5ec6",
+     "kind": "heartbeat",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "at": 1797610164,
+     "id": "2d9b94afa1481ee66b69b98a66ada006761e4238bc49bc2ecbf47ecea87ee342",
+     "kind": "task",
+     "module": "pipeline",
+     "ok": true,
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 61633,
+     "id": "3ae92d5bf84c1c17a28b0aa7055fe3f6d7bd55d393eeced0e4c9fbad10343a81",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 61633,
+     "id": "1b46baeb5fbd28c5ce0373068c89df4fec53fdbad2416f5cf46b113bcf7eea1f",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 61633,
+     "id": "db3595cdda2d3293257e7605322121e76cd12b8660197498019edfb1c5b27bb7",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 61633,
+     "id": "a3b2af4fef94cdf3534d51bb62ad518ff3f40a8a605b66c1e0bd9221b28359f3",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 61633,
+     "id": "733f383b23aea4901a699465ea12fed1114fb41d8dc6c7098e523f4c94a96912",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 61633,
+     "id": "15885c629464c75c5b0dd99fccedbc1dac171f34e9f553a7aca107da53623350",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 61633,
+     "id": "12ef41171b86796cc03c8cea16a55630b0e69d5428ef0254d7d43fb1c11dc226",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 61633,
+     "id": "f186c5b768320097cb9cf517f2acfbda4978fc0efca2ab12778b8c80691b7479",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 61633,
+     "id": "a7785a1c0dca94bacd610e1ffd9f722b5213dfc240107bf012a01c1e0beab99e",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 75430,
+     "id": "5cb5282cf5e56d0baa3f93da8b1a5717cad244acbb787e16d437b68b2710c9a2",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "action": "added",
+     "at": 1797610164,
+     "count": 8979,
+     "id": "75c165d50d0b45688ea1f9c933d811997e24fa7dcf61b62d93d723141be69bc8",
+     "kind": "output",
+     "module": "pipeline",
+     "v": 1
+    }
+   ],
+   "logSha256": "faa55b86a6ba2570a98afcd94b522fb011d82a5074f2f0691c3881075abcaa31",
+   "run": 1
+  },
+  {
+   "counts": {
+    "heartbeat": 4,
+    "task": 2
+   },
+   "events": [
+    {
+     "active": 0,
+     "at": 1797610204,
+     "backlog": 2,
+     "id": "cff331419113804258b0a747da6560bae0cbb46e5d2611f7b516aab61a811d08",
+     "kind": "heartbeat",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "active": 1,
+     "at": 1797610234,
+     "backlog": 1,
+     "id": "c08802f8278c0daaeb64d4fb579a0bc2e72a5d33839f1fe39104a906f1d9a895",
+     "kind": "heartbeat",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "active": 1,
+     "at": 1797610264,
+     "backlog": 1,
+     "id": "e3388ef30f30b170b5cc8d5a55055918e04ae869dff12e4a638701643762daef",
+     "kind": "heartbeat",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "at": 1797610265,
+     "id": "44e65e14b0ef60935aca6e061fe0b1be2c4a802fab045de80c19e06da37bb811",
+     "kind": "task",
+     "module": "pipeline",
+     "ok": true,
+     "v": 1
+    },
+    {
+     "active": 1,
+     "at": 1797610294,
+     "backlog": 0,
+     "id": "d465c9547218758ac863d23c47bc5f63928bea312f71f0592fec5ad208c6e536",
+     "kind": "heartbeat",
+     "module": "pipeline",
+     "v": 1
+    },
+    {
+     "at": 1797610306,
+     "id": "2d9b94afa1481ee66b69b98a66ada006761e4238bc49bc2ecbf47ecea87ee342",
+     "kind": "task",
+     "module": "pipeline",
+     "ok": true,
+     "v": 1
+    }
+   ],
+   "logSha256": "2e029c2c28e7b6906c91a131e4298dc813e3c2314dc2a4effafc6416b5ecce0f",
+   "run": 2
+  }
+ ],
+ "tests": {
+  "node --test tests/status*.test.mjs": 2,
+  "python -m unittest discover -s tests -p \"status*_test.py\"": 29,
+  "python -m unittest discover -s tests -p \"us_edu*_test.py\"": 37
+ }
+}

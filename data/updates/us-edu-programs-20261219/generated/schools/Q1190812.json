@@ -1,0 +1,46 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1190812",
+ "institutions": [
+  {
+   "directory": [
+    "002663",
+    "5",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "187958",
+    "187976",
+    "187985",
+    "188049",
+    "188225"
+   ],
+   "name": "University of New Mexico-Main Campus",
+   "opeid6": "002663",
+   "ranges": {
+    "CTOTALT_1": [
+     19276250,
+     255
+    ],
+    "CTOTALT_2": [
+     2357802,
+     30
+    ]
+   },
+   "unitid": "187985",
+   "valid": {
+    "CTOTALT_1": 255,
+    "CTOTALT_2": 30
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of New Mexico-Main Campus",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

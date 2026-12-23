@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q31249",
+ "institutions": [
+  {
+   "directory": [
+    "001928",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "155399"
+   ],
+   "name": "Kansas State University",
+   "opeid6": "001928",
+   "ranges": {
+    "CTOTALT_1": [
+     11421052,
+     349
+    ],
+    "CTOTALT_2": [
+     1426663,
+     56
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     8613522,
+     304
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     8665240,
+     304
+    ],
+    "EARN_MDN_1YR": [
+     8751299,
+     304
+    ],
+    "EARN_MDN_4YR": [
+     8752481,
+     304
+    ],
+    "EARN_MDN_5YR": [
+     8752868,
+     304
+    ],
+    "EARN_MDN_7YR": [
+     8753775,
+     304
+    ],
+    "EARN_MDN_HI_1YR": [
+     8902351,
+     304
+    ],
+    "EARN_MDN_HI_2YR": [
+     8900703,
+     304
+    ],
+    "EARN_NE_MDN_3YR": [
+     8903180,
+     304
+    ]
+   },
+   "unitid": "155399",
+   "valid": {
+    "CTOTALT_1": 349,
+    "CTOTALT_2": 56,
+    "DEBT_ALL_STGP_ANY_MDN": 51,
+    "DEBT_ALL_STGP_EVAL_MDN": 63,
+    "EARN_MDN_1YR": 62,
+    "EARN_MDN_4YR": 75,
+    "EARN_MDN_5YR": 74,
+    "EARN_MDN_7YR": 42,
+    "EARN_MDN_HI_1YR": 71,
+    "EARN_MDN_HI_2YR": 58,
+    "EARN_NE_MDN_3YR": 35
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Kansas State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

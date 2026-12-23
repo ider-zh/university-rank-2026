@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1783178",
+ "institutions": [
+  {
+   "directory": [
+    "002975",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "199139"
+   ],
+   "name": "University of North Carolina at Charlotte",
+   "opeid6": "002975",
+   "ranges": {
+    "CTOTALT_1": [
+     23125856,
+     206
+    ],
+    "CTOTALT_2": [
+     2840002,
+     38
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     17048615,
+     197
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     17150959,
+     197
+    ],
+    "EARN_MDN_1YR": [
+     17321434,
+     197
+    ],
+    "EARN_MDN_4YR": [
+     17323531,
+     197
+    ],
+    "EARN_MDN_5YR": [
+     17324304,
+     197
+    ],
+    "EARN_MDN_7YR": [
+     17325933,
+     197
+    ],
+    "EARN_MDN_HI_1YR": [
+     17619401,
+     197
+    ],
+    "EARN_MDN_HI_2YR": [
+     17616441,
+     197
+    ],
+    "EARN_NE_MDN_3YR": [
+     17621089,
+     197
+    ]
+   },
+   "unitid": "199139",
+   "valid": {
+    "CTOTALT_1": 206,
+    "CTOTALT_2": 38,
+    "DEBT_ALL_STGP_ANY_MDN": 52,
+    "DEBT_ALL_STGP_EVAL_MDN": 75,
+    "EARN_MDN_1YR": 84,
+    "EARN_MDN_4YR": 85,
+    "EARN_MDN_5YR": 76,
+    "EARN_MDN_7YR": 67,
+    "EARN_MDN_HI_1YR": 72,
+    "EARN_MDN_HI_2YR": 74,
+    "EARN_NE_MDN_3YR": 62
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of North Carolina at Charlotte",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

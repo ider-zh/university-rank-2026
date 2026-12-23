@@ -1,0 +1,81 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2725999",
+ "institutions": [
+  {
+   "directory": [
+    "010019",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "228635"
+   ],
+   "name": "University of Texas Southwestern Medical Center",
+   "opeid6": "010019",
+   "ranges": {
+    "CTOTALT_1": [
+     30918247,
+     42
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     21645554,
+     32
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21775397,
+     32
+    ],
+    "EARN_MDN_1YR": [
+     21991681,
+     32
+    ],
+    "EARN_MDN_4YR": [
+     21994314,
+     32
+    ],
+    "EARN_MDN_5YR": [
+     21995260,
+     32
+    ],
+    "EARN_MDN_7YR": [
+     21997326,
+     32
+    ],
+    "EARN_MDN_HI_1YR": [
+     22369497,
+     32
+    ],
+    "EARN_MDN_HI_2YR": [
+     22365627,
+     32
+    ],
+    "EARN_NE_MDN_3YR": [
+     22371615,
+     32
+    ]
+   },
+   "unitid": "228635",
+   "valid": {
+    "CTOTALT_1": 42,
+    "DEBT_ALL_STGP_EVAL_MDN": 3,
+    "EARN_MDN_1YR": 4,
+    "EARN_MDN_4YR": 4,
+    "EARN_MDN_5YR": 4,
+    "EARN_MDN_7YR": 1,
+    "EARN_MDN_HI_1YR": 4,
+    "EARN_MDN_HI_2YR": 1,
+    "EARN_NE_MDN_3YR": 1
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Texas Southwestern Medical Center",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

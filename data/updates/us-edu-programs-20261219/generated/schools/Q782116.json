@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q782116",
+ "institutions": [
+  {
+   "directory": [
+    "002307",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "171571"
+   ],
+   "name": "Oakland University",
+   "opeid6": "002307",
+   "ranges": {
+    "CTOTALT_1": [
+     15811743,
+     255
+    ],
+    "CTOTALT_2": [
+     2035700,
+     22
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     12061252,
+     164
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     12133698,
+     164
+    ],
+    "EARN_MDN_1YR": [
+     12254296,
+     164
+    ],
+    "EARN_MDN_4YR": [
+     12255902,
+     164
+    ],
+    "EARN_MDN_5YR": [
+     12256419,
+     164
+    ],
+    "EARN_MDN_7YR": [
+     12257608,
+     164
+    ],
+    "EARN_MDN_HI_1YR": [
+     12465325,
+     164
+    ],
+    "EARN_MDN_HI_2YR": [
+     12463100,
+     164
+    ],
+    "EARN_NE_MDN_3YR": [
+     12466499,
+     164
+    ]
+   },
+   "unitid": "171571",
+   "valid": {
+    "CTOTALT_1": 255,
+    "CTOTALT_2": 22,
+    "DEBT_ALL_STGP_ANY_MDN": 39,
+    "DEBT_ALL_STGP_EVAL_MDN": 52,
+    "EARN_MDN_1YR": 62,
+    "EARN_MDN_4YR": 57,
+    "EARN_MDN_5YR": 59,
+    "EARN_MDN_7YR": 55,
+    "EARN_MDN_HI_1YR": 56,
+    "EARN_MDN_HI_2YR": 59,
+    "EARN_NE_MDN_3YR": 52
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Oakland University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

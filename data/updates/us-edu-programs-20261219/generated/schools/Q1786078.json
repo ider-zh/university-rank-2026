@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1786078",
+ "institutions": [
+  {
+   "directory": [
+    "011649",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "117946"
+   ],
+   "name": "Loyola Marymount University",
+   "opeid6": "011649",
+   "ranges": {
+    "CTOTALT_1": [
+     3409576,
+     119
+    ],
+    "CTOTALT_2": [
+     423296,
+     34
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     2704968,
+     111
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     2721275,
+     111
+    ],
+    "EARN_MDN_1YR": [
+     2748238,
+     111
+    ],
+    "EARN_MDN_4YR": [
+     2748705,
+     111
+    ],
+    "EARN_MDN_5YR": [
+     2748833,
+     111
+    ],
+    "EARN_MDN_7YR": [
+     2749150,
+     111
+    ],
+    "EARN_MDN_HI_1YR": [
+     2795939,
+     111
+    ],
+    "EARN_MDN_HI_2YR": [
+     2795334,
+     111
+    ],
+    "EARN_NE_MDN_3YR": [
+     2796172,
+     111
+    ]
+   },
+   "unitid": "117946",
+   "valid": {
+    "CTOTALT_1": 119,
+    "CTOTALT_2": 34,
+    "DEBT_ALL_STGP_ANY_MDN": 22,
+    "DEBT_ALL_STGP_EVAL_MDN": 31,
+    "EARN_MDN_1YR": 37,
+    "EARN_MDN_4YR": 40,
+    "EARN_MDN_5YR": 40,
+    "EARN_MDN_7YR": 38,
+    "EARN_MDN_HI_1YR": 33,
+    "EARN_MDN_HI_2YR": 39,
+    "EARN_NE_MDN_3YR": 30
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Loyola Marymount University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

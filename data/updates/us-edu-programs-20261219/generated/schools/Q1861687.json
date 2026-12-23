@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1861687",
+ "institutions": [
+  {
+   "directory": [
+    "002532",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "180461"
+   ],
+   "name": "Montana State University",
+   "opeid6": "002532",
+   "ranges": {
+    "CTOTALT_1": [
+     17750116,
+     219
+    ],
+    "CTOTALT_2": [
+     2239395,
+     18
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     13421169,
+     190
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     13501783,
+     190
+    ],
+    "EARN_MDN_1YR": [
+     13635988,
+     190
+    ],
+    "EARN_MDN_4YR": [
+     13637661,
+     190
+    ],
+    "EARN_MDN_5YR": [
+     13638255,
+     190
+    ],
+    "EARN_MDN_7YR": [
+     13639570,
+     190
+    ],
+    "EARN_MDN_HI_1YR": [
+     13870691,
+     190
+    ],
+    "EARN_MDN_HI_2YR": [
+     13868273,
+     190
+    ],
+    "EARN_NE_MDN_3YR": [
+     13872009,
+     190
+    ]
+   },
+   "unitid": "180461",
+   "valid": {
+    "CTOTALT_1": 219,
+    "CTOTALT_2": 18,
+    "DEBT_ALL_STGP_ANY_MDN": 35,
+    "DEBT_ALL_STGP_EVAL_MDN": 37,
+    "EARN_MDN_1YR": 49,
+    "EARN_MDN_4YR": 50,
+    "EARN_MDN_5YR": 45,
+    "EARN_MDN_7YR": 40,
+    "EARN_MDN_HI_1YR": 43,
+    "EARN_MDN_HI_2YR": 52,
+    "EARN_NE_MDN_3YR": 33
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Montana State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

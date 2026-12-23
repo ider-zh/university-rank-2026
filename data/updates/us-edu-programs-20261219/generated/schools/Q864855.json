@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q864855",
+ "institutions": [
+  {
+   "directory": [
+    "001569",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "139755"
+   ],
+   "name": "Georgia Institute of Technology-Main Campus",
+   "opeid6": "001569",
+   "ranges": {
+    "CTOTALT_1": [
+     7589879,
+     131
+    ],
+    "CTOTALT_2": [
+     1006310,
+     1
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     5671656,
+     124
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     5705684,
+     124
+    ],
+    "EARN_MDN_1YR": [
+     5762428,
+     124
+    ],
+    "EARN_MDN_4YR": [
+     5763352,
+     124
+    ],
+    "EARN_MDN_5YR": [
+     5763628,
+     124
+    ],
+    "EARN_MDN_7YR": [
+     5764279,
+     124
+    ],
+    "EARN_MDN_HI_1YR": [
+     5861915,
+     124
+    ],
+    "EARN_MDN_HI_2YR": [
+     5860796,
+     124
+    ],
+    "EARN_NE_MDN_3YR": [
+     5862464,
+     124
+    ]
+   },
+   "unitid": "139755",
+   "valid": {
+    "CTOTALT_1": 131,
+    "CTOTALT_2": 1,
+    "DEBT_ALL_STGP_ANY_MDN": 23,
+    "DEBT_ALL_STGP_EVAL_MDN": 34,
+    "EARN_MDN_1YR": 7,
+    "EARN_MDN_4YR": 37,
+    "EARN_MDN_5YR": 33,
+    "EARN_MDN_7YR": 29,
+    "EARN_MDN_HI_1YR": 34,
+    "EARN_MDN_HI_2YR": 37,
+    "EARN_NE_MDN_3YR": 27
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Georgia Institute of Technology-Main Campus",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

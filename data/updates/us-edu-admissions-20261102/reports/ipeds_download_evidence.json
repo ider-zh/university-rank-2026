@@ -1,0 +1,72 @@
+{
+ "baseUrl": "https://nces.ed.gov/ipeds/complete-data-files/",
+ "downloadedUtc": "2026-12-18T16:03:51Z",
+ "files": [
+  {
+   "table": "ADM2024",
+   "description": "Admissions and Test Scores, Fall 2024 (applicants, admissions, SAT/ACT, submission rates)",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/ADM2024.zip",
+   "httpStatus": 200,
+   "bytes": 106721,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Thu, 11 Dec 2025 16:17:12 GMT",
+   "sha256": "26ac2aa1fd44a84985bf1f6b6bfb074553a2f45ae1305b35d7904a0bd8a8c4a8",
+   "file": "data\\updates\\us-edu-admissions-20261102\\raw\\ADM2024.zip"
+  },
+  {
+   "table": "GR2024",
+   "description": "Graduation Rates 150% of normal time, cohort as of August 31 2024",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/GR2024.zip",
+   "httpStatus": 200,
+   "bytes": 962347,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Thu, 11 Dec 2025 16:17:13 GMT",
+   "sha256": "7cd2cc6bf10920c4f2eded5e7f8887602f11e84abddba3aa5267334d6c69c205",
+   "file": "data\\updates\\us-edu-admissions-20261102\\raw\\GR2024.zip"
+  },
+  {
+   "table": "EF2024D",
+   "description": "Fall Enrollment D, Fall 2024 (entering class, retention rates, graduation cohort)",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/EF2024D.zip",
+   "httpStatus": 200,
+   "bytes": 105309,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Wed, 31 Dec 2025 19:03:51 GMT",
+   "sha256": "cfe8f5961b9e9f9915eccc5953d0d21bca60456e669d2f901e95d32ce0837c81",
+   "file": "data\\updates\\us-edu-admissions-20261102\\raw\\EF2024D.zip"
+  },
+  {
+   "table": "ADM2024_Dict",
+   "description": "Dictionary for ADM2024",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/ADM2024_Dict.zip",
+   "httpStatus": 200,
+   "bytes": 18444,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Wed, 10 Dec 2025 18:53:58 GMT",
+   "sha256": "3fceb66b57d77280c0eaef8cff42a5fd9fc2f519ff8744d4ad93cb0937305958",
+   "file": "data\\updates\\us-edu-admissions-20261102\\raw\\ADM2024_Dict.zip"
+  },
+  {
+   "table": "GR2024_Dict",
+   "description": "Dictionary for GR2024",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/GR2024_Dict.zip",
+   "httpStatus": 200,
+   "bytes": 17491,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Wed, 10 Dec 2025 18:53:59 GMT",
+   "sha256": "6e43a858c330128541b7b54f94bdfa82dace1a657870cc6b6a4bfe0e4f2553eb",
+   "file": "data\\updates\\us-edu-admissions-20261102\\raw\\GR2024_Dict.zip"
+  },
+  {
+   "table": "EF2024D_Dict",
+   "description": "Dictionary for EF2024D",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/EF2024D_Dict.zip",
+   "httpStatus": 200,
+   "bytes": 11068,
+   "contentType": "application/x-zip-compressed",
+   "lastModified": "Wed, 31 Dec 2025 19:04:37 GMT",
+   "sha256": "63898b3c93b30c60dd1997a47a8283c39840370704edb70107f6d86fdd729474",
+   "file": "data\\updates\\us-edu-admissions-20261102\\raw\\EF2024D_Dict.zip"
+  }
+ ]
+}

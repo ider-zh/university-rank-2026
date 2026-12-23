@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2407584",
+ "institutions": [
+  {
+   "directory": [
+    "003565",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "224554"
+   ],
+   "name": "Texas A & M University-Commerce",
+   "opeid6": "003565",
+   "ranges": {
+    "CTOTALT_1": [
+     30075073,
+     131
+    ],
+    "CTOTALT_2": [
+     3664722,
+     18
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20901146,
+     111
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21026606,
+     111
+    ],
+    "EARN_MDN_1YR": [
+     21235511,
+     111
+    ],
+    "EARN_MDN_4YR": [
+     21238010,
+     111
+    ],
+    "EARN_MDN_5YR": [
+     21238925,
+     111
+    ],
+    "EARN_MDN_7YR": [
+     21240926,
+     111
+    ],
+    "EARN_MDN_HI_1YR": [
+     21600390,
+     111
+    ],
+    "EARN_MDN_HI_2YR": [
+     21596669,
+     111
+    ],
+    "EARN_NE_MDN_3YR": [
+     21602447,
+     111
+    ]
+   },
+   "unitid": "224554",
+   "valid": {
+    "CTOTALT_1": 131,
+    "CTOTALT_2": 18,
+    "DEBT_ALL_STGP_ANY_MDN": 22,
+    "DEBT_ALL_STGP_EVAL_MDN": 38,
+    "EARN_MDN_1YR": 51,
+    "EARN_MDN_4YR": 44,
+    "EARN_MDN_5YR": 44,
+    "EARN_MDN_7YR": 28,
+    "EARN_MDN_HI_1YR": 42,
+    "EARN_MDN_HI_2YR": 43,
+    "EARN_NE_MDN_3YR": 27
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Texas A & M University-Commerce",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

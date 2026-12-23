@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1321380",
+ "institutions": [
+  {
+   "directory": [
+    "002976",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "199148"
+   ],
+   "name": "University of North Carolina at Greensboro",
+   "opeid6": "002976",
+   "ranges": {
+    "CTOTALT_1": [
+     23223828,
+     215
+    ],
+    "CTOTALT_2": [
+     2858040,
+     37
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     17145881,
+     187
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     17248791,
+     187
+    ],
+    "EARN_MDN_1YR": [
+     17420245,
+     187
+    ],
+    "EARN_MDN_4YR": [
+     17422349,
+     187
+    ],
+    "EARN_MDN_5YR": [
+     17423133,
+     187
+    ],
+    "EARN_MDN_7YR": [
+     17424773,
+     187
+    ],
+    "EARN_MDN_HI_1YR": [
+     17719912,
+     187
+    ],
+    "EARN_MDN_HI_2YR": [
+     17716955,
+     187
+    ],
+    "EARN_NE_MDN_3YR": [
+     17721612,
+     187
+    ]
+   },
+   "unitid": "199148",
+   "valid": {
+    "CTOTALT_1": 215,
+    "CTOTALT_2": 37,
+    "DEBT_ALL_STGP_ANY_MDN": 43,
+    "DEBT_ALL_STGP_EVAL_MDN": 56,
+    "EARN_MDN_1YR": 69,
+    "EARN_MDN_4YR": 62,
+    "EARN_MDN_5YR": 58,
+    "EARN_MDN_7YR": 54,
+    "EARN_MDN_HI_1YR": 55,
+    "EARN_MDN_HI_2YR": 62,
+    "EARN_NE_MDN_3YR": 51
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of North Carolina at Greensboro",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,49 @@
+{
+  "checked_at_utc": "2026-12-19T08:42:34.785810+00:00",
+  "policy": "one polite GET per host, explicit UA, robots respected, no login, no bypass, no retry loop",
+  "results": [
+    {
+      "province": "河南",
+      "publisher": "河南省教育考试院",
+      "homepage": "https://www.haeea.cn/",
+      "prior_block": "HTTP 412 on homepage",
+      "checked_at_utc": "2026-12-19T08:42:34.785837+00:00",
+      "robots_url": "https://www.haeea.cn/robots.txt",
+      "robots_status": 200,
+      "robots_can_fetch": true,
+      "http_status": 412,
+      "content_type": "text/html; charset=utf-8",
+      "response_date_header": "Sat, 19 Dec 2026 08:40:42 GMT",
+      "final_url": "https://www.haeea.cn/",
+      "snippet": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\n<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-",
+      "outcome": "http-412"
+    },
+    {
+      "province": "湖南",
+      "publisher": "湖南省教育考试院",
+      "homepage": "https://jyt.hunan.gov.cn/sjyt/hnsjyksy/",
+      "prior_block": "connection timeout",
+      "checked_at_utc": "2026-12-19T08:42:37.381428+00:00",
+      "robots_url": "https://jyt.hunan.gov.cn/robots.txt",
+      "robots_status": "ERR:SSLError",
+      "robots_can_fetch": null,
+      "outcome": "robots-rules-unavailable-no-fetch"
+    },
+    {
+      "province": "重庆",
+      "publisher": "重庆市教育考试院",
+      "homepage": "https://www.cqksy.cn/",
+      "prior_block": "robots.txt HTTP 403",
+      "checked_at_utc": "2026-12-19T08:42:40.085447+00:00",
+      "robots_url": "https://www.cqksy.cn/robots.txt",
+      "robots_status": 200,
+      "robots_can_fetch": true,
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_date_header": "Sat, 19 Dec 2026 08:42:43 GMT",
+      "final_url": "https://www.cqksy.cn/",
+      "snippet": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1",
+      "outcome": "ok-homepage"
+    }
+  ]
+}

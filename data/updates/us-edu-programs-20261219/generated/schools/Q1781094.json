@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1781094",
+ "institutions": [
+  {
+   "directory": [
+    "001890",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "154095"
+   ],
+   "name": "University of Northern Iowa",
+   "opeid6": "001890",
+   "ranges": {
+    "CTOTALT_1": [
+     11139839,
+     172
+    ],
+    "CTOTALT_2": [
+     1375160,
+     66
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     8378181,
+     114
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     8428477,
+     114
+    ],
+    "EARN_MDN_1YR": [
+     8512208,
+     114
+    ],
+    "EARN_MDN_4YR": [
+     8513383,
+     114
+    ],
+    "EARN_MDN_5YR": [
+     8513764,
+     114
+    ],
+    "EARN_MDN_7YR": [
+     8514651,
+     114
+    ],
+    "EARN_MDN_HI_1YR": [
+     8659231,
+     114
+    ],
+    "EARN_MDN_HI_2YR": [
+     8657603,
+     114
+    ],
+    "EARN_NE_MDN_3YR": [
+     8660040,
+     114
+    ]
+   },
+   "unitid": "154095",
+   "valid": {
+    "CTOTALT_1": 172,
+    "CTOTALT_2": 66,
+    "DEBT_ALL_STGP_ANY_MDN": 34,
+    "DEBT_ALL_STGP_EVAL_MDN": 37,
+    "EARN_MDN_1YR": 45,
+    "EARN_MDN_4YR": 52,
+    "EARN_MDN_5YR": 48,
+    "EARN_MDN_7YR": 49,
+    "EARN_MDN_HI_1YR": 45,
+    "EARN_MDN_HI_2YR": 60,
+    "EARN_NE_MDN_3YR": 46
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Northern Iowa",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

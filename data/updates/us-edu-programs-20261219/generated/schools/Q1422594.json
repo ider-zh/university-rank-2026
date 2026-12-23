@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1422594",
+ "institutions": [
+  {
+   "directory": [
+    "003606",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "227881"
+   ],
+   "name": "Sam Houston State University",
+   "opeid6": "003606",
+   "ranges": {
+    "CTOTALT_1": [
+     30593431,
+     181
+    ],
+    "CTOTALT_2": [
+     3732033,
+     22
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     21372512,
+     159
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21500737,
+     159
+    ],
+    "EARN_MDN_1YR": [
+     21714314,
+     159
+    ],
+    "EARN_MDN_4YR": [
+     21716912,
+     159
+    ],
+    "EARN_MDN_5YR": [
+     21717850,
+     159
+    ],
+    "EARN_MDN_7YR": [
+     21719887,
+     159
+    ],
+    "EARN_MDN_HI_1YR": [
+     22087397,
+     159
+    ],
+    "EARN_MDN_HI_2YR": [
+     22083578,
+     159
+    ],
+    "EARN_NE_MDN_3YR": [
+     22089493,
+     159
+    ]
+   },
+   "unitid": "227881",
+   "valid": {
+    "CTOTALT_1": 181,
+    "CTOTALT_2": 22,
+    "DEBT_ALL_STGP_ANY_MDN": 46,
+    "DEBT_ALL_STGP_EVAL_MDN": 56,
+    "EARN_MDN_1YR": 64,
+    "EARN_MDN_4YR": 64,
+    "EARN_MDN_5YR": 61,
+    "EARN_MDN_7YR": 55,
+    "EARN_MDN_HI_1YR": 61,
+    "EARN_MDN_HI_2YR": 66,
+    "EARN_NE_MDN_3YR": 51
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Sam Houston State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

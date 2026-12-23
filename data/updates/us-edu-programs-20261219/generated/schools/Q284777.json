@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q284777",
+ "institutions": [
+  {
+   "directory": [
+    "003802",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "237011"
+   ],
+   "name": "Western Washington University",
+   "opeid6": "003802",
+   "ranges": {
+    "CTOTALT_1": [
+     34308755,
+     167
+    ],
+    "CTOTALT_2": [
+     4061303,
+     37
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23777256,
+     158
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23919803,
+     158
+    ],
+    "EARN_MDN_1YR": [
+     24157463,
+     158
+    ],
+    "EARN_MDN_4YR": [
+     24160391,
+     158
+    ],
+    "EARN_MDN_5YR": [
+     24161456,
+     158
+    ],
+    "EARN_MDN_7YR": [
+     24163795,
+     158
+    ],
+    "EARN_MDN_HI_1YR": [
+     24572026,
+     158
+    ],
+    "EARN_MDN_HI_2YR": [
+     24567850,
+     158
+    ],
+    "EARN_NE_MDN_3YR": [
+     24574358,
+     158
+    ]
+   },
+   "unitid": "237011",
+   "valid": {
+    "CTOTALT_1": 167,
+    "CTOTALT_2": 37,
+    "DEBT_ALL_STGP_ANY_MDN": 46,
+    "DEBT_ALL_STGP_EVAL_MDN": 45,
+    "EARN_MDN_1YR": 61,
+    "EARN_MDN_4YR": 57,
+    "EARN_MDN_5YR": 60,
+    "EARN_MDN_7YR": 52,
+    "EARN_MDN_HI_1YR": 58,
+    "EARN_MDN_HI_2YR": 55,
+    "EARN_NE_MDN_3YR": 47
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Western Washington University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

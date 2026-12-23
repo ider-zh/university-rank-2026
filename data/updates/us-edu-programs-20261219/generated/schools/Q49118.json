@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49118",
+ "institutions": [
+  {
+   "directory": [
+    "002128",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "164924"
+   ],
+   "name": "Boston College",
+   "opeid6": "002128",
+   "ranges": {
+    "CTOTALT_1": [
+     13419438,
+     166
+    ],
+    "CTOTALT_2": [
+     1668155,
+     44
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10224247,
+     127
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     10285626,
+     127
+    ],
+    "EARN_MDN_1YR": [
+     10387813,
+     127
+    ],
+    "EARN_MDN_4YR": [
+     10389173,
+     127
+    ],
+    "EARN_MDN_5YR": [
+     10389627,
+     127
+    ],
+    "EARN_MDN_7YR": [
+     10390680,
+     127
+    ],
+    "EARN_MDN_HI_1YR": [
+     10567003,
+     127
+    ],
+    "EARN_MDN_HI_2YR": [
+     10565062,
+     127
+    ],
+    "EARN_NE_MDN_3YR": [
+     10567986,
+     127
+    ]
+   },
+   "unitid": "164924",
+   "valid": {
+    "CTOTALT_1": 166,
+    "CTOTALT_2": 44,
+    "DEBT_ALL_STGP_ANY_MDN": 22,
+    "DEBT_ALL_STGP_EVAL_MDN": 35,
+    "EARN_MDN_1YR": 42,
+    "EARN_MDN_4YR": 41,
+    "EARN_MDN_5YR": 40,
+    "EARN_MDN_7YR": 40,
+    "EARN_MDN_HI_1YR": 42,
+    "EARN_MDN_HI_2YR": 47,
+    "EARN_NE_MDN_3YR": 36
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Boston College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

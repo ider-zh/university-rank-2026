@@ -1,0 +1,197 @@
+{
+ "item": "118",
+ "notes": [
+  "Scorecard MRC (2026-11-02) reused from item 98; its per-metric observation year is unpublished, marked unknown.",
+  "SATVR/SATMT/ACT composite values in Scorecard MRC equal IPEDS ADM2024 (0 differing pairs); SATWR is legacy old-SAT Writing (Scorecard only).",
+  "IPEDS ADM/GR/EF provisional files carry imputation flags (R/Z/A/S); blank (A=not-applicable) is missing, literal 0 is zero, no explicit PrivacySuppressed marker.",
+  "Graduation cohort (entering) and completers (graduating) are stored separately; no cross-substitution."
+ ],
+ "reconciliation": {
+  "admitRateComparisons": 312,
+  "gradRateComparisons": 315,
+  "admitRateMaxAbsDiffPct": 0.005,
+  "gradRateMaxAbsDiffPct": 12.6925
+ },
+ "reconciliationSamples": [
+  {
+   "unitid": "100663",
+   "metric": "admit_rate",
+   "scorecardRate": 88.18,
+   "ipedsComputed": 88.18,
+   "applicants": 11379,
+   "admissions": 10034,
+   "absDiffPct": 0.0
+  },
+  {
+   "unitid": "100663",
+   "metric": "grad_rate_150",
+   "scorecardRate": 66.12,
+   "ipedsComputed": 64.2251,
+   "cohort": 2239,
+   "completers": 1438,
+   "absDiffPct": 1.8949
+  },
+  {
+   "unitid": "100706",
+   "metric": "admit_rate",
+   "scorecardRate": 68.57,
+   "ipedsComputed": 68.5714,
+   "applicants": 7630,
+   "admissions": 5232,
+   "absDiffPct": 0.0014
+  },
+  {
+   "unitid": "100706",
+   "metric": "grad_rate_150",
+   "scorecardRate": 62.46,
+   "ipedsComputed": 64.2857,
+   "cohort": 1428,
+   "completers": 918,
+   "absDiffPct": 1.8257
+  },
+  {
+   "unitid": "100751",
+   "metric": "admit_rate",
+   "scorecardRate": 76.65,
+   "ipedsComputed": 76.6458,
+   "applicants": 56795,
+   "admissions": 43531,
+   "absDiffPct": 0.0042
+  },
+  {
+   "unitid": "100751",
+   "metric": "grad_rate_150",
+   "scorecardRate": 73.66,
+   "ipedsComputed": 73.3705,
+   "cohort": 6628,
+   "completers": 4863,
+   "absDiffPct": 0.2895
+  },
+  {
+   "unitid": "100858",
+   "metric": "admit_rate",
+   "scorecardRate": 45.92,
+   "ipedsComputed": 45.9241,
+   "applicants": 55056,
+   "admissions": 25284,
+   "absDiffPct": 0.0041
+  },
+  {
+   "unitid": "100858",
+   "metric": "grad_rate_150",
+   "scorecardRate": 82.06,
+   "ipedsComputed": 81.9527,
+   "cohort": 4732,
+   "completers": 3878,
+   "absDiffPct": 0.1073
+  },
+  {
+   "unitid": "102094",
+   "metric": "admit_rate",
+   "scorecardRate": 70.96,
+   "ipedsComputed": 70.9598,
+   "applicants": 12982,
+   "admissions": 9212,
+   "absDiffPct": 0.0002
+  },
+  {
+   "unitid": "102094",
+   "metric": "grad_rate_150",
+   "scorecardRate": 54.56,
+   "ipedsComputed": 52.6705,
+   "cohort": 1891,
+   "completers": 996,
+   "absDiffPct": 1.8895
+  },
+  {
+   "unitid": "102377",
+   "metric": "admit_rate",
+   "scorecardRate": 48.68,
+   "ipedsComputed": 48.6847,
+   "applicants": 11632,
+   "admissions": 5663,
+   "absDiffPct": 0.0047
+  },
+  {
+   "unitid": "102377",
+   "metric": "grad_rate_150",
+   "scorecardRate": 54.56,
+   "ipedsComputed": 54.9822,
+   "cohort": 562,
+   "completers": 309,
+   "absDiffPct": 0.4222
+  },
+  {
+   "unitid": "102614",
+   "metric": "grad_rate_150",
+   "scorecardRate": 36.92,
+   "ipedsComputed": 38.0137,
+   "cohort": 584,
+   "completers": 222,
+   "absDiffPct": 1.0937
+  },
+  {
+   "unitid": "104151",
+   "metric": "admit_rate",
+   "scorecardRate": 89.89,
+   "ipedsComputed": 89.8883,
+   "applicants": 70928,
+   "admissions": 63756,
+   "absDiffPct": 0.0017
+  },
+  {
+   "unitid": "104151",
+   "metric": "grad_rate_150",
+   "scorecardRate": 67.16,
+   "ipedsComputed": 68.0425,
+   "cohort": 12429,
+   "completers": 8457,
+   "absDiffPct": 0.8825
+  },
+  {
+   "unitid": "104179",
+   "metric": "admit_rate",
+   "scorecardRate": 86.14,
+   "ipedsComputed": 86.1379,
+   "applicants": 58339,
+   "admissions": 50252,
+   "absDiffPct": 0.0021
+  },
+  {
+   "unitid": "104179",
+   "metric": "grad_rate_150",
+   "scorecardRate": 70.92,
+   "ipedsComputed": 67.5234,
+   "cohort": 5992,
+   "completers": 4046,
+   "absDiffPct": 3.3966
+  },
+  {
+   "unitid": "105330",
+   "metric": "admit_rate",
+   "scorecardRate": 89.61,
+   "ipedsComputed": 89.6097,
+   "applicants": 35100,
+   "admissions": 31453,
+   "absDiffPct": 0.0003
+  },
+  {
+   "unitid": "105330",
+   "metric": "grad_rate_150",
+   "scorecardRate": 58.54,
+   "ipedsComputed": 61.3204,
+   "cohort": 5044,
+   "completers": 3093,
+   "absDiffPct": 2.7804
+  },
+  {
+   "unitid": "106397",
+   "metric": "admit_rate",
+   "scorecardRate": 74.3,
+   "ipedsComputed": 74.3021,
+   "applicants": 30555,
+   "admissions": 22703,
+   "absDiffPct": 0.0021
+  }
+ ]
+}

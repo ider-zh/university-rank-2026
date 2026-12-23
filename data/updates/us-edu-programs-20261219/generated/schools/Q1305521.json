@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1305521",
+ "institutions": [
+  {
+   "directory": [
+    "003474",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "219471"
+   ],
+   "name": "University of South Dakota",
+   "opeid6": "003474",
+   "ranges": {
+    "CTOTALT_1": [
+     29183249,
+     145
+    ],
+    "CTOTALT_2": [
+     3559083,
+     28
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20190270,
+     139
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20311489,
+     139
+    ],
+    "EARN_MDN_1YR": [
+     20513342,
+     139
+    ],
+    "EARN_MDN_4YR": [
+     20515756,
+     139
+    ],
+    "EARN_MDN_5YR": [
+     20516658,
+     139
+    ],
+    "EARN_MDN_7YR": [
+     20518564,
+     139
+    ],
+    "EARN_MDN_HI_1YR": [
+     20865779,
+     139
+    ],
+    "EARN_MDN_HI_2YR": [
+     20862240,
+     139
+    ],
+    "EARN_NE_MDN_3YR": [
+     20867779,
+     139
+    ]
+   },
+   "unitid": "219471",
+   "valid": {
+    "CTOTALT_1": 145,
+    "CTOTALT_2": 28,
+    "DEBT_ALL_STGP_ANY_MDN": 20,
+    "DEBT_ALL_STGP_EVAL_MDN": 31,
+    "EARN_MDN_1YR": 38,
+    "EARN_MDN_4YR": 38,
+    "EARN_MDN_5YR": 35,
+    "EARN_MDN_7YR": 37,
+    "EARN_MDN_HI_1YR": 31,
+    "EARN_MDN_HI_2YR": 42,
+    "EARN_NE_MDN_3YR": 32
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of South Dakota",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

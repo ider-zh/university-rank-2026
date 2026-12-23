@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1095773",
+ "institutions": [
+  {
+   "directory": [
+    "002139",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "165334"
+   ],
+   "name": "Clark University",
+   "opeid6": "002139",
+   "ranges": {
+    "CTOTALT_1": [
+     13815723,
+     112
+    ],
+    "CTOTALT_2": [
+     1732915,
+     28
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10504042,
+     101
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     10567091,
+     101
+    ],
+    "EARN_MDN_1YR": [
+     10672010,
+     101
+    ],
+    "EARN_MDN_4YR": [
+     10673414,
+     101
+    ],
+    "EARN_MDN_5YR": [
+     10673884,
+     101
+    ],
+    "EARN_MDN_7YR": [
+     10674951,
+     101
+    ],
+    "EARN_MDN_HI_1YR": [
+     10856172,
+     101
+    ],
+    "EARN_MDN_HI_2YR": [
+     10854215,
+     101
+    ],
+    "EARN_NE_MDN_3YR": [
+     10857197,
+     101
+    ]
+   },
+   "unitid": "165334",
+   "valid": {
+    "CTOTALT_1": 112,
+    "CTOTALT_2": 28,
+    "DEBT_ALL_STGP_ANY_MDN": 14,
+    "DEBT_ALL_STGP_EVAL_MDN": 15,
+    "EARN_MDN_1YR": 15,
+    "EARN_MDN_4YR": 21,
+    "EARN_MDN_5YR": 20,
+    "EARN_MDN_7YR": 19,
+    "EARN_MDN_HI_1YR": 17,
+    "EARN_MDN_HI_2YR": 22,
+    "EARN_NE_MDN_3YR": 15
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Clark University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

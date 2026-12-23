@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1805085",
+ "institutions": [
+  {
+   "directory": [
+    "001164",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "111948"
+   ],
+   "name": "Chapman University",
+   "opeid6": "001164",
+   "ranges": {
+    "CTOTALT_1": [
+     3210306,
+     104
+    ],
+    "CTOTALT_2": [
+     402494,
+     23
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     2546485,
+     95
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     2561817,
+     95
+    ],
+    "EARN_MDN_1YR": [
+     2587242,
+     95
+    ],
+    "EARN_MDN_4YR": [
+     2587690,
+     95
+    ],
+    "EARN_MDN_5YR": [
+     2587825,
+     95
+    ],
+    "EARN_MDN_7YR": [
+     2588106,
+     95
+    ],
+    "EARN_MDN_HI_1YR": [
+     2632158,
+     95
+    ],
+    "EARN_MDN_HI_2YR": [
+     2631588,
+     95
+    ],
+    "EARN_NE_MDN_3YR": [
+     2632374,
+     95
+    ]
+   },
+   "unitid": "111948",
+   "valid": {
+    "CTOTALT_1": 104,
+    "CTOTALT_2": 23,
+    "DEBT_ALL_STGP_ANY_MDN": 24,
+    "DEBT_ALL_STGP_EVAL_MDN": 33,
+    "EARN_MDN_1YR": 42,
+    "EARN_MDN_4YR": 36,
+    "EARN_MDN_5YR": 40,
+    "EARN_MDN_7YR": 33,
+    "EARN_MDN_HI_1YR": 35,
+    "EARN_MDN_HI_2YR": 35,
+    "EARN_NE_MDN_3YR": 25
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Chapman University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

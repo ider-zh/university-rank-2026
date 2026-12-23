@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>中国高校分省院校线与专业线 · 9 个候选设计</title>
+<style>
+  :root{
+    --ink:#12161c; --sub:#5b6672; --line:#e3e7ec; --bg:#f6f7f9;
+    --accent:#1f5eff; --soft:#eef3ff; --warm:#ff8a3d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef1f5;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink)}
+  .wrap{width:1360px;margin:0 auto;padding:28px 28px 34px}
+  h1{font-size:22px;margin:0 0 6px}
+  .lead{font-size:13px;color:var(--sub);margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .head{display:flex;align-items:baseline;gap:8px}
+  .no{width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+  .name{font-size:15px;font-weight:700;line-height:1.25}
+  .shot{height:186px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+  .bar{height:9px;border-radius:3px;background:#dfe4ea}
+  .bar.a{background:var(--accent);opacity:.85}
+  .bar.s{background:#cfd7e2}
+  .row{display:flex;gap:5px}
+  .col{display:flex;flex-direction:column;gap:4px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:5px}
+  .pts{font-size:11.5px;line-height:1.5;color:var(--sub);margin:0;padding-left:14px}
+  .pts b{color:var(--ink);font-weight:600}
+  .mob{font-size:11px;color:#7a6a55;background:#fff6ec;border:1px solid #ffe0c4;border-radius:6px;padding:5px 7px}
+  .foot{font-size:11.5px;color:var(--sub);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>中国高校分省院校线与专业线 · 9 个候选设计</h1>
+  <p class="lead">同一份数据、九种组织方式。选编号后我按该方向做真实页面。缩略图为结构示意，非最终视觉。</p>
+  <div class="grid">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="head"><div class="no">1</div><div class="name">经典密集表：省份 + 年份横排</div></div>
+      <div class="shot">
+        <div class="row"><div class="bar a" style="width:120px"></div><div class="bar" style="width:56px"></div><div class="bar" style="width:56px"></div></div>
+        <div class="row" style="flex:1">
+          <div class="col" style="flex:1"><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div></div>
+          <div class="col" style="flex:2.2"><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div></div>
+        </div>
+      </div>
+      <ul class="pts"><li><b>结构</b>：一行一校，年份横向，批次与科类做列组</li><li><b>优点</b>：信息密度最高，适合横向比校</li><li><b>缺点</b>：窄屏必须横滚</li></ul>
+      <div class="mob">移动端：表头冻结 + 横向滚动，首列固定校名</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="head"><div class="no">2</div><div class="name">左省右校：筛选树 + 明细面板</div></div>
+      <div class="shot">
+        <div class="row"><div class="bar a" style="width:90px"></div><div class="bar s" style="width:150px"></div></div>
+        <div class="row" style="flex:1">
+          <div class="col" style="flex:1"><div class="box" style="height:16px;background:#eef3ff"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div><div class="box" style="height:16px"></div></div>
+          <div class="col" style="flex:2"><div class="bar" style="width:80%"></div><div class="bar" style="width:60%"></div><div class="box" style="height:40px"></div><div class="box" style="height:40px"></div></div>
+        </div>
+      </div>
+      <ul class="pts"><li><b>结构</b>：左栏省份树（华东/华北…），右侧选中省的院校线与专业线</li><li><b>优点</b>：上下文不丢，切换省份快</li><li><b>缺点</b>：桌面才撑得起双栏</li></ul>
+      <div class="mob">移动端：省份树收成全屏选择页，选完进明细</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="head"><div class="no">3</div><div class="name">院校卡片流：一校一卡</div></div>
+      <div class="shot">
+        <div class="row"><div class="bar a" style="width:70px"></div><div class="bar" style="width:40px"></div><div class="bar" style="width:40px"></div><div class="bar" style="width:40px"></div></div>
+        <div class="row" style="flex:1;flex-wrap:wrap;gap:6px">
+          <div class="box" style="width:48%;height:44px"></div><div class="box" style="width:48%;height:44px"></div>
+          <div class="box" style="width:48%;height:44px"></div><div class="box" style="width:48%;height:44px"></div>
+          <div class="box" style="width:48%;height:44px"></div><div class="box" style="width:48%;height:44px"></div>
+        </div>
+      </div>
+      <ul class="pts"><li><b>结构</b>：每校一张卡，显示院校线、最低位次、可展开专业线</li><li><b>优点</b>：移动友好，可无限加载</li><li><b>缺点</b>：跨校对比弱</li></ul>
+      <div class="mob">移动端：单列卡片，天然适配</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="head"><div class="no">4</div><div class="name">差值条：院校线 vs 省控线</div></div>
+      <div class="shot">
+        <div class="row"><div class="bar a" style="width:110px"></div></div>
+        <div class="row" style="flex:1;flex-direction:column;gap:7px;justify-content:center">
+          <div class="row"><div class="bar" style="width:52px"></div><div style="height:12px;width:70px;background:#1f5eff;border-radius:3px"></div></div>
+          <div class="row"><div class="bar" style="width:52px"></div><div style="height:12px;width:44px;background:#1f5eff;border-radius:3px"></div></div>
+          <div class="row"><div class="bar" style="width:52px"></div><div style="height:12px;width:96px;background:#1f5eff;border-radius:3px"></div></div>
+          <div class="row"><div class="bar" style="width:52px"></div><div style="height:12px;width:62px;background:#8fb0ff;border-radius:3px"></div></div>
+        </div>
+      </div>
+      <ul class="pts"><li><b>结构</b>：条形长度 = 超省控线分数，同屏排序</li><li><b>优点</b>：一眼看出难易差距</li><li><b>缺点</b>：精确分数要看悬浮</li></ul>
+      <div class="mob">移动端：条缩短，数字放右侧</div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="head"><div class="no">5</div><div class="name">多年趋势折线</div></div>
+      <div class="shot">
+        <div class="row"><div class="bar a" style="width:100px"></div><div class="bar" style="width:50px"></div></div>
+        <svg viewBox="0 0 300 120" style="flex:1;width:100%">
+          <polyline points="10,90 60,70 110,74 160,48 210,40 260,30" fill="none" stroke="#1f5eff" stroke-width="3"/>
+          <polyline points="10,104 60,96 110,98 160,88 210,84 260,80" fill="none" stroke="#ff8a3d" stroke-width="3"/>
+          <line x1="10" y1="112" x2="290" y2="112" stroke="#dfe4ea"/>
+        </svg>
+      </div>
+      <ul class="pts"><li><b>结构</b>：每校一条线，蓝色院校线、橙色省控线</li><li><b>优点</b>：趋势与波动清楚</li><li><b>缺点</b>：同屏校数受限</li></ul>
+      <div class="mob">移动端：仅显示选中校，可切换对比</div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="head"><div class="no">6</div><div class="name">地图选省：先从地图进</div></div>
+      <div class="shot">
+        <div class="row"><div class="bar a" style="width:80px"></div></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center">
+          <div style="width:210px;height:110px;border-radius:14px;background:linear-gradient(135deg,#dbe6ff,#eef3ff);border:1px solid #c9d8ff;display:flex;align-items:center;justify-content:center;font-size:11px;color:#5b6672">中国省级地图热力</div>
+        </div>
+        <div class="row"><div class="bar" style="width:60px"></div><div class="bar" style="width:60px"></div><div class="bar" style="width:60px"></div></div>
+      </div>
+      <ul class="pts"><li><b>结构</b>：地图点省 → 省份首页 → 院校线/专业线</li><li><b>优点</b>：入口直观，利于 SEO 分省页</li><li><b>缺点</b>：地图本身占空间，数据要二次点击</li></ul>
+      <div class="mob">移动端：地图可捏合，或直接给省份列表</div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="head"><div class="no">7</div><div class="name">粘性表头长表 + 侧筛选</div></div>
+      <div class="shot">
+        <div class="row"><div class="bar a" style="width:130px"></div><div style="flex:1"></div><div class="bar" style="width:40px"></div></div>
+        <div class="row" style="flex:1">
+          <div class="col" style="flex:2.4"><div class="box" style="height:14px"></div><div class="box" style="height:14px"></div><div class="box" style="height:14px"></div><div class="box" style="height:14px"></div><div class="box" style="height:14px"></div><div class="box" style="height:14px"></div><div class="box" style="height:14px"></div></div>
+          <div class="col" style="flex:1"><div class="box" style="height:26px;background:#eef3ff"></div><div class="box" style="height:26px"></div><div class="box" style="height:26px"></div></div>
+        </div>
+      </div>
+      <ul class="pts"><li><b>结构</b>：主表尽量长、表头吸附，右侧筛选常驻</li><li><b>优点</b>：筛选与浏览不打断</li><li><b>缺点</b>：右侧栏在中等屏要折叠</li></ul>
+      <div class="mob">移动端：筛选进抽屉，表头吸顶</div>
+    </div>
+
+    <!-- 8 -->
+    <div class="card">
+      <div class="head"><div class="no">8</div><div class="name">专业 × 年份热力矩阵</div></div>
+      <div class="shot">
+        <div class="row"><div class="bar a" style="width:90px"></div></div>
+        <div style="flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:14px;gap:3px">
+          <div style="background:#e8eefc"></div><div style="background:#dbe6ff"></div><div style="background:#c3d4ff"></div><div style="background:#a5bfff"></div><div style="background:#8aa8ff"></div><div style="background:#6f8ff7"></div>
+          <div style="background:#dbe6ff"></div><div style="background:#c3d4ff"></div><div style="background:#a5bfff"></div><div style="background:#8aa8ff"></div><div style="background:#6f8ff7"></div><div style="background:#5578ea"></div>
+          <div style="background:#e8eefc"></div><div style="background:#dbe6ff"></div><div style="background:#c3d4ff"></div><div style="background:#a5bfff"></div><div style="background:#8aa8ff"></div><div style="background:#6f8ff7"></div>
+          <div style="background:#c3d4ff"></div><div style="background:#a5bfff"></div><div style="background:#8aa8ff"></div><div style="background:#6f8ff7"></div><div style="background:#5578ea"></div><div style="background:#3f63d8"></div>
+          <div style="background:#dbe6ff"></div><div style="background:#c3d4ff"></div><div style="background:#a5bfff"></div><div style="background:#8aa8ff"></div><div style="background:#6f8ff7"></div><div style="background:#5578ea"></div>
+        </div>
+      </div>
+      <ul class="pts"><li><b>结构</b>：行=专业，列=年份，颜色=分数高低</li><li><b>优点</b>：专业线全貌一屏看完</li><li><b>缺点</b>：精确值需悬浮或点开</li></ul>
+      <div class="mob">移动端：专业名折叠，横向滚动年份</div>
+    </div>
+
+    <!-- 9 -->
+    <div class="card">
+      <div class="head"><div class="no">9</div><div class="name">极简双标签：院校线 / 专业线</div></div>
+      <div class="shot">
+        <div class="row" style="gap:0"><div style="flex:1;height:26px;border:1px solid #1f5eff;border-radius:6px 0 0 6px;background:#1f5eff"></div><div style="flex:1;height:26px;border:1px solid var(--line);border-radius:0 6px 6px 0;background:#fff"></div></div>
+        <div class="row" style="flex:1;flex-direction:column;gap:8px;justify-content:center">
+          <div class="row" style="justify-content:space-between"><div class="bar" style="width:110px"></div><div class="bar" style="width:40px;background:#12161c"></div></div>
+          <div class="row" style="justify-content:space-between"><div class="bar" style="width:90px"></div><div class="bar" style="width:40px;background:#12161c"></div></div>
+          <div class="row" style="justify-content:space-between"><div class="bar" style="width:120px"></div><div class="bar" style="width:40px;background:#12161c"></div></div>
+          <div class="row" style="justify-content:space-between"><div class="bar" style="width:80px"></div><div class="bar" style="width:40px;background:#12161c"></div></div>
+        </div>
+      </div>
+      <ul class="pts"><li><b>结构</b>：两个标签切换，行内只留校名与关键分数</li><li><b>优点</b>：最干净，加载最快</li><li><b>缺点</b>：默认不展示批次/科类细分</li></ul>
+      <div class="mob">移动端：与桌面同构，只缩字号</div>
+    </div>
+
+  </div>
+  <p class="foot">回复编号即可，我按选中方向做真实页面。也可以组合，例如「2 的左侧树 + 4 的差值条」。</p>
+</div>
+</body>
+</html>

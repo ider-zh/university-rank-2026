@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q624959",
+ "institutions": [
+  {
+   "directory": [
+    "001572",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "139931"
+   ],
+   "name": "Georgia Southern University",
+   "opeid6": "001572",
+   "ranges": {
+    "CTOTALT_1": [
+     7652011,
+     230
+    ],
+    "CTOTALT_2": [
+     1006782,
+     19
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     5732641,
+     176
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     5767030,
+     176
+    ],
+    "EARN_MDN_1YR": [
+     5824426,
+     176
+    ],
+    "EARN_MDN_4YR": [
+     5825356,
+     176
+    ],
+    "EARN_MDN_5YR": [
+     5825642,
+     176
+    ],
+    "EARN_MDN_7YR": [
+     5826297,
+     176
+    ],
+    "EARN_MDN_HI_1YR": [
+     5924963,
+     176
+    ],
+    "EARN_MDN_HI_2YR": [
+     5923828,
+     176
+    ],
+    "EARN_NE_MDN_3YR": [
+     5925523,
+     176
+    ]
+   },
+   "unitid": "139931",
+   "valid": {
+    "CTOTALT_1": 230,
+    "CTOTALT_2": 19,
+    "DEBT_ALL_STGP_ANY_MDN": 44,
+    "DEBT_ALL_STGP_EVAL_MDN": 57,
+    "EARN_MDN_1YR": 59,
+    "EARN_MDN_4YR": 69,
+    "EARN_MDN_5YR": 72,
+    "EARN_MDN_7YR": 63,
+    "EARN_MDN_HI_1YR": 69,
+    "EARN_MDN_HI_2YR": 72,
+    "EARN_NE_MDN_3YR": 60
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Georgia Southern University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

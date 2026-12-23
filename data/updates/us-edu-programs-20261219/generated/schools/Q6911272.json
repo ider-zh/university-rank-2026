@@ -1,0 +1,81 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q6911272",
+ "institutions": [
+  {
+   "directory": [
+    "024821",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "140562"
+   ],
+   "name": "Morehouse School of Medicine",
+   "opeid6": "024821",
+   "ranges": {
+    "CTOTALT_1": [
+     8220799,
+     10
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     6080961,
+     11
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     6117433,
+     11
+    ],
+    "EARN_MDN_1YR": [
+     6178267,
+     11
+    ],
+    "EARN_MDN_4YR": [
+     6179245,
+     11
+    ],
+    "EARN_MDN_5YR": [
+     6179539,
+     11
+    ],
+    "EARN_MDN_7YR": [
+     6180233,
+     11
+    ],
+    "EARN_MDN_HI_1YR": [
+     6284923,
+     11
+    ],
+    "EARN_MDN_HI_2YR": [
+     6283710,
+     11
+    ],
+    "EARN_NE_MDN_3YR": [
+     6285516,
+     11
+    ]
+   },
+   "unitid": "140562",
+   "valid": {
+    "CTOTALT_1": 10,
+    "DEBT_ALL_STGP_EVAL_MDN": 4,
+    "EARN_MDN_1YR": 4,
+    "EARN_MDN_4YR": 2,
+    "EARN_MDN_5YR": 2,
+    "EARN_MDN_7YR": 2,
+    "EARN_MDN_HI_1YR": 2,
+    "EARN_MDN_HI_2YR": 2,
+    "EARN_NE_MDN_3YR": 2
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Morehouse School of Medicine",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

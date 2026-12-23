@@ -1,0 +1,225 @@
+{
+  "inputs": {
+    "old141": {
+      "path": "G:\\Users\\ider\\AppData\\Local\\gaokao-125-repro-38d5d0eb2114\\old141.jsonl",
+      "sha256": "547a4f45fe5e9d8c9d84e3ea0a3c3de8c545ed3e6de4313a66bd4ab59210dcd3",
+      "rows": 141
+    },
+    "miss265": {
+      "path": "G:\\Users\\ider\\AppData\\Local\\gaokao-125-repro-38d5d0eb2114\\miss265.jsonl",
+      "sha256": "e803c8170e84216e9e4f3a5ae8186710b8b0dcca44aa81bfe50bba2ee043e8a3",
+      "rows": 265
+    }
+  },
+  "old141ByReason": {
+    "same": 78,
+    "type": 2,
+    "noGroup": 5,
+    "name": 55,
+    "notUnique": 1
+  },
+  "old141ByTrend": {
+    "none": 137,
+    "multiple": 4
+  },
+  "old141ByLabel": {
+    "group-min": 74,
+    "major-line": 67
+  },
+  "old141BothGrouped": 136,
+  "old141NotBothGrouped": 5,
+  "independentBothUnlocated": 141,
+  "overlapWithIndependentBothUnlocated": 136,
+  "oldOnlyCount": 5,
+  "independentOnlyCount": 5,
+  "reconciliation": {
+    "reportedByOwner": 136,
+    "explanation": "独立“双年有组未定位”为 141 条（trend 非 matched：137 条无匹配 + 4 条多候选歧义）。旧发布未定位 141 条中，136 条两年都有组键且全部落在这 141 条集合内；另外 5 条至少一侧无组，故交集为 136。"
+  },
+  "oldOnly": [
+    {
+      "key": [
+        13,
+        127,
+        220
+      ],
+      "oldReason": "noGroup",
+      "bothGrouped": false,
+      "classification": "no-group-either-year",
+      "y2025": {
+        "line": 667,
+        "shard_row": 4235,
+        "group_status": "absent",
+        "special_group": null,
+        "name": "",
+        "major": "外国语言文学类（含英语、英语（国商辅修学位）、翻译、日语、德语、法语专业；只招英语、日语、德语、法语语种考生）"
+      },
+      "y2026": {
+        "line": 220,
+        "shard_row": 4309,
+        "group_status": "absent",
+        "special_group": null,
+        "name": "",
+        "major": "外国语言文学类（含英语、英语（国商辅修学位）、翻译、日语、德语、法语专业；只招英语、日语、德语、法语语种考生）"
+      }
+    },
+    {
+      "key": [
+        13,
+        1972,
+        4
+      ],
+      "oldReason": "noGroup",
+      "bothGrouped": false,
+      "classification": "no-group-either-year",
+      "y2025": {
+        "line": 20,
+        "shard_row": 12380,
+        "group_status": "absent",
+        "special_group": null,
+        "name": "",
+        "major": "外国语言文学类（含英语（师范类）、英语（英日或英韩）、商务英语专业）"
+      },
+      "y2026": {
+        "line": 4,
+        "shard_row": 12409,
+        "group_status": "absent",
+        "special_group": null,
+        "name": "",
+        "major": "外国语言文学类（含英语（师范类）、英语（英日或英韩）、商务英语专业）"
+      }
+    },
+    {
+      "key": [
+        21,
+        652,
+        72
+      ],
+      "oldReason": "noGroup",
+      "bothGrouped": false,
+      "classification": "no-group-either-year",
+      "y2025": {
+        "line": 98,
+        "shard_row": 18887,
+        "group_status": "absent",
+        "special_group": null,
+        "name": "",
+        "major": "医学影像技术（不招色觉异常（含色盲、色弱）考生）"
+      },
+      "y2026": {
+        "line": 72,
+        "shard_row": 18958,
+        "group_status": "absent",
+        "special_group": null,
+        "name": "",
+        "major": "医学影像技术（不招色觉异常（含色盲、色弱）考生）"
+      }
+    },
+    {
+      "key": [
+        21,
+        652,
+        110
+      ],
+      "oldReason": "noGroup",
+      "bothGrouped": false,
+      "classification": "no-group-either-year",
+      "y2025": {
+        "line": 129,
+        "shard_row": 18890,
+        "group_status": "absent",
+        "special_group": null,
+        "name": "",
+        "major": "医学影像技术（不招色觉异常（含色盲、色弱）考生）"
+      },
+      "y2026": {
+        "line": 110,
+        "shard_row": 18962,
+        "group_status": "absent",
+        "special_group": null,
+        "name": "",
+        "major": "医学影像技术（不招色觉异常（含色盲、色弱）考生）"
+      }
+    },
+    {
+      "key": [
+        37,
+        652,
+        64
+      ],
+      "oldReason": "noGroup",
+      "bothGrouped": false,
+      "classification": "no-group-either-year",
+      "y2025": {
+        "line": 58,
+        "shard_row": 31928,
+        "group_status": "absent",
+        "special_group": null,
+        "name": "",
+        "major": "医学影像技术（不招色觉异常（含色盲、色弱）考生）"
+      },
+      "y2026": {
+        "line": 64,
+        "shard_row": 34630,
+        "group_status": "absent",
+        "special_group": null,
+        "name": "",
+        "major": "医学影像技术（不招色觉异常（含色盲、色弱）考生）"
+      }
+    }
+  ],
+  "independentOnly": [
+    {
+      "key": [
+        15,
+        32,
+        855
+      ],
+      "reason": "name"
+    },
+    {
+      "key": [
+        15,
+        421,
+        633
+      ],
+      "reason": "name"
+    },
+    {
+      "key": [
+        36,
+        33,
+        258
+      ],
+      "reason": "notUnique"
+    },
+    {
+      "key": [
+        43,
+        205,
+        239
+      ],
+      "reason": "same"
+    },
+    {
+      "key": [
+        61,
+        250,
+        380
+      ],
+      "reason": "type"
+    }
+  ],
+  "classificationCounts": {
+    "same-major-not-linked": 78,
+    "type-mismatch": 2,
+    "no-group-either-year": 5,
+    "name-variant-not-linked": 55,
+    "ambiguous-multiple": 1
+  },
+  "outputs": {
+    "jsonl": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-gaokao-lines\\reports\\gaokao-trend-2025\\repro\\old141-audit.jsonl",
+    "jsonlSha256": "ed6badd0753133a43839f4d1cdce630692e93971f8e3766f45ae7c6267c3199e",
+    "json": "G:\\Users\\ider\\orca\\workspaces\\university-rank-2026-orca-base\\unirank-gaokao-lines\\reports\\gaokao-trend-2025\\repro\\old141-audit.json"
+  }
+}

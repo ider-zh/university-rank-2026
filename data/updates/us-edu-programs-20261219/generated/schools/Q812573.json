@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q812573",
+ "institutions": [
+  {
+   "directory": [
+    "003545",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "223232"
+   ],
+   "name": "Baylor University",
+   "opeid6": "003545",
+   "ranges": {
+    "CTOTALT_1": [
+     29962157,
+     238
+    ],
+    "CTOTALT_2": [
+     3639140,
+     54
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20810481,
+     184
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20935396,
+     184
+    ],
+    "EARN_MDN_1YR": [
+     21143397,
+     184
+    ],
+    "EARN_MDN_4YR": [
+     21145882,
+     184
+    ],
+    "EARN_MDN_5YR": [
+     21146794,
+     184
+    ],
+    "EARN_MDN_7YR": [
+     21148783,
+     184
+    ],
+    "EARN_MDN_HI_1YR": [
+     21506708,
+     184
+    ],
+    "EARN_MDN_HI_2YR": [
+     21503000,
+     184
+    ],
+    "EARN_NE_MDN_3YR": [
+     21508758,
+     184
+    ]
+   },
+   "unitid": "223232",
+   "valid": {
+    "CTOTALT_1": 238,
+    "CTOTALT_2": 54,
+    "DEBT_ALL_STGP_ANY_MDN": 47,
+    "DEBT_ALL_STGP_EVAL_MDN": 60,
+    "EARN_MDN_1YR": 61,
+    "EARN_MDN_4YR": 59,
+    "EARN_MDN_5YR": 56,
+    "EARN_MDN_7YR": 54,
+    "EARN_MDN_HI_1YR": 53,
+    "EARN_MDN_HI_2YR": 54,
+    "EARN_NE_MDN_3YR": 48
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Baylor University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

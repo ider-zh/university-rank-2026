@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q761534",
+ "institutions": [
+  {
+   "directory": [
+    "001598",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "139959"
+   ],
+   "name": "University of Georgia",
+   "opeid6": "001598",
+   "ranges": {
+    "CTOTALT_1": [
+     7903022,
+     502
+    ],
+    "CTOTALT_2": [
+     1016696,
+     60
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     5819189,
+     402
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     5854093,
+     402
+    ],
+    "EARN_MDN_1YR": [
+     5912357,
+     402
+    ],
+    "EARN_MDN_4YR": [
+     5913283,
+     402
+    ],
+    "EARN_MDN_5YR": [
+     5913568,
+     402
+    ],
+    "EARN_MDN_7YR": [
+     5914236,
+     402
+    ],
+    "EARN_MDN_HI_1YR": [
+     6014406,
+     402
+    ],
+    "EARN_MDN_HI_2YR": [
+     6013247,
+     402
+    ],
+    "EARN_NE_MDN_3YR": [
+     6014975,
+     402
+    ]
+   },
+   "unitid": "139959",
+   "valid": {
+    "CTOTALT_1": 502,
+    "CTOTALT_2": 60,
+    "DEBT_ALL_STGP_ANY_MDN": 80,
+    "DEBT_ALL_STGP_EVAL_MDN": 102,
+    "EARN_MDN_1YR": 119,
+    "EARN_MDN_4YR": 104,
+    "EARN_MDN_5YR": 105,
+    "EARN_MDN_7YR": 96,
+    "EARN_MDN_HI_1YR": 88,
+    "EARN_MDN_HI_2YR": 104,
+    "EARN_NE_MDN_3YR": 74
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Georgia",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q492318",
+ "institutions": [
+  {
+   "directory": [
+    "001051",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "100751"
+   ],
+   "name": "The University of Alabama",
+   "opeid6": "001051",
+   "ranges": {
+    "CTOTALT_1": [
+     163893,
+     369
+    ],
+    "CTOTALT_2": [
+     18838,
+     45
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     156533,
+     276
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     157472,
+     276
+    ],
+    "EARN_MDN_1YR": [
+     159023,
+     276
+    ],
+    "EARN_MDN_4YR": [
+     159041,
+     276
+    ],
+    "EARN_MDN_5YR": [
+     159042,
+     276
+    ],
+    "EARN_MDN_7YR": [
+     159072,
+     276
+    ],
+    "EARN_MDN_HI_1YR": [
+     161762,
+     276
+    ],
+    "EARN_MDN_HI_2YR": [
+     161739,
+     276
+    ],
+    "EARN_NE_MDN_3YR": [
+     161791,
+     276
+    ]
+   },
+   "unitid": "100751",
+   "valid": {
+    "CTOTALT_1": 369,
+    "CTOTALT_2": 45,
+    "DEBT_ALL_STGP_ANY_MDN": 50,
+    "DEBT_ALL_STGP_EVAL_MDN": 72,
+    "EARN_MDN_1YR": 77,
+    "EARN_MDN_4YR": 66,
+    "EARN_MDN_5YR": 74,
+    "EARN_MDN_7YR": 73,
+    "EARN_MDN_HI_1YR": 66,
+    "EARN_MDN_HI_2YR": 76,
+    "EARN_NE_MDN_3YR": 65
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The University of Alabama",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

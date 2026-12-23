@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q861548",
+ "institutions": [
+  {
+   "directory": [
+    "001489",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "134097"
+   ],
+   "name": "Florida State University",
+   "opeid6": "001489",
+   "ranges": {
+    "CTOTALT_1": [
+     6657961,
+     275
+    ],
+    "CTOTALT_2": [
+     892874,
+     53
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     5162832,
+     263
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     5193840,
+     263
+    ],
+    "EARN_MDN_1YR": [
+     5245462,
+     263
+    ],
+    "EARN_MDN_4YR": [
+     5246329,
+     263
+    ],
+    "EARN_MDN_5YR": [
+     5246574,
+     263
+    ],
+    "EARN_MDN_7YR": [
+     5247192,
+     263
+    ],
+    "EARN_MDN_HI_1YR": [
+     5335894,
+     263
+    ],
+    "EARN_MDN_HI_2YR": [
+     5334864,
+     263
+    ],
+    "EARN_NE_MDN_3YR": [
+     5336390,
+     263
+    ]
+   },
+   "unitid": "134097",
+   "valid": {
+    "CTOTALT_1": 275,
+    "CTOTALT_2": 53,
+    "DEBT_ALL_STGP_ANY_MDN": 67,
+    "DEBT_ALL_STGP_EVAL_MDN": 98,
+    "EARN_MDN_1YR": 107,
+    "EARN_MDN_4YR": 123,
+    "EARN_MDN_5YR": 116,
+    "EARN_MDN_7YR": 106,
+    "EARN_MDN_HI_1YR": 105,
+    "EARN_MDN_HI_2YR": 104,
+    "EARN_NE_MDN_3YR": 92
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Florida State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

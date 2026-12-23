@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q630226",
+ "institutions": [
+  {
+   "directory": [
+    "001329",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "120883"
+   ],
+   "name": "University of the Pacific",
+   "opeid6": "001329",
+   "ranges": {
+    "CTOTALT_1": [
+     3510078,
+     126
+    ],
+    "CTOTALT_2": [
+     439388,
+     17
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     2791714,
+     109
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     2808552,
+     109
+    ],
+    "EARN_MDN_1YR": [
+     2836379,
+     109
+    ],
+    "EARN_MDN_4YR": [
+     2836855,
+     109
+    ],
+    "EARN_MDN_5YR": [
+     2836985,
+     109
+    ],
+    "EARN_MDN_7YR": [
+     2837306,
+     109
+    ],
+    "EARN_MDN_HI_1YR": [
+     2885601,
+     109
+    ],
+    "EARN_MDN_HI_2YR": [
+     2884956,
+     109
+    ],
+    "EARN_NE_MDN_3YR": [
+     2885835,
+     109
+    ]
+   },
+   "unitid": "120883",
+   "valid": {
+    "CTOTALT_1": 126,
+    "CTOTALT_2": 17,
+    "DEBT_ALL_STGP_ANY_MDN": 12,
+    "DEBT_ALL_STGP_EVAL_MDN": 25,
+    "EARN_MDN_1YR": 27,
+    "EARN_MDN_4YR": 32,
+    "EARN_MDN_5YR": 28,
+    "EARN_MDN_7YR": 24,
+    "EARN_MDN_HI_1YR": 20,
+    "EARN_MDN_HI_2YR": 23,
+    "EARN_NE_MDN_3YR": 16
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of the Pacific",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

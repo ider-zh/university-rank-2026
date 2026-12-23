@@ -1,0 +1,81 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1061104",
+ "institutions": [
+  {
+   "directory": [
+    "001319",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "110699"
+   ],
+   "name": "University of California-San Francisco",
+   "opeid6": "001319",
+   "ranges": {
+    "CTOTALT_1": [
+     2999446,
+     66
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     2377610,
+     56
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     2391915,
+     56
+    ],
+    "EARN_MDN_1YR": [
+     2415633,
+     56
+    ],
+    "EARN_MDN_4YR": [
+     2416060,
+     56
+    ],
+    "EARN_MDN_5YR": [
+     2416175,
+     56
+    ],
+    "EARN_MDN_7YR": [
+     2416452,
+     56
+    ],
+    "EARN_MDN_HI_1YR": [
+     2457529,
+     56
+    ],
+    "EARN_MDN_HI_2YR": [
+     2457014,
+     56
+    ],
+    "EARN_NE_MDN_3YR": [
+     2457732,
+     56
+    ]
+   },
+   "unitid": "110699",
+   "valid": {
+    "CTOTALT_1": 66,
+    "DEBT_ALL_STGP_EVAL_MDN": 8,
+    "EARN_MDN_1YR": 12,
+    "EARN_MDN_4YR": 12,
+    "EARN_MDN_5YR": 12,
+    "EARN_MDN_7YR": 12,
+    "EARN_MDN_HI_1YR": 11,
+    "EARN_MDN_HI_2YR": 14,
+    "EARN_NE_MDN_3YR": 9
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of California-San Francisco",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

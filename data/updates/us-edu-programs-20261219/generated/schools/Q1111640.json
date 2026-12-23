@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1111640",
+ "institutions": [
+  {
+   "directory": [
+    "001350",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "126818"
+   ],
+   "name": "Colorado State University-Fort Collins",
+   "opeid6": "001350",
+   "ranges": {
+    "CTOTALT_1": [
+     4606745,
+     321
+    ],
+    "CTOTALT_2": [
+     609407,
+     51
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     3629868,
+     239
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     3651744,
+     239
+    ],
+    "EARN_MDN_1YR": [
+     3688037,
+     239
+    ],
+    "EARN_MDN_4YR": [
+     3688673,
+     239
+    ],
+    "EARN_MDN_5YR": [
+     3688822,
+     239
+    ],
+    "EARN_MDN_7YR": [
+     3689235,
+     239
+    ],
+    "EARN_MDN_HI_1YR": [
+     3751770,
+     239
+    ],
+    "EARN_MDN_HI_2YR": [
+     3750939,
+     239
+    ],
+    "EARN_NE_MDN_3YR": [
+     3752074,
+     239
+    ]
+   },
+   "unitid": "126818",
+   "valid": {
+    "CTOTALT_1": 321,
+    "CTOTALT_2": 51,
+    "DEBT_ALL_STGP_ANY_MDN": 47,
+    "DEBT_ALL_STGP_EVAL_MDN": 61,
+    "EARN_MDN_1YR": 78,
+    "EARN_MDN_4YR": 75,
+    "EARN_MDN_5YR": 78,
+    "EARN_MDN_7YR": 68,
+    "EARN_MDN_HI_1YR": 79,
+    "EARN_MDN_HI_2YR": 81,
+    "EARN_NE_MDN_3YR": 63
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Colorado State University-Fort Collins",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

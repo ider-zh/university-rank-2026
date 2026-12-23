@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q262663",
+ "institutions": [
+  {
+   "directory": [
+    "010395",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "122436"
+   ],
+   "name": "University of San Diego",
+   "opeid6": "010395",
+   "ranges": {
+    "CTOTALT_1": [
+     3723856,
+     104
+    ],
+    "CTOTALT_2": [
+     479079,
+     26
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     2864557,
+     91
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     2881842,
+     91
+    ],
+    "EARN_MDN_1YR": [
+     2910402,
+     91
+    ],
+    "EARN_MDN_4YR": [
+     2910875,
+     91
+    ],
+    "EARN_MDN_5YR": [
+     2911018,
+     91
+    ],
+    "EARN_MDN_7YR": [
+     2911346,
+     91
+    ],
+    "EARN_MDN_HI_1YR": [
+     2960899,
+     91
+    ],
+    "EARN_MDN_HI_2YR": [
+     2960243,
+     91
+    ],
+    "EARN_NE_MDN_3YR": [
+     2961139,
+     91
+    ]
+   },
+   "unitid": "122436",
+   "valid": {
+    "CTOTALT_1": 104,
+    "CTOTALT_2": 26,
+    "DEBT_ALL_STGP_ANY_MDN": 21,
+    "DEBT_ALL_STGP_EVAL_MDN": 39,
+    "EARN_MDN_1YR": 40,
+    "EARN_MDN_4YR": 42,
+    "EARN_MDN_5YR": 39,
+    "EARN_MDN_7YR": 33,
+    "EARN_MDN_HI_1YR": 40,
+    "EARN_MDN_HI_2YR": 38,
+    "EARN_NE_MDN_3YR": 30
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of San Diego",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

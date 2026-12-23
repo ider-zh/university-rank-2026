@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q3297997",
+ "institutions": [
+  {
+   "directory": [
+    "002840",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "196307"
+   ],
+   "name": "Upstate Medical University",
+   "opeid6": "002840",
+   "ranges": {
+    "CTOTALT_1": [
+     22302658,
+     50
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     16356222,
+     27
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     16454425,
+     27
+    ],
+    "EARN_MDN_1YR": [
+     16618002,
+     27
+    ],
+    "EARN_MDN_4YR": [
+     16620011,
+     27
+    ],
+    "EARN_MDN_5YR": [
+     16620750,
+     27
+    ],
+    "EARN_MDN_7YR": [
+     16622298,
+     27
+    ],
+    "EARN_MDN_HI_1YR": [
+     16903926,
+     27
+    ],
+    "EARN_MDN_HI_2YR": [
+     16901038,
+     27
+    ],
+    "EARN_NE_MDN_3YR": [
+     16905512,
+     27
+    ]
+   },
+   "unitid": "196307",
+   "valid": {
+    "CTOTALT_1": 50,
+    "DEBT_ALL_STGP_ANY_MDN": 2,
+    "DEBT_ALL_STGP_EVAL_MDN": 5,
+    "EARN_MDN_1YR": 6,
+    "EARN_MDN_4YR": 8,
+    "EARN_MDN_5YR": 8,
+    "EARN_MDN_7YR": 7,
+    "EARN_MDN_HI_1YR": 7,
+    "EARN_MDN_HI_2YR": 7,
+    "EARN_NE_MDN_3YR": 6
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Upstate Medical University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

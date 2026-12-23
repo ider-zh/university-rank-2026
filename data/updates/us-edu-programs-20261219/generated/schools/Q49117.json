@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49117",
+ "institutions": [
+  {
+   "directory": [
+    "003378",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "215062"
+   ],
+   "name": "University of Pennsylvania",
+   "opeid6": "003378",
+   "ranges": {
+    "CTOTALT_1": [
+     27476344,
+     492
+    ],
+    "CTOTALT_2": [
+     3327012,
+     122
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     18962448,
+     360
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     19076289,
+     360
+    ],
+    "EARN_MDN_1YR": [
+     19265884,
+     360
+    ],
+    "EARN_MDN_4YR": [
+     19268139,
+     360
+    ],
+    "EARN_MDN_5YR": [
+     19269005,
+     360
+    ],
+    "EARN_MDN_7YR": [
+     19270808,
+     360
+    ],
+    "EARN_MDN_HI_1YR": [
+     19597081,
+     360
+    ],
+    "EARN_MDN_HI_2YR": [
+     19593736,
+     360
+    ],
+    "EARN_NE_MDN_3YR": [
+     19599003,
+     360
+    ]
+   },
+   "unitid": "215062",
+   "valid": {
+    "CTOTALT_1": 492,
+    "CTOTALT_2": 122,
+    "DEBT_ALL_STGP_ANY_MDN": 17,
+    "DEBT_ALL_STGP_EVAL_MDN": 45,
+    "EARN_MDN_1YR": 70,
+    "EARN_MDN_4YR": 64,
+    "EARN_MDN_5YR": 63,
+    "EARN_MDN_7YR": 62,
+    "EARN_MDN_HI_1YR": 61,
+    "EARN_MDN_HI_2YR": 75,
+    "EARN_NE_MDN_3YR": 57
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Pennsylvania",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

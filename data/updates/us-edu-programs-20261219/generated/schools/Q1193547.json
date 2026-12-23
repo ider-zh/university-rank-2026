@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1193547",
+ "institutions": [
+  {
+   "directory": [
+    "002029",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "160755"
+   ],
+   "name": "Tulane University of Louisiana",
+   "opeid6": "002029",
+   "ranges": {
+    "CTOTALT_1": [
+     12434673,
+     331
+    ],
+    "CTOTALT_2": [
+     1518873,
+     55
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     9517840,
+     241
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     9574988,
+     241
+    ],
+    "EARN_MDN_1YR": [
+     9670114,
+     241
+    ],
+    "EARN_MDN_4YR": [
+     9671347,
+     241
+    ],
+    "EARN_MDN_5YR": [
+     9671778,
+     241
+    ],
+    "EARN_MDN_7YR": [
+     9672784,
+     241
+    ],
+    "EARN_MDN_HI_1YR": [
+     9836842,
+     241
+    ],
+    "EARN_MDN_HI_2YR": [
+     9835031,
+     241
+    ],
+    "EARN_NE_MDN_3YR": [
+     9837776,
+     241
+    ]
+   },
+   "unitid": "160755",
+   "valid": {
+    "CTOTALT_1": 331,
+    "CTOTALT_2": 55,
+    "DEBT_ALL_STGP_ANY_MDN": 24,
+    "DEBT_ALL_STGP_EVAL_MDN": 38,
+    "EARN_MDN_1YR": 49,
+    "EARN_MDN_4YR": 37,
+    "EARN_MDN_5YR": 48,
+    "EARN_MDN_7YR": 53,
+    "EARN_MDN_HI_1YR": 46,
+    "EARN_MDN_HI_2YR": 49,
+    "EARN_NE_MDN_3YR": 38
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Tulane University of Louisiana",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

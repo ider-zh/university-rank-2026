@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q3444679",
+ "institutions": [
+  {
+   "directory": [
+    "003238",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "211291"
+   ],
+   "name": "Bucknell University",
+   "opeid6": "003238",
+   "ranges": {
+    "CTOTALT_1": [
+     26591886,
+     83
+    ],
+    "CTOTALT_2": [
+     3241327,
+     31
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     18621452,
+     67
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     18733236,
+     67
+    ],
+    "EARN_MDN_1YR": [
+     18919382,
+     67
+    ],
+    "EARN_MDN_4YR": [
+     18921592,
+     67
+    ],
+    "EARN_MDN_5YR": [
+     18922427,
+     67
+    ],
+    "EARN_MDN_7YR": [
+     18924228,
+     67
+    ],
+    "EARN_MDN_HI_1YR": [
+     19244634,
+     67
+    ],
+    "EARN_MDN_HI_2YR": [
+     19241374,
+     67
+    ],
+    "EARN_NE_MDN_3YR": [
+     19246534,
+     67
+    ]
+   },
+   "unitid": "211291",
+   "valid": {
+    "CTOTALT_1": 83,
+    "CTOTALT_2": 31,
+    "DEBT_ALL_STGP_ANY_MDN": 12,
+    "DEBT_ALL_STGP_EVAL_MDN": 12,
+    "EARN_MDN_1YR": 11,
+    "EARN_MDN_4YR": 14,
+    "EARN_MDN_5YR": 14,
+    "EARN_MDN_7YR": 20,
+    "EARN_MDN_HI_1YR": 13,
+    "EARN_MDN_HI_2YR": 21,
+    "EARN_NE_MDN_3YR": 14
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Bucknell University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

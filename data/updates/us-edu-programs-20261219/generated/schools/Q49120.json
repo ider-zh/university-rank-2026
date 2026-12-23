@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49120",
+ "institutions": [
+  {
+   "directory": [
+    "002219",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "168148"
+   ],
+   "name": "Tufts University",
+   "opeid6": "002219",
+   "ranges": {
+    "CTOTALT_1": [
+     14713795,
+     230
+    ],
+    "CTOTALT_2": [
+     1851133,
+     57
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     11146611,
+     198
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     11213530,
+     198
+    ],
+    "EARN_MDN_1YR": [
+     11324954,
+     198
+    ],
+    "EARN_MDN_4YR": [
+     11326436,
+     198
+    ],
+    "EARN_MDN_5YR": [
+     11326922,
+     198
+    ],
+    "EARN_MDN_7YR": [
+     11328024,
+     198
+    ],
+    "EARN_MDN_HI_1YR": [
+     11520245,
+     198
+    ],
+    "EARN_MDN_HI_2YR": [
+     11518209,
+     198
+    ],
+    "EARN_NE_MDN_3YR": [
+     11521332,
+     198
+    ]
+   },
+   "unitid": "168148",
+   "valid": {
+    "CTOTALT_1": 230,
+    "CTOTALT_2": 57,
+    "DEBT_ALL_STGP_ANY_MDN": 19,
+    "DEBT_ALL_STGP_EVAL_MDN": 36,
+    "EARN_MDN_1YR": 46,
+    "EARN_MDN_4YR": 39,
+    "EARN_MDN_5YR": 44,
+    "EARN_MDN_7YR": 34,
+    "EARN_MDN_HI_1YR": 41,
+    "EARN_MDN_HI_2YR": 45,
+    "EARN_NE_MDN_3YR": 29
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Tufts University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

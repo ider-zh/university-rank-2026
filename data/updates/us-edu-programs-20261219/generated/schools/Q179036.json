@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q179036",
+ "institutions": [
+  {
+   "directory": [
+    "001437",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "131283"
+   ],
+   "name": "The Catholic University of America",
+   "opeid6": "001437",
+   "ranges": {
+    "CTOTALT_1": [
+     5721561,
+     261
+    ],
+    "CTOTALT_2": [
+     799771,
+     22
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     4387252,
+     180
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     4413651,
+     180
+    ],
+    "EARN_MDN_1YR": [
+     4457477,
+     180
+    ],
+    "EARN_MDN_4YR": [
+     4458197,
+     180
+    ],
+    "EARN_MDN_5YR": [
+     4458382,
+     180
+    ],
+    "EARN_MDN_7YR": [
+     4458889,
+     180
+    ],
+    "EARN_MDN_HI_1YR": [
+     4534320,
+     180
+    ],
+    "EARN_MDN_HI_2YR": [
+     4533420,
+     180
+    ],
+    "EARN_NE_MDN_3YR": [
+     4534731,
+     180
+    ]
+   },
+   "unitid": "131283",
+   "valid": {
+    "CTOTALT_1": 261,
+    "CTOTALT_2": 22,
+    "DEBT_ALL_STGP_ANY_MDN": 10,
+    "DEBT_ALL_STGP_EVAL_MDN": 15,
+    "EARN_MDN_1YR": 24,
+    "EARN_MDN_4YR": 27,
+    "EARN_MDN_5YR": 27,
+    "EARN_MDN_7YR": 28,
+    "EARN_MDN_HI_1YR": 24,
+    "EARN_MDN_HI_2YR": 33,
+    "EARN_NE_MDN_3YR": 23
+   }
+  }
+ ],
+ "item": "119",
+ "name": "The Catholic University of America",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

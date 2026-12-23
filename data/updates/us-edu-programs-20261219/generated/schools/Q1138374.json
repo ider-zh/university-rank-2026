@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1138374",
+ "institutions": [
+  {
+   "directory": [
+    "002823",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "195809"
+   ],
+   "name": "St. John's University-New York",
+   "opeid6": "002823",
+   "ranges": {
+    "CTOTALT_1": [
+     21536171,
+     195
+    ],
+    "CTOTALT_2": [
+     2614447,
+     7
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     15806323,
+     150
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15901246,
+     150
+    ],
+    "EARN_MDN_1YR": [
+     16059339,
+     150
+    ],
+    "EARN_MDN_4YR": [
+     16061284,
+     150
+    ],
+    "EARN_MDN_5YR": [
+     16062004,
+     150
+    ],
+    "EARN_MDN_7YR": [
+     16063469,
+     150
+    ],
+    "EARN_MDN_HI_1YR": [
+     16335593,
+     150
+    ],
+    "EARN_MDN_HI_2YR": [
+     16332786,
+     150
+    ],
+    "EARN_NE_MDN_3YR": [
+     16337114,
+     150
+    ]
+   },
+   "unitid": "195809",
+   "valid": {
+    "CTOTALT_1": 195,
+    "CTOTALT_2": 7,
+    "DEBT_ALL_STGP_ANY_MDN": 26,
+    "DEBT_ALL_STGP_EVAL_MDN": 45,
+    "EARN_MDN_1YR": 54,
+    "EARN_MDN_4YR": 59,
+    "EARN_MDN_5YR": 54,
+    "EARN_MDN_7YR": 53,
+    "EARN_MDN_HI_1YR": 50,
+    "EARN_MDN_HI_2YR": 60,
+    "EARN_NE_MDN_3YR": 52
+   }
+  }
+ ],
+ "item": "119",
+ "name": "St. John's University-New York",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

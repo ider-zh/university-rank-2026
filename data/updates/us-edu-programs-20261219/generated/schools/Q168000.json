@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q168000",
+ "institutions": [
+  {
+   "directory": [
+    "001434",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "131159"
+   ],
+   "name": "American University",
+   "opeid6": "001434",
+   "ranges": {
+    "CTOTALT_1": [
+     5612815,
+     230
+    ],
+    "CTOTALT_2": [
+     779461,
+     43
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     4304126,
+     169
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     4330043,
+     169
+    ],
+    "EARN_MDN_1YR": [
+     4373036,
+     169
+    ],
+    "EARN_MDN_4YR": [
+     4373744,
+     169
+    ],
+    "EARN_MDN_5YR": [
+     4373917,
+     169
+    ],
+    "EARN_MDN_7YR": [
+     4374404,
+     169
+    ],
+    "EARN_MDN_HI_1YR": [
+     4448404,
+     169
+    ],
+    "EARN_MDN_HI_2YR": [
+     4447527,
+     169
+    ],
+    "EARN_NE_MDN_3YR": [
+     4448801,
+     169
+    ]
+   },
+   "unitid": "131159",
+   "valid": {
+    "CTOTALT_1": 230,
+    "CTOTALT_2": 43,
+    "DEBT_ALL_STGP_ANY_MDN": 22,
+    "DEBT_ALL_STGP_EVAL_MDN": 51,
+    "EARN_MDN_1YR": 55,
+    "EARN_MDN_4YR": 55,
+    "EARN_MDN_5YR": 55,
+    "EARN_MDN_7YR": 47,
+    "EARN_MDN_HI_1YR": 51,
+    "EARN_MDN_HI_2YR": 56,
+    "EARN_NE_MDN_3YR": 41
+   }
+  }
+ ],
+ "item": "119",
+ "name": "American University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

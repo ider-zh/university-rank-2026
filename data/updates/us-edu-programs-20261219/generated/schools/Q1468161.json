@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1468161",
+ "institutions": [
+  {
+   "directory": [
+    "004508",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "126562"
+   ],
+   "name": "University of Colorado Denver/Anschutz Medical Campus",
+   "opeid6": "004508",
+   "ranges": {
+    "CTOTALT_1": [
+     4329780,
+     159
+    ],
+    "CTOTALT_2": [
+     568748,
+     12
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     3327545,
+     166
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     3347606,
+     166
+    ],
+    "EARN_MDN_1YR": [
+     3380876,
+     166
+    ],
+    "EARN_MDN_4YR": [
+     3381419,
+     166
+    ],
+    "EARN_MDN_5YR": [
+     3381568,
+     166
+    ],
+    "EARN_MDN_7YR": [
+     3381948,
+     166
+    ],
+    "EARN_MDN_HI_1YR": [
+     3439362,
+     166
+    ],
+    "EARN_MDN_HI_2YR": [
+     3438607,
+     166
+    ],
+    "EARN_NE_MDN_3YR": [
+     3439652,
+     166
+    ]
+   },
+   "unitid": "126562",
+   "valid": {
+    "CTOTALT_1": 159,
+    "CTOTALT_2": 12,
+    "DEBT_ALL_STGP_ANY_MDN": 31,
+    "DEBT_ALL_STGP_EVAL_MDN": 57,
+    "EARN_MDN_1YR": 83,
+    "EARN_MDN_4YR": 63,
+    "EARN_MDN_5YR": 61,
+    "EARN_MDN_7YR": 55,
+    "EARN_MDN_HI_1YR": 56,
+    "EARN_MDN_HI_2YR": 64,
+    "EARN_NE_MDN_3YR": 53
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Colorado Denver/Anschutz Medical Campus",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

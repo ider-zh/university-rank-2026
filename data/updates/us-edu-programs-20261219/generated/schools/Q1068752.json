@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1068752",
+ "institutions": [
+  {
+   "directory": [
+    "001448",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "131520"
+   ],
+   "name": "Howard University",
+   "opeid6": "001448",
+   "ranges": {
+    "CTOTALT_1": [
+     6120263,
+     149
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     4712887,
+     137
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     4741222,
+     137
+    ],
+    "EARN_MDN_1YR": [
+     4788320,
+     137
+    ],
+    "EARN_MDN_4YR": [
+     4789113,
+     137
+    ],
+    "EARN_MDN_5YR": [
+     4789324,
+     137
+    ],
+    "EARN_MDN_7YR": [
+     4789875,
+     137
+    ],
+    "EARN_MDN_HI_1YR": [
+     4870892,
+     137
+    ],
+    "EARN_MDN_HI_2YR": [
+     4869922,
+     137
+    ],
+    "EARN_NE_MDN_3YR": [
+     4871333,
+     137
+    ]
+   },
+   "unitid": "131520",
+   "valid": {
+    "CTOTALT_1": 149,
+    "DEBT_ALL_STGP_ANY_MDN": 32,
+    "DEBT_ALL_STGP_EVAL_MDN": 43,
+    "EARN_MDN_1YR": 36,
+    "EARN_MDN_4YR": 28,
+    "EARN_MDN_5YR": 36,
+    "EARN_MDN_7YR": 37,
+    "EARN_MDN_HI_1YR": 33,
+    "EARN_MDN_HI_2YR": 47,
+    "EARN_NE_MDN_3YR": 34
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Howard University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

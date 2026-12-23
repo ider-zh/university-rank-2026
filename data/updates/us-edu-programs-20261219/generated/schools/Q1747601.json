@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1747601",
+ "institutions": [
+  {
+   "directory": [
+    "002410",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "175856"
+   ],
+   "name": "Jackson State University",
+   "opeid6": "002410",
+   "ranges": {
+    "CTOTALT_1": [
+     16681495,
+     102
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     12542749,
+     91
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     12618085,
+     91
+    ],
+    "EARN_MDN_1YR": [
+     12743491,
+     91
+    ],
+    "EARN_MDN_4YR": [
+     12745119,
+     91
+    ],
+    "EARN_MDN_5YR": [
+     12745663,
+     91
+    ],
+    "EARN_MDN_7YR": [
+     12746904,
+     91
+    ],
+    "EARN_MDN_HI_1YR": [
+     12963010,
+     91
+    ],
+    "EARN_MDN_HI_2YR": [
+     12960717,
+     91
+    ],
+    "EARN_NE_MDN_3YR": [
+     12964233,
+     91
+    ]
+   },
+   "unitid": "175856",
+   "valid": {
+    "CTOTALT_1": 102,
+    "DEBT_ALL_STGP_ANY_MDN": 19,
+    "DEBT_ALL_STGP_EVAL_MDN": 24,
+    "EARN_MDN_1YR": 28,
+    "EARN_MDN_4YR": 30,
+    "EARN_MDN_5YR": 27,
+    "EARN_MDN_7YR": 28,
+    "EARN_MDN_HI_1YR": 28,
+    "EARN_MDN_HI_2YR": 34,
+    "EARN_NE_MDN_3YR": 26
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Jackson State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

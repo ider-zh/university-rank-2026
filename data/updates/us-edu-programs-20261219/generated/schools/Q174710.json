@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q174710",
+ "institutions": [
+  {
+   "directory": [
+    "001315",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "110662"
+   ],
+   "name": "University of California-Los Angeles",
+   "opeid6": "001315",
+   "ranges": {
+    "CTOTALT_1": [
+     2605351,
+     367
+    ],
+    "CTOTALT_2": [
+     285239,
+     63
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     2066657,
+     279
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     2079100,
+     279
+    ],
+    "EARN_MDN_1YR": [
+     2099643,
+     279
+    ],
+    "EARN_MDN_4YR": [
+     2099978,
+     279
+    ],
+    "EARN_MDN_5YR": [
+     2100075,
+     279
+    ],
+    "EARN_MDN_7YR": [
+     2100324,
+     279
+    ],
+    "EARN_MDN_HI_1YR": [
+     2136007,
+     279
+    ],
+    "EARN_MDN_HI_2YR": [
+     2135531,
+     279
+    ],
+    "EARN_NE_MDN_3YR": [
+     2136177,
+     279
+    ]
+   },
+   "unitid": "110662",
+   "valid": {
+    "CTOTALT_1": 367,
+    "CTOTALT_2": 63,
+    "DEBT_ALL_STGP_ANY_MDN": 52,
+    "DEBT_ALL_STGP_EVAL_MDN": 76,
+    "EARN_MDN_1YR": 93,
+    "EARN_MDN_4YR": 84,
+    "EARN_MDN_5YR": 84,
+    "EARN_MDN_7YR": 83,
+    "EARN_MDN_HI_1YR": 75,
+    "EARN_MDN_HI_2YR": 90,
+    "EARN_NE_MDN_3YR": 76
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of California-Los Angeles",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

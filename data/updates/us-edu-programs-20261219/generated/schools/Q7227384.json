@@ -1,0 +1,83 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q7227384",
+ "institutions": [
+  {
+   "directory": [
+    "001173",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "121345"
+   ],
+   "name": "Pomona College",
+   "opeid6": "001173",
+   "ranges": {
+    "CTOTALT_1": [
+     3569647,
+     52
+    ],
+    "CTOTALT_2": [
+     447414,
+     27
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     2845330,
+     39
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     2862498,
+     39
+    ],
+    "EARN_MDN_1YR": [
+     2890861,
+     39
+    ],
+    "EARN_MDN_4YR": [
+     2891336,
+     39
+    ],
+    "EARN_MDN_5YR": [
+     2891478,
+     39
+    ],
+    "EARN_MDN_7YR": [
+     2891807,
+     39
+    ],
+    "EARN_MDN_HI_1YR": [
+     2941009,
+     39
+    ],
+    "EARN_MDN_HI_2YR": [
+     2940354,
+     39
+    ],
+    "EARN_NE_MDN_3YR": [
+     2941249,
+     39
+    ]
+   },
+   "unitid": "121345",
+   "valid": {
+    "CTOTALT_1": 52,
+    "CTOTALT_2": 27,
+    "EARN_MDN_1YR": 2,
+    "EARN_MDN_4YR": 2,
+    "EARN_MDN_5YR": 1,
+    "EARN_MDN_HI_1YR": 2,
+    "EARN_MDN_HI_2YR": 3
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Pomona College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

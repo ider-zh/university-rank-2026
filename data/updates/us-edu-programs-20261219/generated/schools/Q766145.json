@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q766145",
+ "institutions": [
+  {
+   "directory": [
+    "003223",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "209551"
+   ],
+   "name": "University of Oregon",
+   "opeid6": "003223",
+   "ranges": {
+    "CTOTALT_1": [
+     26279211,
+     240
+    ],
+    "CTOTALT_2": [
+     3194899,
+     52
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     18341201,
+     197
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     18451306,
+     197
+    ],
+    "EARN_MDN_1YR": [
+     18634628,
+     197
+    ],
+    "EARN_MDN_4YR": [
+     18636835,
+     197
+    ],
+    "EARN_MDN_5YR": [
+     18637665,
+     197
+    ],
+    "EARN_MDN_7YR": [
+     18639461,
+     197
+    ],
+    "EARN_MDN_HI_1YR": [
+     18955019,
+     197
+    ],
+    "EARN_MDN_HI_2YR": [
+     18951817,
+     197
+    ],
+    "EARN_NE_MDN_3YR": [
+     18956908,
+     197
+    ]
+   },
+   "unitid": "209551",
+   "valid": {
+    "CTOTALT_1": 240,
+    "CTOTALT_2": 52,
+    "DEBT_ALL_STGP_ANY_MDN": 36,
+    "DEBT_ALL_STGP_EVAL_MDN": 50,
+    "EARN_MDN_1YR": 60,
+    "EARN_MDN_4YR": 63,
+    "EARN_MDN_5YR": 61,
+    "EARN_MDN_7YR": 59,
+    "EARN_MDN_HI_1YR": 54,
+    "EARN_MDN_HI_2YR": 64,
+    "EARN_NE_MDN_3YR": 55
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Oregon",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2092392",
+ "institutions": [
+  {
+   "directory": [
+    "003127",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "202480"
+   ],
+   "name": "University of Dayton",
+   "opeid6": "003127",
+   "ranges": {
+    "CTOTALT_1": [
+     24570268,
+     176
+    ],
+    "CTOTALT_2": [
+     3014404,
+     26
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     17864544,
+     150
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     17971771,
+     150
+    ],
+    "EARN_MDN_1YR": [
+     18150373,
+     150
+    ],
+    "EARN_MDN_4YR": [
+     18152533,
+     150
+    ],
+    "EARN_MDN_5YR": [
+     18153333,
+     150
+    ],
+    "EARN_MDN_7YR": [
+     18155066,
+     150
+    ],
+    "EARN_MDN_HI_1YR": [
+     18462436,
+     150
+    ],
+    "EARN_MDN_HI_2YR": [
+     18459319,
+     150
+    ],
+    "EARN_NE_MDN_3YR": [
+     18464253,
+     150
+    ]
+   },
+   "unitid": "202480",
+   "valid": {
+    "CTOTALT_1": 176,
+    "CTOTALT_2": 26,
+    "DEBT_ALL_STGP_ANY_MDN": 31,
+    "DEBT_ALL_STGP_EVAL_MDN": 40,
+    "EARN_MDN_1YR": 48,
+    "EARN_MDN_4YR": 45,
+    "EARN_MDN_5YR": 42,
+    "EARN_MDN_7YR": 37,
+    "EARN_MDN_HI_1YR": 36,
+    "EARN_MDN_HI_2YR": 43,
+    "EARN_NE_MDN_3YR": 30
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Dayton",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,43 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49212",
+ "institutions": [
+  {
+   "directory": [
+    "003632",
+    "2",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "228723",
+    "22872301"
+   ],
+   "name": "Texas A & M University-College Station",
+   "opeid6": "003632",
+   "ranges": {
+    "CTOTALT_1": [
+     30993262,
+     518
+    ],
+    "CTOTALT_2": [
+     3771865,
+     40
+    ]
+   },
+   "unitid": "228723",
+   "valid": {
+    "CTOTALT_1": 518,
+    "CTOTALT_2": 40
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Texas A & M University-College Station",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

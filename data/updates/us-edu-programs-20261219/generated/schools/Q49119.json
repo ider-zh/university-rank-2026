@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49119",
+ "institutions": [
+  {
+   "directory": [
+    "002133",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "165015"
+   ],
+   "name": "Brandeis University",
+   "opeid6": "002133",
+   "ranges": {
+    "CTOTALT_1": [
+     13765581,
+     106
+    ],
+    "CTOTALT_2": [
+     1711639,
+     45
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10458395,
+     93
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     10521169,
+     93
+    ],
+    "EARN_MDN_1YR": [
+     10625633,
+     93
+    ],
+    "EARN_MDN_4YR": [
+     10627028,
+     93
+    ],
+    "EARN_MDN_5YR": [
+     10627493,
+     93
+    ],
+    "EARN_MDN_7YR": [
+     10628560,
+     93
+    ],
+    "EARN_MDN_HI_1YR": [
+     10808968,
+     93
+    ],
+    "EARN_MDN_HI_2YR": [
+     10807022,
+     93
+    ],
+    "EARN_NE_MDN_3YR": [
+     10809982,
+     93
+    ]
+   },
+   "unitid": "165015",
+   "valid": {
+    "CTOTALT_1": 106,
+    "CTOTALT_2": 45,
+    "DEBT_ALL_STGP_ANY_MDN": 16,
+    "DEBT_ALL_STGP_EVAL_MDN": 20,
+    "EARN_MDN_1YR": 24,
+    "EARN_MDN_4YR": 23,
+    "EARN_MDN_5YR": 24,
+    "EARN_MDN_7YR": 20,
+    "EARN_MDN_HI_1YR": 25,
+    "EARN_MDN_HI_2YR": 35,
+    "EARN_NE_MDN_3YR": 16
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Brandeis University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1026868",
+ "institutions": [
+  {
+   "directory": [
+    "001144",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "110529"
+   ],
+   "name": "California State Polytechnic University-Pomona",
+   "opeid6": "001144",
+   "ranges": {
+    "CTOTALT_1": [
+     1687575,
+     108
+    ],
+    "CTOTALT_2": [
+     148541,
+     15
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     1244539,
+     97
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     1252040,
+     97
+    ],
+    "EARN_MDN_1YR": [
+     1264304,
+     97
+    ],
+    "EARN_MDN_4YR": [
+     1264443,
+     97
+    ],
+    "EARN_MDN_5YR": [
+     1264482,
+     97
+    ],
+    "EARN_MDN_7YR": [
+     1264614,
+     97
+    ],
+    "EARN_MDN_HI_1YR": [
+     1285960,
+     97
+    ],
+    "EARN_MDN_HI_2YR": [
+     1285675,
+     97
+    ],
+    "EARN_NE_MDN_3YR": [
+     1286043,
+     97
+    ]
+   },
+   "unitid": "110529",
+   "valid": {
+    "CTOTALT_1": 108,
+    "CTOTALT_2": 15,
+    "DEBT_ALL_STGP_ANY_MDN": 42,
+    "DEBT_ALL_STGP_EVAL_MDN": 46,
+    "EARN_MDN_1YR": 61,
+    "EARN_MDN_4YR": 57,
+    "EARN_MDN_5YR": 57,
+    "EARN_MDN_7YR": 48,
+    "EARN_MDN_HI_1YR": 58,
+    "EARN_MDN_HI_2YR": 54,
+    "EARN_NE_MDN_3YR": 48
+   }
+  }
+ ],
+ "item": "119",
+ "name": "California State Polytechnic University-Pomona",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

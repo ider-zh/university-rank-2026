@@ -1,0 +1,76 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2030894",
+ "institutions": [
+  {
+   "directory": [
+    "042797",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "385415"
+   ],
+   "name": "Albert Einstein College of Medicine",
+   "opeid6": "042797",
+   "ranges": {
+    "CTOTALT_1": [
+     35607142,
+     33
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     24466066,
+     22
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     24612763,
+     22
+    ],
+    "EARN_MDN_1YR": [
+     24857311,
+     22
+    ],
+    "EARN_MDN_4YR": [
+     24860297,
+     22
+    ],
+    "EARN_MDN_5YR": [
+     24861369,
+     22
+    ],
+    "EARN_MDN_7YR": [
+     24863779,
+     22
+    ],
+    "EARN_MDN_HI_1YR": [
+     25283910,
+     22
+    ],
+    "EARN_MDN_HI_2YR": [
+     25279618,
+     22
+    ],
+    "EARN_NE_MDN_3YR": [
+     25286288,
+     22
+    ]
+   },
+   "unitid": "385415",
+   "valid": {
+    "CTOTALT_1": 33,
+    "DEBT_ALL_STGP_EVAL_MDN": 1,
+    "EARN_MDN_1YR": 2,
+    "EARN_MDN_4YR": 1
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Albert Einstein College of Medicine",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

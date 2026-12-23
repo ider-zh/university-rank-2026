@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q139901",
+ "institutions": [
+  {
+   "directory": [
+    "001082",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "105330"
+   ],
+   "name": "Northern Arizona University",
+   "opeid6": "001082",
+   "ranges": {
+    "CTOTALT_1": [
+     1251993,
+     298
+    ],
+    "CTOTALT_2": [
+     98472,
+     26
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     848320,
+     240
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     853433,
+     240
+    ],
+    "EARN_MDN_1YR": [
+     861723,
+     240
+    ],
+    "EARN_MDN_4YR": [
+     861812,
+     240
+    ],
+    "EARN_MDN_5YR": [
+     861826,
+     240
+    ],
+    "EARN_MDN_7YR": [
+     861921,
+     240
+    ],
+    "EARN_MDN_HI_1YR": [
+     876498,
+     240
+    ],
+    "EARN_MDN_HI_2YR": [
+     876338,
+     240
+    ],
+    "EARN_NE_MDN_3YR": [
+     876557,
+     240
+    ]
+   },
+   "unitid": "105330",
+   "valid": {
+    "CTOTALT_1": 298,
+    "CTOTALT_2": 26,
+    "DEBT_ALL_STGP_ANY_MDN": 58,
+    "DEBT_ALL_STGP_EVAL_MDN": 74,
+    "EARN_MDN_1YR": 79,
+    "EARN_MDN_4YR": 82,
+    "EARN_MDN_5YR": 81,
+    "EARN_MDN_7YR": 77,
+    "EARN_MDN_HI_1YR": 68,
+    "EARN_MDN_HI_2YR": 75,
+    "EARN_NE_MDN_3YR": 62
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Northern Arizona University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

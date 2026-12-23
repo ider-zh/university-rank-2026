@@ -1,0 +1,1735 @@
+[
+ {
+  "ipeds": "present",
+  "name": "Yeshiva University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002903",
+  "qid": "Q1048851",
+  "reason": "one_to_one",
+  "unitid": "197708"
+ },
+ {
+  "ipeds": "present",
+  "name": "New Mexico Institute of Mining and Technology",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002654",
+  "qid": "Q1052208",
+  "reason": "one_to_one",
+  "unitid": "187967"
+ },
+ {
+  "ipeds": "present",
+  "name": "Utah State University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003677",
+  "qid": "Q1052614",
+  "reason": "one_to_one",
+  "unitid": "230728"
+ },
+ {
+  "ipeds": "present",
+  "name": "Loma Linda University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001218",
+  "qid": "Q1057447",
+  "reason": "one_to_one",
+  "unitid": "117636"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of California-San Francisco",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "001319",
+  "qid": "Q1061104",
+  "reason": "one_to_one",
+  "unitid": "110699"
+ },
+ {
+  "ipeds": "present",
+  "name": "Howard University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001448",
+  "qid": "Q1068752",
+  "reason": "one_to_one",
+  "unitid": "131520"
+ },
+ {
+  "ipeds": "present",
+  "name": "Ohio University-Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003100",
+  "qid": "Q1075339",
+  "reason": "shared_opeid6",
+  "unitid": "204857"
+ },
+ {
+  "ipeds": "present",
+  "name": "North Carolina State University at Raleigh",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002972",
+  "qid": "Q1132346",
+  "reason": "one_to_one",
+  "unitid": "199193"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Mississippi",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "002440",
+  "qid": "Q1138384",
+  "reason": "shared_opeid6",
+  "unitid": "176017"
+ },
+ {
+  "ipeds": "present",
+  "name": "Reed College",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_5YR"
+  ],
+  "opeid6": "003217",
+  "qid": "Q1140775",
+  "reason": "one_to_one",
+  "unitid": "209922"
+ },
+ {
+  "ipeds": "present",
+  "name": "West Virginia University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "003827",
+  "qid": "Q115376",
+  "reason": "shared_opeid6",
+  "unitid": "238032"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of New Mexico-Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "002663",
+  "qid": "Q1190812",
+  "reason": "shared_opeid6",
+  "unitid": "187985"
+ },
+ {
+  "ipeds": "present",
+  "name": "Johnson University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003495",
+  "qid": "Q12060891",
+  "reason": "shared_opeid6",
+  "unitid": "220473"
+ },
+ {
+  "ipeds": "present",
+  "name": "The University of Texas at Arlington",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003656",
+  "qid": "Q1230739",
+  "reason": "one_to_one",
+  "unitid": "228769"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Alaska Fairbanks",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001063",
+  "qid": "Q1285262",
+  "reason": "one_to_one",
+  "unitid": "102614"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Maine",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "002053",
+  "qid": "Q1307345",
+  "reason": "shared_opeid6",
+  "unitid": "161253"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Akron Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003123",
+  "qid": "Q1346135",
+  "reason": "shared_opeid6",
+  "unitid": "200800"
+ },
+ {
+  "ipeds": "present",
+  "name": "New Mexico State University-Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "002657",
+  "qid": "Q1353248",
+  "reason": "shared_opeid6",
+  "unitid": "188030"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Nebraska-Lincoln",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "002565",
+  "qid": "Q1353679",
+  "reason": "shared_opeid6",
+  "unitid": "181464"
+ },
+ {
+  "ipeds": "present",
+  "name": "Temple University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003371",
+  "qid": "Q1420239",
+  "reason": "one_to_one",
+  "unitid": "216339"
+ },
+ {
+  "ipeds": "present",
+  "name": "Florida Agricultural and Mechanical University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001480",
+  "qid": "Q1430048",
+  "reason": "one_to_one",
+  "unitid": "133650"
+ },
+ {
+  "ipeds": "present",
+  "name": "Kent State University at Kent",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003051",
+  "qid": "Q1473615",
+  "reason": "shared_opeid6",
+  "unitid": "203517"
+ },
+ {
+  "ipeds": "present",
+  "name": "Old Dominion University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003728",
+  "qid": "Q1474100",
+  "reason": "shared_opeid6",
+  "unitid": "232982"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of New Orleans",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002015",
+  "qid": "Q1474157",
+  "reason": "one_to_one",
+  "unitid": "159939"
+ },
+ {
+  "ipeds": "present",
+  "name": "Georgia State University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001574",
+  "qid": "Q1509333",
+  "reason": "shared_opeid6",
+  "unitid": "139940"
+ },
+ {
+  "ipeds": "present",
+  "name": "Naval Postgraduate School",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "001310",
+  "qid": "Q1515048",
+  "reason": "one_to_one",
+  "unitid": "119678"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Cincinnati-Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003125",
+  "qid": "Q153265",
+  "reason": "shared_opeid6",
+  "unitid": "201885"
+ },
+ {
+  "ipeds": "present",
+  "name": "California Institute of Technology",
+  "noValid": [
+   "EARN_NE_MDN_3YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "001131",
+  "qid": "Q161562",
+  "reason": "one_to_one",
+  "unitid": "110404"
+ },
+ {
+  "ipeds": "present",
+  "name": "Tuskegee University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001050",
+  "qid": "Q1682329",
+  "reason": "one_to_one",
+  "unitid": "102377"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Utah",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003675",
+  "qid": "Q168515",
+  "reason": "one_to_one",
+  "unitid": "230764"
+ },
+ {
+  "ipeds": "present",
+  "name": "Jackson State University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002410",
+  "qid": "Q1747601",
+  "reason": "one_to_one",
+  "unitid": "175856"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Wisconsin-Milwaukee",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003896",
+  "qid": "Q1755318",
+  "reason": "shared_opeid6",
+  "unitid": "240453"
+ },
+ {
+  "ipeds": "present",
+  "name": "Tennessee State University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003522",
+  "qid": "Q1782948",
+  "reason": "one_to_one",
+  "unitid": "221838"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Notre Dame",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001840",
+  "qid": "Q178848",
+  "reason": "shared_opeid6",
+  "unitid": "152080"
+ },
+ {
+  "ipeds": "present",
+  "name": "Hampton University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003714",
+  "qid": "Q1797817",
+  "reason": "one_to_one",
+  "unitid": "232265"
+ },
+ {
+  "ipeds": "present",
+  "name": "Nova Southeastern University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001509",
+  "qid": "Q1798499",
+  "reason": "one_to_one",
+  "unitid": "136215"
+ },
+ {
+  "ipeds": "present",
+  "name": "Rowan University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002609",
+  "qid": "Q1799872",
+  "reason": "one_to_one",
+  "unitid": "184782"
+ },
+ {
+  "ipeds": "present",
+  "name": "Louisiana Tech University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002008",
+  "qid": "Q1872239",
+  "reason": "one_to_one",
+  "unitid": "159647"
+ },
+ {
+  "ipeds": "present",
+  "name": "Icahn School of Medicine at Mount Sinai",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "007026",
+  "qid": "Q1950740",
+  "reason": "one_to_one",
+  "unitid": "193405"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Hawaii at Manoa",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001610",
+  "qid": "Q2000129",
+  "reason": "one_to_one",
+  "unitid": "141574"
+ },
+ {
+  "ipeds": "present",
+  "name": "Wright State University-Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003078",
+  "qid": "Q2002085",
+  "reason": "shared_opeid6",
+  "unitid": "206604"
+ },
+ {
+  "ipeds": "present",
+  "name": "Albert Einstein College of Medicine",
+  "noValid": [
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "042797",
+  "qid": "Q2030894",
+  "reason": "one_to_one",
+  "unitid": "385415"
+ },
+ {
+  "ipeds": "present",
+  "name": "Princeton University",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "002627",
+  "qid": "Q21578",
+  "reason": "one_to_one",
+  "unitid": "186131"
+ },
+ {
+  "ipeds": "present",
+  "name": "Purdue University-Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001825",
+  "qid": "Q217741",
+  "reason": "shared_opeid6",
+  "unitid": "243780"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Washington-Seattle Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003798",
+  "qid": "Q219563",
+  "reason": "shared_opeid6",
+  "unitid": "236948"
+ },
+ {
+  "ipeds": "present",
+  "name": "Texas Christian University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003636",
+  "qid": "Q2302280",
+  "reason": "shared_opeid6",
+  "unitid": "228875"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Pittsburgh-Pittsburgh Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003379",
+  "qid": "Q235034",
+  "reason": "shared_opeid6",
+  "unitid": "215293"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Minnesota-Twin Cities",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003969",
+  "qid": "Q238101",
+  "reason": "shared_opeid6",
+  "unitid": "174066"
+ },
+ {
+  "ipeds": "present",
+  "name": "Thomas Jefferson University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "012393",
+  "qid": "Q2471216",
+  "reason": "one_to_one",
+  "unitid": "216366"
+ },
+ {
+  "ipeds": "present",
+  "name": "The Rockefeller University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "002807",
+  "qid": "Q270272",
+  "reason": "one_to_one",
+  "unitid": "195049"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Texas Southwestern Medical Center",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "010019",
+  "qid": "Q2725999",
+  "reason": "one_to_one",
+  "unitid": "228635"
+ },
+ {
+  "ipeds": "present",
+  "name": "Oregon Health & Science University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "004882",
+  "qid": "Q282097",
+  "reason": "one_to_one",
+  "unitid": "209490"
+ },
+ {
+  "ipeds": "present",
+  "name": "Baylor College of Medicine",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "004949",
+  "qid": "Q2892284",
+  "reason": "one_to_one",
+  "unitid": "223223"
+ },
+ {
+  "ipeds": "present",
+  "name": "Ohio State University-Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003090",
+  "qid": "Q309331",
+  "reason": "shared_opeid6",
+  "unitid": "204796"
+ },
+ {
+  "ipeds": "present",
+  "name": "Florida Institute of Technology",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001469",
+  "qid": "Q3152650",
+  "reason": "shared_opeid6",
+  "unitid": "133881"
+ },
+ {
+  "ipeds": "present",
+  "name": "New Jersey Institute of Technology",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002621",
+  "qid": "Q3272013",
+  "reason": "one_to_one",
+  "unitid": "185828"
+ },
+ {
+  "ipeds": "present",
+  "name": "Upstate Medical University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002840",
+  "qid": "Q3297997",
+  "reason": "one_to_one",
+  "unitid": "196307"
+ },
+ {
+  "ipeds": "no_completions_file_row",
+  "name": "",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_1",
+   "CTOTALT_2"
+  ],
+  "opeid6": null,
+  "qid": "Q3443159",
+  "reason": "no_fos",
+  "unitid": "215132"
+ },
+ {
+  "ipeds": "present",
+  "name": "Northeastern University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "002199",
+  "qid": "Q37548",
+  "reason": "shared_opeid6",
+  "unitid": "167358"
+ },
+ {
+  "ipeds": "present",
+  "name": "The University of Texas Health Science Center at San Antonio",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003659",
+  "qid": "Q4005868",
+  "reason": "one_to_one",
+  "unitid": "228644"
+ },
+ {
+  "name": null,
+  "qid": "Q4114428",
+  "reason": "no_unitid"
+ },
+ {
+  "ipeds": "present",
+  "name": "New York Medical College",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "002784",
+  "qid": "Q4115972",
+  "reason": "one_to_one",
+  "unitid": "193830"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Maryland Baltimore",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002104",
+  "qid": "Q4119470",
+  "reason": "one_to_one",
+  "unitid": "163259"
+ },
+ {
+  "ipeds": "present",
+  "name": "Texas Tech University Health Sciences Center",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "010674",
+  "qid": "Q4119816",
+  "reason": "one_to_one",
+  "unitid": "229337"
+ },
+ {
+  "ipeds": "present",
+  "name": "Missouri University of Science and Technology",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002517",
+  "qid": "Q4380853",
+  "reason": "one_to_one",
+  "unitid": "178411"
+ },
+ {
+  "ipeds": "present",
+  "name": "Clark Atlanta University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001559",
+  "qid": "Q4572296",
+  "reason": "one_to_one",
+  "unitid": "138947"
+ },
+ {
+  "ipeds": "present",
+  "name": "Cornell University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "002711",
+  "qid": "Q49115",
+  "reason": "shared_opeid6",
+  "unitid": "190415"
+ },
+ {
+  "ipeds": "present",
+  "name": "Wesleyan University",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001424",
+  "qid": "Q49167",
+  "reason": "one_to_one",
+  "unitid": "130697"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Connecticut",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001417",
+  "qid": "Q49206",
+  "reason": "shared_opeid6",
+  "unitid": "129020"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of New Hampshire-Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "002589",
+  "qid": "Q49207",
+  "reason": "shared_opeid6",
+  "unitid": "183044"
+ },
+ {
+  "ipeds": "present",
+  "name": "Rensselaer Polytechnic Institute",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "002803",
+  "qid": "Q49211",
+  "reason": "shared_opeid6",
+  "unitid": "194824"
+ },
+ {
+  "ipeds": "present",
+  "name": "Texas A & M University-College Station",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003632",
+  "qid": "Q49212",
+  "reason": "shared_opeid6",
+  "unitid": "228723"
+ },
+ {
+  "ipeds": "present",
+  "name": "The University of Texas at Austin",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003658",
+  "qid": "Q49213",
+  "reason": "one_to_one",
+  "unitid": "228778"
+ },
+ {
+  "ipeds": "present",
+  "name": "San Jose State University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_4YR"
+  ],
+  "opeid6": "001155",
+  "qid": "Q498526",
+  "reason": "one_to_one",
+  "unitid": "122755"
+ },
+ {
+  "name": null,
+  "qid": "Q499451",
+  "reason": "no_unitid"
+ },
+ {
+  "ipeds": "present",
+  "name": "Claremont Graduate University",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN"
+  ],
+  "opeid6": "001169",
+  "qid": "Q50015",
+  "reason": "one_to_one",
+  "unitid": "112251"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Florida",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001535",
+  "qid": "Q501758",
+  "reason": "shared_opeid6",
+  "unitid": "134130"
+ },
+ {
+  "ipeds": "present",
+  "name": "Montclair State University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "002617",
+  "qid": "Q5018694",
+  "reason": "shared_opeid6",
+  "unitid": "185590"
+ },
+ {
+  "ipeds": "no_completions_file_row",
+  "name": "",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_1",
+   "CTOTALT_2"
+  ],
+  "opeid6": null,
+  "qid": "Q5021159",
+  "reason": "no_fos",
+  "unitid": "211361"
+ },
+ {
+  "ipeds": "no_completions_file_row",
+  "name": "Eastern Virginia Medical School",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_1",
+   "CTOTALT_2"
+  ],
+  "opeid6": "003728",
+  "qid": "Q5330559",
+  "reason": "shared_opeid6",
+  "unitid": "231970"
+ },
+ {
+  "ipeds": "present",
+  "name": "Haverford College",
+  "noValid": [
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003274",
+  "qid": "Q579611",
+  "reason": "one_to_one",
+  "unitid": "212911"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Missouri-Columbia",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002516",
+  "qid": "Q579968",
+  "reason": "one_to_one",
+  "unitid": "178396"
+ },
+ {
+  "ipeds": "present",
+  "name": "Miami University-Oxford",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003077",
+  "qid": "Q590643",
+  "reason": "shared_opeid6",
+  "unitid": "204024"
+ },
+ {
+  "ipeds": "present",
+  "name": "Washington State University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "003800",
+  "qid": "Q597236",
+  "reason": "shared_opeid6",
+  "unitid": "236939"
+ },
+ {
+  "ipeds": "present",
+  "name": "Drexel University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003256",
+  "qid": "Q603034",
+  "reason": "shared_opeid6",
+  "unitid": "212054"
+ },
+ {
+  "ipeds": "present",
+  "name": "Emory University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001564",
+  "qid": "Q621043",
+  "reason": "shared_opeid6",
+  "unitid": "139658"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Missouri-St Louis",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002519",
+  "qid": "Q625103",
+  "reason": "one_to_one",
+  "unitid": "178420"
+ },
+ {
+  "ipeds": "present",
+  "name": "Kettering University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002262",
+  "qid": "Q6395480",
+  "reason": "one_to_one",
+  "unitid": "169983"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Oklahoma-Norman Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003184",
+  "qid": "Q640652",
+  "reason": "shared_opeid6",
+  "unitid": "207500"
+ },
+ {
+  "name": null,
+  "qid": "Q6423659",
+  "reason": "no_unitid"
+ },
+ {
+  "ipeds": "present",
+  "name": "Babson College",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002121",
+  "qid": "Q650167",
+  "reason": "one_to_one",
+  "unitid": "164580"
+ },
+ {
+  "ipeds": "present",
+  "name": "Stevens Institute of Technology",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002639",
+  "qid": "Q657222",
+  "reason": "one_to_one",
+  "unitid": "186867"
+ },
+ {
+  "ipeds": "present",
+  "name": "Illinois Institute of Technology",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001691",
+  "qid": "Q659706",
+  "reason": "one_to_one",
+  "unitid": "145725"
+ },
+ {
+  "ipeds": "present",
+  "name": "Louisiana State University Health Sciences Center-Shreveport",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "008067",
+  "qid": "Q6689304",
+  "reason": "one_to_one",
+  "unitid": "435000"
+ },
+ {
+  "ipeds": "present",
+  "name": "Arizona State University Campus Immersion",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001081",
+  "qid": "Q670897",
+  "reason": "shared_opeid6",
+  "unitid": "104151"
+ },
+ {
+  "ipeds": "present",
+  "name": "Medical College of Wisconsin",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "024535",
+  "qid": "Q6806307",
+  "reason": "one_to_one",
+  "unitid": "239169"
+ },
+ {
+  "ipeds": "present",
+  "name": "Medical University of South Carolina",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003438",
+  "qid": "Q6806451",
+  "reason": "one_to_one",
+  "unitid": "218335"
+ },
+ {
+  "ipeds": "present",
+  "name": "Morehouse School of Medicine",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "024821",
+  "qid": "Q6911272",
+  "reason": "one_to_one",
+  "unitid": "140562"
+ },
+ {
+  "ipeds": "present",
+  "name": "Oklahoma State University Center for Health Sciences",
+  "noValid": [
+   "EARN_MDN_HI_1YR",
+   "EARN_NE_MDN_3YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "011282",
+  "qid": "Q7082377",
+  "reason": "one_to_one",
+  "unitid": "207315"
+ },
+ {
+  "ipeds": "present",
+  "name": "Pomona College",
+  "noValid": [
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001173",
+  "qid": "Q7227384",
+  "reason": "one_to_one",
+  "unitid": "121345"
+ },
+ {
+  "ipeds": "present",
+  "name": "Rosalind Franklin University of Medicine and Science",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "001659",
+  "qid": "Q7367225",
+  "reason": "one_to_one",
+  "unitid": "145558"
+ },
+ {
+  "ipeds": "present",
+  "name": "Pennsylvania State University-Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "003329",
+  "qid": "Q739627",
+  "reason": "shared_opeid6",
+  "unitid": "214777"
+ },
+ {
+  "ipeds": "present",
+  "name": "Oklahoma State University-Main Campus",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003170",
+  "qid": "Q749718",
+  "reason": "one_to_one",
+  "unitid": "207388"
+ },
+ {
+  "ipeds": "present",
+  "name": "Rush University",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "009800",
+  "qid": "Q750639",
+  "reason": "one_to_one",
+  "unitid": "148511"
+ },
+ {
+  "ipeds": "present",
+  "name": "South Dakota School of Mines and Technology",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "003470",
+  "qid": "Q7566983",
+  "reason": "one_to_one",
+  "unitid": "219347"
+ },
+ {
+  "ipeds": "present",
+  "name": "The College of New Jersey",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002642",
+  "qid": "Q7726772",
+  "reason": "one_to_one",
+  "unitid": "187134"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Baltimore",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "002102",
+  "qid": "Q7895109",
+  "reason": "one_to_one",
+  "unitid": "161873"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Nebraska Medical Center",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "006895",
+  "qid": "Q7895888",
+  "reason": "one_to_one",
+  "unitid": "181428"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of North Texas Health Science Center",
+  "noValid": [
+   "DEBT_ALL_STGP_ANY_MDN",
+   "CTOTALT_2"
+  ],
+  "opeid6": "009768",
+  "qid": "Q7895977",
+  "reason": "one_to_one",
+  "unitid": "228909"
+ },
+ {
+  "ipeds": "present",
+  "name": "The University of Tennessee Health Science Center",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "006725",
+  "qid": "Q7896420",
+  "reason": "one_to_one",
+  "unitid": "487010"
+ },
+ {
+  "ipeds": "present",
+  "name": "The University of Texas Health Science Center at Houston",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "004951",
+  "qid": "Q7896431",
+  "reason": "one_to_one",
+  "unitid": "229300"
+ },
+ {
+  "ipeds": "present",
+  "name": "Oregon State University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003210",
+  "qid": "Q861888",
+  "reason": "shared_opeid6",
+  "unitid": "209542"
+ },
+ {
+  "ipeds": "present",
+  "name": "Bowling Green State University-Main Campus",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "003018",
+  "qid": "Q895457",
+  "reason": "shared_opeid6",
+  "unitid": "201441"
+ },
+ {
+  "ipeds": "present",
+  "name": "San Diego State University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001151",
+  "qid": "Q913861",
+  "reason": "shared_opeid6",
+  "unitid": "122409"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of New Haven",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001397",
+  "qid": "Q917899",
+  "reason": "one_to_one",
+  "unitid": "129941"
+ },
+ {
+  "ipeds": "present",
+  "name": "The University of Texas Medical Branch at Galveston",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "004952",
+  "qid": "Q921264",
+  "reason": "one_to_one",
+  "unitid": "228653"
+ },
+ {
+  "ipeds": "present",
+  "name": "Clarkson University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "002699",
+  "qid": "Q931865",
+  "reason": "shared_opeid6",
+  "unitid": "190044"
+ },
+ {
+  "ipeds": "present",
+  "name": "University of Arkansas for Medical Sciences",
+  "noValid": [
+   "CTOTALT_2"
+  ],
+  "opeid6": "001109",
+  "qid": "Q941298",
+  "reason": "one_to_one",
+  "unitid": "106263"
+ },
+ {
+  "ipeds": "present",
+  "name": "Santa Clara University",
+  "noValid": [
+   "EARN_MDN_1YR",
+   "EARN_MDN_HI_1YR",
+   "EARN_MDN_HI_2YR",
+   "EARN_NE_MDN_3YR",
+   "EARN_MDN_4YR",
+   "EARN_MDN_5YR",
+   "EARN_MDN_7YR",
+   "DEBT_ALL_STGP_ANY_MDN",
+   "DEBT_ALL_STGP_EVAL_MDN"
+  ],
+  "opeid6": "001326",
+  "qid": "Q992830",
+  "reason": "shared_opeid6",
+  "unitid": "122931"
+ },
+ {
+  "ipeds": "present",
+  "name": "Bryn Mawr College",
+  "noValid": [
+   "EARN_MDN_1YR"
+  ],
+  "opeid6": "003237",
+  "qid": "Q995265",
+  "reason": "one_to_one",
+  "unitid": "211273"
+ }
+]

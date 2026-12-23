@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q940690",
+ "institutions": [
+  {
+   "directory": [
+    "002518",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "178402"
+   ],
+   "name": "University of Missouri-Kansas City",
+   "opeid6": "002518",
+   "ranges": {
+    "CTOTALT_1": [
+     17174958,
+     159
+    ],
+    "CTOTALT_2": [
+     2178308,
+     11
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     12912819,
+     167
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     12990366,
+     167
+    ],
+    "EARN_MDN_1YR": [
+     13119485,
+     167
+    ],
+    "EARN_MDN_4YR": [
+     13121132,
+     167
+    ],
+    "EARN_MDN_5YR": [
+     13121684,
+     167
+    ],
+    "EARN_MDN_7YR": [
+     13122982,
+     167
+    ],
+    "EARN_MDN_HI_1YR": [
+     13345495,
+     167
+    ],
+    "EARN_MDN_HI_2YR": [
+     13343155,
+     167
+    ],
+    "EARN_NE_MDN_3YR": [
+     13346752,
+     167
+    ]
+   },
+   "unitid": "178402",
+   "valid": {
+    "CTOTALT_1": 159,
+    "CTOTALT_2": 11,
+    "DEBT_ALL_STGP_ANY_MDN": 22,
+    "DEBT_ALL_STGP_EVAL_MDN": 36,
+    "EARN_MDN_1YR": 43,
+    "EARN_MDN_4YR": 40,
+    "EARN_MDN_5YR": 42,
+    "EARN_MDN_7YR": 39,
+    "EARN_MDN_HI_1YR": 39,
+    "EARN_MDN_HI_2YR": 50,
+    "EARN_NE_MDN_3YR": 35
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Missouri-Kansas City",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

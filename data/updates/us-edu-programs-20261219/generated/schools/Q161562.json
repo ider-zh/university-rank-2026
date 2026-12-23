@@ -1,0 +1,79 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q161562",
+ "institutions": [
+  {
+   "directory": [
+    "001131",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "110404"
+   ],
+   "name": "California Institute of Technology",
+   "opeid6": "001131",
+   "ranges": {
+    "CTOTALT_1": [
+     1579108,
+     94
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     1145568,
+     79
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     1152469,
+     79
+    ],
+    "EARN_MDN_1YR": [
+     1163741,
+     79
+    ],
+    "EARN_MDN_4YR": [
+     1163844,
+     79
+    ],
+    "EARN_MDN_5YR": [
+     1163878,
+     79
+    ],
+    "EARN_MDN_7YR": [
+     1163999,
+     79
+    ],
+    "EARN_MDN_HI_1YR": [
+     1183608,
+     79
+    ],
+    "EARN_MDN_HI_2YR": [
+     1183348,
+     79
+    ],
+    "EARN_NE_MDN_3YR": [
+     1183676,
+     79
+    ]
+   },
+   "unitid": "110404",
+   "valid": {
+    "CTOTALT_1": 94,
+    "EARN_MDN_1YR": 1,
+    "EARN_MDN_4YR": 2,
+    "EARN_MDN_5YR": 2,
+    "EARN_MDN_7YR": 1,
+    "EARN_MDN_HI_1YR": 2,
+    "EARN_MDN_HI_2YR": 2
+   }
+  }
+ ],
+ "item": "119",
+ "name": "California Institute of Technology",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

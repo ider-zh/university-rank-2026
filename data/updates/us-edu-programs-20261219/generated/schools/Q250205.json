@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q250205",
+ "institutions": [
+  {
+   "directory": [
+    "002243",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "169248"
+   ],
+   "name": "Central Michigan University",
+   "opeid6": "002243",
+   "ranges": {
+    "CTOTALT_1": [
+     14932413,
+     297
+    ],
+    "CTOTALT_2": [
+     1920622,
+     57
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     11343568,
+     211
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     11411692,
+     211
+    ],
+    "EARN_MDN_1YR": [
+     11525088,
+     211
+    ],
+    "EARN_MDN_4YR": [
+     11526608,
+     211
+    ],
+    "EARN_MDN_5YR": [
+     11527109,
+     211
+    ],
+    "EARN_MDN_7YR": [
+     11528217,
+     211
+    ],
+    "EARN_MDN_HI_1YR": [
+     11723853,
+     211
+    ],
+    "EARN_MDN_HI_2YR": [
+     11721790,
+     211
+    ],
+    "EARN_NE_MDN_3YR": [
+     11724973,
+     211
+    ]
+   },
+   "unitid": "169248",
+   "valid": {
+    "CTOTALT_1": 297,
+    "CTOTALT_2": 57,
+    "DEBT_ALL_STGP_ANY_MDN": 48,
+    "DEBT_ALL_STGP_EVAL_MDN": 64,
+    "EARN_MDN_1YR": 74,
+    "EARN_MDN_4YR": 80,
+    "EARN_MDN_5YR": 75,
+    "EARN_MDN_7YR": 74,
+    "EARN_MDN_HI_1YR": 76,
+    "EARN_MDN_HI_2YR": 81,
+    "EARN_NE_MDN_3YR": 72
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Central Michigan University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q860527",
+ "institutions": [
+  {
+   "directory": [
+    "003594",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "227216"
+   ],
+   "name": "University of North Texas",
+   "opeid6": "003594",
+   "ranges": {
+    "CTOTALT_1": [
+     30305670,
+     284
+    ],
+    "CTOTALT_2": [
+     3689858,
+     26
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     21110007,
+     228
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21236689,
+     228
+    ],
+    "EARN_MDN_1YR": [
+     21447638,
+     228
+    ],
+    "EARN_MDN_4YR": [
+     21450175,
+     228
+    ],
+    "EARN_MDN_5YR": [
+     21451116,
+     228
+    ],
+    "EARN_MDN_7YR": [
+     21453134,
+     228
+    ],
+    "EARN_MDN_HI_1YR": [
+     21816164,
+     228
+    ],
+    "EARN_MDN_HI_2YR": [
+     21812398,
+     228
+    ],
+    "EARN_NE_MDN_3YR": [
+     21818250,
+     228
+    ]
+   },
+   "unitid": "227216",
+   "valid": {
+    "CTOTALT_1": 284,
+    "CTOTALT_2": 26,
+    "DEBT_ALL_STGP_ANY_MDN": 59,
+    "DEBT_ALL_STGP_EVAL_MDN": 86,
+    "EARN_MDN_1YR": 103,
+    "EARN_MDN_4YR": 83,
+    "EARN_MDN_5YR": 83,
+    "EARN_MDN_7YR": 75,
+    "EARN_MDN_HI_1YR": 80,
+    "EARN_MDN_HI_2YR": 94,
+    "EARN_NE_MDN_3YR": 76
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of North Texas",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

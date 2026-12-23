@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q875637",
+ "institutions": [
+  {
+   "directory": [
+    "003705",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "231624"
+   ],
+   "name": "William & Mary",
+   "opeid6": "003705",
+   "ranges": {
+    "CTOTALT_1": [
+     32816681,
+     83
+    ],
+    "CTOTALT_2": [
+     3889330,
+     36
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23004518,
+     87
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23142467,
+     87
+    ],
+    "EARN_MDN_1YR": [
+     23372341,
+     87
+    ],
+    "EARN_MDN_4YR": [
+     23375139,
+     87
+    ],
+    "EARN_MDN_5YR": [
+     23376161,
+     87
+    ],
+    "EARN_MDN_7YR": [
+     23378391,
+     87
+    ],
+    "EARN_MDN_HI_1YR": [
+     23773378,
+     87
+    ],
+    "EARN_MDN_HI_2YR": [
+     23769337,
+     87
+    ],
+    "EARN_NE_MDN_3YR": [
+     23775642,
+     87
+    ]
+   },
+   "unitid": "231624",
+   "valid": {
+    "CTOTALT_1": 83,
+    "CTOTALT_2": 36,
+    "DEBT_ALL_STGP_ANY_MDN": 20,
+    "DEBT_ALL_STGP_EVAL_MDN": 29,
+    "EARN_MDN_1YR": 27,
+    "EARN_MDN_4YR": 29,
+    "EARN_MDN_5YR": 28,
+    "EARN_MDN_7YR": 26,
+    "EARN_MDN_HI_1YR": 25,
+    "EARN_MDN_HI_2YR": 29,
+    "EARN_NE_MDN_3YR": 21
+   }
+  }
+ ],
+ "item": "119",
+ "name": "William & Mary",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

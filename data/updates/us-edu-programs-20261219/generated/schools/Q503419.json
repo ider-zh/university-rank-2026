@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q503419",
+ "institutions": [
+  {
+   "directory": [
+    "001083",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "104179"
+   ],
+   "name": "University of Arizona",
+   "opeid6": "001083",
+   "ranges": {
+    "CTOTALT_1": [
+     982902,
+     570
+    ],
+    "CTOTALT_2": [
+     62656,
+     76
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     636774,
+     431
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     640613,
+     431
+    ],
+    "EARN_MDN_1YR": [
+     646753,
+     431
+    ],
+    "EARN_MDN_4YR": [
+     646813,
+     431
+    ],
+    "EARN_MDN_5YR": [
+     646823,
+     431
+    ],
+    "EARN_MDN_7YR": [
+     646902,
+     431
+    ],
+    "EARN_MDN_HI_1YR": [
+     657834,
+     431
+    ],
+    "EARN_MDN_HI_2YR": [
+     657726,
+     431
+    ],
+    "EARN_NE_MDN_3YR": [
+     657887,
+     431
+    ]
+   },
+   "unitid": "104179",
+   "valid": {
+    "CTOTALT_1": 570,
+    "CTOTALT_2": 76,
+    "DEBT_ALL_STGP_ANY_MDN": 73,
+    "DEBT_ALL_STGP_EVAL_MDN": 98,
+    "EARN_MDN_1YR": 115,
+    "EARN_MDN_4YR": 98,
+    "EARN_MDN_5YR": 98,
+    "EARN_MDN_7YR": 106,
+    "EARN_MDN_HI_1YR": 100,
+    "EARN_MDN_HI_2YR": 122,
+    "EARN_NE_MDN_3YR": 92
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Arizona",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

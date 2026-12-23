@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q74343",
+ "institutions": [
+  {
+   "directory": [
+    "003258",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "212106"
+   ],
+   "name": "Duquesne University",
+   "opeid6": "003258",
+   "ranges": {
+    "CTOTALT_1": [
+     27031438,
+     183
+    ],
+    "CTOTALT_2": [
+     3291544,
+     29
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     18776291,
+     148
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     18889007,
+     148
+    ],
+    "EARN_MDN_1YR": [
+     19076725,
+     148
+    ],
+    "EARN_MDN_4YR": [
+     19078965,
+     148
+    ],
+    "EARN_MDN_5YR": [
+     19079809,
+     148
+    ],
+    "EARN_MDN_7YR": [
+     19081610,
+     148
+    ],
+    "EARN_MDN_HI_1YR": [
+     19404668,
+     148
+    ],
+    "EARN_MDN_HI_2YR": [
+     19401382,
+     148
+    ],
+    "EARN_NE_MDN_3YR": [
+     19406580,
+     148
+    ]
+   },
+   "unitid": "212106",
+   "valid": {
+    "CTOTALT_1": 183,
+    "CTOTALT_2": 29,
+    "DEBT_ALL_STGP_ANY_MDN": 28,
+    "DEBT_ALL_STGP_EVAL_MDN": 37,
+    "EARN_MDN_1YR": 43,
+    "EARN_MDN_4YR": 52,
+    "EARN_MDN_5YR": 45,
+    "EARN_MDN_7YR": 49,
+    "EARN_MDN_HI_1YR": 40,
+    "EARN_MDN_HI_2YR": 52,
+    "EARN_NE_MDN_3YR": 38
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Duquesne University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,43 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1509333",
+ "institutions": [
+  {
+   "directory": [
+    "001574",
+    "2",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "shared_opeid6",
+   "memberUnitids": [
+    "139940",
+    "244437"
+   ],
+   "name": "Georgia State University",
+   "opeid6": "001574",
+   "ranges": {
+    "CTOTALT_1": [
+     7760739,
+     300
+    ],
+    "CTOTALT_2": [
+     1015750,
+     2
+    ]
+   },
+   "unitid": "139940",
+   "valid": {
+    "CTOTALT_1": 300,
+    "CTOTALT_2": 2
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Georgia State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

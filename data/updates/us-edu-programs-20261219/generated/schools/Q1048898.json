@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1048898",
+ "institutions": [
+  {
+   "directory": [
+    "003696",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "231174"
+   ],
+   "name": "University of Vermont",
+   "opeid6": "003696",
+   "ranges": {
+    "CTOTALT_1": [
+     32717882,
+     208
+    ],
+    "CTOTALT_2": [
+     3886960,
+     5
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     22921071,
+     169
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23058515,
+     169
+    ],
+    "EARN_MDN_1YR": [
+     23287554,
+     169
+    ],
+    "EARN_MDN_4YR": [
+     23290352,
+     169
+    ],
+    "EARN_MDN_5YR": [
+     23291365,
+     169
+    ],
+    "EARN_MDN_7YR": [
+     23293586,
+     169
+    ],
+    "EARN_MDN_HI_1YR": [
+     23687121,
+     169
+    ],
+    "EARN_MDN_HI_2YR": [
+     23683098,
+     169
+    ],
+    "EARN_NE_MDN_3YR": [
+     23689376,
+     169
+    ]
+   },
+   "unitid": "231174",
+   "valid": {
+    "CTOTALT_1": 208,
+    "CTOTALT_2": 5,
+    "DEBT_ALL_STGP_ANY_MDN": 39,
+    "DEBT_ALL_STGP_EVAL_MDN": 47,
+    "EARN_MDN_1YR": 48,
+    "EARN_MDN_4YR": 54,
+    "EARN_MDN_5YR": 49,
+    "EARN_MDN_7YR": 42,
+    "EARN_MDN_HI_1YR": 48,
+    "EARN_MDN_HI_2YR": 48,
+    "EARN_NE_MDN_3YR": 39
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Vermont",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

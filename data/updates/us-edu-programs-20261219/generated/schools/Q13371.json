@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q13371",
+ "institutions": [
+  {
+   "directory": [
+    "002155",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "166027"
+   ],
+   "name": "Harvard University",
+   "opeid6": "002155",
+   "ranges": {
+    "CTOTALT_1": [
+     13868881,
+     490
+    ],
+    "CTOTALT_2": [
+     1746187,
+     43
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     10553821,
+     317
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     10617172,
+     317
+    ],
+    "EARN_MDN_1YR": [
+     10722578,
+     317
+    ],
+    "EARN_MDN_4YR": [
+     10723978,
+     317
+    ],
+    "EARN_MDN_5YR": [
+     10724453,
+     317
+    ],
+    "EARN_MDN_7YR": [
+     10725521,
+     317
+    ],
+    "EARN_MDN_HI_1YR": [
+     10907590,
+     317
+    ],
+    "EARN_MDN_HI_2YR": [
+     10905622,
+     317
+    ],
+    "EARN_NE_MDN_3YR": [
+     10908617,
+     317
+    ]
+   },
+   "unitid": "166027",
+   "valid": {
+    "CTOTALT_1": 490,
+    "CTOTALT_2": 43,
+    "DEBT_ALL_STGP_ANY_MDN": 8,
+    "DEBT_ALL_STGP_EVAL_MDN": 30,
+    "EARN_MDN_1YR": 50,
+    "EARN_MDN_4YR": 46,
+    "EARN_MDN_5YR": 43,
+    "EARN_MDN_7YR": 39,
+    "EARN_MDN_HI_1YR": 37,
+    "EARN_MDN_HI_2YR": 50,
+    "EARN_NE_MDN_3YR": 38
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Harvard University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

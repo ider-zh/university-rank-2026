@@ -1,0 +1,214 @@
+{
+ "item": "105",
+ "notes": [
+  "IPEDS Finance/SFA provisional data files carry no explicit PrivacySuppressed marker; blank cells (imputation flag A=not-applicable) are recorded as missing, a literal 0 as zero.",
+  "GASB public (F1A) and FASB private (F2) are mutually exclusive; for-profit (F3) has no endowment columns.",
+  "University of Colorado campuses (126562/126580/126614) report F1FHA=2 (no own endowment; held at system level), so F1H01/F1H02 are not applicable."
+ ],
+ "endowmentReconciliation": {
+  "mismatchCount": 20,
+  "mismatches": [
+   {
+    "unitid": "104151",
+    "side": "begin",
+    "ipedsField": "F1H01",
+    "ipedsValue": 1467451000.0,
+    "scorecardField": "ENDOWBEGIN",
+    "scorecardValue": 1217984330.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "104151",
+    "side": "end",
+    "ipedsField": "F1H02",
+    "ipedsValue": 1592168000.0,
+    "scorecardField": "ENDOWEND",
+    "scorecardValue": 1321499440.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "129020",
+    "side": "begin",
+    "ipedsField": "F1H01",
+    "ipedsValue": 566178813.0,
+    "scorecardField": "ENDOWBEGIN",
+    "scorecardValue": 546249320.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "129020",
+    "side": "end",
+    "ipedsField": "F1H02",
+    "ipedsValue": 622770599.0,
+    "scorecardField": "ENDOWEND",
+    "scorecardValue": 600849076.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "167358",
+    "side": "begin",
+    "ipedsField": "F2H01",
+    "ipedsValue": 1681982000.0,
+    "scorecardField": "ENDOWBEGIN",
+    "scorecardValue": 1553646774.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "167358",
+    "side": "end",
+    "ipedsField": "F2H02",
+    "ipedsValue": 1852620000.0,
+    "scorecardField": "ENDOWEND",
+    "scorecardValue": 1711265094.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "200800",
+    "side": "begin",
+    "ipedsField": "F1H01",
+    "ipedsValue": 320226914.0,
+    "scorecardField": "ENDOWBEGIN",
+    "scorecardValue": 304215569.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "200800",
+    "side": "end",
+    "ipedsField": "F1H02",
+    "ipedsValue": 351635016.0,
+    "scorecardField": "ENDOWEND",
+    "scorecardValue": 334053266.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "209542",
+    "side": "begin",
+    "ipedsField": "F1H01",
+    "ipedsValue": 956459565.0,
+    "scorecardField": "ENDOWBEGIN",
+    "scorecardValue": 946894970.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "209542",
+    "side": "end",
+    "ipedsField": "F1H02",
+    "ipedsValue": 1038691221.0,
+    "scorecardField": "ENDOWEND",
+    "scorecardValue": 1028304309.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "214777",
+    "side": "begin",
+    "ipedsField": "F2H01",
+    "ipedsValue": 4427942000.0,
+    "scorecardField": "ENDOWBEGIN",
+    "scorecardValue": 3906330441.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "214777",
+    "side": "end",
+    "ipedsField": "F2H02",
+    "ipedsValue": 4750032000.0,
+    "scorecardField": "ENDOWEND",
+    "scorecardValue": 4190478239.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "231970",
+    "side": "begin",
+    "ipedsField": "F2H01",
+    "ipedsValue": 148452972.0,
+    "scorecardField": "ENDOWBEGIN",
+    "scorecardValue": 137625711.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "231970",
+    "side": "end",
+    "ipedsField": "F2H02",
+    "ipedsValue": 160004549.0,
+    "scorecardField": "ENDOWEND",
+    "scorecardValue": 148452972.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "236948",
+    "side": "begin",
+    "ipedsField": "F1H01",
+    "ipedsValue": 4918572705.0,
+    "scorecardField": "ENDOWBEGIN",
+    "scorecardValue": 4721829797.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "236948",
+    "side": "end",
+    "ipedsField": "F1H02",
+    "ipedsValue": 5565903487.0,
+    "scorecardField": "ENDOWEND",
+    "scorecardValue": 5343267349.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "238032",
+    "side": "begin",
+    "ipedsField": "F1H01",
+    "ipedsValue": 852280261.0,
+    "scorecardField": "ENDOWBEGIN",
+    "scorecardValue": 826711854.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "238032",
+    "side": "end",
+    "ipedsField": "F1H02",
+    "ipedsValue": 861602738.0,
+    "scorecardField": "ENDOWEND",
+    "scorecardValue": 835754657.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "240453",
+    "side": "begin",
+    "ipedsField": "F1H01",
+    "ipedsValue": 239036737.0,
+    "scorecardField": "ENDOWBEGIN",
+    "scorecardValue": 236646370.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   },
+   {
+    "unitid": "240453",
+    "side": "end",
+    "ipedsField": "F1H02",
+    "ipedsValue": 260363469.0,
+    "scorecardField": "ENDOWEND",
+    "scorecardValue": 257759835.0,
+    "ipedsStatus": "value",
+    "scorecardStatus": "value"
+   }
+  ],
+  "note": "Every mismatch has Scorecard < IPEDS and is consistent with Scorecard's MRC endowment being one fiscal year behind the IPEDS FY2024 provisional release (e.g. EVMS 231970: Scorecard ENDOWEND == IPEDS FY2024 F1H01)."
+ }
+}

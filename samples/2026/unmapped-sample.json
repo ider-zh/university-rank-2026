@@ -1,0 +1,39 @@
+{
+  "query": "/v1/unmapped?limit=5",
+  "response": {
+    "total": 2810,
+    "returned": 5,
+    "schools": [
+      {
+        "id": 122,
+        "title": "吉林大学",
+        "province": "吉林",
+        "lines": 2627
+      },
+      {
+        "id": 265,
+        "title": "四川师范大学",
+        "province": "四川",
+        "lines": 2016
+      },
+      {
+        "id": 504,
+        "title": "海南大学",
+        "province": "海南",
+        "lines": 1984
+      },
+      {
+        "id": 32,
+        "title": "内蒙古大学",
+        "province": "内蒙古",
+        "lines": 1837
+      },
+      {
+        "id": 277,
+        "title": "中北大学",
+        "province": "山西",
+        "lines": 1832
+      }
+    ]
+  }
+}

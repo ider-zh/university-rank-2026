@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1472358",
+ "institutions": [
+  {
+   "directory": [
+    "003652",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "225511"
+   ],
+   "name": "University of Houston",
+   "opeid6": "003652",
+   "ranges": {
+    "CTOTALT_1": [
+     30137292,
+     238
+    ],
+    "CTOTALT_2": [
+     3673254,
+     27
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20955958,
+     196
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21081735,
+     196
+    ],
+    "EARN_MDN_1YR": [
+     21291161,
+     196
+    ],
+    "EARN_MDN_4YR": [
+     21293675,
+     196
+    ],
+    "EARN_MDN_5YR": [
+     21294590,
+     196
+    ],
+    "EARN_MDN_7YR": [
+     21296605,
+     196
+    ],
+    "EARN_MDN_HI_1YR": [
+     21656994,
+     196
+    ],
+    "EARN_MDN_HI_2YR": [
+     21653269,
+     196
+    ],
+    "EARN_NE_MDN_3YR": [
+     21659066,
+     196
+    ]
+   },
+   "unitid": "225511",
+   "valid": {
+    "CTOTALT_1": 238,
+    "CTOTALT_2": 27,
+    "DEBT_ALL_STGP_ANY_MDN": 50,
+    "DEBT_ALL_STGP_EVAL_MDN": 71,
+    "EARN_MDN_1YR": 77,
+    "EARN_MDN_4YR": 84,
+    "EARN_MDN_5YR": 85,
+    "EARN_MDN_7YR": 76,
+    "EARN_MDN_HI_1YR": 86,
+    "EARN_MDN_HI_2YR": 88,
+    "EARN_NE_MDN_3YR": 72
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Houston",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1052208",
+ "institutions": [
+  {
+   "directory": [
+    "002654",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "187967"
+   ],
+   "name": "New Mexico Institute of Mining and Technology",
+   "opeid6": "002654",
+   "ranges": {
+    "CTOTALT_1": [
+     19243503,
+     69
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     14437302,
+     68
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     14524025,
+     68
+    ],
+    "EARN_MDN_1YR": [
+     14668421,
+     68
+    ],
+    "EARN_MDN_4YR": [
+     14670187,
+     68
+    ],
+    "EARN_MDN_5YR": [
+     14670840,
+     68
+    ],
+    "EARN_MDN_7YR": [
+     14672189,
+     68
+    ],
+    "EARN_MDN_HI_1YR": [
+     14920491,
+     68
+    ],
+    "EARN_MDN_HI_2YR": [
+     14917886,
+     68
+    ],
+    "EARN_NE_MDN_3YR": [
+     14921894,
+     68
+    ]
+   },
+   "unitid": "187967",
+   "valid": {
+    "CTOTALT_1": 69,
+    "DEBT_ALL_STGP_ANY_MDN": 2,
+    "DEBT_ALL_STGP_EVAL_MDN": 2,
+    "EARN_MDN_1YR": 4,
+    "EARN_MDN_4YR": 7,
+    "EARN_MDN_5YR": 8,
+    "EARN_MDN_7YR": 1,
+    "EARN_MDN_HI_1YR": 7,
+    "EARN_MDN_HI_2YR": 2,
+    "EARN_NE_MDN_3YR": 2
+   }
+  }
+ ],
+ "item": "119",
+ "name": "New Mexico Institute of Mining and Technology",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q41506",
+ "institutions": [
+  {
+   "directory": [
+    "001305",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "243744"
+   ],
+   "name": "Stanford University",
+   "opeid6": "001305",
+   "ranges": {
+    "CTOTALT_1": [
+     35269600,
+     250
+    ],
+    "CTOTALT_2": [
+     4213930,
+     28
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     24372592,
+     190
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     24518721,
+     190
+    ],
+    "EARN_MDN_1YR": [
+     24762312,
+     190
+    ],
+    "EARN_MDN_4YR": [
+     24765289,
+     190
+    ],
+    "EARN_MDN_5YR": [
+     24766366,
+     190
+    ],
+    "EARN_MDN_7YR": [
+     24768773,
+     190
+    ],
+    "EARN_MDN_HI_1YR": [
+     25187255,
+     190
+    ],
+    "EARN_MDN_HI_2YR": [
+     25182985,
+     190
+    ],
+    "EARN_NE_MDN_3YR": [
+     25189624,
+     190
+    ]
+   },
+   "unitid": "243744",
+   "valid": {
+    "CTOTALT_1": 250,
+    "CTOTALT_2": 28,
+    "DEBT_ALL_STGP_ANY_MDN": 4,
+    "DEBT_ALL_STGP_EVAL_MDN": 14,
+    "EARN_MDN_1YR": 26,
+    "EARN_MDN_4YR": 27,
+    "EARN_MDN_5YR": 28,
+    "EARN_MDN_7YR": 27,
+    "EARN_MDN_HI_1YR": 28,
+    "EARN_MDN_HI_2YR": 36,
+    "EARN_NE_MDN_3YR": 21
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Stanford University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

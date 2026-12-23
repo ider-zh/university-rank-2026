@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q65379",
+ "institutions": [
+  {
+   "directory": [
+    "003754",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "233921"
+   ],
+   "name": "Virginia Polytechnic Institute and State University",
+   "opeid6": "003754",
+   "ranges": {
+    "CTOTALT_1": [
+     33295443,
+     279
+    ],
+    "CTOTALT_2": [
+     3963731,
+     5
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23337723,
+     256
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23477645,
+     256
+    ],
+    "EARN_MDN_1YR": [
+     23710875,
+     256
+    ],
+    "EARN_MDN_4YR": [
+     23713741,
+     256
+    ],
+    "EARN_MDN_5YR": [
+     23714791,
+     256
+    ],
+    "EARN_MDN_7YR": [
+     23717055,
+     256
+    ],
+    "EARN_MDN_HI_1YR": [
+     24117707,
+     256
+    ],
+    "EARN_MDN_HI_2YR": [
+     24113589,
+     256
+    ],
+    "EARN_NE_MDN_3YR": [
+     24120001,
+     256
+    ]
+   },
+   "unitid": "233921",
+   "valid": {
+    "CTOTALT_1": 279,
+    "CTOTALT_2": 5,
+    "DEBT_ALL_STGP_ANY_MDN": 61,
+    "DEBT_ALL_STGP_EVAL_MDN": 74,
+    "EARN_MDN_1YR": 86,
+    "EARN_MDN_4YR": 84,
+    "EARN_MDN_5YR": 88,
+    "EARN_MDN_7YR": 79,
+    "EARN_MDN_HI_1YR": 72,
+    "EARN_MDN_HI_2YR": 82,
+    "EARN_NE_MDN_3YR": 72
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Virginia Polytechnic Institute and State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1780816",
+ "institutions": [
+  {
+   "directory": [
+    "002835",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "196060"
+   ],
+   "name": "University at Albany",
+   "opeid6": "002835",
+   "ranges": {
+    "CTOTALT_1": [
+     21628746,
+     306
+    ],
+    "CTOTALT_2": [
+     2617765,
+     39
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     15880397,
+     223
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15975759,
+     223
+    ],
+    "EARN_MDN_1YR": [
+     16134597,
+     223
+    ],
+    "EARN_MDN_4YR": [
+     16136551,
+     223
+    ],
+    "EARN_MDN_5YR": [
+     16137278,
+     223
+    ],
+    "EARN_MDN_7YR": [
+     16138752,
+     223
+    ],
+    "EARN_MDN_HI_1YR": [
+     16412152,
+     223
+    ],
+    "EARN_MDN_HI_2YR": [
+     16409305,
+     223
+    ],
+    "EARN_NE_MDN_3YR": [
+     16413671,
+     223
+    ]
+   },
+   "unitid": "196060",
+   "valid": {
+    "CTOTALT_1": 306,
+    "CTOTALT_2": 39,
+    "DEBT_ALL_STGP_ANY_MDN": 31,
+    "DEBT_ALL_STGP_EVAL_MDN": 43,
+    "EARN_MDN_1YR": 47,
+    "EARN_MDN_4YR": 53,
+    "EARN_MDN_5YR": 55,
+    "EARN_MDN_7YR": 36,
+    "EARN_MDN_HI_1YR": 49,
+    "EARN_MDN_HI_2YR": 37,
+    "EARN_NE_MDN_3YR": 29
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University at Albany",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

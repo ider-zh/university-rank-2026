@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1065809",
+ "institutions": [
+  {
+   "directory": [
+    "009635",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "133951"
+   ],
+   "name": "Florida International University",
+   "opeid6": "009635",
+   "ranges": {
+    "CTOTALT_1": [
+     6528415,
+     273
+    ],
+    "CTOTALT_2": [
+     876764,
+     34
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     5045553,
+     238
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     5075877,
+     238
+    ],
+    "EARN_MDN_1YR": [
+     5126323,
+     238
+    ],
+    "EARN_MDN_4YR": [
+     5127156,
+     238
+    ],
+    "EARN_MDN_5YR": [
+     5127391,
+     238
+    ],
+    "EARN_MDN_7YR": [
+     5127990,
+     238
+    ],
+    "EARN_MDN_HI_1YR": [
+     5214692,
+     238
+    ],
+    "EARN_MDN_HI_2YR": [
+     5213687,
+     238
+    ],
+    "EARN_NE_MDN_3YR": [
+     5215172,
+     238
+    ]
+   },
+   "unitid": "133951",
+   "valid": {
+    "CTOTALT_1": 273,
+    "CTOTALT_2": 34,
+    "DEBT_ALL_STGP_ANY_MDN": 55,
+    "DEBT_ALL_STGP_EVAL_MDN": 95,
+    "EARN_MDN_1YR": 109,
+    "EARN_MDN_4YR": 85,
+    "EARN_MDN_5YR": 83,
+    "EARN_MDN_7YR": 72,
+    "EARN_MDN_HI_1YR": 81,
+    "EARN_MDN_HI_2YR": 84,
+    "EARN_NE_MDN_3YR": 67
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Florida International University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

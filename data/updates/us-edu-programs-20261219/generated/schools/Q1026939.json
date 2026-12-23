@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1026939",
+ "institutions": [
+  {
+   "directory": [
+    "001153",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "110608"
+   ],
+   "name": "California State University-Northridge",
+   "opeid6": "001153",
+   "ranges": {
+    "CTOTALT_1": [
+     2049489,
+     180
+    ],
+    "CTOTALT_2": [
+     203431,
+     28
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     1614060,
+     164
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     1623765,
+     164
+    ],
+    "EARN_MDN_1YR": [
+     1639727,
+     164
+    ],
+    "EARN_MDN_4YR": [
+     1639954,
+     164
+    ],
+    "EARN_MDN_5YR": [
+     1640016,
+     164
+    ],
+    "EARN_MDN_7YR": [
+     1640220,
+     164
+    ],
+    "EARN_MDN_HI_1YR": [
+     1667960,
+     164
+    ],
+    "EARN_MDN_HI_2YR": [
+     1667601,
+     164
+    ],
+    "EARN_NE_MDN_3YR": [
+     1668088,
+     164
+    ]
+   },
+   "unitid": "110608",
+   "valid": {
+    "CTOTALT_1": 180,
+    "CTOTALT_2": 28,
+    "DEBT_ALL_STGP_ANY_MDN": 40,
+    "DEBT_ALL_STGP_EVAL_MDN": 47,
+    "EARN_MDN_1YR": 76,
+    "EARN_MDN_4YR": 78,
+    "EARN_MDN_5YR": 75,
+    "EARN_MDN_7YR": 78,
+    "EARN_MDN_HI_1YR": 77,
+    "EARN_MDN_HI_2YR": 81,
+    "EARN_NE_MDN_3YR": 66
+   }
+  }
+ ],
+ "item": "119",
+ "name": "California State University-Northridge",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

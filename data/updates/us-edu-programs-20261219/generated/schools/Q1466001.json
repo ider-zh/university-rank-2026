@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1466001",
+ "institutions": [
+  {
+   "directory": [
+    "003388",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "216597"
+   ],
+   "name": "Villanova University",
+   "opeid6": "003388",
+   "ranges": {
+    "CTOTALT_1": [
+     28302823,
+     192
+    ],
+    "CTOTALT_2": [
+     3427814,
+     36
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     19420551,
+     160
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     19537147,
+     160
+    ],
+    "EARN_MDN_1YR": [
+     19731303,
+     160
+    ],
+    "EARN_MDN_4YR": [
+     19733619,
+     160
+    ],
+    "EARN_MDN_5YR": [
+     19734501,
+     160
+    ],
+    "EARN_MDN_7YR": [
+     19736314,
+     160
+    ],
+    "EARN_MDN_HI_1YR": [
+     20070387,
+     160
+    ],
+    "EARN_MDN_HI_2YR": [
+     20066966,
+     160
+    ],
+    "EARN_NE_MDN_3YR": [
+     20072327,
+     160
+    ]
+   },
+   "unitid": "216597",
+   "valid": {
+    "CTOTALT_1": 192,
+    "CTOTALT_2": 36,
+    "DEBT_ALL_STGP_ANY_MDN": 28,
+    "DEBT_ALL_STGP_EVAL_MDN": 35,
+    "EARN_MDN_1YR": 48,
+    "EARN_MDN_4YR": 44,
+    "EARN_MDN_5YR": 45,
+    "EARN_MDN_7YR": 36,
+    "EARN_MDN_HI_1YR": 43,
+    "EARN_MDN_HI_2YR": 39,
+    "EARN_NE_MDN_3YR": 28
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Villanova University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

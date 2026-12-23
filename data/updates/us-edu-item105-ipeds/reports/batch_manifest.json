@@ -1,0 +1,198 @@
+{
+ "batchId": "us-edu-item105-ipeds",
+ "item": "105",
+ "createdUtc": "2026-12-18T12:03:10Z",
+ "parserVersion": "us-edu-ipeds-1.0",
+ "status": "display-only-not-scored",
+ "intake": "display-only; not injected into scoring",
+ "mapping": {
+  "universe": 350,
+  "matched": 347,
+  "unmapped": [
+   "Q4114428",
+   "Q499451",
+   "Q6423659"
+  ],
+  "oneToMany": {}
+ },
+ "financeCoverage": {
+  "gasb": 214,
+  "fasb": 130,
+  "forProfit": 0,
+  "noFinanceFiling": [
+   "119678",
+   "211361",
+   "215132"
+  ]
+ },
+ "studentAidCoverage": {
+  "withSfa": 331,
+  "withoutSfa": [
+   "110699",
+   "112251",
+   "119678",
+   "140562",
+   "145558",
+   "193405",
+   "193830",
+   "195049",
+   "207315",
+   "211361",
+   "215132",
+   "223223",
+   "228635",
+   "231970",
+   "239169",
+   "385415"
+  ]
+ },
+ "sources": [
+  {
+   "role": "ipeds_finance",
+   "table": "F2324_F1A",
+   "standard": "GASB",
+   "fiscalYear": "2024",
+   "file": "data\\updates\\us-edu-item105-ipeds\\imported\\f2324_f1a.csv",
+   "sha256": "1dc5640f5a3134fe8311d3cfd9b10fff1e2736ce36e4fbd5db49191d219dad00",
+   "rows": 1911,
+   "columns": 288
+  },
+  {
+   "role": "ipeds_finance",
+   "table": "F2324_F2",
+   "standard": "FASB",
+   "fiscalYear": "2024",
+   "file": "data\\updates\\us-edu-item105-ipeds\\imported\\f2324_f2.csv",
+   "sha256": "40a5cb8c79ad823f3e0d0e33017726e6e43e333216353795d376779bcd0caa97",
+   "rows": 1750,
+   "columns": 340
+  },
+  {
+   "role": "ipeds_finance",
+   "table": "F2324_F3",
+   "standard": "FASB (for-profit)",
+   "fiscalYear": "2024",
+   "file": "data\\updates\\us-edu-item105-ipeds\\imported\\f2324_f3.csv",
+   "sha256": "6ac08e9ebf3108edf8d6a20e9d9d2678913c967a8f58f679c6f909fa5b7ce621",
+   "rows": 2046,
+   "columns": 208
+  },
+  {
+   "role": "ipeds_student_aid",
+   "table": "SFA2324",
+   "academicYear": "2023-24",
+   "file": "data\\updates\\us-edu-item105-ipeds\\imported\\sfa2324.csv",
+   "sha256": "6ec14944821acec323851c95c4dd222b291c273ac7c16e8b1e08e813d2abeca3",
+   "rows": 5575,
+   "columns": 183
+  }
+ ],
+ "fieldStates": {
+  "gift": {
+   "value": 331,
+   "zero": 13,
+   "missing": 3,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "endowBegin": {
+   "value": 341,
+   "zero": 0,
+   "missing": 6,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "endowEnd": {
+   "value": 341,
+   "zero": 0,
+   "missing": 6,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "PGRNT_N": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "PGRNT_P": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "PGRNT_T": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "PGRNT_A": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "FGRNT_N": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "FGRNT_P": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "FGRNT_T": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "FGRNT_A": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "ANYAIDN": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  },
+  "ANYAIDP": {
+   "value": 315,
+   "zero": 0,
+   "missing": 32,
+   "suppressed": 0,
+   "invalid": 0
+  }
+ },
+ "fieldMissingRates": {
+  "gift": 0.0086,
+  "endowBegin": 0.0173,
+  "endowEnd": 0.0173,
+  "PGRNT_N": 0.0922,
+  "PGRNT_P": 0.0922,
+  "PGRNT_T": 0.0922,
+  "PGRNT_A": 0.0922,
+  "FGRNT_N": 0.0922,
+  "FGRNT_P": 0.0922,
+  "FGRNT_T": 0.0922,
+  "FGRNT_A": 0.0922,
+  "ANYAIDN": 0.0922,
+  "ANYAIDP": 0.0922
+ }
+}

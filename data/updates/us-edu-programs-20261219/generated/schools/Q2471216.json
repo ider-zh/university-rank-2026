@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2471216",
+ "institutions": [
+  {
+   "directory": [
+    "012393",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "216366"
+   ],
+   "name": "Thomas Jefferson University",
+   "opeid6": "012393",
+   "ranges": {
+    "CTOTALT_1": [
+     28222104,
+     170
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     19352879,
+     137
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     19469067,
+     137
+    ],
+    "EARN_MDN_1YR": [
+     19662554,
+     137
+    ],
+    "EARN_MDN_4YR": [
+     19664875,
+     137
+    ],
+    "EARN_MDN_5YR": [
+     19665750,
+     137
+    ],
+    "EARN_MDN_7YR": [
+     19667564,
+     137
+    ],
+    "EARN_MDN_HI_1YR": [
+     20000493,
+     137
+    ],
+    "EARN_MDN_HI_2YR": [
+     19997098,
+     137
+    ],
+    "EARN_NE_MDN_3YR": [
+     20002434,
+     137
+    ]
+   },
+   "unitid": "216366",
+   "valid": {
+    "CTOTALT_1": 170,
+    "DEBT_ALL_STGP_ANY_MDN": 6,
+    "DEBT_ALL_STGP_EVAL_MDN": 19,
+    "EARN_MDN_1YR": 19,
+    "EARN_MDN_4YR": 26,
+    "EARN_MDN_5YR": 21,
+    "EARN_MDN_7YR": 26,
+    "EARN_MDN_HI_1YR": 21,
+    "EARN_MDN_HI_2YR": 34,
+    "EARN_NE_MDN_3YR": 24
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Thomas Jefferson University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

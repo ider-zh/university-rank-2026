@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q956780",
+ "institutions": [
+  {
+   "directory": [
+    "003797",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "236328"
+   ],
+   "name": "University of Puget Sound",
+   "opeid6": "003797",
+   "ranges": {
+    "CTOTALT_1": [
+     33656507,
+     62
+    ],
+    "CTOTALT_2": [
+     3996917,
+     27
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23679184,
+     51
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23821142,
+     51
+    ],
+    "EARN_MDN_1YR": [
+     24057820,
+     51
+    ],
+    "EARN_MDN_4YR": [
+     24060755,
+     51
+    ],
+    "EARN_MDN_5YR": [
+     24061816,
+     51
+    ],
+    "EARN_MDN_7YR": [
+     24064136,
+     51
+    ],
+    "EARN_MDN_HI_1YR": [
+     24470680,
+     51
+    ],
+    "EARN_MDN_HI_2YR": [
+     24466510,
+     51
+    ],
+    "EARN_NE_MDN_3YR": [
+     24472994,
+     51
+    ]
+   },
+   "unitid": "236328",
+   "valid": {
+    "CTOTALT_1": 62,
+    "CTOTALT_2": 27,
+    "DEBT_ALL_STGP_ANY_MDN": 17,
+    "DEBT_ALL_STGP_EVAL_MDN": 20,
+    "EARN_MDN_1YR": 25,
+    "EARN_MDN_4YR": 28,
+    "EARN_MDN_5YR": 26,
+    "EARN_MDN_7YR": 20,
+    "EARN_MDN_HI_1YR": 29,
+    "EARN_MDN_HI_2YR": 24,
+    "EARN_NE_MDN_3YR": 15
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Puget Sound",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

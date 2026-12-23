@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1047060",
+ "institutions": [
+  {
+   "directory": [
+    "003024",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "201645"
+   ],
+   "name": "Case Western Reserve University",
+   "opeid6": "003024",
+   "ranges": {
+    "CTOTALT_1": [
+     24057389,
+     265
+    ],
+    "CTOTALT_2": [
+     2946148,
+     54
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     17678369,
+     219
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     17784474,
+     219
+    ],
+    "EARN_MDN_1YR": [
+     17961208,
+     219
+    ],
+    "EARN_MDN_4YR": [
+     17963350,
+     219
+    ],
+    "EARN_MDN_5YR": [
+     17964151,
+     219
+    ],
+    "EARN_MDN_7YR": [
+     17965861,
+     219
+    ],
+    "EARN_MDN_HI_1YR": [
+     18270027,
+     219
+    ],
+    "EARN_MDN_HI_2YR": [
+     18266917,
+     219
+    ],
+    "EARN_NE_MDN_3YR": [
+     18271818,
+     219
+    ]
+   },
+   "unitid": "201645",
+   "valid": {
+    "CTOTALT_1": 265,
+    "CTOTALT_2": 54,
+    "DEBT_ALL_STGP_ANY_MDN": 25,
+    "DEBT_ALL_STGP_EVAL_MDN": 38,
+    "EARN_MDN_1YR": 33,
+    "EARN_MDN_4YR": 33,
+    "EARN_MDN_5YR": 34,
+    "EARN_MDN_7YR": 37,
+    "EARN_MDN_HI_1YR": 29,
+    "EARN_MDN_HI_2YR": 35,
+    "EARN_NE_MDN_3YR": 28
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Case Western Reserve University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

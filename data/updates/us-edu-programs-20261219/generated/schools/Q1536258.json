@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1536258",
+ "institutions": [
+  {
+   "directory": [
+    "003613",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "228246"
+   ],
+   "name": "Southern Methodist University",
+   "opeid6": "003613",
+   "ranges": {
+    "CTOTALT_1": [
+     30679424,
+     250
+    ],
+    "CTOTALT_2": [
+     3742467,
+     34
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     21451012,
+     192
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     21579706,
+     192
+    ],
+    "EARN_MDN_1YR": [
+     21794062,
+     192
+    ],
+    "EARN_MDN_4YR": [
+     21796662,
+     192
+    ],
+    "EARN_MDN_5YR": [
+     21797609,
+     192
+    ],
+    "EARN_MDN_7YR": [
+     21799652,
+     192
+    ],
+    "EARN_MDN_HI_1YR": [
+     22168453,
+     192
+    ],
+    "EARN_MDN_HI_2YR": [
+     22164626,
+     192
+    ],
+    "EARN_NE_MDN_3YR": [
+     22170559,
+     192
+    ]
+   },
+   "unitid": "228246",
+   "valid": {
+    "CTOTALT_1": 250,
+    "CTOTALT_2": 34,
+    "DEBT_ALL_STGP_ANY_MDN": 31,
+    "DEBT_ALL_STGP_EVAL_MDN": 42,
+    "EARN_MDN_1YR": 54,
+    "EARN_MDN_4YR": 35,
+    "EARN_MDN_5YR": 48,
+    "EARN_MDN_7YR": 46,
+    "EARN_MDN_HI_1YR": 42,
+    "EARN_MDN_HI_2YR": 53,
+    "EARN_NE_MDN_3YR": 38
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Southern Methodist University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

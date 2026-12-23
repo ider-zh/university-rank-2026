@@ -1,0 +1,2451 @@
+qid,title_en_wikidata,school_id,title,title_en,confidence
+Q1674548,Beijing University of Technology,30,北京工业大学,,0.98
+Q16952,Peking University,31,北京大学,,0.98
+Q834458,Inner Mongolia University,32,内蒙古大学,,0.98
+Q3467465,Dalian Maritime University,33,大连海事大学,,0.98
+Q632558,Harbin Institute of Technology,34,哈尔滨工业大学,,0.98
+Q649882,Yunnan University,35,云南大学,,0.98
+Q5071561,Chang'an University,36,长安大学,,0.98
+Q2496116,Northwest University,37,西北大学,,0.98
+Q4587760,Beijing Jiaotong University,38,北京交通大学,,0.98
+Q1144682,Beijing Foreign Studies University,39,北京外国语大学,,0.98
+Q2994505,Central Conservatory of Music,40,中央音乐学院,,0.98
+Q5695527,Hebei University of Technology,41,河北工业大学,,0.98
+Q1108197,Wuhan University,42,武汉大学,,0.98
+Q4881133,Beijing Forestry University,43,北京林业大学,,0.98
+Q649868,Hunan University,44,湖南大学,,0.98
+Q190336,Minzu University of China,45,中央民族大学,,0.98
+Q1074117,Renmin University of China,46,中国人民大学,,0.98
+Q2299797,Beihang University,47,北京航空航天大学,,0.98
+Q4881210,Beijing University of Posts and Telecommunications,48,北京邮电大学,,0.98
+Q1039400,Beijing University of Chinese Medicine,49,北京中医药大学,,0.98
+Q6132246,Liaoning University,50,辽宁大学,,0.98
+Q3551422,Southwest Jiaotong University,51,西南交通大学,,0.98
+Q2031560,Tianjin University,60,天津大学,,0.98
+Q1604022,Beijing Normal University,52,北京师范大学,,0.98
+Q835779,University of International Business and Economics,53,对外经济贸易大学,,0.98
+Q835731,Hebei University,54,河北大学,,0.98
+Q15938742,Hebei University of Science and Technology,55,河北科技大学,,0.98
+Q649906,Xidian University,57,西安电子科技大学,,0.98
+Q5942027,Hunan Normal University,58,湖南师范大学,,0.98
+Q254204,Nankai University,59,南开大学,,0.98
+Q1074015,Ocean University of China,61,中国海洋大学,,0.98
+Q649895,Zhengzhou University,62,郑州大学,,0.98
+Q5698213,Hefei University of Technology,63,合肥工业大学,,0.98
+Q17039082,Binzhou Medical University,64,滨州医学院,,0.98
+Q11071646,Dezhou University,65,德州学院,,0.98
+Q1074103,University of Science and Technology of China,66,中国科学技术大学,,0.98
+Q545540,Anhui University,67,安徽大学,,0.98
+Q7800203,Tiangong University,80,天津工业大学,,0.98
+Q4764383,Anhui University of Science and Technology,68,安徽理工大学,,0.98
+Q2040973,Anhui University of Technology,69,安徽工业大学,,0.98
+Q4764374,Anhui Agricultural University,70,安徽农业大学,,0.98
+Q985775,University of Jinan,71,济南大学,,0.98
+Q4764372,Anhui Medical University,72,安徽医科大学,,0.98
+Q1804773,Nanjing Agricultural University,113,南京农业大学,,0.98
+Q16947,Tongji University,73,同济大学,,0.98
+Q985578,Xinjiang University,74,新疆大学,,0.98
+Q7432508,Shanghai Jiao Tong University School of Medicine,75,上海交通大学医学院,,0.98
+Q1343386,Shanghai University,76,上海大学,,0.98
+Q23110,Nanjing University of Aeronautics and Astronautics,77,南京航空航天大学,,0.98
+Q10940196,Tianjin Normal University,79,天津师范大学,,0.98
+Q15942570,Capital University of Physical Education and Sports,587,首都体育学院,,0.98
+Q7800217,Tianjin University of Technology,81,天津理工大学,,0.98
+Q4467975,Tianjin University of Science and Technology,82,天津科技大学,,0.98
+Q7800216,Tianjin University of Finance and Economics,84,天津财经大学,,0.98
+Q7800212,Tianjin University of Commerce,85,天津商业大学,,0.98
+Q6191676,Jiangnan University,86,江南大学,,0.98
+Q1108042,Tianjin Foreign Studies University,87,天津外国语大学,,0.98
+Q3133583,Civil Aviation University of China,88,中国民航大学,,0.98
+Q6132057,Tianjin University of Traditional Chinese Medicine,89,天津中医药大学,,0.98
+Q7800215,Tianjin University of Technology and Education,90,天津职业技术师范大学,,0.98
+Q3558408,Tianjin Chengjian University,91,天津城建大学,,0.98
+Q7800195,Tianjin University of Sport,92,天津体育学院,,0.98
+Q7800186,Tianjin Agricultural College,93,天津农学院,,0.98
+Q7800189,Tianjin Conservatory of Music,94,天津音乐学院,,0.98
+Q7800185,Tianjin Academy of Fine Arts,95,天津美术学院,,0.98
+Q1552757,Guangxi University,96,广西大学,,0.98
+Q4475799,Lanzhou University,97,兰州大学,,0.98
+Q3551815,South China Normal University,98,华南师范大学,,0.98
+Q2281517,Sichuan University,99,四川大学,,0.98
+Q112676434,Heilongjiang Agricultural Reclamation Vocational College,737,黑龙江农垦职业学院,,0.98
+Q10924764,Sichuan Agricultural University,100,四川农业大学,,0.98
+Q1107944,Southwestern University of Finance and Economics,101,西南财经大学,,0.98
+Q1153539,Xiamen University,102,厦门大学,,0.98
+Q470963,Fuzhou University,103,福州大学,,0.98
+Q178972,Sun Yat-sen University,104,中山大学,,0.98
+Q3953805,Nanjing University of Science and Technology,112,南京理工大学,,0.98
+Q835366,South China University of Technology,105,华南理工大学,,0.98
+Q2687517,Jinan University,106,暨南大学,,0.98
+Q832550,Northwestern Polytechnical University,107,西北工业大学,,0.98
+Q3497259,Nanchang University,108,南昌大学,,0.98
+Q3551770,Southeast University,109,东南大学,,0.98
+Q1074084,China University of Mining and Technology,110,中国矿业大学,,0.98
+Q683580,Nanjing University,111,南京大学,,0.98
+Q197543,Zhejiang University,114,浙江大学,,0.98
+Q1477812,Nanjing Normal University,115,南京师范大学,,0.98
+Q662131,Hohai University,116,河海大学,,0.98
+Q5099853,China Pharmaceutical University,117,中国药科大学,,0.98
+Q1639978,Soochow University,118,苏州大学,,0.98
+Q834857,Chongqing University,119,重庆大学,,0.98
+Q8070947,Zhongnan University of Economics and Law,414,中南财经政法大学,,0.98
+Q15703466,China University of Petroleum (East China),120,中国石油大学（华东）,,0.98
+Q48880933,"China University of Geosciences, Wuhan",121,中国地质大学（武汉）,,0.98
+Q1432030,Jilin University,122,吉林大学,,0.98
+Q5061828,Central South University,123,中南大学,,0.98
+Q23102,Harbin Engineering University,124,哈尔滨工程大学,,0.98
+Q525169,Shanghai Jiao Tong University,125,上海交通大学,,0.98
+Q5942046,Hunan University of Arts and Science,415,湖南文理学院,,0.98
+Q604470,Shandong University,126,山东大学,,0.98
+Q1711196,Huazhong University of Science and Technology,127,华中科技大学,,0.98
+Q832355,Wuhan University of Technology,128,武汉理工大学,,0.98
+Q718332,Yanbian University,129,延边大学,,0.98
+Q6129947,Shanghai University of Finance and Economics,130,上海财经大学,,0.98
+Q2034790,East China Normal University,131,华东师范大学,,0.98
+Q495015,Fudan University,132,复旦大学,,0.98
+Q2655352,East China University of Science and Technology,133,华东理工大学,,0.98
+Q1363559,Northeastern University,134,东北大学,,0.98
+Q837544,Donghua University,135,东华大学,,0.98
+Q1455176,Shanghai International Studies University,136,上海外国语大学,,0.98
+Q7057807,Northeast Agricultural University,137,东北农业大学,,0.98
+Q1477368,Dalian University of Technology,138,大连理工大学,,0.98
+Q7676661,Taiyuan University of Technology,139,太原理工大学,,0.98
+Q11152786,Huaiyin Institute of Technology,152,淮阴工学院,,0.98
+Q16955,Tsinghua University,140,清华大学,,0.98
+Q4393424,Northeast Normal University,142,东北师范大学,,0.98
+Q23101,Beijing Institute of Technology,143,北京理工大学,,0.98
+Q1510516,University of Science and Technology Beijing,144,北京科技大学,,0.98
+Q10906763,Nanjing Institute of Technology,146,南京工程学院,,0.98
+Q10906846,Nanjing Xiaozhuang University,147,南京晓庄学院,,0.98
+Q11060347,Changzhou Institute of Technology,148,常州工学院,,0.98
+Q6963694,Nanjing University of the Arts,149,南京艺术学院,,0.98
+Q11134930,Jiangsu University of Technology,150,江苏理工学院,,0.98
+Q10906757,Nanjing Audit University,151,南京审计大学,,0.98
+Q17040171,Yancheng Teachers University,153,盐城师范学院,,0.98
+Q15954945,Yancheng Institute of Technology,154,盐城工学院,,0.98
+Q8802965,Changzhou University,156,常州大学,,0.98
+Q5328079,East China Jiaotong University,157,华东交通大学,,0.98
+Q8045309,Xuzhou Medical University,158,徐州医科大学,,0.98
+Q11102606,Hangzhou Dianzi University,159,杭州电子科技大学,,0.98
+Q6191778,Jiangxi Science and Technology Normal University,190,江西科技师范大学,,0.98
+Q6963688,Nanjing University of Posts and Telecommunications,160,南京邮电大学,,0.98
+Q11135052,Jiangsu University of Science and Technology,161,江苏科技大学,,0.98
+Q10906639,Nanjing University of Chinese Medicine,162,南京中医药大学,,0.98
+Q6579566,Suzhou University of Science and Technology,163,苏州科技大学,,0.98
+Q13651860,Nanjing University of Finance and Economics,164,南京财经大学,,0.98
+Q6191782,Jiangxi University of Science and Technology,165,江西理工大学,,0.98
+Q6963692,Nanjing University of Information Science and Technology,166,南京信息工程大学,,0.98
+Q8045313,Jiangsu Normal University,167,江苏师范大学,,0.98
+Q6963668,Nanjing Medical University,168,南京医科大学,,0.98
+Q6963657,Nanjing Forestry University,169,南京林业大学,,0.98
+Q8048658,Yangtze Normal University,191,长江师范学院,,0.98
+Q6191740,Jiangsu University,170,江苏大学,,0.98
+Q10906760,Nanjing Tech University,171,南京工业大学,,0.98
+Q11135190,Jiangxi Agricultural University,172,江西农业大学,,0.98
+Q8048674,Yangzhou University,173,扬州大学,,0.98
+Q11074301,Huaihua University,416,怀化学院,,0.98
+Q6191772,Jiangxi Normal University,174,江西师范大学,,0.98
+Q3496652,Jiangxi University of Finance and Economics,175,江西财经大学,,0.98
+Q10869680,East China University of Technology,176,东华理工大学,,0.98
+Q6962480,Nanchang Hangkong University,177,南昌航空大学,,0.98
+Q5104661,Chongqing Medical University,178,重庆医科大学,,0.98
+Q3551746,Sichuan International Studies University,193,四川外国语大学,,0.98
+Q5104666,Chongqing Normal University,179,重庆师范大学,,0.98
+Q1323075,Southwest University of Political Science and Law,180,西南政法大学,,0.98
+Q10906654,Nanjing Sport Institute,182,南京体育学院,,0.98
+Q11090044,Jingdezhen Ceramic University,183,景德镇陶瓷大学,,0.98
+Q5104676,Chongqing University of Posts and Telecommunications,184,重庆邮电大学,,0.98
+Q11135170,Jiangxi University of Traditional Chinese Medicine,185,江西中医药大学,,0.98
+Q16499874,Shangrao Normal University,186,上饶师范学院,,0.98
+Q15913567,Chongqing University of Technology,187,重庆理工大学,,0.98
+Q5330261,Liaodong University,188,辽东学院,,0.98
+Q18119211,Gannan Normal University,189,赣南师范大学,,0.98
+Q11370417,Jiujiang University,194,九江学院,,0.98
+Q17039959,Gannan Medical University,195,赣南医科大学,,0.98
+Q1622158,Sichuan Fine Arts Institute,196,四川美术学院,,0.98
+Q6202313,Jinggangshan University,197,井冈山大学,,0.98
+Q5104672,Chongqing Three Gorges University,198,重庆三峡学院,,0.98
+Q2578027,Shihezi University,199,石河子大学,,0.98
+Q7494347,Shenyang University of Chemical Technology,215,沈阳化工大学,,0.98
+Q5930913,Luxun Academy of Fine Arts,200,鲁迅美术学院,,0.98
+Q4222416,Criminal Investigation Police University of China,201,中国刑事警察学院,,0.98
+Q7494351,Shenyang Medical College,202,沈阳医学院,,0.98
+Q4770656,Anshan Normal University,204,鞍山师范学院,,0.98
+Q11642649,Liaoning University of Traditional Chinese Medicine,205,辽宁中医药大学,,0.98
+Q6119482,Shenyang Conservatory of Music,206,沈阳音乐学院,,0.98
+Q10909227,Nanyang Institute of Technology,853,南阳理工学院,,0.98
+Q1074308,Dalian Minzu University,208,大连民族大学,,0.98
+Q7494336,Shenyang Aerospace University,209,沈阳航空航天大学,,0.98
+Q1074363,Dalian Ocean University,210,大连海洋大学,,0.98
+Q647594,Dalian Polytechnic University,211,大连工业大学,,0.98
+Q7494352,Shenyang Jianzhu University,212,沈阳建筑大学,,0.98
+Q4310105,Liaoning University of Technology,213,辽宁工业大学,,0.98
+Q4937990,Bohai University,214,渤海大学,,0.98
+Q1027478,Dalian University of Foreign Languages,216,大连外国语大学,,0.98
+Q302940,Shenyang Ligong University,217,沈阳理工大学,,0.98
+Q987022,Dalian University,218,大连大学,,0.98
+Q1002806,Dalian Medical University,219,大连医科大学,,0.98
+Q3467518,Dalian Jiaotong University,220,大连交通大学,,0.98
+Q7494353,Shenyang Normal University,221,沈阳师范大学,,0.98
+Q7494338,Shenyang Agricultural University,228,沈阳农业大学,,0.98
+Q14478494,University of Science and Technology Liaoning,222,辽宁科技大学,,0.98
+Q6540153,Liaoning Shihua University,223,辽宁石油化工大学,,0.98
+Q4528225,Shenyang University,224,沈阳大学,,0.98
+Q837969,Liaoning Normal University,225,辽宁师范大学,,0.98
+Q7494354,Shenyang Pharmaceutical University,226,沈阳药科大学,,0.98
+Q11138930,Shenyang University of Technology,227,沈阳工业大学,,0.98
+Q836014,Dongbei University of Finance and Economics,229,东北财经大学,,0.98
+Q5099779,China Medical University,230,中国医科大学,,0.98
+Q920505,Southwest Minzu University,231,西南民族大学,,0.98
+Q5091338,Chengdu University of Technology,232,成都理工大学,,0.98
+Q8044607,Xinjiang Agricultural University,233,新疆农业大学,,0.98
+Q5977995,Xinjiang Medical University,234,新疆医科大学,,0.98
+Q11083651,Xinjiang Normal University,235,新疆师范大学,,0.98
+Q6840044,Kashi University,236,喀什大学,,0.98
+Q19841130,Zhejiang Wanli University,260,浙江万里学院,,0.98
+Q8044618,Xinjiang University of Finance and Economics,237,新疆财经大学,,0.98
+Q8044610,Xinjiang Arts Institute,238,新疆艺术学院,,0.98
+Q4391363,Ningbo University,240,宁波大学,,0.98
+Q11148738,Zhejiang Normal University,241,浙江师范大学,,0.98
+Q986087,Zhejiang University of Technology,242,浙江工业大学,,0.98
+Q8070672,Zhejiang Sci-Tech University,243,浙江理工大学,,0.98
+Q10923945,Jiaxing University,244,嘉兴大学,,0.98
+Q8044421,Xihua University,245,西华大学,,0.98
+Q1622235,Zhejiang University of Science and Technology,246,浙江科技大学,,0.98
+Q5099749,China Jiliang University,247,中国计量大学,,0.98
+Q5967499,Zhejiang Ocean University,248,浙江海洋大学,,0.98
+Q8070661,Zhejiang A & F University,249,浙江农林大学,,0.98
+Q263932,Zhejiang Chinese Medical University,250,浙江中医药大学,,0.98
+Q3338511,Wenzhou Medical University,251,温州医科大学,,0.98
+Q5648125,Hangzhou Normal University,252,杭州师范大学,,0.98
+Q15940681,Huzhou University,253,湖州师范学院,,0.98
+Q4118964,Taizhou University,254,台州学院,,0.98
+Q7489128,Shanxi University,262,山西大学,,0.98
+Q7489192,Shaoxing University,255,绍兴文理学院,,0.98
+Q7983088,Wenzhou University,256,温州大学,,0.98
+Q8070664,Zhejiang Gongshang University,257,浙江工商大学,,0.98
+Q3467737,Zhejiang University of Finance and Economics,258,浙江财经大学,,0.98
+Q985670,China Academy of Art,259,中国美术学院,,0.98
+Q15919938,Southwest University of Science and Technology,263,西南科技大学,,0.98
+Q11074630,Chengdu University of TCM,264,成都中医药大学,,0.98
+Q7507438,Sichuan Normal University,265,四川师范大学,,0.98
+Q5099970,China West Normal University,266,西华师范大学,,0.98
+Q13632376,Civil Aviation Flight University of China,267,中国民用航空飞行学院,,0.98
+Q7571336,Southwest Petroleum University,268,西南石油大学,,0.98
+Q1389327,Shanxi Agricultural University,269,山西农业大学,,0.98
+Q5091337,Chengdu University of Information Technology,270,成都信息工程大学,,0.98
+Q7489123,Shanxi Medical University,271,山西医科大学,,0.98
+Q7489125,Shanxi Normal University,272,山西师范大学,,0.98
+Q5072766,Chaohu University,339,巢湖学院,,0.98
+Q7507436,Sichuan University of Science and Engineering,273,四川轻化工大学,,0.98
+Q20688250,Southwest Medical University,274,西南医科大学,,0.98
+Q7056731,North Sichuan Medical College,276,川北医学院,,0.98
+Q1041978,North University of China,277,中北大学,,0.98
+Q7676659,Taiyuan University of Science and Technology,278,太原科技大学,,0.98
+Q5072160,Changzhi Medical College,279,长治医学院,,0.98
+Q8044698,Xinzhou Teachers University,280,忻州师范学院,,0.98
+Q6148696,Shanxi Datong University,281,山西大同大学,,0.98
+Q7676657,Taiyuan Normal University,282,太原师范学院,,0.98
+Q835075,Shantou University,283,汕头大学,,0.98
+Q1945756,Shenzhen University,284,深圳大学,,0.98
+Q10882234,Wuyi University,285,五邑大学,,0.98
+Q716822,Guangdong University of Technology,286,广东工业大学,,0.98
+Q7566809,South China Agricultural University,287,华南农业大学,,0.98
+Q5613641,Guangdong Ocean University,288,广东海洋大学,,0.98
+Q4251253,Guangzhou University of Chinese Medicine,289,广州中医药大学,,0.98
+Q5613648,Guangdong University of Foreign Studies,290,广东外语外贸大学,,0.98
+Q10870909,Dongguan University of Technology,291,东莞理工学院,,0.98
+Q11061773,Guangdong University of Petrochemical Technology,292,广东石油化工学院,,0.98
+Q5613747,Guangzhou University,293,广州大学,,0.98
+Q11061654,Guangdong Medical University,294,广东医科大学,,0.98
+Q11062018,Guangzhou Medical University,295,广州医科大学,,0.98
+Q5613642,Guangdong Pharmaceutical University,296,广东药科大学,,0.98
+Q15917857,Hanshan Normal University,297,韩山师范学院,,0.98
+Q15903840,Shaoguan University,298,韶关学院,,0.98
+Q15940932,Tongling University,340,铜陵学院,,0.98
+Q17024978,Lingnan Normal University,299,岭南师范学院,,0.98
+Q11073383,Huizhou University,300,惠州学院,,0.98
+Q6191964,Jiaying University,301,嘉应学院,,0.98
+Q5613646,Guangdong University of Finance and Economics,302,广东财经大学,,0.98
+Q5613743,Guangzhou Sport University,303,广州体育学院,,0.98
+Q5613717,Guangzhou Academy of Fine Arts,304,广州美术学院,,0.98
+Q8044545,Xinghai Conservatory of Music,305,星海音乐学院,,0.98
+Q676139,Foshan University,306,佛山大学,,0.98
+Q11177393,Huangshan University,341,黄山学院,,0.98
+Q864879,University of Shanghai for Science and Technology,307,上海理工大学,,0.98
+Q5928582,Shanghai University of Engineering Science,308,上海工程技术大学,,0.98
+Q7488485,Shanghai Ocean University,309,上海海洋大学,,0.98
+Q10867629,Shanghai University of Traditional Chinese Medicine,310,上海中医药大学,,0.98
+Q839020,Shanghai Normal University,311,上海师范大学,,0.98
+Q17013222,Shanghai Polytechnic University,312,上海第二工业大学,,0.98
+Q51841,Shanghai Maritime University,313,上海海事大学,,0.98
+Q614203,Anhui Normal University,314,安徽师范大学,,0.98
+Q1519208,Shanghai Institute of Technology,315,上海应用技术大学,,0.98
+Q4764381,Anhui Polytechnic University,316,安徽工程大学,,0.98
+Q7488528,Shanghai University of Electric Power,317,上海电力大学,,0.98
+Q3152213,Shanghai University of International Business and Economics,318,上海对外经贸大学,,0.98
+Q7488476,Shanghai Lixin University of Accounting and Finance,320,上海立信会计金融学院,,0.98
+Q10946795,Anhui Jianzhu University,322,安徽建筑大学,,0.98
+Q5328082,East China University of Political Science and Law,323,华东政法大学,,0.98
+Q30294466,Jilin International Studies University,411,吉林外国语大学,,0.98
+Q7488458,Shanghai University of Sport,324,上海体育大学,,0.98
+Q7968031,Wannan Medical College,325,皖南医学院,,0.98
+Q2994526,Shanghai Conservatory of Music,326,上海音乐学院,,0.98
+Q7488523,Shanghai Theatre Academy,327,上海戏剧学院,,0.98
+Q5925123,Huaibei Normal University,328,淮北师范大学,,0.98
+Q7415930,Sanda University,329,上海杉达学院,,0.98
+Q6444900,Kunming University of Science and Technology,342,昆明理工大学,,0.98
+Q981237,Xi'an Jiaotong University,330,西安交通大学,,0.98
+Q10946828,Anhui Science and Technology University,331,安徽科技学院,,0.98
+Q985808,Northwest A&F University,332,西北农林科技大学,,0.98
+Q21052011,Huainan Normal University,333,淮南师范学院,,0.98
+Q5932856,Shaanxi Normal University,334,陕西师范大学,,0.98
+Q4764380,Anhui University of Finance and Economics,335,安徽财经大学,,0.98
+Q4538401,Yan'an University,336,延安大学,,0.98
+Q28410027,West Anhui University,337,皖西学院,,0.98
+Q5698189,Hefei University,338,合肥大学,,0.98
+Q8061321,Yunnan Agricultural University,343,云南农业大学,,0.98
+Q2120272,Yunnan Normal University,344,云南师范大学,,0.98
+Q8061332,Yunnan Minzu University,345,云南民族大学,,0.98
+Q7571277,Southwest Forestry University,346,西南林业大学,,0.98
+Q6444884,Kunming Medical University,347,昆明医科大学,,0.98
+Q15902203,Shaanxi University of Technology,357,陕西科技大学,,0.98
+Q8061337,Yunnan University of Chinese Medicine,348,云南中医药大学,,0.98
+Q11627597,Xi'an University of Technology,349,西安理工大学,,0.98
+Q30262773,Yuxi Normal University,350,玉溪师范学院,,0.98
+Q4418179,Xi'an University of Architecture and Technology,351,西安建筑科技大学,,0.98
+Q8044030,Xi'an Polytechnic University,358,西安工程大学,,0.98
+Q8044029,Xi'an University of Science and Technology,352,西安科技大学,,0.98
+Q8044031,Xi'an Shiyou University,354,西安石油大学,,0.98
+Q30294498,Honghe University,355,红河学院,,0.98
+Q8061339,Yunnan University of Finance and Economics,356,云南财经大学,,0.98
+Q48936516,Yunan Police College,359,云南警官学院,,0.98
+Q8061322,Yunnan Arts University,360,云南艺术学院,,0.98
+Q17066865,Xi'an Technological University,361,西安工业大学,,0.98
+Q1622094,Dali University,362,大理大学,,0.98
+Q15898098,Xi’an University of Posts and Telecommunications,363,西安邮电大学,,0.98
+Q1322553,Tibet University,364,西藏大学,,0.98
+Q7459940,Shaanxi University of Chinese Medicine,365,陕西中医药大学,,0.98
+Q7267826,Qinghai University,367,青海大学,,0.98
+Q15915466,Weinan Normal University,368,渭南师范学院,,0.98
+Q20743752,Baoji University of Arts and Sciences,369,宝鸡文理学院,,0.98
+Q7267825,Qinghai Normal University,370,青海师范大学,,0.98
+Q3551564,Xi'an International Studies University,373,西安外国语大学,,0.98
+Q10902560,Beihua University,374,北华大学,,0.98
+Q17499695,Xi'an University of Finance and Economics,375,西安财经大学,,0.98
+Q5071741,Jilin University of Finance and Economics,412,吉林财经大学,,0.98
+Q7060266,Northwest University of Politics and Law,376,西北政法大学,,0.98
+Q5071743,Changchun University,377,长春大学,,0.98
+Q15902057,Xi'an Physical Education University,378,西安体育学院,,0.98
+Q1009991,Changchun University of Science and Technology,379,长春理工大学,,0.98
+Q8044022,Xi'an Conservatory of Music,380,西安音乐学院,,0.98
+Q17030460,Changchun University of Technology,381,长春工业大学,,0.98
+Q56271960,Jilin Sport University,413,吉林体育学院,,0.98
+Q15949940,Xi'an Academy of Fine Arts,382,西安美术学院,,0.98
+Q52848295,Xi'an Peihua University,383,西安培华学院,,0.98
+Q10917203,Jilin Agricultural University,384,吉林农业大学,,0.98
+Q8044183,Xiangtan University,385,湘潭大学,,0.98
+Q10917451,Jishou University,386,吉首大学,,0.98
+Q5071739,Changchun Normal University,387,长春师范大学,,0.98
+Q7057873,Northeast Electric Power University,393,东北电力大学,,0.98
+Q5942041,Hunan University of Science and Technology,388,湖南科技大学,,0.98
+Q5072117,Changsha University of Science and Technology,389,长沙理工大学,,0.98
+Q6192694,Jilin Normal University,390,吉林师范大学,,0.98
+Q7896327,University of South China,391,南华大学,,0.98
+Q5941995,Hunan Agricultural University,392,湖南农业大学,,0.98
+Q17030469,Changchun Institute of Technology,394,长春工程学院,,0.98
+Q10917240,Jilin Jianzhu University,395,吉林建筑大学,,0.98
+Q5942002,Hunan Institute of Science and Technology,396,湖南理工学院,,0.98
+Q15692487,Hunan City University,397,湖南城市学院,,0.98
+Q15910651,Hunan University of Technology,398,湖南工业大学,,0.98
+Q5942010,Hunan Institute of Engineering,399,湖南工程学院,,0.98
+Q10917207,Jilin Institute of Chemical Technology,400,吉林化工大学,,0.98
+Q15956328,Hunan University of Science and Engineering,409,湖南科技学院,,0.98
+Q10872553,Central South University of Forestry and Technology,401,中南林业科技大学,,0.98
+Q5942049,Hunan University of Chinese Medicine,402,湖南中医药大学,,0.98
+Q8044168,Xiangnan University,403,湘南学院,,0.98
+Q11653025,Changchun University of Chinese Medicine,404,长春中医药大学,,0.98
+Q30294467,Jilin Engineering Normal University,405,吉林工程技术师范学院,,0.98
+Q15953222,Hengyang Normal University,406,衡阳师范学院,,0.98
+Q11174571,Hunan University of Technology and Business,407,湖南工商大学,,0.98
+Q3429270,Huazhong Agricultural University,417,华中农业大学,,0.98
+Q15699103,Shaoyang University,418,邵阳学院,,0.98
+Q10869592,Northeast Forestry University,419,东北林业大学,,0.98
+Q1397589,Central China Normal University,420,华中师范大学,,0.98
+Q1058956,Heilongjiang University,421,黑龙江大学,,0.98
+Q4475835,Jiamusi University,422,佳木斯大学,,0.98
+Q11177091,Huanggang Normal University,440,黄冈师范学院,,0.98
+Q7566777,South Central Minzu University,423,中南民族大学,,0.98
+Q7267907,Qiqihar University,424,齐齐哈尔大学,,0.98
+Q1022929,Hubei University,425,湖北大学,,0.98
+Q5654457,Harbin University of Science and Technology,426,哈尔滨理工大学,,0.98
+Q11179769,Heilongjiang Bayi Agricultural University,427,黑龙江八一农垦大学,,0.98
+Q13527910,Yangtze University,428,长江大学,,0.98
+Q10921986,Harbin Medical University,429,哈尔滨医科大学,,0.98
+Q6191643,Jianghan University,430,江汉大学,,0.98
+Q3431706,China Three Gorges University,431,三峡大学,,0.98
+Q11124722,Wuhan Textile University,432,武汉纺织大学,,0.98
+Q5927048,Hubei University of Technology,433,湖北工业大学,,0.98
+Q5969811,Wuhan Institute of Technology,434,武汉工程大学,,0.98
+Q15920030,Hubei University of Automotive Technology,435,湖北汽车工业学院,,0.98
+Q3615960,Wuhan Polytechnic University,436,武汉轻工大学,,0.98
+Q5927051,Hubei University of Chinese Medicine,437,湖北中医药大学,,0.98
+Q18654088,Hubei University of Medicine,438,湖北医药学院,,0.98
+Q15904883,Hubei Normal University,439,湖北师范大学,,0.98
+Q5699491,Heilongjiang University of Chinese Medicine,441,黑龙江中医药大学,,0.98
+Q15908684,Hubei Engineering University,443,湖北工程学院,,0.98
+Q5654449,Harbin University of Commerce,444,哈尔滨商业大学,,0.98
+Q15903527,Hubei University of Economics,445,湖北经济学院,,0.98
+Q5221833,Northeast Petroleum University,446,东北石油大学,,0.98
+Q8039083,Wuhan Sports University,448,武汉体育学院,,0.98
+Q11179777,Heilongjiang Institute of Technology,449,黑龙江工程学院,,0.98
+Q11179808,Heilongjiang University of Science and Technology,450,黑龙江科技大学,,0.98
+Q1351114,Hubei Institute of Fine Arts,451,湖北美术学院,,0.98
+Q112676842,,452,湖北民族大学,,0.98
+Q7267905,Qiqihar Medical University,454,齐齐哈尔医学院,,0.98
+Q11179761,East University Of Heilongjiang,456,黑龙江东方学院,,0.98
+Q17030781,Hubei University of Science and Technology,457,湖北科技学院,,0.98
+Q8070785,Zhengzhou University of Light Industry,458,郑州轻工业大学,,0.98
+Q391150,Henan University,459,河南大学,,0.98
+Q5712994,Henan University of Science and Technology,460,河南科技大学,,0.98
+Q15928983,Hubei University of Arts and Science,461,湖北文理学院,,0.98
+Q112677400,,501,甘肃政法大学,,0.98
+Q3429296,Henan Agricultural University,462,河南农业大学,,0.98
+Q6764493,Henan Polytechnic University,463,河南理工大学,,0.98
+Q10905490,North China University of Water Resources and Electric Power,464,华北水利水电大学,,0.98
+Q985755,Huaqiao University,465,华侨大学,,0.98
+Q5639382,Hainan University,504,海南大学,,0.98
+Q5712991,Henan University of Technology,466,河南工业大学,,0.98
+Q5507366,Fujian Agriculture and Forestry University,468,福建农林大学,,0.98
+Q5925930,Huanghe Science and Technology University,469,黄河科技学院,,0.98
+Q2431406,Xizang Minzu University,470,西藏民族大学,,0.98
+Q6199182,Jimei University,471,集美大学,,0.98
+Q8048351,Yang-En University,472,仰恩大学,,0.98
+Q4570168,Fujian Normal University,473,福建师范大学,,0.98
+Q5507373,Fujian University of Technology,474,福建理工大学,,0.98
+Q7269117,Quanzhou Normal University,475,泉州师范学院,,0.98
+Q8070488,Minnan Normal University,476,闽南师范大学,,0.98
+Q6867765,Minjiang University,477,闽江学院,,0.98
+Q7262282,Putian University,478,莆田学院,,0.98
+Q15910315,Zhengzhou University of Aeronautics,479,郑州航空工业管理学院,,0.98
+Q17011924,Zunyi Normal College,523,遵义师范学院,,0.98
+Q5695508,Hebei University of Engineering,602,河北工程大学,,0.98
+Q7060264,Northwest Minzu University,480,西北民族大学,,0.98
+Q8070992,Zhongyuan University of Technology,481,中原工学院,,0.98
+Q8044666,Xinxiang Medical University,482,河南医药大学,,0.98
+Q6487721,Lanzhou University of Technology,483,兰州理工大学,,0.98
+Q22101003,Luoyang Normal University,484,洛阳师范学院,,0.98
+Q10909219,Nanyang Normal University,487,南阳师范学院,,0.98
+Q19855981,Hexi University,502,河西学院,,0.98
+Q10893606,Lanzhou Jiaotong University,488,兰州交通大学,,0.98
+Q27963411,Henan University of Economics and Law,490,河南财经政法大学,,0.98
+Q7267798,Qingdao Agricultural University,491,青岛农业大学,,0.98
+Q5521505,Gansu Agricultural University,492,甘肃农业大学,,0.98
+Q15953966,Xuchang University,493,许昌学院,,0.98
+Q5959259,Liaocheng University,494,聊城大学,,0.98
+Q2120270,Northwest Normal University,495,西北师范大学,,0.98
+Q3249121,Linyi University,496,临沂大学,,0.98
+Q19853187,Gansu University of Traditional Chinese Medicine,498,甘肃中医药大学,,0.98
+Q82267,Qingdao University,499,青岛大学,,0.98
+Q19851895,Lanzhou University of Finance and Economics,500,兰州财经大学,,0.98
+Q507690,Inner Mongolia University of Science and Technology,505,内蒙古科技大学,,0.98
+Q22101558,Inner Mongolia University for Nationalities,506,内蒙古民族大学,,0.98
+Q873230,Qingdao University of Science and Technology,507,青岛科技大学,,0.98
+Q6035514,Inner Mongolia University of Technology,508,内蒙古工业大学,,0.98
+Q2399342,Qingdao University of Technology,509,青岛理工大学,,0.98
+Q3332415,Qufu Normal University,510,曲阜师范大学,,0.98
+Q5639373,Hainan Normal University,511,海南师范大学,,0.98
+Q5639372,Hainan Medical University,512,海南医科大学,,0.98
+Q5616948,Guizhou Normal University,514,贵州师范大学,,0.98
+Q5616929,Guizhou Medical University,515,贵州医科大学,,0.98
+Q5616949,Guizhou Minzu University,516,贵州民族大学,,0.98
+Q7683152,Tangshan Teacher's College,624,唐山师范学院,,0.98
+Q6035477,Inner Mongolia Agricultural University,517,内蒙古农业大学,,0.98
+Q8075310,Zunyi Medical University,518,遵义医科大学,,0.98
+Q5616954,Guizhou University of Finance and Economics,520,贵州财经大学,,0.98
+Q5616925,Guizhou University of Traditional Chinese Medicine,521,贵州中医药大学,,0.98
+Q11179841,Qiannan Normal College For Nationalities,522,黔南民族师范学院,,0.98
+Q6035481,Inner Mongolia Medical University,525,内蒙古医科大学,,0.98
+Q7487928,Shandong Technology and Business University,526,山东工商学院,,0.98
+Q7487930,Shandong Jianzhu University,528,山东建筑大学,,0.98
+Q6035479,Inner Mongolia Finance and Economics University,529,内蒙古财经大学,,0.98
+Q7487933,Shandong University of Finance and Economics,535,山东财经大学,,0.98
+Q5613695,Guangxi University of Science and Technology,536,广西科技大学,,0.98
+Q5613690,Guangxi Medical University,530,广西医科大学,,0.98
+Q137006,Guangxi Normal University,531,广西师范大学,,0.98
+Q461322,Guilin University of Electronic Technology,532,桂林电子科技大学,,0.98
+Q5615997,Guilin University of Technology,533,桂林理工大学,,0.98
+Q11043892,Shandong Jiaotong University,534,山东交通学院,,0.98
+Q7487936,Shandong University of Science and Technology,537,山东科技大学,,0.98
+Q5615995,Guilin Medical University,538,桂林医科大学,,0.98
+Q8060963,Yulin Normal University,539,玉林师范学院,,0.98
+Q7487937,Shandong University of Technology,540,山东理工大学,,0.98
+Q6807573,Nanning Normal University,541,南宁师范大学,,0.98
+Q5099978,China Youth University of Political Studies,577,中国青年政治学院,,0.98
+Q5613699,Guangxi University for Nationalities,543,广西民族大学,,0.98
+Q4117334,Ningxia University,544,宁夏大学,,0.98
+Q10903058,North Minzu University,545,北方民族大学,,0.98
+Q10945849,Ningxia Medical University,546,宁夏医科大学,,0.98
+Q11180290,Qilu University of Technology,547,齐鲁工业大学,,0.98
+Q15917097,Shandong College of Arts,549,山东艺术学院,,0.98
+Q11144969,Shandong First Medical University,551,山东第一医科大学,,0.98
+Q10902048,Beijing University of Agriculture,578,北京农学院,,0.98
+Q7979838,Weifang Medical University,553,山东第二医科大学,,0.98
+Q8048973,Yantai University,554,烟台大学,,0.98
+Q11172979,Ludong University,555,鲁东大学,,0.98
+Q2496210,Beijing University of Chemical Technology,556,北京化工大学,,0.98
+Q257655,China Agricultural University,557,中国农业大学,,0.98
+Q1765168,Communication University of China,558,中国传媒大学,,0.98
+Q10902145,Beijing City University,559,北京城市学院,,0.98
+Q7054813,North China University of Technology,561,北方工业大学,,0.98
+Q2822274,Central Academy of Drama,562,中央戏剧学院,,0.98
+Q138182,Beijing Film Academy,563,北京电影学院,,0.98
+Q837873,Central Academy of Fine Arts,564,中央美术学院,,0.98
+Q4881127,Beijing Electronic Science and Technology Institute,565,北京电子科技学院,,0.98
+Q5061957,Central University of Finance and Economics,566,中央财经大学,,0.98
+Q5099732,China University of Labor Relations,579,中国劳动关系学院,,0.98
+Q10902330,Beijing Institute of Fashion Technology,567,北京服装学院,,0.98
+Q4569544,China Women's University,568,中华女子学院,,0.98
+Q833961,China University of Political Science and Law,569,中国政法大学,,0.98
+Q4356865,Beijing Technology and Business University,570,北京工商大学,,0.98
+Q4881206,Beijing University of Civil Engineering and Architecture,572,北京建筑大学,,0.98
+Q3372325,Peking Union Medical College,573,北京协和医学院,,0.98
+Q10873771,National Academy of Chinese Theatre Arts,574,中国戏曲学院,,0.98
+Q4881203,Beijing Union University,575,北京联合大学,,0.98
+Q5100590,People's Public Security University of China,576,中国人民公安大学,,0.98
+Q4881146,Beijing Institute of Petrochemical Technology,580,北京石油化工学院,,0.98
+Q2492920,China Foreign Affairs University,581,外交学院,,0.98
+Q15934603,Shougang Institute of Technology,583,首钢工学院,,0.98
+Q5035687,Capital Medical University,584,首都医科大学,,0.98
+Q3373875,Beijing Dance Academy,585,北京舞蹈学院,,0.98
+Q3551814,Capital Normal University,589,首都师范大学,,0.98
+Q10902061,Beijing Institute of Graphic Communication,590,北京印刷学院,,0.98
+Q549697,Beijing Language and Culture University,592,北京语言大学,,0.98
+Q2492836,University of International Relations,594,国际关系学院,,0.98
+Q11141318,Hebei Normal University,595,河北师范大学,,0.98
+Q16924584,Hebei Institute of Physical Education,626,河北体育学院,,0.98
+Q5695499,Hebei Medical University,596,河北医科大学,,0.98
+Q7054811,North China University of Science and Technology,597,华北理工大学,,0.98
+Q4693944,Hebei Agricultural University,598,河北农业大学,,0.98
+Q832792,Yanshan University,599,燕山大学,,0.98
+Q5091305,Chengde Medical College,600,承德医学院,,0.98
+Q1622134,Hebei North University,601,河北北方学院,,0.98
+Q5695492,Hebei University of Architecture,603,河北建筑工程学院,,0.98
+Q10905504,North China Institute of Science and Technology,604,华北科技学院,,0.98
+Q15904170,Hebei GEO University,606,河北地质大学,,0.98
+Q7496504,Shijiazhuang Tiedao University,607,石家庄铁道大学,,0.98
+Q55708769,Tangshan College,608,唐山学院,,0.98
+Q8044567,Xingtai University,609,邢台学院,,0.98
+Q5100586,Chinese People's Police University,610,中国人民警察大学,,0.98
+Q10875050,Central Institute for Correctional Police,611,中央司法警官学院,,0.98
+Q97162508,Guangdong Polytechnic,612,广东职业技术学院,,0.98
+Q32178777,,613,广东工贸职业技术学院,,0.98
+Q97582092,Guangdong Mechanical and Electrical Vocational and Technical College,615,广东机电职业技术学院,,0.98
+Q97582090,Guangdong Construction Polytechnic,616,广东建设职业技术学院,,0.98
+Q97571859,,617,广东交通职业技术学院,,0.98
+Q4570128,Shandong Normal University,622,山东师范大学,,0.98
+Q5714356,Hengshui University,627,衡水学院,,0.98
+Q7496506,Shijiazhuang University,628,石家庄学院,,0.98
+Q97730681,,630,广东文艺职业学院,,0.98
+Q32172398,,631,广东亚视演艺职业学院,,0.98
+Q97695687,,632,广州工程技术职业学院,,0.98
+Q85879522,Guangzhou College of Technology and Business,633,广州工商学院,,0.98
+Q11062158,Guangzhou Civil Aviation College,635,广州民航职业技术学院,,0.98
+Q112676980,,636,广州南洋理工职业学院,,0.98
+Q52851075,Guangzhou Railway Polytechnic,638,广州铁路职业技术学院,,0.98
+Q65057931,,640,揭阳职业技术学院,,0.98
+Q17499137,Neusoft Institute Guangdong,643,广东东软学院,,0.98
+Q15953010,Guangdong Nanhua Vocational College of Industry and Commerce,644,广东南华工商职业学院,,0.98
+Q7494381,Shenzhen Polytechnic University,646,深圳职业技术大学,,0.98
+Q5971900,University of Electronic Science and Technology of China,661,电子科技大学,,0.98
+Q112677155,Leshan Vocational & Technical College,776,乐山职业技术学院,,0.98
+Q112676970,,647,私立华联学院,,0.98
+Q10875298,Zhongshan Torch Polytechnic,648,中山火炬职业技术学院,,0.98
+Q18118870,,649,珠海艺术职业学院,,0.98
+Q47462473,Baoding University,650,保定学院,,0.98
+Q52848180,Cangzhou Normal University,651,沧州师范学院,,0.98
+Q109413365,Hebei Vocational University of Industry and Technology,698,河北工业职业技术大学,,0.98
+Q17031931,Institute of Disaster Prevention,653,防灾科技学院,,0.98
+Q112676194,Hebei Women's Vocational College,658,河北女子职业技术学院,,0.98
+Q111307813,Hebei Academy of Fine Arts,659,河北美术学院,,0.98
+Q112676182,Baoding Electric Power Voc. & Tech. College,660,保定电力职业技术学院,,0.98
+Q10867987,Shanghai Institute of Electronic Information Technology,666,上海电子信息职业技术学院,,0.98
+Q112676166,Cangzhou Technical College,700,沧州职业技术学院,,0.98
+Q110276193,Shanghai Aurora College,668,上海震旦职业学院,,0.98
+Q48889323,Shanghai Donghai Vocational and Technical College,669,上海东海职业技术学院,,0.98
+Q112676469,Shanghai Art & Design Academy,671,上海工艺美术职业学院,,0.98
+Q10867957,Shanghai Maritime Academy,673,上海海事职业技术学院,,0.98
+Q112676470,Shanghai Jiguang Polytechnic College,674,上海济光职业技术学院,,0.98
+Q112676471,Shanghai Vocational College of Science & Technology,679,上海科学技术职业学院,,0.98
+Q55708533,Shanghai Lida University,680,上海立达学院,,0.98
+Q112676472,Shanghai Vocational College of Agriculture and Forestry,682,上海农林职业技术学院,,0.98
+Q112676468,Shanghai Sipo Polytechnic,683,上海思博职业技术学院,,0.98
+Q55707730,Shanghai Xingwei College,684,上海兴伟学院,,0.98
+Q112676459,Shanghai Industrial and Commercial Polytechnic,685,上海工商职业技术学院,,0.98
+Q112676429,Daqing Vocational College,708,大庆职业学院,,0.98
+Q10902562,North China Institute of Aerospace Engineering,687,北华航天工业学院,,0.98
+Q50374662,Hebei University of Water Resources and Electric Engineering,688,河北水利电力学院,,0.98
+Q15925839,Hebei Petroleum University of Technology,689,河北石油职业技术大学,,0.98
+Q112676174,Xingtai Medical College,690,邢台医学院,,0.98
+Q55708817,Hebei Normal University for Nationalities,691,河北民族师范学院,,0.98
+Q112676437,Harbin Power Vocational Technology College,710,哈尔滨电力职业技术学院,,0.98
+Q16924579,Hebei Finance University,692,河北金融学院,,0.98
+Q30262640,Hebei Chemical & Pharmaceutical College,693,河北化工医药职业技术学院,,0.98
+Q112676167,Hebei Energy College of Vocation and Technology,695,河北能源职业技术学院,,0.98
+Q110110263,Zhangjiakou Vocational and Technical College,696,张家口职业技术学院,,0.98
+Q15928329,"Hebei Vocational University of Science, Technology and Engineering",697,河北科技工程职业技术大学,,0.98
+Q112676162,Shijiazhuang University of Applied Technology,701,石家庄职业技术学院,,0.98
+Q112676168,Shijiazhuang Institute of Railway Technology,702,石家庄铁路职业技术学院,,0.98
+Q17060575,Handan Polytechnic College,704,邯郸职业技术学院,,0.98
+Q97183002,,706,上海中侨职业技术大学,,0.98
+Q112676430,Heilongjiang Forestry Vocational Technical College,707,黑龙江林业职业技术学院,,0.98
+Q15915004,Hunan International Economics University,1188,湖南涉外经济学院,,0.98
+Q56271941,Harbin Finance University,711,哈尔滨金融学院,,0.98
+Q112676438,Harbin Railway Technical College,712,哈尔滨铁道职业技术学院,,0.98
+Q10921999,Harbin Vocational & Technical College,713,哈尔滨职业技术大学,,0.98
+Q112676427,Heilongjiang Polytechnic,716,黑龙江职业学院,,0.98
+Q112676163,Hebei Software Institute,717,河北软件职业技术学院,,0.98
+Q15920436,Qinhuangdao Vocational and Technical College,718,秦皇岛职业技术学院,,0.98
+Q112676148,,721,河北工程技术学院,,0.98
+Q112676172,Hengshui College of Vocational Technology,722,衡水职业技术学院,,0.98
+Q10902474,Beijing Youth Politics College,881,北京青年政治学院,,0.98
+Q112676192,Hebei Vocational College for Correctional Police,725,河北司法警官职业学院,,0.98
+Q112676176,Hebei Tourism College,726,河北旅游职业学院,,0.98
+Q112676171,Tangshan Vocational & Technical College,727,唐山职业技术学院,,0.98
+Q112676191,Shijiazhuang Vocational College of Technology & Information,728,石家庄科技信息职业学院,,0.98
+Q112676448,Heilongjiang Vocational College for Nationalities,734,黑龙江民族职业学院,,0.98
+Q112676179,Hebei Jiaotong Vocational and Technical College,729,河北交通职业技术学院,,0.98
+Q112676184,Langfang Polytechnic Institute,730,廊坊职业技术学院,,0.98
+Q112676446,Heilongjiang Vocational College of Tourism,732,黑龙江旅游职业技术学院,,0.98
+Q11179785,Heilongjiang Vocational College of Energy,733,黑龙江能源职业学院,,0.98
+Q112676433,Heilongjiang Agricultural Engineering Vocational College,738,黑龙江农业工程职业学院,,0.98
+Q112676432,Heilongjiang Vocational College of Agricultural Technology,739,黑龙江农业职业技术学院,,0.98
+Q112676447,Heilongjiang Sanjiang Arts Vocational College,740,黑龙江三江美术职业学院,,0.98
+Q112676442,Heilongjiang Vocational College of Commerce,741,黑龙江商业职业学院,,0.98
+Q52851371,Heilongjiang Vocational Institute of Ecological Engineering,742,黑龙江生态工程职业学院,,0.98
+Q112676186,Tangshan Vocational College of Science and Technology,744,唐山科技职业技术学院,,0.98
+Q112676187,Shijiazhuang Posts and Telecommunications Technical College,746,石家庄邮电职业技术学院,,0.98
+Q112676188,Hebei Public Security Police Vocational College,747,河北公安警察职业学院,,0.98
+Q18165265,Hebei Foreign Studies University,748,河北外国语学院,,0.98
+Q24833109,Shijiazhuang Engineering Vocational College,750,石家庄工程职业学院,,0.98
+Q112676189,Shijiazhuang Vocational College of Industry and Commerce,751,石家庄工商职业学院,,0.98
+Q112676180,Shijiazhuang Information Engineering Vocational College,753,石家庄信息工程职业学院,,0.98
+Q112676178,Shijiazhuang Vocational College of Finance & Economics,754,石家庄财经职业学院,,0.98
+Q112676164,Hebei Construction Material Vocational and Technical College,756,河北建材职业技术学院,,0.98
+Q112676165,Hebei Professional College of Political Science and Law,757,河北政法职业学院,,0.98
+Q112676435,Heilongjiang Judicial Police Vocational College,759,黑龙江司法警官职业学院,,0.98
+Q52843742,Heilongjiang Vocational College of Art,762,黑龙江艺术职业学院,,0.98
+Q112676420,,763,哈尔滨信息工程学院,,0.98
+Q112676439,Heilongjiang Agricultural Economy Vocational College,764,黑龙江农业经济职业学院,,0.98
+Q11174308,Heilongjiang University of Technology,765,黑龙江工业学院,,0.98
+Q11180304,Qiqihar Institute of Engineering,767,齐齐哈尔工程学院,,0.98
+Q22100490,Chengdu Technological University,769,成都工业学院,,0.98
+Q11074629,Chengdu Neusoft University,770,成都东软学院,,0.98
+Q112677134,Chengdu Aeronautic Polytechnic,771,成都航空职业技术大学,,0.98
+Q7038668,Ningbo University of Technology,1189,宁波工程学院,,0.98
+Q11074634,Chengdu Agricultural College,772,成都农业科技职业学院,,0.98
+Q112677137,Chengdu Polytechnic,774,成都职业技术学院,,0.98
+Q103813802,Luzhou Vocational and Technical College,775,泸州职业技术学院,,0.98
+Q112677152,Meishan Vocational & Technical College,777,眉山职业技术学院,,0.98
+Q112677145,Mianyang Polytechnic,778,绵阳职业技术学院,,0.98
+Q112677136,Sichuan Electric Vocational and Technical College,779,四川电力职业技术学院,,0.98
+Q112677146,Sichuan Technology & Business College,780,四川工商职业技术学院,,0.98
+Q112664291,Polus International College,781,四川国际标榜职业学院,,0.98
+Q112677144,Sichuan Electromechanical Institute of Vocation and Technology,799,四川机电职业技术学院,,0.98
+Q19852174,Sichuan Tourism University,782,四川旅游学院,,0.98
+Q112677133,Sichuan Tianyi University,783,民办四川天一学院,,0.98
+Q48936602,Sichuan Minzu College,784,四川民族学院,,0.98
+Q48936598,Aba Teachers University,785,阿坝师范学院,,0.98
+Q112676129,Tianjin Electronic Information College,836,天津电子信息职业技术学院,,0.98
+Q6540150,Liaoning Technical University,786,辽宁工程技术大学,,0.98
+Q6964345,Nantong University,787,南通大学,,0.98
+Q112677150,Sichuan Top IT Vocational Institute,788,四川托普信息技术职业学院,,0.98
+Q112677154,Sichuan Vocational and Technical College,789,四川职业技术学院,,0.98
+Q112677156,Ya'an Polytechnic College,790,雅安职业技术学院,,0.98
+Q112677149,Dazhou Vocational and Technical College,791,达州职业技术学院,,0.98
+Q112677148,Sichuan College of Architectural Technology,793,四川建筑职业技术学院,,0.98
+Q112677140,Nanchong Vocational and Technical College,794,南充职业技术学院,,0.98
+Q112677147,Sichuan Polytechnic University,795,四川工程职业技术大学,,0.98
+Q112677142,Sichuan Aerospace Vocational College,796,四川航天职业技术学院,,0.98
+Q112677138,Sichuan Vocational College of Chemical Technology,797,四川化工职业技术学院,,0.98
+Q10924832,Sichuan University of Arts and Science,798,四川文理学院,,0.98
+Q48928150,Sichuan Vocational and Technical College of Communications,800,四川交通职业技术学院,,0.98
+Q112677128,Sichuan Institute of Industrial Technology,801,四川工业科技学院,,0.98
+Q112677158,Sichuan Judicial and Police Officers Professional College,803,四川司法警官职业学院,,0.98
+Q112677160,Sichuan Information Technology College,804,四川信息职业技术学院,,0.98
+Q112677143,Sichuan Post and Telecommunication College,805,四川邮电职业技术学院,,0.98
+Q112676139,Tianjin City Vocational College,851,天津城市职业学院,,0.98
+Q112676872,Xiangyang Polytechnic,806,襄阳职业技术学院,,0.98
+Q112676865,Huanggang Polytechnic College,812,黄冈职业技术学院,,0.98
+Q7160917,Beijing Bailie University,820,北京培黎职业学院,,0.98
+Q11124490,Wuhan Business University,815,武汉商学院,,0.98
+Q112676864,Wuhan Polytechnic,816,武汉职业技术大学,,0.98
+Q55453818,Beijing Polytechnic University,818,北京科技职业大学,,0.98
+Q15954201,Kede College of Capital Normal University,819,首都师范大学科德学院,,0.98
+Q112676114,"University for Science & Technology, Beijing",821,北京科技职业学院,,0.98
+Q10902068,Geely University of China,822,吉利学院,,0.98
+Q112676112,Beijing Huijia Vocational College,823,北京汇佳职业学院,,0.98
+Q112676109,Beijing Professional Business Institute,824,北京经贸职业学院,,0.98
+Q112676113,Beijing Science Technology and Management College,825,北京科技经营管理学院,,0.98
+Q11085981,Wuxi Vocational College of Science and Technology,1191,无锡科技职业学院,,0.98
+Q1074097,China University of Geosciences,830,中国地质大学（北京）,,0.98
+Q7054810,North China Electric Power University,831,华北电力大学,,0.98
+Q3274786,China University of Petroleum (Beijing),832,中国石油大学（北京）,,0.98
+Q11141537,Henan Normal University,833,河南师范大学,,0.98
+Q10947284,Anyang Institute of Technology,834,安阳工学院,,0.98
+Q112676125,Tianjin Coastal Polytechnic,837,天津滨海职业学院,,0.98
+Q112676127,Tianjin Bohai Vocational Technical College,838,天津渤海职业技术学院,,0.98
+Q112676132,Tianjin Light Industry Vocational Technical College,839,天津轻工职业技术学院,,0.98
+Q10939960,Tianjin Public Security Profession College,840,天津警察学院,,0.98
+Q112676130,Tianjin Vocational College of Mechanics and Electricity,841,天津机电职业技术学院,,0.98
+Q15910052,Tianjin Petroleum Vocational and Technical College,852,天津石油职业技术学院,,0.98
+Q112676131,Tianjin Modern Vocational Technology College,845,天津现代职业技术学院,,0.98
+Q28412971,Tianjin Vocational Institute,846,天津市职业大学,,0.98
+Q112676137,Tianjin Transportation Vocational College,847,天津交通职业学院,,0.98
+Q112676138,,848,天津工业职业学院,,0.98
+Q25056847,Tianjin Crafts and Arts Professional College,849,天津工艺美术职业学院,,0.98
+Q10940201,TEDA Polytechnic,850,天津开发区职业技术学院,,0.98
+Q112676133,Tianjin College of Commerce,855,天津商务职业学院,,0.98
+Q112676136,Tianjin Art Vocational College,857,天津艺术职业学院,,0.98
+Q22101066,Tianjin Sino-German University of Applied Sciences,858,天津中德应用技术大学,,0.98
+Q112676140,Tianjin Railway Technical and Vocational College,859,天津铁道职业技术学院,,0.98
+Q112676350,Dalian Business Vocational College,860,大连商务职业学院,,0.98
+Q112676295,Tongliao Vocational College,861,通辽职业学院,,0.98
+Q15927225,Xi’an International University,862,西安外事学院,,0.98
+Q107518676,Jiangxi Applied Engineering Vocational Institute,917,江西应用工程职业学院,,0.98
+Q3551745,Beijing Sport University,866,北京体育大学,,0.98
+Q10908066,Nanchang Institute of Technology,867,江西水利电力大学,,0.98
+Q10908076,Nanchang Institute of Technology,868,南昌理工学院,,0.98
+Q6765953,Jiangxi University of Technology,869,江西科技学院,,0.98
+Q28416179,,870,抚州医药学院,,0.98
+Q112676615,,955,江西建设职业技术学院,,0.98
+Q56271873,Yuzhang Normal University,872,豫章师范学院,,0.98
+Q5713005,Henan University of Chinese Medicine,873,河南中医药大学,,0.98
+Q11135436,Jiangxi Police Academy,874,江西警察学院,,0.98
+Q1589630,Capital University of Economics and Business,875,首都经济贸易大学,,0.98
+Q3896624,Xinyang Normal University,876,信阳师范大学,,0.98
+Q10947285,Anyang Normal University,878,安阳师范学院,,0.98
+Q957715,Beijing Information Science & Technology University,879,北京信息科技大学,,0.98
+Q7195772,Pingdingshan University,880,平顶山学院,,0.98
+Q10872899,Chinese People's Armed Police Force Engineering University,1213,武警工程大学,,0.98
+Q110104702,Beijing Information Technology College,882,北京信息职业技术学院,,0.98
+Q11141690,Henan Institute of Science and Technology,883,河南科技学院,,0.98
+Q11177952,Huanghuai University,884,黄淮学院,,0.98
+Q112676102,Beijing Polytechnic College,885,北京工业职业技术学院,,0.98
+Q112676110,Beijing Institute of Business and Technology,887,北京经济技术职业学院,,0.98
+Q52848172,Jingdezhen University,889,景德镇学院,,0.98
+Q11081082,Xinyu University,891,新余学院,,0.98
+Q112676596,,893,江西职业技术大学,,0.98
+Q30941599,Henan Institute of Technology,894,河南工学院,,0.98
+Q112676592,Jiangxi Industry Polytechnic College,895,江西工业职业技术学院,,0.98
+Q52848214,Jiujiang Vocational University,896,九江职业大学,,0.98
+Q112676106,Beijing College of Politics and Law,897,北京政法职业学院,,0.98
+Q112676107,Beijing College of Finance and Commerce,899,北京财贸职业学院,,0.98
+Q112676611,,900,江西工业贸易职业技术学院,,0.98
+Q30293612,Sanming University,1261,三明学院,,0.98
+Q112676607,,904,江西现代职业技术学院,,0.98
+Q112676103,Beijing Jingbei Vocational College,907,北京京北职业技术学院,,0.98
+Q112676612,,908,宜春职业技术学院,,0.98
+Q48928257,Nanchang Vocational University,909,南昌职业大学,,0.98
+Q112676104,Beijing Jiaotong Vocational Technical College,910,北京交通职业技术学院,,0.98
+Q112677415,Wuwei Occupational College,1718,武威职业技术大学,,0.98
+Q112676111,Beijing Vocational College of Opera and Arts,911,北京戏曲艺术职业学院,,0.98
+Q112676108,,912,北京北大方正软件职业技术学院,,0.98
+Q112676605,,913,江西交通职业技术学院,,0.98
+Q112676617,,914,抚州职业技术学院,,0.98
+Q112676896,Wuhan Social Work Polytechnic,915,武汉民政职业学院,,0.98
+Q112676105,Beijing Vocational College of Agriculture,918,北京农业职业学院,,0.98
+Q7489115,Shanxi College of Traditional Chinese Medicine,919,山西中医药大学,,0.98
+Q8061222,Yuncheng University,920,运城学院,,0.98
+Q6202895,Jinzhong College,921,晋中学院,,0.98
+Q112676622,,922,江西工程职业学院,,0.98
+Q11061696,Guangdong Polytechnic Normal University,964,广东技术师范大学,,0.98
+Q112676609,,923,江西科技职业学院,,0.98
+Q112676613,,925,江西生物科技职业学院,,0.98
+Q112676610,Jiangxi College of Foreign Studies,926,江西外语外贸职业学院,,0.98
+Q112676597,,927,江西司法警官职业学院,,0.98
+Q112676576,,928,江西应用科技学院,,0.98
+Q30950448,Xichang University,929,西昌学院,,0.98
+Q30266677,Shunde Polytechnic,974,顺德职业技术大学,,0.98
+Q112676600,Jiangxi Electric Vocational and Technical College,931,江西电力职业技术学院,,0.98
+Q11078782,Panzhihua University,932,攀枝花学院,,0.98
+Q17035015,Yanhuang Technological College,933,炎黄职业技术学院,,0.98
+Q840443,Southwest University,934,西南大学,,0.98
+Q461033,Guizhou University,935,贵州大学,,0.98
+Q11134704,Jianghai Polytechnic College,1459,江海职业技术学院,,0.98
+Q5476138,Air Force Medical University,937,中国人民解放军空军军医大学,,0.98
+Q831227,National University of Defense Technology,939,中国人民解放军国防科技大学,,0.98
+Q112676599,,940,江西旅游商贸职业学院,,0.98
+Q112676626,Jiangxi Agricultural Engineering College,941,江西农业工程职业学院,,0.98
+Q112676623,,942,江西青年职业学院,,0.98
+Q97582094,,983,广东邮电职业技术学院,,0.98
+Q112676598,,944,江西陶瓷工艺美术职业技术学院,,0.98
+Q55696544,,946,江西制造职业技术学院,,0.98
+Q112676624,,947,上饶职业技术学院,,0.98
+Q11135240,Jiangxi College of Applied Technology,948,江西应用技术职业学院,,0.98
+Q112676606,,949,江西财经职业学院,,0.98
+Q112676884,Wuhan Police Vocational College,1019,武汉警官职业学院,,0.98
+Q112676602,,950,江西艺术职业学院,,0.98
+Q124305329,Jiangxi Flight University,952,江西飞行学院,,0.98
+Q112676625,Jiangxi Aviation Vocational and Technical College,953,江西航空职业技术学院,,0.98
+Q112676603,Yingtan Vocational and Technical College,954,鹰潭职业技术学院,,0.98
+Q112677015,,1737,广西水利电力职业技术学院,,0.98
+Q15895580,Jiangxi Vocational College of Industry & Engineering,956,江西工业工程职业技术学院,,0.98
+Q18654165,,957,江西工程学院,,0.98
+Q112676604,Jiangxi Vocational and Technical College of Information Application,958,江西信息应用职业技术学院,,0.98
+Q7570129,Southern Medical University,960,南方医科大学,,0.98
+Q8070611,Zhaoqing University,961,肇庆学院,,0.98
+Q17498859,Guangdong Peizheng College,965,广东培正学院,,0.98
+Q30262628,Guangzhou Maritime University,967,广州航海学院,,0.98
+Q85883598,Zhaoqing Medical College,968,肇庆医学院,,0.98
+Q15930220,,975,潮汕职业技术学院,,0.98
+Q97571923,Guangdong AIB Polytechnic College,970,广东农工商职业技术学院,,0.98
+Q112676972,Foshan Polytechnic,971,佛山职业技术学院,,0.98
+Q97582206,,972,广东松山职业技术学院,,0.98
+Q112676971,,973,广东新安职业技术学院,,0.98
+Q85879506,Guangdong Vocational and Technical University of Business and Technology,976,广东工商职业技术大学,,0.98
+Q85879509,Guangdong Polytechnic College,977,广东理工学院,,0.98
+Q11062020,,978,广州华南商贸职业学院,,0.98
+Q97602868,,979,广州体育职业技术学院,,0.98
+Q65052883,,980,广东司法警官职业学院,,0.98
+Q10283681,Guangzhou City Polytechnic,981,广州城市职业学院,,0.98
+Q5654434,Harbin Normal University,1062,哈尔滨师范大学,,0.98
+Q15924436,Qingyuan Polytechnic,984,清远职业技术学院,,0.98
+Q7494374,Shenzhen Institute of Information Technology,985,深圳信息职业技术大学,,0.98
+Q112676978,,987,珠海城市职业技术学院,,0.98
+Q55453830,Jiangmen Polytechnic,988,江门职业技术学院,,0.98
+Q97162663,,989,惠州经济职业技术学院,,0.98
+Q112676983,,990,广州华立科技职业学院,,0.98
+Q112676479,Jiangsu College of Engineering and Technology,1069,江苏工程职业技术学院,,0.98
+Q5942044,"Hunan University of Humanities, Science and Technology",1070,湖南人文科技学院,,0.98
+Q97602867,Guangdong Engineering Polytechnic,991,广东工程职业技术学院,,0.98
+Q97730683,Guangdong Polytechnic Institute,992,广东理工职业学院,,0.98
+Q65057822,,994,阳江职业技术学院,,0.98
+Q17039460,Guiyang University,1071,贵阳学院,,0.98
+Q112676976,,995,广东岭南职业技术学院,,0.98
+Q97582087,Guangdong Women's Polytechnic College,997,广东女子职业技术学院,,0.98
+Q65057695,Shanwei Polytechnic,998,汕尾职业技术学院,,0.98
+Q5104671,Chongqing Technology and Business University,1073,重庆工商大学,,0.98
+Q112676964,Guangzhou Vocational and University of Science and Technology,1000,广州科技职业技术大学,,0.98
+Q11062163,Guangzhou International Economics College,1001,广州涉外经济职业技术学院,,0.98
+Q5613630,Guangdong Polytechnic of Science and Technology,1002,广东科学技术职业学院,,0.98
+Q97730684,Guangdong Vocational Institute Of Public Administration,1004,广东行政职业学院,,0.98
+Q112676973,,1005,广州康大职业技术学院,,0.98
+Q6123855,Wuhan University of Science and Technology,1007,武汉科技大学,,0.98
+Q112676895,Changjiang Institute of Technology,1008,长江工程职业技术学院,,0.98
+Q15902369,Chongqing University of Science and Technology,1009,重庆科技大学,,0.98
+Q7488406,Shanghai Business School,1010,上海商学院,,0.98
+Q7488529,Shanghai University of Political Science and Law,1011,上海政法学院,,0.98
+Q10935333,Daqing Normal University,1012,大庆师范学院,,0.98
+Q5507368,Fujian Medical University,1020,福建医科大学,,0.98
+Q112676881,Wuhan Railway Vocational College of Technology,1013,武汉铁路职业技术学院,,0.98
+Q10917204,Jilin Agricultural Science and Technology University,1014,吉林农业科技学院,,0.98
+Q112676882,Suizhou Vocational and Technical College,1015,随州职业技术学院,,0.98
+Q15927412,,1017,长沙南方职业学院,,0.98
+Q5104660,Chongqing Jiaotong University,1018,重庆交通大学,,0.98
+Q5507374,Fujian University of Traditional Chinese Medicine,1021,福建中医药大学,,0.98
+Q4887726,Bengbu Medical College,1022,蚌埠医科大学,,0.98
+Q19856365,Fuyang Normal University,1023,阜阳师范大学,,0.98
+Q4770460,Anqing Normal University,1024,安庆师范大学,,0.98
+Q17030711,Hubei Polytechnic University,1026,湖北理工学院,,0.98
+Q6444899,Kunming University,1044,昆明学院,,0.98
+Q11061809,Guangdong University of Finance,1031,广东金融学院,,0.98
+Q30253705,Youjiang Medical College for Nationalities,1033,右江民族医学院,,0.98
+Q17025083,Guangxi University of Chinese Medicine,1034,广西中医药大学,,0.98
+Q30262645,Hechi University,1035,河池学院,,0.98
+Q10885058,Yili Normal University,1036,伊犁师范大学,,0.98
+Q7987712,Chongqing University of Arts and Sciences,1038,重庆文理学院,,0.98
+Q5097181,Chifeng University,1042,赤峰学院,,0.98
+Q15932879,Xi'an University,1043,西安文理学院,,0.98
+Q11179254,Heihe University,1045,黑河学院,,0.98
+Q16866504,Guangxi University of Finance and Economics,1046,广西财经学院,,0.98
+Q30941061,Jilin Medical University,1047,吉林医药学院,,0.98
+Q17040482,Jinling Institute of Technology,1048,金陵科技学院,,0.98
+Q8045301,Xuzhou University of Technology,1049,徐州工程学院,,0.98
+Q22100885,,1050,河南职业技术学院,,0.98
+Q11134938,,1051,江苏农牧科技职业学院,,0.98
+Q8044115,Xiamen University of Technology,1061,厦门理工学院,,0.98
+Q112676858,,1052,湖北经济学院法商学院,,0.98
+Q28410426,Hubei Three Gorges Polytechnic,1056,湖北三峡职业技术学院,,0.98
+Q17025404,Xinjiang Tianshan Vocational & Technical University,2079,新疆天山职业技术大学,,0.98
+Q15895846,Suihua University,1063,绥化学院,,0.98
+Q11152789,Huaiyin Normal University,1064,淮阴师范学院,,0.98
+Q10906762,Nanjing Vocational University of Industry Technology,1065,南京工业职业技术大学,,0.98
+Q11148503,Communication University of Zhejiang,1066,浙江传媒学院,,0.98
+Q15935810,Liaoning Institute of Science and Technology,1067,辽宁科技学院,,0.98
+Q30260446,Hubei Urban Construction Vocational and Technological College,1068,湖北城市建设职业技术学院,,0.98
+Q112676883,,1074,湖北水利水电职业技术学院,,0.98
+Q10775943,Chengdu Medical College,1075,成都医学院,,0.98
+Q10905382,Wenhua College,1077,文华学院,,0.98
+Q15889779,Mianyang Normal University,1082,绵阳师范学院,,0.98
+Q30254151,Yibin University,1084,宜宾学院,,0.98
+Q10941044,Taiyuan Institute of Technology,1134,太原工业学院,,0.98
+Q5091323,Chengdu Sport University,1086,成都体育学院,,0.98
+Q27963770,Yulin University,1090,榆林学院,,0.98
+Q10930950,Tarim University,1091,塔里木大学,,0.98
+Q17065828,Tibetan Traditional Medical College,1093,西藏藏医药大学,,0.98
+Q18119361,Longdong University,1094,陇东学院,,0.98
+Q48936485,Tianshui Normal University,1095,天水师范大学,,0.98
+Q15907739,Guangzhou Nanfang College,1096,广州南方学院,,0.98
+Q55316691,Suzhou Centennial College,1097,苏州百年职业学院,,0.98
+Q28415724,,1099,武汉华夏理工学院,,0.98
+Q17066894,Xi'an Aeronautical University,1102,西安航空学院,,0.98
+Q10906901,Nanjing University of Finance & Economics Hongshan College,1190,南京财经大学红山学院,,0.98
+Q10905381,Wuchang Shouyi University,1104,武昌首义学院,,0.98
+Q11133148,Hankou University,1105,汉口学院,,0.98
+Q112676866,Changjiang Polytechnic,1106,长江职业学院,,0.98
+Q112676097,Beijing University of Financial Technology,1110,北京金融科技学院,,0.98
+Q112676100,Gengdan Institute of Beijing University of Technology,1112,北京工业大学耿丹学院,,0.98
+Q28410479,Zhengzhou University of Economics and Business,1114,郑州经贸学院,,0.98
+Q17163918,"Century College, Beijing University of Posts and Telecommunications",1115,北京邮电大学世纪学院,,0.98
+Q11134920,Jiangsu Vocational Institute of Architectural Technology,1116,江苏建筑职业技术学院,,0.98
+Q11135076,Jiangsu Police Institute,1118,江苏警官学院,,0.98
+Q11076187,Yangzhou Vocational College of Environment and Resources,1120,扬州环境资源职业技术学院,,0.98
+Q11060365,Changzhou Vocational Institute of Textile and Garment,1121,常州纺织服装职业技术学院,,0.98
+Q10906861,Nanjing Police University,1139,南京警察学院,,0.98
+Q112676846,,1124,三峡大学科技学院,,0.98
+Q112676744,,1125,郑州财经学院,,0.98
+Q112677381,,1127,陕西青年职业学院,,0.98
+Q30942570,,1128,陕西航空职业技术学院,,0.98
+Q10906869,Nanjing Normal University of Special Education,1140,南京特殊教育师范学院,,0.98
+Q10874003,"Xuhai College, China University of Mining and Technology",1129,中国矿业大学徐海学院,,0.98
+Q112677364,Shaanxi Police College,1130,陕西警察学院,,0.98
+Q60991538,Chengdu College of University of Electronic Science And Technology of China,1131,电子科技大学成都学院,,0.98
+Q112676289,Inner Mongolia Vocational College of Chemical Engineering,1132,内蒙古化工职业学院,,0.98
+Q112676928,,1133,中南林业科技大学涉外学院,,0.98
+Q15934493,Nanjing Vocational Institute of Railway Technology,1141,南京铁道职业技术学院,,0.98
+Q11043886,Shandong University of Traditional Chinese Medicine,1142,山东中医药大学,,0.98
+Q10906875,Nanjing University of Science and Technology Taizhou Institute of Science and Technology,1143,南京理工大学泰州科技学院,,0.98
+Q10873511,Wuhan University of Engineering Science,1144,武汉工程科技学院,,0.98
+Q10869705,Southeast University Chengxian College,1145,东南大学成贤学院,,0.98
+Q15940272,Zhongshan Vocational College,1154,钟山职业技术学院,,0.98
+Q112677366,,1146,陕西经济管理职业技术学院,,0.98
+Q112676751,,1148,郑州工商学院,,0.98
+Q11060349,Changzhou Vocational Institute of Engineering,1151,常州工程职业技术学院,,0.98
+Q133444079,,1152,山西医药学院,,0.98
+Q112676297,Inner Mongolia Vocational and Technical College of Communications,1153,内蒙古交通职业技术学院,,0.98
+Q11076168,Yangzhou Polytechnic Institute,1155,扬州工业职业技术学院,,0.98
+Q77082373,Zhengzhou Railway Vocational & Technical College,1156,郑州铁路职业技术学院,,0.98
+Q11124339,Wuchang University of Technology,1157,武昌理工学院,,0.98
+Q112676856,,1158,湖北医药学院药护学院,,0.98
+Q11124426,Wuhan Donghu University,1159,武汉东湖学院,,0.98
+Q97164567,,1161,商丘工学院,,0.98
+Q7418549,Sanjiang University,1179,三江学院,,0.98
+Q112676878,Hubei Communications Technical College,1162,湖北交通职业技术学院,,0.98
+Q112676287,Inner Mongolia Electronic Information Vocational Technical College,1163,内蒙古电子信息职业技术学院,,0.98
+Q112676290,Inner Mongolia Business & Trade Vocational College,1164,内蒙古商贸职业学院,,0.98
+Q10952263,Suzhou University,1180,宿州学院,,0.98
+Q112676328,,1166,辽宁理工学院,,0.98
+Q112676157,,1167,保定理工学院,,0.98
+Q30943839,Qingdao Vocational and Technical College of Hotel Management,1168,青岛酒店管理职业技术学院,,0.98
+Q19852923,Wuhan College,1169,武汉学院,,0.98
+Q10952382,Suqian College,1170,宿迁学院,,0.98
+Q11060343,Changzhou College of Information Technology,1171,常州信息职业技术学院,,0.98
+Q77082016,Puyang Vocational and Technical College,1172,濮阳职业技术学院,,0.98
+Q112676845,Wuhan City College,1176,武汉城市学院,,0.98
+Q11146224,Luoyang Institute of Science and Technology,1178,洛阳理工学院,,0.98
+Q17029824,Suzhou Vocational University,1181,苏州职业技术大学,,0.98
+Q5072128,Suzhou University of Technology,1182,苏州工学院,,0.98
+Q15931997,Xi'an Fanyi University,1184,西安翻译学院,,0.98
+Q17062992,Xijing University,1185,西京学院,,0.98
+Q55697415,Xiamen Huatian Foreign Institute,1186,厦门华天涉外职业技术学院,,0.98
+Q112676762,Hebi Polytechnic,1187,鹤壁职业技术学院,,0.98
+Q11065163,Jiandong College,1192,建东职业技术学院,,0.98
+Q11070561,Xuzhou College of Industrial Technology,1193,徐州工业职业技术学院,,0.98
+Q112676143,Tianjin Vocational College of Bioengineering,1195,天津生物工程职业技术学院,,0.98
+Q4764385,Anhui University of Chinese Medicine,1196,安徽中医药大学,,0.98
+Q11124450,The College of Sports Science And Technology of Wuhan Sports University,1281,武汉体育学院体育科技学院,,0.98
+Q15915522,Changsha Commerce ＆ Tourism College,1198,长沙商贸旅游职业技术学院,,0.98
+Q15936138,Jinshan Vocational Technical College,1199,金山职业技术学院,,0.98
+Q112676231,Shanxi Pharmaceutical Vocational College,1201,山西药科职业学院,,0.98
+Q3896631,Xinyang Agricultural College,1203,信阳农林学院,,0.98
+Q11044279,Shandong Police College,1204,山东警察学院,,0.98
+Q3551568,Binzhou University,1210,山东航空学院,,0.98
+Q17062512,"Chengyi University College, Jimei University",1214,集美大学诚毅学院,,0.98
+Q97183063,Shanghai Normal University Tianhua College,1215,上海师范大学天华学院,,0.98
+Q1075625,University of Nottingham Ningbo,1216,宁波诺丁汉大学,,0.98
+Q7161060,Peking University Health Science Center,1217,北京大学医学部,,0.98
+Q15938572,Jiangsu Vocational College of Medicine,1405,江苏医药职业学院,,0.98
+Q7784898,Army Medical University,1227,陆军军医大学,,0.98
+Q10873032,Air Force Engineering University,1230,中国人民解放军空军工程大学,,0.98
+Q22100917,"Chongqing College of Humanities, Science and Technology",1232,重庆人文科技学院,,0.98
+Q11126285,Guizhou University of Engineering Science,1236,贵州工程应用技术学院,,0.98
+Q11148222,Jining Medical University,1238,济宁医学院,,0.98
+Q11060368,Changzhou Vocational Institute of Light Industry,1239,常州工业职业技术学院,,0.98
+Q11134879,Jiangsu Vocational College of Information Technology,1406,江苏信息职业技术学院,,0.98
+Q10945865,Ningxia Normal University,1241,宁夏师范大学,,0.98
+Q30294482,Hulunbuir College,1242,呼伦贝尔学院,,0.98
+Q5072113,Changsha Medical University,1243,长沙医学院,,0.98
+Q6540152,Liaoning University of International Business and Economics,1244,辽宁对外经贸学院,,0.98
+Q7267800,Qingdao Binhai University,1245,青岛滨海学院,,0.98
+Q11107588,Zaozhuang University,1246,枣庄学院,,0.98
+Q19856020,Chuzhou University,1247,滁州学院,,0.98
+Q7267904,Hainan Tropical Ocean University,1249,海南热带海洋学院,,0.98
+Q6674566,Longyan University,1250,龙岩学院,,0.98
+Q30262772,Wuzhou University,1251,梧州学院,,0.98
+Q30293618,Baise University,1252,百色学院,,0.98
+Q10877504,Lishui University,1255,丽水学院,,0.98
+Q43896002,Beibu Gulf  University,1256,北部湾大学,,0.98
+Q5072158,Changzhi College,1257,长治学院,,0.98
+Q5695497,Hebei Normal University of Science and Technology,1258,河北科技师范学院,,0.98
+Q30273009,Shangluo University,1262,商洛学院,,0.98
+Q15964716,Ankang University,1263,安康学院,,0.98
+Q17066859,Xi'an Medical University,1265,西安医学院,,0.98
+Q15901311,Tongren University,1266,铜仁学院,,0.98
+Q10947328,Anshun University,1267,安顺学院,,0.98
+Q10896416,Kaili University,1268,凯里学院,,0.98
+Q18110694,Lanzhou City University,1269,兰州城市学院,,0.98
+Q15662456,Macao Polytechnic University,1272,澳门理工大学,,0.98
+Q112676391,Changchun Sci-Tech University,1274,长春科技学院,,0.98
+Q16242349,Beijing Normal–Hong Kong Baptist University,1275,北师香港浸会大学,,0.98
+Q109344578,,1276,吉林师范大学博达学院,,0.98
+Q112677277,,1277,昆明医科大学海源学院,,0.98
+Q112677167,Sichuan Vocational College of Cultural Industries,1278,四川文化产业职业学院,,0.98
+Q11044056,Shandong University of Political Science and Law,1279,山东政法学院,,0.98
+Q8061331,Yunnan Normal University Business School,1280,昆明城市学院,,0.98
+Q112677085,Chongqing City Management College,2080,重庆城市管理职业学院,,0.98
+Q112677362,Xi’an Haitang Vocational College,1284,西安海棠职业学院,,0.98
+Q32166318,Guangzhou Xinhua University,1285,广州新华学院,,0.98
+Q112676323,Dalian Polytechnic University College of Arts and Information Engineering,1288,大连工业大学艺术与信息工程学院,,0.98
+Q11062057,Guangzhou City Construction College,1289,广州城建职业学院,,0.98
+Q10946767,Anhui Medical College,1429,安徽第二医学院,,0.98
+Q6192690,Jilin University of Arts,1291,吉林艺术学院,,0.98
+Q112676962,Guangzhou College of Applied Science and Technology,1297,广州应用科技学院,,0.98
+Q10902359,"Beijing Institute of Technology, Zhuhai",1298,北京理工大学珠海学院,,0.98
+Q11061384,Pingdingshan Polytechnic College,1301,平顶山工业职业技术学院,,0.98
+Q97183031,,1304,上海外国语大学贤达经济人文学院,,0.98
+Q112676319,City Institute Dalian University of Technology,1305,大连理工大学城市学院,,0.98
+Q112676850,,1316,武汉纺织大学外经贸学院,,0.98
+Q17163744,Huanghe Jiaotong University,1307,黄河交通学院,,0.98
+Q11062059,Software Engineering Institute of Guangzhou,1308,广州软件学院,,0.98
+Q111731018,Changchun College of Electronic Technology,1314,长春电子科技学院,,0.98
+Q15943892,Henan University of Engineering,1323,河南工程学院,,0.98
+Q22100865,Henan Kaifeng College of Science technology and Communication,1324,河南开封科技传媒学院,,0.98
+Q112676145,Tianjin Maritime College,1327,天津海运职业学院,,0.98
+Q11179774,Heilongjiang International University,1328,黑龙江外国语学院,,0.98
+Q16259561,Sanya University,1329,三亚学院,,0.98
+Q15935782,Hubei University of Education,1356,湖北第二师范学院,,0.98
+Q11135112,Jiangsu Food and Pharmaceutical Science College,1330,江苏食品药品职业技术学院,,0.98
+Q112676361,Liaoning Vocational College of Business,1332,辽宁商贸职业学院,,0.98
+Q112677466,Xinjiang Agricualtural Vocational Technological University,1333,新疆农业职业技术大学,,0.98
+Q112676776,,1334,郑州旅游职业学院,,0.98
+Q15937928,Xinjiang Industry Technical College,1335,新疆轻工职业技术学院,,0.98
+Q7339099,Rizhao Polytechnic,1336,日照职业技术学院,,0.98
+Q112676260,Shanxi Old Revolutionary Base Vocational and Technical College,1340,山西老区职业技术学院,,0.98
+Q112676502,Zhejiang Business College,1341,浙江商业职业技术学院,,0.98
+Q13562485,Xi'an Jiaotong-Liverpool University,1343,西交利物浦大学,,0.98
+Q112677095,Chongqing Creation Vocational College,1348,重庆科创职业学院,,0.98
+Q60991963,Zhejiang College of Construction,1349,浙江建设职业技术学院,,0.98
+Q11148845,ZheJiang Economic and Trade Polytechnic,1350,浙江经贸职业技术学院,,0.98
+Q112677023,,1746,广西建设职业技术学院,,0.98
+Q30264935,Taizhou Vocational & Technical College,1351,台州职业技术学院,,0.98
+Q30264939,Zhejiang Business Technology Institute,1353,浙江工商职业技术学院,,0.98
+Q11148768,Zhejiang Polytechnic University of Mechanical and Electrical Engineering,1355,浙江机电职业技术大学,,0.98
+Q15926307,Suzhou Vocational Institute of Industrial Technology,1359,苏州工业职业技术学院,,0.98
+Q11085951,Wuxi Vocational Institute of Arts & Technology,1361,无锡工艺职业技术学院,,0.98
+Q20063777,Zhejiang University of Water Resources and Electric Power,1364,浙江水利水电学院,,0.98
+Q112676683,,1369,聊城职业技术学院,,0.98
+Q10906650,Nanjing Vocational Institute of Transport Technology,1370,南京交通职业技术学院,,0.98
+Q15924572,,1372,新疆交通职业技术大学,,0.98
+Q10917206,Jilin Animation Institute,1373,吉林动画学院,,0.98
+Q6149087,Sichuan Conservatory of Music,1375,四川音乐学院,,0.98
+Q10906658,Nanjing College of Information and Technology,1376,南京信息职业技术学院,,0.98
+Q51267493,Beijing Vocational College of Labour and Social Security,1378,北京劳动保障职业学院,,0.98
+Q112677057,Hainan Vocational University,1382,海南职业技术学院,,0.98
+Q112677356,,1383,陕西交通职业技术学院,,0.98
+Q11141280,Hebei Institute of Communications,1387,河北传媒学院,,0.98
+Q15954668,Suzhou Vocational Health College,1388,苏州卫生职业技术学院,,0.98
+Q17025405,,1389,新疆机电职业技术学院,,0.98
+Q55697518,Hainan College of Software Technology,1390,海南软件职业技术学院,,0.98
+Q5639137,Haikou College of Economics,1391,海口经济学院,,0.98
+Q112677478,,1392,新疆建设职业技术学院,,0.98
+Q112676288,Inner Mongolia Technical College of Mechanics and Electrics,1394,内蒙古机电职业技术学院,,0.98
+Q60989763,Sichuan Technology and Business University,1395,四川工商学院,,0.98
+Q17040294,Jinken College of Technology,1397,金肯职业技术学院,,0.98
+Q112676159,Yanching Institute of Technology,1398,燕京理工学院,,0.98
+Q15649450,Qingdao City University,1400,青岛城市学院,,0.98
+Q112676160,Beijing University of Chinese Medicine Dongfang College,1401,北京中医药大学东方学院,,0.98
+Q112676155,Huaxin College of Hebei GEO University,1402,河北地质大学华信学院,,0.98
+Q10906657,Wuxi University,1403,无锡学院,,0.98
+Q112677060,,1404,海南经贸职业技术学院,,0.98
+Q48927757,Maanshan Technical College,1407,马鞍山职业技术学院,,0.98
+Q112676150,Huihua College of Hebei Normal University,1408,河北师范大学汇华学院,,0.98
+Q112676390,,1409,长春建筑学院,,0.98
+Q112676874,,1413,武汉工程职业技术学院,,0.98
+Q112677336,,1415,西安财经大学行知学院,,0.98
+Q10909109,Jiangsu Shipping College,1418,江苏航运职业技术学院,,0.98
+Q112676388,,1419,长春工业大学人文信息学院,,0.98
+Q112676238,Shanxi Polytechnic College,1420,山西职业技术学院,,0.98
+Q112676892,,1424,武汉商贸职业学院,,0.98
+Q112676230,Jincheng Institute of Technology,1428,晋城职业技术学院,,0.98
+Q11141717,Henan Police College,1430,河南警察学院,,0.98
+Q10907860,Nankai University Binhai College,1431,南开大学滨海学院,,0.98
+Q55071180,Hainan Vocational University of Science and Technology,1432,海南科技职业大学,,0.98
+Q112676891,,1433,武昌职业学院,,0.98
+Q11134883,Jiangsu Vocational College of Agriculture and Forestry,1434,江苏农林职业技术学院,,0.98
+Q8039394,Wuxi Institute of Technology,1435,无锡职业技术大学,,0.98
+Q11134929,,1436,江苏海事职业技术学院,,0.98
+Q11134913,Jiangsu University Jingjiang College,1437,江苏大学京江学院,,0.98
+Q10906834,,1442,南京师范大学泰州学院,,0.98
+Q112676239,Shanxi Professional College of Finance,1444,山西金融职业学院,,0.98
+Q7651053,Suzhou Polytechnic Institute of Agriculture,1449,苏州农业职业技术学院,,0.98
+Q11133811,Jiangnan Vocational College of Media Arts,1453,江南影视艺术职业学院,,0.98
+Q10917215,Zhuhai College of Science and Technology,1455,珠海科技学院,,0.98
+Q112676101,Beijing Hospitality Institute,1456,北京第二外国语学院中瑞酒店管理学院,,0.98
+Q7488457,Shanghai Institute of Visual Art,1469,上海视觉艺术学院,,0.98
+Q22098658,Chongqing College of International Business and Economics,1472,重庆对外经贸学院,,0.98
+Q22100340,Chongqing Institute of Foreign Studies,1473,重庆外语外事学院,,0.98
+Q17038870,Chongqing Metropolitan College of Science and Technology,1474,重庆城市科技学院,,0.98
+Q22098677,,1493,重庆警察学院,,0.98
+Q22098691,Chongqing College of Mobile Telecommunications,1476,重庆移通学院,,0.98
+Q22098645,Pass College of Chongqing Technology and Business University,1477,重庆工商大学派斯学院,,0.98
+Q112677079,Chongqing Industry & Trade Polytechnic,1480,重庆工贸职业技术学院,,0.98
+Q112677084,Chongqing Vocational College of Media,1492,重庆传媒职业学院,,0.98
+Q112677075,Chongqing Aerospace Polytechnic,1481,重庆航天职业技术学院,,0.98
+Q112677094,Chongqing College of Finance and Economics,1483,重庆财经职业学院,,0.98
+Q112677088,Chongqing Water Resources and Electric Engineering College,1484,重庆水利电力职业技术学院,,0.98
+Q112677068,Chongqing Vocational and Technical University of Mechatronics,1485,重庆机电职业技术大学,,0.98
+Q112677087,Chongqing City Vocational College,1486,重庆城市职业学院,,0.98
+Q112677078,Chongqing Three Gorges Vocational College,1487,重庆三峡职业学院,,0.98
+Q112677081,Chongqing Polytechnic University of Electronic Technology,1488,重庆电子科技职业大学,,0.98
+Q22098669,Chongqing University of Education,1489,重庆第二师范学院,,0.98
+Q112676284,Baotou Vocational & Technical College,1525,包头职业技术学院,,0.98
+Q112677093,Chongqing Youth Vocational & Technical College,1494,重庆青年职业技术学院,,0.98
+Q112677089,Chongqing Technology and Business Institute,1496,重庆工商职业学院,,0.98
+Q112677082,Chongqing Hailian Vocational Technical College,1498,重庆海联职业技术学院,,0.98
+Q112677069,Chongqing Institute of Engineering,1499,重庆工程学院,,0.98
+Q18654212,Zhongyuan Institute of Science and Technology,1530,中原科技学院,,0.98
+Q112677300,,2180,云南锡业职业技术学院,,0.98
+Q112677083,Chongqing Information Technology College,1500,重庆信息技术职业学院,,0.98
+Q112677090,Chongqing Vocational College of Applied Technology,1501,重庆应用技术职业学院,,0.98
+Q17066658,Jingchu University of Technology,1505,荆楚理工学院,,0.98
+Q11178778,Liming Vocational University,1506,黎明职业大学,,0.98
+Q112676743,,1512,郑州工业应用技术学院,,0.98
+Q30943883,Shandong Polytechnic,1513,山东职业学院,,0.98
+Q11141507,Henan University of Urban Construction,1518,河南城建学院,,0.98
+Q112676519,Bozhou University,1519,亳州学院,,0.98
+Q30260661,Qiongtai Normal University,1521,琼台师范学院,,0.98
+Q112677098,Chongqing Energy College,1523,重庆能源职业学院,,0.98
+Q112676294,Ulanqab Vocational College,1524,乌兰察布职业学院,,0.98
+Q112676747,Xinyang University,1532,信阳学院,,0.98
+Q112676161,Hebei Oriental University,1539,河北东方学院,,0.98
+Q112676671,,1540,山东财经大学东方学院,,0.98
+Q15908349,Lianyungang Normal University,1542,连云港师范学院,,0.98
+Q11134910,The City Vocational College of Jiangsu,1543,江苏城市职业学院,,0.98
+Q17032384,Nantong Institute of Technology,1544,南通理工学院,,0.98
+Q112676293,Inner Mongolia Vocational College of Physical Education,1545,内蒙古体育职业学院,,0.98
+Q48927672,Changchun Technical University of Automobile,1546,长春汽车职业技术大学,,0.98
+Q112676763,,1547,河南工业职业技术学院,,0.98
+Q112676235,Shanxi Forestry Vocational Technical College,1548,山西林业职业技术学院,,0.98
+Q112676900,,1551,湖北生态工程职业技术学院,,0.98
+Q10946798,Anhui Xinhua University,1848,安徽新华学院,,0.98
+Q11060346,,1553,常州大学怀德学院,,0.98
+Q67936913,Luohe Vocational Technology College,1554,漯河职业技术学院,,0.98
+Q55697588,Kunlun College of Qinghai University,1555,青海大学昆仑学院,,0.98
+Q55697541,Fuzhou Liming Vocational & Technical College,1556,福州黎明职业技术学院,,0.98
+Q10905354,Wuhan Institute of Design and Sciences,1557,武汉设计工程学院,,0.98
+Q112677339,,1558,延安大学西安创新学院,,0.98
+Q112677233,Zunyi Vocational and Technical College,1562,遵义职业技术学院,,0.98
+Q112677238,,1563,六盘水职业技术学院,,0.98
+Q17023857,Anhui Wenda University of Information Engineering,1855,安徽文达信息工程学院,,0.98
+Q19853748,Guizhou University of Commerce,1564,贵州商学院,,0.98
+Q55636013,Tongren Polytechnic College,1565,铜仁职业技术大学,,0.98
+Q112677231,,1567,安顺职业技术学院,,0.98
+Q112677438,,1568,青海建筑职业技术学院,,0.98
+Q112677436,Qinghai Vocational and Technical University,1569,青海职业技术大学,,0.98
+Q17059964,Guizhou Education University,1570,贵州师范学院,,0.98
+Q112676279,,1573,内蒙古鸿德文理学院,,0.98
+Q55697552,Fujian Electric Power Technical College,1587,福建电力职业技术学院,,0.98
+Q112676152,,1576,河北医科大学临床学院,,0.98
+Q112676151,,1577,河北经贸大学经济管理学院,,0.98
+Q112676154,Shijiazhuang Tiedao University Sifang College,1578,石家庄铁道大学四方学院,,0.98
+Q15927691,,1581,河北农业大学现代科技学院,,0.98
+Q112671866,"Liren College, Yanshan University",1585,燕山大学里仁学院,,0.98
+Q112676153,Hebei University of Engineering Kexin College,1586,河北工程大学科信学院,,0.98
+Q112677410,,1588,兰州外语职业学院,,0.98
+Q11085944,Wuxi Vocational Institute of Commerce,1589,无锡商业职业技术学院,,0.98
+Q112677241,,1590,贵阳职业技术学院,,0.98
+Q11135065,Jiangsu Vocational Institute of Commerce,1591,江苏经贸职业技术学院,,0.98
+Q112677099,Chongqing Business Vocational College,1592,重庆商务职业学院,,0.98
+Q52850817,Chongqing Vocational Institute of Engineering,1595,重庆工程职业技术学院,,0.98
+Q11085936,Wuxi South Ocean College,1597,无锡南洋职业技术学院,,0.98
+Q112676142,Tianjin Urban Construction Management & Vocation Technology College,1600,天津城市建设管理职业技术学院,,0.98
+Q112676400,Jilin Technology College of Electronic Information,1613,吉林电子信息职业技术学院,,0.98
+Q28416420,Tianjin Renai College,1601,天津仁爱学院,,0.98
+Q112676199,Jizhong Vocational College,1602,冀中职业学院,,0.98
+Q112676204,Hebei Vocational College of Labour Relations,1603,河北劳动关系职业学院,,0.98
+Q56271958,Jilin Business and Technology College,1604,吉林工商学院,,0.98
+Q10909108,Nantong Vocational University,2204,南通职业大学,,0.98
+Q109347202,Liaoyuan Vocational Technical College,1609,辽源职业技术学院,,0.98
+Q112661410,Siping Vocational College,1610,四平职业大学,,0.98
+Q112676399,Jilin Justice Officer Academy,1612,吉林司法警官职业学院,,0.98
+Q10917223,Jilin Vocational College of Industry and Technology,1614,吉林工业职业技术学院,,0.98
+Q112676403,Changchun Polytechnic,1616,长春职业技术大学,,0.98
+Q112661502,Songyuan Vocational Technical College,1617,松原职业技术学院,,0.98
+Q112676406,Jilin Railway Technology College,1618,吉林铁道职业技术大学,,0.98
+Q112676408,Baicheng Vocational and Technical College,1619,白城职业技术学院,,0.98
+Q109345727,,1620,吉林建筑科技学院,,0.98
+Q112676398,Changchun Dongfang Professional College,1622,长春东方职业学院,,0.98
+Q112676405,Changchun College of Information Technology,1623,长春信息技术职业学院,,0.98
+Q15936618,Suzhou Industrial Park Institute of Vocational Technology,2211,苏州工业园区职业技术学院,,0.98
+Q112676286,Baotou Light Industry Vocational Technical College,1627,包头轻工职业技术学院,,0.98
+Q112676292,Inner Mongolia Police Professional College,1629,内蒙古警察学院,,0.98
+Q112676296,Horqin Vocational College of Art,1630,科尔沁艺术职业学院,,0.98
+Q112676298,Baotou Iron & Steel Vocational Technical College,1631,包头钢铁职业技术学院,,0.98
+Q112676299,Wuhai Vocational & Technical College,1632,乌海职业技术学院,,0.98
+Q112676300,Inner Mongolia Technical and Vocational College,1633,内蒙古科技职业学院,,0.98
+Q112676303,"Inner Mongolia Vocational Institute of Economy, Trade & Foreign Languages",1634,内蒙古经贸外语职业学院,,0.98
+Q112676302,Chifeng College of Vocation and Technology,1635,赤峰职业技术学院,,0.98
+Q112676301,Inner Mongolia Northern Occupation Technique College,1636,内蒙古北方职业技术学院,,0.98
+Q112676283,Inner Mongolia Fengzhou Vocational College,1637,内蒙古丰州职业学院,,0.98
+Q55716127,,1640,山西警察学院,,0.98
+Q55716113,Taiyuan University,1642,太原学院,,0.98
+Q112676253,Shanxi Management Vocational College,1660,山西管理职业学院,,0.98
+Q112676228,Changzhi Vocational and Technical College,1643,长治职业技术学院,,0.98
+Q134555649,,1644,山西文化旅游职业大学,,0.98
+Q112676233,Shanxi Institute of Mechanical & Electrical Engineering,1647,山西机电职业技术学院,,0.98
+Q112676234,Shanxi Vocational & Technical College of Finance & Trade,1648,山西财贸职业技术学院,,0.98
+Q112676236,Shanxi Conservancy Technical Institute,1649,山西水利职业技术学院,,0.98
+Q15926339,Shanxi Institute of Technology,1650,山西工程技术学院,,0.98
+Q112676242,Shanxi Vocational College of Information Technology,1666,山西信息职业技术学院,,0.98
+Q112676243,Shanxi Sports Vocational School,1654,山西体育职业学院,,0.98
+Q112676244,Shanxi Vocational College for Police Officers,1655,山西警官职业学院,,0.98
+Q112676247,Luan Vocational & Technical College,1657,潞安职业技术学院,,0.98
+Q112676255,Xinzhou Vocational and Technical College,1662,忻州职业技术学院,,0.98
+Q112676257,Jinzhong Vocational & Technical College,1663,晋中职业技术学院,,0.98
+Q112676258,Shanxi Yuncheng Vocational and Technical College of Agricultural,1664,山西运城农业职业技术学院,,0.98
+Q27963854,Shanxi Vocational University of Engineering Science and Technology,1665,山西工程科技职业大学,,0.98
+Q112676256,Shanxi Tongwen Vocational and Technical College,1667,山西同文职业技术学院,,0.98
+Q112676220,,1669,山西应用科技学院,,0.98
+Q112676332,Chaoyang Normal University,1671,朝阳师范学院,,0.98
+Q112676553,Bengbu Institute of Business and Technology,1857,蚌埠经济技术职业学院,,0.98
+Q112676335,Yingkou Vocational and Technical College,1677,营口职业技术学院,,0.98
+Q10938172,DaLian Vocational & Technical College,1678,大连职业技术学院,,0.98
+Q112676338,Fushun Vocational Technology Institute,1680,抚顺职业技术学院,,0.98
+Q112676339,Liaoyang Vocational College of Technology,1681,辽阳职业技术学院,,0.98
+Q112676364,Liaohe Petroleum Vocational Technology College,1695,辽河石油职业技术学院,,0.98
+Q112676344,Panjin Vocational & Technical College,1682,盘锦职业技术学院,,0.98
+Q112676345,Shenyang Aviation Vocational Technical College,1683,沈阳航空职业技术学院,,0.98
+Q112676346,Liaoning Vocational and Technical College of Sports,1684,辽宁体育运动职业技术学院,,0.98
+Q109344622,Liaoning Vocational College,1685,辽宁职业学院,,0.98
+Q112676348,Shenyang Polytechnic College,1687,沈阳职业技术学院,,0.98
+Q112676351,Liaoning Finance Vocational College,1688,辽宁金融职业学院,,0.98
+Q8039410,Wuyi University,1858,武夷学院,,0.98
+Q112676355,Liaoning Mechatronics College,1690,辽宁机电职业技术学院,,0.98
+Q112676356,Liaoning Vocational and Technical College of Economics,1691,辽宁经济职业技术学院,,0.98
+Q112676357,Liaoning Petrochemical College,1692,辽宁石化职业技术学院,,0.98
+Q112676358,Bohai Shipbuilding Vocational College,1693,渤海船舶职业学院,,0.98
+Q112676363,Liaoning Equipment Manufacturing Vocational and Technical College,1694,辽宁装备制造职业技术学院,,0.98
+Q112676365,Liaoning Geology Engineering Vocational College,1696,辽宁地质工程职业学院,,0.98
+Q18110118,Shenyang Institute of Technology,1697,沈阳工学院,,0.98
+Q112676359,Dalian Software Vocational University,1698,大连软件职业学院,,0.98
+Q112676360,Dalian Translation and Interpretation College,1699,大连翻译职业学院,,0.98
+Q112676362,Dalian Maple Leaf College of Technology,1700,大连枫叶职业技术学院,,0.98
+Q15891394,Lanzhou Petrochemical University of Vocational Technology,1710,兰州石化职业技术大学,,0.98
+Q112676318,Liaoning Vocational University of Technology,1702,辽宁理工职业大学,,0.98
+Q112676354,Liaoning Advertising Vocational College,1704,辽宁广告职业学院,,0.98
+Q19856085,Gansu Medical College,1705,甘肃医学院,,0.98
+Q48936483,Lanzhou Institute of Technology,1707,兰州工业学院,,0.98
+Q134555240,,1717,甘肃工业职业技术大学,,0.98
+Q112677408,Jiuquan Vocationl and Technical College,1713,酒泉职业技术大学,,0.98
+Q112677413,Gansu Forestry Vocational University,1716,甘肃林业职业技术大学,,0.98
+Q67935323,Gansu Vocational and Technical College of Communications,1719,甘肃交通职业技术学院,,0.98
+Q15893422,Lanzhou Resources & Environment Voc-Tech University,1720,兰州资源环境职业技术大学,,0.98
+Q112677416,,1721,甘肃农业职业技术学院,,0.98
+Q112677417,,1722,甘肃畜牧工程职业技术学院,,0.98
+Q112677418,,1723,甘肃钢铁职业技术学院,,0.98
+Q21017027,Shanghai Film Art Academy,1724,上海电影艺术职业学院,,0.98
+Q112676466,Shanghai Minyuan Vocational College,1726,上海民远职业技术学院,,0.98
+Q110110170,Shanghai Institute of Commerce & Foreign Languages,1727,上海工商外国语职业学院,,0.98
+Q17026748,Guangxi Science and Technology Normal University,1729,广西科技师范学院,,0.98
+Q15913846,,1859,福建警察学院,,0.98
+Q11111574,Guilin Normal College,1730,桂林师范学院,,0.98
+Q25105500,Guilin University of Aerospace Technology,1731,桂林航天工业学院,,0.98
+Q11111580,Guilin Tourism University,1732,桂林旅游学院,,0.98
+Q48936331,,1734,广西警察学院,,0.98
+Q112677013,,1735,广西机电职业技术学院,,0.98
+Q112677014,Nanning College for Vocational Technology,1736,南宁职业技术大学,,0.98
+Q112677016,,1738,广西职业技术学院,,0.98
+Q112677017,Liuzhou Polytechnic University,1739,柳州职业技术大学,,0.98
+Q112677020,,1742,广西工业职业技术学院,,0.98
+Q55697454,Guangxi Vocational University of Agriculture,1744,广西农业职业技术大学,,0.98
+Q112677022,,1745,柳州铁道职业技术学院,,0.98
+Q112677026,,1749,北海职业学院,,0.98
+Q112677027,,1750,广西经贸职业技术学院,,0.98
+Q112677028,,1751,广西工商职业技术学院,,0.98
+Q112677030,,1752,广西电力职业技术学院,,0.98
+Q11109636,Liuzhou City Vocational College,1753,柳州城市职业学院,,0.98
+Q112677032,,1754,百色职业学院,,0.98
+Q112677031,,1755,广西英华国际职业学院,,0.98
+Q55707829,Guangxi City Vocational University,1756,广西城市职业大学,,0.98
+Q112677033,,1757,广西工程职业学院,,0.98
+Q55697406,,1758,北海艺术设计学院,,0.98
+Q10911430,,1888,厦门大学嘉庚学院,,0.98
+Q10907361,,1762,南宁学院,,0.98
+Q11148869,Zhejiang Police College,1763,浙江警察学院,,0.98
+Q97571849,Sichuan Vocational College of Art,2087,四川艺术职业学院,,0.98
+Q97190842,Zhejiang Pharmaceutical University,1765,浙江药科职业大学,,0.98
+Q28414122,Hangzhou Medical College,1766,杭州医学院,,0.98
+Q17038708,Wenzhou Polytechnic,1768,温州职业技术学院,,0.98
+Q112677169,Sichuan Vocational College of Finance and Economics,2088,四川财经职业学院,,0.98
+Q18109610,Zhejiang Institute of Communications,1769,浙江交通职业技术学院,,0.98
+Q15942821,Jinhua University of Vocational Technology,1770,金华职业技术大学,,0.98
+Q30296368,Ningbo City College of Vocational Technology,1771,宁波城市职业技术学院,,0.98
+Q55696853,,1773,浙江同济科技职业学院,,0.98
+Q11148736,Zhejiang Industry & Trade Vocational College,1774,浙江工贸职业技术学院,,0.98
+Q11148856,Zhejiang Vocational Academy of Art,1775,浙江艺术职业学院,,0.98
+Q11148841,Zhejiang Technical Institute of Economics,1776,浙江经济职业技术学院,,0.98
+Q30264921,Tourism College of Zhejiang,1777,浙江旅游职业学院,,0.98
+Q19853015,Zhejiang Police Vocational Academy,1778,浙江警官职业学院,,0.98
+Q30265072,Zhejiang Industry Polytechnic College,1779,浙江工业职业技术学院,,0.98
+Q19852818,Hangzhou Vocational & Technical College,1780,杭州职业技术大学,,0.98
+Q30264855,Jiaxing Vocational Technical College,1781,嘉兴职业技术学院,,0.98
+Q112676504,,1782,衢州职业技术学院,,0.98
+Q30264881,Lishui Vocational and Technical College,1783,丽水职业技术学院,,0.98
+Q112676505,Yiwu Industrial & Commercial College,1784,义乌工商职业技术学院,,0.98
+Q112676190,Shijiazhuang Institute of Technology,2311,石家庄理工职业学院,,0.98
+Q55453815,Zhejiang Fashion Institute of Technology,1785,浙江纺织服装职业技术学院,,0.98
+Q112676508,Zhejiang Post and Telecommunication College,1786,浙江邮电职业技术学院,,0.98
+Q55453820,Ningbo College of Health Sciences,1787,宁波卫生职业技术学院,,0.98
+Q112676510,Zhejiang International Maritime College,1789,浙江国际海运职业技术学院,,0.98
+Q112676511,Zhejiang College of Sports,1790,浙江体育职业技术学院,,0.98
+Q11557508,Zhejiang Shuren University,1791,浙江树人学院,,0.98
+Q112664269,Shaoxing Vocational & Technical College,1792,绍兴职业技术学院,,0.98
+Q19853014,Zhejiang Yuying College of Vocational Technology,1793,浙江育英职业技术学院,,0.98
+Q55708364,Zhejiang Guangsha Vocational and Technical University of construction,1794,浙江广厦建设职业技术大学,,0.98
+Q30264945,Zhejiang Changzheng Vocational and Technical College,1795,浙江长征职业技术学院,,0.98
+Q30296154,Hangzhou Wanxiang Polytechnic,1796,杭州万向职业技术学院,,0.98
+Q112676506,Jiaxing Nanyang Polytechnic Institute,1797,嘉兴南洋职业技术学院,,0.98
+Q11148478,Zhejiang Dongfang Polytechnic,1798,浙江东方职业技术学院,,0.98
+Q28410086,Bengbu University,1799,蚌埠学院,,0.98
+Q28410028,Chizhou University,1800,池州学院,,0.98
+Q5698182,Hefei Normal University,1801,合肥师范学院,,0.98
+Q18652549,Xuancheng Vocational and Technical College,1826,宣城职业技术学院,,0.98
+Q112676526,Anhui Vocational and Technical College,1805,安徽职业技术大学,,0.98
+Q112664253,Huaibei Vocational Technical College,1806,淮北职业技术学院,,0.98
+Q15931040,Wuhu Institute of Technology,1807,芜湖职业技术大学,,0.98
+Q5925144,Huainan United University,1808,淮南联合大学,,0.98
+Q10946779,Anhui Business College,1809,安徽商贸职业技术学院,,0.98
+Q55697668,Anhui Water Conservancy Technical College,1810,安徽水利水电职业技术学院,,0.98
+Q48899520,Fuyang Institute of Technology,1811,阜阳职业技术学院,,0.98
+Q28410639,Tongling Polytechnic,1812,铜陵职业技术学院,,0.98
+Q112676528,Anhui Vocational College of Police Officers,1813,安徽警官职业学院,,0.98
+Q28410642,Huainan Vocational & Technical College,1814,淮南职业技术学院,,0.98
+Q112676529,Anhui Technical College of Industry and Economy,1815,安徽工业经济职业技术学院,,0.98
+Q112676530,Hefei Institute of General Professional Technology,1816,合肥通用职业技术学院,,0.98
+Q28410061,Anhui Vocational and Technical College of Industry & Trade,1817,安徽工贸职业技术学院,,0.98
+Q28410646,Suzhou Vocational and Technical College,1818,宿州职业技术学院,,0.98
+Q112676326,,2347,锦州医科大学医疗学院,,0.98
+Q28410052,Lu'an Vocational Technical College,1819,六安职业技术学院,,0.98
+Q112676531,Anhui Vocational College of Electronics & Information Technology,1820,安徽电子信息职业技术学院,,0.98
+Q112676533,Anhui Communications Vocational & Technical College,1821,安徽交通职业技术学院,,0.98
+Q48928128,Anhui Professional & Technical Institute Of Athletics,1822,安徽体育运动职业技术学院,,0.98
+Q112676534,Hefei Technology College,1823,合肥职业技术学院,,0.98
+Q28412316,Chuzhou Polytechnic,1824,滁州职业技术学院,,0.98
+Q112676535,Chizhou Vocational and Technical College,1825,池州职业技术学院,,0.98
+Q112676536,Anhui Broadcasting Movie and Television College,1827,安徽广播影视职业技术学院,,0.98
+Q10946803,Anhui Electrical Engineering Professional Technique College,1828,安徽电气工程职业技术学院,,0.98
+Q112676539,Anhui Vocational College of Metallurgy and Technology,1829,安徽冶金科技职业学院,,0.98
+Q67936165,Anhui Vocational College of City Management,1830,安徽城市管理职业学院,,0.98
+Q112676546,Anhui Vocational & Technical College of Forestry,1841,安徽林业职业技术学院,,0.98
+Q10946800,Anhui Technical College of Mechanical and Electrical Engineering,1831,安徽机电职业技术学院,,0.98
+Q48928436,Anhui Business and Technology College,1832,安徽工商职业学院,,0.98
+Q112676540,Anhui Zhongao Institute of Technology,1833,安徽中澳科技职业学院,,0.98
+Q28410539,Bozhou Vocational and Technical College,1834,亳州职业技术学院,,0.98
+Q10946781,Anhui Vocational College of Defense Technology,1835,安徽国防科技职业学院,,0.98
+Q10946832,Anhui Professional College of Art,1837,安徽艺术职业学院,,0.98
+Q48928833,Anhui Institute of International Business,1839,安徽国际商务职业学院,,0.98
+Q18652520,Anhui Audit College,1842,安徽审计职业学院,,0.98
+Q28415451,Anhui Vocational College of Press and Publishing,1843,安徽新闻出版职业技术学院,,0.98
+Q112676547,Anhui Post and Telecommunication College,1844,安徽邮电职业技术学院,,0.98
+Q112676548,Anhui Industry Polytechnic,1845,安徽工业职业技术学院,,0.98
+Q112676527,Wanbo Institute of Science & Technology,1849,民办万博科技职业学院,,0.98
+Q112676551,Hefei Gongda Vocational and Technical College,1850,合肥共达职业技术学院,,0.98
+Q112676550,Anhui Lvhai Vocational College of Business,1851,安徽绿海商务职业学院,,0.98
+Q112676542,Fuyang Vocational College of Science and Technology,1854,阜阳科技职业学院,,0.98
+Q15939928,Ningde Normal University,1860,宁德师范学院,,0.98
+Q48900250,Fujian Business University,1861,福建商学院,,0.98
+Q17022954,Xiamen Medical College,1862,厦门医学院,,0.98
+Q15920320,Zhangzhou Institute of Technology,1865,漳州职业技术学院,,0.98
+Q17061987,Minxi Vocational & Technical College,1866,闽西职业技术学院,,0.98
+Q55697538,Fuzhou Polytechnic,1867,福州职业技术学院,,0.98
+Q15941075,Fujian Forestry Vocational & Technical College,1868,福建林业职业技术学院,,0.98
+Q55697569,Tibet Vocational and Technical College,1918,西藏职业技术学院,,0.98
+Q55697550,Fujian College of Water Conservancy and Electric Power,1870,福建水利电力职业技术学院,,0.98
+Q55697419,Xiamen Ocean Vocational College,1871,厦门海洋职业技术学院,,0.98
+Q55697546,Fujian Health College,1873,福建卫生职业技术学院,,0.98
+Q11081028,Xinxiang University,1919,新乡学院,,0.98
+Q17029078,Quanzhou Vocational College of Economics and Business,1876,泉州经贸职业技术学院,,0.98
+Q55697551,Fujian Vocational College of Bioengineering,1879,福建生物工程职业技术学院,,0.98
+Q55697510,Quanzhou Arts and Crafts Vocational College,1882,泉州工艺美术职业学院,,0.98
+Q55697371,Sanming Medical and Polytechnic Vocational College,1883,三明医学科技职业学院,,0.98
+Q10945912,Ningde Vocational and Technical College,1884,宁德职业技术学院,,0.98
+Q55697542,Fujian Sports Vocational Education and Technical College,1885,福建体育职业技术学院,,0.98
+Q15935651,Zhangzhou City College,1886,漳州城市职业学院,,0.98
+Q15927081,Zhangzhou Health Vocational College,1887,漳州卫生职业学院,,0.98
+Q52146304,Yango University,1889,阳光学院,,0.98
+Q52158476,Concord University College Fujian Normal University,1890,福建师范大学协和学院,,0.98
+Q56271483,Minnan Science and Technology University,1892,闽南科技学院,,0.98
+Q55697535,Fuzhou University Zhicheng College,1893,福州大学至诚学院,,0.98
+Q15912020,,1894,福建农林大学金山学院,,0.98
+Q52848163,Minnan University of Science and Technology,1895,闽南理工学院,,0.98
+Q55697414,Xiamen Huaxia University,1897,厦门华厦学院,,0.98
+Q55697515,Quanzhou Textile Garment Institute,1898,泉州纺织服装职业学院,,0.98
+Q55697545,Fujian Huanan Women's College,1899,福建华南女子职业学院,,0.98
+Q11123976,Wuyishan Vocational College,1901,武夷山职业学院,,0.98
+Q55697513,Quanzhou Ocean Institute,1902,泉州海洋职业学院,,0.98
+Q55697514,Quanzhou Vocational and Technical University,1903,泉州职业技术大学,,0.98
+Q52848315,Xiamen Nanyang University,1904,厦门南洋职业学院,,0.98
+Q7699730,Tenfu Tea College,1905,漳州科技职业学院,,0.98
+Q55697412,Xiamen Donghai Institute,1906,厦门东海职业技术学院,,0.98
+Q55697421,Xiamen Institute of Software Technology,1907,厦门软件职业技术学院,,0.98
+Q55697413,Xiamen Xingcai Vocational & Technical College,1908,厦门兴才职业技术学院,,0.98
+Q55697505,Quanzhou University of Information Engineering,1909,泉州信息工程学院,,0.98
+Q15927122,Zhangzhou Institute of Science & Technology,1911,漳州理工职业学院,,0.98
+Q112677302,,2527,云南三鑫职业技术学院,,0.98
+Q55697540,Fuzhou Software Technical Vocational College,1914,福州软件职业技术学院,,0.98
+Q55697537,Fuzhou Science and Technology College,1915,福州科技职业技术学院,,0.98
+Q11077069,Lhasa Normal College,1917,拉萨师范学院,,0.98
+Q10875462,Zhengzhou University of Technology,1922,郑州工程技术学院,,0.98
+Q48885733,Yellow River Conservancy Technical University,1924,黄河水利职业技术大学,,0.98
+Q67936929,Xuchang Vocational Technical College,1925,许昌职业技术学院,,0.98
+Q109365436,Shangqiu Polytechnic,1926,商丘职业技术学院,,0.98
+Q112676758,,1927,周口职业技术学院,,0.98
+Q112676760,Jiyuan Vocational and Technical College,1928,济源职业技术学院,,0.98
+Q112676705,,2123,山东旅游职业学院,,0.98
+Q112676766,,1930,河南检察职业学院,,0.98
+Q112676767,,1932,郑州信息科技职业学院,,0.98
+Q112676770,Xinyang Vocational and Technical College,1933,信阳职业技术学院,,0.98
+Q112676771,,1934,郑州工业安全职业学院,,0.98
+Q112676772,Yongcheng Vocational College,1935,永城职业学院,,0.98
+Q112676773,,1936,河南经贸职业学院,,0.98
+Q112676775,Henan College of Transportation,1937,河南交通职业技术学院,,0.98
+Q109411962,,1938,河南农业职业学院,,0.98
+Q112676777,Zhengzhou Technical College,1939,郑州职业技术学院,,0.98
+Q112676903,,1962,湖北青年职业学院,,0.98
+Q21405573,,1941,豫北医学院,,0.98
+Q112676764,,1942,郑州健康学院,,0.98
+Q18111608,,1943,嵩山少林武术职业学院,,0.98
+Q112676780,,1944,郑州电力职业技术学院,,0.98
+Q112676867,Jingzhou Vocational College of Technology,1945,荆州理工职业学院,,0.98
+Q15963289,Hunan University of Finance and Economics,1985,湖南财政经济学院,,0.98
+Q15934439,Hunan Police Academy,1986,湖南警察学院,,0.98
+Q112676868,Hubei Industrial Polytechnic,1946,湖北工业职业技术学院,,0.98
+Q112676870,Wuhan Institute of Shipbuilding Technology,1947,武汉船舶职业技术学院,,0.98
+Q112676871,Enshi Polytechnic,1948,恩施职业技术学院,,0.98
+Q55694195,Jingzhou Institute of Technology,1949,荆州职业技术学院,,0.98
+Q112676877,,1951,湖北轻工职业技术学院,,0.98
+Q8039093,Wuhan Vocational College of Software and Engineering,1952,武汉软件工程职业学院,,0.98
+Q11124713,,1953,武汉电力职业技术学院,,0.98
+Q112676893,,1955,湖北艺术职业学院,,0.98
+Q112676894,,1956,咸宁职业技术学院,,0.98
+Q15923203,Hunan Petrochemical Vocational Technology College,2023,湖南石油化工职业技术学院,,0.98
+Q97346425,,1957,江汉艺术职业学院,,0.98
+Q112676897,Hubei Huanggang Polytechnic of Emergency Management,1958,湖北黄冈应急管理职业技术学院,,0.98
+Q97190904,,1960,湖北国土资源职业学院,,0.98
+Q28410430,Three Gorges Vocational College of Electric Power,1961,三峡电力职业学院,,0.98
+Q112676844,,1963,湖北大学知行学院,,0.98
+Q11124750,Wuhan Technology and Business University,1964,武汉工商学院,,0.98
+Q112676848,,1965,湖北工业大学工程技术学院,,0.98
+Q11124312,,1967,武昌工学院,,0.98
+Q112676855,,1969,湖北汽车工业学院科技学院,,0.98
+Q112676859,,1970,湖北师范大学文理学院,,0.98
+Q15913953,Science and Technology College of Hubei University of Arts and Science,1971,湖北文理学院理工学院,,0.98
+Q112676854,Yangtze University College of Arts and Sciences,1972,长江大学文理学院,,0.98
+Q112676853,Jingzhou University,1973,荆州学院,,0.98
+Q11124621,"Luojia College, Wuhan University",1974,武汉晴川学院,,0.98
+Q11124711,Wuhan University of Bioengineering,1975,武汉生物工程学院,,0.98
+Q112676873,Wuhan Vocational College of Industry and Trade,1976,武汉工贸职业学院,,0.98
+Q112676888,,1977,武汉外语外事职业学院,,0.98
+Q112676886,Hubei Open University,1978,湖北开放职业学院,,0.98
+Q112676889,,1979,武汉信息传播职业技术学院,,0.98
+Q112676887,,1980,武汉科技职业学院,,0.98
+Q112676899,,1981,黄冈科技职业学院,,0.98
+Q112676901,,1982,湖北科技职业学院,,0.98
+Q15961342,Hunan Institute of Technology,1983,湖南工学院,,0.98
+Q10873058,Changsha Aeronautical Vacational and Technical College,1984,长沙航空职业技术学院,,0.98
+Q11072446,HuaiHua Medical College,1987,湖南医药学院,,0.98
+Q15903750,Changsha Normal University,1990,长沙师范学院,,0.98
+Q15916327,Changsha Social Work College,1992,长沙民政职业技术学院,,0.98
+Q15914568,HuNan Industry Polytechnic,1993,湖南工业职业技术学院,,0.98
+Q15930099,,1994,湖南信息职业技术学院,,0.98
+Q15965526,Hunan Women's University,1995,湖南女子学院,,0.98
+Q15240402,Hunan Mass Media Vocational and Technical College,1996,湖南大众传媒职业技术学院,,0.98
+Q11131902,,1997,永州职业技术学院,,0.98
+Q15918210,Hunan Railway Professional Technology College,1998,湖南铁道职业技术学院,,0.98
+Q15914261,,2024,湖南民族职业学院,,0.98
+Q15915719,Hunan Vocational College of Science and Technology,1999,湖南科技职业学院,,0.98
+Q15914728,Hunan Communication Polytechnic,2000,湖南交通职业技术学院,,0.98
+Q15915546,,2001,湖南商务职业技术学院,,0.98
+Q15929139,Hunan Sports Vocational College,2002,湖南体育职业学院,,0.98
+Q15914889,,2003,湖南工程职业技术学院,,0.98
+Q15915528,Hunan International Business Vocational College,2004,湖南外贸职业学院,,0.98
+Q15918835,,2005,湖南网络工程职业学院,,0.98
+Q15932730,,2006,邵阳职业技术学院,,0.98
+Q15917917,,2007,湖南司法警官职业学院,,0.98
+Q15919330,,2008,湖南环境生物职业技术学院,,0.98
+Q22099191,Yantai Nanshan University,2136,烟台南山学院,,0.98
+Q15920829,,2009,湖南邮电职业技术学院,,0.98
+Q112676938,,2010,湘潭医卫职业技术学院,,0.98
+Q15931743,ChenZhou Vocational And Technical College,2011,郴州职业技术学院,,0.98
+Q10943822,Loudi Vocational and Technical College,2012,娄底职业技术学院,,0.98
+Q15913262,Changsha Vocational And Technical College,2017,长沙职业技术学院,,0.98
+Q11066901,Zhangjiajie Institute of Aeronautical Engineering,2013,张家界航空工业职业技术学院,,0.98
+Q15909430,Hunan Vocational College of Art,2015,湖南艺术职业学院,,0.98
+Q15923969,Hunan Mechanical And Electrical Polytechnic,2016,湖南机电职业技术学院,,0.98
+Q17002021,Hunan Urban Constrction College,2022,湖南城建职业技术学院,,0.98
+Q11072453,Huaihua Polytechnic College,2018,怀化职业技术学院,,0.98
+Q11050842,Yueyang Vocational Technical College,2019,岳阳职业技术学院,,0.98
+Q11060396,Changde Vocational and Technical College,2020,常德职业技术学院,,0.98
+Q15916957,Hunan Chemical Vocational Technology College,2021,湖南化工职业技术学院,,0.98
+Q15917568,,2046,湖南电子科技职业学院,,0.98
+Q15919728,,2025,湘西民族职业技术学院,,0.98
+Q112676940,,2026,湖南财经工业职业技术学院,,0.98
+Q15931685,,2027,益阳职业技术学院,,0.98
+Q15916735,Hunan Vocational Institute of Technology,2029,湖南理工职业技术学院,,0.98
+Q11110833,Hunan Vocational College of Automotive Engineering,2030,湖南汽车工程职业大学,,0.98
+Q15911871,Changsha Electric Power Technical College,2031,长沙电力职业技术学院,,0.98
+Q15920937,,2032,湖南水利水电职业技术学院,,0.98
+Q15913656,,2033,湖南现代物流职业技术学院,,0.98
+Q15926086,Hunan Vocational College Of Railway Technology,2035,湖南铁路科技职业技术学院,,0.98
+Q15925240,Hunan Vocational College of Safety Technology,2036,湖南安全技术职业学院,,0.98
+Q15914719,Hunan Electrical College of Technology,2037,湖南电气职业技术学院,,0.98
+Q15912153,Hunan University of Information Technology,2038,湖南信息学院,,0.98
+Q112676931,,2039,湖南应用技术学院,,0.98
+Q112676933,Hunan Institute of Traffic Engineering,2040,湖南交通工程学院,,0.98
+Q15904557,Hunan Software Vocational Institute,2042,湖南软件职业技术大学,,0.98
+Q15915236,,2044,湖南外国语职业学院,,0.98
+Q15924457,,2047,湖南都市职业学院,,0.98
+Q54914098,Guangdong Industry Polytechnic University,2048,广东轻工职业技术大学,,0.98
+Q30281673,Guangdong Food and Drug Vocational College,2049,广东食品药品职业学院,,0.98
+Q97602989,,2050,广东体育职业技术学院,,0.98
+Q112676984,,2051,广东科贸职业学院,,0.98
+Q97780213,,2052,广州科技贸易职业学院,,0.98
+Q10875318,Zhongshan Polytechnic,2053,中山职业技术学院,,0.98
+Q32180947,Guangzhou College of Commerce,2055,广州商学院,,0.98
+Q112676961,Guangzhou Huali College,2056,广州华立学院,,0.98
+Q15897715,,2057,华南农业大学珠江学院,,0.98
+Q112676960,Guangzhou Institute of Science and Technology,2058,广州理工学院,,0.98
+Q94253468,Guangzhou City University of Technology,2059,广州城市理工学院,,0.98
+Q112676958,Guangzhou Huashang College,2060,广州华商学院,,0.98
+Q112677474,Aksu Vocational and Technical College,2074,阿克苏职业技术学院,,0.98
+Q112676957,"South China Business College, Guangdong University of Foreign Studies",2061,广东外语外贸大学南国商学院,,0.98
+Q112676986,,2062,广州珠江职业技术学院,,0.98
+Q112676987,,2063,广州松田职业学院,,0.98
+Q30941730,Guangdong Institute of Arts and Sciences,2064,广东文理职业学院,,0.98
+Q112677464,Xinjiang Hetian College,2065,和田师范专科学校,,0.98
+Q15938406,,2077,新疆现代职业技术学院,,0.98
+Q15956750,,2078,新疆能源职业技术学院,,0.98
+Q15932909,Xinjiang Institute of Engineering,2066,新疆工程学院,,0.98
+Q15944394,Xinjiang Police College,2068,新疆警察学院,,0.98
+Q17015468,Urumqi Vocational University,2070,乌鲁木齐职业大学,,0.98
+Q15942290,,2071,克拉玛依职业技术学院,,0.98
+Q112677473,,2073,伊犁职业技术学院,,0.98
+Q112677476,Bayin Guoleng Vocational and Technical College,2075,巴音郭楞职业技术学院,,0.98
+Q15936006,,2076,新疆石河子职业技术学院,,0.98
+Q110106185,,3451,广东茂名农林科技职业学院,,0.98
+Q112677491,,3454,和田职业技术学院,,0.98
+Q112677502,Tiemenguan Vocational and Technical College,3455,铁门关职业技术学院,,0.98
+Q112677086,Chongqing College of Architecture and Technology,2081,重庆建筑科技职业学院,,0.98
+Q112677141,Neijiang Vocational & Technical College,2083,内江职业技术学院,,0.98
+Q65062311,Yibin Vocational & Technical College,2084,宜宾职业技术学院,,0.98
+Q112677157,Sichuan Business Vocational College,2085,四川商务职业学院,,0.98
+Q112677164,Sichuan Railway College,2086,四川铁道职业学院,,0.98
+Q112677166,University for Science & Technology Sichuan,2090,四川科技职业学院,,0.98
+Q112677163,Sichuan Huaxin Modern Vocational College,2091,四川华新现代职业学院,,0.98
+Q112677162,Sichuan Vocational College of Culture & Communication,2092,四川文化传媒职业学院,,0.98
+Q52851995,Shandong Institute of Commerce & Technology,2097,山东商业职业技术学院,,0.98
+Q16259542,Qingdao Technical College,2098,青岛职业技术学院,,0.98
+Q15920399,,2100,山东劳动职业技术学院,,0.98
+Q22098734,,2101,莱芜职业技术学院,,0.98
+Q112676679,,2102,济宁职业技术学院,,0.98
+Q112676680,,2103,潍坊职业学院,,0.98
+Q112676682,,2104,烟台职业学院,,0.98
+Q48728480,Shandong Vocational College of Science and Technology,2107,山东科技职业学院,,0.98
+Q48890081,,2108,山东服装职业学院,,0.98
+Q112676689,Shandong Water Conservancy Vocational College,2109,山东水利职业学院,,0.98
+Q70683263,Shandong Transport Vocational College,2111,山东交通职业学院,,0.98
+Q11152120,Zibo Vocational Institute,2112,淄博职业技术大学,,0.98
+Q112676691,,2114,山东信息职业技术学院,,0.98
+Q30946447,,2115,青岛港湾职业技术学院,,0.98
+Q112676693,,2116,山东胜利职业学院,,0.98
+Q112676694,,2117,山东经贸职业学院,,0.98
+Q21052010,Shandong Vocational College of Industry,2118,山东工业职业学院,,0.98
+Q112676695,,2119,山东化工职业学院,,0.98
+Q112676697,,2120,济南职业学院,,0.98
+Q112676703,,2121,济南工程职业技术学院,,0.98
+Q112676704,Shandong College of Electronic Technology,2122,山东电子职业技术学院,,0.98
+Q112676370,Dalian Equipment Manufacturing College,2356,大连装备制造职业技术学院,,0.98
+Q112676706,,2124,山东铝业职业学院,,0.98
+Q112676708,,2126,山东药品食品职业学院,,0.98
+Q112676709,,2127,山东商务职业学院,,0.98
+Q112676710,,2128,山东城市建设职业学院,,0.98
+Q112676711,Shandong Judicial Police Vocational College,2130,山东司法警官职业学院,,0.98
+Q112676712,,2131,菏泽家政职业学院,,0.98
+Q109413362,Shandong Institute of Petroleum and Chemical Technology,2132,山东石油化工学院,,0.98
+Q30944671,Shandong Yingcai University,2133,山东英才学院,,0.98
+Q30260838,Weifang University of Science and Technology,2134,潍坊科技学院,,0.98
+Q19854132,Qilu Medical University,2135,齐鲁医药学院,,0.98
+Q112676677,Qufu Fareast Vocational and Technical College,2137,曲阜远东职业技术学院,,0.98
+Q112676688,,2138,山东圣翰财贸职业学院,,0.98
+Q112676687,,2139,山东力明科技职业学院,,0.98
+Q85880046,,2140,德州科技职业学院,,0.98
+Q30945158,Hengxing University,2141,青岛恒星科技学院,,0.98
+Q112676699,,2142,潍坊工商职业学院,,0.98
+Q11107598,Zaozhuang Vocational College of Science & Technology,2143,枣庄科技职业学院,,0.98
+Q7487925,Shandong Vocational and Technical University of International Studies,2144,山东外国语职业技术大学,,0.98
+Q112676690,,2145,东营科技职业学院,,0.98
+Q112676660,,2146,山东工程职业技术大学,,0.98
+Q112676667,Shandong Vocational University of Foreign Affairs,2148,山东外事职业大学,,0.98
+Q112676659,Shandong Xiandai University,2150,山东现代学院,,0.98
+Q30943953,,2152,青岛飞洋职业技术学院,,0.98
+Q85879163,,2154,山东华宇工学院,,0.98
+Q30260658,Qingdao Huanghai University,2155,青岛黄海学院,,0.98
+Q28412896,Puer University,2158,普洱学院,,0.98
+Q6444886,Kunming Metallurgy College,2159,昆明冶金高等专科学校,,0.98
+Q112677298,Lijiang Normal University,2163,丽江师范学院,,0.98
+Q60994734,Dehong Normal University,2164,德宏师范学院,,0.98
+Q112677280,Yunnan Communications Vocational and Technology College,2167,云南交通职业技术学院,,0.98
+Q112677281,,2168,昆明工业职业技术学院,,0.98
+Q112677282,,2169,云南农业职业技术学院,,0.98
+Q112677285,,2170,云南司法警官职业学院,,0.98
+Q112677286,,2171,云南文化艺术职业学院,,0.98
+Q112677287,,2172,云南体育运动职业技术学院,,0.98
+Q112677289,Xishuangbanna Vocational and Technical College,2173,西双版纳职业技术学院,,0.98
+Q112677291,,2174,玉溪农业职业技术学院,,0.98
+Q48936513,Yunan Vocational Institute of Energy Technology,2175,云南能源职业技术学院,,0.98
+Q112677292,,2177,云南国防工业职业技术学院,,0.98
+Q61932021,Yunnan Vocational College of Mechanical and Electrical Technology,2178,云南机电职业技术学院,,0.98
+Q112677293,,2179,云南林业职业技术学院,,0.98
+Q112677276,The College of Arts and Sciences Kunming,2181,昆明文理学院,,0.98
+Q112677295,,2182,云南工程职业学院,,0.98
+Q112677294,,2183,云南城市建设职业学院,,0.98
+Q112677272,,2184,云南经济管理学院,,0.98
+Q112677278,,2185,云南工商学院,,0.98
+Q112676371,Dalian Auto Vocational Technical Institute,2357,大连汽车职业技术学院,,0.98
+Q112677290,,2186,昆明艺术职业学院,,0.98
+Q112677288,,2188,云南科技信息职业学院,,0.98
+Q25080782,Harbin Sport University,2189,哈尔滨体育学院,,0.98
+Q112676443,Heilongjiang Police College,2193,黑龙江公安警官职业学院,,0.98
+Q10864517,Qitaihe Vocational College,2194,七台河职业学院,,0.98
+Q11179767,Heilongjiang Communications Polytechnic,2195,黑龙江交通职业技术学院,,0.98
+Q112676452,Harbin Vocational College of Science and Technology,2196,哈尔滨科学技术职业学院,,0.98
+Q48936487,Gansu Normal University for Nationalities,2358,甘肃民族师范学院,,0.98
+Q112676450,Harbin Institute of Vocational and Technical Applications,2199,哈尔滨应用职业技术学院,,0.98
+Q112676444,Harbin City Vocational College,2200,哈尔滨城市职业学院,,0.98
+Q17066828,Suzhou Art&Design Technology Institute,2202,苏州工艺美术职业技术学院,,0.98
+Q15941738,Lianyungang Technical College,2203,连云港职业技术学院,,0.98
+Q11140382,Shazhou Professional Institute Of Technology,2206,沙洲职业工学院,,0.98
+Q11145099,Taizhou Polytechnic College,2207,泰州职业技术学院,,0.98
+Q11135068,Jiangsu Union Technical Institute,2208,江苏联合职业技术学院,,0.98
+Q10909089,Nantong College of Science and Technology,2209,南通科技职业学院,,0.98
+Q11152660,Jiangsu Vocational College of Electronics and Information,2210,江苏电子信息职业学院,,0.98
+Q17022547,Nanjing Polytechnic Institute,2212,南京科技职业学院,,0.98
+Q10952405,,2213,宿迁职业技术学院,,0.98
+Q11060363,Changzhou Institute of Mechatronic Technology,2214,常州机电职业技术学院,,0.98
+Q11135568,Jiangyin Polytechnic College,2215,江阴职业技术学院,,0.98
+Q11085948,Wuxi City College of Vocational Technology,2216,无锡城市职业技术学院,,0.98
+Q15939867,Yancheng Polytechnic College,2218,盐城工业职业技术学院,,0.98
+Q11135078,Jiangsu Vocational College of Finance & Economics,2219,江苏财经职业技术学院,,0.98
+Q10906852,Nanjing Vocational Institute of Mechatronic Technology,2220,南京机电职业技术学院,,0.98
+Q11134919,Jiangsu Health Vocational College,2221,江苏卫生健康职业学院,,0.98
+Q11085950,Wuxi Taihu University,2222,无锡太湖学院,,0.98
+Q17029835,Suzhou Top Institute of Information Technology,2223,苏州托普信息职业技术学院,,0.98
+Q11062953,Yingtian College,2224,应天职业技术学院,,0.98
+Q17039582,Silicon Lake College,2225,硅湖职业技术学院,,0.98
+Q10878833,Jiuzhou Polytechnic,2226,九州职业技术学院,,0.98
+Q10941598,Taihu Vocational and Technical College of Originality,2227,太湖创意职业技术学院,,0.98
+Q11123431,Zhengde Polytechnic,2228,正德职业技术学院,,0.98
+Q11087394,Kunshan Dengyun College of Science and Technology,2229,昆山登云科技职业学院,,0.98
+Q10906898,Nanjing Institute of Visual Arts,2230,南京视觉艺术职业学院,,0.98
+Q112677351,,2234,陕西能源职业技术学院,,0.98
+Q112677352,,2235,陕西国防工业职业技术学院,,0.98
+Q112677354,Xi'an Aeronautical Polytechnic Institute,2236,西安航空职业技术学院,,0.98
+Q112677355,,2237,陕西财经职业技术学院,,0.98
+Q112676991,Guangdong Polytechnic of Environmental Protection Engineering,2683,广东环境保护工程职业学院,,0.98
+Q112677357,,2238,陕西职业技术学院,,0.98
+Q15938439,Shaanxi Railway Institute,2239,陕西铁路工程职业技术学院,,0.98
+Q112677359,,2240,宝鸡职业技术学院,,0.98
+Q112677361,,2241,陕西邮电职业技术学院,,0.98
+Q112677332,,2252,西北大学现代学院,,0.98
+Q112677368,Xi'an Railway Vocational and Technical Institute,2242,西安铁路职业技术学院,,0.98
+Q112677370,,2243,咸阳职业技术学院,,0.98
+Q112677372,,2244,西安职业技术学院,,0.98
+Q112677344,Xi'an Vocational University of Information,2259,西安信息职业大学,,0.98
+Q30942576,,2246,汉中职业技术学院,,0.98
+Q112677376,Yan'an Vocational and Technical College,2247,延安职业技术学院,,0.98
+Q15944432,,2248,渭南职业技术学院,,0.98
+Q112677378,Ankang Vocational and Technical College,2249,安康职业技术学院,,0.98
+Q112677380,,2250,铜川职业技术学院,,0.98
+Q112677448,,2285,宁夏财经职业技术学院,,0.98
+Q112677333,,2253,西安建筑科技大学华清学院,,0.98
+Q112677337,,2254,陕西科技大学镐京学院,,0.98
+Q52851851,Shaanxi Institute of International Trade & Commerce,2255,陕西国际商贸学院,,0.98
+Q4418173,Xian Eurasia University,2256,西安欧亚学院,,0.98
+Q112677341,Xi'an Vocational University of Automobile,2257,西安汽车职业大学,,0.98
+Q112677386,,2258,陕西旅游烹饪职业学院,,0.98
+Q112677330,,2260,西安交通工程学院,,0.98
+Q112677358,,2263,西安城市建设职业学院,,0.98
+Q55594333,Xi'an High-tech Vocational College,2264,西安高新科技职业学院,,0.98
+Q112677229,Guizhou Communication Polytechnic University,2267,贵州交通职业大学,,0.98
+Q112677230,,2268,贵州航天职业技术学院,,0.98
+Q17002641,Guizhou Institute of Electronic Information Technology,2269,贵州电子信息职业技术学院,,0.98
+Q112677232,,2270,黔南民族职业技术学院,,0.98
+Q112677240,,2272,黔西南民族职业技术学院,,0.98
+Q112677225,Guiyang Healthcare Vocational University,2274,贵阳康养职业大学,,0.98
+Q10906916,Nanjing University of Posts and Telecommunications Tongda College,2553,南京邮电大学通达学院,,0.98
+Q112677221,,2275,贵州黔南科技学院,,0.98
+Q112677222,,2276,贵阳信息科技学院,,0.98
+Q112677234,,2277,贵州城市职业学院,,0.98
+Q112677432,,2278,青海卫生职业技术学院,,0.98
+Q109346613,,2394,浙江工商大学杭州商学院,,0.98
+Q112677434,Qinghai Vocational College of Police Officers,2279,青海警官职业学院,,0.98
+Q55697443,,2281,宁夏民族职业技术学院,,0.98
+Q112677443,,2282,宁夏工业职业学院,,0.98
+Q10945872,,2283,宁夏职业技术大学,,0.98
+Q112677446,Ningxia Vocational Technical College of Industry and Commerce,2284,宁夏工商职业技术大学,,0.98
+Q112677449,,2286,宁夏警官职业学院,,0.98
+Q112677451,,2287,宁夏建设职业技术学院,,0.98
+Q10945871,Ningxia Institute of Science and Technology,2288,宁夏理工学院,,0.98
+Q55697578,,2289,银川能源学院,,0.98
+Q112677059,Hainan Vocational College of Politics and Law,2290,海南政法职业学院,,0.98
+Q55697516,Hainan College of Foreign Studies,2291,海南外国语职业学院,,0.98
+Q112676577,,2843,南昌工学院,,0.98
+Q112677058,,2292,三亚城市职业学院,,0.98
+Q112677063,Sanya Aviation & Tourism College,2293,三亚航空旅游职业学院,,0.98
+Q10902379,China Civil Affairs University,2294,民政职业大学,,0.98
+Q111188131,Tianjin College of Media and Arts,2297,天津传媒学院,,0.98
+Q4950412,Tianjin University of Commerce Boustead College,2298,天津商业大学宝德学院,,0.98
+Q110715935,Tianjin Medical University Clinical Medical College,2299,天津医科大学临床医学院,,0.98
+Q97346743,,2300,北京科技大学天津学院,,0.98
+Q112676122,Tianjin Normal University Jingu College,2301,天津师范大学津沽学院,,0.98
+Q17023710,Tianjin Tianshi College,2304,天津天狮学院,,0.98
+Q112676205,Shijiazhuang Science and Technology Career Academy,2310,石家庄科技职业学院,,0.98
+Q112676181,Hebei Institute of International Business and Economics,2305,河北对外经贸职业学院,,0.98
+Q112676203,Zhengding Advanced Normal College of Hebei,2306,河北正定师范高等专科学校,,0.98
+Q112676206,Xuanhua Vocational College of Science & Technology,2308,宣化科技职业学院,,0.98
+Q112676409,Changbaishan Vocational Technical College,2312,长白山职业技术学院,,0.98
+Q112676389,,2314,长春财经学院,,0.98
+Q112676392,Changchun University Tourism College,2315,长春大学旅游学院,,0.98
+Q48936393,Hohhot Minzu College,2316,呼和浩特民族学院,,0.98
+Q112676304,Baotou Railway Vocational & Technical College,2318,包头铁道职业技术学院,,0.98
+Q112676306,Ordos Vocational College,2319,鄂尔多斯职业学院,,0.98
+Q112676278,,2320,内蒙古大学创业学院,,0.98
+Q112676262,Shuozhou Vocational Technical College,2323,朔州职业技术学院,,0.98
+Q112676263,Shanxi Railway Vocational and Technical College,2324,山西铁道职业技术学院,,0.98
+Q10941060,Shanxi College of Technology,2325,山西工学院,,0.98
+Q112676221,Jinzhong College of Informations,2326,晋中信息学院,,0.98
+Q20062805,,2395,中国计量大学现代科技学院,,0.98
+Q112664466,Shanxi University of Electronic Science and Technology,2327,山西电子科技学院,,0.98
+Q112676222,Shanxi Institute of Science and Technology,2329,山西科技学院,,0.98
+Q112676223,,2330,晋中健康学院,,0.98
+Q15932797,Shanxi University of Finance and Economics Huashang College,2331,山西财经大学华商学院,,0.98
+Q17030006,Wenzhou University of Technology,2393,温州理工学院,,0.98
+Q112676226,,2332,运城职业技术大学,,0.98
+Q112676367,Liaoning Railway Vocational and Technical College,2333,辽宁铁道职业技术学院,,0.98
+Q112676368,Liaoning Jianzhu Vocational College,2334,辽宁建筑职业学院,,0.98
+Q112676372,Liaoning Vocational Technical College of Modern Service,2335,辽宁现代服务职业技术学院,,0.98
+Q112676329,,2337,沈阳城市学院,,0.98
+Q19847363,Dalian Institute of Science and Technology,2338,大连科技学院,,0.98
+Q112676327,,2342,辽宁师范大学海华学院,,0.98
+Q112676324,Shenyang Urban Construction University,2343,沈阳城市建设学院,,0.98
+Q112676330,Liaoning University of Traditional Chinese Medicine Xinglin College,2344,辽宁中医药大学杏林学院,,0.98
+Q112676325,Dalian Medical University Zhongshan College,2348,大连医科大学中山学院,,0.98
+Q112676331,,2350,沈阳科技学院,,0.98
+Q3467210,Dalian Neusoft University of Information,2351,大连东软信息学院,,0.98
+Q6540143,Liaoning Finance and Trade College,2352,辽宁财贸学院,,0.98
+Q10938175,Dalian Art College,2353,大连艺术学院,,0.98
+Q112676369,Dalian Shipping College,2354,大连航运职业技术学院,,0.98
+Q112677402,Lanzhou Technology and Business College,2360,兰州工商学院,,0.98
+Q112677404,Lanzhou College of Information Science and Technology,2361,兰州信息科技学院,,0.98
+Q43896046,Guangxi Minzu Normal University,2364,广西民族师范学院,,0.98
+Q11062423,Guilin University,2366,桂林学院,,0.98
+Q11111591,Guilin Institute of Information Technology,2367,桂林信息科技学院,,0.98
+Q55697461,Liuzhou Institute of Technology,2368,柳州工学院,,0.98
+Q55286325,,2369,南宁师范大学师园学院,,0.98
+Q55697459,Xiangsihu College of Guangxi University for Nationalities,2370,广西民族大学相思湖学院,,0.98
+Q55697451,,2372,广西中医药大学赛恩斯新医药学院,,0.98
+Q112677035,,2374,梧州职业学院,,0.98
+Q112677036,,2376,广西经济职业学院,,0.98
+Q59154585,Hangzhou Polytechnic,2378,杭州科技职业技术学院,,0.98
+Q11148616,Hangzhou City University,2379,浙大城市学院,,0.98
+Q7038662,NingboTech University,2380,浙大宁波理工学院,,0.98
+Q17221658,Zhijiang College of Zhejiang University of Technology,2381,浙江工业大学之江学院,,0.98
+Q60994106,Xingzhi College Zhejiang Normal University,2382,浙江师范大学行知学院,,0.98
+Q85878690,,2383,宁波大学科学技术学院,,0.98
+Q112676490,,2385,浙江理工大学科技与艺术学院,,0.98
+Q109411081,Zhejiang A & F University Jiyang College,2387,浙江农林大学暨阳学院,,0.98
+Q17029969,,2388,温州医科大学仁济学院,,0.98
+Q112676491,,2389,浙江中医药大学滨江学院,,0.98
+Q112676492,Hangzhou Normal University Qianjiang College,2390,杭州师范大学钱江学院,,0.98
+Q109413363,Huzhou College,2391,湖州学院,,0.98
+Q97351204,,2392,绍兴理工学院,,0.98
+Q112676495,,2396,浙江财经大学东方学院,,0.98
+Q109348750,Jiaxing Nanhu University,2397,嘉兴南湖学院,,0.98
+Q15927405,Tongji Zhejiang College,2399,同济大学浙江学院,,0.98
+Q107168208,,2400,上海财经大学浙江学院,,0.98
+Q55707753,Ningbo University of Finance and Economics,2401,宁波财经学院,,0.98
+Q18118745,Zhejiang Yuexiu University,2402,浙江越秀外国语学院,,0.98
+Q65052173,Zhejiang Automotive Vocational and Technical College,2403,浙江汽车职业技术学院,,0.98
+Q112676555,Huishang Vocational College,2404,徽商职业学院,,0.98
+Q28410643,Hefei Institute of Technology,2405,合肥理工学院,,0.98
+Q10946793,Wuhu University,2406,芜湖学院,,0.98
+Q17023854,,2407,合肥经济学院,,0.98
+Q10946769,,2408,安徽医科大学临床医学院,,0.98
+Q112676520,,2410,蚌埠工商学院,,0.98
+Q112676525,Huaibei Institute of Technology,2411,淮北理工学院,,0.98
+Q112676523,,2414,阜阳理工学院,,0.98
+Q28412552,Wanjiang University of Technology,2415,皖江工学院,,0.98
+Q112676556,Anhui College of Mining and Technology,2416,安徽矿业职业技术学院,,0.98
+Q112676554,Tourism College of Anhui,2417,民办安徽旅游职业学院,,0.98
+Q55697883,Quanzhou College of Technology,2422,泉州轻工职业学院,,0.98
+Q15941071,Hefei Binhu Vocational & Technical College,2419,民办合肥滨湖职业技术学院,,0.98
+Q28410085,Anhui Modern Information Engineering College,2420,安徽现代信息工程职业学院,,0.98
+Q10905438,Xiamen Institue of Technology,2421,厦门工学院,,0.98
+Q17061215,,2454,郑州城市职业学院,,0.98
+Q112676632,,2424,江西冶金职业技术学院,,0.98
+Q112676634,Jiangxi Media Vocational College,2426,江西传媒职业学院,,0.98
+Q17498766,Nanchang University College of Science and Technology,2427,南昌大学科学技术学院,,0.98
+Q112676584,Jiangxi Normal University Science and Technology College,2429,江西师范大学科学技术学院,,0.98
+Q109348752,Gannan University of Science and Technology,2431,赣南科技学院,,0.98
+Q109413368,Gandong College,2432,赣东学院,,0.98
+Q112676581,,2433,南昌航空大学科技学院,,0.98
+Q109413364,Nanchang Medical College,2434,南昌医学院,,0.98
+Q112676586,,2436,赣南师范大学科技学院,,0.98
+Q112676582,Jingdezhen Vocational University of Art,2437,景德镇艺术职业大学,,0.98
+Q112676587,Nanchang Normal College of Applied Technolog,2438,南昌应用技术师范学院,,0.98
+Q112676631,Jiangxi Tellhow Animation College,2440,江西泰豪动漫职业学院,,0.98
+Q112676629,,2441,江西新能源科技职业学院,,0.98
+Q112676630,,2442,江西枫林涉外经贸职业学院,,0.98
+Q112676781,,2444,河南建筑职业技术学院,,0.98
+Q112676782,Anyang Vocational and Technical College,2445,安阳职业技术学院,,0.98
+Q112676783,Xinxiang Vocational and Technical College,2446,新乡职业技术学院,,0.98
+Q112676784,,2447,驻马店职业技术学院,,0.98
+Q112676749,Xinxiang Institute of Engineering,2449,新乡工程学院,,0.98
+Q15932870,Zhengzhou Business University,2451,郑州商学院,,0.98
+Q15941250,Zhengzhou Institute of Science and Technology,2452,郑州科技学院,,0.98
+Q67936924,Luohe Food Engineering Vocational University,2453,漯河食品工程职业大学,,0.98
+Q112676753,,2455,河南科技职业大学,,0.98
+Q112676905,,2456,湖北工程职业学院,,0.98
+Q28410432,,2457,三峡旅游职业技术学院,,0.98
+Q112676869,Wuhan City Polytechnic,2458,武汉城市职业学院,,0.98
+Q11134641,Wuhan College of Arts and Science,2459,武汉文理学院,,0.98
+Q112676861,,2460,湖北工程学院新技术学院,,0.98
+Q10905362,Wuhan University of Communication,2462,武汉传媒学院,,0.98
+Q4126742,Hunan First Normal University,2463,湖南第一师范学院,,0.98
+Q17030941,,2464,湖南生物机电职业技术学院,,0.98
+Q112676943,,2465,湖南国防工业职业技术学院,,0.98
+Q15931261,Changsha Institute of Technology,2466,长沙工业学院,,0.98
+Q112676926,Xiangtan Institute of Technology,2467,湘潭理工学院,,0.98
+Q10924953,Sichuan Changjiang Vocational College,2868,四川长江职业学院,,0.98
+Q112676927,,2468,湖南农业大学东方科技学院,,0.98
+Q112676930,"Chengnan College, Changsha University of Science & Technology",2469,长沙理工大学城南学院,,0.98
+Q15929803,,2470,湖南科技大学潇湘学院,,0.98
+Q112676924,College of Science and Technology HNUT,2471,湖南工业大学科技学院,,0.98
+Q15936444,,2472,湘潭大学兴湘学院,,0.98
+Q10907069,Chuanshan College University of South Chia,2473,南华大学船山学院,,0.98
+Q15932927,,2474,常德学院,,0.98
+Q15936858,,2475,岳阳学院,,0.98
+Q10917452,Zhangjiajie College,2476,张家界学院,,0.98
+Q15927639,,2477,湖南工程学院应用技术学院,,0.98
+Q112676929,"Hunan University of Chinese Medicine, Xiangxing College",2478,湖南中医药大学湘杏学院,,0.98
+Q15924301,Hengyang Normal University Nanyue College,2479,衡阳师范学院南岳学院,,0.98
+Q10884585,Zhongkai University of Agriculture and Engineering,2480,仲恺农业工程学院,,0.98
+Q11062175,Guangzhou Panyu Polytechnic,2481,广州职业技术大学,,0.98
+Q97347483,Xinjiang University of Science and Technology,2489,新疆科技学院,,0.98
+Q15930295,"University of Electronic Science and Technology of China, Zhongshan Institute",2482,电子科技大学中山学院,,0.98
+Q52848129,Donguan City University,2483,东莞城市学院,,0.98
+Q17025074,,2484,湛江科技学院,,0.98
+Q17025411,Xinjiang Vocational University,2486,新疆职业大学,,0.98
+Q65058031,Xinjiang Institute of Technology,2487,新疆理工学院,,0.98
+Q112676714,Zaozhuang Vocational College,2510,枣庄职业学院,,0.98
+Q112676715,Shandong Polytechnic College,2511,山东理工职业学院,,0.98
+Q109258894,Xinjiang Second Medical College,2490,新疆第二医学院,,0.98
+Q11074647,Chengdu University,2491,成都大学,,0.98
+Q112677125,,2493,成都理工大学工程技术学院,,0.98
+Q11074673,,2494,四川传媒学院,,0.98
+Q112677126,Gingko College of Hospitality Management,2495,成都银杏酒店管理学院,,0.98
+Q28413641,Chengdu College of Arts and Sciences,2496,成都文理学院,,0.98
+Q112677127,Chengdu International Studies University,2497,成都外国语学院,,0.98
+Q10924802,Chengdu Jincheng College,2498,成都锦城学院,,0.98
+Q17066785,Mianyang City College,2499,绵阳城市学院,,0.98
+Q10924956,SiChuan University of Culture and Arts,2500,四川文化艺术学院,,0.98
+Q21017379,Sichuan University Jinjiang College,2501,四川大学锦江学院,,0.98
+Q15939124,,2502,西南财经大学天府学院,,0.98
+Q19856238,Southwest Jiaotong University Hope College,2503,西南交通大学希望学院,,0.98
+Q112676716,,2512,山东文化产业职业学院,,0.98
+Q112677171,Sichuan Modern Vocational College,2504,四川现代职业学院,,0.98
+Q112677170,Urban Vocational College of Sichuan,2505,四川城市职业学院,,0.98
+Q112676698,,2506,烟台工程职业技术学院,,0.98
+Q85880048,Dezhou Vocational and Technical College,2507,德州职业技术学院,,0.98
+Q64212498,Shandong Communication and Media College,2508,山东传媒职业学院,,0.98
+Q109347844,Taishan College of Science & Technology,2513,泰山科技学院,,0.98
+Q17062740,Qingdao Institute of Technology,2514,青岛工学院,,0.98
+Q30942369,,2516,青岛农业大学海都学院,,0.98
+Q112676669,,2517,齐鲁理工学院,,0.98
+Q11044034,Weifang Institute of Technology,2518,潍坊理工学院,,0.98
+Q112676662,Liaocheng University Dongchang College,2519,聊城大学东昌学院,,0.98
+Q11079735,Wenshan University,2521,文山学院,,0.98
+Q112677303,,2522,德宏职业学院,,0.98
+Q130537883,Dianchi College,2523,滇池学院,,0.98
+Q112677274,,2524,丽江文化旅游学院,,0.98
+Q55697487,,2526,昆明理工大学津桥学院,,0.98
+Q112676453,Jiamusi Vocational College,2529,佳木斯职业学院,,0.98
+Q112676422,,2530,哈尔滨远东理工学院,,0.98
+Q112676424,Harbin Cambridge University,2533,哈尔滨剑桥学院,,0.98
+Q112676426,,2534,哈尔滨广厦学院,,0.98
+Q52851134,Harbin Institute of Petroleum,2535,哈尔滨石油学院,,0.98
+Q112676425,,2536,黑龙江工程学院昆仑旅游学院,,0.98
+Q110723835,Heilongjiang University of Finance and Economics,2537,黑龙江财经学院,,0.98
+Q112672833,Yangzhou Polytechnic College,2538,扬州职业技术大学,,0.98
+Q10906841,Nanjing Institute of Tourism & Hospitality,2539,南京旅游职业学院,,0.98
+Q6202600,Jinling College,2540,南京大学金陵学院,,0.98
+Q10906876,Nanjing University of Science and Technology Zijin College,2541,南京理工大学紫金学院,,0.98
+Q10906887,,2542,南京航空航天大学金城学院,,0.98
+Q10873146,"Communication University of China, Nanjing",2543,南京传媒学院,,0.98
+Q10906761,,2544,南京工业大学浦江学院,,0.98
+Q10906833,Nanjing Normal University Zhongbei College,2545,南京师范大学中北学院,,0.98
+Q10906664,Kangda College of Nanjing Medical University,2546,南京医科大学康达学院,,0.98
+Q10906640,Nanjing University of Chinese Medicine Hanlin College,2547,南京中医药大学翰林学院,,0.98
+Q15935155,Suzhou City University,2548,苏州城市学院,,0.98
+Q15912163,Applied Technology College of Soochow University,2549,苏州大学应用技术学院,,0.98
+Q15934212,,2550,苏州科技大学天平学院,,0.98
+Q112676478,Guangling College of Yangzhou University,2551,扬州大学广陵学院,,0.98
+Q11134918,,2552,江苏师范大学科文学院,,0.98
+Q11135054,"Suzhou Institute of Technology, Jiangsu University of Science and Technology",2554,江苏科技大学苏州理工学院,,0.98
+Q10909093,Nantong University Xinglin College,2555,南通大学杏林学院,,0.98
+Q11128912,Mingda Polytechnic Institute,2557,明达职业技术学院,,0.98
+Q17029731,Suzhou College of Information Technology,2558,苏州信息职业技术学院,,0.98
+Q17029915,Suzhou Global Institute,2559,苏州高博职业学院,,0.98
+Q112677226,Medicine & Technology School of Zunyi Medical University,2571,遵义医科大学医学与科技学院,,0.98
+Q15925868,Xi'an Jiaotong University City College,2560,西安交通大学城市学院,,0.98
+Q112677338,,2561,西安工商学院,,0.98
+Q112677343,Xi’an Mingde Institute of Technology,2562,西安明德理工学院,,0.98
+Q112677348,Xi'an Kedagaoxin University,2563,西安科技大学高新学院,,0.98
+Q112677347,,2564,西安理工大学高科学院,,0.98
+Q112677219,,2572,贵州中医药大学时珍学院,,0.98
+Q112677242,,2568,毕节职业技术学院,,0.98
+Q112677244,,2569,贵州职业技术学院,,0.98
+Q112677220,Guizhou Qiannan Economic College,2573,贵州黔南经济学院,,0.98
+Q112677227,,2575,贵州医科大学神奇民族医药学院,,0.98
+Q55697440,Xinhua College of Ningxia University,2576,宁夏大学新华学院,,0.98
+Q10865286,Sanya Institute of Technology,2577,三亚理工职业学院,,0.98
+Q112676375,Liaoning Urban Construction Technical College,2651,辽宁城市建设职业技术学院,,0.98
+Q30264914,Quzhou University,2604,衢州学院,,0.98
+Q48900245,Fujian Jiangxia University,2606,福建江夏学院,,0.98
+Q11180291,Qilu Normal University,2607,齐鲁师范学院,,0.98
+Q11044319,Shandong Youth University of Political Science,2608,山东青年政治学院,,0.98
+Q11044009,Shandong Women's University,2609,山东女子学院,,0.98
+Q18653164,Guangdong University of Education,2610,广东第二师范学院,,0.98
+Q233300,Beijing International Studies University,2614,北京第二外国语学院,,0.98
+Q55697376,Yinchuan University of Science and Technology,2615,银川科技学院,,0.98
+Q47515090,Baotou Medical College,2616,内蒙古科技大学包头医学院,,0.98
+Q48934656,Baotou Teachers College,2617,内蒙古科技大学包头师范学院,,0.98
+Q1541161,Lingnan University,2619,香港岭南大学,,0.98
+Q10873025,PLA Air Force Service Academy,2620,空军勤务学院,,0.98
+Q1018771,Dalian Naval Academy,2621,中国人民解放军海军大连舰艇学院,,0.98
+Q10872997,PLA Naval University of Engineering,2622,海军工程大学,,0.98
+Q10873057,PLA Air Force Aviation University,2623,空军航空大学,,0.98
+Q11111590,Nanning College of Technology,2628,南宁理工学院,,0.98
+Q112676118,Beijing College of Sports,2629,北京体育职业学院,,0.98
+Q48903553,Xinjiang University Of Political Science And Law,2631,新疆政法学院,,0.98
+Q15914681,Hunan Golf and Tourism College,2678,湖南高尔夫旅游职业学院,,0.98
+Q112676119,Beijing Vocational College of Transportation,2637,北京交通运输职业学院,,0.98
+Q16259712,Zhejiang International Studies University,2640,浙江外国语学院,,0.98
+Q112676117,Beijing Art and Media Vocational College,2641,北京艺术传媒职业学院,,0.98
+Q112676208,Chengde Nursing Vocational College,2642,承德护理职业学院,,0.98
+Q112676944,Hunan Industry and Commerce Career Academy,2679,湖南工商职业学院,,0.98
+Q112676207,Langfang Yanjing Vocational Technical College,2643,廊坊燕京职业技术学院,,0.98
+Q112676232,Datong Vocational and Technical College of Coal,2646,大同煤炭职业技术学院,,0.98
+Q112676308,Hulunbuir Vocational Technical College,2649,呼伦贝尔职业技术学院,,0.98
+Q112676374,Liaoning Engineering Vocational College,2652,辽宁工程职业学院,,0.98
+Q112676376,Liaoning Vocational College of Medicine,2654,辽宁医药职业学院,,0.98
+Q112676410,Jilin Science and Technology Vocational College,2657,吉林科技职业技术学院,,0.98
+Q112676990,,2680,广州华夏职业学院,,0.98
+Q112676989,Guangzhou Huaxia Vocational College,2681,广州华商职业学院,,0.98
+Q17066826,Suzhou Industrial Park Institute of Services Outsourcing,2662,苏州工业园区服务外包职业学院,,0.98
+Q10952398,Suqian Zeda Vocational & Technical College,2663,宿迁泽达职业技术学院,,0.98
+Q28410082,West Anhui Health Vocational College,2664,皖西卫生职业学院,,0.98
+Q112676558,Huangshan Vocational and Technical College,2666,黄山职业技术学院,,0.98
+Q97571924,Guangdong Nanfang Institute of Technology,2682,广东南方职业学院,,0.98
+Q112676559,Chuzhou City Vocation College,2667,滁州城市职业学院,,0.98
+Q112676560,Anhui Automobile Vocational and Technical College,2668,安徽汽车职业技术学院,,0.98
+Q30943943,Qingdao Ocean Shipping Mariners College,2669,青岛远洋船员职业学院,,0.98
+Q112676792,,2671,河南应用技术职业学院,,0.98
+Q112676786,,2673,焦作工贸职业学院,,0.98
+Q109343047,Kaifeng Vocational College of Culture and Arts,2674,开封文化艺术职业学院,,0.98
+Q112676787,,2675,许昌陶瓷职业学院,,0.98
+Q112676789,,2676,郑州理工职业学院,,0.98
+Q112676790,,2677,郑州信息工程职业学院,,0.98
+Q97161856,Dongguan Polytechnic,2684,东莞职业技术学院,,0.98
+Q112677024,,2686,广西现代职业技术学院,,0.98
+Q112677038,,2687,广西卫生职业技术学院,,0.98
+Q112677037,,2688,广西科技职业学院,,0.98
+Q10873002,PLA Naval Submarine Academy,2978,中国人民解放军海军潜艇学院,,0.98
+Q112677061,Hainan Technology and Business College,2689,海南工商职业学院,,0.98
+Q112677102,Chongqing Vocational Institute of Tourism,2690,重庆旅游职业学院,,0.98
+Q112677100,Chongqing Vocational College of Transportation,2691,重庆交通职业学院,,0.98
+Q112677304,,2692,云南商务职业学院,,0.98
+Q112677390,,2693,榆林职业技术学院,,0.98
+Q10873034,Air Force Command College,2983,空军指挥学院,,0.98
+Q112677383,,2694,陕西工商职业学院,,0.98
+Q109348313,,2696,天津外国语大学滨海外事学院,,0.98
+Q112677101,Chongqing Chemical Industry Vocational College,2699,重庆化工职业学院,,0.98
+Q15940531,Qingdao Film Academy,2844,青岛电影学院,,0.98
+Q112676116,Beijing Institute of Economics and Management,2700,北京经济管理职业学院,,0.98
+Q43896044,Hebei University of Environmental Engineering,2855,河北环境工程学院,,0.98
+Q48936493,Shaanxi Xueqian Normal University,2815,陕西学前师范学院,,0.98
+Q112677106,Chongqing Vocational College of Art and Engineering,2818,重庆艺术工程职业学院,,0.98
+Q112677109,Chongqing Vocational College of Economics and Trade,2819,重庆经贸职业学院,,0.98
+Q112677105,Chongqing Vocational College of Public Transportation,2820,重庆公共运输职业学院,,0.98
+Q112677108,Chongqing Electronic Information College,2821,重庆电信职业学院,,0.98
+Q15921133,,2833,华北理工大学轻工学院,,0.98
+Q52110954,Guangxi University of Foreign Languages,2834,广西外国语学院,,0.98
+Q5613647,Guangdong University of Science and Technology,2835,广东科技学院,,0.98
+Q7494261,"Shengda Economics, Trade and Management College of Zhengzhou",2836,郑州升达经贸管理学院,,0.98
+Q52848282,Shandong Xiehe University,2837,山东协和学院,,0.98
+Q55697534,Fuzhou University of International Studies and Trade,2838,福州外语外贸学院,,0.98
+Q112676225,Shanxi Technology and Business College,2840,山西工商学院,,0.98
+Q112676149,Hebei College of Science and Technology,2841,河北科技学院,,0.98
+Q112677329,,2846,陕西服装工程学院,,0.98
+Q112676156,North China University of Science and Technology Jitang College,2847,华北理工大学冀唐学院,,0.98
+Q112676455,Qiqihar Institute of Technology,2849,齐齐哈尔理工职业学院,,0.98
+Q112676210,Langfang Health Vocational College,2854,廊坊卫生职业学院,,0.98
+Q112676211,Hebei Vocational College of Rail Transportation,2858,河北轨道运输职业技术学院,,0.98
+Q11141297,Hebei Geological Workers‘ University,2859,河北资源环境职业技术学院,,0.98
+Q112676266,Yuncheng Vocational Nursing College,2864,运城护理职业学院,,0.98
+Q112676277,Shanxi Health Vocational College,2865,山西卫生健康职业学院,,0.98
+Q11074658,"Chengdu Normal University, CDNU",2869,成都师范学院,,0.98
+Q112676638,,2885,赣州师范高等专科学校,,0.98
+Q112676635,,2888,江西工商职业技术学院,,0.98
+Q43896083,Nanchang Normal University,2889,南昌师范学院,,0.98
+Q109587813,,2897,潍坊工程职业学院,,0.98
+Q112676798,,2906,南阳职业学院,,0.98
+Q112676412,Jilin Institute of Urban Vocational Technology,2910,吉林城市职业技术学院,,0.98
+Q15933816,Xinjiang Sports Vocational and Technical College,2911,新疆体育职业技术学院,,0.98
+Q112676793,Henan Mechanical and Electrical Vocational College,2912,河南机电职业学院,,0.98
+Q112676795,,2913,许昌电气职业学院,,0.98
+Q112676797,,2914,鹤壁汽车工程职业学院,,0.98
+Q112677104,Chongqing Vocational Institute of Safety & Technology,2915,重庆安全技术职业学院,,0.98
+Q112677107,Chongqing Vocational College of Light Industry,2916,重庆轻工职业学院,,0.98
+Q109352271,Sichuan Film and Television University,2917,四川电影电视学院,,0.98
+Q112677177,Sichuan Automotive Vocational and Technical College,2918,四川汽车职业技术学院,,0.98
+Q112677176,Sichuan Vocational College of Health and Rehabilitation,2919,四川卫生康复职业学院,,0.98
+Q28410645,Anhui Health College,2921,安徽卫生健康职业学院,,0.98
+Q112676561,Anhui Huangmei Opera Art Vocational College,2922,安徽黄梅戏艺术职业学院,,0.98
+Q10946796,Anhui Yangtse Vocational and Technical College,2923,安徽扬子职业技术学院,,0.98
+Q112676720,,2928,山东海事职业学院,,0.98
+Q112676801,,2931,洛阳职业技术学院,,0.98
+Q15928621,,2933,湖南有色金属职业技术学院,,0.98
+Q10867949,Shanghai Civil Aviation College,2934,上海民航职业技术学院,,0.98
+Q112676310,Inner Mongolia Energy Vocational College,2935,内蒙古能源职业学院,,0.98
+Q112676312,Alxa Vocational & Technical College,2936,阿拉善职业技术学院,,0.98
+Q112676311,Chifeng Industry Vocational Technology College,2938,赤峰工业职业技术学院,,0.98
+Q7568723,Southern University of Science and Technology,2941,南方科技大学,,0.98
+Q112676992,,2942,广州东华职业学院,,0.98
+Q65055977,Guangdong Vocational College of Arts,2943,广东艺术职业学院,,0.98
+Q85879501,Guangdong Information Engineering Institute,2944,广东信息工程职业学院,,0.98
+Q97780211,Guangdong Youth Vocational College,2945,广东青年职业学院,,0.98
+Q28413518,,2946,广东创新科技职业学院,,0.98
+Q97162626,,2947,惠州卫生职业技术学院,,0.98
+Q112676908,,2948,襄阳汽车职业技术学院,,0.98
+Q112676907,,2949,湖北体育职业学院,,0.98
+Q112677420,,2952,甘肃有色冶金职业技术学院,,0.98
+Q112676411,Yanbian Vocational & Technical College,2955,延边职业技术学院,,0.98
+Q112677480,,2958,新疆应用职业技术学院,,0.98
+Q112676719,,2960,泰山护理职业学院,,0.98
+Q108744174,,2961,潍坊护理职业学院,,0.98
+Q112676636,,2963,景德镇陶瓷职业技术学院,,0.98
+Q112676120,,2965,北京卫生职业学院,,0.98
+Q112676665,Yanshan College Shandong University of Finance and Economics,2966,山东财经大学燕山学院,,0.98
+Q10872956,Army Command College of the Chinese People's Liberation Army,2972,解放军南京陆军指挥学院,,0.98
+Q10872957,Army Infantry College of PLA,2973,中国人民解放军陆军步兵学院,,0.98
+Q28416699,Westlake University,3462,西湖大学,,0.98
+Q56271882,Fujian Politechnic Normal University,3463,福建技术师范学院,,0.98
+Q112676993,,3469,广东财贸职业学院,,0.98
+Q10873121,PLA Army Academy of Border and Coastal Defense,2992,中国人民解放军陆军边海防学院,,0.98
+Q10872902,Chinese People's Armed Police Force Command Academy,2994,武警指挥学院,,0.98
+Q10872918,,2995,武警警官学院,,0.98
+Q17039377,Guizhou Institute of Technology,2996,贵州理工学院,,0.98
+Q17024910,Shandong Management University,3004,山东管理学院,,0.98
+Q112676562,North Anhui Health Vocational College,3185,皖北卫生职业学院,,0.98
+Q19852435,Shandong Agriculture And Engineering University,3005,山东农业工程学院,,0.98
+Q112676804,,3036,郑州黄河护理职业学院,,0.98
+Q15916537,Changsha Health Vocational College,3037,长沙卫生职业学院,,0.98
+Q13652966,New York University Shanghai,3039,上海纽约大学,,0.98
+Q112677305,,3041,昆明卫生职业学院,,0.98
+Q4881177,Beijing People's Police College,3042,北京警察学院,,0.98
+Q112677309,,3044,云南外事外语职业学院,,0.98
+Q112677185,Sichuan Nursing Vocational College,3186,四川护理职业学院,,0.98
+Q112676799,,3047,郑州商贸旅游职业学院,,0.98
+Q55697410,Chongzuo College for Preschool Education,3048,崇左幼儿师范高等专科学校,,0.98
+Q30265879,Yingkou Institute of Technology,3061,营口理工学院,,0.98
+Q11139012,Shenyang Northern Software College of Information Technology,3063,沈阳北软信息职业技术学院,,0.98
+Q17498833,,3064,山西能源学院,,0.98
+Q112677488,,3316,吐鲁番职业技术学院,,0.98
+Q85878783,Anhui Vocational College of Grain Engineering,3065,安徽粮食工程职业学院,,0.98
+Q28410030,Hefei Science and Technology College,3066,合肥科技职业学院,,0.98
+Q112676757,,3067,河南水利与环境职业学院,,0.98
+Q112676778,,3068,河南信息统计职业学院,,0.98
+Q28414149,Henan University of Animal Husbandry and Economy,3073,河南牧业经济学院,,0.98
+Q112676440,Media Professional College of Harbin,3083,哈尔滨传媒职业学院,,0.98
+Q112677181,Sichuan Electronic and Mechanic Vocational College,3074,四川电子机械职业技术学院,,0.98
+Q112677112,Chongqing Vocational College of Science and Technology,3075,重庆科技职业学院,,0.98
+Q112677111,Chongqing Vocational College of Culture and Arts,3076,重庆文化艺术职业学院,,0.98
+Q112676808,,3079,洛阳科技职业学院,,0.98
+Q112677306,,3087,云南现代职业技术学院,,0.98
+Q112677307,,3088,云南旅游职业学院,,0.98
+Q17163998,Xuzhou Vocational College of Bioengineering,3090,徐州生物工程职业技术学院,,0.98
+Q17025412,,3092,新疆铁道职业技术学院,,0.98
+Q15932449,,3111,湖南三一工业职业技术学院,,0.98
+Q11145082,Taizhou University,3094,泰州学院,,0.98
+Q112677182,Sichuan Winshare Vocational College,3095,四川文轩职业学院,,0.98
+Q112677391,,3097,陕西艺术职业学院,,0.98
+Q67936930,Pingdingshan Vocational and Technical College,3098,平顶山职业技术学院,,0.98
+Q6544465,University of Chinese Academy of Sciences,3145,中国科学院大学,,0.98
+Q55697444,,3099,宁夏葡萄酒与防沙治沙职业技术学院,,0.98
+Q112676380,Liaoning Vocational College of Light Industry,3105,辽宁轻工职业学院,,0.98
+Q65051497,Jiangsu Vocational College of Business,3109,江苏商贸职业学院,,0.98
+Q112676723,,3113,菏泽职业学院,,0.98
+Q82324680,Henan College of Industry and Information Technology,3114,河南工业和信息化职业学院,,0.98
+Q112677245,,3117,贵州工商职业学院,,0.98
+Q55708784,Guangxi Vocational Normal University,3118,广西职业师范学院,,0.98
+Q112677310,,3123,大理农林职业技术学院,,0.98
+Q112676213,Bohai Polytechnic Vocational College,3124,渤海理工职业学院,,0.98
+Q112677178,Bazhong Vocational and Technical College,3127,巴中职业技术学院,,0.98
+Q112677421,Baiyin Vocational College of Mining And Metalurgy,3128,白银矿冶职业技术学院,,0.98
+Q112676212,Hebei Art & Design Academy,3129,河北工艺美术职业学院,,0.98
+Q10906690,Nanjing City Vocational College,3143,南京城市职业学院,,0.98
+Q6191720,Jiangsu Second Normal University,3149,江苏第二师范学院,,0.98
+Q3817847,ShanghaiTech University,3151,上海科技大学,,0.98
+Q112677423,,3155,兰州科技职业学院,,0.98
+Q112676641,,3187,吉安职业技术学院,,0.98
+Q6382152,Wenzhou-Kean University,3188,温州肯恩大学,,0.98
+Q112677113,Chongqing Vocational College of Resources and Environmental Protection,3191,重庆资源与环境保护职业学院,,0.98
+Q112676724,,3192,山东艺术设计职业学院,,0.98
+Q97730685,,3213,广州卫生职业技术学院,,0.98
+Q112677188,Chengdu Industry and Trade College,3193,成都工贸职业技术学院,,0.98
+Q48936611,Shanghai University of Medicine and Health Sciences,3194,上海健康医学院,,0.98
+Q112677251,,3197,贵州建设职业技术学院,,0.98
+Q112677187,Sichuan Southwest Vocational College of Civil Aviation,3200,四川西南航空职业学院,,0.98
+Q112676807,,3214,南阳农业职业学院,,0.98
+Q112677186,Chengdu Vocational and Technical College of Industry,3204,成都工业职业技术学院,,0.98
+Q112677254,,3205,贵州工程职业学院,,0.98
+Q112676514,Zhejiang Vocational College of Special Education,3208,浙江特殊教育职业学院,,0.98
+Q112677039,,3212,广西培贤国际职业学院,,0.98
+Q112676642,,3252,江西洪州职业学院,,0.98
+Q48936392,Inner Mongolia Arts University,3215,内蒙古艺术学院,,0.98
+Q112676121,Beijing College of Internet Engineering,3216,北京网络职业学院,,0.98
+Q112676727,,3217,烟台黄金职业学院,,0.98
+Q112677040,,3218,广西金融职业技术学院,,0.98
+Q97162532,,3219,广东酒店管理职业技术学院,,0.98
+Q97162637,,3220,惠州城市职业学院,,0.98
+Q112676315,Ordos Vocational College of Eco-environment,3223,鄂尔多斯生态环境职业学院,,0.98
+Q30943543,Jiangsu College of Finance & Accounting,3224,江苏财会职业学院,,0.98
+Q112677258,,3232,贵州应用技术职业学院,,0.98
+Q112677256,,3233,贵州水利水电职业技术学院,,0.98
+Q112677253,,3234,贵州农业职业学院,,0.98
+Q7390268,Sias University,3423,郑州西亚斯学院,,0.98
+Q56272711,,3237,广东茂名健康职业学院,,0.98
+Q97780206,,3240,广东生态工程职业学院,,0.98
+Q22079915,Guangdong Technion-Israel Institute of Technology,3241,广东以色列理工学院,,0.98
+Q112676644,,3248,南昌影视传播职业学院,,0.98
+Q48896669,Shenzhen MSU-BIT University,3251,深圳北理莫斯科大学,,0.98
+Q30946111,University of Chinese Academy of Social Sciences,3254,中国社会科学院大学,,0.98
+Q112677424,,3257,庆阳职业技术学院,,0.98
+Q112677399,Shaanxi Insititute of Mechatronic Technology,3258,陕西机电职业技术学院,,0.98
+Q55697533,Fuzhou Melbourne Polytechnic,3259,福州墨尔本理工职业学院,,0.98
+Q112676415,Changchun Vocational College of Health,3260,长春健康职业学院,,0.98
+Q11148892,Zhejiang Conservatory of Music,3266,浙江音乐学院,,0.98
+Q112677064,Hainan Provincial Sports Academy,3269,海南体育职业技术学院,,0.98
+Q56271948,Harbin Conservatory of Music,3270,哈尔滨音乐学院,,0.98
+Q30944080,Ordos Institute of Technology,3271,鄂尔多斯应用技术学院,,0.98
+Q65051511,Jiangsu College of Nursing,3273,江苏护理职业学院,,0.98
+Q112676215,Caofeidian College of Technology,3274,曹妃甸职业技术学院,,0.98
+Q112674388,Yangquan Vocational and Technical College,3278,阳泉职业技术学院,,0.98
+Q112677066,,3279,海南健康管理职业技术学院,,0.98
+Q53577825,Shenzhen Technology University,3281,深圳技术大学,,0.98
+Q55697581,,3282,闽江师范高等专科学校,,0.98
+Q112676269,Lvliang Polytechnic Institute,3283,吕梁职业技术学院,,0.98
+Q112676914,,3288,武汉铁路桥梁职业学院,,0.98
+Q112677259,,3290,贵州电子科技职业学院,,0.98
+Q112676915,,3291,武汉光谷职业学院,,0.98
+Q112677427,,3295,平凉职业技术学院,,0.98
+Q112677257,,3298,贵州电子商务职业技术学院,,0.98
+Q112677264,,3299,贵州护理职业技术学院,,0.98
+Q112677262,,3300,贵州食品工程职业学院,,0.98
+Q112677260,,3301,贵州装备制造职业学院,,0.98
+Q112677263,,3303,贵州经贸职业技术学院,,0.98
+Q112677501,Xinjiang Industrial Vocational and Technical College,3304,新疆工业职业技术学院,,0.98
+Q112677266,,3305,毕节工业职业技术学院,,0.98
+Q112677261,,3307,贵州健康职业学院,,0.98
+Q112677114,Chongqing Nursing Vocational College,3310,重庆护理职业学院,,0.98
+Q55697589,,3312,青海柴达木职业技术学院,,0.98
+Q55697591,Qinghai Higher Vocational and Technical Institute,3313,青海高等职业技术学院,,0.98
+Q112677440,,3314,西宁城市职业技术学院,,0.98
+Q112677485,,3315,哈密职业技术学院,,0.98
+Q112677495,,3476,新疆科信职业技术学院,,0.98
+Q112677490,Bortala Polytechnic,3317,博尔塔拉职业技术学院,,0.98
+Q112677483,,3318,新疆生产建设兵团兴新职业技术学院,,0.98
+Q112677313,Zhaotong Health Vocational College,3319,昭通卫生职业学院,,0.98
+Q112677319,Yunnan Vocational College of Transportation,3320,云南交通运输职业学院,,0.98
+Q112677312,,3321,昆明铁道职业技术学院,,0.98
+Q112677496,,3477,阿勒泰职业技术学院,,0.98
+Q112677314,,3322,大理护理职业学院,,0.98
+Q112677315,,3323,云南水利水电职业学院,,0.98
+Q112677044,,3324,广西安全工程职业技术学院,,0.98
+Q97162483,,3325,广东江门中医药职业学院,,0.98
+Q97162651,,3326,惠州工程职业学院,,0.98
+Q112676383,Liaoning Teachers College,3478,辽宁师范高等专科学校,,0.98
+Q112676414,Jilin Polytechnic of Water Resources and Electric Engineering,3329,吉林水利电力职业学院,,0.98
+Q56272212,Tianjin Vocational College of Sports,3330,天津体育职业学院,,0.98
+Q112676147,Tianjin Binhai Vocational Institute of Automotive Engineering,3331,天津滨海汽车工程职业学院,,0.98
+Q112676170,Shijiazhuang Vocational College of City Economy,3332,石家庄城市经济职业学院,,0.98
+Q11152732,Jiangsu Ocean University,3483,江苏海洋大学,,0.98
+Q112676378,Liaoning Vocational College of Political Science and Law,3336,辽宁政法职业学院,,0.98
+Q112676413,Jilin Vocational and Technical College,3337,吉林职业技术学院,,0.98
+Q48936609,,3338,上海公安学院,,0.98
+Q1391751,Duke Kunshan University,3341,昆山杜克大学,,0.98
+Q112676487,Yangzhou Hospitality Institute,3344,扬州中瑞酒店职业学院,,0.98
+Q65051504,Jiangsu Urban and Rural Construction College,3345,江苏城乡建设职业学院,,0.98
+Q112676488,Jiangsu Aviation Technical College,3346,江苏航空职业技术学院,,0.98
+Q65051494,Jiangsu College of Safety Technology,3347,江苏安全技术职业学院,,0.98
+Q112676489,Jiangsu College of Tourism,3348,江苏旅游职业学院,,0.98
+Q112676517,Zhoushan Tourism & Health College,3350,浙江舟山群岛新区旅游与健康职业学院,,0.98
+Q112676836,,3583,郑州医药健康职业学院,,0.98
+Q55697508,,3352,泉州工程职业技术学院,,0.98
+Q112676633,,3357,江西管理职业学院,,0.98
+Q112676646,,3358,赣南卫生健康职业学院,,0.98
+Q112676726,,3359,山东特殊教育职业学院,,0.98
+Q112676728,,3360,日照航海工程职业学院,,0.98
+Q52848265,Henan Forestry Vocational College,3361,河南林业职业学院,,0.98
+Q112676818,,3366,河南物流职业学院,,0.98
+Q112676806,,3367,郑州财税金融职业学院,,0.98
+Q112676815,Henan College of Surveying and Mapping,3369,河南测绘职业学院,,0.98
+Q112676810,,3370,鹤壁能源化工职业学院,,0.98
+Q112676817,Zhengzhou Health Vocational College,3371,郑州卫生健康职业学院,,0.98
+Q112676819,,3372,河南地矿职业学院,,0.98
+Q133883160,,3609,广西质量工程职业技术学院,,0.98
+Q112676811,,3373,平顶山文化艺术职业学院,,0.98
+Q112676912,,3377,长江艺术工程职业学院,,0.98
+Q112676945,Hunan Geely Automobile College,3383,湖南吉利汽车职业技术学院,,0.98
+Q112676948,Hunan Labor and Human Resources Vocational College,3385,湖南劳动人事职业学院,,0.98
+Q112677042,,3389,玉柴职业技术学院,,0.98
+Q112677043,Guangxi Lantian Aviation Technical College,3390,广西蓝天航空职业学院,,0.98
+Q112677189,Sichuan College of Applied Sciences,3391,四川应用技术职业学院,,0.98
+Q112677191,Meishan Pharmaceutical College,3393,眉山药科职业学院,,0.98
+Q112677192,Tianfu Information Vocational  College,3394,天府新区信息职业学院,,0.98
+Q133883180,,3642,烟台城市科技职业学院,,0.98
+Q112677194,Deyang College of Urban Rail Transit,3395,德阳城市轨道交通职业学院,,0.98
+Q112677195,Deyang Vocational College of Technology and Trade,3396,德阳科贸职业学院,,0.98
+Q112677196,Jiangyang City Construction College,3397,江阳城建职业学院,,0.98
+Q112677197,Tianfu New Area Aviation & Tourism College,3398,天府新区航空旅游职业学院,,0.98
+Q112677198,Tianfu New Area General Aviation Profession Academy,3399,天府新区通用航空职业学院,,0.98
+Q112677199,Aba Vocational College,3400,阿坝职业学院,,0.98
+Q112677317,,3405,云南特殊教育职业学院,,0.98
+Q112677486,,3408,新疆科技职业技术学院,,0.98
+Q112677453,,3410,宁夏艺术职业学院,,0.98
+Q112677454,,3411,宁夏体育职业学院,,0.98
+Q112677321,,3413,云南医药健康职业学院,,0.98
+Q112677271,Guizhou Aerospace Vocational and Technical College,3415,贵州航空职业技术学院,,0.98
+Q112676347,Liaoning Vocational College of Ecological Engineering,3416,辽宁生态工程职业学院,,0.98
+Q112677012,,3418,桂林生命与健康职业技术学院,,0.98
+Q67933594,Chengde College of Applied Technology,3419,承德应用技术职业学院,,0.98
+Q112676458,Harbin Northern Vocational Institute of Aviation,3420,哈尔滨北方航空职业技术学院,,0.98
+Q112677213,Guangyuan China Nuclear Vocational and Technical College,3421,广元中核职业技术学院,,0.98
+Q112677492,Shihezi Engineering Technology College,3424,石河子工程职业技术学院,,0.98
+Q835185,Fudan University Shanghai Medical College,3427,复旦大学上海医学院,,0.98
+Q10872919,China Fire And Rescue Institute,3428,中国消防救援学院,,0.98
+Q8070676,Zhejiang University School of Medicine,3429,浙江大学医学院,,0.98
+Q112676647,,3430,萍乡卫生职业学院,,0.98
+Q112676648,,3431,江西婺源茶业职业学院,,0.98
+Q112676649,,3432,赣州职业技术学院,,0.98
+Q112677200,Dazhou Vocational College of Chinese Medicine,3433,达州中医药职业学院,,0.98
+Q112677201,Neijiang Health Vocational College,3434,内江卫生与健康职业学院,,0.98
+Q112677202,,3435,南充科技职业学院,,0.98
+Q112677205,Ziyang College of Environmental Science and Technology,3436,资阳环境科技职业学院,,0.98
+Q112677322,,3437,云南理工职业学院,,0.98
+Q112677493,,3438,喀什职业技术学院,,0.98
+Q112677204,Ziyang College of Dental Technology,3439,资阳口腔职业学院,,0.98
+Q112677363,,3440,西安健康工程职业学院,,0.98
+Q10873017,PLA Special Operations Academy,3442,中国人民解放军陆军特种作战学院,,0.98
+Q7574687,Special Police Academy of the Chinese People's Armed Police Force,3443,中国人民武装警察部队特种警察学院,,0.98
+Q112676589,,3464,江西软件职业技术大学,,0.98
+Q112676729,,3465,青岛工程职业学院,,0.98
+Q112676820,,3466,郑州亚欧交通职业学院,,0.98
+Q112677045,,3470,广西自然资源职业技术学院,,0.98
+Q112677323,,3472,曲靖职业技术学院,,0.98
+Q112677394,,3473,神木职业技术学院,,0.98
+Q112677396,,3474,宝鸡三和职业学院,,0.98
+Q112677494,Kizilsu Vocational Technical college,3475,克孜勒苏职业技术学院,,0.98
+Q109343823,Hainan Health Vocational College,3485,海南卫生健康职业学院,,0.98
+Q112676217,Handan Vocational College of Science and Technology,3495,邯郸科技职业学院,,0.98
+Q112676273,Shanxi General Aviation Technical College,3497,山西通用航空职业技术学院,,0.98
+Q112676274,Shuozhou Ceramic Institute of Technology,3498,朔州陶瓷职业技术学院,,0.98
+Q112676317,Chifeng Vocational College of Applied Technology,3499,赤峰应用技术职业学院,,0.98
+Q112676385,Anshan Vocational and Technical College,3500,鞍山职业技术学院,,0.98
+Q112676416,Changchun Early Education Vocational Institute,3501,长春早期教育职业学院,,0.98
+Q112676515,Zhejiang Yuxiang Vocational & Technical College,3502,浙江宇翔职业技术学院,,0.98
+Q112676563,Huangshan Vocational College of Health,3503,黄山健康职业学院,,0.98
+Q112676650,Nanchang Academy of Health Sciences,3504,南昌健康职业技术学院,,0.98
+Q112676651,Jiujiang Institute of Technology,3505,九江理工职业学院,,0.98
+Q112676732,Yantai Vocational College of Culture and Tourism,3506,烟台文化旅游职业学院,,0.98
+Q112676734,Linyi Vocational University of Science and Technology,3507,临沂科技职业学院,,0.98
+Q112676735,Qingdao Vocational College of Aeronautical Science and Technology,3508,青岛航空科技职业学院,,0.98
+Q112676737,Weifang Environmental Engineering Vocational College,3509,潍坊环境工程职业学院,,0.98
+Q112676821,Henan Women's Vocational College,3510,河南女子职业学院,,0.98
+Q112676822,Henan Vocational College of International Economics and Business,3511,河南对外经济贸易职业学院,,0.98
+Q112676823,Puyang Petrol-chemical Vocational Technical College,3512,濮阳石油化工职业技术学院,,0.98
+Q112676824,Nanyang Vocational College of  Science and Technology,3513,南阳科技职业学院,,0.98
+Q112676825,Lankao Vocational and Technical College of Agriculture,3514,兰考三农职业学院,,0.98
+Q112676827,Linzhou College of Architectural Technology,3516,林州建筑职业技术学院,,0.98
+Q112676829,Zhengzhou College of Urban Rail Transit,3518,郑州轨道工程职业学院,,0.98
+Q112676831,Zhengzhou Physical Education Vocational College,3519,郑州体育职业学院,,0.98
+Q112676916,Hubei Health Vocational College,3520,湖北健康职业学院,,0.98
+Q112677048,Guangxi Vocational and Technical College of Manufacture Engineering,3521,广西制造工程职业技术学院,,0.98
+Q112677049,Guangxi Logistics Vocational and Technical College,3522,广西物流职业技术学院,,0.98
+Q112677115,Chongqing Polytechnic Institute,3523,重庆理工职业学院,,0.98
+Q112677117,Chongqing Vocational College of Intelligent Engineering,3524,重庆智能工程职业学院,,0.98
+Q112677118,Chongqing Health College,3525,重庆健康职业学院,,0.98
+Q112677206,Nanchong Vocational College of Culture and Tourism,3526,南充文化旅游职业学院,,0.98
+Q112677207,Nanchong Film Industry Vocational Academy,3527,南充电影工业职业学院,,0.98
+Q112677208,Vocational Flight College of Mianyang,3528,绵阳飞行职业学院,,0.98
+Q112677209,Deyang Vocational College of Agricultural Technology,3529,德阳农业科技职业学院,,0.98
+Q112677210,Luzhou College of Medical Devices,3530,泸州医疗器械职业学院,,0.98
+Q112677267,Guizhou Technological College of Machinery and Electricity,3531,贵州机电职业技术学院,,0.98
+Q112677268,Guizhou Vocational College of Finance and Economics,3532,贵州财经职业学院,,0.98
+Q112677500,Talimu Vocational and Technical College,3533,塔里木职业技术学院,,0.98
+Q112677499,Tacheng Vocational Technical College,3534,塔城职业技术学院,,0.98
+Q112677457,Shizuishan Industry and Trade Vocational College,3535,石嘴山工贸职业技术学院,,0.98
+Q112677428,Bailie Vocational College,3536,培黎职业学院,,0.98
+Q112677397,Yulin Vocational College of Energy Science and Technology,3538,榆林能源科技职业学院,,0.98
+Q112677324,Honghe Vocational and Technical College,3539,红河职业技术学院,,0.98
+Q112676417,Meihekou Kangmei Vocational and Technical College,3541,梅河口康美职业技术学院,,0.98
+Q10872999,,3543,海军指挥学院,,0.98
+Q10872996,,3544,海军勤务学院,,0.98
+Q112677269,Guizhou Civil Aviation Vocational College,3549,贵州民用航空职业学院,,0.98
+Q112676219,,3571,邢台应用技术职业学院,,0.98
+Q112676418,Jilin General Aviation Vocational and Technical College,3572,吉林通用航空职业技术学院,,0.98
+Q112676419,,3573,通化医药健康职业学院,,0.98
+Q112676475,,3574,上海南湖职业技术学院,,0.98
+Q112676516,,3575,浙江金华科贸职业技术学院,,0.98
+Q112676564,,3576,宿州航空职业学院,,0.98
+Q112676832,,3579,洛阳文化旅游职业学院,,0.98
+Q112676833,,3580,周口文理职业学院,,0.98
+Q112676835,,3582,郑州城建职业学院,,0.98
+Q112676995,Guangdong Meizhou Vocational and Technical College,3586,广东梅州职业技术学院,,0.98
+Q112676997,,3588,广东云浮中医药职业学院,,0.98
+Q112676998,,3589,广东肇庆航空职业学院,,0.98
+Q112677050,,3590,防城港职业技术学院,,0.98
+Q112677051,,3591,广西信息职业技术学院,,0.98
+Q112677052,,3592,广西农业工程职业技术学院,,0.98
+Q112677053,,3593,北海康养职业学院,,0.98
+Q112677211,Ganzi Vocational College,3595,甘孜职业学院,,0.98
+Q112677212,Zigong Vocational and Technical College,3596,自贡职业技术学院,,0.98
+Q112677398,,3598,宝鸡中北职业学院,,0.98
+Q112677429,,3600,兰州航空职业技术学院,,0.98
+Q112677430,,3601,白银希望职业技术学院,,0.98
+Q112676672,Yantai Institute of Science and Technology,3602,烟台科技学院,,0.98
+Q119843471,Baoshan Vocational College,3621,保山职业学院,,0.98
+Q133883174,,3625,郑州汽车工程职业学院,,0.98
+Q126389764,Henan Sport University,3627,河南体育学院,,0.98
+Q126815830,Zhoukou Polytechnic Vocational College,3629,周口理工职业学院,,0.98
+Q119843355,Qinhuangdao Industrial Vocational Technology College,3632,秦皇岛工业职业技术学院,,0.98
+Q126818181,,3633,宁夏卫生健康职业技术学院,,0.98
+Q133883181,,3634,潍坊食品科技职业学院,,0.98
+Q126817454,Guizhou Tongren Data Vocational College,3635,贵州铜仁数据职业学院,,0.98
+Q133883147,,3636,昆玉职业技术学院,,0.98
+Q133883151,,3638,新星职业技术学院,,0.98
+Q133883183,Shangrao Health Vocational College,3639,上饶卫生健康职业学院,,0.98
+Q133883152,,3640,可克达拉职业技术学院,,0.98
+Q133883178,,3643,郑州食品工程职业学院,,0.98
+Q133883173,,3644,常德科技职业技术学院,,0.98
+Q124327960,Hainan Bielefeld University of Applied Sciences,3645,海南比勒费尔德应用科学大学,,0.98
+Q124424255,,3646,邵阳工业职业技术学院,,0.98
+Q133883168,,3647,长沙文创艺术职业学院,,0.98
+Q126817685,Wenshan Vocational and Technical College,3660,文山职业技术学院,,0.98
+Q125119741,Yueyang modern service vocational college,3648,岳阳现代服务职业学院,,0.98
+Q133883165,,3649,郴州思科职业学院,,0.98
+Q133883164,,3650,衡阳科技职业学院,,0.98
+Q133883156,,3652,定西职业技术学院,,0.98
+Q119080517,Shangri La Vocational College,3661,香格里拉职业学院,,0.98
+Q119844543,Handan Vocational College of Applied Technology,3662,邯郸应用技术职业学院,,0.98
+Q126811792,Kashgar Polytechnic Vocational and Technical College,3653,喀什理工职业技术学院,,0.98
+Q126817210,Guizhou Vocational College of Sports,3655,贵州体育职业学院,,0.98
+Q126812903,Cangzhou Aviation Vocational College,3656,沧州航空职业学院,,0.98
+Q126812274,Hengshui Health Technology Vocational College,3657,衡水健康科技职业学院,,0.98
+Q119080578,Lijiang Vocational and Technical College,3659,丽江职业技术学院,,0.98
+Q119840716,Zhengzhou Academy of Fine Arts,3663,郑州美术学院,,0.98
+Q126815343,,3665,濮阳科技职业学院,,0.98
+Q126816060,Jiaozuo Vocational College of New Materials,3667,焦作新材料职业学院,,0.98
+Q126816215,,3668,开封职业学院,,0.98
+Q126816518,Luoyang Vocational College of Commerce,3669,洛阳商业职业学院,,0.98
+Q126816886,,3671,郑州智能科技职业学院,,0.98
+Q124216673,Xiangyang Vocational College of Science and Technology,3672,襄阳科技职业学院,,0.98
+Q133883437,,3676,遂宁能源职业学院,,0.98
+Q133883436,,3677,遂宁工程职业学院,,0.98
+Q124216741,Suining Vocational College,3678,遂宁职业学院,,0.98
+Q126818342,,3679,新疆司法警官职业学院,,0.98
+Q126818502,Aksu Industry Polytechnic College,3680,阿克苏工业职业技术学院,,0.98
+Q126867699,,3683,长春数字科技职业学院,,0.98
+Q17164058,Shenzhen City Polytechnic,3685,深圳城市职业学院,,0.98
+Q126868333,,3694,江苏司法警官职业学院,,0.98
+Q133883108,Rizhao Vocational College of Wellness,3690,日照康养职业学院,,0.98
+Q133882897,Shandong Vocational College of Culture and Arts,3691,山东文化艺术职业学院,,0.98
+Q126868516,,3695,芜湖医药健康职业学院,,0.98
+Q126868520,,3696,芜湖航空职业学院,,0.98
+Q126868830,,3699,宁夏交通职业技术学院,,0.98
+Q126868934,,3701,黔东南理工职业学院,,0.98
+Q113558730,University of Health and Rehabilitation Sciences,3703,康复大学,,0.98
+Q126371462,Shenzhen University of Advanced Technology,3704,深圳理工大学,,0.98
+Q127221333,,3709,德州工程职业学院,,0.98
+Q133883135,,3711,重庆现代制造职业学院,,0.98
+Q133883090,,3716,盐城农业科技职业学院,,0.98
+Q133883120,,3720,信阳工程职业学院,,0.98
+Q133883123,,3721,周口城市职业学院,,0.98
+Q133882916,Zhumadian Agricultural Engineering Vocational College,3723,驻马店农业工程职业学院,,0.98
+Q133883115,,3727,信阳科技职业学院,,0.98
+Q133883140,,3729,成都轨道交通职业学院,,0.98
+Q126868970,Qinghai Institute of Technology,3731,青海理工学院,,0.98
+Q133883133,,3732,玉林职业技术学院,,0.98
+Q133883134,,3733,广西智能制造职业技术学院,,0.98
+Q133882971,Haikou Tourism College,3734,海口旅游职业学院,,0.98
+Q133882963,Hainan Vocational Institute of Art,3735,海南艺术职业学院,,0.98
+Q133882924,,3739,三亚护理职业学院,,0.98
+Q133802257,,3786,苏州旅游职业学院,,0.98
+Q134718729,,3787,湖州健康职业学院,,0.98
+Q114957556,Fuyao University of Science and Technology,3746,福建福耀科技大学,,0.98
+Q133447842,,3752,湖北三峡航空学院,,0.98
+Q133447944,,3753,新疆工业学院,,0.98
+Q133521105,Datong Vocational College of Data Technology,3755,大同数据科技职业学院,,0.98
+Q133521161,,3756,长沙科技职业学院,,0.98
+Q133521089,Zhuzhou Vocational College of Science and Technology,3757,株洲科技职业学院,,0.98
+Q133521198,,3760,江西电子信息职业技术学院,,0.98
+Q134718724,,3788,六安应用科技职业学院,,0.98
+Q134708251,,3763,宜宾工业职业技术学院,,0.98
+Q134718653,Yibin Medical and Health Vocational College,3764,宜宾医药健康职业学院,,0.98
+Q134710676,,3803,岳阳科技职业学院,,0.98
+Q133802166,,3766,集美工业职业学院,,0.98
+Q134718742,,3781,石家庄金融职业学院,,0.98
+Q134718734,,3783,哈尔滨商贸职业学院,,0.98
+Q134718710,,3789,九江卫生健康职业学院,,0.98
+Q134718692,,3790,新余职业技术学院,,0.98
+Q134711790,,3794,济宁汽车工程职业学院,,0.98
+Q134711193,,3796,枣庄应用技术职业学院,,0.98
+Q133804899,,3798,菏泽生物医药职业学院,,0.98
+Q134718685,,3799,开封工程职业学院,,0.98
+Q134718683,,3800,开封智慧健康职业学院,,0.98
+Q134711112,,3801,周口智慧能源职业学院,,0.98
+Q134711080,,3802,平顶山科技职业学院,,0.98
+Q134708238,,3805,重庆农业职业学院,,0.98
+Q134718489,,3807,昆明航空职业学院,,0.98
+Q134593796,,3808,日喀则职业技术学院,,0.98
+Q109258514,Great Bay University,3810,大湾区大学,,0.98
+Q117406370,Eastern Institute of Technology,3811,宁波东方理工大学,,0.98
+Q30253980,Shantou University Medical College,3817,汕头大学医学院,,0.98
+Q4495765,,447,哈尔滨学院,,0.95
+Q112677077,Chongqing Industry Polytechnic College,1478,重庆工业职业技术大学,,0.95
+Q17034097,,2232,陕西工业职业技术大学,,0.95
+Q6806303,Medical College of Nanchang University,3422,南昌大学抚州医学院,,0.95
+Q10872892,Logistics University of People's Armed Police Force,3545,中国人民武装警察部队指挥学院,,0.95
+Q10872931,PLA Information Engineering University,3778,中国人民解放军信息支援部队工程大学,,0.95

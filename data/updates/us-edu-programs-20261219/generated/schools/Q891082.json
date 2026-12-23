@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q891082",
+ "institutions": [
+  {
+   "directory": [
+    "001616",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "142115"
+   ],
+   "name": "Boise State University",
+   "opeid6": "001616",
+   "ranges": {
+    "CTOTALT_1": [
+     8345555,
+     294
+    ],
+    "CTOTALT_2": [
+     1060186,
+     27
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     6199736,
+     239
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     6236930,
+     239
+    ],
+    "EARN_MDN_1YR": [
+     6298946,
+     239
+    ],
+    "EARN_MDN_4YR": [
+     6299926,
+     239
+    ],
+    "EARN_MDN_5YR": [
+     6300219,
+     239
+    ],
+    "EARN_MDN_7YR": [
+     6300923,
+     239
+    ],
+    "EARN_MDN_HI_1YR": [
+     6407684,
+     239
+    ],
+    "EARN_MDN_HI_2YR": [
+     6406450,
+     239
+    ],
+    "EARN_NE_MDN_3YR": [
+     6408288,
+     239
+    ]
+   },
+   "unitid": "142115",
+   "valid": {
+    "CTOTALT_1": 294,
+    "CTOTALT_2": 27,
+    "DEBT_ALL_STGP_ANY_MDN": 59,
+    "DEBT_ALL_STGP_EVAL_MDN": 65,
+    "EARN_MDN_1YR": 72,
+    "EARN_MDN_4YR": 63,
+    "EARN_MDN_5YR": 64,
+    "EARN_MDN_7YR": 51,
+    "EARN_MDN_HI_1YR": 54,
+    "EARN_MDN_HI_2YR": 57,
+    "EARN_NE_MDN_3YR": 43
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Boise State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

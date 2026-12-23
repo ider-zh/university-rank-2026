@@ -1,0 +1,85 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1140775",
+ "institutions": [
+  {
+   "directory": [
+    "003217",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "209922"
+   ],
+   "name": "Reed College",
+   "opeid6": "003217",
+   "ranges": {
+    "CTOTALT_1": [
+     26548742,
+     35
+    ],
+    "CTOTALT_2": [
+     3232811,
+     2
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     18575571,
+     34
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     18687077,
+     34
+    ],
+    "EARN_MDN_1YR": [
+     18872755,
+     34
+    ],
+    "EARN_MDN_4YR": [
+     18874971,
+     34
+    ],
+    "EARN_MDN_5YR": [
+     18875808,
+     34
+    ],
+    "EARN_MDN_7YR": [
+     18877613,
+     34
+    ],
+    "EARN_MDN_HI_1YR": [
+     19197194,
+     34
+    ],
+    "EARN_MDN_HI_2YR": [
+     19193941,
+     34
+    ],
+    "EARN_NE_MDN_3YR": [
+     19199097,
+     34
+    ]
+   },
+   "unitid": "209922",
+   "valid": {
+    "CTOTALT_1": 35,
+    "CTOTALT_2": 2,
+    "DEBT_ALL_STGP_ANY_MDN": 1,
+    "DEBT_ALL_STGP_EVAL_MDN": 1,
+    "EARN_MDN_4YR": 2,
+    "EARN_MDN_7YR": 1,
+    "EARN_MDN_HI_1YR": 1,
+    "EARN_MDN_HI_2YR": 6,
+    "EARN_NE_MDN_3YR": 2
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Reed College",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

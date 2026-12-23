@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q917899",
+ "institutions": [
+  {
+   "directory": [
+    "001397",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "129941"
+   ],
+   "name": "University of New Haven",
+   "opeid6": "001397",
+   "ranges": {
+    "CTOTALT_1": [
+     5165339,
+     222
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     3931230,
+     166
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     3954894,
+     166
+    ],
+    "EARN_MDN_1YR": [
+     3994194,
+     166
+    ],
+    "EARN_MDN_4YR": [
+     3994855,
+     166
+    ],
+    "EARN_MDN_5YR": [
+     3995022,
+     166
+    ],
+    "EARN_MDN_7YR": [
+     3995464,
+     166
+    ],
+    "EARN_MDN_HI_1YR": [
+     4063056,
+     166
+    ],
+    "EARN_MDN_HI_2YR": [
+     4062208,
+     166
+    ],
+    "EARN_NE_MDN_3YR": [
+     4063395,
+     166
+    ]
+   },
+   "unitid": "129941",
+   "valid": {
+    "CTOTALT_1": 222,
+    "DEBT_ALL_STGP_ANY_MDN": 24,
+    "DEBT_ALL_STGP_EVAL_MDN": 33,
+    "EARN_MDN_1YR": 31,
+    "EARN_MDN_4YR": 33,
+    "EARN_MDN_5YR": 32,
+    "EARN_MDN_7YR": 24,
+    "EARN_MDN_HI_1YR": 24,
+    "EARN_MDN_HI_2YR": 24,
+    "EARN_NE_MDN_3YR": 16
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of New Haven",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

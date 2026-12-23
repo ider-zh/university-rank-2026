@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q258943",
+ "institutions": [
+  {
+   "directory": [
+    "003721",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "232423"
+   ],
+   "name": "James Madison University",
+   "opeid6": "003721",
+   "ranges": {
+    "CTOTALT_1": [
+     33052282,
+     112
+    ],
+    "CTOTALT_2": [
+     3920136,
+     30
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23224179,
+     93
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23363426,
+     93
+    ],
+    "EARN_MDN_1YR": [
+     23595517,
+     93
+    ],
+    "EARN_MDN_4YR": [
+     23598365,
+     93
+    ],
+    "EARN_MDN_5YR": [
+     23599400,
+     93
+    ],
+    "EARN_MDN_7YR": [
+     23601656,
+     93
+    ],
+    "EARN_MDN_HI_1YR": [
+     24000386,
+     93
+    ],
+    "EARN_MDN_HI_2YR": [
+     23996294,
+     93
+    ],
+    "EARN_NE_MDN_3YR": [
+     24002672,
+     93
+    ]
+   },
+   "unitid": "232423",
+   "valid": {
+    "CTOTALT_1": 112,
+    "CTOTALT_2": 30,
+    "DEBT_ALL_STGP_ANY_MDN": 42,
+    "DEBT_ALL_STGP_EVAL_MDN": 51,
+    "EARN_MDN_1YR": 51,
+    "EARN_MDN_4YR": 55,
+    "EARN_MDN_5YR": 53,
+    "EARN_MDN_7YR": 52,
+    "EARN_MDN_HI_1YR": 52,
+    "EARN_MDN_HI_2YR": 60,
+    "EARN_NE_MDN_3YR": 50
+   }
+  }
+ ],
+ "item": "119",
+ "name": "James Madison University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

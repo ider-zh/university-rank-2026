@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q657222",
+ "institutions": [
+  {
+   "directory": [
+    "002639",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "186867"
+   ],
+   "name": "Stevens Institute of Technology",
+   "opeid6": "002639",
+   "ranges": {
+    "CTOTALT_1": [
+     19117411,
+     161
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     14330278,
+     136
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     14416360,
+     136
+    ],
+    "EARN_MDN_1YR": [
+     14559672,
+     136
+    ],
+    "EARN_MDN_4YR": [
+     14561418,
+     136
+    ],
+    "EARN_MDN_5YR": [
+     14562055,
+     136
+    ],
+    "EARN_MDN_7YR": [
+     14563410,
+     136
+    ],
+    "EARN_MDN_HI_1YR": [
+     14809900,
+     136
+    ],
+    "EARN_MDN_HI_2YR": [
+     14807301,
+     136
+    ],
+    "EARN_NE_MDN_3YR": [
+     14811289,
+     136
+    ]
+   },
+   "unitid": "186867",
+   "valid": {
+    "CTOTALT_1": 161,
+    "DEBT_ALL_STGP_ANY_MDN": 13,
+    "DEBT_ALL_STGP_EVAL_MDN": 21,
+    "EARN_MDN_1YR": 19,
+    "EARN_MDN_4YR": 23,
+    "EARN_MDN_5YR": 22,
+    "EARN_MDN_7YR": 14,
+    "EARN_MDN_HI_1YR": 20,
+    "EARN_MDN_HI_2YR": 14,
+    "EARN_NE_MDN_3YR": 12
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Stevens Institute of Technology",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

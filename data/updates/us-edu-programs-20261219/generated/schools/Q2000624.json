@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2000624",
+ "institutions": [
+  {
+   "directory": [
+    "002997",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "200332"
+   ],
+   "name": "North Dakota State University-Main Campus",
+   "opeid6": "002997",
+   "ranges": {
+    "CTOTALT_1": [
+     23658823,
+     273
+    ],
+    "CTOTALT_2": [
+     2903509,
+     35
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     17559351,
+     241
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     17664732,
+     241
+    ],
+    "EARN_MDN_1YR": [
+     17840275,
+     241
+    ],
+    "EARN_MDN_4YR": [
+     17842425,
+     241
+    ],
+    "EARN_MDN_5YR": [
+     17843220,
+     241
+    ],
+    "EARN_MDN_7YR": [
+     17844923,
+     241
+    ],
+    "EARN_MDN_HI_1YR": [
+     18147074,
+     241
+    ],
+    "EARN_MDN_HI_2YR": [
+     18143989,
+     241
+    ],
+    "EARN_NE_MDN_3YR": [
+     18148853,
+     241
+    ]
+   },
+   "unitid": "200332",
+   "valid": {
+    "CTOTALT_1": 273,
+    "CTOTALT_2": 35,
+    "DEBT_ALL_STGP_ANY_MDN": 36,
+    "DEBT_ALL_STGP_EVAL_MDN": 37,
+    "EARN_MDN_1YR": 47,
+    "EARN_MDN_4YR": 57,
+    "EARN_MDN_5YR": 59,
+    "EARN_MDN_7YR": 52,
+    "EARN_MDN_HI_1YR": 53,
+    "EARN_MDN_HI_2YR": 62,
+    "EARN_NE_MDN_3YR": 43
+   }
+  }
+ ],
+ "item": "119",
+ "name": "North Dakota State University-Main Campus",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

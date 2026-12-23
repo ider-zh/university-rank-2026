@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1379613",
+ "institutions": [
+  {
+   "directory": [
+    "003815",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "237525"
+   ],
+   "name": "Marshall University",
+   "opeid6": "003815",
+   "ranges": {
+    "CTOTALT_1": [
+     34387938,
+     190
+    ],
+    "CTOTALT_2": [
+     4078804,
+     19
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     23855104,
+     177
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     23998126,
+     177
+    ],
+    "EARN_MDN_1YR": [
+     24236555,
+     177
+    ],
+    "EARN_MDN_4YR": [
+     24239489,
+     177
+    ],
+    "EARN_MDN_5YR": [
+     24240555,
+     177
+    ],
+    "EARN_MDN_7YR": [
+     24242904,
+     177
+    ],
+    "EARN_MDN_HI_1YR": [
+     24652374,
+     177
+    ],
+    "EARN_MDN_HI_2YR": [
+     24648201,
+     177
+    ],
+    "EARN_NE_MDN_3YR": [
+     24654717,
+     177
+    ]
+   },
+   "unitid": "237525",
+   "valid": {
+    "CTOTALT_1": 190,
+    "CTOTALT_2": 19,
+    "DEBT_ALL_STGP_ANY_MDN": 22,
+    "DEBT_ALL_STGP_EVAL_MDN": 42,
+    "EARN_MDN_1YR": 50,
+    "EARN_MDN_4YR": 53,
+    "EARN_MDN_5YR": 54,
+    "EARN_MDN_7YR": 43,
+    "EARN_MDN_HI_1YR": 43,
+    "EARN_MDN_HI_2YR": 52,
+    "EARN_NE_MDN_3YR": 35
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Marshall University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

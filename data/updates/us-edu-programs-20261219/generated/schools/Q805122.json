@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q805122",
+ "institutions": [
+  {
+   "directory": [
+    "001786",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "150136"
+   ],
+   "name": "Ball State University",
+   "opeid6": "001786",
+   "ranges": {
+    "CTOTALT_1": [
+     10285739,
+     281
+    ],
+    "CTOTALT_2": [
+     1264509,
+     44
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     7737741,
+     203
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     7784196,
+     203
+    ],
+    "EARN_MDN_1YR": [
+     7861516,
+     203
+    ],
+    "EARN_MDN_4YR": [
+     7862646,
+     203
+    ],
+    "EARN_MDN_5YR": [
+     7863008,
+     203
+    ],
+    "EARN_MDN_7YR": [
+     7863851,
+     203
+    ],
+    "EARN_MDN_HI_1YR": [
+     7997176,
+     203
+    ],
+    "EARN_MDN_HI_2YR": [
+     7995674,
+     203
+    ],
+    "EARN_NE_MDN_3YR": [
+     7997937,
+     203
+    ]
+   },
+   "unitid": "150136",
+   "valid": {
+    "CTOTALT_1": 281,
+    "CTOTALT_2": 44,
+    "DEBT_ALL_STGP_ANY_MDN": 51,
+    "DEBT_ALL_STGP_EVAL_MDN": 67,
+    "EARN_MDN_1YR": 76,
+    "EARN_MDN_4YR": 73,
+    "EARN_MDN_5YR": 75,
+    "EARN_MDN_7YR": 61,
+    "EARN_MDN_HI_1YR": 61,
+    "EARN_MDN_HI_2YR": 71,
+    "EARN_NE_MDN_3YR": 53
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Ball State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

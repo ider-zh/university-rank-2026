@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q2094177",
+ "institutions": [
+  {
+   "directory": [
+    "003509",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "220862"
+   ],
+   "name": "University of Memphis",
+   "opeid6": "003509",
+   "ranges": {
+    "CTOTALT_1": [
+     29374026,
+     215
+    ],
+    "CTOTALT_2": [
+     3583246,
+     26
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     20323963,
+     193
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20445982,
+     193
+    ],
+    "EARN_MDN_1YR": [
+     20649141,
+     193
+    ],
+    "EARN_MDN_4YR": [
+     20651568,
+     193
+    ],
+    "EARN_MDN_5YR": [
+     20652472,
+     193
+    ],
+    "EARN_MDN_7YR": [
+     20654388,
+     193
+    ],
+    "EARN_MDN_HI_1YR": [
+     21003906,
+     193
+    ],
+    "EARN_MDN_HI_2YR": [
+     21000328,
+     193
+    ],
+    "EARN_NE_MDN_3YR": [
+     21005918,
+     193
+    ]
+   },
+   "unitid": "220862",
+   "valid": {
+    "CTOTALT_1": 215,
+    "CTOTALT_2": 26,
+    "DEBT_ALL_STGP_ANY_MDN": 37,
+    "DEBT_ALL_STGP_EVAL_MDN": 50,
+    "EARN_MDN_1YR": 63,
+    "EARN_MDN_4YR": 61,
+    "EARN_MDN_5YR": 60,
+    "EARN_MDN_7YR": 54,
+    "EARN_MDN_HI_1YR": 58,
+    "EARN_MDN_HI_2YR": 62,
+    "EARN_NE_MDN_3YR": 50
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Memphis",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

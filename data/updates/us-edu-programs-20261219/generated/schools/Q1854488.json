@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1854488",
+ "institutions": [
+  {
+   "directory": [
+    "001626",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "142285"
+   ],
+   "name": "University of Idaho",
+   "opeid6": "001626",
+   "ranges": {
+    "CTOTALT_1": [
+     8633972,
+     333
+    ],
+    "CTOTALT_2": [
+     1077672,
+     33
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     6442943,
+     254
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     6481607,
+     254
+    ],
+    "EARN_MDN_1YR": [
+     6546061,
+     254
+    ],
+    "EARN_MDN_4YR": [
+     6547056,
+     254
+    ],
+    "EARN_MDN_5YR": [
+     6547352,
+     254
+    ],
+    "EARN_MDN_7YR": [
+     6548071,
+     254
+    ],
+    "EARN_MDN_HI_1YR": [
+     6658879,
+     254
+    ],
+    "EARN_MDN_HI_2YR": [
+     6657581,
+     254
+    ],
+    "EARN_NE_MDN_3YR": [
+     6659491,
+     254
+    ]
+   },
+   "unitid": "142285",
+   "valid": {
+    "CTOTALT_1": 333,
+    "CTOTALT_2": 33,
+    "DEBT_ALL_STGP_ANY_MDN": 29,
+    "DEBT_ALL_STGP_EVAL_MDN": 36,
+    "EARN_MDN_1YR": 54,
+    "EARN_MDN_4YR": 56,
+    "EARN_MDN_5YR": 58,
+    "EARN_MDN_7YR": 51,
+    "EARN_MDN_HI_1YR": 52,
+    "EARN_MDN_HI_2YR": 64,
+    "EARN_NE_MDN_3YR": 44
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of Idaho",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

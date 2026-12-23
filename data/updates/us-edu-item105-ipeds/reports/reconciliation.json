@@ -1,0 +1,269 @@
+{
+ "sample": [
+  {
+   "unitid": "166027",
+   "qid": "Q13371",
+   "name": "Harvard University",
+   "table": "f2324_f2.csv",
+   "label": "Harvard (FASB, private)",
+   "gift": {
+    "field": "F2D08A",
+    "rawCsv": "827767000",
+    "generated": 827767000.0,
+    "match": true
+   },
+   "endowmentBegin": {
+    "field": "F2H01",
+    "rawCsv": "50748594000",
+    "generated": 50748594000.0,
+    "scorecard": 50748594000.0,
+    "match": true
+   },
+   "endowmentEnd": {
+    "field": "F2H02",
+    "rawCsv": "53235205000",
+    "generated": 53235205000.0,
+    "scorecard": 53235205000.0,
+    "match": true
+   },
+   "pellRecipients": {
+    "field": "PGRNT_N",
+    "rawCsv": "333",
+    "generated": 333,
+    "match": true
+   }
+  },
+  {
+   "unitid": "211440",
+   "qid": "Q190080",
+   "name": "Carnegie Mellon University",
+   "table": "f2324_f2.csv",
+   "label": "Carnegie Mellon (FASB, private)",
+   "gift": {
+    "field": "F2D08A",
+    "rawCsv": "172435531",
+    "generated": 172435531.0,
+    "match": true
+   },
+   "endowmentBegin": {
+    "field": "F2H01",
+    "rawCsv": "3118739643",
+    "generated": 3118739643.0,
+    "scorecard": 3118739643.0,
+    "match": true
+   },
+   "endowmentEnd": {
+    "field": "F2H02",
+    "rawCsv": "3231995579",
+    "generated": 3231995579.0,
+    "scorecard": 3231995579.0,
+    "match": true
+   },
+   "pellRecipients": {
+    "field": "PGRNT_N",
+    "rawCsv": "303",
+    "generated": 303,
+    "match": true
+   }
+  },
+  {
+   "unitid": "243744",
+   "qid": "Q41506",
+   "name": "Stanford University",
+   "table": "f2324_f2.csv",
+   "label": "Stanford (FASB, private)",
+   "gift": {
+    "field": "F2D08A",
+    "rawCsv": "196498000",
+    "generated": 196498000.0,
+    "match": true
+   },
+   "endowmentBegin": {
+    "field": "F2H01",
+    "rawCsv": "36494893000",
+    "generated": 36494893000.0,
+    "scorecard": 36494893000.0,
+    "match": true
+   },
+   "endowmentEnd": {
+    "field": "F2H02",
+    "rawCsv": "37631059000",
+    "generated": 37631059000.0,
+    "scorecard": 37631059000.0,
+    "match": true
+   },
+   "pellRecipients": {
+    "field": "PGRNT_N",
+    "rawCsv": "308",
+    "generated": 308,
+    "match": true
+   }
+  },
+  {
+   "unitid": "228778",
+   "qid": "Q49213",
+   "name": "The University of Texas at Austin",
+   "table": "f2324_f1a.csv",
+   "label": "UT Austin (GASB, public)",
+   "gift": {
+    "field": "F1B16",
+    "rawCsv": "268194875",
+    "generated": 268194875.0,
+    "match": true
+   },
+   "endowmentBegin": {
+    "field": "F1H01",
+    "rawCsv": "5741226537",
+    "generated": 5741226537.0,
+    "scorecard": 5741226537.0,
+    "match": true
+   },
+   "endowmentEnd": {
+    "field": "F1H02",
+    "rawCsv": "6177255191",
+    "generated": 6177255191.0,
+    "scorecard": 6177255191.0,
+    "match": true
+   },
+   "pellRecipients": {
+    "field": "PGRNT_N",
+    "rawCsv": "2365",
+    "generated": 2365,
+    "match": true
+   }
+  },
+  {
+   "unitid": "228723",
+   "qid": "Q49212",
+   "name": "Texas A & M University-College Station",
+   "table": "f2324_f1a.csv",
+   "label": "Texas A&M (GASB, public)",
+   "gift": {
+    "field": "F1B16",
+    "rawCsv": "226835267",
+    "generated": 226835267.0,
+    "match": true
+   },
+   "endowmentBegin": {
+    "field": "F1H01",
+    "rawCsv": "18128516595",
+    "generated": 18128516595.0,
+    "scorecard": 18128516595.0,
+    "match": true
+   },
+   "endowmentEnd": {
+    "field": "F1H02",
+    "rawCsv": "19114830674",
+    "generated": 19114830674.0,
+    "scorecard": 19114830674.0,
+    "match": true
+   },
+   "pellRecipients": {
+    "field": "PGRNT_N",
+    "rawCsv": "2635",
+    "generated": 2635,
+    "match": true
+   }
+  },
+  {
+   "unitid": "110635",
+   "qid": "Q168756",
+   "name": "University of California-Berkeley",
+   "table": "f2324_f1a.csv",
+   "label": "UC Berkeley (GASB, public)",
+   "gift": {
+    "field": "F1B16",
+    "rawCsv": "455017000",
+    "generated": 455017000.0,
+    "match": true
+   },
+   "endowmentBegin": {
+    "field": "F1H01",
+    "rawCsv": "2976911000",
+    "generated": 2976911000.0,
+    "scorecard": 2976911000.0,
+    "match": true
+   },
+   "endowmentEnd": {
+    "field": "F1H02",
+    "rawCsv": "3176106000",
+    "generated": 3176106000.0,
+    "scorecard": 3176106000.0,
+    "match": true
+   },
+   "pellRecipients": {
+    "field": "PGRNT_N",
+    "rawCsv": "1805",
+    "generated": 1805,
+    "match": true
+   }
+  },
+  {
+   "unitid": "236948",
+   "qid": "Q219563",
+   "name": "University of Washington-Seattle Campus",
+   "table": "f2324_f1a.csv",
+   "label": "UW Seattle (GASB, endowment differs from Scorecard)",
+   "gift": {
+    "field": "F1B16",
+    "rawCsv": "178399744",
+    "generated": 178399744.0,
+    "match": true
+   },
+   "endowmentBegin": {
+    "field": "F1H01",
+    "rawCsv": "4918572705",
+    "generated": 4918572705.0,
+    "scorecard": 4721829797.0,
+    "match": true
+   },
+   "endowmentEnd": {
+    "field": "F1H02",
+    "rawCsv": "5565903487",
+    "generated": 5565903487.0,
+    "scorecard": 5343267349.0,
+    "match": true
+   },
+   "pellRecipients": {
+    "field": "PGRNT_N",
+    "rawCsv": "1277",
+    "generated": 1277,
+    "match": true
+   }
+  },
+  {
+   "unitid": "214777",
+   "qid": "Q739627",
+   "name": "Pennsylvania State University-Main Campus",
+   "table": "f2324_f2.csv",
+   "label": "Penn State (FASB, endowment differs from Scorecard)",
+   "gift": {
+    "field": "F2D08A",
+    "rawCsv": "211191000",
+    "generated": 211191000.0,
+    "match": true
+   },
+   "endowmentBegin": {
+    "field": "F2H01",
+    "rawCsv": "4427942000",
+    "generated": 4427942000.0,
+    "scorecard": 3906330441.0,
+    "match": true
+   },
+   "endowmentEnd": {
+    "field": "F2H02",
+    "rawCsv": "4750032000",
+    "generated": 4750032000.0,
+    "scorecard": 4190478239.0,
+    "match": true
+   },
+   "pellRecipients": {
+    "field": "PGRNT_N",
+    "rawCsv": "1206",
+    "generated": 1206,
+    "match": true
+   }
+  }
+ ],
+ "note": "Every sampled raw CSV cell equals the generated JSON value; Scorecard endowment (item 98) is shown for the one-year-lag comparison."
+}

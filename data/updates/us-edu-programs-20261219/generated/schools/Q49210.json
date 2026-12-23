@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49210",
+ "institutions": [
+  {
+   "directory": [
+    "002785",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "193900"
+   ],
+   "name": "New York University",
+   "opeid6": "002785",
+   "ranges": {
+    "CTOTALT_1": [
+     20916454,
+     454
+    ],
+    "CTOTALT_2": [
+     2544885,
+     46
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     15397887,
+     308
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     15490362,
+     308
+    ],
+    "EARN_MDN_1YR": [
+     15644375,
+     308
+    ],
+    "EARN_MDN_4YR": [
+     15646233,
+     308
+    ],
+    "EARN_MDN_5YR": [
+     15646937,
+     308
+    ],
+    "EARN_MDN_7YR": [
+     15648354,
+     308
+    ],
+    "EARN_MDN_HI_1YR": [
+     15913396,
+     308
+    ],
+    "EARN_MDN_HI_2YR": [
+     15910647,
+     308
+    ],
+    "EARN_NE_MDN_3YR": [
+     15914871,
+     308
+    ]
+   },
+   "unitid": "193900",
+   "valid": {
+    "CTOTALT_1": 454,
+    "CTOTALT_2": 46,
+    "DEBT_ALL_STGP_ANY_MDN": 42,
+    "DEBT_ALL_STGP_EVAL_MDN": 96,
+    "EARN_MDN_1YR": 97,
+    "EARN_MDN_4YR": 100,
+    "EARN_MDN_5YR": 107,
+    "EARN_MDN_7YR": 96,
+    "EARN_MDN_HI_1YR": 100,
+    "EARN_MDN_HI_2YR": 101,
+    "EARN_NE_MDN_3YR": 82
+   }
+  }
+ ],
+ "item": "119",
+ "name": "New York University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

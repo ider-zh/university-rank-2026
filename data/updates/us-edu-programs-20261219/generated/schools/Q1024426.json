@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1024426",
+ "institutions": [
+  {
+   "directory": [
+    "003448",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "218663"
+   ],
+   "name": "University of South Carolina-Columbia",
+   "opeid6": "003448",
+   "ranges": {
+    "CTOTALT_1": [
+     28884886,
+     334
+    ],
+    "CTOTALT_2": [
+     3528245,
+     39
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     19934483,
+     256
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     20054170,
+     256
+    ],
+    "EARN_MDN_1YR": [
+     20253467,
+     256
+    ],
+    "EARN_MDN_4YR": [
+     20255865,
+     256
+    ],
+    "EARN_MDN_5YR": [
+     20256761,
+     256
+    ],
+    "EARN_MDN_7YR": [
+     20258637,
+     256
+    ],
+    "EARN_MDN_HI_1YR": [
+     20601470,
+     256
+    ],
+    "EARN_MDN_HI_2YR": [
+     20597981,
+     256
+    ],
+    "EARN_NE_MDN_3YR": [
+     20603455,
+     256
+    ]
+   },
+   "unitid": "218663",
+   "valid": {
+    "CTOTALT_1": 334,
+    "CTOTALT_2": 39,
+    "DEBT_ALL_STGP_ANY_MDN": 57,
+    "DEBT_ALL_STGP_EVAL_MDN": 80,
+    "EARN_MDN_1YR": 82,
+    "EARN_MDN_4YR": 84,
+    "EARN_MDN_5YR": 87,
+    "EARN_MDN_7YR": 72,
+    "EARN_MDN_HI_1YR": 84,
+    "EARN_MDN_HI_2YR": 84,
+    "EARN_NE_MDN_3YR": 70
+   }
+  }
+ ],
+ "item": "119",
+ "name": "University of South Carolina-Columbia",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

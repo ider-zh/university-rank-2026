@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q4709390",
+ "institutions": [
+  {
+   "directory": [
+    "001544",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "138716"
+   ],
+   "name": "Albany State University",
+   "opeid6": "001544",
+   "ranges": {
+    "CTOTALT_1": [
+     7432291,
+     60
+    ],
+    "CTOTALT_2": [
+     978420,
+     2
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     5616958,
+     49
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     5650663,
+     49
+    ],
+    "EARN_MDN_1YR": [
+     5706854,
+     49
+    ],
+    "EARN_MDN_4YR": [
+     5707778,
+     49
+    ],
+    "EARN_MDN_5YR": [
+     5708054,
+     49
+    ],
+    "EARN_MDN_7YR": [
+     5708704,
+     49
+    ],
+    "EARN_MDN_HI_1YR": [
+     5805351,
+     49
+    ],
+    "EARN_MDN_HI_2YR": [
+     5804239,
+     49
+    ],
+    "EARN_NE_MDN_3YR": [
+     5805898,
+     49
+    ]
+   },
+   "unitid": "138716",
+   "valid": {
+    "CTOTALT_1": 60,
+    "CTOTALT_2": 2,
+    "DEBT_ALL_STGP_ANY_MDN": 18,
+    "DEBT_ALL_STGP_EVAL_MDN": 23,
+    "EARN_MDN_1YR": 20,
+    "EARN_MDN_4YR": 22,
+    "EARN_MDN_5YR": 23,
+    "EARN_MDN_7YR": 22,
+    "EARN_MDN_HI_1YR": 20,
+    "EARN_MDN_HI_2YR": 22,
+    "EARN_NE_MDN_3YR": 20
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Albany State University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

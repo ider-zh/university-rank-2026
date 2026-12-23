@@ -1,0 +1,82 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q1799872",
+ "institutions": [
+  {
+   "directory": [
+    "002609",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "184782"
+   ],
+   "name": "Rowan University",
+   "opeid6": "002609",
+   "ranges": {
+    "CTOTALT_1": [
+     18762597,
+     290
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     14087038,
+     253
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     14171657,
+     253
+    ],
+    "EARN_MDN_1YR": [
+     14312538,
+     253
+    ],
+    "EARN_MDN_4YR": [
+     14314253,
+     253
+    ],
+    "EARN_MDN_5YR": [
+     14314874,
+     253
+    ],
+    "EARN_MDN_7YR": [
+     14316218,
+     253
+    ],
+    "EARN_MDN_HI_1YR": [
+     14558758,
+     253
+    ],
+    "EARN_MDN_HI_2YR": [
+     14556189,
+     253
+    ],
+    "EARN_NE_MDN_3YR": [
+     14560127,
+     253
+    ]
+   },
+   "unitid": "184782",
+   "valid": {
+    "CTOTALT_1": 290,
+    "DEBT_ALL_STGP_ANY_MDN": 54,
+    "DEBT_ALL_STGP_EVAL_MDN": 63,
+    "EARN_MDN_1YR": 64,
+    "EARN_MDN_4YR": 60,
+    "EARN_MDN_5YR": 54,
+    "EARN_MDN_7YR": 47,
+    "EARN_MDN_HI_1YR": 51,
+    "EARN_MDN_HI_2YR": 46,
+    "EARN_NE_MDN_3YR": 42
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Rowan University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

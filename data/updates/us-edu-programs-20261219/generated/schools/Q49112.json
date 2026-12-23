@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q49112",
+ "institutions": [
+  {
+   "directory": [
+    "001426",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "130794"
+   ],
+   "name": "Yale University",
+   "opeid6": "001426",
+   "ranges": {
+    "CTOTALT_1": [
+     5336815,
+     245
+    ],
+    "CTOTALT_2": [
+     720889,
+     65
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     4070900,
+     192
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     4095407,
+     192
+    ],
+    "EARN_MDN_1YR": [
+     4136057,
+     192
+    ],
+    "EARN_MDN_4YR": [
+     4136725,
+     192
+    ],
+    "EARN_MDN_5YR": [
+     4136896,
+     192
+    ],
+    "EARN_MDN_7YR": [
+     4137352,
+     192
+    ],
+    "EARN_MDN_HI_1YR": [
+     4207379,
+     192
+    ],
+    "EARN_MDN_HI_2YR": [
+     4206518,
+     192
+    ],
+    "EARN_NE_MDN_3YR": [
+     4207735,
+     192
+    ]
+   },
+   "unitid": "130794",
+   "valid": {
+    "CTOTALT_1": 245,
+    "CTOTALT_2": 65,
+    "DEBT_ALL_STGP_ANY_MDN": 5,
+    "DEBT_ALL_STGP_EVAL_MDN": 22,
+    "EARN_MDN_1YR": 29,
+    "EARN_MDN_4YR": 26,
+    "EARN_MDN_5YR": 25,
+    "EARN_MDN_7YR": 24,
+    "EARN_MDN_HI_1YR": 28,
+    "EARN_MDN_HI_2YR": 31,
+    "EARN_NE_MDN_3YR": 21
+   }
+  }
+ ],
+ "item": "119",
+ "name": "Yale University",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}

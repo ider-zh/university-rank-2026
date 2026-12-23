@@ -1,0 +1,87 @@
+{
+ "displayRules": "UNITID awards and one-to-one OPEID6 only. Never assign system values.",
+ "id": "Q4507421",
+ "institutions": [
+  {
+   "directory": [
+    "003428",
+    "1",
+    "1"
+   ],
+   "ipeds": "present",
+   "mappingVersion": "baseline-20251201",
+   "match": "one_to_one",
+   "memberUnitids": [
+    "217819"
+   ],
+   "name": "College of Charleston",
+   "opeid6": "003428",
+   "ranges": {
+    "CTOTALT_1": [
+     28667972,
+     107
+    ],
+    "CTOTALT_2": [
+     3502662,
+     37
+    ],
+    "DEBT_ALL_STGP_ANY_MDN": [
+     19744133,
+     92
+    ],
+    "DEBT_ALL_STGP_EVAL_MDN": [
+     19862679,
+     92
+    ],
+    "EARN_MDN_1YR": [
+     20060075,
+     92
+    ],
+    "EARN_MDN_4YR": [
+     20062455,
+     92
+    ],
+    "EARN_MDN_5YR": [
+     20063339,
+     92
+    ],
+    "EARN_MDN_7YR": [
+     20065194,
+     92
+    ],
+    "EARN_MDN_HI_1YR": [
+     20404738,
+     92
+    ],
+    "EARN_MDN_HI_2YR": [
+     20401271,
+     92
+    ],
+    "EARN_NE_MDN_3YR": [
+     20406709,
+     92
+    ]
+   },
+   "unitid": "217819",
+   "valid": {
+    "CTOTALT_1": 107,
+    "CTOTALT_2": 37,
+    "DEBT_ALL_STGP_ANY_MDN": 29,
+    "DEBT_ALL_STGP_EVAL_MDN": 33,
+    "EARN_MDN_1YR": 40,
+    "EARN_MDN_4YR": 36,
+    "EARN_MDN_5YR": 38,
+    "EARN_MDN_7YR": 36,
+    "EARN_MDN_HI_1YR": 34,
+    "EARN_MDN_HI_2YR": 39,
+    "EARN_NE_MDN_3YR": 30
+   }
+  }
+ ],
+ "item": "119",
+ "name": "College of Charleston",
+ "release": "us-edu-programs-20261219",
+ "sourceRelease": "FOS20261015 / C2025_A",
+ "sources": "../dictionary.json",
+ "status": "mapped"
+}
