@@ -1,0 +1,153 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q34433.json + public/overviews/catalog-20260913T072051Z/Q34433.json + public/data/catalog-20260913T072051Z/universities/Q34433.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q34433",
+  "locales": {
+    "zh": {
+      "descriptionMd": "牛津大学位于英格兰牛津郡牛津市，是一所公立研究型书院联邦制大学。现有记录显示其教学始于1096年，1167年因亨利二世禁令而迅速发展。大学由43个学院及四个学术部门组成，无主校区，建筑散布于市中心。其教学结合学院小组辅导与中央系部课程，并运营阿什莫林博物馆及牛津大学出版社。",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "1096"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "公立（大学中央）、书院联邦制"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "Dominus Illuminatio Mea"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "威廉·海格"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "21,535"
+        },
+        {
+          "key": "undergraduates",
+          "label": "本科生",
+          "valueMd": "11,723"
+        },
+        {
+          "key": "postgraduates",
+          "label": "研究生",
+          "valueMd": "9,327"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "牛津市"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "University town"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠基金",
+          "valueMd": "87.08亿英镑（包括各成员书院）"
+        },
+        {
+          "key": "budget",
+          "label": "预算",
+          "valueMd": "£3.055 billion (2023/24)"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "国际研究型大学联盟\n罗素大学集团\n欧洲大学联盟\n欧洲大学协会\nG5超级精英大学\n\n欧洲研究型大学联盟"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://ox.ac.uk/"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "The University of Oxford is a collegiate research university located in Oxford, England. Teaching records date back to 1096, with rapid development beginning in 1167 after Henry II prohibited students from attending the University of Paris. The institution comprises 43 colleges and four academic divisions, lacking a main campus as buildings are scattered throughout the city center. Undergraduate education combines college tutorials with central faculty lectures. Oxford also operates the Ashmolean Museum and Oxford University Press.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "c. 1096"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Collegiate research university\nAncient university"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "Dominus illuminatio mea (Latin)"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "The Lord Hague of Richmond"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "FTE"
+        },
+        {
+          "key": "undergraduates",
+          "label": "Undergraduates",
+          "valueMd": "11,723"
+        },
+        {
+          "key": "postgraduates",
+          "label": "Postgraduates",
+          "valueMd": "9,327"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Oxford"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "University town"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "£8.708 billion (2024; including colleges)"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "valueMd": "£3.055 billion (2023/24)"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "ACU · EUA · Europaeum · IARU · LERU · Russell Group · SES · Universities UK"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://ox.ac.uk/"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

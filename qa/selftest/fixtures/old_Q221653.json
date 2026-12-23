@@ -1,0 +1,153 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q221653.json + public/overviews/catalog-20260913T072051Z/Q221653.json + public/data/catalog-20260913T072051Z/universities/Q221653.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q221653",
+  "locales": {
+    "zh": {
+      "descriptionMd": "乌特勒支大学，前称乌特勒支国立大学，简称乌大（UU），世界顶尖公立研究型大学和百强名校，荷兰最古老大学之一，也是欧洲规模最大的大学之一，拥有超过3万学生以及6700多名教职人员，是欧洲研究型大学联盟、科英布拉集团和乌特勒支网络成员.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "1636"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "公立大学"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "Sol Iustitiae Illustra Nos （正义之阳，光照我心）"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "Hans Stoof"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "39,008"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "4,499"
+        },
+        {
+          "key": "staff",
+          "label": "职工人数",
+          "valueMd": "8,614"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "乌特勒支"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "Urban"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠基金",
+          "valueMd": "€ 714 million (2024)"
+        },
+        {
+          "key": "budget",
+          "label": "预算",
+          "valueMd": "€ 2.9 billion (2024)\n* University: € 1.258 billion (2024)\n* Hospital: € 1.643 billion (2024)"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "欧洲研究型大学联盟 世界大学联盟 科英布拉集团 欧洲大学协会 国际大学协会 乌德勒支网络"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://uu.nl"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "Utrecht University (UU;, formerly Rijksuniversiteit Utrecht) is a public research university in Utrecht, Netherlands. Established March 26, 1636, it is one of the oldest universities in the Netherlands. In 2024, it had an enrollment of 39,008 students, and employed 8,929 faculty members and staff. More than 600 PhD degrees were awarded and 8,314 scientific articles were published. The university's 2024 budget was €2.9 billion, consisting of €1.258 billion for the university (income from work commissioned by third parties is 365 million euros) and €1.643 billion for the University Medical Center Utrecht.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "March 26, 1636"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Public, research"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "Sol Iustitiae Illustra Nos (Latin)"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "Hans Stoof"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "39,008"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "4,499"
+        },
+        {
+          "key": "staff",
+          "label": "Staff",
+          "valueMd": "8,929"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Utrecht, Utrecht Province"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "Urban"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "€ 714 million (2024)"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "valueMd": "€ 2.9 billion (2024)\n* University: € 1.258 billion (2024)\n* Hospital: € 1.643 billion (2024)"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "欧洲研究型大学联盟 世界大学联盟 科英布拉集团 欧洲大学协会 国际大学协会 乌德勒支网络"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://uu.nl"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

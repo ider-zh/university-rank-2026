@@ -1,0 +1,133 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q632558.json + public/overviews/catalog-20260913T072051Z/Q632558.json + public/data/catalog-20260913T072051Z/universities/Q632558.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q632558",
+  "locales": {
+    "zh": {
+      "descriptionMd": "哈尔滨工业大学（，缩写：HIT），简称哈工大，创建于1920年，隶属中华人民共和国工业和信息化部. 哈尔滨工业大学是中华人民共和国顶尖高校之一，是“双一流A类”和原“985工程”、原“211工程”重点建设大学，是一所以理工为主，理、工、文、管、生命相结合，多学科、开放式的研究型高校，为中国C9联盟成员之一，拥有哈尔滨、威海和深圳三大校区，已建成一校三城区的「大哈工大」格局.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "9年10月17日 （1920年10月17日）"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "中央部属高校 综合性大学 研究型大学"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "规格严格，功夫到家"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "韩杰才"
+        },
+        {
+          "key": "undergraduates",
+          "label": "本科生",
+          "valueMd": "25,002"
+        },
+        {
+          "key": "postgraduates",
+          "label": "研究生",
+          "valueMd": "12,710"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "2,957"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "本部：黑龙江省哈尔滨市南岗区西大直街92号 45.74574°N, 126.62654°W 威海校区：山东省威海市环翠区文化西路2号 深圳校区：广东省深圳市南山区夏青路"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "1060.823 acres"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "中华人民共和国工业和信息化部"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "http://www.hit.edu.cn/"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "The Harbin Institute of Technology (HIT) is a public science and engineering university in Nan'gang, Harbin, Heilongjiang, China. It is one of the top universities in China and now affiliated with the Ministry of Industry and Information Technology. The university is part of Project 211, Project 985, and the Double First-Class Construction. The university is a member of the C9 League.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "1920"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Public"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "规格严格，功夫到家"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "Han Jiecai"
+        },
+        {
+          "key": "undergraduates",
+          "label": "Undergraduates",
+          "valueMd": "25,002"
+        },
+        {
+          "key": "postgraduates",
+          "label": "Postgraduates",
+          "valueMd": "12,710"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "2,957"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Harbin, Heilongjiang\n\nWeihai, Shandong\n\nShenzhen, Guangdong"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "1060.823 acres"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "C9 League Excellence League APRU Sino-Spanish University Alliance (SSU) Guangdong-Hong Kong-Macao University Alliance (GHMUA) UASR"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "http://www.hit.edu.cn/"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

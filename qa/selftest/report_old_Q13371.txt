@@ -1,0 +1,180 @@
+==============================================================================
+验收结果：old_Q13371.json  QID=Q13371
+==============================================================================
+汇总：通过 43 / 错误 19 / 待核 24 / 缺口 2
+
+PASS | STRUCT.schemaVersion | schemaVersion=school-profile-v1
+PASS | STRUCT.release | release=catalog-20260913T072051Z
+PASS | STRUCT.internal_field_leak | 根字段仅限 schemaVersion/release/qid/locales
+PASS | STRUCT.locales_complete | zh/en/ja 三语齐全
+ERROR | STRUCT.key_snake_case | [zh] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [zh] infobox[14] key `campusSize` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[3] key `formerNames` 不是稳定 snake_case
+ERROR | STRUCT.key_snake_case | [en] infobox[14] key `campusSize` 不是稳定 snake_case
+ERROR | STRUCT.descriptionMd_nonempty | [ja] descriptionMd 缺失或为空字符串
+ERROR | STRUCT.infobox_present | [ja] infobox 缺失或为空数组（基准该校准有原始字段）
+ERROR | STRUCT.key_order | 三语 infobox key 顺序不一致：zh=['established', 'type', 'motto', 'formerNames', 'founder', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'staff', 'location', 'campus', 'campusSize', 'endowment', 'affiliations', 'accreditation', 'mascot', 'website']; en=['established', 'type', 'motto', 'formerNames', 'founder', 'president', 'provost', 'students', 'undergraduates', 'postgraduates', 'faculty', 'staff', 'location', 'campus', 'campusSize', 'endowment', 'affiliations', 'accreditation', 'mascot', 'website']; ja=[]
+缺口   | BASELINE.ja_original | [ja] 本地缓存无 ja 导语/Infobox 原文，ja 仅做结构与跨语一致性检查；原文对照待补证据
+         回查: qa/baseline/BASELINE_NOTES.md
+待核   | BASELINE.boundary | [cross-language-drift/students] en 21,189 (fall 2024) 与 zh 25,266人 数值不同；新三语必须自行统一，不得合并猜测
+         原文片段: "{'en': '21,189 (fall 2024)', 'zh': '25,266人'}"
+         回查: Q13371 基准 :: profiles.*.infobox[students].value
+待核   | BASELINE.boundary | [unit-year-drift/endowment] en $53.2 billion (2024) 与 zh 532亿美元（2021年6月31日）年份/币种口径不同；zh 原文日期“6月31日”本身有误，不据此推算
+         原文片段: "{'en': '$53.2 billion (2024)', 'zh': '532亿美元（2021年6月31日）'}"
+         回查: Q13371 基准 :: profiles.*.infobox[endowment].value
+待核   | BASELINE.boundary | [key-parenthesis/formerNames] 导语含 Founded in 1636 as New College 与 John Harvard 命名由来，括注信息不可丢
+         原文片段: "{'en': 'Founded in 1636 as New College, and later named for ... John Harvard'}"
+         回查: Q13371 基准 :: overviews.paragraphs.en[0]
+待核   | BASELINE.boundary | [campus-boundary/campus] 主校区 Cambridge/Harvard Yard、Longwood Medical Area(Boston)、Allston 三地，不得写成单一校区
+         原文片段: "{'en': 'three campuses: the main campus ... Cambridge ... Allston ... Longwood Medical Area'}"
+         回查: Q13371 基准 :: overviews.paragraphs.en[2]
+待核   | FACT.snapshot_conflict | [en] established[en] 旧快照 ['28', '1636', '400', '8', '7', '1936', '18', '1836', '200', '1637', '1100', '1300', '1821', '9', '24'] 与当前修订字段 ['400', '28', '1636', '8', '7'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '{{start date and age|1636|10|28|p=yes}}<ref>An appropriation of £400 toward a "school or college" was voted on October 2'
+         原文片段: 'October 28, 1636 An appropriation of £400 toward a "school or college" was voted on October 28, 1636 (OS), at a meeting '
+         回查: cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json :: live field established @ rev 1389574589
+待核   | FACT.snapshot_conflict | [en] students[en] 旧快照 ['21189', '2024'] 与当前修订字段 ['21189', '2024', '2025', '18'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '21,189 (fall 2024)<ref name=CDS-B>{{cite web |title=Common Data Set 2024–2025 |url= https://bpb-us-e1.wpmucdn.com/sites.'
+         原文片段: '21,189 (fall 2024)'
+         回查: cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json :: live field students @ rev 1389574589
+待核   | FACT.snapshot_conflict | [en] staff[en] 旧快照 ['11000', '2500'] 与当前修订字段 ['2400', '10400'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '~2,400 faculty members (and >10,400 academic appointments in affiliated teaching hospitals)<ref name = glance>{{cite web'
+         原文片段: '11,000（医学）\n2,500（其他）'
+         回查: cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json :: live field staff @ rev 1389574589
+待核   | FACT.snapshot_conflict | [en] campusSize[en] 旧快照 ['209'] 与当前修订字段 ['28', '2022'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: 'Midsize city<ref>{{cite web|url=https://nces.ed.gov/collegenavigator/?q=Harvard&s=all&id=166027|title=IPEDS{{snd}}Harvar'
+         原文片段: '209 acre'
+         回查: cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json :: live field campusSize @ rev 1389574589
+待核   | FACT.snapshot_conflict | [en] endowment[en] 旧快照 ['53.2', '2024'] 与当前修订字段 ['2026'] 冲突，留待核（不阻断、不自动放行）
+         产出片段: '[[Harvard University endowment|$68.0 billion]] (2026)<ref>{{cite web |url=https://finance.harvard.edu/sites/g/files/omnu'
+         原文片段: '$53.2 billion (2024)'
+         回查: cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json :: live field endowment @ rev 1389574589
+PASS | MARKDOWN.allowed_only | [zh] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
+PASS | FACT.subject | [zh] 主体与基准校名一致
+PASS | FACT.no_unsupported_addition | [zh] 产出数值均可在原文基准或当前修订字段证据中回查
+PASS | FACT.key_parenthesis | [zh] 关键括注锚点内容齐全
+PASS | MARKDOWN.allowed_only | [en] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
+PASS | FACT.subject | [en] 主体与基准校名一致
+PASS | FACT.no_unsupported_addition | [en] 产出数值均可在原文基准或当前修订字段证据中回查
+PASS | FACT.key_parenthesis | [en] 关键括注锚点内容齐全
+PASS | MARKDOWN.allowed_only | [ja] Markdown 仅段落/换行/粗体/斜体，无 HTML/外链/脚本
+ERROR | FACT.subject | [ja] 错误主体/身份缺失：产出未出现基准可核实的本校名
+         原文片段: "{'en': 'Harvard University', 'zh': '哈佛大学', 'ja': 'ハーバード大学'}"
+PASS | FACT.no_unsupported_addition | [ja] 产出数值均可在原文基准或当前修订字段证据中回查
+缺口   | FACT.key_parenthesis | [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
+ERROR | FACT.no_unsupported_addition | [zh] 无据新增：faculty 含同字段证据未出现的数值 ['2100']
+         产出片段: '2,100'
+         原文片段: '字段证据见 baseline.json numberEvidenceByKey[faculty]'
+ERROR | FACT.no_unsupported_addition | [zh] 无据新增：campus 含同字段证据未出现的数值 ['22', '210', '359', '4485']
+         产出片段: '市区\n本部210 acre\n医学区22 acre\n奥尔斯顿359 acre 其它资产4485 acre'
+         原文片段: '字段证据见 baseline.json numberEvidenceByKey[campus]'
+ERROR | FACT.no_unsupported_addition | [zh] 无据新增：endowment 含同字段证据未出现的金额量级 ['5.32e+10']
+         产出片段: '532亿美元（2021年6月31日）'
+         原文片段: '字段证据见 baseline.json numberEvidenceByKey[endowment]'
+ERROR | FACT.no_unsupported_addition | [en] 无据新增：established 含同字段证据未出现的数值 ['10', '11']
+         产出片段: 'October 28, 1636 An appropriation of £400 toward a "school or college" was voted on October 28, 1636 (OS), at a meeting '
+         原文片段: '字段证据见 baseline.json numberEvidenceByKey[established]'
+ERROR | FACT.no_unsupported_addition | [en] 无据新增：endowment 含同字段证据未出现的金额量级 ['5.32e+10']
+         产出片段: '$53.2 billion (2024)'
+         原文片段: '字段证据见 baseline.json numberEvidenceByKey[endowment]'
+PASS | WEBSITE.valid | [zh] website=https://harvard.edu
+PASS | WEBSITE.valid | [en] website=https://harvard.edu
+待核   | WEBSITE.valid | [ja] infobox 未提供 website 键（基准在 profile 层有官网地址）
+         原文片段: 'None'
+待核   | FACT.value_consistency | [zh] established 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '1636年'
+         原文片段: '1636年'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[established] @ 20251201
+待核   | FACT.value_consistency | [en] established 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
+         产出片段: 'October 28, 1636 An appropriation of £400 toward a "school or college" was voted on October 28, 1636 (OS), at a meeting '
+         原文片段: 'October 28, 1636 An appropriation of £400 toward a "school or college" was voted on October 28, 1636 (OS), at a meeting '
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.en.infobox[established] @ 20251201
+PASS | FACT.value_consistency | [zh] type 与原文基准一致
+PASS | FACT.value_consistency | [en] type 与原文基准一致
+PASS | FACT.value_consistency | [zh] motto 与原文基准一致
+PASS | FACT.value_consistency | [en] motto 与原文基准一致
+PASS | FACT.value_consistency | [zh] formerNames 与原文基准一致
+PASS | FACT.value_consistency | [en] formerNames 与原文基准一致
+PASS | FACT.value_consistency | [zh] founder 与原文基准一致
+PASS | FACT.value_consistency | [en] founder 与原文基准一致
+PASS | FACT.value_consistency | [zh] president 与原文基准一致
+PASS | FACT.value_consistency | [en] president 与原文基准一致
+PASS | FACT.value_consistency | [zh] provost 与原文基准一致
+PASS | FACT.value_consistency | [en] provost 与原文基准一致
+待核   | FACT.value_consistency | [zh] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '25,266人'
+         原文片段: '25,266人'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[students] @ 20251201
+待核   | FACT.value_consistency | [en] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '21,189 (fall 2024)'
+         原文片段: '21,189 (fall 2024)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.en.infobox[students] @ 20251201
+PASS | FACT.value_consistency | [zh] undergraduates 与原文基准一致
+PASS | FACT.value_consistency | [en] undergraduates 与原文基准一致
+PASS | FACT.value_consistency | [zh] postgraduates 与原文基准一致
+PASS | FACT.value_consistency | [en] postgraduates 与原文基准一致
+待核   | FACT.value_consistency | [zh] faculty 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '2,100'
+         原文片段: '2,100'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[faculty] @ 20251201
+待核   | FACT.value_consistency | [en] faculty 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '~2,400 faculty members (and >10,400 academic appointments in affiliated teaching hospitals)'
+         原文片段: '~2,400 faculty members (and >10,400 academic appointments in affiliated teaching hospitals)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.en.infobox[faculty] @ 20251201
+待核   | FACT.value_consistency | [zh] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '2,100'
+         原文片段: '11,000（医学）\n2,500（其他）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[staff] @ 20251201
+待核   | FACT.value_consistency | [en] staff 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
+         产出片段: '~2,400 faculty members (and >10,400 academic appointments in affiliated teaching hospitals)'
+         原文片段: '11,000（医学）\n2,500（其他）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.en.infobox[staff] @ 20251201
+PASS | FACT.value_consistency | [zh] location 与原文基准一致
+PASS | FACT.value_consistency | [en] location 与原文基准一致
+待核   | FACT.value_consistency | [zh] campus 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '市区\n本部210 acre\n医学区22 acre\n奥尔斯顿359 acre 其它资产4485 acre'
+         原文片段: '市区\n本部210 acre\n医学区22 acre\n奥尔斯顿359 acre 其它资产4485 acre'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[campus] @ 20251201
+待核   | FACT.value_consistency | [en] campus 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: 'Midsize city'
+         原文片段: 'Midsize city'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.en.infobox[campus] @ 20251201
+待核   | FACT.value_consistency | [zh] campusSize 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '市区\n本部210 acre\n医学区22 acre\n奥尔斯顿359 acre 其它资产4485 acre'
+         原文片段: '209 acre'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[campusSize] @ 20251201
+待核   | FACT.value_consistency | [en] campusSize 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: 'Midsize city'
+         原文片段: '209 acre'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.en.infobox[campusSize] @ 20251201
+待核   | FACT.value_consistency | [zh] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '532亿美元（2021年6月31日）'
+         原文片段: '532亿美元（2021年6月31日）'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.zh.infobox[endowment] @ 20251201
+待核   | FACT.value_consistency | [en] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+         产出片段: '$53.2 billion (2024)'
+         原文片段: '$53.2 billion (2024)'
+         回查: public/data/catalog-20260913T072051Z/universities/Q13371.json :: profiles.en.infobox[endowment] @ 20251201
+PASS | FACT.value_consistency | [zh] affiliations 与原文基准一致
+PASS | FACT.value_consistency | [en] affiliations 与原文基准一致
+PASS | FACT.value_consistency | [zh] accreditation 与原文基准一致
+PASS | FACT.value_consistency | [en] accreditation 与原文基准一致
+PASS | FACT.value_consistency | [zh] mascot 与原文基准一致
+PASS | FACT.value_consistency | [en] mascot 与原文基准一致
+PASS | FACT.value_consistency | [zh] website 与原文基准一致
+PASS | FACT.value_consistency | [en] website 与原文基准一致
+ERROR | FACT.cross_language_drift | 跨语事实漂移（established）：zh=('1636',); en=('1636', '1637', '1821', '1836', '1936')
+         产出片段: "zh=('1636',); en=('1636', '1637', '1821', '1836', '1936')"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（students）：zh=('25266',); en=('2024', '21189')
+         产出片段: "zh=('25266',); en=('2024', '21189')"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（undergraduates）：zh=('7181',); en=('2024', '7038')
+         产出片段: "zh=('7181',); en=('2024', '7038')"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（postgraduates）：zh=('14044',); en=('14151', '2024')
+         产出片段: "zh=('14044',); en=('14151', '2024')"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（faculty）：zh=('2100',); en=('10400', '2400')
+         产出片段: "zh=('2100',); en=('10400', '2400')"
+ERROR | FACT.cross_language_drift | 跨语事实漂移（staff）：zh=('2100',); en=('10400', '2400')
+         产出片段: "zh=('2100',); en=('10400', '2400')"
+PASS | FACT.cross_language_drift | endowment 跨语数值一致
+         产出片段: "('5.32e+10',)"
+
+==============================================================================

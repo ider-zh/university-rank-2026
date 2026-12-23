@@ -1,0 +1,193 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q11942.json + public/overviews/catalog-20260913T072051Z/Q11942.json + public/data/catalog-20260913T072051Z/universities/Q11942.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q11942",
+  "locales": {
+    "zh": {
+      "descriptionMd": "苏黎世联邦理工学院，简称ETH或ETH Zürich，中文简称苏黎世理工 ，是瑞士的两所联邦理工学院之一，位于德语区的苏黎世，另一所是位于法语区的洛桑联邦理工学院. 苏黎世联邦理工学院创立于1855年，现有530位教授及来自于120多个国家的分布于16个系的20600多名学生，其中包括约4000名博士生. 教研领域涵盖建筑、工程学、数学、自然科学、社会科学和管理科学. 截止2018年10月，ETH的历届校友、教授及研究人员中，共有32位诺贝尔奖得主（包括爱因斯坦）、4位菲尔兹奖得主、1位图灵奖得主. 该校还是国际研究型大学联盟、IDEA联盟和GlobalTech Alliance等国际高校合作组织的成员.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "1855年"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "公立"
+        },
+        {
+          "key": "formerNames",
+          "label": "历史名称",
+          "valueMd": "Federal polytechnic school (Eidgenössische polytechnische Schule) (1855–1911)"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "Joël Mesot"
+        },
+        {
+          "key": "provost",
+          "label": "教务长",
+          "valueMd": "Sarah Springman"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "24,534 (headcount 2021)"
+        },
+        {
+          "key": "undergraduates",
+          "label": "本科生",
+          "valueMd": "10,642"
+        },
+        {
+          "key": "postgraduates",
+          "label": "研究生",
+          "valueMd": "8,299"
+        },
+        {
+          "key": "doctoral",
+          "label": "博士生",
+          "valueMd": "4,460"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "531"
+        },
+        {
+          "key": "staff",
+          "label": "职工人数",
+          "valueMd": "3,106 (full-time equivalents 2021)"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "🇨🇭苏黎世"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "市区"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠基金",
+          "valueMd": "15亿瑞士法郎"
+        },
+        {
+          "key": "budget",
+          "label": "预算",
+          "valueMd": "CHF 1.896 billion (2021)"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "CESAER, ENHANCE Alliance, EUA, IARU, IDEA League, LERU"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://www.ethz.ch/"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "ETH Zurich is a public university in Zurich, Switzerland. Founded in 1854, the university primarily teaches and conducts research in science, technology, engineering, and mathematics (STEM).",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "February 7, 1854"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Public"
+        },
+        {
+          "key": "formerNames",
+          "label": "Former names",
+          "valueMd": "Federal polytechnic school (Eidgenössische polytechnische Schule) (1855–1911)"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "Joël Mesot"
+        },
+        {
+          "key": "provost",
+          "label": "Provost",
+          "valueMd": "Sarah Springman"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "24,534 (headcount 2021)"
+        },
+        {
+          "key": "undergraduates",
+          "label": "Undergraduates",
+          "valueMd": "10,642"
+        },
+        {
+          "key": "postgraduates",
+          "label": "Postgraduates",
+          "valueMd": "8,299"
+        },
+        {
+          "key": "doctoral",
+          "label": "Doctoral students",
+          "valueMd": "4,460"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "6,612 (including doctoral students, excluding 527 professors of all ranks) (full-time equivalents 2021)"
+        },
+        {
+          "key": "staff",
+          "label": "Staff",
+          "valueMd": "3,106 (full-time equivalents 2021)"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Zurich, Switzerland"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "Urban"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "15亿瑞士法郎"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "valueMd": "CHF 1.896 billion (2021)"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "CESAER, ENHANCE Alliance, EUA, IARU, IDEA League, LERU"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://www.ethz.ch/"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

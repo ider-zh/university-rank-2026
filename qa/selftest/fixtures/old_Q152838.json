@@ -1,0 +1,153 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q152838.json + public/overviews/catalog-20260913T072051Z/Q152838.json + public/data/catalog-20260913T072051Z/universities/Q152838.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q152838",
+  "locales": {
+    "zh": {
+      "descriptionMd": "格奥尔格·奥古斯特·哥廷根大学，简称哥廷根大学，是位于德国西北部下萨克森州南端的哥廷根市的公立研究型大学，因英国国王兼德国汉诺威选帝侯格奥尔格二世创建而得名. 始建于1734年，于1737年向公众开放，是下萨克森州最古老和最大的大学. 同德国的海德堡大学、佛莱堡大学、图宾根大学相似，属于传统的大学城，是“没有校门和围墙的大学”.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "1734"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "Stiftung öffentlichen Rechts"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "拉丁语：In publica commoda"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "Metin Tolan"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "30,820（2019-20）"
+        },
+        {
+          "key": "doctoral",
+          "label": "博士生",
+          "valueMd": "713 (2021)"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "523（2019）"
+        },
+        {
+          "key": "staff",
+          "label": "职工人数",
+          "valueMd": "13,062（2019）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "哥廷根"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "University town"
+        },
+        {
+          "key": "budget",
+          "label": "预算",
+          "valueMd": "€12.9亿（2018）"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "德国精英大学计划\n科英布拉集团\nEUA\nU4 Network"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://www.uni-goettingen.de/en/1.html"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "The University of Göttingen, officially the Georg August University of Göttingen (, commonly referred to as Georgia Augusta), is a public research university in the city of Göttingen, Lower Saxony, Germany. Founded in 1734 by George II, King of Great Britain and Elector of Hanover, it began instruction in 1737 and is recognized as the oldest university in Lower Saxony. Recognized for its historic and traditional significance, the university has affiliations with 47 Nobel Prize winners by its own count.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "1734"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Public"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "In publica commoda (Latin)"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "Axel Schölmerich"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "30,200 (2020–2021)"
+        },
+        {
+          "key": "doctoral",
+          "label": "Doctoral students",
+          "valueMd": "713 (2021)"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "4,551 (2021)"
+        },
+        {
+          "key": "staff",
+          "label": "Staff",
+          "valueMd": "8,825 (2021)"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Göttingen, Lower Saxony"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "University town"
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "valueMd": "€1.438 billion"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "German Excellence Universities, U15, EUA, U4 Network, Guild of European Research-Intensive Universities"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://www.uni-goettingen.de/en/1.html"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

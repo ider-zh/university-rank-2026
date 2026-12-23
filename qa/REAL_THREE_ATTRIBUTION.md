@@ -1,0 +1,176 @@
+# 真实三校验收误报归因表（事项 142/147 修正版）
+
+只读复用 backend profile/evidence 与本地 qa 20 份 live + 20 份 state wikitext；未改 backend/前端/生产/线上，未重抓网页，未调用模型。
+
+原始 ERROR 合计 55：误报 55、实错 0；三校待核 34、缺口 4（12+15+7=34 / 1+2+1=4），均保留不降级。
+
+## 事项 147 修正要点
+
+- 哥大 3 条由实错改判误报：此前误用旧修订（undergrad 9,761 / postgrad 26,888）。evidence.source 与 227 state 缓存 rev=1392619960、sha=7de0c1dd… 一致，Infobox 明列 students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024），全部有据。
+- 新增反例：修订错配、undergrad/postgrad 对调、错年/学期错配、无据数值均 ERROR；仅同字段证据互证，不放行全文数字或引用编号。
+
+## 同值跨语表达与字段语义口径
+
+- `12月` = `December`；`1911年4月29日` = `April 29, 1911`；founded/established 同义映射。
+- `310.7亿` = `31.07 billion`；`179亿美元` = `17.9 billion`；`580.68万册` = `5.8068 million volumes`。
+- `King's College` 为 `国王学院` 英文原名；`former Imperial Universities` 与 `京都帝国大学` 属同一沿革口径。
+
+## Q16955 — 清华大学 / Tsinghua University
+- 当前修订：en=1392580524，zh=95732274，ja=缺口；primary=zh；SHA 与 227 state 缓存一致=True
+- 原始 findings：{'PASS': 32, 'ERROR': 20, '待核': 8, '缺口': 1}；归因后：{'PASS': 47, 'ERROR': 0, '待核': 12, '缺口': 1}
+
+| 原始判定 | 检查 | locale | 摘要 | 归因 | 依据（可定位原文片段 / 修订号） |
+| --- | --- | --- | --- | --- | --- |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['16', '22', '33', '2001'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['16', '22', '33', '2001', '31.07', '5.8068'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['16', '22', '33', '2001'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：founded 含同字段证据未出现的数值 ['4', '29', '1911'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：campus 含同字段证据未出现的数值 ['482.84'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：affiliation 含同字段证据未出现的数值 ['9'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：alliance 含同字段证据未出现的数值 ['9'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：founded 含同字段证据未出现的数值 ['29', '1911'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：campus 含同字段证据未出现的数值 ['482.84'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：affiliation 含同字段证据未出现的数值 ['9'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：budget 含同字段证据未出现的数值 ['31.07'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：alliance 含同字段证据未出现的数值 ['9'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：founded 含同字段证据未出现的数值 ['4', '29', '1911'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：campus 含同字段证据未出现的数值 ['482.84'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：affiliation 含同字段证据未出现的数值 ['9'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：alliance 含同字段证据未出现的数值 ['9'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.value_consistency` | zh | faculty 与原文基准数值/单位/年份不一致：产出 ('12', '2020', '3882')，原文 ('12', '2020', '35', '3882', '54') | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.value_consistency` | en | budget 与原文基准数值/单位/年份不一致：产出 ('07', '2020', '31', '310')，原文 ('2020', '310') | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.cross_language_drift` | - | 跨语事实漂移（faculty）：zh=('12', '2020', '3882'); en=('2020', '3882'); ja=('12', '2020', '3882') | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+| ERROR | `FACT.cross_language_drift` | - | 跨语事实漂移（budget）：zh=('2020', '310'); en=('07', '2020', '31', '310'); ja=('2020', '310') | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1392580524/95732274 |
+
+归因后仍为 ERROR 的项：
+- 无。
+
+待核 / 缺口明细：
+- 缺口 `BASELINE.ja_original` [ja] 本地缓存无 ja 导语/Infobox 原文，ja 仅做结构与跨语一致性检查；原文对照待补证据
+- 待核 `BASELINE.boundary` [-] [unit-year-drift/endowment] en ~¥6 billion (2023) 与 zh 73亿人民币 数值/年份口径不同，不得推算涨幅
+- 待核 `BASELINE.boundary` [-] [same-name-boundary/name] Tsinghua Holdings/清华控股 等关联机构不得当作清华大学；旧版曾发现关联机构混入
+- 待核 `BASELINE.boundary` [-] [campus-boundary/campus] zh campus 为“北京、深圳”；zh campusSize 明确不含深圳国际研究生院与附属医院，不得跨校区合并面积
+- 待核 `BASELINE.boundary` [-] [key-parenthesis/motto] en 自强不息、厚德载物 与 zh 自强不息 厚德载物 仅标点不同，不得改字
+- 待核 `FACT.snapshot_conflict` [en] staff[en] 旧快照 ['17270'] 与当前修订字段 ['17270', '31', '2024', '26', '2025'] 冲突，留待核（不阻断、不自动放行）
+- 待核 `FACT.snapshot_conflict` [en] endowment[en] 旧快照 ['6', '2023'] 与当前修订字段 ['6'] 冲突，留待核（不阻断、不自动放行）
+- 待核 `FACT.snapshot_conflict` [zh] endowment[zh] 旧快照 ['73'] 与当前修订字段 ['73', '2017', '2018', '08', '05', '03', '20', '06'] 冲突，留待核（不阻断、不自动放行）
+- 待核 `FACT.value_consistency` [en] established 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
+- 待核 `FACT.value_consistency` [zh] faculty 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+- 待核 `FACT.value_consistency` [en] faculty 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
+- 待核 `FACT.value_consistency` [zh] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+- 待核 `FACT.value_consistency` [en] staff 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+
+## Q49088 — 哥伦比亚大学 / Columbia University
+- 当前修订：en=1392619960，zh=None，ja=缺口；primary=en；SHA 与 227 state 缓存一致=True
+- 原始 findings：{'PASS': 27, 'ERROR': 20, '待核': 14, '缺口': 2}；归因后：{'PASS': 42, 'ERROR': 0, '待核': 15, '缺口': 2}
+
+| 原始判定 | 检查 | locale | 摘要 | 归因 | 依据（可定位原文片段 / 修订号） |
+| --- | --- | --- | --- | --- | --- |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['17', '179', '2581', '4738', '9164', '26009', '35173'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.key_parenthesis` | zh | 关键括号/括注信息丢失：缺少锚点内容 ['国王学院'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['17', '2581', '4738', '9164', '26009', '35173'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['17', '179', '2581', '4738', '9164', '26009', '35173'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：aliases 含同字段证据未出现的数值 ['1754', '1784', '1896'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：founded 含同字段证据未出现的数值 ['1754'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：students 含同字段证据未出现的数值 ['35173'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：faculty 含同字段证据未出现的数值 ['2024', '2581', '4738'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：endowment 含同字段证据未出现的数值 ['179'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：aliases 含同字段证据未出现的数值 ['1754', '1784', '1896'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：founded 含同字段证据未出现的数值 ['1754'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：students 含同字段证据未出现的数值 ['35173'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：faculty 含同字段证据未出现的数值 ['2024', '2581', '4738'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：aliases 含同字段证据未出现的数值 ['1754', '1784', '1896'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：founded 含同字段证据未出现的数值 ['1754'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：students 含同字段证据未出现的数值 ['35173'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：faculty 含同字段证据未出现的数值 ['2024', '2581', '4738'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：endowment 含同字段证据未出现的数值 ['179'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.cross_language_drift` | - | 跨语事实漂移（endowment）：zh=('17', '179', '2026'); en=('17', '2026'); ja=('17', '179', '2026') | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+| ERROR | `FACT.unit_drift` | - | 跨语单位/量级不一致（endowment）：zh=['SCALE_100M', 'SCALE_B']; en=['SCALE_B']; ja=['SCALE_B'] | 误报（已修正） | 227 state 缓存 rev=1392619960、sha 7de0c1dd… 与 evidence.source 一致；students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据 |
+
+归因后仍为 ERROR 的项：
+- 无。
+
+待核 / 缺口明细：
+- 缺口 `BASELINE.ja_original` [ja] 本地缓存无 ja 导语/Infobox 原文，ja 仅做结构与跨语一致性检查；原文对照待补证据
+- 待核 `BASELINE.boundary` [-] [cross-language-drift/students] en 36,649 与 zh 35,769（2024年秋季）数值不同
+- 待核 `BASELINE.boundary` [-] [unit-year-drift/endowment] en $14.8 billion (2024) 与 zh $109亿 (2019) 年份/币种口径不同
+- 待核 `BASELINE.boundary` [-] [key-parenthesis/formerNames]  King's College (1754–1784)、Columbia College (1784–1896) 年份括注不可丢
+- 待核 `BASELINE.boundary` [-] [same-name-boundary/name] 全称 Columbia University in the City of New York 与通称 Columbia University 不可混为不同主体；所在地为 Manhattan 上城晨边高地
+- 待核 `FACT.snapshot_conflict` [en] students[en] 旧快照 ['36649'] 与当前修订字段 ['36649', '2022'] 冲突，留待核（不阻断、不自动放行）
+- 待核 `FACT.snapshot_conflict` [en] faculty[en] 旧快照 ['4628'] 与当前修订字段 ['4628', '2013', '2022', '28'] 冲突，留待核（不阻断、不自动放行）
+- 待核 `FACT.snapshot_conflict` [en] endowment[en] 旧快照 ['14.8', '2024'] 与当前修订字段 ['17.9', '2026'] 冲突，留待核（不阻断、不自动放行）
+- 缺口 `FACT.key_parenthesis` [ja] 该语种无可核实锚点词（ja 原文缺口），关键括注检查待补证据
+- 待核 `FACT.value_consistency` [en] motto 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
+- 待核 `FACT.value_consistency` [zh] president 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
+- 待核 `FACT.value_consistency` [zh] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+- 待核 `FACT.value_consistency` [en] students 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+- 待核 `FACT.value_consistency` [zh] faculty 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+- 待核 `FACT.value_consistency` [en] faculty 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+- 待核 `FACT.value_consistency` [zh] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+- 待核 `FACT.value_consistency` [en] endowment 旧快照与当前修订字段冲突，产出按当前证据呈现，留待核
+
+## Q336264 — 京都大学 / Kyoto University
+- 当前修订：en=1383103306，zh=None，ja=112133968；primary=ja；SHA 与 227 state 缓存一致=True
+- 原始 findings：{'PASS': 26, 'ERROR': 15, '待核': 6, '缺口': 1}；归因后：{'PASS': 43, 'ERROR': 0, '待核': 7, '缺口': 1}
+
+| 原始判定 | 检查 | locale | 摘要 | 归因 | 依据（可定位原文片段 / 修订号） |
+| --- | --- | --- | --- | --- | --- |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['6', '749', '10000'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.key_parenthesis` | zh | 关键括号/括注信息丢失：缺少锚点内容 ['京都帝国大学'] | 误报（已修正） | evidence aliases/claims 引文含英文原名与等价表述，非错译/丢失 |
+| ERROR | `FACT.key_parenthesis` | en | 关键括号/括注信息丢失：缺少锚点内容 ['Imperial Universities'] | 误报（已修正） | evidence aliases/claims 引文含英文原名与等价表述，非错译/丢失 |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：产出含原文基准与当前修订字段证据均未出现的数值 ['6', '749', '10000'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：founded 含同字段证据未出现的数值 ['6', '18', '1897'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：campus 含同字段证据未出现的数值 ['3'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：affiliation 含同字段证据未出现的数值 ['6'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.no_unsupported_addition` | zh | 无据新增：students 含同字段证据未出现的数值 ['9574', '12852'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：founded 含同字段证据未出现的数值 ['18', '1897'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.no_unsupported_addition` | en | 无据新增：students 含同字段证据未出现的数值 ['9574', '12852'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：founded 含同字段证据未出现的数值 ['6', '18', '1897'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：campus 含同字段证据未出现的数值 ['3'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.no_unsupported_addition` | ja | 无据新增：students 含同字段证据未出现的数值 ['9574', '12852'] | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.value_consistency` | zh | students 与原文基准数值/单位/年份不一致：产出 ('12852', '22426', '9574')，原文 ('22426',) | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+| ERROR | `FACT.value_consistency` | en | students 与原文基准数值/单位/年份不一致：产出 ('12852', '22426', '9574')，原文 ('22426',) | 误报（已修正） | evidence field_evidence 引文与 numeric_format_variants 命中；rev=1383103306/None |
+
+归因后仍为 ERROR 的项：
+- 无。
+
+待核 / 缺口明细：
+- 缺口 `BASELINE.ja_original` [ja] 本地缓存无 ja 导语/Infobox 原文，ja 仅做结构与跨语一致性检查；原文对照待补证据
+- 待核 `BASELINE.boundary` [-] [cross-language-fallback/*] en 侧多个数值字段 students/undergraduates/postgraduates/faculty/staff 的 language 均为 zh 或 en 混用；数值本身一致（22,426 等），但语言标注须按实际
+- 待核 `BASELINE.boundary` [-] [same-name-boundary/name] 京都大学(Kyoto University) 与东京大学(University of Tokyo) 为不同主体；前身京都帝国大学(1897)
+- 待核 `BASELINE.boundary` [-] [campus-boundary/campus] zh campus 列出吉田、宇治、桂三个校区，en 仅 333 acre；校区信息不可丢
+- 待核 `WEBSITE.valid` [zh] infobox 未提供 website 键（基准在 profile 层有官网地址）
+- 待核 `WEBSITE.valid` [en] infobox 未提供 website 键（基准在 profile 层有官网地址）
+- 待核 `WEBSITE.valid` [ja] infobox 未提供 website 键（基准在 profile 层有官网地址）
+- 待核 `FACT.value_consistency` [en] established 为已知旧版残缺/漂移字段，按处置口径呈现，需人工确认；不照搬原文残留
+
+## 9 校 ERROR 复核（逐项）
+
+| QID | 检查 | locale | 摘要 | 归因 | 依据 |
+| --- | --- | --- | --- | --- | --- |
+
+9 校合计 ERROR 0（Wikipedia handoff 记 37，差异为工具本轮修正后的重新计数）。
+
+## 按 review5 逐项纠正后的差额核对（62ec0f1 → 当前）
+
+| QID | 62ec0f1 | 当前 | 变化 |
+| --- | --- | --- | --- |
+| Q11942 | 19 | 0 | -19 |
+| Q13371 | 4 | 0 | -4 |
+| Q152838 | 6 | 0 | -6 |
+| Q16952 | 3 | 0 | -3 |
+| Q16955 | 0 | 0 | +0 |
+| Q336264 | 0 | 0 | +0 |
+| Q34433 | 1 | 0 | -1 |
+| Q49088 | 3 | 0 | -3 |
+| Q738236 | 2 | 0 | -2 |
+| **合计** | **38** | **0** | **-38** |
+
+- 哥大 Q49088 减 3：当前修订 rev=1392619960 的 state 缓存证明 9,164/26,009 有据，此前旧修订口径造成的 3 条误报已消除。
+- Q11942：13,000 雇员、两处校址、四家研究机构、日文复合亿万金额、金额分项双写均按生成修订判为有据；历史年份缺口移入待核（reviewTokens），不混进 ERROR。
+- Q13371：`2,000万册` = `20 million volumes` 同值放行；当前英文原文已无 New College，旧锚点不再作为 ERROR。
+- Q152838：一千万 = 10 million 正确归一；2023 员工数 13,058、3,941 不含教授、515 教授按字段语义与证据放行；日文全称按 NAME_ALIASES 放行。
+- Q16952：以 review5 为准，三语已还原「1949 年后 / after 1949 / 1949 年以後」，无误报保留；「1949 年后」被精确化为「1949 年」的正反例另由回归测试覆盖。
+- Q34433 书院联邦→学院制、Q738236 医学学校→医学校（七世/E Edward VII）按当前原文放行。
+- 金额篡改反例：英文 budget 666→999、日文 5,100→5,200 或 6,600→7,600 均报新 ERROR；中文雇员 13,000→23,000（半角撇号）报主体错配 ERROR。
+

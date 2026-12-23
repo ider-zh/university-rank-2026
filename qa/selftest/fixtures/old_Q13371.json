@@ -1,0 +1,223 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q13371.json + public/overviews/catalog-20260913T072051Z/Q13371.json + public/data/catalog-20260913T072051Z/universities/Q13371.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q13371",
+  "locales": {
+    "zh": {
+      "descriptionMd": "哈佛大学是一所位于美国马萨诸塞州剑桥市的私立研究型大学。该校于1636年由殖民地立法机关批准成立，最初名为新学院，后为纪念捐赠者约翰·哈佛而更名。在19世纪校长查尔斯·威廉·埃利奥特任内，学校发展为现代研究型大学并建立多所专业学院。目前哈佛拥有十所学院及一所高等研究院，主要校区分布在剑桥的哈佛园、波士顿的长木医学区以及奥尔斯顿地区。",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "1636年"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "私立、研究型"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "Veritas"
+        },
+        {
+          "key": "formerNames",
+          "label": "历史名称",
+          "valueMd": "New College Harvard College"
+        },
+        {
+          "key": "founder",
+          "label": "创办者",
+          "valueMd": "Massachusetts General Court"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "艾伦·加伯"
+        },
+        {
+          "key": "provost",
+          "label": "教务长",
+          "valueMd": "John F. Manning"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "25,266人"
+        },
+        {
+          "key": "undergraduates",
+          "label": "本科生",
+          "valueMd": "7,181人"
+        },
+        {
+          "key": "postgraduates",
+          "label": "研究生",
+          "valueMd": "14,044人"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "2,100"
+        },
+        {
+          "key": "staff",
+          "label": "职工人数",
+          "valueMd": "11,000（医学）\n2,500（其他）"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "🇺🇸麻萨诸塞州剑桥市"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "市区\n本部210 acre\n医学区22 acre\n奥尔斯顿359 acre 其它资产4485 acre"
+        },
+        {
+          "key": "campusSize",
+          "label": "校园面积",
+          "valueMd": "209 acre"
+        },
+        {
+          "key": "endowment",
+          "label": "捐赠基金",
+          "valueMd": "532亿美元（2021年6月31日）"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "美国大学协会\n新英格兰学校联会"
+        },
+        {
+          "key": "accreditation",
+          "label": "认证",
+          "valueMd": "NECHE"
+        },
+        {
+          "key": "mascot",
+          "label": "吉祥物",
+          "valueMd": "John Harvard"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://harvard.edu"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "Harvard University is a private research university located in Cambridge, Massachusetts. Founded in 1636 by the colonial legislature as New College, it was later renamed after benefactor John Harvard. Under President Charles William Eliot in the 19th century, the institution evolved into a modern research university with multiple professional schools. The university currently comprises ten academic faculties and a faculty attached to the Harvard Radcliffe Institute. Its campuses are situated in Harvard Yard in Cambridge, the Longwood Medical Area in Boston, and the Allston neighborhood.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "October 28, 1636 An appropriation of £400 toward a \"school or college\" was voted on October 28, 1636 (OS), at a meeting which convened on September 8 and was adjourned to October 28. Some sources consider October 28, 1636 (OS) (November 7, 1636, NS) to be the date of founding. Harvard's 1936 tercentenary celebration treated September 18 as the founding date, though its 1836 bicentennial was celebrated on September 8, 1836. Sources: meeting dates,, \"At a Court holden September 8th, 1636 and continued by adjournment to the 28th of the 8th month (October, 1636)... the Court agreed to give £400 towards a School or College, whereof £200 to be paid next year....\" Tercentenary dates: : \"Harvard claims birth on the day the Massachusetts Great and General Court convened to authorize its founding. This was Sept. 8, 1637 under the Julian calendar. Allowing for the ten-day advance of the Gregorian calendar, Tercentenary officials arrived at Sept. 18 as the date for the third and last big Day of the celebration;\" \"on Oct. 28, 1636 ... £400 for that 'school or college' [was voted by] the Great and General Court of the Massachusetts Bay Colony.\" Bicentennial date: , \"Sept. 8, 1836 – Some 1,100 to 1,300 alumni flock to Harvard's Bicentennial, at which a professional choir premieres \"Fair Harvard.\" ... guest speaker Josiah Quincy Jr., Class of 1821, makes a motion, unanimously adopted, 'that this assembly of the Alumni be adjourned to meet at this place on September 8, 1936.'\" Tercentary opening of Quincy's sealed package: The New York Times, September 9, 1936, p. 24, \"Package Sealed in 1836 Opened at Harvard. It Held Letters Written at Bicentenary\": \"September 8th, 1936: As the first formal function in the celebration of Harvard's tercentenary, the Harvard Alumni Association witnessed the opening by President Conant of the 'mysterious' package sealed by President Josiah Quincy at the Harvard bicentennial in 1836.\""
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Private research university"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "Veritas (Latin)"
+        },
+        {
+          "key": "formerNames",
+          "label": "Former names",
+          "valueMd": "New College Harvard College"
+        },
+        {
+          "key": "founder",
+          "label": "Founder",
+          "valueMd": "Massachusetts General Court"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "Alan Garber"
+        },
+        {
+          "key": "provost",
+          "label": "Provost",
+          "valueMd": "John F. Manning"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "21,189 (fall 2024)"
+        },
+        {
+          "key": "undergraduates",
+          "label": "Undergraduates",
+          "valueMd": "7,038 (fall 2024)"
+        },
+        {
+          "key": "postgraduates",
+          "label": "Postgraduates",
+          "valueMd": "14,151 (fall 2024)"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "~2,400 faculty members (and >10,400 academic appointments in affiliated teaching hospitals)"
+        },
+        {
+          "key": "staff",
+          "label": "Staff",
+          "valueMd": "11,000（医学）\n2,500（其他）"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Cambridge, Massachusetts"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "Midsize city"
+        },
+        {
+          "key": "campusSize",
+          "label": "Campus size",
+          "valueMd": "209 acre"
+        },
+        {
+          "key": "endowment",
+          "label": "Endowment",
+          "valueMd": "$53.2 billion (2024)"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "AAU · COFHE · NAICU · UArctic · URA · Space-grant"
+        },
+        {
+          "key": "accreditation",
+          "label": "Accreditation",
+          "valueMd": "NECHE"
+        },
+        {
+          "key": "mascot",
+          "label": "Mascot",
+          "valueMd": "John Harvard"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://harvard.edu"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}

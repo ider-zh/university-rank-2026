@@ -1,0 +1,36 @@
+baseline sitelink revisions 9 /36
+old profiles blocked 12
+control {'PASS': 29, 'ERROR': 0, '待核': 0, '缺口': 1} []
+wrong_qid {'PASS': 29, 'ERROR': 1, '待核': 0, '缺口': 1} ['STRUCT.qid_match']
+wrong_school {'PASS': 27, 'ERROR': 2, '待核': 0, '缺口': 1} ['FACT.subject', 'FACT.key_parenthesis']
+numeric_drift {'PASS': 28, 'ERROR': 1, '待核': 0, '缺口': 1} ['FACT.no_unsupported_addition']
+missing_parenthetical {'PASS': 28, 'ERROR': 1, '待核': 0, '缺口': 1} ['FACT.key_parenthesis']
+bad_markup {'PASS': 29, 'ERROR': 1, '待核': 0, '缺口': 1} ['MARKDOWN.infobox_value']
+empty_label {'PASS': 29, 'ERROR': 1, '待核': 0, '缺口': 1} ['STRUCT.label_nonempty']
+duplicate_key {'PASS': 29, 'ERROR': 3, '待核': 0, '缺口': 1} ['STRUCT.duplicate_key', 'STRUCT.duplicate_key', 'STRUCT.duplicate_key']
+evidence_leak {'PASS': 28, 'ERROR': 1, '待核': 0, '缺口': 1} ['STRUCT.internal_field_leak']
+missing_zh {'PASS': 19, 'ERROR': 2, '待核': 0, '缺口': 1} ['STRUCT.locales_complete', 'STRUCT.locale_shape']
+null_row {'PASS': 29, 'ERROR': 1, '待核': 0, '缺口': 1} ['STRUCT.infobox_item']
+currency {'PASS': 29, 'ERROR': 1, '待核': 0, '缺口': 1} ['FACT.currency_drift']
+version {'PASS': 28, 'ERROR': 1, '待核': 0, '缺口': 1} ['STRUCT.release']
+Q49088 en 1392194294 True cache/wikipedia/en/7a8d9b3a91a1f28fb5ea5f64f37868c98b273502ab4467ea271c5369519ddf7d.json
+Q13371 en 1389574589 True cache/wikipedia/en/48625b429b45e102c62910d84d9cd557d31a25516a5789833b7aa4e0168a2f22.json
+Q16952 en 1388081922 True cache/wikipedia/en/286d3583f48cb1f80d5cd023350b128fc277e248b27142182c7ad34d20c07a53.json
+Q16955 en 1391918420 True cache/wikipedia/en/20ed31580dbead8f787397152477b74ae6fe15f9f97f3020c63bcd4588b397e6.json
+Q34433 en 1389898892 True cache/wikipedia/en/17fcf821034641cbc1a2c47d930bc3d8bd6af1de291206498c24c7018870918c.json
+Q11942 en 1392201159 True cache/wikipedia/en/5cf2152c53a6d48391d19d3f69b3f88f714cbd4ca989301251a31e519a736ce1.json
+Q738236 en 1388888868 True cache/wikipedia/en/3e654c7322774d53533f39424b1db1aa5a5ed9a67520fccb713ca1f480379756.json
+Q336264 en 1383103306 True cache/wikipedia/en/ba30908300da3247679ddd5bc1a6e2bb84218bc435c9084e1ed1d2391f4225ed.json
+Q15570 en 1388255066 True cache/wikipedia/en/2aafca37893a91682cec4cef5b6896af127bf3c08c060a9c5e79cbab76ad6b5d.json
+Q221653 en 1391972671 True cache/wikipedia/en/6b5b0eea3ba7da85660ba9c588676e9c305c9fa0736a2b6f91f297757b6a8d22.json
+Q152838 en 1387765306 True cache/wikipedia/en/dcfe66d88203c4d06afd4f681e06adf7ea4c8ccb883ff5e1bc44cbda046dc1d6.json
+Q632558 en 1391459772 True cache/wikipedia/en/302220dceea4db2596f60a747d39fd6f1ac04de86c9d9a94cb7a0d3725f472eb.json
+Q16952 zh 95732263 True cache/wikipedia/zh/8f96a5ea2207d19e1561253149fd1e76a76f86bb232a9fda441d1a713824ab3b.json
+Q16955 zh 95732274 True cache/wikipedia/zh/798f3a15564bfeb121387ac9a6ba6186a4781ff8973897dafc65bda168966b16.json
+Q15570 zh 95866038 True cache/wikipedia/zh/242f4cf20c8c8629e344547dd0caef42a837a1d07c96664dbee9b2f1f428ef20.json
+Q632558 zh 94538241 True cache/wikipedia/zh/3037eb28758299986a05b00da4218f5de3aaa2c4a89719942e3b872c92c73614.json
+Q336264 ja 112133968 True cache/wikipedia/ja/6a650971d9493106df3053cc595f82333987ab51dc7a381a1cfe03122ca00fd7.json
+Q11942 de 272252891 True cache/wikipedia/de/7872d477f7ec543e1ca9ec6050a79ca9e016af7ef48b51a1a03cb1be3ffab810.json
+Q152838 de 272801992 True cache/wikipedia/de/2cc2c58b468b8feec38ea9468c62481dae37f6318eb023151d26f3bf468b33f7.json
+Q221653 nl 72062415 True cache/wikipedia/nl/4e1f38d625fd19f138883be3d529a9d835691d5e7305744b055a90b5b35c1406.json
+

@@ -1,0 +1,173 @@
+{
+  "_note": "旧版缓存转换示例（非真实新产出）；用于验收工具自测，不作为真实校情。",
+  "_source": "public/content/catalog-20260913T072051Z/Q15570.json + public/overviews/catalog-20260913T072051Z/Q15570.json + public/data/catalog-20260913T072051Z/universities/Q15570.json",
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q15570",
+  "locales": {
+    "zh": {
+      "descriptionMd": "香港中文大学（The Chinese University of Hong Kong，缩写：CUHK），简称中文大学或中大，为香港一所采用书院制的公立研究型综合大学. 大学于1963年依据《香港中文大学条例》（第1109章）设立，由崇基学院、新亚书院及联合书院合并而成，是香港第二所于境内设立的法定并由政府资助的大学. 香港中文大学之渊源可上溯至清朝中期中国大陆所设立的多所教会大学与私立学府，这些院校为中大各书院的前身.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "建校时间",
+          "valueMd": "October 17, 1963 英属香港"
+        },
+        {
+          "key": "type",
+          "label": "学校类型",
+          "valueMd": "大学"
+        },
+        {
+          "key": "motto",
+          "label": "校训",
+          "valueMd": "博文约礼"
+        },
+        {
+          "key": "president",
+          "label": "校长",
+          "valueMd": "卢煜明教授"
+        },
+        {
+          "key": "provost",
+          "label": "教务长",
+          "valueMd": "Poon Wai-yin, Isabella"
+        },
+        {
+          "key": "students",
+          "label": "学生人数",
+          "valueMd": "21,110 (2023)"
+        },
+        {
+          "key": "undergraduates",
+          "label": "本科生",
+          "valueMd": "17,780 (2023)"
+        },
+        {
+          "key": "postgraduates",
+          "label": "研究生",
+          "valueMd": "4,241 (2023)"
+        },
+        {
+          "key": "faculty",
+          "label": "教师人数",
+          "valueMd": "1,729 (2023)"
+        },
+        {
+          "key": "location",
+          "label": "所在地",
+          "valueMd": "Shatin, New Territories, Hong Kong"
+        },
+        {
+          "key": "campus",
+          "label": "校园环境",
+          "valueMd": "Rural\n137.3 ha"
+        },
+        {
+          "key": "campusSize",
+          "label": "校园面积",
+          "valueMd": "138 ha"
+        },
+        {
+          "key": "affiliations",
+          "label": "所属联盟",
+          "valueMd": "ACU · ACUCA · ASAIHL · BHUA · GHMUA · Heads of Universities Committee · JQRC · JUPAS · MISA · UGC"
+        },
+        {
+          "key": "mascot",
+          "label": "吉祥物",
+          "valueMd": "凤凰"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://cuhk.edu.hk"
+        }
+      ]
+    },
+    "en": {
+      "descriptionMd": "The Chinese University of Hong Kong (CUHK) is a public university in Sha Tin, New Territories, Hong Kong.",
+      "infobox": [
+        {
+          "key": "established",
+          "label": "Established",
+          "valueMd": "October 17, 1963"
+        },
+        {
+          "key": "type",
+          "label": "Institution type",
+          "valueMd": "Public"
+        },
+        {
+          "key": "motto",
+          "label": "Motto",
+          "valueMd": "博文约礼"
+        },
+        {
+          "key": "president",
+          "label": "President",
+          "valueMd": "卢煜明教授"
+        },
+        {
+          "key": "provost",
+          "label": "Provost",
+          "valueMd": "Poon Wai-yin, Isabella"
+        },
+        {
+          "key": "students",
+          "label": "Students",
+          "valueMd": "21,110 (2023)"
+        },
+        {
+          "key": "undergraduates",
+          "label": "Undergraduates",
+          "valueMd": "17,780 (2023)"
+        },
+        {
+          "key": "postgraduates",
+          "label": "Postgraduates",
+          "valueMd": "4,241 (2023)"
+        },
+        {
+          "key": "faculty",
+          "label": "Academic staff",
+          "valueMd": "1,729 (2023)"
+        },
+        {
+          "key": "location",
+          "label": "Location",
+          "valueMd": "Shatin, New Territories, Hong Kong"
+        },
+        {
+          "key": "campus",
+          "label": "Campus setting",
+          "valueMd": "Rural\n137.3 ha"
+        },
+        {
+          "key": "campusSize",
+          "label": "Campus size",
+          "valueMd": "138 ha"
+        },
+        {
+          "key": "affiliations",
+          "label": "Affiliations",
+          "valueMd": "ACU · ACUCA · ASAIHL · BHUA · GHMUA · Heads of Universities Committee · JQRC · JUPAS · MISA · UGC"
+        },
+        {
+          "key": "mascot",
+          "label": "Mascot",
+          "valueMd": "Chinese phoenix"
+        },
+        {
+          "key": "website",
+          "label": "官网",
+          "valueMd": "https://cuhk.edu.hk"
+        }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "",
+      "infobox": []
+    }
+  }
+}
