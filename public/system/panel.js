@@ -21,6 +21,7 @@ const latest = x => number(x.last) ? '<p>'+t('最后成功|Last success|最終�
 const foot = s => '<div class="foot">'+s+'</div>';
 const rate = x => x.tasks>0 && number(x.ok) ? (100*x.ok/x.tasks).toFixed(1)+'%' : t('暂无任务|No tasks|タスクなし');
 const labels = {
+  'news-aggregate':'在榜高校新闻候选|News candidates from ranked universities|掲載大学のニュース候補',
   news:'已审核新闻|Approved news|承認済みニュース',photos:'校园图片评审|Campus photo reviews|キャンパス画像審査',
   catalog:'院校数据批次|University dataset|大学データ',model:'共享网关 · Qwen4 35B|Shared gateway · Qwen4 35B|共有ゲートウェイ · Qwen4 35B',
   wiki:'百科抽取 · 候选产出|Encyclopedia · candidates|百科事典抽出 · 候補',
@@ -109,7 +110,7 @@ function flowDetail(key,f={state:'missing'}){
     '<small>'+(unavailable?'—':f[k==='current'?'active':k==='queued'?'backlog':'completed']?
     t('暂无明细|Details unavailable|詳細なし'):t('暂无记录|No entries|記録なし'))+'</small>');
   const info={
-    ranking:'全球试跑 · 两批按学校去重|Global pilot · unique schools|試行分・学校単位で集計',
+    ranking:'全量种子院校 · 按学校去重|All seed universities · unique institutions|全シード大学・大学単位で重複を除外',
     profile:'Wikipedia 正文和信息框 · 中英日|Wikipedia · ZH / EN / JA|Wikipedia 本文・情報欄 · 中英日',
     website:'初筛后启动深采，尚无独立上报|Deep research follows screening. No feed yet.|選考後に詳細調査。未接続',
     translation:'标题与摘要 · 待处理仅计标题|Titles and summaries · title queue only|見出しと要約・待ち件数は見出しのみ',
@@ -173,7 +174,94 @@ main.addEventListener('click',event=>{
  if(matchMedia('(max-width: 960px)').matches)detail.focus();
 });
 
+const channels={googleNews:'Google News RSS',gdelt:'GDELT'};
+const reading={...flowState,waiting:'等待调度|Scheduled|実行待ち',budget:'已达上限|Limit reached|上限到達'};
+const reasons={
+  ok:states.ok,empty:'空列表|Empty list|結果なし','rate-limit':'限流|Rate limited|速度制限',
+  denied:'访问受限|Access restricted|アクセス制限',network:'连接异常|Connection issue|接続エラー',
+  invalid:'格式异常|Invalid format|形式エラー',unresolved:'原文待确认|Original unconfirmed|原文確認中',
+  metadata:'原文信息不符|Article mismatch|記事情報の不一致',other:'其他|Other|その他'
+};
+const measures={
+  requests:'检索次数|Searches|検索回数',covered:'去重院校|Distinct universities|大学数（重複除外）',
+  withResults:'有结果院校|With results|結果ありの大学',raw:'列表条目|List entries|一覧の件数',
+  parsed:'通过解析|Parsed|解析済み',matched:'匹配原文（去重）|Distinct originals matched|一致した原文（重複除外）',
+  duplicates:'重复|Duplicates|重複',quarantine:'隔离|Isolated|隔離',
+  pending:'新增待审|New for review|新規審査待ち',published:'正式发布|Published|公開済み'
+};
+let channel='googleNews',period=7,metric='pending';
+const unknown=()=>t('未知|Unknown|不明');
+const amount=n=>number(n)?fmt(n):unknown();
+const stamp=n=>number(n)?date(n):unknown();
+const facts=(x,keys)=>'<div class="facts">'+keys.map(k=>pair(measures[k],amount(x[k]))).join('')+'</div>';
+const option=(kind,id,label,on)=>'<button data-choice="'+kind+'" data-id="'+id+'" aria-pressed="'+on+'">'+label+'</button>';
+function historyView(x,now){
+  const history=new Map((x.history||[]).map(day=>[day.day,day]));
+  const days=Array.from({length:period},(_,i)=>date(now-(period-1-i)*86400).slice(0,10));
+  const values=days.map(d=>history.get(d)?.[metric]);
+  const peak=Math.max(1,...values.filter(number));
+  const bars=days.map((day,i)=>{
+    const v=values[i], h=number(v)?Math.max(2,v/peak*90):0;
+    return '<svg viewBox="0 0 16 96" preserveAspectRatio="none" role="img"><title>'+day+' · '+amount(v)+'</title>'+
+      (h?'<rect x="1" y="'+(96-h)+'" height="'+h+'" width="14" rx="1"/>':'<path d="M2 92H14"/>')+'</svg>';
+  }).join('');
+  return row('<h3>'+t('每日趋势|Daily trend|日別推移')+'</h3>','<div class="choices">'+
+    [7,30,90].map(n=>option('period',n,n+t(' 日| days|日'),period===n)).join('')+'</div>')+
+    '<div class="choices">'+['requests','withResults','parsed','pending','published'].map(k=>option('metric',k,t(measures[k]),metric===k)).join('')+'</div>'+
+    '<div class="series">'+bars+'</div>'+row('<small>'+days[0]+'</small><small>— '+unknown()+'</small>','<small>'+days.at(-1)+'</small>')+
+    disclosure('history',measures[metric],days.map((d,i)=>row('<time>'+d+'</time>','<b>'+amount(values[i])+'</b>')).reverse());
+}
+function disclosure(id,label,items){
+  return '<details data-list="'+id+'"><summary>'+t(label)+' · '+items.length+'</summary>'+items.join('')+'</details>';
+}
+function schoolName(r){return safe(r.name?.[select.value]||r.name?.[1]||r.name?.[0]||unknown())}
+function collectionView(s){
+  const sources=s.collections,legacy=s.data['news-aggregate'];
+  const intro='<h2>'+t('数据采集|Data collection|データ収集')+'</h2>';
+  if(!sources)return intro+'<section class="card">'+heading(labels['news-aggregate'],legacy||{state:'missing'})+
+    pair(measures.pending,amount(legacy?.added))+'</section>';
+  const global=sources.googleNews?.today?sources.googleNews:sources.gdelt||{};
+  const x=sources[channel]||{}, today=x.today, compare=x.compare;
+  const details=today?'<h3>'+channels[channel]+' · '+t('今日转化|Today’s funnel|本日の内訳')+'</h3>'+
+    facts(today,['raw','parsed','matched','duplicates','quarantine','pending','published'])+
+    '<small>'+t('待审与发布按发生日统计，其余按检索日统计。|Review additions and publications use event dates. Other counts use search dates.|審査待ちへの追加と公開は発生日、その他は検索日で集計します。')+'</small>'+
+    (compare?'<p>GNews · '+t('同批对照次数|Same-response comparisons|同一応答の比較回数')+' '+amount(compare.runs)+' · '+
+      t('共同条目|Shared entries|共通項目')+' '+amount(compare.shared)+' · '+t('仅计入 RSS 一次|Counted once under RSS|RSS に一度だけ集計')+'</p>':'')+
+    historyView(x,s.time)+
+    disclosure('alerts','今日异常（最近）|Recent issues today|本日の直近の異常',(x.anomalies||[]).map(r=>
+      row('<b>'+schoolName(r)+'</b>','<small>'+stamp(r.at)+' · '+t(reasons[r.reason]||reasons.other)+'</small>')))+
+    disclosure('schools','今日院校明细（最近）|Recent universities today|本日の直近の大学別詳細',(x.schools||[]).map(r=>
+      '<article>'+row('<b>'+schoolName(r)+'</b>','<small>'+(r.reason?t(reasons[r.reason]||reasons.other):'')+' '+(r.lastAt?stamp(r.lastAt):'')+'</small>')+
+      facts(r,['requests','parsed','pending','duplicates','quarantine'])+'</article>')):'';
+  return intro+'<section id="collection" class="card">'+
+    row('<h3>'+t(labels['news-aggregate'])+'</h3>','<small>'+t('今日 · 北京时间|Today · Beijing time|本日 · 北京時間')+'</small>')+
+    '<div class="facts limits">'+pair('全部请求 / 日上限|All requests / daily limit|全リクエスト / 日次上限',amount(global.httpUsed)+' / '+amount(global.httpLimit))+
+    pair('最短间隔（秒）|Minimum gap (s)|最短間隔（秒）',amount(global.gapSeconds))+
+    pair('下次调度|Next run|次回実行',stamp(global.nextRunAt))+pair('原文核验队列|Originals queued|原文確認待ち',amount(sources.googleNews?.queue))+'</div>'+
+    '<div class="channel-grid">'+Object.entries(channels).map(([k,title])=>{
+      const c=sources[k]||{state:'missing'},d=c.today;
+      return '<article>'+row('<h3>'+title+'</h3>',badge({state:['running','waiting','idle'].includes(c.state)?'ok':c.state},reading[c.state]||states.missing))+
+        (d?facts(d,['pending','published','covered','withResults'])+'<div class="facts">'+
+        pair(k==='googleNews'?'RSS 检索 / 日上限|RSS searches / daily limit|RSS 検索 / 日次上限':measures.requests,
+          amount(d.requests)+(k==='googleNews'?' / '+amount(c.dailyLimit):''))+
+        pair('本轮覆盖 / 在榜院校|Cycle coverage / ranked|今期の収集校 / 掲載校',amount(c.cycleCovered)+' / '+amount(c.totalSchools))+
+        pair('待审总数|Awaiting review|審査待ち総数',amount(c.pendingTotal))+pair('检索失败|Failed searches|検索失敗',amount(d.failed))+
+        pair('上次检索|Last search|前回検索',stamp(c.lastAt))+pair(c.backoffUntil?'退避至|Backoff until|再試行待ち期限':'下次可检索|Next eligible|次回検索可能',stamp(c.backoffUntil||c.nextAt))+'</div>':'')+'</article>';
+    }).join('')+'</div><div class="choices">'+Object.entries(channels).map(([k,title])=>option('channel',k,title,k===channel)).join('')+'</div>'+details+'</section>';
+}
+main.addEventListener('click',event=>{
+  const button=event.target.closest('[data-choice]');
+  if(!button)return;
+  const {choice,id}=button.dataset;
+  if(choice==='channel')channel=id;
+  if(choice==='period')period=Number(id);
+  if(choice==='metric')metric=id;
+  render();
+});
+
 function render(){
+  const opened=[...main.querySelectorAll('details[open]')].map(el=>el.dataset.list);
+  const focusChoice=document.activeElement?.dataset.choice;
   const focusKey=document.activeElement?.dataset.flow;
   document.documentElement.lang=['zh-CN','en','ja'][select.value];
   document.title=t(title)+' · UniRank';
@@ -193,7 +281,7 @@ function render(){
   });
   const activity=Object.keys(labels).filter(k=>number(get(k).last)).sort((a,b)=>get(b).last-get(a).last)
     .map(k=>'<div><time>'+date(get(k).last)+'</time><b>'+t(labels[k])+'</b>'+badge(get(k))+'</div>');
-  main.innerHTML=intro+workflowView(snapshot)+
+  main.innerHTML=intro+workflowView(snapshot)+collectionView(snapshot)+
     '<div class="grid top"><section class="card lead">'+heading(labels.model,model)+
     (model.state==='ok'?'<small>'+t('今日 Token|Tokens today|本日 Token')+'</small><strong>'+fmt(model.d0)+'</strong><small>'+
       t('累计 Token|Total tokens|累計 Token')+'</small><b>'+fmt(model.total)+'</b>'+foot(start(model)+
@@ -215,7 +303,9 @@ function render(){
     '<h2>'+t('Agent 活动|Agent activity|エージェントの稼働状況')+'</h2><div class="grid">'+agentKeys.map(k=>agent(k,get(k))).join('')+'</div>'+
     '<p>'+t('成功率按当日已结束任务计算。心跳超过 120 秒标记为过期。|Success rate covers finished tasks today. Heartbeats expire after 120 seconds.|成功率は本日の終了タスクが対象です。心拍は120秒で期限切れになります。')+'</p>'+
     '<h2>'+t('最近成功记录|Latest successes|直近の成功記録')+'</h2><section class="card activity">'+(activity.join('')||t(states.missing))+'</section>';
-  if(focusKey)main.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+  for(const el of main.querySelectorAll('details'))el.open=opened.includes(el.dataset.list);
+  if(focusKey)main.querySelector('[data-flow][aria-pressed="true"]')?.focus({preventScroll:true});
+  if(focusChoice)main.querySelector('[data-choice="'+focusChoice+'"][aria-pressed="true"]')?.focus({preventScroll:true});
   for(const bar of main.querySelectorAll('.bar')){
     const inspect=()=>main.querySelector('.chartInfo').textContent=bar.getAttribute('aria-label');
     bar.onfocus=bar.onmouseenter=bar.onclick=inspect;
