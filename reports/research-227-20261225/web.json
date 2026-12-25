@@ -1,0 +1,552 @@
+{
+  "date": "2026-12-25",
+  "upstream": "036e97176f4084b9cdb42e96d1a4db92e7cba05d",
+  "client": "227",
+  "fallback": "220",
+  "moli": "1.1.36",
+  "curl": "8.21.0",
+  "python_remote": "3.14.6",
+  "live": [
+    {
+      "requested": "https://www.baidu.com/s?wd=%E6%B5%99%E6%B1%9F%E4%B8%AD%E5%8C%BB%E8%8D%AF%E5%A4%A7%E5%AD%A6",
+      "mode": "browser",
+      "engine": "baidu",
+      "language": "zh-CN",
+      "wait": "done",
+      "at": "2026-12-25T09:39:16+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 4535
+        }
+      ],
+      "hops": 0,
+      "bytes": 1181866,
+      "sha256": "713920db67bbbf8b535c71c9be8c7cc028153a647e68c7de42a933c3500d0287",
+      "text_sha256": "32e80a20d5ccd43bfc9ef940c5e003fb9a9b1f25d49e8784e361c0f1ca50eee8",
+      "id": "baidu",
+      "state": "unparsed",
+      "final_without_query": "https://www.baidu.com/s",
+      "rows": 0,
+      "first_hosts": []
+    },
+    {
+      "requested": "https://www.bing.com/search?q=MIT%20Massachusetts%20Institute%20of%20Technology",
+      "mode": "browser",
+      "engine": "bing",
+      "language": "en",
+      "wait": "done",
+      "at": "2026-12-25T09:39:19+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 801
+        }
+      ],
+      "hops": 1,
+      "bytes": 108154,
+      "sha256": "f5993271df6e7e7011db99604a1abe88441ad974be13ba360c7d3638de78405a",
+      "text_sha256": "5a3d5ae4fb3d42b7351420df240f2cd6fef4f7479a1f403e8f538c75a758bdeb",
+      "id": "bing",
+      "state": "ok",
+      "final_without_query": "https://cn.bing.com/search",
+      "rows": 10,
+      "first_hosts": [
+        "web.mit.edu",
+        "baike.baidu.com",
+        "baike.baidu.com"
+      ]
+    },
+    {
+      "requested": "https://search.brave.com/search?q=MIT%20Massachusetts%20Institute%20of%20Technology",
+      "mode": "browser",
+      "engine": "brave",
+      "language": "en",
+      "wait": "done",
+      "at": "2026-12-25T09:39:20+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "connect-timeout",
+          "status": null,
+          "ms": 4013
+        },
+        {
+          "route": "proxy",
+          "state": "ok",
+          "status": 200,
+          "ms": 4110
+        }
+      ],
+      "hops": 0,
+      "bytes": 269995,
+      "sha256": "301594a7d64c59a10df50e67faa3f251749dea5b198940701b557561c5b93935",
+      "text_sha256": "ae26e81819f60ad3e5108b8a25255afb63dfc86e7d53a398b97ffeec8bf6b707",
+      "id": "brave",
+      "state": "ok",
+      "final_without_query": "https://search.brave.com/search",
+      "rows": 1,
+      "first_hosts": [
+        "search.brave.com"
+      ]
+    },
+    {
+      "requested": "https://html.duckduckgo.com/html/?q=MIT%20Massachusetts%20Institute%20of%20Technology",
+      "mode": "browser",
+      "engine": "duckduckgo-html",
+      "language": "en",
+      "wait": "done",
+      "at": "2026-12-25T09:39:20+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "connect-timeout",
+          "status": null,
+          "ms": 4015
+        },
+        {
+          "route": "proxy",
+          "state": "ok",
+          "status": 200,
+          "ms": 4792
+        }
+      ],
+      "hops": 0,
+      "bytes": 32575,
+      "sha256": "1598ad1b9c70fc3151c5e9128fe44f8301ebb4daea77930f34abdde3cedc1a2b",
+      "text_sha256": "35454aa766e859f9f85ff3584911da33e912dc61729681f849d74f6e48ac7079",
+      "id": "ddg",
+      "state": "ok",
+      "final_without_query": "https://html.duckduckgo.com/html/",
+      "rows": 10,
+      "first_hosts": [
+        "web.mit.edu",
+        "en.wikipedia.org",
+        "www.mit.edu"
+      ]
+    },
+    {
+      "requested": "https://www.mit.edu/",
+      "mode": "http",
+      "engine": null,
+      "language": "en",
+      "wait": "done",
+      "at": "2026-12-25T09:39:21+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 383
+        }
+      ],
+      "hops": 0,
+      "bytes": 48145,
+      "sha256": "b24cb72d70f526cbae922a33d4961c520c4a9fe0945c3ff46f48691259ba39ba",
+      "text_sha256": "ed1466b7ea9c550172300c0938cccebd94bae46fcc558d4cfe910caa5586ee4b",
+      "id": "mit",
+      "state": "ok",
+      "final_without_query": "https://www.mit.edu/",
+      "title": "MIT - Massachusetts Institute of Technology"
+    },
+    {
+      "requested": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "mode": "document",
+      "engine": null,
+      "language": "zh",
+      "wait": "done",
+      "at": "2026-12-25T09:39:21+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 206
+        }
+      ],
+      "hops": 0,
+      "bytes": 13264,
+      "sha256": "3df79d34abbca99308e79cb94461c1893582604d68329a41fd4bec1885e6adb4",
+      "id": "pdf",
+      "state": "ok",
+      "final_without_query": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "requested": "https://www.zcmu.edu.cn/",
+      "mode": "browser",
+      "engine": null,
+      "language": "zh",
+      "wait": "done",
+      "at": "2026-12-25T09:39:21+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 1244
+        }
+      ],
+      "hops": 0,
+      "bytes": 67913,
+      "sha256": "045f86a6923a00f630fd1c433934a513f708c1b579aedc4c789b5c5aca7395a7",
+      "text_sha256": "eba382cce5dbfb799b40ccb0e92efe167fad49defc3236dd1c9ecc7e627a70c4",
+      "id": "zcmu",
+      "state": "ok",
+      "final_without_query": "https://www.zcmu.edu.cn/",
+      "title": "浙江中医药大学"
+    },
+    {
+      "requested": "https://arxiv.org/pdf/1706.03762",
+      "mode": "document",
+      "engine": null,
+      "language": "zh",
+      "wait": "done",
+      "at": "2026-12-25T09:39:52+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 923
+        }
+      ],
+      "hops": 0,
+      "bytes": 2215244,
+      "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "id": "arxiv",
+      "state": "ok",
+      "final_without_query": "https://arxiv.org/pdf/1706.03762"
+    },
+    {
+      "requested": "https://weixin.sogou.com/weixin?type=2&query=%E6%B5%99%E6%B1%9F%E4%B8%AD%E5%8C%BB%E8%8D%AF%E5%A4%A7%E5%AD%A6",
+      "mode": "browser",
+      "engine": "sogou-weixin",
+      "language": "zh-CN",
+      "wait": "domcontentloaded",
+      "at": "2026-12-25T09:39:52+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 60
+        }
+      ],
+      "hops": 0,
+      "bytes": 104,
+      "sha256": "26a73feb434ff6790be59160298b413fc2d7b85b58b8be9066dcefb10456d076",
+      "id": "weixin",
+      "state": "empty",
+      "final_without_query": "https://weixin.sogou.com/weixin",
+      "rows": 0,
+      "first_hosts": []
+    },
+    {
+      "requested": "https://www.w3.org/unirank-read-only-404-20261225",
+      "mode": "http",
+      "engine": null,
+      "language": "en",
+      "wait": "done",
+      "at": "2026-12-25T09:39:54+00:00",
+      "status": 404,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "not-found",
+          "status": 404,
+          "ms": 911
+        }
+      ],
+      "id": "notfound",
+      "state": "not-found"
+    },
+    {
+      "requested": "https://search.brave.com/",
+      "mode": "http",
+      "engine": null,
+      "language": "en",
+      "wait": "done",
+      "at": "2026-12-25T09:39:56+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "connect-timeout",
+          "status": null,
+          "ms": 4012
+        },
+        {
+          "route": "proxy",
+          "state": "ok",
+          "status": 200,
+          "ms": 1368
+        }
+      ],
+      "hops": 0,
+      "bytes": 838648,
+      "sha256": "e78b131f4bff949f7e1063cc0053b46a2b6f8095cfdcc867aa387c11d685a203",
+      "text_sha256": "5daabb28a161c5a3f652e7ded79d36ad51d3fb601785210b9623a81620e4d285",
+      "id": "httpfallback",
+      "state": "ok",
+      "final_without_query": "https://search.brave.com/",
+      "title": "Private Search Engine - Brave Search"
+    },
+    {
+      "requested": "https://www.sohu.com/a/994350926_121123876",
+      "mode": "browser",
+      "engine": null,
+      "language": "zh",
+      "wait": "done",
+      "at": "2026-12-25T09:40:23+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 1145
+        }
+      ],
+      "hops": 0,
+      "bytes": 357890,
+      "sha256": "6c878bf4b6cacbcf918ff46b8288050663de4ea5a871529127aee54e89564349",
+      "text_sha256": "760cdf7a491a87b680437b694c5dc0ccef1e4906afe9290ed9f9d75faa573d7e",
+      "id": "news",
+      "state": "ok",
+      "final_without_query": "https://www.sohu.com/a/994350926_121123876",
+      "title": "浙江省部分高校2026年预算公布！_温州医科大学_收入_万里学院"
+    },
+    {
+      "requested": "https://www.baidu.com/s?wd=%E6%B5%99%E6%B1%9F%E4%B8%AD%E5%8C%BB%E8%8D%AF%E5%A4%A7%E5%AD%A6%20%E7%A0%94%E7%A9%B6%E7%94%9F",
+      "mode": "browser",
+      "engine": "baidu",
+      "language": "zh-CN",
+      "wait": "done",
+      "at": "2026-12-25T09:40:25+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 2766
+        }
+      ],
+      "hops": 0,
+      "bytes": 1450246,
+      "sha256": "55b876eae3c0ea033a4d49d1ee93b53f4ffef62c408dcd9a12a4222e94906bda",
+      "text_sha256": "39e5630ced6ff2a2a313cc34d660fe3d2067815c0a9d313e5c501a96ffe65eaf",
+      "id": "baidu2",
+      "state": "ok",
+      "final_without_query": "https://www.baidu.com/s",
+      "rows": 8,
+      "first_hosts": [
+        "yjsgl.zcmu.edu.cn",
+        "yjsgl.zcmu.edu.cn",
+        "www.zcmu.edu.cn"
+      ]
+    },
+    {
+      "requested": "https://www.so.com/s?q=%E6%B5%99%E6%B1%9F%E4%B8%AD%E5%8C%BB%E8%8D%AF%E5%A4%A7%E5%AD%A6",
+      "mode": "browser",
+      "engine": "360",
+      "language": "zh-CN",
+      "wait": "done",
+      "at": "2026-12-25T09:40:26+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 1223
+        }
+      ],
+      "hops": 0,
+      "bytes": 765956,
+      "sha256": "527575caee56382db519b17f7c6c4848c07f72cfafd8b07661a81942bf6220f3",
+      "text_sha256": "c8a6d64a38a798e9721eb83148b0f3298c064a418ed3193e18fbf43763ee0bbf",
+      "id": "360",
+      "state": "ok",
+      "final_without_query": "https://www.so.com/s",
+      "rows": 5,
+      "first_hosts": [
+        "www.so.com",
+        "www.so.com",
+        "ai.so.com"
+      ]
+    },
+    {
+      "requested": "https://www.sogou.com/web?query=%E6%B5%99%E6%B1%9F%E4%B8%AD%E5%8C%BB%E8%8D%AF%E5%A4%A7%E5%AD%A6",
+      "mode": "browser",
+      "engine": "sogou",
+      "language": "zh-CN",
+      "wait": "done",
+      "at": "2026-12-25T09:40:27+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "ok",
+          "status": 200,
+          "ms": 3413
+        }
+      ],
+      "hops": 0,
+      "bytes": 985267,
+      "sha256": "9b428358d140209486f5b7243bbf7c64f61693f082622bcea0d2fa32ce9edef2",
+      "text_sha256": "043963f19552de90a33701dff367a8b48a3fcabde52388799df727b81ffef5c0",
+      "id": "sogou",
+      "state": "ok",
+      "final_without_query": "https://www.sogou.com/web",
+      "rows": 2,
+      "first_hosts": [
+        "www.sogou.com",
+        "zsb.zcmu.edu.cn"
+      ]
+    },
+    {
+      "requested": "https://www.bing.com/search?q=University%20of%20Cambridge%20admissions",
+      "mode": "browser",
+      "engine": "bing",
+      "language": "en-GB",
+      "wait": "done",
+      "at": "2026-12-25T09:46:45+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "ms": 725,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "hops": 1,
+      "bytes": 103589,
+      "sha256": "b8f5ea9cc63affc7ce576d08c0b28aaf5b3aabc4f24a5e3da5b2966d3149b9fc",
+      "text_sha256": "6f21cc4ca9d5a922a61dfc16be2f91304646684bb85607dd8153848753b28928",
+      "id": "cambridge",
+      "state": "ok",
+      "final_without_query": "https://cn.bing.com/search",
+      "rows": 10,
+      "first_hosts": [
+        "baike.baidu.com",
+        "www.zhihu.com",
+        "baike.baidu.com"
+      ]
+    },
+    {
+      "requested": "https://www.cam.ac.uk/",
+      "mode": "http",
+      "engine": null,
+      "language": "en-GB",
+      "wait": "done",
+      "at": "2026-12-25T09:46:46+00:00",
+      "status": 200,
+      "attempts": [
+        {
+          "ms": 364,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "hops": 0,
+      "bytes": 124864,
+      "sha256": "26a6165ba89701cc901e3c0e5d220109389bad3da82672bcd615b8cdef385318",
+      "text_sha256": "d7cb99ae5e99c0f586e9b14406275ebc9e77337f036a4616d33f6f7a7817772e",
+      "id": "cambridgehome",
+      "state": "ok",
+      "final_without_query": "https://www.cam.ac.uk/",
+      "title": "University of Cambridge"
+    }
+  ],
+  "controlled": [
+    {
+      "case": "simulated_direct_failure_real_proxy",
+      "state": "ok",
+      "status": 200,
+      "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "hops": 0,
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "network-unreachable",
+          "status": null,
+          "ms": 0
+        },
+        {
+          "route": "proxy",
+          "state": "ok",
+          "status": 200,
+          "ms": 179
+        }
+      ],
+      "sha256": "3df79d34abbca99308e79cb94461c1893582604d68329a41fd4bec1885e6adb4",
+      "bytes": 13264,
+      "pdf": true
+    },
+    {
+      "case": "simulated_direct_failure_closed_loopback_proxy",
+      "state": "proxy-unreachable",
+      "attempts": [
+        {
+          "route": "direct",
+          "state": "network-unreachable",
+          "status": null,
+          "ms": 0
+        },
+        {
+          "route": "proxy",
+          "state": "connect-failed",
+          "status": null,
+          "ms": 10
+        }
+      ]
+    }
+  ],
+  "cli_pdf": {
+    "state": "ok",
+    "evidence": {
+      "at": "2026-12-25T09:41:44+00:00",
+      "attempts": [
+        {
+          "ms": 830,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "bytes": 13264,
+      "engine": null,
+      "hops": 0,
+      "language": "zh",
+      "mode": "document",
+      "object": "3df79d34abbca99308e79cb94461c1893582604d68329a41fd4bec1885e6adb4",
+      "page": 1,
+      "page_sha256": "41417fb420a737c8064205cf4b7fac3fc7ce6bad26417be5b4f6f6012d92c951",
+      "pages": 1,
+      "requested": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "sha256": "3df79d34abbca99308e79cb94461c1893582604d68329a41fd4bec1885e6adb4",
+      "status": 200,
+      "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "wait": "done"
+    },
+    "text": "Dummy PDF file",
+    "stored_attempts": 1,
+    "observed_second_reused": true
+  }
+}

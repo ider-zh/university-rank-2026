@@ -4,18 +4,14 @@ import json
 import os
 from pathlib import Path
 import re
-import shlex
 import sqlite3
 import subprocess
 import tempfile
 import time
-from urllib.parse import quote, urlsplit
+from urllib.parse import urlsplit
 
 ROLES = json.loads(Path(__file__).with_name("roles.json").read_bytes())
 MAX_BYTES = 16 * 1024 * 1024
-DOM = """JSON.stringify({url:location.href,title:document.title,
-text:document.body.innerText.slice(0,30000),
-links:Array.from(document.links).slice(0,300).map(a=>[a.innerText,a.href])})"""
 
 
 class Fault(Exception):
@@ -60,52 +56,35 @@ class Moli:
         self.host = host
         self.allowed = set(allowed)
 
+        from .web import Web
+        self.client = Web(host)
+        self.receipts = []
+
+    def _checked(self, response):
+        self.receipts.append(response["evidence"])
+        if response["state"] != "ok":
+            raise Fault(response["state"])
+        return response
+
     def fetch(self, url, *, referrer=None):
         if url not in self.allowed:
             raise Fault("url-denied")
-        host = check_url(url)
-        args = ["fetch", "--fail", "--block-private-networks", "--block-host-file-access",
-                "--timeout-ms", "45000", "--http-timeout", "42000",
-                "--http-max-response-size", str(MAX_BYTES)]
         if referrer:
-            if referrer not in self.allowed or check_url(referrer) != host:
+            if referrer not in self.allowed:
                 raise Fault("referrer-denied")
-            args += ["-H", "Referer: " + referrer]
-        else:
-            args += ["--eval", DOM]
-        command = "timeout 52s ~/.local/bin/moli " + shlex.join(args + [url])
-        try:
-            proc = subprocess.run(["ssh", "-T", "-oBatchMode=yes", "-oStrictHostKeyChecking=yes",
-                                   "-oConnectTimeout=6", self.host, command],
-                                  stdin=subprocess.DEVNULL, capture_output=True, timeout=62)
-        except subprocess.TimeoutExpired:
-            raise Fault("timeout") from None
-        except OSError:
-            raise Fault("ssh-missing") from None
-        if proc.returncode:
-            if proc.returncode == 124 or b"timed out" in proc.stderr.lower():
-                raise Fault("timeout")
-            raise Fault({22: "http-error", 255: "ssh-error"}.get(proc.returncode, "fetch-error"))
-        if not 0 < len(proc.stdout) <= MAX_BYTES:
-            raise Fault("size")
-        return proc.stdout
+            return self._checked(self.client.download(url, referrer))["data"]
+        return json.dumps(self.browse(url)).encode()
 
     def browse(self, url):
-        try:
-            page = json.loads(self.fetch(url))
-            if (page["url"] != url or not isinstance(page["text"], str)
-                    or not isinstance(page["title"], str) or not isinstance(page["links"], list)
-                    or any(not isinstance(link, list) or len(link) != 2
-                           or not all(isinstance(x, str) for x in link) for link in page["links"])):
-                raise Fault("unexpected-page")
-            return page
-        except (ValueError, TypeError, KeyError):
-            raise Fault("invalid-dom") from None
+        if url not in self.allowed:
+            raise Fault("url-denied")
+        page = self._checked(self.client.fetch(url))
+        if page["url"] != url:
+            raise Fault("unexpected-page")
+        return page
 
-    def search(self, query):
-        url = "https://www.baidu.com/s?wd=" + quote(query)
-        self.allowed.add(url)
-        return self.browse(url)
+    def search(self, query, site="baidu", language="zh", domain=None):
+        return self._checked(self.client.search(query, site, language, domain))
 
 
 def completion(prompt, *, audit=False):

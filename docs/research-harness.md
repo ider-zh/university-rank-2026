@@ -1,5 +1,7 @@
 # UniRank Research Agent P0
 
+[Research 网络技能、站点矩阵与 227 验收](research-web.md)覆盖独立 web 子命令和预算适配器共用的读取路径。网络技能可离开模型单独使用。
+
 2026-12-25 续接结果见 [OpenCode 单校验收](research-model-gate.md)。正式模型验收超时，25 校双年度未启动。下文回环测试仅覆盖协议。
 
 模型调用超时、调用中断或旧版 runtime-unavailable 进入[待对账状态](research-reconciliation.md)。只读检查使用 `python -m backend.research --root .cache/ur/real pending`。待对账记录不按普通失败复用，不因租约过期自动重试，不得通过更换批次或工作根重投。
@@ -51,7 +53,7 @@ python -m backend.research project
 | 资源 | P0 配置 |
 |---|---|
 | 运行目录 | 独立低权限账号，工作根本地可写、仅操作者可读，源代码、目录表和计划只读。限制到 1 个工作进程，预留独立临时目录。PDF ≤16 MiB、≤100 页，部署前应另加 OS 级 CPU、内存和文件系统限制 |
-| moli | 复用已授权 SSH 别名和 known_hosts，远端需 timeout 和 ~/.local/bin/moli，禁止交互、持久 profile 与外部脚本。就绪 45 秒、传输 42 秒、进程 52 秒、SSH 62 秒。URL 仅来自指定计划和固定引擎，模型无抓取权限。私网与主机文件阻断已启用，代理解析、跳转和子资源仍需出口策略 |
+| moli | 复用已授权 SSH 和 known_hosts，远端需 timeout、python3、curl 和 ~/.local/bin/moli。浏览传输 10 秒，PDF 传输 42 秒，连接 4 秒，SSH 125 秒。预算限定指定计划和固定引擎，web 角色可读取经审阅的公开 HTTPS 地址，模型无抓取权限。代理解析、跳转和子资源仍需出口策略。详见[网络边界](research-web.md) |
 | OpenCode | 默认关闭，budget 增加 --opencode 才运行。使用可信本地 v1 可执行文件绝对路径、provider/model、只读提供方配置文件绝对路径，配置只含已授权提供方。单次 90 秒，独立 HOME、--pure、全工具 deny、禁分享。仅接收结构化校验值与页码及有限记忆，返回 accept 或 review。复核意见写任务结果，不改变候选或触发发布。未知事件和运行错误进入 issues |
 | 监控 | 已按 [status 模板](status-module.md) 注册 research，复用 metrics.event、validate，采样开始、每 30 秒及结束，按秒去重。记录积压、执行数、终态、增改和明确用量。默认仅本地 outbox。独立 flush 命令只在 STATUS_ENABLED=1 且已设置 STATUS_SSH 后发送，优先心跳、每秒一条、退避重试原事件。测试工作根禁止用于线上发送 |
 

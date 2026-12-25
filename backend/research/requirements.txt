@@ -1,1 +1,2 @@
 pdfplumber==0.11.9
+beautifulsoup4==4.14.3

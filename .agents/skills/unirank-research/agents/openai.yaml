@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniRank Research"
+  short_description: "Search university sites and verify PDF evidence"
+  default_prompt: "Use $unirank-research to find an official university source and return the URL, evidence hash, and page locator."

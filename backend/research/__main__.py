@@ -17,6 +17,17 @@ def main():
     parser.add_argument("--root", type=Path, default=Path(".cache/research"))
     parser.add_argument("--catalog", type=Path, default=CATALOG)
     commands = parser.add_subparsers(dest="command", required=True)
+    web = commands.add_parser("web")
+    web.add_argument("action", choices=["search", "fetch", "download", "reverse"])
+    web.add_argument("value")
+    web.add_argument("--site")
+    web.add_argument("--language", default="zh")
+    web.add_argument("--domain")
+    web.add_argument("--mode", choices=["browser", "http"], default="browser")
+    web.add_argument("--wait", choices=["done", "domcontentloaded", "networkidle", "domstable"], default="done")
+    web.add_argument("--referrer")
+    web.add_argument("--page", type=int)
+    web.add_argument("--batch", default="v1")
     budget = commands.add_parser("budget")
     budget.add_argument("--plan", type=Path, default=Path(__file__).with_name("zcmu.json"))
     budget.add_argument("--opencode", action="store_true")
@@ -53,6 +64,9 @@ def main():
             store.project()
             return dict(state="rebuilt")
         with heartbeat(store):
+            if args.command == "web":
+                from .web import web_command
+                return web_command(args, store)
             if args.command == "qualify":
                 from .qualify import qualify
                 return qualify(store, args.source)
