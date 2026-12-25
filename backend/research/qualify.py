@@ -6,7 +6,8 @@ import sqlite3
 import time
 
 from .store import digest, encode
-from .tools import completion, Fault, Registry
+from .reconciliation import UNKNOWN
+from .tools import completion, Fault, ModelTimeout, Registry
 from .workflow import compact, extract_pdf, news_rows, official
 
 NEWS = "a99bcf3079642fc0acdf2ae8a258e82baf68a2ec31052f31b050c4e3a3835a4c"
@@ -68,6 +69,8 @@ def qualify(store, source):
     plan = json.loads(Path(__file__).with_name("zcmu.json").read_bytes())
     key, token, prior = store.claim(dict(role="budget", phase="model-gate-v1", receipt=LIVE, news=NEWS))
     if prior:
+        if prior["state"] == UNKNOWN:
+            return dict(prior, reused=False)
         store.project(plan["qid"])
         return dict(prior, reused=True)
     started = time.monotonic()
@@ -88,6 +91,7 @@ def qualify(store, source):
         pages = ev["pages"]
         excerpts = snippets(pdf.read_bytes(), pages)
         excerpt_hash = digest(excerpts)
+        store.dispatch(key, token)
         answer, meter = model_extract(excerpts, name, plan["year"])
         if (meter.get("model") != "newapi/qwen4-35b-a3b" or meter.get("session_checked") is not True
                 or meter.get("cli_cost") != 0 or not meter.get("tokens")):
@@ -100,6 +104,8 @@ def qualify(store, source):
         result = dict(state="verified", evidence=ev, extracted=expected)
     except (Fault, OSError, sqlite3.Error, ValueError, TypeError, KeyError) as error:
         result = dict(state="error", reason=str(error) if isinstance(error, Fault) else "local-evidence")
+        if isinstance(error, ModelTimeout):
+            result["diagnostics"] = error.diagnostics
         rows = []
     result.update(task=key, meter=meter, excerpt_sha256=excerpt_hash,
                   elapsed_s=round(time.monotonic()-started, 3))

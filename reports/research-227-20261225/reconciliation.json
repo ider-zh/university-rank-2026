@@ -1,0 +1,51 @@
+{
+  "task": "b7f315f736e9a8af252443d88a4fe3f47c1ec581e29483220ca0e5c54743ee6b",
+  "date": "2026-12-25",
+  "timezone": "Asia/Shanghai",
+  "local": {
+    "attempts": 1,
+    "cli_started": "16:36:37",
+    "local_result_time": "16:38:07",
+    "elapsed_s": 93.933,
+    "cli_deadline_s": 90,
+    "session_available": false,
+    "request_id_available": false,
+    "process_present": false
+  },
+  "gateway_match": {
+    "basis": "unique client POST in time window and matching model",
+    "request_sha256": "e08f6d40a3eb312f2b8725d7c39e42e485b0cb5430574462c5d07d2176d1d37e",
+    "model": "qwen4-35b-a3b",
+    "stream": "error",
+    "status": 200,
+    "end_reason": "client_gone",
+    "received": 0,
+    "disconnected": "16:38:07.851",
+    "closed": "16:38:12.856",
+    "duration_s": 31.757112411,
+    "usage_rows": 1,
+    "prompt_tokens": 3649,
+    "completion_tokens": 0,
+    "cache_tokens": 0,
+    "quota": 136838,
+    "currency_cost": null,
+    "frt_raw": -1000,
+    "upstream_id_available": false
+  },
+  "upstream_match": {
+    "basis": "timing only",
+    "end": "16:38:13.146",
+    "elapsed_s": 32,
+    "output_tokens": 0,
+    "cancel": true,
+    "exact_link": false
+  },
+  "cli_to_gateway_approx_s": 64,
+  "queue_s": null,
+  "inference_s": null,
+  "model_result_available": false,
+  "state": "execution_unknown",
+  "reconciliation": "pending",
+  "retried": false,
+  "pilot_school_years": 0
+}

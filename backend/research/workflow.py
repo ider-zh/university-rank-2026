@@ -6,7 +6,8 @@ from pathlib import Path
 import re
 
 from .store import digest
-from .tools import check_url, Fault, Moli, Registry, review, MAX_BYTES
+from .reconciliation import UNKNOWN
+from .tools import check_url, Fault, ModelTimeout, Moli, Registry, review, MAX_BYTES
 
 
 def compact(text):
@@ -129,6 +130,8 @@ def run(store, plan, batch, *, host="", offline=None, runtime=False, tools=None)
                          download=browser and browser.fetch, pdf=extract_pdf, review=review)
     key, token, prior = store.claim(spec)
     if prior:
+        if prior["state"] == UNKNOWN:
+            return dict(prior, reused=False)
         store.project(qid)
         return dict(prior, reused=True)
     issues, rows, usage = {}, [], None
@@ -151,9 +154,12 @@ def run(store, plan, batch, *, host="", offline=None, runtime=False, tools=None)
             proposal = {k: fact[k] for k in ("qid", "year", "value", "metric", "unit")}
             proposal["pages"] = fact["evidence"]["pages"]
             try:
+                store.dispatch(key, token)
                 result["opencode"], usage = tools.call("review", proposal, store.memory(qid))
             except Fault as error:
                 issues["opencode"] = str(error)
+                if isinstance(error, ModelTimeout):
+                    result["diagnostics"] = error.diagnostics
     except (Fault, OSError, ImportError) as error:
         issues["official"] = str(error) if isinstance(error, Fault) else "local-dependency"
         has_lead = any(r["name"] == name for r, _ in rows)

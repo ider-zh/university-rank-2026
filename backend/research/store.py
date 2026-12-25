@@ -11,6 +11,7 @@ import time
 import uuid
 
 from backend.status import metrics
+from .reconciliation import outcome, pending, SENT, UNKNOWN
 from .tools import check_url, Fault, MAX_BYTES, ROLES
 
 CATALOG = Path(__file__).resolve().parents[2] / "data/gaokao-cn/inventory-229/gaokao_links_refactored_2025.csv"
@@ -110,10 +111,11 @@ class Store:
         now = int(time.time())
         with self.write():
             active, queued = self.db.execute(
-                "SELECT count(*) FILTER(WHERE expires>?), count(*) FILTER(WHERE expires<=?) "
-                "FROM tasks WHERE result IS NULL", (now, now)).fetchone()
-            pending = self.db.execute("SELECT count(*) FROM inbox WHERE fact_id IS NULL").fetchone()[0]
-            self.event("heartbeat", now, at=now, active=active, backlog=queued + pending)
+                "SELECT count(*) FILTER(WHERE expires>?), count(*) FILTER(WHERE result IS NULL AND expires<=?) "
+                "FROM tasks WHERE result IS NULL OR json_extract(result,'$.state')=?", (now, now, SENT)).fetchone()
+            inbox = self.db.execute("SELECT count(*) FROM inbox WHERE fact_id IS NULL").fetchone()[0]
+            self.event("heartbeat", now, at=now, active=active,
+                       backlog=queued + inbox + sum(1 for _ in pending(self.db, now)))
 
     def claim(self, spec, lease=600):
         key = digest(spec)
@@ -122,22 +124,36 @@ class Store:
             now = int(time.time())
             self.db.execute("INSERT OR IGNORE INTO tasks VALUES(?,?,NULL,0,0,NULL)", (key, encode(spec)))
             row = self.db.execute("SELECT * FROM tasks WHERE id=?", (key,)).fetchone()
-            if row["result"]:
-                return key, None, json.loads(row["result"])
             if row["expires"] > now:
                 raise Fault("busy")
+            if row["result"]:
+                return key, None, outcome(key, json.loads(row["result"]))
             self.db.execute("UPDATE tasks SET token=?,expires=?,attempts=attempts+1 WHERE id=?",
                             (token, now + lease, key))
         return key, token, None
 
+    def dispatch(self, key, token):
+        """Fence the inference boundary before starting the CLI, including hard crashes."""
+        with self.write():
+            now = int(time.time())
+            marker = encode(dict(state=SENT, dispatch_at=now))
+            if not self.db.execute(
+                    "UPDATE tasks SET result=? WHERE id=? AND token=? AND expires>? AND result IS NULL",
+                    (marker, key, token, now)).rowcount:
+                raise Fault("lease-lost")
+
     def finish(self, key, token, result, rows=(), usage=None):
         # Inbox batches must commit their rows and lease check in one transaction.
         with nullcontext() if self.db.in_transaction else self.write():
-            changed = self.db.execute(
-                "UPDATE tasks SET token=NULL,expires=0 WHERE id=? AND token=? AND expires>? AND result IS NULL",
-                (key, token, int(time.time()))).rowcount
-            if not changed:
+            lease = self.db.execute(
+                "SELECT result FROM tasks WHERE id=? AND token=? AND expires>? "
+                "AND (result IS NULL OR json_extract(result,'$.state')=?)",
+                (key, token, int(time.time()), SENT)).fetchone()
+            if not lease:
                 raise Fault("lease-lost")
+            if lease[0]:
+                result = dict(result, dispatch_at=json.loads(lease[0])["dispatch_at"])
+            result = outcome(key, result)
             ids = set(result.get("candidates", []))
             for row, source in rows:
                 if source == "news":
@@ -147,10 +163,11 @@ class Store:
                 else:
                     ids.add(self.submit(row, source, "budget"))
             result = dict(result, candidates=sorted(ids))
-            self.db.execute("UPDATE tasks SET result=? WHERE id=?", (encode(result), key))
+            self.db.execute("UPDATE tasks SET result=?,token=NULL,expires=0 WHERE id=?", (encode(result), key))
             if usage is not None:
                 self.event("usage", token, tokens=usage)
-            self.event("task", key, ok=result["state"] != "error")
+            if result["state"] != UNKNOWN:
+                self.event("task", key, ok=result["state"] != "error")
         return result
 
     def submit(self, row, source, role):

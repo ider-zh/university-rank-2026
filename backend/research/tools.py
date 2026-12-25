@@ -1,4 +1,5 @@
 """Only fixed browser operations are exposed. No JS, shell or headers from the model."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,28 @@ links:Array.from(document.links).slice(0,300).map(a=>[a.innerText,a.href])})"""
 
 class Fault(Exception):
     """Fixed error code, never subprocess output or page text."""
+
+
+class ModelTimeout(Fault):
+    """Only retain hashes from structured event headers. Never parse the generated answer."""
+    def __init__(self, partial, elapsed):
+        self.diagnostics = {"cli_elapsed_s": round(elapsed, 3), "step_start_observed": False}
+        for line in (partial or b"")[:262144].splitlines():
+            try:
+                item = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(item, dict):
+                continue
+            if item.get("type") == "step_start":
+                self.diagnostics["step_start_observed"] = True
+            for field, label in (("sessionID", "session_sha256"), ("requestID", "request_sha256"),
+                                 ("request_id", "request_sha256")):
+                value = item.get(field)
+                if isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9._-]{8,160}", value):
+                    self.diagnostics.setdefault(label, hashlib.sha256(value.encode()).hexdigest())
+        super().__init__("timeout-after-step-start" if self.diagnostics["step_start_observed"]
+                         else "timeout-no-step-start")
 
 
 def check_url(url):
@@ -119,10 +142,9 @@ def completion(prompt, *, audit=False):
                                  capture_output=True, timeout=90)
         except subprocess.TimeoutExpired as error:
             # A deadline does not prove the provider stopped. Never retry automatically.
-            started_step = re.search(rb'"type"\s*:\s*"step_start"', error.stdout or b"")
-            raise Fault("timeout-after-step-start" if started_step else "timeout-no-step-start") from None
+            raise ModelTimeout(error.stdout, time.monotonic() - started) from None
         except OSError:
-            raise Fault("runtime-unavailable") from None
+            raise Fault("runtime-start-failed") from None
         if audit and run.returncode == 0 and b'"step_finish"' in run.stdout:
             paths = list(Path(cwd).rglob("opencode.db"))
             if len(paths) != 1:

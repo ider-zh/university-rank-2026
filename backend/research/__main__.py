@@ -1,10 +1,12 @@
 import argparse
 import json
 import os
+import sqlite3
 from pathlib import Path
 import sys
 
 from .status import heartbeat, flush
+from .reconciliation import inspect, reconcile, UNKNOWN
 from .store import catalog, CATALOG, Store, encode
 from .tools import Fault
 from .workflow import ingest, run
@@ -30,14 +32,21 @@ def main():
         command.add_argument("--batch", default="v1")
     commands.add_parser("flush")
     commands.add_parser("project")
+    commands.add_parser("pending")
+    settle = commands.add_parser("reconcile")
+    settle.add_argument("receipt", type=Path)
     qualify_parser = commands.add_parser("qualify")
     qualify_parser.add_argument("source", type=Path)
     resolve = commands.add_parser("resolve")
     resolve.add_argument("item")
     resolve.add_argument("qid")
     args = parser.parse_args()
+    if args.command == "pending":
+        return dict(state="inspected", pending=inspect(args.root))
     store = Store(args.root, catalog(args.catalog))
     try:
+        if args.command == "reconcile":
+            return reconcile(store, json.loads(args.receipt.read_bytes()))
         if args.command == "flush":
             return flush(store)
         if args.command == "project":
@@ -63,7 +72,7 @@ if __name__ == "__main__":
         result = main()
     except Fault as error:
         result = dict(state="error", reason=str(error))
-    except (ValueError, OSError, KeyError, TypeError):
+    except (ValueError, OSError, KeyError, TypeError, sqlite3.Error):
         result = dict(state="error", reason="input-or-local-io")
     print(encode(result))
-    sys.exit(int(result["state"] in ("error", "deferred")))
+    sys.exit(2 if result["state"] == UNKNOWN else int(result["state"] in ("error", "deferred")))

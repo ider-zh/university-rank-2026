@@ -2,6 +2,8 @@
 
 2026-12-25 续接结果见 [OpenCode 单校验收](research-model-gate.md)。正式模型验收超时，25 校双年度未启动。下文回环测试仅覆盖协议。
 
+模型调用超时、调用中断或旧版 runtime-unavailable 进入[待对账状态](research-reconciliation.md)。只读检查使用 `python -m backend.research --root .cache/ur/real pending`。待对账记录不按普通失败复用，不因租约过期自动重试，不得通过更换批次或工作根重投。
+
 本地 Python 批处理，代码位于 [backend/research](../backend/research)。[227 实测与预算证据](research-moli-227.md)记录来源链、边界和结果。入口仅写指定本机工作目录及隔离临时目录，无生产库、发布、网页回写或重跑现有采集的命令。
 
 ## 本机运行
@@ -27,7 +29,7 @@ python -m backend.research project
 ### 任务和持久目录
 
 - SQLite research.db 保存任务规格、尝试次数、结果、事实历史、公共收件和指标发件箱。一次性进程串行，每校、计划、批次、模式、角色等确定逻辑任务，导入另含文件摘要和过滤条件。--batch 默认为 v1。终态重放只重建投影，不再请求远端或重复记账。若需复验终态错误，显式指定新批次。仅限本模块本地任务。
-- 事务内领取 600 秒租约，活动租约返回 busy。崩溃后同参数再次执行可接管过期任务，旧令牌不能提交。事实、收件、终态和相应变更事件原子入库，原件可能先入 raw。原版恢复粒度为整个任务，未实现工具调用级断点和长期续租。
+- 事务内领取 600 秒租约，活动租约返回 busy。模型派发前崩溃可接管过期任务，旧令牌不能提交。模型派发后缺少结果则转人工对账。事实、收件、终态和相应变更事件原子入库，原件可能先入 raw。未实现工具调用级断点和长期续租。
 - raw/<SHA-256> 跨校去重存 PDF 字节、新闻定位段。schools/<QID>/candidates.json 为全部版本，memory.json 为按年最近 8 项官方核验值及引用。project 可从库重建有候选的目录和 review.json。候选只追加，来源、指标、统计对象、年份、QID 确定版本序列。ID 由来源和完整事实生成，完全相同的记录幂等。网页指令、全文、URL、模型回答与导入自由文本均不进入记忆。再次运行带模型的不同批次会读取该校记忆。
 - 角色权限见 [roles.json](../backend/research/roles.json)。budget 经注册表调用搜索、动态浏览、下载、提取和可选复核。public、donations 可收件，后者限制为捐赠收入。官方同年同校正文和双表一致才生成 budget_total。新闻 budget_income 保留原单位与精度。捐赠 not_observed 代表未观察到，缺项不赋零。低优先级来源失败进 issues，保留已核验结果。仅新闻可用时 state=lead，同时 budget_total=execution_error 且记录原因，双路失败 state=error、退出 1。PDF 文本缺失、版式不支持和表格冲突均属待处理的提取错误。
 

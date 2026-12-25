@@ -7,7 +7,8 @@ import subprocess
 import threading
 import time
 
-from backend.status.metrics import validate
+from backend.status.metrics import event, validate
+from .reconciliation import pending
 from .store import Store
 
 
@@ -40,8 +41,13 @@ def flush(store, limit=60):
         return {"state": "disabled"}
     sent = 0
     for _ in range(limit):
-        row = store.db.execute(
-            "SELECT * FROM outbox ORDER BY kind='heartbeat' DESC,rowid LIMIT 1").fetchone()
+        # A pre-fix outbox may already contain a false terminal event. Quarantine it
+        # without deleting the historical receipt or blocking unrelated events.
+        held = {event("research", "task", item["task"], ok=False)["id"]
+                for item in pending(store.db)}
+        rows = store.db.execute("SELECT * FROM outbox ORDER BY kind='heartbeat' DESC,rowid")
+        row = next((r for r in rows if r["kind"] != "task" or r["id"] not in held), None)
+        rows.close()
         if not row:
             break
         for attempt in range(3):
