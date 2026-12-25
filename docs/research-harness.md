@@ -1,5 +1,7 @@
 # UniRank Research Agent P0
 
+2026-12-25 续接结果见 [OpenCode 单校验收](research-model-gate.md)。正式模型验收超时，25 校双年度未启动。下文回环测试仅覆盖协议。
+
 本地 Python 批处理，代码位于 [backend/research](../backend/research)。[227 实测与预算证据](research-moli-227.md)记录来源链、边界和结果。入口仅写指定本机工作目录及隔离临时目录，无生产库、发布、网页回写或重跑现有采集的命令。
 
 ## 本机运行

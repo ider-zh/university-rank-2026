@@ -1,0 +1,46 @@
+{
+  "task": "b7f315f736e9a8af252443d88a4fe3f47c1ec581e29483220ca0e5c54743ee6b",
+  "attempts": 1,
+  "state": "error",
+  "reason": "runtime-unavailable",
+  "elapsed_s": 93.933,
+  "meter": null,
+  "reuse_check": {
+    "elapsed_s": 0.0088,
+    "model_calls": 0,
+    "reused_terminal_error": true
+  },
+  "original_receipt": "844a97e36af63b51aec9730ad99a0dfbadfc16cb8a786f7b27fcfd71e19bbd3d",
+  "prior_qids": [
+    "Q11102606",
+    "Q11148738",
+    "Q19841130",
+    "Q263932",
+    "Q3338511",
+    "Q5648125",
+    "Q8070661",
+    "Q8070672"
+  ],
+  "prior_candidates": 9,
+  "news_digest": "a99bcf3079642fc0acdf2ae8a258e82baf68a2ec31052f31b050c4e3a3835a4c",
+  "original_pdf": "https://xxgk.zcmu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1456529954&wbfileid=E8AEE14DD08A2DFE35DF4F15C06B1536",
+  "sha256": "365a3b13c282093c3a730d1876e80d0cf12e105510a3bd1ea4ec3a318529c103",
+  "original_verification": {
+    "value": "287728.73",
+    "pages": [
+      5,
+      18,
+      19,
+      20
+    ],
+    "locator": "p5 收支总预算；p18 公开表1 表头；p19 表格行15 收入总计、支出总计；p20 公开表2 表格行5 单位总计"
+  },
+  "excerpt_sha256": "51e22f02613493c9db6bb014f49d7ef76f6503be313382529b29df19182041b1",
+  "new_candidates": 0,
+  "pilot_school_years": 0,
+  "gateway_read_only_probe": {
+    "status": 200,
+    "model_listed": true,
+    "elapsed_s": 0.024
+  }
+}

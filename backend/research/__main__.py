@@ -30,6 +30,8 @@ def main():
         command.add_argument("--batch", default="v1")
     commands.add_parser("flush")
     commands.add_parser("project")
+    qualify_parser = commands.add_parser("qualify")
+    qualify_parser.add_argument("source", type=Path)
     resolve = commands.add_parser("resolve")
     resolve.add_argument("item")
     resolve.add_argument("qid")
@@ -42,6 +44,9 @@ def main():
             store.project()
             return dict(state="rebuilt")
         with heartbeat(store):
+            if args.command == "qualify":
+                from .qualify import qualify
+                return qualify(store, args.source)
             if args.command == "resolve":
                 return store.resolve(args.item, args.qid)
             if args.command == "budget":
