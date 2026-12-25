@@ -25,6 +25,7 @@ const labels = {
   news:'已审核新闻|Approved news|承認済みニュース',photos:'校园图片评审|Campus photo reviews|キャンパス画像審査',
   catalog:'院校数据批次|University dataset|大学データ',model:'共享网关 · Qwen4 35B|Shared gateway · Qwen4 35B|共有ゲートウェイ · Qwen4 35B',
   wiki:'百科抽取 · 候选产出|Encyclopedia · candidates|百科事典抽出 · 候補',
+  research:'院校研究|University research|大学調査',
   pipeline:'院校数据处理|University processing|大学データ処理',gaokao:'高考录取线|Gaokao cutoffs|中国大学入試合格ライン',
   translation:'新闻翻译|News translation|ニュース翻訳',discovery:'新闻源巡检|Feed checks|配信元の確認',
   collector:'新闻采集服务|News collection|ニュース収集',translator:'翻译服务|Translation|翻訳',
@@ -33,7 +34,7 @@ const labels = {
 const title = '系统状态|System status|システム状況';
 const added='今日新增|Added today|本日追加', updated='今日更新|Updated today|本日更新';
 const pending='积压|Queued|待機中', success='成功率|Success rate|成功率';
-const agentKeys=['wiki','pipeline','gaokao'];
+const agentKeys=['wiki','pipeline','gaokao','research'];
 let snapshot;
 
 function graph(x) {

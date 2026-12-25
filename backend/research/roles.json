@@ -1,0 +1,5 @@
+{
+  "budget": {"tools": ["search", "browse", "download", "pdf", "review"], "metrics": ["budget_total", "budget_income"], "optional": ["donation_income"]},
+  "public": {"tools": ["receive"], "metrics": ["budget_total", "budget_income", "donation_income", "admission_cutoff"]},
+  "donations": {"tools": ["receive"], "metrics": ["donation_income"]}
+}

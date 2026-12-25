@@ -1,0 +1,93 @@
+[
+  {
+    "created": 1798187206,
+    "evidence": {
+      "locator": "浙江中医药大学（28.77亿元）",
+      "pages": [],
+      "sha256": "a99bcf3079642fc0acdf2ae8a258e82baf68a2ec31052f31b050c4e3a3835a4c",
+      "url": "https://www.sohu.com/a/994350926_121123876"
+    },
+    "id": "8e0a7cf63a491cfa37a9dae7160619f25904090502f3c0f0ecf859dc6c5da592",
+    "metric": "budget_income",
+    "name": "浙江中医药大学",
+    "qid": "Q263932",
+    "schema": 1,
+    "scope": "新闻汇总的预算总收入",
+    "source": "news",
+    "state": "candidate",
+    "unit": "亿元",
+    "value": "28.77",
+    "version": 1,
+    "year": 2026
+  },
+  {
+    "created": 1798187206,
+    "evidence": {
+      "locator": "p5 收支总预算；p18 公开表1 表头；p19 表格行15 收入总计、支出总计；p20 公开表2 表格行5 单位总计",
+      "pages": [
+        5,
+        18,
+        19,
+        20
+      ],
+      "sha256": "365a3b13c282093c3a730d1876e80d0cf12e105510a3bd1ea4ec3a318529c103",
+      "url": "https://xxgk.zcmu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1456529954&wbfileid=E8AEE14DD08A2DFE35DF4F15C06B1536"
+    },
+    "id": "ff9b37de1fa39f32a0f36f0360954c4b8f6cfe065440f23250146fe967655973",
+    "metric": "budget_total",
+    "name": "浙江中医药大学",
+    "qid": "Q263932",
+    "schema": 1,
+    "scope": "单位综合预算收支总计（含结转结余）",
+    "source": "official",
+    "state": "candidate",
+    "unit": "万元",
+    "value": "287728.73",
+    "version": 1,
+    "year": 2026
+  },
+  {
+    "created": 1798187206,
+    "evidence": {
+      "locator": "温州医科大学（26.40亿元）",
+      "pages": [],
+      "sha256": "a99bcf3079642fc0acdf2ae8a258e82baf68a2ec31052f31b050c4e3a3835a4c",
+      "url": "https://www.sohu.com/a/994350926_121123876"
+    },
+    "id": "614f4466acfea9bd32ebad45a5f3126a1ab1f404a6d7ed1443575a6e00b2bfc4",
+    "metric": "budget_income",
+    "name": "温州医科大学",
+    "qid": "Q3338511",
+    "schema": 1,
+    "scope": "新闻汇总的预算总收入",
+    "source": "news",
+    "state": "candidate",
+    "unit": "亿元",
+    "value": "26.40",
+    "version": 1,
+    "year": 2026
+  },
+  {
+    "created": 1798187213,
+    "evidence": {
+      "locator": "表格行38",
+      "pages": [
+        6
+      ],
+      "sha256": "fa53a0e4bdc68004b7c04862e06bc21d12201ae255438cc928b7982b14805d36",
+      "url": "https://eea.gd.gov.cn/attachment/0/620/620024/4926622.pdf"
+    },
+    "id": "199372c1f60a356d8ae556e714b30e019e06244748f63538a68354a5a58fa3e3",
+    "metric": "admission_cutoff",
+    "name": "浙江中医药大学",
+    "qid": "Q263932",
+    "schema": 1,
+    "scope": "[\"广东\", null, \"本科批\", \"历史\", null, \"201\", \"普通类\", \"投档线\"]",
+    "source": "import",
+    "state": "candidate",
+    "unit": "分",
+    "value": "549",
+    "version": 1,
+    "year": 2026
+  }
+]

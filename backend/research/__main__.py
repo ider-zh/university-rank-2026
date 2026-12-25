@@ -1,0 +1,64 @@
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
+from .status import heartbeat, flush
+from .store import catalog, CATALOG, Store, encode
+from .tools import Fault
+from .workflow import ingest, run
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Local research candidates only")
+    parser.add_argument("--root", type=Path, default=Path(".cache/research"))
+    parser.add_argument("--catalog", type=Path, default=CATALOG)
+    commands = parser.add_subparsers(dest="command", required=True)
+    budget = commands.add_parser("budget")
+    budget.add_argument("--plan", type=Path, default=Path(__file__).with_name("zcmu.json"))
+    budget.add_argument("--opencode", action="store_true")
+    mode = budget.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--pdf", type=Path)
+    mode.add_argument("--live", action="store_true")
+    receive = commands.add_parser("receive")
+    receive.add_argument("path", type=Path)
+    receive.add_argument("--role", choices=["public", "donations"], default="public")
+    receive.add_argument("--admissions", action="store_true")
+    receive.add_argument("--qid")
+    for command in (budget, receive):
+        command.add_argument("--batch", default="v1")
+    commands.add_parser("flush")
+    commands.add_parser("project")
+    resolve = commands.add_parser("resolve")
+    resolve.add_argument("item")
+    resolve.add_argument("qid")
+    args = parser.parse_args()
+    store = Store(args.root, catalog(args.catalog))
+    try:
+        if args.command == "flush":
+            return flush(store)
+        if args.command == "project":
+            store.project()
+            return dict(state="rebuilt")
+        with heartbeat(store):
+            if args.command == "resolve":
+                return store.resolve(args.item, args.qid)
+            if args.command == "budget":
+                return run(store, json.loads(args.plan.read_bytes()), args.batch,
+                           host=os.getenv("RESEARCH_SSH", ""), offline=args.pdf, runtime=args.opencode)
+            return ingest(store, args.path, args.batch, args.role, args.admissions, args.qid)
+    finally:
+        store.db.close()
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    try:
+        result = main()
+    except Fault as error:
+        result = dict(state="error", reason=str(error))
+    except (ValueError, OSError, KeyError, TypeError):
+        result = dict(state="error", reason="input-or-local-io")
+    print(encode(result))
+    sys.exit(int(result["state"] in ("error", "deferred")))
