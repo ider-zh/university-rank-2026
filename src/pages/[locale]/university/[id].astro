@@ -5,7 +5,6 @@ import { catalogProfileFor, catalogMedia, catalogUniversities, catalogRelease } 
 import Infobox from '../../../components/Infobox';
 import SchoolHeader from '../../../components/SchoolHeader';
 import { introductionFor } from '../../../lib/content';
-import SchoolOverview, { overviewTeaser } from '../../../components/SchoolOverview';
 import SchoolNews from '../../../components/SchoolNews';
 import SchoolGallery from '../../../components/SchoolGallery';
 import UsSupplement from '../../../components/UsSupplement';
@@ -30,14 +29,13 @@ const catalogLocale: Locale = locale === 'ja' ? 'en' : locale;
 const { university } = Astro.props;
 const school = schoolFor(university.id);
 const profileApiBase = import.meta.env.PUBLIC_PROFILE_API_BASE;
-const showGaokao = Boolean(school) && gaokaoAllowed({ locale, countryCode: university.countryCode, mapped: true });
+const showGaokao = school && gaokaoAllowed({ locale, countryCode: university.countryCode, mapped: true });
 const catalogDetail = catalogProfileFor(university.id);
 const featured = universities.some(school => school.id === university.id);
 const profile = featured && locale !== 'ja' ? profileFor(university.id, locale) : catalogDetail.profiles[catalogLocale];
 const media = catalogMedia.universities[university.id];
 const introduction = introductionFor(university.id);
 const overview=overviewFor(university.id);
-const teaser=overviewTeaser(overview,catalogLocale);
 // school-profile-v1: three-language introduction + facts box. A missing or
 // invalid profile falls back to the verified catalog introduction.
 const lookup = schoolProfileFor(catalogRelease, university.id);
@@ -48,22 +46,20 @@ const heroName =
   (university.names as Record<string, string | undefined>)[locale] ||
   (schoolProfile ? profileDisplayName(schoolProfile, locale, '', university.names.en) : '') ||
   profile.name;
-const profileSample = import.meta.env.PUBLIC_SCHOOL_PROFILE_SAMPLE === 'true';
 
 ---
 <Layout title={heroName} locale={locale}>
   <a href={`/${locale}/#rankings`} class="mt-10 inline-block text-sm text-muted underline-offset-4 hover:underline">← {zh ? '大学排名' : locale === 'ja' ? '大学ランキング' : 'University rankings'}</a>
   <SchoolHeader name={heroName} englishName={university.names.en}
     country={countryName(university.countryCode, catalogLocale) || ''} locale={catalogLocale}
-    description={teaser.text||profile.description} descriptionLanguage={teaser.text?teaser.language:profile.descriptionLanguage}
+    description={profile.description} descriptionLanguage={profile.descriptionLanguage}
     website={profile.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
     showSummary={false} client:load />
   <script is:inline set:html={`document.documentElement.dataset.profileLoad='${schoolProfile ? 'ok' : lookup.status === 'invalid' ? 'invalid' : 'missing'}';`} />
-  <SchoolProfileView profile={schoolProfile} locale={locale} sample={profileSample}
+  <SchoolProfileView profile={schoolProfile} locale={locale}
     catalog={catalogDetail.profiles[catalogLocale]} qid={university.id} release={catalogRelease}
-    fallbackText={teaser.text || profile.description} refresh client:load />
-  {showGaokao && <Gaokao school={school} locale={locale} countryCode={university.countryCode} profileApiBase={profileApiBase} client:load />}
-  {!schoolProfile && <SchoolOverview value={overview} locale={catalogLocale} />}
+    overview={overview} refresh client:load />
+  {showGaokao && <Gaokao school={school} locale={locale} countryCode={university.countryCode ?? ''} profileApiBase={profileApiBase} client:load />}
   {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={catalogLocale} client:visible />}
   <Infobox profile={catalogDetail.profiles[catalogLocale]} locale={catalogLocale} mode="rankings-only" />
   <SchoolGallery id={university.id} locale={locale} release={catalogRelease} client:load />

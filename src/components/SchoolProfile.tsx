@@ -3,6 +3,7 @@ import { browserProfileApiBase } from '../lib/runtime-config.mjs';
 import type { CatalogProfile } from '../lib/catalog-types';
 import { copyFor, requestSchoolProfile } from '../lib/school-profile.mjs';
 import type { ProfileLocale, SchoolProfile } from '../lib/school-profile-types';
+import { overviewText, type Overview } from './SchoolOverview';
 import Markdown, { MarkdownLines } from './Markdown';
 
 const VISIBLE_FIELDS = 8;
@@ -14,16 +15,14 @@ const VISIBLE_FIELDS = 8;
 export default function SchoolProfileView({
   profile,
   locale,
-  sample = false,
-  catalog, qid, release, fallbackText, refresh = false,
+  catalog, qid, release, overview, refresh = false,
 }: {
   profile: SchoolProfile | null;
   locale: ProfileLocale;
-  sample?: boolean;
   catalog: CatalogProfile;
   qid: string;
   release: string;
-  fallbackText: string;
+  overview: Overview | null | undefined;
   refresh?: boolean;
 }) {
   const copy = copyFor(locale);
@@ -45,6 +44,14 @@ export default function SchoolProfileView({
   const fields = catalogFacts ? catalog.infobox.map(f => ({
     key:f.key, label:f.label, valueMd:f.value
   })) : generated;
+  // Show the complete overview once when a localized profile is unavailable.
+  const { paragraphs, language } = overviewText(overview, locale === 'ja' ? 'en' : locale);
+  const prose = paragraphs.length ? paragraphs : [catalog.description];
+  const text = entry?.descriptionMd ?? prose.join('');
+  const proseLanguage = entry ? locale : paragraphs.length ? language : catalog.descriptionLanguage;
+  // Short entries use the full width for facts instead of leaving an empty column.
+  const sideBySide = fields.length > 0 && text.length >= (proseLanguage === 'en' ? 1000 : 480);
+  const factsLayout = sideBySide ? '' : 'md:grid md:grid-cols-2 xl:grid-cols-3';
   const visible = fields.slice(0, VISIBLE_FIELDS);
   const rest = fields.slice(VISIBLE_FIELDS);
   const row = (field: (typeof fields)[number]) => (
@@ -54,7 +61,7 @@ export default function SchoolProfileView({
       className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 border-b border-line/60 px-4 py-3 text-sm leading-6 last:border-b-0"
     >
       <dt className="font-medium text-ink/80">{field.label}</dt>
-      <dd className="min-w-0 break-words text-muted">
+      <dd className="min-w-0 wrap-anywhere text-muted">
         {catalogFacts ? <span className="whitespace-pre-line">{field.valueMd}</span> : field.key === 'website' ? (
           <a
             href={field.valueMd}
@@ -77,40 +84,33 @@ export default function SchoolProfileView({
       data-profile-locale={locale} data-facts={catalogFacts ? 'catalog' : 'workflow'}
       lang={locale}
       aria-labelledby="school-intro-heading"
-      className="mt-8 border-t border-line pt-8 md:mt-10"
+      className="mt-8 border-t border-line py-8 md:mt-10"
     >
-      <div className="md:grid md:grid-cols-[minmax(0,1fr)_20rem] md:items-start md:gap-10">
-        <div className="min-w-0">
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <h2 id="school-intro-heading" className="text-lg font-semibold">
-              {copy.introHeading}
-            </h2>
-            {sample && (
-              <span className="rounded border border-line px-2 py-0.5 text-[10px] tracking-widest text-muted">
-                {copy.sample}
-              </span>
-            )}
-          </div>
+      <div className={sideBySide ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10' : ''}>
+        <div className="min-w-0 wrap-anywhere">
+          <h2 id="school-intro-heading" className="mb-4 text-lg font-semibold">
+            {copy.introHeading}
+          </h2>
           {entry ? <Markdown text={entry.descriptionMd}
-            className="max-w-3xl text-sm leading-8 text-ink/90 md:text-base md:leading-8" />
-            : <p className="max-w-3xl text-sm leading-8 text-ink/90 md:text-base">{fallbackText}</p>}
+            className="max-w-4xl text-sm leading-8 text-ink/90 md:text-base md:leading-8" />
+            : <div lang={proseLanguage} className="max-w-4xl space-y-4 text-sm leading-8 text-ink/90 md:text-base md:leading-8">
+                {prose.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+              </div>}
         </div>
-        {fields.length > 0 && <aside className="mt-8 min-w-0 md:mt-0" lang={catalogFacts && locale==='ja'?'en':locale}>
+        {fields.length > 0 && <aside className={sideBySide ? 'min-w-0 mt-8 lg:mt-0' : 'min-w-0 mt-8'} lang={catalogFacts && locale==='ja'?'en':locale}>
           <div className="border border-line bg-white/70">
             <p className="border-b border-line bg-ink/[0.04] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
               {copy.infoboxHeading}
             </p>
-
-                <dl>{visible.map(row)}</dl>
-                {rest.length > 0 && (
-                  <details className="border-t border-line">
-                    <summary className="cursor-pointer px-4 py-3 text-xs font-medium">
-                      {copy.more}（{rest.length}）
-                    </summary>
-                    <dl>{rest.map(row)}</dl>
-                  </details>
-                )}
-
+            <dl className={factsLayout}>{visible.map(row)}</dl>
+            {rest.length > 0 && (
+              <details className="border-t border-line">
+                <summary className="cursor-pointer px-4 py-3 text-xs font-medium">
+                  {copy.more}（{rest.length}）
+                </summary>
+                <dl className={factsLayout}>{rest.map(row)}</dl>
+              </details>
+            )}
           </div>
         </aside>}
       </div>

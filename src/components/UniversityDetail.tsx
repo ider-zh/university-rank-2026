@@ -2,7 +2,7 @@ import { bindAlumni } from "../scripts/alumni";
 import { useEffect, useRef, useState } from "react";
 import Infobox from "./Infobox";
 import SchoolHeader, { type Introduction } from "./SchoolHeader";
-import SchoolOverview,{overviewTeaser,type Overview} from './SchoolOverview';
+import type { Overview } from './SchoolOverview';
 import SchoolNews from './SchoolNews';
 import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
@@ -23,7 +23,6 @@ import {
 } from "../lib/catalog-types";
 
 const EMPTY_INTRODUCTION_IDS: string[] = [];
-const SAMPLE_PROFILE = import.meta.env.PUBLIC_SCHOOL_PROFILE_SAMPLE === 'true';
 type ProfileState = 'loading' | 'ok' | 'missing' | 'invalid';
 type Props = {
   locale: Language;
@@ -73,7 +72,7 @@ function AdmissionProfile({ code, locale }: { code:string; locale:Language }) {
     admissionSchools().then(schools => {
       if (!active) return;
       if (!/^[1-9]\d*$/.test(code) || !schools[code]) {
-        location.replace('/' + (locale === 'ja' ? 'zh' : locale) + '/#rankings');
+        location.replace('/zh/#rankings');
         return;
       }
       document.title = schools[code] + ' · UniRank';
@@ -229,24 +228,22 @@ function CatalogProfile({ id, alumniIds, alumniBase, locale:language, baseUrl, r
     ? new Intl.DisplayNames([language], { type: "region" }).of(u.countryCode)
     : "";
   const school = schoolFor(u.id);
-  const teaser=overviewTeaser(overview,locale);
   return (
     <>
       <SchoolHeader name={heroName} englishName={u.names.en} country={country || ""}
-        locale={locale} description={teaser.text||shown.description} descriptionLanguage={teaser.text?teaser.language:shown.descriptionLanguage}
+        locale={locale} description={shown.description} descriptionLanguage={shown.descriptionLanguage}
         website={shown.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
         showSummary={false} />
-      <SchoolProfileView profile={schoolProfile} locale={language} sample={SAMPLE_PROFILE}
-        catalog={shown} qid={id} release={release} fallbackText={teaser.text || shown.description} />
+      <SchoolProfileView profile={schoolProfile} locale={language}
+        catalog={shown} qid={id} release={release} overview={overview} />
       {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
         <Gaokao
           school={school}
           locale={language}
-          countryCode={u.countryCode}
+          countryCode={u.countryCode ?? ''}
           profileApiBase={browserProfileApiBase()}
         />
       )}
-      {!schoolProfile && <SchoolOverview value={overview} locale={locale} />}
       {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={locale} />}
       <Infobox profile={shown} locale={locale} mode="rankings-only" />
       <SchoolGallery id={u.id} locale={language} release={release} />

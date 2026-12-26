@@ -8,7 +8,7 @@ test('static school page reads the profile and suppresses the duplicated introdu
   const page = read('src/pages/[locale]/university/[id].astro');
   assert.match(page, /schoolProfileFor\(catalogRelease, university\.id\)/);
   assert.match(page, /showSummary=\{false\}/);
-  assert.match(page, /\{!schoolProfile && <SchoolOverview/);
+  assert.doesNotMatch(page, /<SchoolOverview/);
   assert.match(page, /mode="rankings-only"/);
   // Japanese route must be generated alongside zh/en.
   assert.match(page, /return \['zh', 'en', 'ja'\]\.flatMap/);
@@ -51,10 +51,13 @@ test('the old catalogue infobox keeps its rankings when a profile supplies the f
   assert.match(infobox, /const showFields = mode === "full"/);
 });
 
-test('no-school-profile builds leave the old introduction untouched', () => {
+test('both routes send the full fallback to the introduction and avoid duplicate teasers', () => {
   const page = read('src/pages/[locale]/university/[id].astro');
-  // Fallback branch still renders SchoolOverview with the verified catalogue text.
-  assert.match(page, /\{!schoolProfile && <SchoolOverview value=\{overview\} locale=\{catalogLocale\} \/>\}/);
+  for (const source of [page, read('src/components/UniversityDetail.tsx')]) {
+    assert.match(source, /overview=\{overview\}/);
+    assert.doesNotMatch(source, /<SchoolOverview|overviewTeaser/);
+  }
+  assert.match(read('src/components/SchoolProfile.tsx'), /prose\.map/);
   assert.match(page, /<SchoolProfileView profile=\{schoolProfile\}/);
   assert.match(page, /refresh client:load/);
   assert.match(page, /<details open [^>]*data-alumni/);

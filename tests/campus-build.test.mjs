@@ -146,6 +146,9 @@ test('production output excludes unlisted WebP hashes and QA badges', { skip }, 
     }
     for (const [i, label] of badges.entries()) {
       if (!bytes.includes(labels[i])) continue;
+      // The operations panel uses 原文確認中 for news, unrelated to the photo badge.
+      if (name === 'system/panel.js' && label === '確認中' &&
+          !bytes.toString().replaceAll('原文確認中', '').includes(label)) continue;
       // A logo's Commons category is "Small images" (plural).
       if (label === 'Small image' && !/\bSmall image\b/.test(bytes.toString())) continue;
       badgeHits.push({ name, label });

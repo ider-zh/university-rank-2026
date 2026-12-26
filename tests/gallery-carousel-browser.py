@@ -1,5 +1,6 @@
 ﻿"""Run from the repository root with Python Playwright and Chromium. No network or site build."""
 import json
+import os
 import subprocess
 
 from playwright.sync_api import sync_playwright
@@ -40,7 +41,7 @@ def main():
                              body=json.dumps(dict(schemaVersion=1, id=qid, release="test", photos=photos)))
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(channel=os.environ.get("CHROMIUM_CHANNEL"))
         page = browser.new_page(viewport=dict(width=390,height=844))
         page.route("**/*", serve)
         page.goto("http://localhost/index.html")
@@ -57,11 +58,42 @@ def main():
             page.wait_for_timeout(75)
             assert h*64 in active.get_attribute("src"), active.get_attribute("src")
 
-        step("b")
+        def progress():
+            return page.locator('#gallery [data-progress]').evaluate(
+                "node => Number(node.style.transform.slice(7,-1))")
+
+        page.clock.fast_forward(2100)
+        toggle.click()
+        frozen = progress()
+        assert 0.30 < frozen < 0.70, frozen
+        step("a")
+        assert progress() == frozen
+        toggle.click()
+        page.clock.fast_forward(1600)
+        assert frozen < progress() < 1
+        page.clock.fast_forward(2300)
+        page.wait_for_timeout(100)
+        assert "b"*64 in active.get_attribute("src")
+        assert progress() < 0.15
         assert "cdn.knogen.com" in active.get_attribute("src")
         step("c")
         step("a")
+        for photo_id in "bca":
+            step(photo_id)
         assert len(calls) == 2, calls
+        page.evaluate("""() => {
+            Object.defineProperty(document, 'hidden', {value:true, configurable:true});
+            document.dispatchEvent(new Event('visibilitychange'));
+        }""")
+        page.wait_for_timeout(80)
+        frozen = progress()
+        step("a")
+        assert progress() == frozen
+        page.evaluate("""() => {
+            delete document.hidden;
+            document.dispatchEvent(new Event('visibilitychange'));
+        }""")
+        page.wait_for_timeout(80)
         toggle.click()
         step("a")
         toggle.click()
@@ -69,7 +101,9 @@ def main():
         active.hover()
         step("b")
         page.mouse.move(0, 0)
-        active.locator("..").focus()
+        toggle.focus()
+        page.keyboard.press("Tab")
+        assert active.locator("..").evaluate("e => e.matches(':focus-visible')")
         step("b")
         active.locator("..").evaluate("e=>e.click()")
         page.locator('dialog[open]').wait_for(timeout=2000)
@@ -86,6 +120,12 @@ def main():
         page.evaluate("showSchool('Q2','en')")
         page.wait_for_timeout(150)
         assert not toggle.count()
+        assert not page.locator('#gallery [aria-current], #gallery [data-progress]').count()
+        assert page.locator('#gallery button:visible').count() == 1
+        active.click()
+        page.locator("dialog[open]").wait_for(timeout=2000)
+        assert page.locator("dialog button").count() == 1
+        page.keyboard.press("Escape")
         step("a")
         browser.close()
 

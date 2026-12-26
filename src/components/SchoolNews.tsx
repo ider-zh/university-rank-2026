@@ -57,9 +57,7 @@ export async function loadNews(id: string, apiBase: string, signal: AbortSignal)
     if (signal.aborted || data?.schemaVersion !== 1 || data.entityId !== id
       || !Array.isArray(data.items) || !data.items.length || !utcTime(data.updatedAt)) return [];
     const items: NewsItem[] = data.items.filter(validItem);
-    return items
-      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
-      .slice(0, 5);
+    return items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
   } catch {
     // News is optional. A failed request must leave the rest of the profile intact.
     return [];
@@ -161,12 +159,12 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
           {translated ? entry.title : item.title} <span aria-hidden="true" className="text-sm text-accent">↗</span>
         </span>
         {summary && <span lang={locale} dir="auto"
-          className="mt-2 line-clamp-2 text-sm leading-6 text-muted" data-news-summary>{summary}</span>}
-        <span className="mt-2 flex min-w-0 items-baseline gap-2 text-xs leading-5 text-muted sm:gap-3">
+          className="mt-2 block text-sm leading-6 text-muted" data-news-summary>{summary}</span>}
+        <span className="mt-2 flex flex-wrap min-w-0 items-baseline gap-2 text-xs leading-5 text-muted sm:gap-3">
           <time dateTime={item.publishedAt} title={dates.format(new Date(item.publishedAt))}
             className="shrink-0 whitespace-nowrap font-semibold text-accent tabular-nums">{relativeDay(item.publishedAt, locale, now)}</time>
-          {author && <bdi data-news-author className="min-w-0 max-w-[52%] truncate sm:max-w-[65%]">{author}</bdi>}
-          {!translated && !sameLanguage && <span className="min-w-0 truncate">{languages.of(original.baseName) || item.language}</span>}
+          {author && <bdi data-news-author className="min-w-0 wrap-anywhere">{author}</bdi>}
+          {!translated && !sameLanguage && <span className="min-w-0 wrap-anywhere">{languages.of(original.baseName) || item.language}</span>}
         </span>
         <span className="sr-only">{copy.open}</span>
       </a>

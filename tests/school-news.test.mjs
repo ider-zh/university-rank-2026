@@ -100,7 +100,7 @@ test('invalid or unavailable feeds leave no heading, anchor or empty panel', asy
   while (replies.length) assert.equal(render(await request(), 'zh'), '');
 });
 
-test('unsafe links and malformed entries are removed before picking the five newest articles', async t => {
+test('unsafe links and malformed entries are removed and all valid articles are sorted newest first', async t => {
   const invalid = [
     null, { source: ' ' }, { sourceType: 'ad' }, { language: 'bad_tag' }, { title: '' },
     { publishedAt: '2026-02-30T15:00:00Z' }, { publishedAt: '2026-12-01' },
@@ -111,7 +111,7 @@ test('unsafe links and malformed entries are removed before picking the five new
     ...item, url: item.url + day, title: String(day), publishedAt: '2026-10-0' + day + 'T00:00:00Z',
   }));
   t.mock.method(globalThis, 'fetch', async () => Response.json({ ...feed, items: [...invalid, ...articles] }));
-  assert.deepEqual((await request()).map(entry => entry.title), ['6', '5', '4', '3', '2']);
+  assert.deepEqual((await request()).map(entry => entry.title), ['6', '5', '4', '3', '2', '1']);
 });
 
 test('fallback keeps original text, exact timestamp, local date, language and safe link', () => {
@@ -140,7 +140,8 @@ test('summaries use the site locale, preserve bylines, and leave no placeholders
   for (const [locale, phrase] of [['en','Campus announcement'],['ja','キャンパスのお知らせ'],['zh','校园公告']]) {
     const html = render([article],locale);
     assert.ok(html.includes(phrase));
-    assert.match(html,/line-clamp-2.*<time .*shrink-0.*data-news-author.*truncate.*First Last/);
+    assert.match(html,/data-news-summary.*<time .*shrink-0.*data-news-author.*First Last/);
+    assert.doesNotMatch(html,/line-clamp|truncate/);
     assert.doesNotMatch(render([item],locale),/data-news-author|data-news-summary/);
   }
   assert.doesNotMatch(render([{...article,summaryTranslations:null}], 'zh'), /data-news-summary/);
