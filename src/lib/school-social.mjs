@@ -4,11 +4,12 @@ const profiles = {
   youtube: /^https:\/\/www\.youtube\.com\/(?:channel\/UC[\w-]{22}|@[\w][\w.-]{1,28}[\w])$/,
   x: /^https:\/\/x\.com\/\w{1,15}$/,
   instagram: /^https:\/\/www\.instagram\.com\/(?!.*\.\.)\w(?:[\w.]{0,28}\w)?$/,
-  facebook: /^https:\/\/www\.facebook\.com\/[A-Za-z0-9](?:[A-Za-z0-9.]{3,48}[A-Za-z0-9])$/,
+  facebook: /^https:\/\/www\.facebook\.com\/(?!.*\.\.)[A-Za-z0-9][A-Za-z0-9.]{0,48}[A-Za-z0-9]$/,
   bilibili: /^https:\/\/space\.bilibili\.com\/[1-9]\d{0,19}$/,
   weibo: /^https:\/\/weibo\.com\/u\/[1-9]\d{0,19}$/,
 };
 const reserved = new Set([
+  'me', 'id', 'fb', 'app', 'apps', 'ad', 'go', 'pg', 'live', 'link', 'links', 'more', 'bookmarks',
   'about', 'accounts', 'api', 'business', 'create', 'developers', 'direct', 'events', 'explore',
   'feed', 'groups', 'hashtag', 'help', 'home', 'i', 'intent', 'legal', 'login', 'logout',
   'marketplace', 'messages', 'notifications', 'oauth', 'p', 'pages', 'people', 'photo', 'photos',
