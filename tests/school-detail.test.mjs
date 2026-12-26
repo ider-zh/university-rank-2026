@@ -8,11 +8,11 @@ import { displayRank, introductionLead } from '../src/lib/school-detail.mjs';
 import { isSocialLink, requestSocialLinks, validSocialLinks } from '../src/lib/school-social.mjs';
 import { readPublicSocial } from '../src/lib/school-social-node.mjs';
 
-test('site rank uses the default list order and hides missing or malformed numbers', () => {
+test('only a valid admission rank can appear as the site rank, even when sourceRank exists', () => {
   assert.equal(displayRank({ siteRank: 3, sourceRank: 16 }), 3);
-  assert.equal(displayRank({ sourceRank: 8 }), 8);
-  for (const siteRank of [undefined, 0, -2, NaN, Infinity, '1', 1.1]) {
-    assert.equal(displayRank({ siteRank }), undefined);
+  assert.equal(displayRank({ sourceRank: 8 }), undefined);
+  for (const siteRank of [undefined, null, 0, -2, NaN, Infinity, '1', 1.1]) {
+    assert.equal(displayRank({ siteRank, sourceRank: 8 }), undefined);
   }
 });
 

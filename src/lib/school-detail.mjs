@@ -1,9 +1,8 @@
-/** Same default ordering as rankUniversities, never a URL parameter or a made-up rank.
- * @param {{siteRank?:number, sourceRank?:number}} university
+/** Only the rank assigned after admission belongs under the UniRank label.
+ * @param {{siteRank?:number}} university
  */
-export function displayRank({siteRank, sourceRank}) {
-  const value = siteRank ?? sourceRank;
-  return Number.isSafeInteger(value) && value > 0 ? value : undefined;
+export function displayRank({siteRank}) {
+  return typeof siteRank === 'number' && Number.isSafeInteger(siteRank) && siteRank > 0 ? siteRank : undefined;
 }
 
 /** Prefer a paragraph, then a sentence. Never slice through a word, URL or emphasis.
