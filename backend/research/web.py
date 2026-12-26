@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import time
 from urllib.parse import parse_qs, quote, urljoin, urlsplit
 
 from . import remote_web
@@ -51,7 +52,8 @@ def search_url(query, site, language="zh", domain=None):
         if not re.fullmatch("[a-z0-9.-]+", domain):
             raise Fault("invalid-domain")
         safe("https://" + domain)
-        query = "site:" + domain + " " + query
+        if not query.lower().startswith("site:" + domain + " "):
+            query = "site:" + domain + " " + query
     if key == "searx":
         origin = os.getenv("RESEARCH_SEARX", "").rstrip("/")
         if not origin or urlsplit(origin).path or "?" in origin:
@@ -69,28 +71,49 @@ def remote(host, spec):
         raise Fault("ssh-alias")
     # Ship a reviewed, fixed reader. Data is never interpolated into a shell command.
     program = Path(remote_web.__file__).read_text(encoding="utf8") + "\nmain(json.loads(" + repr(json.dumps(spec)) + "))\n"
-    try:
-        proc = subprocess.run(["ssh", "-T", "-oBatchMode=yes", "-oStrictHostKeyChecking=yes",
-                               "-oConnectTimeout=6", host, "timeout 115s python3 -I -B -"],
-                              input=program.encode(), capture_output=True, timeout=125)
-    except subprocess.TimeoutExpired:
-        raise Fault("timeout") from None
-    except OSError:
-        raise Fault("ssh-missing") from None
-    if proc.returncode:
+    # Retry only if OpenSSH positively identifies a pre-banner close. Once the
+    # server has announced its protocol, delivery is uncertain. Never replay it.
+    for attempt in range(2):
+        try:
+            proc = subprocess.run(["ssh", "-v", "-T", "-oBatchMode=yes", "-oStrictHostKeyChecking=yes",
+                                   "-oConnectTimeout=6", host, "timeout 115s python3 -I -B -"],
+                                  input=program.encode(), capture_output=True, timeout=125)
+        except subprocess.TimeoutExpired:
+            raise Fault("timeout") from None
+        except OSError:
+            raise Fault("ssh-missing") from None
+        if not proc.returncode:
+            break
+        log = (proc.stderr or b"").lower()
+        if (proc.returncode == 255 and not proc.stdout and b"local version string" in log
+                and b"remote protocol version" not in log and b"authenticated to " not in log
+                and b"sending command:" not in log
+                and (b"connection closed" in log or b"exceeded maxstartups" in log
+                     or b"kex_exchange_identification: banner line 0: not allowed at this time" in log)):
+            if not attempt:
+                time.sleep(2)
+                continue
+            raise Fault("ssh-preauth-closed")
+        if b"permission denied" in log or b"host key verification failed" in log:
+            raise Fault("ssh-auth-or-host-key")
         raise Fault("timeout" if proc.returncode == 124 else "ssh-error")
     try:
         response = json.loads(proc.stdout)
         if not isinstance(response, dict) or "state" not in response:
             raise ValueError()
+        if attempt:
+            response["ssh_preauth_closes"] = attempt
         return response
     except ValueError:
         raise Fault("remote-protocol") from None
 
 
-def parse_html(raw, final, engine=None):
+def parse_html(raw, final, engine=None, *, status=200):
     from bs4 import BeautifulSoup
 
+    if (re.search(r"/(?:captcha|recaptcha)(?:/|$)", urlsplit(final).path, re.I)
+            or status == 202 and b"waf" in raw[:16384].lower()):
+        return dict(state="challenge")
     soup = BeautifulSoup(raw.decode("utf8", errors="replace"), "html.parser")
     for node in soup.select("script,style,template,noscript,svg"):
         node.decompose()
@@ -100,7 +123,7 @@ def parse_html(raw, final, engine=None):
                  body.get_text("\n", strip=True))[:30000]
     sample = (title + "\n" + text[:1600]).lower()
     blocked = [
-        ("challenge", r"unusual traffic|captcha|verify you are human|just a moment\.\.\.|security verification|百度安全验证|请输入验证码|人机验证|are you a robot|select all squares"),
+        ("challenge", r"unusual traffic|captcha|verify you are human|just a moment\.\.\.|security verification|百度安全验证|请输入验证码|此验证码用于确认|验证码[：:]|人机验证|are you a robot|select all squares"),
         ("rate-limit", r"too many requests|rate limit exceeded|访问过于频繁"),
         ("auth-required", r"sign in to continue|access key required|请先登录|登录后继续|^sign in [|–-]"),
         ("forbidden", r"access denied|403 forbidden|无权访问"),
@@ -109,8 +132,6 @@ def parse_html(raw, final, engine=None):
     for code, pattern in blocked:
         if re.search(pattern, sample):
             return dict(state=code)
-    if not text:
-        return dict(state="empty")
     if engine and re.search(r"no results (?:found|for)|did not match any documents|没有找到与|未找到相关结果|找不到和您查询", sample):
         return dict(state="no-results")
     links, hits, seen = [], [], set()
@@ -126,6 +147,15 @@ def parse_html(raw, final, engine=None):
         except (Fault, ValueError):
             continue
         links.append([label, target])
+    for embed in body.select("iframe[src], embed[src], object[data]")[:20]:
+        try:
+            target = safe(urljoin(final, embed.get("src") or embed.get("data")).split("#", 1)[0])
+            if urlsplit(target).path.lower().endswith(".pdf"):
+                links.append(["PDF", target])
+        except (Fault, ValueError):
+            continue
+    if not text and (engine or not links):
+        return dict(state="empty")
     if engine:
         for a in body.select(SELECTORS.get(engine, GENERIC)):
             if not a.has_attr("href"):
@@ -160,8 +190,9 @@ def parse_html(raw, final, engine=None):
 
 
 class Web:
-    def __init__(self, host, store=None):
+    def __init__(self, host, store=None, *, transport=None):
         self.host, self.store = host, store
+        self.transport = transport or remote
 
     def search(self, query, site="baidu", language="zh", domain=None):
         engine, url, wait = search_url(query, site, language, domain)
@@ -190,30 +221,36 @@ class Web:
             if urlsplit(safe(referrer)).hostname != urlsplit(url).hostname:
                 raise Fault("referrer-denied")
             spec["referrer"] = referrer
-        result = remote(self.host, spec)
+        result = self.transport(self.host, spec)
         evidence = dict(requested=url, mode=mode, engine=engine, language=language, wait=wait,
                         attempts=result["attempts"], status=result.get("status"),
                         at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
         if referrer:
             evidence["parent"] = referrer
+        if result.get("ssh_preauth_closes"):
+            evidence["ssh_preauth_closes"] = result["ssh_preauth_closes"]
         if result["state"] != "ok":
             return dict(state=result["state"], evidence=evidence)
         raw = base64.b64decode(result["data"], validate=True)
         if not 0 < len(raw) <= MAX_BYTES:
             raise Fault("size")
-        final = safe(result["url"])
+        # Verification redirects may contain IP addresses and opaque identifiers.
+        dest = result["url"]
+        if re.search(r"/(?:captcha|recaptcha)(?:/|$)", urlsplit(dest).path, re.I):
+            dest = dest.split("?", 1)[0].split("#", 1)[0]
+        final = safe(dest)
         evidence.update(url=final, hops=result["hops"], bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
         if mode == "document":
             if not raw.startswith(b"%PDF-") or b"%%EOF" not in raw[-4096:]:
                 if b"<html" in raw[:1024].lower():
-                    state = parse_html(raw, final)["state"]
+                    state = parse_html(raw, final, status=result["status"])["state"]
                     if state != "ok":
                         return dict(state=state, evidence=evidence)
                 return dict(state="not-pdf", evidence=evidence)
             if self.store:
                 evidence["object"] = self.store.raw(raw)
             return dict(state="ok", data=raw, evidence=evidence)
-        page = parse_html(raw, final, engine)
+        page = parse_html(raw, final, engine, status=result["status"])
         if self.store and page.get("text"):
             evidence["text_sha256"] = self.store.raw(page["text"].encode())
         return dict(page, url=final, evidence=evidence)
@@ -222,10 +259,10 @@ class Web:
         return self.fetch(url, mode="document", referrer=referrer, language=language)
 
 
-def read_task(store, host, action, value, options, batch):
+def read_task(store, host, action, value, options, batch, *, transport=None):
     """Keep command receipts in the existing Harness, outside fact and memory tables."""
     from .store import digest
-    client = Web(host, store)
+    client = Web(host, store, transport=transport)
     registry = Registry("web", search=client.search, fetch=client.fetch,
                         download=client.download, reverse=client.reverse)
     key, token, prior = store.claim({"role": "web", "action": action,
@@ -244,6 +281,9 @@ def read_task(store, host, action, value, options, batch):
                         raise Fault("page-range")
                     text = clean(doc.pages[page-1].extract_text() or "")[:30000]
                     result["evidence"].update(page=page, pages=len(doc.pages))
+                    created = re.match(r"^(?:D:)?(\d{4})", str((doc.metadata or {}).get("CreationDate", "")))
+                    if created:
+                        result["evidence"]["pdf_created_year"] = int(created[1])
                     if text:
                         result["text"] = text
                         result["evidence"]["page_sha256"] = store.raw(text.encode())
@@ -260,7 +300,10 @@ def read_task(store, host, action, value, options, batch):
         if action == "search":
             result.pop("links", None)
         elif "links" in result:
-            result["links"] = result["links"][:40]
+            links = result["links"]
+            relevant = [row for row in links if re.search(
+                "预算|决算|财务|信息公开|附件|下载|\\.pdf", " ".join(row), re.I)]
+            result["links"] = (relevant + [row for row in links if row not in relevant])[:40]
     except Fault as error:
         result = dict(state="error", reason=str(error))
     result.update(task=key, action=action)

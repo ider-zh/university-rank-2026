@@ -81,6 +81,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # NDJSON receipts must remain readable through a Windows GBK pipe too.
+    sys.stdout.reconfigure(encoding="utf-8")
     os.umask(0o077)
     try:
         result = main()

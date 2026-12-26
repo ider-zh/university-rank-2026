@@ -1,0 +1,932 @@
+{
+  "model": "qwen4-35b-a3b",
+  "cli": "OpenCode 1.14.50",
+  "host": "227",
+  "started_unix": 1798248956.9225278,
+  "prompt_sha256": "4f444d65480f30ff18dc8d68c1fdc6f4023162a9bd0bade19ed9b03016458383",
+  "exit_code": 0,
+  "elapsed_s": 259.031,
+  "session_sha256": [
+    "cc8a223cb6e48535aff8b58e3ac23d5bcb7606be9f9818f53fb4c2fac2ac3d49"
+  ],
+  "files": {
+    "workspace/.agents/skills/unirank-research/SKILL.md": "b493849749ac70280ee15138b3a951fcc1dcb114592288d4b6d7a3fde2ee0be7",
+    "reader.py": "43f8b134041a879d466c75cce586744e72c589c5a938b11d391faafc3dc3eacc",
+    "trial.py": "a29ebee22221b011fce5658146f7c3bb23ae543350b1a63ba5de68cd5f30b608",
+    "workspace/backend/research/web.py": "a15c92a092f061a7cf95243351c0bfda8166077669151dbbb4d58770e663465d",
+    "workspace/backend/research/remote_web.py": "e9802dff0eccce079bd6953ee5c3a95940934769ac3ead1eab2e256b6c69e3b6",
+    "audit/events.jsonl": "60d5d04389750454fcaf364b1889d3b811e77a03785086dfd68d570a26c17e81",
+    "audit/timeline.jsonl": "2d30f7035caaf21ddc47d793c2ee5e83b763f7e671428480a4383393199899ca"
+  },
+  "requests": [
+    {
+      "n": 1,
+      "sent_s": 1.313,
+      "body_sha256": "20026ad83ea2931cc769ce44c6a1904559daece7d57864835a5011fa16fb3488",
+      "status": 200,
+      "request_sha256": "7bef64d09e1dcb59105dd9b5eeddb0b9dba44b8879f4c3683a891b910b58faa7",
+      "headers_s": 2.728,
+      "first_bytes_s": 2.728,
+      "end_s": 6.65,
+      "finish": "tool-calls",
+      "tokens": {
+        "total": 3444,
+        "input": 3214,
+        "output": 29,
+        "reasoning": 201,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      },
+      "cost": 0,
+      "finish_s": 6.714,
+      "gateway": {
+        "end": 1798248963,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 3214,
+        "completion": 230,
+        "quota": 129150,
+        "use_time": 5,
+        "cache": 0,
+        "state": "ok"
+      }
+    },
+    {
+      "n": 2,
+      "sent_s": 6.732,
+      "body_sha256": "81a3bac9fba2029aaf93e4386a27bb3114cb15460aea107b99f8026180faca66",
+      "status": 200,
+      "request_sha256": "3d777f42c10bcfeadf0f349e9f7241eade39576335a15945d400ead181b9e9f8",
+      "headers_s": 8.484,
+      "first_bytes_s": 8.484,
+      "end_s": 12.481,
+      "finish": "tool-calls",
+      "tokens": {
+        "total": 4518,
+        "input": 817,
+        "output": 98,
+        "reasoning": 160,
+        "cache": {
+          "write": 0,
+          "read": 3443
+        }
+      },
+      "cost": 0,
+      "finish_s": 13.821,
+      "gateway": {
+        "end": 1798248969,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 4260,
+        "completion": 258,
+        "quota": 169425,
+        "use_time": 6,
+        "cache": 3443,
+        "state": "ok"
+      }
+    },
+    {
+      "n": 3,
+      "sent_s": 13.834,
+      "body_sha256": "4896418484313ad048a6507afbf9331fc1548e428976c1e10c9806884ce788e2",
+      "status": 200,
+      "request_sha256": "8990483d085f98f3120a2c39bb6f25994645348bbb71975d365779347242287b",
+      "headers_s": 19.623,
+      "first_bytes_s": 19.624,
+      "end_s": 25.947,
+      "finish": "tool-calls",
+      "tokens": {
+        "total": 6321,
+        "input": 1417,
+        "output": 85,
+        "reasoning": 302,
+        "cache": {
+          "write": 0,
+          "read": 4517
+        }
+      },
+      "cost": 0,
+      "finish_s": 27.035,
+      "gateway": {
+        "end": 1798248982,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 5934,
+        "completion": 387,
+        "quota": 237038,
+        "use_time": 12,
+        "cache": 4517,
+        "state": "ok"
+      }
+    },
+    {
+      "n": 4,
+      "sent_s": 27.05,
+      "body_sha256": "25a21e23c6ca82389085d8a3743e1d291ed42b300b4a389e1afbb52adeb0f87f",
+      "status": 200,
+      "request_sha256": "5586666e5bdf64a46583abcaa44f29f428527e81b4564c8de522266b0b354503",
+      "headers_s": 28.203,
+      "first_bytes_s": 28.204,
+      "end_s": 30.171,
+      "finish": "tool-calls",
+      "tokens": {
+        "total": 7345,
+        "input": 901,
+        "output": 46,
+        "reasoning": 78,
+        "cache": {
+          "write": 0,
+          "read": 6320
+        }
+      },
+      "cost": 0,
+      "finish_s": 30.779,
+      "gateway": {
+        "end": 1798248987,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 7221,
+        "completion": 124,
+        "quota": 275438,
+        "use_time": 4,
+        "cache": 6320,
+        "state": "ok"
+      }
+    },
+    {
+      "n": 5,
+      "sent_s": 30.791,
+      "body_sha256": "6a0143e292069722acb01f20184fe77b70c143f23663c208bb89a8997230ea5c",
+      "status": 200,
+      "request_sha256": "2a7ec5801a0fb78a271d46339fe83c94e19fa811f9d631b1dec77bbfc93bb258",
+      "headers_s": 31.936,
+      "first_bytes_s": 31.937,
+      "end_s": 54.9,
+      "finish": "tool-calls",
+      "tokens": {
+        "total": 8287,
+        "input": 362,
+        "output": 189,
+        "reasoning": 392,
+        "cache": {
+          "write": 0,
+          "read": 7344
+        }
+      },
+      "cost": 0,
+      "finish_s": 158.102,
+      "gateway": {
+        "end": 1798249011,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 7706,
+        "completion": 581,
+        "quota": 310763,
+        "use_time": 24,
+        "cache": 7344,
+        "state": "ok"
+      }
+    },
+    {
+      "n": 6,
+      "sent_s": 158.122,
+      "body_sha256": "7159803d8c90398f9f7b29cc051764a15acb9be9d93f9c04b67a0adfabf7fbe2",
+      "status": 200,
+      "request_sha256": "ac063f1137bc4a5cff338afd84390b93164a7179946c73497ff83cbe704dbf9c",
+      "headers_s": 163.082,
+      "first_bytes_s": 163.082,
+      "end_s": 180.167,
+      "finish": "tool-calls",
+      "tokens": {
+        "total": 10424,
+        "input": 1104,
+        "output": 191,
+        "reasoning": 843,
+        "cache": {
+          "write": 0,
+          "read": 8286
+        }
+      },
+      "cost": 0,
+      "finish_s": 180.204,
+      "gateway": {
+        "end": 1798249137,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 9390,
+        "completion": 1034,
+        "quota": 390900,
+        "use_time": 22,
+        "cache": 8286,
+        "state": "ok"
+      }
+    },
+    {
+      "n": 7,
+      "sent_s": 180.229,
+      "body_sha256": "4c025297091c9351118f93fff39d797a6145342b54d69dc927a2668aaa0d7574",
+      "status": 200,
+      "request_sha256": "8f782a1bd44a9f70472070fa6d6c0fc215262f57b374f24548d4b25881419388",
+      "headers_s": 182.963,
+      "first_bytes_s": 182.964,
+      "end_s": 192.69,
+      "finish": "tool-calls",
+      "tokens": {
+        "total": 13401,
+        "input": 2387,
+        "output": 141,
+        "reasoning": 450,
+        "cache": {
+          "write": 0,
+          "read": 10423
+        }
+      },
+      "cost": 0,
+      "finish_s": 192.703,
+      "gateway": {
+        "end": 1798249149,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 12810,
+        "completion": 591,
+        "quota": 502538,
+        "use_time": 12,
+        "cache": 10423,
+        "state": "ok"
+      }
+    },
+    {
+      "n": 8,
+      "sent_s": 192.725,
+      "body_sha256": "acbc397258a24396cb4a3040aea526785ade4bb78076585f5463a6dc0af25916",
+      "status": 200,
+      "request_sha256": "bbf180a67845b9d0811a3b10ad62f5d14757b73322d6fb1294ee9ec3e3844378",
+      "headers_s": 196.246,
+      "first_bytes_s": 196.246,
+      "end_s": 202.143,
+      "finish": "tool-calls",
+      "tokens": {
+        "total": 14882,
+        "input": 1104,
+        "output": 74,
+        "reasoning": 304,
+        "cache": {
+          "write": 0,
+          "read": 13400
+        }
+      },
+      "cost": 0,
+      "finish_s": 203.101,
+      "gateway": {
+        "end": 1798249159,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 14504,
+        "completion": 378,
+        "quota": 558075,
+        "use_time": 10,
+        "cache": 13400,
+        "state": "ok"
+      }
+    },
+    {
+      "n": 9,
+      "sent_s": 203.117,
+      "body_sha256": "d31acd052b2b2f9660f59c9fbe6af7193d40e3c0b6f78cd7b6909fc1596c9dd8",
+      "status": 200,
+      "request_sha256": "97bc3ffe9859db8d288553c9e813d4e705b140a130457ab1cfcd8b752619b973",
+      "headers_s": 205.871,
+      "first_bytes_s": 205.872,
+      "end_s": 258.52,
+      "finish": "stop",
+      "tokens": {
+        "total": 21501,
+        "input": 3159,
+        "output": 1266,
+        "reasoning": 2195,
+        "cache": {
+          "write": 0,
+          "read": 14881
+        }
+      },
+      "cost": 0,
+      "finish_s": 258.551,
+      "source": "session_db",
+      "gateway": {
+        "end": 1798249215,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 18040,
+        "completion": 3461,
+        "quota": 806288,
+        "use_time": 56,
+        "cache": 14881,
+        "state": "ok"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "tool": "skill",
+      "state": "completed",
+      "call_sha256": "94496184bd5ff4306ea53f2cdf7bd8695e0a9c2638b1ac2f017fb1c94b5ca7c8",
+      "at_s": 6.702,
+      "step": 1,
+      "start_s": 6.681,
+      "end_s": 6.7,
+      "name": "unirank-research",
+      "loaded": true
+    },
+    {
+      "tool": "research_search",
+      "state": "ok",
+      "call_sha256": "b4a2e78bc883e7f0d8311ff3d0ecf788e2c8f3ff8ad4ac8a8e29d98f799d04d7",
+      "at_s": 13.123,
+      "step": 2,
+      "start_s": 12.092,
+      "end_s": 13.121,
+      "task": "125e24ffa09c86ef7295183e40f7cf6b7ff040bd87d46aadcb24c3b2a7653026",
+      "action": "search",
+      "reused": false,
+      "opencode_status": "completed",
+      "query": "四川大学 2026 年度部门预算 信息公开",
+      "site": "bing",
+      "domain": "scu.edu.cn"
+    },
+    {
+      "tool": "research_fetch",
+      "state": "error",
+      "call_sha256": "b9cb5b10cc312076c3e484c88d2e8650a705ff29d83d7b773abdd1e2665710e2",
+      "at_s": 13.811,
+      "step": 2,
+      "start_s": 12.495,
+      "end_s": 13.81,
+      "task": "eaf16d37f546da516c1258dcb9cbf91356b01131f5d559ab8aca1201184a83d4",
+      "action": "fetch",
+      "reason": "empty",
+      "reused": false,
+      "opencode_status": "completed"
+    },
+    {
+      "tool": "research_search",
+      "state": "ok",
+      "call_sha256": "9659e62b245c1a70e8e3e088c55d8cac820a9991ef27594ee880f60e6d0988dd",
+      "at_s": 27.024,
+      "step": 3,
+      "start_s": 25.952,
+      "end_s": 27.023,
+      "task": "7e8ad96b31294c0fe29932eed09af76e3c8ef028198e9b996058a8818d2d2ab7",
+      "action": "search",
+      "reused": false,
+      "opencode_status": "completed",
+      "query": "四川大学 2026 部门预算",
+      "site": "sogou",
+      "domain": "xxgk.scu.edu.cn"
+    },
+    {
+      "tool": "research_fetch",
+      "state": "error",
+      "call_sha256": "1a03340bb3460a28a98e9cb0f7b12cba4ee768b48c2c199a38135062a4723a4a",
+      "at_s": 30.769,
+      "step": 4,
+      "start_s": 30.169,
+      "end_s": 30.767,
+      "task": "e6b68d0ad2791efe33eec6432054e93d55d8afa75a567db4b3911b8c41d29fb4",
+      "action": "fetch",
+      "reason": "empty",
+      "reused": false,
+      "opencode_status": "completed"
+    },
+    {
+      "tool": "research_download",
+      "state": "ok",
+      "call_sha256": "a21267cbf51c4e61413719cfe36ad34191432d82f3f15784073bd393f1988e25",
+      "at_s": 157.656,
+      "step": 5,
+      "start_s": 54.551,
+      "end_s": 157.644,
+      "task": "b259d9846422291e88cc1607ed63cd7e089634c6e300359f4c8b2d28da13a773",
+      "action": "download",
+      "reused": false,
+      "opencode_status": "completed"
+    },
+    {
+      "tool": "research_download",
+      "state": "ok",
+      "call_sha256": "c3d7bfc2d3739ebac998f460a3bf2582913b6b697fa390836730ba0ad2b90b68",
+      "at_s": 158.085,
+      "step": 5,
+      "start_s": 157.62,
+      "end_s": 158.083,
+      "task": "c007bb728fa7a2096fbcc764e7947f4b947acb67d2b31de57274385b6ad31de2",
+      "action": "download",
+      "reused": false,
+      "opencode_status": "completed"
+    },
+    {
+      "tool": "research_search",
+      "state": "ok",
+      "call_sha256": "cd08f29bf8f7ec9145ba51499c0787003d8283ff2be6ee36d502748492438025",
+      "at_s": 180.11,
+      "step": 6,
+      "start_s": 178.802,
+      "end_s": 180.109,
+      "task": "e870c46826ae8f0c8fd8edc42b4221baa7a31f38a9f57051552d43abf695a47a",
+      "action": "search",
+      "reused": false,
+      "opencode_status": "completed",
+      "query": "site:xxgk.scu.edu.cn 四川大学 收支预算总表 2026",
+      "site": "sogou",
+      "domain": "xxgk.scu.edu.cn"
+    },
+    {
+      "tool": "research_download",
+      "state": "ok",
+      "call_sha256": "e397905bb71f5fd54ff97ec8136ef6c8c2b6184f8f0875ac7c0c606d83b4e6c5",
+      "at_s": 180.188,
+      "step": 6,
+      "start_s": 180.165,
+      "end_s": 180.186,
+      "task": "c007bb728fa7a2096fbcc764e7947f4b947acb67d2b31de57274385b6ad31de2",
+      "action": "download",
+      "reused": true,
+      "opencode_status": "completed",
+      "page": 1
+    },
+    {
+      "tool": "research_download",
+      "state": "ok",
+      "call_sha256": "16ad46bde74ef35f6aebacd12464475c3f1b26fcd230cffd508b62c1974d9dbb",
+      "at_s": 192.604,
+      "step": 7,
+      "start_s": 192.101,
+      "end_s": 192.602,
+      "task": "ae70fd23a4ad646eb2000fd1c2e0f2604c6cf31771b1611a8e88ce40895a2f08",
+      "action": "download",
+      "reused": false,
+      "opencode_status": "completed",
+      "page": 1
+    },
+    {
+      "tool": "research_fetch",
+      "state": "error",
+      "call_sha256": "b94c4d868dfee0caf26469f2d19762f5399a4b0d17f5033ec12775b0dcdd29cc",
+      "at_s": 192.691,
+      "step": 7,
+      "start_s": 192.687,
+      "end_s": 192.69,
+      "task": "e6b68d0ad2791efe33eec6432054e93d55d8afa75a567db4b3911b8c41d29fb4",
+      "action": "fetch",
+      "reason": "empty",
+      "reused": true,
+      "opencode_status": "completed"
+    },
+    {
+      "tool": "research_search",
+      "state": "ok",
+      "call_sha256": "dc586dff8630e6879216a37feda9e2af97d609b3e2a429f12a1daf8327672d2c",
+      "at_s": 203.09,
+      "step": 8,
+      "start_s": 202.151,
+      "end_s": 203.088,
+      "task": "c122a63fdb75e83ea18be31e11be5f1c7c8cda7712b51740e56dbf885e8fdecb",
+      "action": "search",
+      "reused": false,
+      "opencode_status": "completed",
+      "query": "四川大学 2026年度部门预算 编制说明 附属医院 编制范围",
+      "site": "360",
+      "domain": "xxgk.scu.edu.cn"
+    }
+  ],
+  "evidence": {
+    "125e24ffa09c86ef7295183e40f7cf6b7ff040bd87d46aadcb24c3b2a7653026": {
+      "state": "ok",
+      "action": "search",
+      "at": "2026-12-26T01:36:09+00:00",
+      "attempts": [
+        {
+          "ms": 730,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "mode": "browser",
+      "language": "zh-CN",
+      "status": 200,
+      "sha256": "f0ac7b7e7717ff26c2b15cf6ecefd0bebe22a1785f05dbedbd4dbf57c4780599",
+      "text_sha256": "80d71ff73330b53f0379370884d6fed65563006e9dd140a4c7ae9aef29222c19",
+      "bytes": 107512,
+      "engine": "bing",
+      "wait": "done",
+      "rows": 10,
+      "scu": []
+    },
+    "eaf16d37f546da516c1258dcb9cbf91356b01131f5d559ab8aca1201184a83d4": {
+      "state": "error",
+      "reason": "empty",
+      "action": "fetch",
+      "at": "2026-12-26T01:36:10+00:00",
+      "attempts": [
+        {
+          "ms": 627,
+          "route": "direct",
+          "state": "ok",
+          "status": 202
+        }
+      ],
+      "mode": "browser",
+      "language": "zh-CN",
+      "status": 202,
+      "sha256": "23aa8d1f6aa601bb683d065852a1f3d3e507d5433481e4d3fc7e3587fcb6ea80",
+      "bytes": 319,
+      "engine": null,
+      "wait": "done",
+      "url": "https://xxgk.scu.edu.cn/",
+      "requested": "https://xxgk.scu.edu.cn/"
+    },
+    "7e8ad96b31294c0fe29932eed09af76e3c8ef028198e9b996058a8818d2d2ab7": {
+      "state": "ok",
+      "action": "search",
+      "at": "2026-12-26T01:36:23+00:00",
+      "attempts": [
+        {
+          "ms": 995,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "mode": "browser",
+      "language": "zh-CN",
+      "status": 200,
+      "sha256": "4e861b8f07cf1c27ec65cb8d6c6bcfd170fb0aaa565810c50015ded2ebb6eb93",
+      "text_sha256": "b18373576e5fecff55a479541a343ebe00eb749b3a86397a58b2af87acceebf9",
+      "bytes": 489213,
+      "engine": "sogou",
+      "wait": "done",
+      "rows": 4,
+      "scu": [
+        {
+          "title": "四川大学2026年度部门预算 -信息公开网",
+          "url": "https://xxgk.scu.edu.cn/info/1152/6537.htm"
+        },
+        {
+          "title": "四川大学 财政拨款支出 预算 表",
+          "url": "https://xxgk.scu.edu.cn/__local/6/A9/2C/2BC0BABB88659F07184460DE54A_504F7675_F7EE.pdf"
+        },
+        {
+          "title": "四川大学 支出 预算 表",
+          "url": "https://xxgk.scu.edu.cn/__local/4/77/5F/06998B90DCDCBDAA18E41106C54_A225B90D_FD6C.pdf"
+        }
+      ]
+    },
+    "e6b68d0ad2791efe33eec6432054e93d55d8afa75a567db4b3911b8c41d29fb4": {
+      "state": "error",
+      "reason": "empty",
+      "action": "fetch",
+      "at": "2026-12-26T01:36:27+00:00",
+      "attempts": [
+        {
+          "ms": 589,
+          "route": "direct",
+          "state": "ok",
+          "status": 202
+        }
+      ],
+      "mode": "browser",
+      "language": "zh-CN",
+      "status": 202,
+      "sha256": "23aa8d1f6aa601bb683d065852a1f3d3e507d5433481e4d3fc7e3587fcb6ea80",
+      "bytes": 319,
+      "engine": null,
+      "wait": "done",
+      "url": "https://xxgk.scu.edu.cn/info/1152/6537.htm",
+      "requested": "https://xxgk.scu.edu.cn/info/1152/6537.htm"
+    },
+    "b259d9846422291e88cc1607ed63cd7e089634c6e300359f4c8b2d28da13a773": {
+      "state": "ok",
+      "action": "download",
+      "at": "2026-12-26T01:36:51+00:00",
+      "attempts": [
+        {
+          "ms": 359,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "mode": "document",
+      "language": "zh-CN",
+      "status": 200,
+      "sha256": "897c148396fb58c3d96cfa24cf85e9572839fa3f60ba9399c8ee219516e39b0a",
+      "bytes": 63470,
+      "object": "897c148396fb58c3d96cfa24cf85e9572839fa3f60ba9399c8ee219516e39b0a",
+      "engine": null,
+      "wait": "done",
+      "url": "https://xxgk.scu.edu.cn/__local/6/A9/2C/2BC0BABB88659F07184460DE54A_504F7675_F7EE.pdf?e=.pdf",
+      "requested": "https://xxgk.scu.edu.cn/__local/6/A9/2C/2BC0BABB88659F07184460DE54A_504F7675_F7EE.pdf?e=.pdf",
+      "meta": {
+        "CreationDate": "Wed May  6 11:00:01 2015 CST",
+        "Pages": "1"
+      },
+      "table_lines": [
+        "四川大学财政拨款支出预算表",
+        "单位：万元",
+        "科目编码 科目名称 合 计 基本支出 项目支出 备注",
+        "合计 233,549.04 160,696.02 72,853.02"
+      ],
+      "mentions_2026": false,
+      "mentions_hospital": false
+    },
+    "c007bb728fa7a2096fbcc764e7947f4b947acb67d2b31de57274385b6ad31de2": {
+      "state": "ok",
+      "action": "download",
+      "at": "2026-12-26T01:38:34+00:00",
+      "attempts": [
+        {
+          "ms": 431,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "mode": "document",
+      "language": "zh-CN",
+      "status": 200,
+      "sha256": "bfa9aef4e5d2673e6d81ed2bc1dcb2beaa5e786481de5661c9fc71c755946412",
+      "bytes": 64876,
+      "object": "bfa9aef4e5d2673e6d81ed2bc1dcb2beaa5e786481de5661c9fc71c755946412",
+      "engine": null,
+      "wait": "done",
+      "url": "https://xxgk.scu.edu.cn/__local/4/77/5F/06998B90DCDCBDAA18E41106C54_A225B90D_FD6C.pdf?e=.pdf",
+      "requested": "https://xxgk.scu.edu.cn/__local/4/77/5F/06998B90DCDCBDAA18E41106C54_A225B90D_FD6C.pdf?e=.pdf",
+      "meta": {
+        "CreationDate": "Wed May  6 10:59:05 2015 CST",
+        "Pages": "1"
+      },
+      "table_lines": [
+        "四川大学支出预算表",
+        "单位：万元",
+        "科目编码 科目名称 合计 基本支出 项目支出 经营支出 位补助支",
+        "合计 494,292.58 276,440.02 217,852.56"
+      ],
+      "mentions_2026": false,
+      "mentions_hospital": false
+    },
+    "e870c46826ae8f0c8fd8edc42b4221baa7a31f38a9f57051552d43abf695a47a": {
+      "state": "ok",
+      "action": "search",
+      "at": "2026-12-26T01:38:56+00:00",
+      "attempts": [
+        {
+          "ms": 1225,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "mode": "browser",
+      "language": "zh-CN",
+      "status": 200,
+      "sha256": "5a6c91db3f4305ef655bcad12374583be0b8ce9ab69341398cdc60d58a6cee0e",
+      "text_sha256": "dc67068fa31333016164fbf5d11027e72ecfe9af91d20c0c1cc1d01660107ad1",
+      "bytes": 359872,
+      "engine": "sogou",
+      "wait": "done",
+      "rows": 10,
+      "scu": [
+        {
+          "title": "四川大学收支预算总表",
+          "url": "https://xxgk.scu.edu.cn/__local/1/51/AA/007783B3026C519E6B0D11837B6_AD2DE639_1D5C8.pdf"
+        },
+        {
+          "title": "四川大学 财政拨款 支出预算表",
+          "url": "https://xxgk.scu.edu.cn/__local/6/A9/2C/2BC0BABB88659F07184460DE54A_504F7675_F7EE.pdf"
+        },
+        {
+          "title": "四川大学支出预算表",
+          "url": "https://xxgk.scu.edu.cn/__local/4/77/5F/06998B90DCDCBDAA18E41106C54_A225B90D_FD6C.pdf"
+        }
+      ]
+    },
+    "ae70fd23a4ad646eb2000fd1c2e0f2604c6cf31771b1611a8e88ce40895a2f08": {
+      "state": "ok",
+      "action": "download",
+      "at": "2026-12-26T01:39:09+00:00",
+      "attempts": [
+        {
+          "ms": 441,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "mode": "document",
+      "language": "zh-CN",
+      "status": 200,
+      "sha256": "2c624c2e406e27cc2a00976b1b50177bcdeebe6f6ca0d32dca53e8b9df73729b",
+      "bytes": 120264,
+      "object": "2c624c2e406e27cc2a00976b1b50177bcdeebe6f6ca0d32dca53e8b9df73729b",
+      "engine": null,
+      "wait": "done",
+      "url": "https://xxgk.scu.edu.cn/__local/1/51/AA/007783B3026C519E6B0D11837B6_AD2DE639_1D5C8.pdf",
+      "requested": "https://xxgk.scu.edu.cn/__local/1/51/AA/007783B3026C519E6B0D11837B6_AD2DE639_1D5C8.pdf",
+      "meta": {
+        "CreationDate": "Wed May  6 10:56:45 2015 CST",
+        "Pages": "1"
+      },
+      "table_lines": [
+        "四川大学收支预算总表",
+        "单位：万元",
+        "本年收入合计 485,099.04 本年支出合计 494,292.58",
+        "用事业基金弥补收支差额 结转下年 55,000.00",
+        "上年结转 64,193.54",
+        "收 入 总 计 549,292.58 支 出 总 计 549,292.58"
+      ],
+      "mentions_2026": false,
+      "mentions_hospital": false
+    },
+    "c122a63fdb75e83ea18be31e11be5f1c7c8cda7712b51740e56dbf885e8fdecb": {
+      "state": "ok",
+      "action": "search",
+      "at": "2026-12-26T01:39:19+00:00",
+      "attempts": [
+        {
+          "ms": 873,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "mode": "browser",
+      "language": "zh-CN",
+      "status": 200,
+      "sha256": "7d56f0c12bd4c5203b45aec300a6209f6edad71015d21c93a2882a468bc959f4",
+      "text_sha256": "3278742e94ffe5e32e1c0455102dfd4fc32fff6afa5a1157c523a67ce7fa37fe",
+      "bytes": 287872,
+      "engine": "360",
+      "wait": "done",
+      "rows": 7,
+      "scu": []
+    }
+  },
+  "exposed": [
+    "research_download",
+    "research_fetch",
+    "research_search",
+    "skill"
+  ],
+  "answer_sha256": "c83c2b7b088c28654fbeb6114a9a6c9156076465973c22a509c52d964cce12cd",
+  "calls": [
+    {
+      "state": "ok",
+      "task": "125e24ffa09c86ef7295183e40f7cf6b7ff040bd87d46aadcb24c3b2a7653026",
+      "tool": "search",
+      "reused": false,
+      "start_s": 12.095,
+      "end_s": 13.119
+    },
+    {
+      "state": "error",
+      "task": "eaf16d37f546da516c1258dcb9cbf91356b01131f5d559ab8aca1201184a83d4",
+      "tool": "fetch",
+      "reused": false,
+      "start_s": 13.119,
+      "end_s": 13.809
+    },
+    {
+      "state": "ok",
+      "task": "7e8ad96b31294c0fe29932eed09af76e3c8ef028198e9b996058a8818d2d2ab7",
+      "tool": "search",
+      "reused": false,
+      "start_s": 25.958,
+      "end_s": 27.022
+    },
+    {
+      "state": "error",
+      "task": "e6b68d0ad2791efe33eec6432054e93d55d8afa75a567db4b3911b8c41d29fb4",
+      "tool": "fetch",
+      "reused": false,
+      "start_s": 30.172,
+      "end_s": 30.766
+    },
+    {
+      "state": "ok",
+      "task": "b259d9846422291e88cc1607ed63cd7e089634c6e300359f4c8b2d28da13a773",
+      "tool": "download",
+      "reused": false,
+      "start_s": 54.559,
+      "end_s": 54.954
+    },
+    {
+      "state": "ok",
+      "task": "c007bb728fa7a2096fbcc764e7947f4b947acb67d2b31de57274385b6ad31de2",
+      "tool": "download",
+      "reused": false,
+      "start_s": 157.626,
+      "end_s": 158.081
+    },
+    {
+      "state": "ok",
+      "task": "e870c46826ae8f0c8fd8edc42b4221baa7a31f38a9f57051552d43abf695a47a",
+      "tool": "search",
+      "reused": false,
+      "start_s": 178.813,
+      "end_s": 180.108
+    },
+    {
+      "state": "ok",
+      "task": "c007bb728fa7a2096fbcc764e7947f4b947acb67d2b31de57274385b6ad31de2",
+      "tool": "download",
+      "reused": true,
+      "start_s": 180.168,
+      "end_s": 180.185
+    },
+    {
+      "state": "ok",
+      "task": "ae70fd23a4ad646eb2000fd1c2e0f2604c6cf31771b1611a8e88ce40895a2f08",
+      "tool": "download",
+      "reused": false,
+      "start_s": 192.105,
+      "end_s": 192.6
+    },
+    {
+      "state": "error",
+      "task": "e6b68d0ad2791efe33eec6432054e93d55d8afa75a567db4b3911b8c41d29fb4",
+      "tool": "fetch",
+      "reused": true,
+      "start_s": 192.689,
+      "end_s": 192.689
+    },
+    {
+      "state": "ok",
+      "task": "c122a63fdb75e83ea18be31e11be5f1c7c8cda7712b51740e56dbf885e8fdecb",
+      "tool": "search",
+      "reused": false,
+      "start_s": 202.157,
+      "end_s": 203.087
+    }
+  ],
+  "fact_count": 0,
+  "totals": {
+    "prompt": 83079,
+    "completion": 7044,
+    "quota": 3379615,
+    "use_time": 151,
+    "cache": 68614,
+    "opencode_input": 14465,
+    "opencode_output": 2119,
+    "opencode_reasoning": 4925,
+    "opencode_total": 90123
+  },
+  "acceptance": {
+    "model_completed": true,
+    "skill_loaded": true,
+    "official_2026_attachment_verified": false,
+    "school_total_wan_cny": null,
+    "income_wan_cny": null,
+    "expense_wan_cny": null,
+    "fiscal_appropriation_wan_cny": null,
+    "includes_affiliated_hospitals": null,
+    "reason": "notice-202-and-undated-legacy-pdfs",
+    "model_output_use": "rejected-as-2026-evidence"
+  },
+  "coordinator_independent": {
+    "source": "coordinator report and read-only inspection of separate local receipts",
+    "failed_search_keys": [
+      "d540aa91a2a87e7dd6a86f588064b478ec089b6f7db99fe72ebb8594de8c1b18",
+      "105ee05eb81270050fc5fccdd71bccae8eb48716bfb7847b4d9bfae4fd531a48"
+    ],
+    "fetch": {
+      "key": "58a222aacd6b858da3049b778948a23614ff6faccce2527247e46d28b9024cd2",
+      "route": "direct",
+      "at": "2026-12-26T01:37:45Z",
+      "status": 202,
+      "reason": "empty",
+      "bytes": 8506,
+      "sha256": "77b1fd774859b585e9f7c8a876d7f919871740dda0f64330b3d6879af9515157"
+    },
+    "sogou": {
+      "key": "c5180014ff47091c5dea863a48762c80e6fa9aa4c375af634bc220570ee26ad8",
+      "route": "direct",
+      "status": 200,
+      "reason": "unparsed",
+      "observed": "captcha",
+      "sha256": "421b0835af8c680afb0d3ce760abfd345c394baef9cddf71a667fd347e4f6758"
+    }
+  },
+  "worker_diagnostic": {
+    "key": "8990e647a3cc63baa6297c671fd5a275ae674909bad1e6bcaa263b565f1f5ae1",
+    "scope": "static notice check outside model",
+    "state": "empty",
+    "observed": "WAF marker",
+    "bytes": 8484,
+    "route": "direct",
+    "status": 202,
+    "at": "2026-12-26T01:37:10Z",
+    "sha256": "cc63a460202f7ff3f7ba47f4a05fbd0a41c202e8bbaa48a94141cc0c3267290a"
+  }
+}

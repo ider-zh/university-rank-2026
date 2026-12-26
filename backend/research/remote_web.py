@@ -164,6 +164,8 @@ def request(spec, env, address):
                else base64.b64decode(result.get("body_base64", ""), validate=True))
     if http_error(status) != "ok":
         return dict(state=http_error(status), status=status)
+    if re.search(r"/(?:captcha|recaptcha)(?:/|$)", urlsplit(final).path, re.I):
+        final = final.split("?", 1)[0].split("#", 1)[0]
     public_host(final)
     if not raw or len(raw) > LIMIT:
         return dict(state="empty" if not raw else "too-large", status=status)

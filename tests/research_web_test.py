@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import socket
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
@@ -88,6 +89,30 @@ class Routes(unittest.TestCase):
 
 
 class Reader(unittest.TestCase):
+    @patch("backend.research.web.time.sleep")
+    @patch.object(subprocess, "run")
+    def test_only_retry_before_ssh_banner(self, run, sleep):
+        log = b"debug1: Local version string SSH-2.0\nConnection closed by peer"
+        close = subprocess.CompletedProcess([], 255, b"", log)
+        ok = subprocess.CompletedProcess([], 0, json.dumps(response(b"hello")).encode(), b"")
+        run.side_effect = [close, ok]
+        page = Web("example").fetch(URL)
+        self.assertEqual(page["evidence"]["ssh_preauth_closes"], 1)
+        self.assertEqual(len(page["evidence"]["attempts"]), 1)
+        sleep.assert_called_once_with(2)
+        banner = (b"debug1: Local version string SSH-2.0-OpenSSH_for_Windows_9.5\n"
+                  b"debug1: kex_exchange_identification: banner line 0: Not allowed at this time\n"
+                  b"kex_exchange_identification: read: Unknown error")
+        run.side_effect = [subprocess.CompletedProcess([], 255, b"", banner), ok]
+        self.assertEqual(Web("example").fetch(URL)["evidence"]["ssh_preauth_closes"], 1)
+        run.side_effect = [close, close]
+        with self.assertRaisesRegex(Fault, "ssh-preauth-closed"):
+            Web("example").fetch(URL)
+        for stage in [b"Remote protocol version", b"Authenticated to host", b"Sending command:"]:
+            run.side_effect = [subprocess.CompletedProcess([], 255, b"", log + stage)]
+            with self.assertRaisesRegex(Fault, "ssh-error"):
+                Web("example").fetch(URL)
+
     def test_profile_is_data_only_and_requires_approved_owner_mode_and_endpoint(self):
         info = MagicMock(st_mode=0o100600, st_uid=42, st_size=100)
         stream = MagicMock()
@@ -141,6 +166,8 @@ class Reader(unittest.TestCase):
     def test_all_templates_and_domain(self):
         self.assertEqual(len(ENGINES), 31)
         self.assertIn("basic%20research", search_url("basic research", "bing")[1])
+        self.assertEqual(unquote(search_url("site:scu.edu.cn 四川大学", "sogou",
+                                            domain="scu.edu.cn")[1]).count("site:"), 1)
         for engine in ENGINES:
             key, url, wait = search_url("浙江 A&B", engine, "zh-CN", "zcmu.edu.cn")
             self.assertEqual(key, engine)
@@ -164,6 +191,53 @@ class Reader(unittest.TestCase):
                             ("Sign in to continue", "auth-required"), ("访问过于频繁", "rate-limit"),
                             ("other text", "unparsed"), ("", "empty")]:
             self.assertEqual(parse_html(text.encode(), URL, "bing")["state"], state)
+
+    def test_sogou_verification_and_waf_are_not_search_evidence(self):
+        raw = "搜狗搜索\n此验证码用于确认这些请求是您的正常行为而不是自动程序发出的".encode()
+        self.assertEqual(parse_html(raw, URL, "sogou")["state"], "challenge")
+        resp = dict(response(raw), url="https://www.sogou.com/captcha/?uuid=private")
+        with patch("backend.research.web.remote", return_value=resp) as remote:
+            result = Web("example").search("四川大学", "sogou")
+        remote.assert_called_once()
+        self.assertEqual(result["state"], "challenge")
+        self.assertNotIn("text", result)
+        self.assertNotIn("private", json.dumps(result))
+        self.assertEqual(parse_html(b"<script src='/waf.js'></script>", URL,
+                                    status=202)["state"], "challenge")
+        self.assertEqual(parse_html(b"<body></body>", URL, status=202)["state"], "empty")
+
+    def test_local_transport_and_embedded_pdf(self):
+        page = parse_html(b'<iframe src="/plan.pdf#page=1"></iframe>', URL)
+        self.assertEqual(page["links"], [["PDF", URL + "plan.pdf"]])
+        self.assertEqual(page["state"], "ok")
+        with tempfile.TemporaryDirectory() as root:
+            store = Store(root, {})
+            try:
+                html = b'<a href="/other">other</a>' * 70 + b'<object data="/plan.pdf"></object>'
+                with patch("backend.research.web.remote") as ssh:
+                    result = read_task(store, "227", "fetch", URL, {}, "v1",
+                                       transport=lambda _, spec: response(html))
+                ssh.assert_not_called()
+                self.assertEqual(result["links"][0], ["PDF", URL + "plan.pdf"])
+            finally:
+                store.db.close()
+
+    def test_windows_gbk_pipe_replays_existing_unicode_receipt_as_utf8(self):
+        with tempfile.TemporaryDirectory() as root:
+            store = Store(root, {})
+            try:
+                with patch("backend.research.web.remote", return_value=response("校方 ©".encode())):
+                    original = read_task(store, "example", "fetch", URL, dict(
+                        mode="browser", language="zh", wait="done"), "v1")
+            finally:
+                store.db.close()
+            result = subprocess.run([sys.executable, "-m", "backend.research", "--root", root,
+                                     "web", "fetch", URL], capture_output=True, check=True,
+                                    env=dict(os.environ, PYTHONIOENCODING="gbk", RESEARCH_SSH=""))
+            receipt = json.loads(result.stdout.decode("utf-8"))
+            self.assertEqual(receipt["task"], original["task"])
+            self.assertTrue(receipt["reused"])
+            self.assertEqual(receipt["text"], "校方 ©")
 
     def test_deny_secrets_and_cross_site_referrer(self):
         for url in ("http://example.org/", "https://a.local/", "https://127.0.0.1/",
