@@ -1,0 +1,236 @@
+{
+  "cost": null,
+  "execution": {
+    "calls": [
+      {
+        "at": "2026-12-26T11:04:41+00:00",
+        "attempts": [
+          {
+            "ms": 2142,
+            "route": "direct",
+            "state": "ok",
+            "status": 200
+          }
+        ],
+        "end": 1798283082.4885874,
+        "reason": null,
+        "reused": false,
+        "sha256": "b25872e6b508bf26ca742c91b576856ceda07d0eb6b5d29c8b8482ddad7ffcb9",
+        "start": 1798283078.59365,
+        "state": "ok",
+        "task": "6c32587cc764016efc4b38101cd2e1944d273b6f75a5e60133595764ee3c34a2",
+        "tool": "download"
+      },
+      {
+        "end": 1798283082.5026577,
+        "reason": null,
+        "reused": true,
+        "start": 1798283082.4886968,
+        "state": "ok",
+        "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "tool": "fetch"
+      }
+    ],
+    "candidates": [],
+    "dispatch_at": 1798283070,
+    "elapsed_s": 58.008,
+    "model": "qwen4-35b-a3b",
+    "requests": [
+      {
+        "id_sha256": "7abf22d8e571a5cf295dac611c672909b5f1c5e26ffd2f1b1d6010712cfd797a",
+        "tokens": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 3078,
+          "output": 29,
+          "reasoning": 11,
+          "total": 3118
+        },
+        "gateway": {
+          "prompt": 3078,
+          "completion": 40,
+          "quota": 116925,
+          "seconds": 2,
+          "status": "ok"
+        }
+      },
+      {
+        "id_sha256": "b9e319e1d58ad4821a82f4ab2d38d77e8b65889dcb471e248947f8f197650112",
+        "tokens": {
+          "cache": {
+            "read": 3117,
+            "write": 0
+          },
+          "input": 1036,
+          "output": 120,
+          "reasoning": 51,
+          "total": 4324
+        },
+        "gateway": {
+          "prompt": 4153,
+          "completion": 171,
+          "quota": 162150,
+          "seconds": 5,
+          "status": "ok"
+        }
+      },
+      {
+        "id_sha256": "3480ecdd677a5502a4c831957f6b52e2a541fc5fa71f7cdc96ca7f1d3375f78b",
+        "tokens": {
+          "cache": {
+            "read": 4323,
+            "write": 0
+          },
+          "input": 1011,
+          "output": 369,
+          "reasoning": 2303,
+          "total": 8006
+        },
+        "gateway": {
+          "prompt": 5334,
+          "completion": 2672,
+          "quota": 300225,
+          "seconds": 46,
+          "status": "ok"
+        }
+      }
+    ],
+    "skill": true,
+    "start": 1798283070.967277,
+    "state": "completed",
+    "tools": [
+      "skill",
+      "research_download",
+      "research_fetch"
+    ]
+  },
+  "key": "11ac9c6eaba72c493504e2a02171c43911601657996d013c20576b64ea44cbcc",
+  "metric": "school-department-budget",
+  "name": "北京大学",
+  "qid": "Q16952",
+  "review": {
+    "conflicts": [],
+    "fields": {
+      "一般公共预算拨款收入": null,
+      "上年度结转结余": null,
+      "上年结转": {
+        "unit": "万元",
+        "value": "722362.67"
+      },
+      "使用非财政拨款结余": {
+        "unit": "万元",
+        "value": "142800.00"
+      },
+      "单年度预算": null,
+      "年度预算经费": null,
+      "支出总计": {
+        "unit": "万元",
+        "value": "2591358.37"
+      },
+      "收入总计": {
+        "unit": "万元",
+        "value": "2591358.37"
+      },
+      "收支总预算": null,
+      "政府性基金预算拨款收入": null,
+      "本年度收入": null,
+      "本年支出合计": {
+        "unit": "万元",
+        "value": "1913796.38"
+      },
+      "本年收入合计": {
+        "unit": "万元",
+        "value": "1726195.70"
+      },
+      "经费预算": null,
+      "结转下年": {
+        "unit": "万元",
+        "value": "677561.99"
+      },
+      "财政拨款收入": {
+        "unit": "万元",
+        "value": "574182.08"
+      },
+      "预算": null,
+      "预算总收入": {
+        "unit": "亿元",
+        "value": "259.14"
+      },
+      "预算经费": null
+    },
+    "includes_six_hospitals": false,
+    "independence": "unknown",
+    "issues": [],
+    "sources": [
+      {
+        "at": "2026-12-26T11:04:41+00:00",
+        "cover": "北京大学2025年度部门预算",
+        "grade": "official-visual-review",
+        "includes_six_hospitals": false,
+        "name": "北京大学",
+        "pages": [
+          1,
+          6,
+          7,
+          8
+        ],
+        "qid": "Q16952",
+        "rows": {
+          "上年结转": "722362.67",
+          "使用非财政拨款结余": "142800.00",
+          "支出总计": "2591358.37",
+          "收入总计": "2591358.37",
+          "本年支出合计": "1913796.38",
+          "本年收入合计": "1726195.70",
+          "结转下年": "677561.99",
+          "财政拨款收入": "574182.08"
+        },
+        "scope": "第6页列本级（含校内独立核算单位）、附中、附小和附属幼儿园，第一、人民、第三、口腔、肿瘤及第六医院预算均排除",
+        "sha256": "b25872e6b508bf26ca742c91b576856ceda07d0eb6b5d29c8b8482ddad7ffcb9",
+        "table": "表1 高等学校收支预算总表 · 项目/预算数",
+        "task": "6c32587cc764016efc4b38101cd2e1944d273b6f75a5e60133595764ee3c34a2",
+        "unit": "万元",
+        "url": "https://xxgk.pku.edu.cn/docs/2026-06/d26e126751e14387b337d3e06164e302.pdf",
+        "year": 2025
+      },
+      {
+        "access": "cached-tool",
+        "at": "2026-12-26T02:49:48+00:00",
+        "grade": "secondary",
+        "locator": {
+          "cells": [
+            "北京大学",
+            "280.49",
+            "184.99",
+            "95.5",
+            "259.14"
+          ],
+          "header": [
+            "高校名称",
+            "2026 预算总收入",
+            "本年度 收入",
+            "上年度 结转结余",
+            "2025 预算总收入"
+          ],
+          "line": 30,
+          "table": 1,
+          "title": "教育部直属高校2026年经费预算（单位：亿元）"
+        },
+        "rows": {
+          "预算总收入": "259.14"
+        },
+        "sha256": "089143fd88c83c87f5320b284ac64d8fcb332022bba8da27f6b4bfe3460bafc6",
+        "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "text_sha256": "e11d6d6784c953b1dfd5242ff7c6a1090798ed82a978f8de5e2d45ae6abad8b2",
+        "unit": "亿元",
+        "url": "https://app.gaokaozhitongche.com/news/h/xO3EVbZ2"
+      }
+    ],
+    "state": "candidate",
+    "transport_error": false
+  },
+  "version": 1,
+  "year": 2025
+}

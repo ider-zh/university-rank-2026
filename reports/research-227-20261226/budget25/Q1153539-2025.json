@@ -1,0 +1,202 @@
+{
+  "cost": null,
+  "execution": {
+    "calls": [
+      {
+        "at": "2026-12-26T11:09:27+00:00",
+        "attempts": [
+          {
+            "ms": 2529,
+            "route": "direct",
+            "state": "ok",
+            "status": 200
+          }
+        ],
+        "end": 1798283368.116793,
+        "engine": "baidu",
+        "hits": 9,
+        "query": "厦门大学 2025年 经费预算 亿元",
+        "reason": null,
+        "reused": false,
+        "sha256": "403483fffbb14dca7bd126db6346c543a5192c991b9af244685fc6c9c8320584",
+        "start": 1798283365.197345,
+        "state": "ok",
+        "task": "3bcd2aec1b747a4c16e81840b231e572e1823cda408ec4824ee5eb04a2802e99",
+        "text_sha256": "b06e4d821aaeb28a87b31d659b494166b4c7c98088624483ff54e92008a4dcfc",
+        "tool": "search"
+      },
+      {
+        "end": 1798283368.1296575,
+        "reason": null,
+        "reused": true,
+        "start": 1798283368.1169736,
+        "state": "ok",
+        "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "tool": "fetch"
+      }
+    ],
+    "candidates": [],
+    "dispatch_at": 1798283357,
+    "elapsed_s": 132.014,
+    "model": "qwen4-35b-a3b",
+    "requests": [
+      {
+        "id_sha256": "54c09ec6b18cf1173cb1668bae4495f6861c16e6f11f18446e339fbd35993a4e",
+        "tokens": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 3020,
+          "output": 29,
+          "reasoning": 61,
+          "total": 3110
+        },
+        "gateway": {
+          "prompt": 3020,
+          "completion": 90,
+          "quota": 116625,
+          "seconds": 3,
+          "status": "ok"
+        }
+      },
+      {
+        "id_sha256": "eb4d88e2358b6c4dcc1f81bfb721edf6a8f4667bfcf25002cec156cde3c3e5b1",
+        "tokens": {
+          "cache": {
+            "read": 3109,
+            "write": 0
+          },
+          "input": 1036,
+          "output": 94,
+          "reasoning": 124,
+          "total": 4363
+        },
+        "gateway": {
+          "prompt": 4145,
+          "completion": 218,
+          "quota": 163613,
+          "seconds": 4,
+          "status": "ok"
+        }
+      },
+      {
+        "id_sha256": "caded28a2669aeefd17d69b90d26e09aec10d0cbf54a9c9a23617efa2b299017",
+        "tokens": {
+          "cache": {
+            "read": 4362,
+            "write": 0
+          },
+          "input": 3371,
+          "output": 451,
+          "reasoning": 1578,
+          "total": 9762
+        },
+        "gateway": {
+          "prompt": 7733,
+          "completion": 2029,
+          "quota": 366075,
+          "seconds": 33,
+          "status": "ok"
+        }
+      }
+    ],
+    "skill": true,
+    "start": 1798283357.0345,
+    "state": "completed",
+    "tools": [
+      "skill",
+      "research_search",
+      "research_fetch"
+    ]
+  },
+  "key": "4b11bb76b365a44b8163a823ae1438ffe4d3a2ce54700828c2ac3d6647306a40",
+  "metric": "school-department-budget",
+  "name": "厦门大学",
+  "qid": "Q1153539",
+  "review": {
+    "conflicts": [],
+    "fields": {
+      "一般公共预算拨款收入": null,
+      "上年度结转结余": null,
+      "上年结转": null,
+      "使用非财政拨款结余": null,
+      "单年度预算": null,
+      "年度预算经费": null,
+      "支出总计": null,
+      "收入总计": null,
+      "收支总预算": null,
+      "政府性基金预算拨款收入": null,
+      "本年度收入": null,
+      "本年支出合计": null,
+      "本年收入合计": null,
+      "经费预算": {
+        "unit": "亿元",
+        "value": "128.59"
+      },
+      "结转下年": null,
+      "财政拨款收入": null,
+      "预算": null,
+      "预算总收入": {
+        "unit": "亿元",
+        "value": "128.59"
+      },
+      "预算经费": null
+    },
+    "includes_six_hospitals": null,
+    "independence": "unknown",
+    "issues": [],
+    "sources": [
+      {
+        "at": "2026-12-26T11:09:27+00:00",
+        "excerpt": "当 2025年 福建高校 经费预算 数据揭晓，一场没有硝烟的“钞能力”战争结果震惊全省： 厦门大学 以128.59 亿元 的天量预算",
+        "grade": "search-unverified",
+        "original_checked": false,
+        "rows": {
+          "经费预算": "128.59"
+        },
+        "scope": "经费预算",
+        "snippet_sha256": "8613ad5dbddfc2743bfb511d1ba96e3ff853fb585e83d21b8a83260dc6be8b97",
+        "task": "3bcd2aec1b747a4c16e81840b231e572e1823cda408ec4824ee5eb04a2802e99",
+        "unit": "亿元",
+        "url": "https://baijiahao.baidu.com/s?id=1840654514836554610"
+      },
+      {
+        "access": "cached-tool",
+        "at": "2026-12-26T02:49:48+00:00",
+        "grade": "secondary",
+        "locator": {
+          "cells": [
+            "厦门大学",
+            "138.08",
+            "96.79",
+            "41.3",
+            "128.59"
+          ],
+          "header": [
+            "高校名称",
+            "2026 预算总收入",
+            "本年度 收入",
+            "上年度 结转结余",
+            "2025 预算总收入"
+          ],
+          "line": 85,
+          "table": 1,
+          "title": "教育部直属高校2026年经费预算（单位：亿元）"
+        },
+        "rows": {
+          "预算总收入": "128.59"
+        },
+        "sha256": "089143fd88c83c87f5320b284ac64d8fcb332022bba8da27f6b4bfe3460bafc6",
+        "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "text_sha256": "e11d6d6784c953b1dfd5242ff7c6a1090798ed82a978f8de5e2d45ae6abad8b2",
+        "unit": "亿元",
+        "url": "https://app.gaokaozhitongche.com/news/h/xO3EVbZ2"
+      }
+    ],
+    "state": "candidate",
+    "transport_error": false
+  },
+  "version": 1,
+  "year": 2025
+}

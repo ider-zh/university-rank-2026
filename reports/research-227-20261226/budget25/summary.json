@@ -1,0 +1,32 @@
+{
+  "totals": {
+    "skills_loaded": 5,
+    "prompt": 85084,
+    "completion": 15181,
+    "quota": 3759940,
+    "seconds": 268,
+    "requests": 18,
+    "tokens": 100265,
+    "cache_read": 45657,
+    "reasoning": 11995,
+    "output": 3186,
+    "sessions": 6,
+    "tools": 21,
+    "elapsed_s": 789.087,
+    "evidence_reused": 9,
+    "web_new": 6
+  },
+  "cost": null,
+  "states": {
+    "candidate": 4,
+    "review": 2
+  },
+  "remaining": 44,
+  "projection": {
+    "requests": 132.0,
+    "tokens": 735276.67,
+    "quota": 27572893.33,
+    "tools": 154.0,
+    "elapsed_s": 5786.64
+  }
+}

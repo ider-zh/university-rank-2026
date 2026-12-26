@@ -1,0 +1,257 @@
+{
+  "cost": null,
+  "execution": {
+    "calls": [
+      {
+        "at": "2026-12-26T11:17:23+00:00",
+        "attempts": [
+          {
+            "ms": 2020,
+            "route": "direct",
+            "state": "ok",
+            "status": 200
+          }
+        ],
+        "end": 1798283843.6647096,
+        "engine": "baidu",
+        "hits": 7,
+        "query": "浙江大学 2026年 经费预算 亿元",
+        "reason": null,
+        "reused": false,
+        "sha256": "1f7de4f5706c0d2a0467dc757767e8cc28cb322e3147fc01d4a81ba7f5fe775c",
+        "start": 1798283841.327254,
+        "state": "ok",
+        "task": "ee52468b54e6b816ba8e56519ac033cabe95d5e31fca57ccc0a48b74e305d273",
+        "text_sha256": "e392e237dd4e2187d89220d1eec9f4313e1f84432bb04e841c3b58479a5ff048",
+        "tool": "search"
+      },
+      {
+        "end": 1798283843.676573,
+        "reason": null,
+        "reused": true,
+        "start": 1798283843.6648474,
+        "state": "ok",
+        "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "tool": "fetch"
+      },
+      {
+        "end": 1798283951.9668834,
+        "reason": null,
+        "reused": true,
+        "start": 1798283951.9658284,
+        "state": "ok",
+        "task": "32e519e7b039a092374da3a5f4f79bf07eaf98c7e380ba4c9643847ac3507193",
+        "tool": "fetch"
+      }
+    ],
+    "candidates": [],
+    "dispatch_at": 1798283824,
+    "elapsed_s": 172.019,
+    "model": "qwen4-35b-a3b",
+    "requests": [
+      {
+        "id_sha256": "d4627dcf57d4243a6aaf83a875b3a6220e0f3e9aa9e9999124b9a2bff708f81e",
+        "tokens": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 3050,
+          "output": 29,
+          "reasoning": 309,
+          "total": 3388
+        },
+        "gateway": {
+          "prompt": 3050,
+          "completion": 338,
+          "quota": 127050,
+          "seconds": 6,
+          "status": "ok"
+        }
+      },
+      {
+        "id_sha256": "f996fc13762cfd918f9fc7ba84836761ec7c3c855d7658639e16a819bb47d12f",
+        "tokens": {
+          "cache": {
+            "read": 3387,
+            "write": 0
+          },
+          "input": 1036,
+          "output": 131,
+          "reasoning": 211,
+          "total": 4765
+        },
+        "gateway": {
+          "prompt": 4423,
+          "completion": 342,
+          "quota": 178688,
+          "seconds": 10,
+          "status": "ok"
+        }
+      },
+      {
+        "id_sha256": "944716d3ecebfa2b1065cb27f83f2a03086b631712f5d174d2d9e8799750e596",
+        "tokens": {
+          "cache": {
+            "read": 4764,
+            "write": 0
+          },
+          "input": 3083,
+          "output": 398,
+          "reasoning": 2295,
+          "total": 10540
+        },
+        "gateway": {
+          "prompt": 7847,
+          "completion": 2693,
+          "quota": 395250,
+          "seconds": 44,
+          "status": "ok"
+        }
+      }
+    ],
+    "skill": true,
+    "start": 1798283824.2318504,
+    "state": "completed",
+    "tools": [
+      "skill",
+      "research_search",
+      "research_fetch",
+      "research_fetch"
+    ]
+  },
+  "key": "157415437d90fa4d9de60612a3129675d9e677d43d7ed7e295d5860b1b758ac1",
+  "metric": "school-department-budget",
+  "name": "浙江大学",
+  "qid": "Q197543",
+  "review": {
+    "conflicts": [
+      "年度预算经费与预算总收入口径待核"
+    ],
+    "fields": {
+      "一般公共预算拨款收入": null,
+      "上年度结转结余": {
+        "unit": "亿元",
+        "value": "156.85"
+      },
+      "上年结转": null,
+      "使用非财政拨款结余": null,
+      "单年度预算": null,
+      "年度预算经费": {
+        "unit": "亿元",
+        "value": "363.13"
+      },
+      "支出总计": null,
+      "收入总计": null,
+      "收支总预算": null,
+      "政府性基金预算拨款收入": null,
+      "本年度收入": {
+        "unit": "亿元",
+        "value": "225.61"
+      },
+      "本年支出合计": null,
+      "本年收入合计": null,
+      "经费预算": null,
+      "结转下年": null,
+      "财政拨款收入": null,
+      "预算": {
+        "unit": "亿",
+        "value": "363"
+      },
+      "预算总收入": {
+        "unit": "亿元",
+        "value": "382.46"
+      },
+      "预算经费": null
+    },
+    "includes_six_hospitals": null,
+    "independence": "unknown",
+    "issues": [],
+    "sources": [
+      {
+        "at": "2026-12-26T11:17:23+00:00",
+        "excerpt": "浙江大学2026年预算363亿",
+        "grade": "search-unverified",
+        "original_checked": false,
+        "rows": {
+          "预算": "363"
+        },
+        "scope": "预算",
+        "snippet_sha256": "c73262dc2dd1fdafe8b4ba149983ea04d5d6adaa7dded2f686df9d9e7a28bbce",
+        "task": "ee52468b54e6b816ba8e56519ac033cabe95d5e31fca57ccc0a48b74e305d273",
+        "unit": "亿",
+        "url": "https://baijiahao.baidu.com/s?id=1858470655058754253"
+      },
+      {
+        "access": "cached-tool",
+        "at": "2026-12-26T02:49:48+00:00",
+        "grade": "secondary",
+        "locator": {
+          "cells": [
+            "浙江大学",
+            "382.46",
+            "225.61",
+            "156.85",
+            "352.31"
+          ],
+          "header": [
+            "高校名称",
+            "2026 预算总收入",
+            "本年度 收入",
+            "上年度 结转结余",
+            "2025 预算总收入"
+          ],
+          "line": 20,
+          "table": 1,
+          "title": "教育部直属高校2026年经费预算（单位：亿元）"
+        },
+        "rows": {
+          "上年度结转结余": "156.85",
+          "本年度收入": "225.61",
+          "预算总收入": "382.46"
+        },
+        "sha256": "089143fd88c83c87f5320b284ac64d8fcb332022bba8da27f6b4bfe3460bafc6",
+        "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "text_sha256": "e11d6d6784c953b1dfd5242ff7c6a1090798ed82a978f8de5e2d45ae6abad8b2",
+        "unit": "亿元",
+        "url": "https://app.gaokaozhitongche.com/news/h/xO3EVbZ2"
+      },
+      {
+        "access": "cached-tool",
+        "at": "2026-12-26T02:49:49+00:00",
+        "grade": "secondary",
+        "locator": {
+          "cells": [
+            "2",
+            "浙江大学",
+            "浙江",
+            "双一流",
+            "363.13"
+          ],
+          "header": [
+            "序号",
+            "学校名称",
+            "省份",
+            "办学层次",
+            "预算/亿元"
+          ],
+          "line": 56,
+          "table": 1,
+          "title": "2026年中国大学年度预算经费统计"
+        },
+        "rows": {
+          "年度预算经费": "363.13"
+        },
+        "sha256": "2d1da843f9ee5e18051287ef79b01dff1381ddd75a9eb083a58388da1c235677",
+        "task": "32e519e7b039a092374da3a5f4f79bf07eaf98c7e380ba4c9643847ac3507193",
+        "text_sha256": "61b0fa09112dafcd81faf1cb15163d6d2392546afdb806b98ae2bb4408f4da02",
+        "unit": "亿元",
+        "url": "https://www.cnur.com/detail/4350.html"
+      }
+    ],
+    "state": "review",
+    "transport_error": false
+  },
+  "version": 1,
+  "year": 2026
+}

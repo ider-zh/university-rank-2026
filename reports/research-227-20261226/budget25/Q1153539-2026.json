@@ -1,0 +1,243 @@
+{
+  "cost": null,
+  "execution": {
+    "calls": [
+      {
+        "at": "2026-12-26T11:13:43+00:00",
+        "attempts": [
+          {
+            "ms": 2228,
+            "route": "direct",
+            "state": "ok",
+            "status": 200
+          }
+        ],
+        "end": 1798283623.46582,
+        "engine": "baidu",
+        "hits": 8,
+        "query": "厦门大学 2026年 经费预算 亿元",
+        "reason": null,
+        "reused": false,
+        "sha256": "56d83ccba53f4f286ad488f44746d738ff378474c84506a1e7b529ff468493d5",
+        "start": 1798283620.91028,
+        "state": "ok",
+        "task": "40e972e9b442cc7499654bfc6f037d142b0c5fc463588478a92eda7d2165aa7a",
+        "text_sha256": "ee50361b794e9b0df452207e27618407b53047ccfda3f499a001261f4dc7be2d",
+        "tool": "search"
+      },
+      {
+        "end": 1798283623.4794006,
+        "reason": null,
+        "reused": true,
+        "start": 1798283623.4660177,
+        "state": "ok",
+        "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "tool": "fetch"
+      },
+      {
+        "end": 1798283623.480617,
+        "reason": null,
+        "reused": true,
+        "start": 1798283623.479507,
+        "state": "ok",
+        "task": "32e519e7b039a092374da3a5f4f79bf07eaf98c7e380ba4c9643847ac3507193",
+        "tool": "fetch"
+      }
+    ],
+    "candidates": [],
+    "dispatch_at": 1798283489,
+    "elapsed_s": 172.019,
+    "model": "qwen4-35b-a3b",
+    "requests": [
+      {
+        "id_sha256": "e0d64ea8587ae6cc73aa18520307d6e86f17029542c4bd49cde669ceb8c8430f",
+        "tokens": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 3050,
+          "output": 29,
+          "reasoning": 465,
+          "total": 3544
+        },
+        "gateway": {
+          "prompt": 3050,
+          "completion": 494,
+          "quota": 132900,
+          "seconds": 9,
+          "status": "ok"
+        }
+      },
+      {
+        "id_sha256": "a80192d797d8f180077209e442252cf2c1143ceaf28b633dbfb9582e2b38dc3c",
+        "tokens": {
+          "cache": {
+            "read": 3543,
+            "write": 0
+          },
+          "input": 64,
+          "output": 131,
+          "reasoning": 201,
+          "total": 3939
+        },
+        "gateway": {
+          "prompt": 3607,
+          "completion": 332,
+          "quota": 147713,
+          "seconds": 7,
+          "status": "ok"
+        }
+      },
+      {
+        "id_sha256": "4f1122cc2e55ec4ee56aee86cf46034dc9788958ac958549479a3e2247d3d6cf",
+        "tokens": {
+          "cache": {
+            "read": 3938,
+            "write": 0
+          },
+          "input": 3574,
+          "output": 346,
+          "reasoning": 1948,
+          "total": 9806
+        },
+        "gateway": {
+          "prompt": 7512,
+          "completion": 2294,
+          "quota": 367725,
+          "seconds": 37,
+          "status": "ok"
+        }
+      }
+    ],
+    "skill": false,
+    "start": 1798283489.1730776,
+    "state": "error",
+    "tools": [
+      "skill",
+      "research_search",
+      "research_fetch",
+      "research_fetch"
+    ]
+  },
+  "key": "11f2544b16c5e58eadf40c29030dbcfbdf548b78458b94c4e674086f39ca7f98",
+  "metric": "school-department-budget",
+  "name": "厦门大学",
+  "qid": "Q1153539",
+  "review": {
+    "conflicts": [
+      "汇总表分项之和与预算总收入有差异"
+    ],
+    "fields": {
+      "一般公共预算拨款收入": null,
+      "上年度结转结余": {
+        "unit": "亿元",
+        "value": "41.3"
+      },
+      "上年结转": null,
+      "使用非财政拨款结余": null,
+      "单年度预算": null,
+      "年度预算经费": {
+        "unit": "亿元",
+        "value": "138.08"
+      },
+      "支出总计": null,
+      "收入总计": null,
+      "收支总预算": null,
+      "政府性基金预算拨款收入": null,
+      "本年度收入": {
+        "unit": "亿元",
+        "value": "96.79"
+      },
+      "本年支出合计": null,
+      "本年收入合计": null,
+      "经费预算": null,
+      "结转下年": null,
+      "财政拨款收入": null,
+      "预算": null,
+      "预算总收入": {
+        "unit": "亿元",
+        "value": "138.08"
+      },
+      "预算经费": null
+    },
+    "includes_six_hospitals": null,
+    "independence": "unknown",
+    "issues": [
+      "skill-not-loaded",
+      "skill-transport"
+    ],
+    "sources": [
+      {
+        "access": "cached-tool",
+        "at": "2026-12-26T02:49:48+00:00",
+        "grade": "secondary",
+        "locator": {
+          "cells": [
+            "厦门大学",
+            "138.08",
+            "96.79",
+            "41.3",
+            "128.59"
+          ],
+          "header": [
+            "高校名称",
+            "2026 预算总收入",
+            "本年度 收入",
+            "上年度 结转结余",
+            "2025 预算总收入"
+          ],
+          "line": 85,
+          "table": 1,
+          "title": "教育部直属高校2026年经费预算（单位：亿元）"
+        },
+        "rows": {
+          "上年度结转结余": "41.3",
+          "本年度收入": "96.79",
+          "预算总收入": "138.08"
+        },
+        "sha256": "089143fd88c83c87f5320b284ac64d8fcb332022bba8da27f6b4bfe3460bafc6",
+        "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "text_sha256": "e11d6d6784c953b1dfd5242ff7c6a1090798ed82a978f8de5e2d45ae6abad8b2",
+        "unit": "亿元",
+        "url": "https://app.gaokaozhitongche.com/news/h/xO3EVbZ2"
+      },
+      {
+        "access": "cached-tool",
+        "at": "2026-12-26T02:49:49+00:00",
+        "grade": "secondary",
+        "locator": {
+          "cells": [
+            "19",
+            "厦门大学",
+            "福建",
+            "双一流",
+            "138.08"
+          ],
+          "header": [
+            "序号",
+            "学校名称",
+            "省份",
+            "办学层次",
+            "预算/亿元"
+          ],
+          "line": 141,
+          "table": 1,
+          "title": "2026年中国大学年度预算经费统计"
+        },
+        "rows": {
+          "年度预算经费": "138.08"
+        },
+        "sha256": "2d1da843f9ee5e18051287ef79b01dff1381ddd75a9eb083a58388da1c235677",
+        "task": "32e519e7b039a092374da3a5f4f79bf07eaf98c7e380ba4c9643847ac3507193",
+        "text_sha256": "61b0fa09112dafcd81faf1cb15163d6d2392546afdb806b98ae2bb4408f4da02",
+        "unit": "亿元",
+        "url": "https://www.cnur.com/detail/4350.html"
+      }
+    ],
+    "state": "review",
+    "transport_error": true
+  },
+  "version": 1,
+  "year": 2026
+}

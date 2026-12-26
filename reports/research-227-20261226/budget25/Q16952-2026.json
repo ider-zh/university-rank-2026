@@ -1,0 +1,293 @@
+{
+  "cost": null,
+  "execution": {
+    "calls": [
+      {
+        "at": "2026-12-26T11:07:15+00:00",
+        "attempts": [
+          {
+            "ms": 440,
+            "route": "direct",
+            "state": "ok",
+            "status": 200
+          }
+        ],
+        "end": 1798283235.7814953,
+        "reason": null,
+        "reused": false,
+        "sha256": "e4a6d01d59b03a04adb4fae88599d475797707f875a9ac5b2e11217d93bceab9",
+        "start": 1798283235.3050172,
+        "state": "ok",
+        "task": "b3f30ba665b03469782c9c256ab6a4cfd2f1548a42398b00244c5c26935d5a01",
+        "tool": "download"
+      },
+      {
+        "end": 1798283235.9984643,
+        "reason": null,
+        "reused": true,
+        "start": 1798283235.971892,
+        "state": "ok",
+        "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "tool": "fetch"
+      },
+      {
+        "end": 1798283236.3975172,
+        "reason": null,
+        "reused": true,
+        "start": 1798283236.3963609,
+        "state": "ok",
+        "task": "32e519e7b039a092374da3a5f4f79bf07eaf98c7e380ba4c9643847ac3507193",
+        "tool": "fetch"
+      }
+    ],
+    "candidates": [],
+    "dispatch_at": 1798283228,
+    "elapsed_s": 128.013,
+    "model": "qwen4-35b-a3b",
+    "requests": [
+      {
+        "id_sha256": "2afef567c60105c5331e80c2d903c81ad7fefcda31b8332febd30f4cb7a3b32b",
+        "tokens": {
+          "cache": {
+            "read": 0,
+            "write": 0
+          },
+          "input": 3108,
+          "output": 29,
+          "reasoning": 17,
+          "total": 3154
+        },
+        "gateway": {
+          "prompt": 3108,
+          "completion": 46,
+          "quota": 118275,
+          "seconds": 2,
+          "status": "ok"
+        }
+      },
+      {
+        "id_sha256": "c2418f0455583d81ec9078861425f5b67adbbb87c4ecba0d030e832738660ddc",
+        "tokens": {
+          "cache": {
+            "read": 3153,
+            "write": 0
+          },
+          "input": 1036,
+          "output": 157,
+          "reasoning": 33,
+          "total": 4379
+        },
+        "gateway": {
+          "prompt": 4189,
+          "completion": 190,
+          "quota": 164213,
+          "seconds": 4,
+          "status": "ok"
+        }
+      },
+      {
+        "id_sha256": "46b4666854394da7fe522cfd6b43e6dbce9b3e7ea6e6131a4344c1f7029f63fd",
+        "tokens": {
+          "cache": {
+            "read": 4378,
+            "write": 0
+          },
+          "input": 1718,
+          "output": 401,
+          "reasoning": 739,
+          "total": 7236
+        },
+        "gateway": {
+          "prompt": 6096,
+          "completion": 1140,
+          "quota": 271350,
+          "seconds": 19,
+          "status": "ok"
+        }
+      }
+    ],
+    "skill": true,
+    "start": 1798283228.6947138,
+    "state": "completed",
+    "tools": [
+      "skill",
+      "research_download",
+      "research_fetch",
+      "research_fetch"
+    ]
+  },
+  "key": "aaddf9ace283f8d65db6f5b0d0c03c2835927c6a00e663b7d0ed3fe23c704d36",
+  "metric": "school-department-budget",
+  "name": "北京大学",
+  "qid": "Q16952",
+  "review": {
+    "conflicts": [],
+    "fields": {
+      "一般公共预算拨款收入": {
+        "unit": "万元",
+        "value": "571565.81"
+      },
+      "上年度结转结余": {
+        "unit": "亿元",
+        "value": "95.5"
+      },
+      "上年结转": {
+        "unit": "万元",
+        "value": "830210.91"
+      },
+      "使用非财政拨款结余": {
+        "unit": "万元",
+        "value": "124800.00"
+      },
+      "单年度预算": null,
+      "年度预算经费": {
+        "unit": "亿元",
+        "value": "280.49"
+      },
+      "支出总计": {
+        "unit": "万元",
+        "value": "2804928.26"
+      },
+      "收入总计": {
+        "unit": "万元",
+        "value": "2804928.26"
+      },
+      "收支总预算": null,
+      "政府性基金预算拨款收入": {
+        "unit": "万元",
+        "value": "47286.00"
+      },
+      "本年度收入": {
+        "unit": "亿元",
+        "value": "184.99"
+      },
+      "本年支出合计": {
+        "unit": "万元",
+        "value": "2022295.62"
+      },
+      "本年收入合计": {
+        "unit": "万元",
+        "value": "1849917.35"
+      },
+      "经费预算": null,
+      "结转下年": {
+        "unit": "万元",
+        "value": "782632.64"
+      },
+      "财政拨款收入": null,
+      "预算": null,
+      "预算总收入": {
+        "unit": "亿元",
+        "value": "280.49"
+      },
+      "预算经费": null
+    },
+    "includes_six_hospitals": false,
+    "independence": "unknown",
+    "issues": [],
+    "sources": [
+      {
+        "at": "2026-12-26T11:07:15+00:00",
+        "cover": "北京大学2026年度部门预算",
+        "grade": "official-visual-review",
+        "includes_six_hospitals": false,
+        "name": "北京大学",
+        "pages": [
+          1,
+          6,
+          7,
+          8
+        ],
+        "qid": "Q16952",
+        "rows": {
+          "一般公共预算拨款收入": "571565.81",
+          "上年结转": "830210.91",
+          "使用非财政拨款结余": "124800.00",
+          "支出总计": "2804928.26",
+          "收入总计": "2804928.26",
+          "政府性基金预算拨款收入": "47286.00",
+          "本年支出合计": "2022295.62",
+          "本年收入合计": "1849917.35",
+          "结转下年": "782632.64"
+        },
+        "scope": "第6页列本级（含校内独立核算单位）、附中、附小和附属幼儿园，第一、人民、第三、口腔、肿瘤及第六医院预算均排除",
+        "sha256": "e4a6d01d59b03a04adb4fae88599d475797707f875a9ac5b2e11217d93bceab9",
+        "table": "表1 高等学校收支预算总表 · 项目/预算数",
+        "task": "b3f30ba665b03469782c9c256ab6a4cfd2f1548a42398b00244c5c26935d5a01",
+        "unit": "万元",
+        "url": "https://xxgk.pku.edu.cn/docs/2026-06/80404337f1944c3196e27e54dcf78d65.pdf",
+        "year": 2026
+      },
+      {
+        "access": "cached-tool",
+        "at": "2026-12-26T02:49:48+00:00",
+        "grade": "secondary",
+        "locator": {
+          "cells": [
+            "北京大学",
+            "280.49",
+            "184.99",
+            "95.5",
+            "259.14"
+          ],
+          "header": [
+            "高校名称",
+            "2026 预算总收入",
+            "本年度 收入",
+            "上年度 结转结余",
+            "2025 预算总收入"
+          ],
+          "line": 30,
+          "table": 1,
+          "title": "教育部直属高校2026年经费预算（单位：亿元）"
+        },
+        "rows": {
+          "上年度结转结余": "95.5",
+          "本年度收入": "184.99",
+          "预算总收入": "280.49"
+        },
+        "sha256": "089143fd88c83c87f5320b284ac64d8fcb332022bba8da27f6b4bfe3460bafc6",
+        "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "text_sha256": "e11d6d6784c953b1dfd5242ff7c6a1090798ed82a978f8de5e2d45ae6abad8b2",
+        "unit": "亿元",
+        "url": "https://app.gaokaozhitongche.com/news/h/xO3EVbZ2"
+      },
+      {
+        "access": "cached-tool",
+        "at": "2026-12-26T02:49:49+00:00",
+        "grade": "secondary",
+        "locator": {
+          "cells": [
+            "4",
+            "北京大学",
+            "北京",
+            "双一流",
+            "280.49"
+          ],
+          "header": [
+            "序号",
+            "学校名称",
+            "省份",
+            "办学层次",
+            "预算/亿元"
+          ],
+          "line": 66,
+          "table": 1,
+          "title": "2026年中国大学年度预算经费统计"
+        },
+        "rows": {
+          "年度预算经费": "280.49"
+        },
+        "sha256": "2d1da843f9ee5e18051287ef79b01dff1381ddd75a9eb083a58388da1c235677",
+        "task": "32e519e7b039a092374da3a5f4f79bf07eaf98c7e380ba4c9643847ac3507193",
+        "text_sha256": "61b0fa09112dafcd81faf1cb15163d6d2392546afdb806b98ae2bb4408f4da02",
+        "unit": "亿元",
+        "url": "https://www.cnur.com/detail/4350.html"
+      }
+    ],
+    "state": "candidate",
+    "transport_error": false
+  },
+  "version": 1,
+  "year": 2026
+}
