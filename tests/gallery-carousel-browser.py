@@ -33,6 +33,8 @@ def main():
         if url.endswith(".webp"):
             return route.fulfill(content_type="image/svg+xml", body='<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"/>')
         calls.append(url)
+        if "Q3" in url:
+            return route.fulfill(status=404, headers={"access-control-allow-origin": "*"}, body="")
         qid = "Q2" if "Q2" in url else "Q1"
         delta = "/updates/" in url
         hashes = ("bc" if qid=="Q1" else "") if delta else "a"
@@ -98,12 +100,34 @@ def main():
         step("a")
         toggle.click()
         step("b")
+        # Pointer movement and a stationary pointer must not stop either clock.
         active.hover()
-        step("b")
+        page.clock.fast_forward(1800)
+        assert 0.25 < progress() < 0.65
+        step("c")
+        step("a")
         page.mouse.move(0, 0)
+        step("b")
+        toggle.click()
+        page.locator('#gallery button[aria-label="3 / 3"]').click()
+        step("c")
+        assert progress() == 0 and "播放轮播" in toggle.inner_text()
+        toggle.click()
+        step("a")
+        step("b")
         toggle.focus()
         page.keyboard.press("Tab")
         assert active.locator("..").evaluate("e => e.matches(':focus-visible')")
+        assert "播放轮播" in toggle.inner_text()
+        step("b")
+        page.keyboard.press("Shift+Tab")
+        assert "播放轮播" in toggle.inner_text()
+        page.keyboard.press("Space")
+        assert "暂停轮播" in toggle.inner_text()
+        step("c")
+        step("a")
+        step("b")
+        page.keyboard.press("Tab")
         step("b")
         active.locator("..").evaluate("e=>e.click()")
         page.locator('dialog[open]').wait_for(timeout=2000)
@@ -127,6 +151,11 @@ def main():
         assert page.locator("dialog button").count() == 1
         page.keyboard.press("Escape")
         step("a")
+        page.evaluate("showSchool('Q3','en')")
+        page.wait_for_function("!document.querySelector('#gallery')")
+        page.wait_for_timeout(100)
+        assert not page.locator('#gallery').count()
+        assert any(url.endswith("/updates/Q3") for url in calls)
         browser.close()
 
 

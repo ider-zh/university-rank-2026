@@ -47,8 +47,7 @@ function Album({ id, locale, release }: GalleryProps) {
   const [failed, setFailed] = useState<Set<string>>(() => new Set());
   const progress = useRef<HTMLSpanElement>(null);
   const elapsed = useRef(0);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [touching, setTouching] = useState(false);
   const [hidden, setHidden] = useState(true);
   const [inView, setInView] = useState(false);
@@ -118,7 +117,8 @@ function Album({ id, locale, release }: GalleryProps) {
   const count = photos.length;
   const index = Math.max(0, Math.min(position, count - 1));
   const current = photos[index];
-  const rotating = count > 1 && loaded === current.hash && !lightOpen && !reduced && !paused && !hovered && !focused && !touching && !hidden && inView;
+  const stopped = paused || reduced || keyboardFocus;
+  const rotating = count > 1 && loaded === current.hash && !stopped && !lightOpen && !touching && !hidden && inView;
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -244,23 +244,24 @@ function Album({ id, locale, release }: GalleryProps) {
   function onTouchCancel() { setTouching(false); touchStart.current = null; }
 
   return (
-    <section id="gallery" ref={galleryRef} aria-label={t.heading} className="border-t border-line py-9" onKeyDown={onKeyDown}>
+    <section id="gallery" ref={galleryRef} aria-label={t.heading} className="border-t border-line py-9" onKeyDown={onKeyDown}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">{t.heading}</h2>
         {multiple && (
-          <button type="button" onClick={() => { setPaused(!paused && !reduced); setReduced(false); }}
-            className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-white">
-            <span aria-hidden="true">{paused || reduced ? '▶' : 'Ⅱ'}</span>
-            {paused || reduced ? playback[locale].play : playback[locale].pause}
+          <button type="button" onClick={() => { setPaused(!stopped); setReduced(false); setKeyboardFocus(false); }}
+            className="ml-auto inline-grid min-h-10 grid-cols-[1em_auto] items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-white">
+            <span aria-hidden="true">{stopped ? '▶' : 'Ⅱ'}</span>
+            <span className={locale === 'ja' ? 'min-w-[12em]' : locale === 'en' ? 'min-w-[8em]' : 'min-w-[4em]'}>
+              {stopped ? playback[locale].play : playback[locale].pause}
+            </span>
           </button>
         )}
         {multiple && <p className="hidden text-xs text-muted sm:block">{count} {t.countUnit}</p>}
       </div>
 
-      <div onPointerMove={event => { if (event.pointerType === 'mouse') setHovered(true); }}
-        onPointerLeave={() => setHovered(false)}
-        onFocus={event => setFocused(event.target.matches(':focus-visible'))}
-        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+      <div onFocus={event => setKeyboardFocus(event.target.matches(':focus-visible'))}
+        onPointerDown={() => setKeyboardFocus(false)}>
         <div className="relative overflow-hidden rounded-xl border border-line bg-ink">
           <div className="relative touch-pan-y touch-pinch-zoom"
             onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}>
@@ -280,10 +281,17 @@ function Album({ id, locale, release }: GalleryProps) {
               </button>
             </>}
           </div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-4 py-3 text-white sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-gradient-to-t sm:from-black/85 sm:to-transparent sm:px-6 sm:pb-5 sm:pt-12">
-            <p className="text-sm leading-6">{captionFor(current, captionIndex)}</p>
+          <div className="grid gap-x-6 gap-y-1 px-4 py-3 text-white sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex sm:flex-wrap sm:items-baseline sm:justify-between sm:bg-gradient-to-t sm:from-black/85 sm:to-transparent sm:px-6 sm:pb-5 sm:pt-12">
+            {/* Size the mobile caption to the longest slide so the controls stay put. */}
+            <div className="grid min-w-0 text-sm leading-6 wrap-anywhere">
+              {photos.map(photo => (
+                <p key={photo.hash} className={`col-start-1 row-start-1 ${photo === current ? '' : 'invisible sm:hidden'}`}>
+                  {captionFor(photo, captionIndex)}
+                </p>
+              ))}
+            </div>
             <a href={`/${locale}/image-credits/#${id}`}
-              className="text-xs underline underline-offset-4">{t.credits}</a>
+              className="justify-self-start text-xs underline underline-offset-4">{t.credits}</a>
           </div>
         </div>
 
