@@ -11,7 +11,7 @@ from .store import digest
 from .tools import Fault
 
 
-def reconcile(rows, records):
+def reconcile(rows, records, *, expanded=False):
     gateway = {}
     for line in records:
         key, kind, prompt, completion, quota, seconds, status = line.split("|")
@@ -28,13 +28,17 @@ def reconcile(rows, records):
     totals = Counter()
     for row in rows:
         task = {k: row[k] for k in ("qid", "year", "metric", "version")}
-        if row["key"] != digest(task) or row["key"] not in remaining or row["qid"] not in PILOT:
+        if (
+            row["key"] != digest(task)
+            or row["key"] not in remaining
+            or (not expanded and row["qid"] not in PILOT)
+        ):
             raise Fault("task-binding")
         remaining.remove(row["key"])
         run = row["execution"]
         if run["state"] not in ("completed", "error") or not run["requests"]:
             raise Fault("session")
-        totals.update(skills_loaded=int(run["skill"]))
+        totals.update(skills_loaded=int(run.get("trace", {}).get("loaded_before_read", run["skill"])))
         for request in run["requests"]:
             g = gateway.pop(request["id_sha256"], None)
             t = request["tokens"]
@@ -61,7 +65,7 @@ def reconcile(rows, records):
             evidence_reused=sum(c["reused"] is True for c in run["calls"]),
             web_new=sum(c["reused"] is False for c in run["calls"]),
         )
-    if gateway or len(rows) != 6:
+    if gateway or (not expanded and len(rows) != 6) or not rows:
         raise Fault("coverage")
     totals["elapsed_s"] = round(totals["elapsed_s"], 3)
     return dict(

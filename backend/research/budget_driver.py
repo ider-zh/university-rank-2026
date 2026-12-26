@@ -9,6 +9,7 @@ from pathlib import Path
 import secrets
 import shutil
 import subprocess
+import tempfile
 
 import threading
 import time
@@ -51,7 +52,7 @@ class Meter(BaseHTTPRequestHandler):
         data = self.rfile.read(n)
         payload = json.loads(data)
         key = hashlib.sha256(data).hexdigest()
-        if payload["model"] != MODEL or key in self.seen or len(self.seen) >= 6:
+        if payload["model"] != MODEL or key in self.seen or len(self.seen) >= 5:
             return self.send_error(403)
         self.seen.add(key)
         seq = len(self.seen)
@@ -94,19 +95,41 @@ class Meter(BaseHTTPRequestHandler):
             upstream.close()
 
 
-def prepare(job):
+def prepare(job, seed=True):
     """Seed only the pinned helper from the authorized SCU installation before dispatch."""
     binary = Path("home/.cache/opencode/bin/rg")
     installed = BASE.parent / "scu-public-20261226" / binary
     target = job / binary
     expected = "ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2"
-    if not target.exists():
+    if seed and not target.exists():
         target.parent.mkdir(parents=True, exist_ok=True)
         if hashlib.sha256(installed.read_bytes()).hexdigest() != expected:
             raise RuntimeError("rg-source")
         shutil.copy(installed, target)
-    if hashlib.sha256(target.read_bytes()).hexdigest() != expected or not os.access(target, os.X_OK):
+    if (
+        not target.is_file()
+        or target.is_symlink()
+        or not os.access(target, os.X_OK)
+        or hashlib.sha256(target.read_bytes()).hexdigest() != expected
+    ):
         raise RuntimeError("rg-check")
+    version = subprocess.check_output([target, "--version"], timeout=5).decode().splitlines()[0]
+    if version.split()[:2] != ["ripgrep", "15.1.0"]:
+        raise RuntimeError("rg-version")
+    return dict(rg=version, sha256=expected)
+
+
+def check_skill(work, output):
+    path = work / ".agents/skills/unirank-research/SKILL.md"
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    fingerprint = hashlib.sha256(raw).hexdigest()
+    if fingerprint != "b545ebf82ed252a4359647d3736913e8b3aa88ac633b6557c8c7d4147dc71187":
+        raise RuntimeError("skill-source")
+    body = raw.decode().split("\n---\n", 1)[1].strip()
+    items = [x for x in json.loads(output) if x["name"] == "unirank-research"]
+    if len(items) != 1 or Path(items[0]["location"]) != path or items[0]["content"].strip() != body:
+        raise RuntimeError("skill-load")
+    return fingerprint
 
 
 def run(port, live, job, prompt):
@@ -162,14 +185,46 @@ def run(port, live, job, prompt):
         OPENCODE_DISABLE_SHARE="true",
         STATUS_ENABLED="0",
     )
+    if live == "probe":
+        proc = subprocess.run(
+            [
+                EXE,
+                "run",
+                "--pure",
+                "--format",
+                "json",
+                "--model",
+                "newapi/" + MODEL,
+                "--title",
+                "Offline dependency check",
+                "--",
+                "Load unirank-research",
+            ],
+            cwd=work,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            timeout=180,
+            capture_output=True,
+            check=True,
+        )
+        events = [json.loads(line) for line in proc.stdout.splitlines()]
+        tools = [r["part"] for r in events if r["type"] == "tool_use"]
+        if len(tools) != 1 or tools[0]["tool"] != "skill" or tools[0]["state"]["status"] != "completed":
+            raise RuntimeError("offline-skill")
+        return tools[0]["state"]["output"]
     if not live:
+        version = subprocess.check_output([EXE, "--version"], env=env, cwd=work, timeout=12).decode().strip()
+        if version != "1.14.50":
+            raise RuntimeError("opencode-version")
         for args in [["debug", "skill"], ["mcp", "list"]]:
             proc = subprocess.run([EXE, *args], cwd=work, env=env, timeout=150, capture_output=True)
             output = proc.stdout + proc.stderr
             expected = b"unirank-research" if args[0] == "debug" else b"connected"
             if proc.returncode or expected not in output or b"disconnected" in output:
                 raise RuntimeError("preflight-" + args[0])
-        return
+            if args[0] == "debug":
+                skill = check_skill(work, proc.stdout)
+        return dict(opencode=version, skill_sha256=skill, mcp=True)
     (RUN / "dispatched").touch(exist_ok=False)
     record(kind="launch", model=MODEL, prompt_sha256=digest(prompt))
     with (RUN / "events.jsonl").open("xb") as out, (RUN / "cli.log").open("xb") as err:
@@ -222,9 +277,81 @@ def launch(job, prompt, live):
     ):
         raise RuntimeError("provider mismatch")
     if not live:
-        run(1, False, job, prompt)
+        return run(1, False, job, prompt)
     else:
         with HTTPServer(("127.0.0.1", 0), Meter) as server:
             threading.Thread(target=server.serve_forever, daemon=True).start()
             run(server.server_port, True, job, prompt)
             server.shutdown()
+
+
+class OfflineSkill(BaseHTTPRequestHandler):
+    """Loopback only, with no upstream forwarding or secrets."""
+
+    def log_message(self, *args):
+        pass
+
+    def do_POST(self):
+        self.rfile.read(int(self.headers["Content-Length"]))
+        self.server.steps += 1
+        if self.server.steps > 2:
+            return self.send_error(403)
+        tool = dict(
+            index=0,
+            id="local",
+            type="function",
+            function=dict(name="skill", arguments=json.dumps({"name": "unirank-research"})),
+        )
+        first = self.server.steps == 1
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.end_headers()
+        for delta, reason in [
+            (
+                dict(role="assistant", tool_calls=[tool])
+                if first
+                else dict(role="assistant", content="done"),
+                None,
+            ),
+            ({}, "tool_calls" if first else "stop"),
+        ]:
+            data = dict(
+                id="probe",
+                model=MODEL,
+                object="chat.completion.chunk",
+                created=1,
+                choices=[dict(index=0, delta=delta, finish_reason=reason)],
+            )
+            self.wfile.write(("data: " + json.dumps(data) + "\n\n").encode())
+        self.wfile.write(b"data: [DONE]\n\n")
+
+
+def diagnose():
+    with tempfile.TemporaryDirectory(dir=BASE / "checks") as folder:
+        job = Path(folder) / "Q1153539-2026"
+        try:
+            prepare(job, seed=False)
+        except RuntimeError as exc:
+            if str(exc) != "rg-check":
+                raise
+        else:
+            raise RuntimeError("unexpected-helper")
+        report = prepare(job)
+        report.update(launch(job, "", False))
+        with HTTPServer(("127.0.0.1", 0), OfflineSkill) as server:
+            server.steps = 0
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                loaded = run(server.server_port, "probe", job, "")
+            finally:
+                server.shutdown()
+            if server.steps != 2 or "# UniRank Research" not in loaded or "只作线索" not in loaded:
+                raise RuntimeError("skill-output")
+            return dict(
+                report,
+                blocked_without_rg=True,
+                offline_skill_completed=True,
+                loopback_steps=server.steps,
+                gateway_calls=0,
+                model_dispatch=(job / "audit/dispatched").exists(),
+            )

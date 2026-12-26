@@ -1,0 +1,144 @@
+{
+  "archive_checks": 50,
+  "first_six_export": "d8548b97b4a1652bc9da4b2b8ee3ac446f95ea0ea562b1484a3c9d935e3ba953",
+  "load": [
+    0.66552734375,
+    0.84716796875,
+    1.0244140625
+  ],
+  "plan_sha256": "a2ec38499d8a955e1ca7aaff820ba4962705255cdd67b03ca59cd4f8b765fde0",
+  "probe": {
+    "blocked_without_rg": true,
+    "gateway_calls": 0,
+    "loopback_steps": 2,
+    "mcp": true,
+    "model_dispatch": false,
+    "offline_skill_completed": true,
+    "opencode": "1.14.50",
+    "rg": "ripgrep 15.1.0 (rev af60c2de9d)",
+    "sha256": "ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2",
+    "skill_sha256": "b545ebf82ed252a4359647d3736913e8b3aa88ac633b6557c8c7d4147dc71187"
+  },
+  "remaining": 44,
+  "review": [
+    {
+      "arithmetic": null,
+      "checked": {
+        "预算总收入": "259.14"
+      },
+      "issues": [],
+      "qid": "Q16952",
+      "year": 2025
+    },
+    {
+      "arithmetic": {
+        "bounds": [
+          [
+            "280.485",
+            "280.495"
+          ],
+          [
+            "184.985",
+            "184.995"
+          ],
+          [
+            "95.45",
+            "95.55"
+          ]
+        ],
+        "delta": "0.00",
+        "judgment": "equal"
+      },
+      "checked": {
+        "上年度结转结余": "95.5",
+        "年度预算经费": "280.49",
+        "本年度收入": "184.99",
+        "预算总收入": "280.49"
+      },
+      "issues": [],
+      "qid": "Q16952",
+      "year": 2026
+    },
+    {
+      "arithmetic": null,
+      "checked": {
+        "预算总收入": "128.59"
+      },
+      "issues": [],
+      "qid": "Q1153539",
+      "year": 2025
+    },
+    {
+      "arithmetic": {
+        "bounds": [
+          [
+            "138.075",
+            "138.085"
+          ],
+          [
+            "96.785",
+            "96.795"
+          ],
+          [
+            "41.25",
+            "41.35"
+          ]
+        ],
+        "delta": "0.01",
+        "judgment": "rounding-possible"
+      },
+      "checked": {
+        "上年度结转结余": "41.3",
+        "年度预算经费": "138.08",
+        "本年度收入": "96.79",
+        "预算总收入": "138.08"
+      },
+      "issues": [
+        "rounding-possible",
+        "execution-error"
+      ],
+      "qid": "Q1153539",
+      "year": 2026
+    },
+    {
+      "arithmetic": null,
+      "checked": {
+        "预算总收入": "352.31"
+      },
+      "issues": [],
+      "qid": "Q197543",
+      "year": 2025
+    },
+    {
+      "arithmetic": {
+        "bounds": [
+          [
+            "382.455",
+            "382.465"
+          ],
+          [
+            "225.605",
+            "225.615"
+          ],
+          [
+            "156.845",
+            "156.855"
+          ]
+        ],
+        "delta": "0.00",
+        "judgment": "equal"
+      },
+      "checked": {
+        "上年度结转结余": "156.85",
+        "年度预算经费": "363.13",
+        "本年度收入": "225.61",
+        "预算总收入": "382.46"
+      },
+      "issues": [
+        "scope-difference"
+      ],
+      "qid": "Q197543",
+      "year": 2026
+    }
+  ]
+}

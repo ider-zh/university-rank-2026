@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from .budget_sources import archived, CNUR, HEAD, PDF, inputs
 from .reconciliation import outcome
+from .budget_review import skill_trace
 from .store import atomic, digest
 from .tools import Fault
 from .workflow import snippet_candidates
@@ -144,23 +145,25 @@ def excerpts(page, name, year):
         )
         if phrase:
             yield hit, phrase[0]
-    # Reviewed prose which the short-form matcher cannot attribute on its own.
+    # Match a single dated ranking clause without using the query to supply evidence.
     for hit in page.get("results", []):
-        if (name, year) != ("厦门大学", 2025):
-            continue
         snippet = hit["snippet"]
-        if digest(snippet.encode()) == "8613ad5dbddfc2743bfb511d1ba96e3ff853fb585e83d21b8a83260dc6be8b97":
-            start = snippet.index("当 2025年")
+        match = re.search(
+            rf"当 {year}年 [\u4e00-\u9fff]{{2,9}}高校 经费预算 数据揭晓，[^\d。]{{0,32}}： "
+            rf"{re.escape(name)} 以(\d+(?:\.\d+)?) (亿元) 的天量预算",
+            snippet,
+        )
+        if match:
             yield (
                 dict(
                     grade="search-unverified",
                     scope="经费预算",
-                    unit="亿元",
-                    value="128.59",
+                    unit=match[2],
+                    value=match[1],
                     source_url=hit["url"],
                     snippet=snippet,
                 ),
-                snippet[start : snippet.index("，不仅", start)],
+                match[0],
             )
 
 
@@ -278,7 +281,11 @@ def export(store, tasks):
             review = evidence(store.root, task, result["calls"])
         else:
             review = dict(state=result["state"], fields=None, sources=[])
-        if result.get("skill") is False:
+        if "proposed" in result:
+            path = store.root / "jobs" / f"{task['qid']}-{task['year']}" / "audit/events.jsonl"
+            events = [json.loads(line) for line in path.read_bytes().splitlines()]
+            result["trace"] = skill_trace([e["part"] for e in events if e["type"] == "tool_use"])
+        if result.get("skill") is False and not result.get("trace", {}).get("loaded_before_read"):
             review["issues"].append("skill-not-loaded")
             review["state"] = "review"
             path = store.root / "jobs" / f"{task['qid']}-{task['year']}" / "audit/events.jsonl"

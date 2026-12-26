@@ -1,0 +1,33 @@
+{
+  "original_six": {
+    "before": {
+      "audit": "629f25f0d4cbb1eb96d875fe0fcaa4ef1da18999990c8937b375a1eba1268a21",
+      "export": "d8548b97b4a1652bc9da4b2b8ee3ac446f95ea0ea562b1484a3c9d935e3ba953"
+    },
+    "after": {
+      "audit": "629f25f0d4cbb1eb96d875fe0fcaa4ef1da18999990c8937b375a1eba1268a21",
+      "export": "d8548b97b4a1652bc9da4b2b8ee3ac446f95ea0ea562b1484a3c9d935e3ba953"
+    },
+    "audit_files": 18
+  },
+  "zcmu": {
+    "before": "ed4ac87ee69bd50cf358e8a2a408a0034897d939818ad250ea6ab77e9601e0a2",
+    "after": "ed4ac87ee69bd50cf358e8a2a408a0034897d939818ad250ea6ab77e9601e0a2",
+    "task": {
+      "task": "b7f315f736e9a8af252443d88a4fe3f47c1ec581e29483220ca0e5c54743ee6b",
+      "attempts": 1,
+      "reason": "runtime-unavailable",
+      "state": "execution_unknown",
+      "reconciliation": "pending",
+      "diagnostics": null,
+      "dispatch_at": null,
+      "elapsed_s": 93.933
+    }
+  },
+  "gateway": {
+    "matched_after_replay": 151,
+    "delta": 0,
+    "records_sha256": "dec1b4fdb7488354fa6fcabf5031d01673ce6128a7f3a1ffd26ff1600de015d0"
+  },
+  "preflight_checks": 44
+}

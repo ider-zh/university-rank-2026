@@ -33,7 +33,7 @@ def execute(tool, args):
         return archived(BASE.parent / "scu-public-20261226/evidence", args["url"], name)
     if tool == "download" and qid == "Q16952" and args == {"url": PDF[year]}:
         value, opts = PDF[year], dict(referrer=INDEX, language="zh-CN")
-    elif tool == "search" and qid != "Q16952" and args == {"query": query, "site": "baidu"}:
+    elif tool == "search" and qid in PILOT and qid != "Q16952" and args == {"query": query, "site": "baidu"}:
         value, opts = query, dict(site="baidu", language="zh-CN")
         if (BASE / "baidu-stop").exists():
             return dict(state="error", reason="prior-restriction")
@@ -103,15 +103,13 @@ def dispatch(method, params):
 if __name__ == "__main__":
     qid, fy = sys.argv[1].split("-")
     year = int(fy)
-    if qid not in PILOT:
-        raise ValueError()
     name, query, urls = inputs(qid, year)
     audit = BASE / "jobs" / sys.argv[1] / "audit"
     db = Store(BASE / "evidence", {})
     tools = [schema("fetch", f"读取已有汇总表的{name}行和列头，使用对应年份", url=urls)]
     if qid == "Q16952":
         tools.append(schema("download", "读取学校年度部门预算PDF及物理页码", url=[PDF[year]]))
-    else:
+    elif qid in PILOT:
         tools.append(schema("search", "保留原始搜索摘要", query=[query], site=["baidu"]))
     for line in sys.stdin:
         msg = json.loads(line)

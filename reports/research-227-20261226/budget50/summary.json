@@ -1,0 +1,265 @@
+{
+  "overall": {
+    "totals": {
+      "sessions": 50,
+      "requests": 151,
+      "tools": 132,
+      "elapsed_s": 1736.238,
+      "skill_attempts": 51,
+      "skill_errors": 2,
+      "loaded": 49,
+      "fetch_reused": 75,
+      "reads_new": 6,
+      "tokens": 667108,
+      "prompt": 612422,
+      "completion": 54686,
+      "seconds": 1117,
+      "quota": 25016589
+    },
+    "states": {
+      "candidate": 42,
+      "review": 8
+    },
+    "issues": {
+      "rounding-possible": 7,
+      "execution-error": 1,
+      "scope-difference": 1
+    },
+    "cost": null
+  },
+  "original": {
+    "totals": {
+      "sessions": 6,
+      "requests": 18,
+      "tools": 21,
+      "elapsed_s": 789.087,
+      "skill_attempts": 6,
+      "skill_errors": 1,
+      "loaded": 5,
+      "fetch_reused": 9,
+      "reads_new": 6,
+      "tokens": 100265,
+      "prompt": 85084,
+      "completion": 15181,
+      "seconds": 268,
+      "quota": 3759940
+    },
+    "states": {
+      "candidate": 4,
+      "review": 2
+    },
+    "issues": {
+      "rounding-possible": 1,
+      "execution-error": 1,
+      "scope-difference": 1
+    },
+    "cost": null
+  },
+  "extension": {
+    "totals": {
+      "sessions": 44,
+      "requests": 133,
+      "tools": 111,
+      "elapsed_s": 947.151,
+      "skill_attempts": 45,
+      "skill_errors": 1,
+      "loaded": 44,
+      "fetch_reused": 66,
+      "reads_new": 0,
+      "tokens": 566843,
+      "prompt": 527338,
+      "completion": 39505,
+      "seconds": 849,
+      "quota": 21256649
+    },
+    "states": {
+      "candidate": 38,
+      "review": 6
+    },
+    "issues": {
+      "rounding-possible": 6
+    },
+    "cost": null
+  },
+  "not_started": [],
+  "batches": [
+    {
+      "totals": {
+        "sessions": 6,
+        "requests": 18,
+        "tools": 21,
+        "elapsed_s": 789.087,
+        "skill_attempts": 6,
+        "skill_errors": 1,
+        "loaded": 5,
+        "fetch_reused": 9,
+        "reads_new": 6,
+        "tokens": 100265,
+        "prompt": 85084,
+        "completion": 15181,
+        "seconds": 268,
+        "quota": 3759940
+      },
+      "states": {
+        "candidate": 4,
+        "review": 2
+      },
+      "issues": {
+        "rounding-possible": 1,
+        "execution-error": 1,
+        "scope-difference": 1
+      },
+      "cost": null
+    },
+    {
+      "totals": {
+        "sessions": 2,
+        "requests": 7,
+        "tools": 6,
+        "elapsed_s": 59.009,
+        "skill_attempts": 3,
+        "skill_errors": 1,
+        "loaded": 2,
+        "fetch_reused": 3,
+        "reads_new": 0,
+        "tokens": 30447,
+        "prompt": 27457,
+        "completion": 2990,
+        "seconds": 53,
+        "quota": 1141765
+      },
+      "states": {
+        "candidate": 1,
+        "review": 1
+      },
+      "issues": {
+        "rounding-possible": 1
+      },
+      "cost": null
+    },
+    {
+      "totals": {
+        "sessions": 8,
+        "requests": 24,
+        "tools": 20,
+        "elapsed_s": 160.026,
+        "skill_attempts": 8,
+        "skill_errors": 0,
+        "loaded": 8,
+        "fetch_reused": 12,
+        "reads_new": 0,
+        "tokens": 104149,
+        "prompt": 95830,
+        "completion": 8319,
+        "seconds": 141,
+        "quota": 3905595
+      },
+      "states": {
+        "candidate": 8
+      },
+      "issues": {},
+      "cost": null
+    },
+    {
+      "totals": {
+        "sessions": 8,
+        "requests": 24,
+        "tools": 20,
+        "elapsed_s": 159.027,
+        "skill_attempts": 8,
+        "skill_errors": 0,
+        "loaded": 8,
+        "fetch_reused": 12,
+        "reads_new": 0,
+        "tokens": 100368,
+        "prompt": 94787,
+        "completion": 5581,
+        "seconds": 141,
+        "quota": 3763805
+      },
+      "states": {
+        "candidate": 6,
+        "review": 2
+      },
+      "issues": {
+        "rounding-possible": 2
+      },
+      "cost": null
+    },
+    {
+      "totals": {
+        "sessions": 8,
+        "requests": 24,
+        "tools": 20,
+        "elapsed_s": 170.028,
+        "skill_attempts": 8,
+        "skill_errors": 0,
+        "loaded": 8,
+        "fetch_reused": 12,
+        "reads_new": 0,
+        "tokens": 101457,
+        "prompt": 94495,
+        "completion": 6962,
+        "seconds": 151,
+        "quota": 3804644
+      },
+      "states": {
+        "candidate": 6,
+        "review": 2
+      },
+      "issues": {
+        "rounding-possible": 2
+      },
+      "cost": null
+    },
+    {
+      "totals": {
+        "sessions": 8,
+        "requests": 24,
+        "tools": 20,
+        "elapsed_s": 158.026,
+        "skill_attempts": 8,
+        "skill_errors": 0,
+        "loaded": 8,
+        "fetch_reused": 12,
+        "reads_new": 0,
+        "tokens": 101883,
+        "prompt": 95222,
+        "completion": 6661,
+        "seconds": 143,
+        "quota": 3820619
+      },
+      "states": {
+        "candidate": 8
+      },
+      "issues": {},
+      "cost": null
+    },
+    {
+      "totals": {
+        "sessions": 10,
+        "requests": 30,
+        "tools": 25,
+        "elapsed_s": 241.035,
+        "skill_attempts": 10,
+        "skill_errors": 0,
+        "loaded": 10,
+        "fetch_reused": 15,
+        "reads_new": 0,
+        "tokens": 128539,
+        "prompt": 119547,
+        "completion": 8992,
+        "seconds": 220,
+        "quota": 4820221
+      },
+      "states": {
+        "candidate": 9,
+        "review": 1
+      },
+      "issues": {
+        "rounding-possible": 1
+      },
+      "cost": null
+    }
+  ]
+}
