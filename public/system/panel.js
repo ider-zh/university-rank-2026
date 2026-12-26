@@ -235,15 +235,14 @@ function collectionView(s){
       facts(r,['requests','parsed','pending','duplicates','quarantine'])+'</article>')):'';
   return intro+'<section id="collection" class="card">'+
     row('<h3>'+t(labels['news-aggregate'])+'</h3>','<small>'+t('今日 · 北京时间|Today · Beijing time|本日 · 北京時間')+'</small>')+
-    '<div class="facts limits">'+pair('全部请求 / 日上限|All requests / daily limit|全リクエスト / 日次上限',amount(global.httpUsed)+' / '+amount(global.httpLimit))+
+    '<div class="facts limits">'+pair('今日请求 / 共享日上限|Requests today / shared daily limit|本日のリクエスト / 共通日次上限',amount(global.httpUsed)+' / '+amount(global.httpLimit))+
     pair('最短间隔（秒）|Minimum gap (s)|最短間隔（秒）',amount(global.gapSeconds))+
     pair('下次调度|Next run|次回実行',stamp(global.nextRunAt))+pair('原文核验队列|Originals queued|原文確認待ち',amount(sources.googleNews?.queue))+'</div>'+
     '<div class="channel-grid">'+Object.entries(channels).map(([k,title])=>{
       const c=sources[k]||{state:'missing'},d=c.today;
       return '<article>'+row('<h3>'+title+'</h3>',badge({state:['running','waiting','idle'].includes(c.state)?'ok':c.state},reading[c.state]||states.missing))+
         (d?facts(d,['pending','published','covered','withResults'])+'<div class="facts">'+
-        pair(k==='googleNews'?'RSS 检索 / 日上限|RSS searches / daily limit|RSS 検索 / 日次上限':measures.requests,
-          amount(d.requests)+(k==='googleNews'?' / '+amount(c.dailyLimit):''))+
+        pair(measures.requests,amount(d.requests))+
         pair('本轮覆盖 / 在榜院校|Cycle coverage / ranked|今期の収集校 / 掲載校',amount(c.cycleCovered)+' / '+amount(c.totalSchools))+
         pair('待审总数|Awaiting review|審査待ち総数',amount(c.pendingTotal))+pair('检索失败|Failed searches|検索失敗',amount(d.failed))+
         pair('上次检索|Last search|前回検索',stamp(c.lastAt))+pair(c.backoffUntil?'退避至|Backoff until|再試行待ち期限':'下次可检索|Next eligible|次回検索可能',stamp(c.backoffUntil||c.nextAt))+'</div>':'')+'</article>';
