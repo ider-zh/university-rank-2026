@@ -23,6 +23,7 @@ def main():
     web.add_argument("--site")
     web.add_argument("--language", default="zh")
     web.add_argument("--domain")
+    web.add_argument("--row", help="fetch: exact cell value to locate in HTML tables")
     web.add_argument("--mode", choices=["browser", "http"], default="browser")
     web.add_argument("--wait", choices=["done", "domcontentloaded", "networkidle", "domstable"], default="done")
     web.add_argument("--referrer")

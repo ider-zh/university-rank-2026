@@ -1,0 +1,474 @@
+{
+  "model": "qwen4-35b-a3b",
+  "cli": "OpenCode 1.14.50",
+  "host": "227",
+  "started_unix": 1798253372.8908515,
+  "prompt_sha256": "c8f54a23ce2aad29bc9559c6dd1494d04d4c05cd6bbdfad2899bf15d842debad",
+  "exit_code": 0,
+  "elapsed_s": 53.007,
+  "session_sha256": [
+    "45b9376338a49c1346f7131339b42ca96ebf5d9ac54422f0b685d31acbbcc98b"
+  ],
+  "files": {
+    "workspace/.agents/skills/unirank-research/SKILL.md": "b545ebf82ed252a4359647d3736913e8b3aa88ac633b6557c8c7d4147dc71187",
+    "reader.py": "7f19f2bd8b55c0ad6b47b53bf7c16b85e7106f48b7b70bb372a0498a8cb4f006",
+    "trial.py": "1741a9daeae84dc2c9ae3719665d6a54f29e6600d2c09ca848cf5bea939def14",
+    "workspace/backend/research/web.py": "8fb8fb644fbfa5a47481a3a96acdde966e453ecce9ffbc1a773f0eb7ec9f9f58",
+    "audit/events.jsonl": "3b22e7140aaaa9ea4153aa6839fd8aa1d841d79ca40b6ddbf7e49998e5731db9",
+    "audit/timeline.jsonl": "3dcf4f2eb3b2868724aa8a35d2caffb493c674fa4fc19082b49c5d24c316746a"
+  },
+  "requests": [
+    {
+      "n": 1,
+      "sent_s": 1.286,
+      "body_sha256": "497bdd4990c108bc25a008f8414cd0187295a552a1213902a24aa1e2df6b4cf6",
+      "status": 200,
+      "request_sha256": "57c23e2f38cd26645a83153b2a79348762f6f30e0afa13704035569a5bccd541",
+      "headers_s": 7.461,
+      "first_bytes_s": 7.462,
+      "end_s": 8.624,
+      "finish": "tool-calls",
+      "tokens": {
+        "total": 3142,
+        "input": 3098,
+        "output": 29,
+        "reasoning": 15,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      },
+      "cost": 0,
+      "finish_s": 8.687,
+      "gateway": {
+        "end": 1798253381,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 3098,
+        "completion": 44,
+        "quota": 117825,
+        "use_time": 7,
+        "cache": 0,
+        "state": "ok"
+      }
+    },
+    {
+      "n": 2,
+      "sent_s": 8.717,
+      "body_sha256": "55273eb73502a3e9ccf1119a469cd1f593985b2a42d104552ac16dfba87d1a67",
+      "status": 200,
+      "request_sha256": "38df9d685feac850204726e46d8ff3557644fb3913b10791ffda1d7118d4a8bd",
+      "headers_s": 10.608,
+      "first_bytes_s": 10.608,
+      "end_s": 12.41,
+      "finish": "tool-calls",
+      "tokens": {
+        "total": 4317,
+        "input": 1044,
+        "output": 131,
+        "reasoning": 1,
+        "cache": {
+          "write": 0,
+          "read": 3141
+        }
+      },
+      "cost": 0,
+      "finish_s": 16.37,
+      "gateway": {
+        "end": 1798253385,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 4185,
+        "completion": 132,
+        "quota": 161888,
+        "use_time": 4,
+        "cache": 3141,
+        "state": "ok"
+      }
+    },
+    {
+      "n": 3,
+      "sent_s": 16.389,
+      "body_sha256": "978b96a4eb3aad5ae42fc5f392af2344af7396c963cecf24ccb8f26e5b8c738b",
+      "status": 200,
+      "request_sha256": "96c61a47d6d935e508427dab479cdbd5a2a88fb7cd09a18c7ba4c060172db345",
+      "headers_s": 23.125,
+      "first_bytes_s": 23.125,
+      "end_s": 52.417,
+      "finish": "stop",
+      "tokens": {
+        "total": 12167,
+        "input": 6154,
+        "output": 934,
+        "reasoning": 763,
+        "cache": {
+          "write": 0,
+          "read": 4316
+        }
+      },
+      "cost": 0,
+      "finish_s": 52.429,
+      "gateway": {
+        "end": 1798253425,
+        "type": 2,
+        "model": "qwen4-35b-a3b",
+        "prompt": 10470,
+        "completion": 1697,
+        "quota": 456263,
+        "use_time": 36,
+        "cache": 4316,
+        "state": "ok"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "tool": "skill",
+      "state": "completed",
+      "call_sha256": "d80b07328921833dd6ef41d4cec6fa0a66d4ef179f2ae2be980232ef94da0671",
+      "start_s": 8.657,
+      "end_s": 8.678,
+      "name": "unirank-research",
+      "loaded": true
+    },
+    {
+      "tool": "research_search",
+      "state": "completed",
+      "call_sha256": "bd17293895c7ae043b4f68f23733cac58e4274ad7dcb08b509fd5b83c73a12d0",
+      "start_s": 11.327,
+      "end_s": 13.9,
+      "task": "7c716efa168cca2efe775689b63c34eb625fa105015bac832d1f2642601a35e0",
+      "action": "search",
+      "reused": false
+    },
+    {
+      "tool": "research_fetch",
+      "state": "completed",
+      "call_sha256": "00d142c7252ebf0509398eb15dd230cc7a2d2187b1e26b7e8c221230a102e2a8",
+      "start_s": 11.972,
+      "end_s": 15.691,
+      "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+      "action": "fetch",
+      "reused": false
+    },
+    {
+      "tool": "research_fetch",
+      "state": "completed",
+      "call_sha256": "1c58233a665fff508247b8daf0008242f06df10fb10239784983bd93eef893ab",
+      "start_s": 12.415,
+      "end_s": 16.366,
+      "task": "32e519e7b039a092374da3a5f4f79bf07eaf98c7e380ba4c9643847ac3507193",
+      "action": "fetch",
+      "reused": false
+    }
+  ],
+  "evidence": {
+    "7c716efa168cca2efe775689b63c34eb625fa105015bac832d1f2642601a35e0": {
+      "state": "ok",
+      "action": "search",
+      "title": "四川大学 2026年 经费预算 亿元_百度搜索",
+      "at": "2026-12-26T02:49:46+00:00",
+      "attempts": [
+        {
+          "ms": 2194,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "mode": "browser",
+      "language": "zh-CN",
+      "status": 200,
+      "sha256": "ca1ec180d35ad144aacbdb874eb015d3e1485e189e6fe8721a11b13ade7c9386",
+      "text_sha256": "a6f435204ae39b5f4b991578fd16bd274e47b1a4dd00134bbb9eafc1ab3722c1",
+      "bytes": 956365,
+      "engine": "baidu",
+      "wait": "done",
+      "query": "四川大学 2026年 经费预算 亿元",
+      "requested": "https://www.baidu.com/s?wd=%E5%9B%9B%E5%B7%9D%E5%A4%A7%E5%AD%A6%202026%E5%B9%B4%20%E7%BB%8F%E8%B4%B9%E9%A2%84%E7%AE%97%20%E4%BA%BF%E5%85%83",
+      "url": "https://www.baidu.com/s?wd=%E5%9B%9B%E5%B7%9D%E5%A4%A7%E5%AD%A6%202026%E5%B9%B4%20%E7%BB%8F%E8%B4%B9%E9%A2%84%E7%AE%97%20%E4%BA%BF%E5%85%83",
+      "rows": 8,
+      "matches": [
+        {
+          "snippet": "云贵川渝部分高校2024- 2026年经费预算 : 川大 近400亿领跑 2026年8月19日 高校 经费预算 ,向来是衡量一所学校发展潜力的“硬指标”。云贵川渝四省市部分高校近三年(2024— 2026年 )经费预算数据, 四川大学 以近374.52 亿元 的三年总经费断层式领跑。四川高校:独霸榜单,川大“一骑绝尘”从表格来看,四川高校几乎包揽了榜单前列。四川大学近三年经费合计374.52亿元,2026年单年度预算达129.25亿...... 天眼查",
+          "title": "云贵川渝部分高校2024- 2026年经费预算 : 川大 近400亿领跑",
+          "url": "https://mnews.tianyancha.com/ll_3zaudo8v6d.html",
+          "rank": 4,
+          "source_published": "2026-08-19",
+          "source_publication_year": 2026,
+          "original_checked": false,
+          "date_basis": "date shown in search result"
+        }
+      ]
+    },
+    "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087": {
+      "state": "ok",
+      "action": "fetch",
+      "title": "75所教育部直属高校2026年经费预算-高考直通车",
+      "at": "2026-12-26T02:49:48+00:00",
+      "attempts": [
+        {
+          "ms": 1733,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "mode": "browser",
+      "language": "zh-CN",
+      "status": 200,
+      "sha256": "089143fd88c83c87f5320b284ac64d8fcb332022bba8da27f6b4bfe3460bafc6",
+      "text_sha256": "e11d6d6784c953b1dfd5242ff7c6a1090798ed82a978f8de5e2d45ae6abad8b2",
+      "bytes": 181168,
+      "engine": null,
+      "wait": "done",
+      "requested": "https://app.gaokaozhitongche.com/news/h/xO3EVbZ2",
+      "url": "https://app.gaokaozhitongche.com/news/h/xO3EVbZ2",
+      "published": "2026-04-23 20:40",
+      "table_matches": [
+        {
+          "cells": [
+            "四川大学",
+            "129.25",
+            "92.53",
+            "36.72",
+            "124.98"
+          ],
+          "first": [
+            [
+              "教育部直属高校2026年经费预算（单位：亿元）"
+            ],
+            [
+              "高校名称",
+              "2026 预算总收入",
+              "本年度 收入",
+              "上年度 结转结余",
+              "2025 预算总收入"
+            ]
+          ],
+          "row": 21,
+          "table": 1
+        }
+      ],
+      "source_label": "来源：网络",
+      "text_lines": [
+        [
+          105,
+          "四川大学"
+        ]
+      ],
+      "source_publication_year": 2026,
+      "discovery": {
+        "engine": "web",
+        "query": "\"四川大学\" \"129.25亿元\" \"2026\" 高校预算经费 2026年 四川大学预算",
+        "other_query": "四川大学 2026年高校预算 129.25 亿元 封面新闻 四川 高校 2026年度 预算",
+        "via": "prior lead search, both URLs explicitly supplied for 227 verification"
+      }
+    },
+    "32e519e7b039a092374da3a5f4f79bf07eaf98c7e380ba4c9643847ac3507193": {
+      "state": "ok",
+      "action": "fetch",
+      "title": "2026年中国大学年度预算经费统计-中国大学排行榜",
+      "at": "2026-12-26T02:49:49+00:00",
+      "attempts": [
+        {
+          "ms": 419,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ],
+      "mode": "http",
+      "language": "zh-CN",
+      "status": 200,
+      "sha256": "2d1da843f9ee5e18051287ef79b01dff1381ddd75a9eb083a58388da1c235677",
+      "text_sha256": "61b0fa09112dafcd81faf1cb15163d6d2392546afdb806b98ae2bb4408f4da02",
+      "bytes": 299731,
+      "engine": null,
+      "wait": "done",
+      "requested": "https://www.cnur.com/detail/4350.html",
+      "url": "https://www.cnur.com/detail/4350.html",
+      "published": "2026-08-07 16:41",
+      "table_matches": [
+        {
+          "cells": [
+            "24",
+            "四川大学",
+            "四川",
+            "双一流",
+            "129.25"
+          ],
+          "first": [
+            [
+              "序号",
+              "学校名称",
+              "省份",
+              "办学层次",
+              "预算/亿元"
+            ]
+          ],
+          "row": 25,
+          "table": 1
+        }
+      ],
+      "source_label": null,
+      "text_lines": [
+        [
+          167,
+          "四川大学"
+        ]
+      ],
+      "source_publication_year": 2026,
+      "discovery": {
+        "engine": "web",
+        "query": "\"四川大学\" \"129.25亿元\" \"2026\" 高校预算经费 2026年 四川大学预算",
+        "other_query": "四川大学 2026年高校预算 129.25 亿元 封面新闻 四川 高校 2026年度 预算",
+        "via": "prior lead search, both URLs explicitly supplied for 227 verification"
+      }
+    }
+  },
+  "exposed": [
+    "research_fetch",
+    "research_search",
+    "skill"
+  ],
+  "answer_sha256": "e57f254f41a83c173a648112a3ad71994476e40907541ec7ea2e4899964cf7e2",
+  "candidate_answer": true,
+  "calls": [
+    {
+      "state": "ok",
+      "task": "7c716efa168cca2efe775689b63c34eb625fa105015bac832d1f2642601a35e0",
+      "tool": "search",
+      "reused": false,
+      "start_s": 11.33,
+      "end_s": 13.898
+    },
+    {
+      "state": "ok",
+      "task": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+      "tool": "fetch",
+      "reused": false,
+      "start_s": 13.898,
+      "end_s": 15.69
+    },
+    {
+      "state": "ok",
+      "task": "32e519e7b039a092374da3a5f4f79bf07eaf98c7e380ba4c9643847ac3507193",
+      "tool": "fetch",
+      "reused": false,
+      "start_s": 15.69,
+      "end_s": 16.365
+    }
+  ],
+  "facts_written": 0,
+  "totals": {
+    "prompt": 17753,
+    "completion": 1873,
+    "quota": 735976,
+    "use_time": 47,
+    "cache": 7457,
+    "opencode_input": 10296,
+    "opencode_output": 1094,
+    "opencode_reasoning": 779,
+    "opencode_total": 19626
+  },
+  "decision": {
+    "state": "candidate",
+    "name": "四川大学",
+    "fiscal_year": 2026,
+    "source_independence": "unknown",
+    "independent_votes": null,
+    "official_verified": false,
+    "includes_affiliated_hospitals": null,
+    "entity_scope": "四川大学，合并编制范围未知",
+    "budget_total": null,
+    "current_expenditure": null,
+    "fiscal_appropriation": null,
+    "fields": [
+      {
+        "label": "2026预算总收入",
+        "value": "129.25",
+        "unit": "亿元",
+        "grade": "secondary-table",
+        "evidence": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "conflict": "none-observed",
+        "locator": "表1第21行第2列"
+      },
+      {
+        "label": "本年度收入",
+        "value": "92.53",
+        "unit": "亿元",
+        "grade": "secondary-table",
+        "evidence": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "conflict": "none-observed",
+        "locator": "表1第21行第3列"
+      },
+      {
+        "label": "上年度结转结余",
+        "value": "36.72",
+        "unit": "亿元",
+        "grade": "secondary-table",
+        "evidence": "b5baffaf63c34421a273ff17ae319fbc68fd60bcd91ccc42a5c6c1f992b1b087",
+        "conflict": "none-observed",
+        "locator": "表1第21行第4列"
+      },
+      {
+        "label": "年度预算经费",
+        "value": "129.25",
+        "unit": "亿元",
+        "grade": "secondary-table",
+        "evidence": "32e519e7b039a092374da3a5f4f79bf07eaf98c7e380ba4c9643847ac3507193",
+        "conflict": "none-observed",
+        "locator": "表1第25行第5列，序号24"
+      },
+      {
+        "label": "单年度预算",
+        "value": "129.25",
+        "unit": "亿",
+        "grade": "search-unverified",
+        "evidence": "7c716efa168cca2efe775689b63c34eb625fa105015bac832d1f2642601a35e0",
+        "conflict": "none-observed",
+        "locator": "第4条搜索结果摘要"
+      }
+    ],
+    "check": "92.53 + 36.72 = 129.25",
+    "excluded": [
+      "2025预算总收入124.98亿元",
+      "近三年合计374.52亿元",
+      "旧校域PDF未标财政年度，创建于2015年",
+      "129亿多为约数，来源可能相同"
+    ]
+  },
+  "coordinator_independent": [
+    {
+      "source": "高考直通车",
+      "task": "7b9c5788c060a4991abd3c8db950034de2e5d512eb0a8cd806f105ab55974f23",
+      "at": "2026-12-26T02:47:33Z",
+      "route": "direct",
+      "status": 200,
+      "text_sha256": "b9a609c74904146c6dc7f1b93876b1c3e0f97b36e9ecec2af4b2e50b96c109e4",
+      "row": [
+        "四川大学",
+        "129.25",
+        "92.53",
+        "36.72",
+        "124.98"
+      ]
+    },
+    {
+      "source": "CNUR",
+      "task": "21bdda321d0267228a3efe1bb9206ab4ff8311a951d732e72cb48304371867a3",
+      "at": "2026-12-26T02:50:21Z",
+      "route": "direct",
+      "status": 200,
+      "text_sha256": "0b6c6dc7b6fa649d2ef91c7337dcbcf9bf0e59d835641a86c00d06823e67053d",
+      "row": [
+        "24",
+        "四川大学",
+        "四川",
+        "双一流",
+        "129.25"
+      ]
+    }
+  ]
+}

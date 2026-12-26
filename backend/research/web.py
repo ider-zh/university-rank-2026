@@ -108,7 +108,7 @@ def remote(host, spec):
         raise Fault("remote-protocol") from None
 
 
-def parse_html(raw, final, engine=None, *, status=200):
+def parse_html(raw, final, engine=None, *, status=200, row=None):
     from bs4 import BeautifulSoup
 
     if (re.search(r"/(?:captcha|recaptcha)(?:/|$)", urlsplit(final).path, re.I)
@@ -119,7 +119,9 @@ def parse_html(raw, final, engine=None, *, status=200):
         node.decompose()
     title = clean(soup.title.get_text(" ", strip=True)[:240]) if soup.title else ""
     body = soup.body or soup
-    text = clean("\n".join(t.get_text("", strip=False).strip() for t in body.select("article p")) or
+    # Paragraph-only article extraction silently discarded tables embedded in articles.
+    paragraphs = [] if body.select_one("table") else body.select("article p")
+    text = clean("\n".join(t.get_text("", strip=False).strip() for t in paragraphs) or
                  body.get_text("\n", strip=True))[:30000]
     sample = (title + "\n" + text[:1600]).lower()
     blocked = [
@@ -178,15 +180,35 @@ def parse_html(raw, final, engine=None, *, status=200):
             except (Fault, ValueError):
                 continue
             seen.add(dest)
-            container = a.find_parent(["article", "li"]) or a.parent
+            container = parent if engine == "baidu" else a.find_parent(["article", "li"]) or a.parent
             if engine == "bing" and container:
                 container = container.select_one(".b_caption p") or container
-            snippet = clean(container.get_text(" ", strip=True))[:360] if container else ""
+            if engine.startswith("duckduckgo-"):
+                box = a.find_parent(class_="result")
+                if box:
+                    container = box.select_one(".result__snippet") or box
+            snippet = clean(container.get_text(" ", strip=True))[:800] if container else ""
             hits.append(dict(title=label, url=dest, snippet=snippet))
             if len(hits) == 20:
                 break
-    return dict(state="unparsed" if engine and not hits else "ok", text=text, title=title,
+    page = dict(state="unparsed" if engine and not hits else "ok", text=text, title=title,
                 links=links[:300], results=hits)
+    if row:
+        page["table_matches"] = []
+        for index, table in enumerate(body.find_all("table", limit=50), 1):
+            first = []
+            for number, tr in enumerate(table.find_all("tr", limit=3000), 1):
+                if tr.find_parent("table") is not table:
+                    continue
+                cells = [clean(c.get_text(" ", strip=True))[:200]
+                         for c in tr.find_all(["th", "td"], recursive=False, limit=24)]
+                if row in cells:
+                    page["table_matches"].append(dict(table=index, row=number, cells=cells, first=first[:]))
+                    if len(page["table_matches"]) == 5:
+                        return page
+                elif len(first) < 3:
+                    first.append(cells)
+    return page
 
 
 class Web:
@@ -196,7 +218,9 @@ class Web:
 
     def search(self, query, site="baidu", language="zh", domain=None):
         engine, url, wait = search_url(query, site, language, domain)
-        return self.fetch(url, language=language, wait=wait, engine=engine)
+        page = self.fetch(url, language=language, wait=wait, engine=engine)
+        page["evidence"].update(query=query, domain=domain)
+        return page
 
     def reverse(self, image_url, site, language="en"):
         if site not in REVERSE:
@@ -207,7 +231,9 @@ class Web:
         result["evidence"].update(engine=site, image_match="unverified")
         return result
 
-    def fetch(self, url, *, language="zh", wait="done", engine=None, mode="browser", referrer=None):
+    def fetch(self, url, *, language="zh", wait="done", engine=None, mode="browser", referrer=None, row=None):
+        if row is not None and (not 1 <= len(row) <= 120 or remote_web.sensitive(row)):
+            raise Fault("invalid-row")
         if mode not in ("browser", "document", "http"):
             raise Fault("invalid-mode")
         if not remote_web.LANGUAGE.fullmatch(language):
@@ -250,7 +276,7 @@ class Web:
             if self.store:
                 evidence["object"] = self.store.raw(raw)
             return dict(state="ok", data=raw, evidence=evidence)
-        page = parse_html(raw, final, engine, status=result["status"])
+        page = parse_html(raw, final, engine, status=result["status"], row=row)
         if self.store and page.get("text"):
             evidence["text_sha256"] = self.store.raw(page["text"].encode())
         return dict(page, url=final, evidence=evidence)
@@ -321,4 +347,6 @@ def web_command(args, store):
         options = dict(referrer=args.referrer, page=args.page, language=args.language)
     else:
         options = dict(mode=args.mode, language=args.language, wait=args.wait)
+        if args.row:
+            options["row"] = args.row
     return read_task(store, os.getenv("RESEARCH_SSH", ""), args.action, args.value, options, args.batch)

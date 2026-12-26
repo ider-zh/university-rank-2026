@@ -222,6 +222,22 @@ class Reader(unittest.TestCase):
             finally:
                 store.db.close()
 
+    def test_article_table_and_baidu_result_context(self):
+        html = ("<article><p>汇总</p><table><tr><th>学校</th><th>预算/亿元</th></tr>"
+                "<tr><td>四川大学锦江学院</td><td>1</td></tr>"
+                "<tr><td>四川大学</td><td>129.25</td></tr></table></article>")
+        result = parse_html(html.encode(), URL, row="四川大学")
+        self.assertIn("129.25", result["text"])
+        row, = result["table_matches"]
+        self.assertEqual((row["table"], row["row"], row["cells"]), (1, 3, ["四川大学", "129.25"]))
+        self.assertEqual(row["first"][0], ["学校", "预算/亿元"])
+        markup = ('<div class="result" mu="https://example.org/abc"><h3><a href="/go">预算</a></h3>'
+                  '<div>四川大学2026年经费预算129.25亿元</div></div>')
+        with patch("backend.research.web.remote", return_value=response(markup.encode())):
+            result = Web("example").search("四川大学 2026年 经费预算", site="baidu")
+        self.assertEqual(result["evidence"]["query"], "四川大学 2026年 经费预算")
+        self.assertIn("129.25亿元", result["results"][0]["snippet"])
+
     def test_windows_gbk_pipe_replays_existing_unicode_receipt_as_utf8(self):
         with tempfile.TemporaryDirectory() as root:
             store = Store(root, {})

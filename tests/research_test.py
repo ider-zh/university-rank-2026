@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 from backend.research.status import flush
 from backend.research.store import catalog, digest, encode, Store
 from backend.research.tools import Fault, Moli, Registry, review
-from backend.research.workflow import extract_pdf, ingest, run
+from backend.research.workflow import extract_pdf, ingest, run, snippet_candidates
 from backend.status import metrics, serve
 
 BASE = Path(__file__).resolve().parents[1]
@@ -84,11 +84,48 @@ class Research(unittest.TestCase):
         self.assertEqual(a["state"], "candidate")
         self.assertEqual(a["issues"], {"news": "http-error"})
         b = run(self.store, self.plan, 2, tools=fixtures(official=False))
-        self.assertEqual((b["state"], b["issues"]["official"]), ("lead", "timeout"))
+        self.assertEqual((b["state"], b["issues"]["official"]), ("candidate", "timeout"))
+        self.assertEqual(b["budget_total"], "not_observed")
+        self.assertFalse(b["official_verified"])
         c = run(self.store, self.plan, 3, tools=fixtures(False, False))
         self.assertEqual((c["state"], c["budget_total"]), ("error", "execution_error"))
         d = run(self.store, PLAN, 4, tools=fixtures())
         self.assertEqual(d["issues"]["official"], "document-changed")
+
+    def test_search_only_survives_missing_official_and_news(self):
+        tools = fixtures(False, False)
+        quote = NAME + "2026年经费预算为28.77亿元"
+        tools.tools["search"] = lambda q: dict(
+            text=quote, evidence=dict(engine="baidu", at="2026-12-26T03:00:00Z", query=q),
+            results=[dict(title="年度统计", url="https://example.org/stat", snippet=quote)])
+        result = run(self.store, self.plan, "summary", tools=tools)
+        self.assertEqual(result["state"], "candidate")
+        row, = result["search_candidates"]
+        self.assertEqual((row["value"], row["unit"], row["grade"]), ("28.77", "亿元", "search-unverified"))
+        self.assertEqual(row["snippet"], quote)
+        self.assertIsNone(row["published_year"])
+        self.assertIsNone(row["includes_affiliated_hospitals"])
+        self.assertFalse(row["original_checked"])
+        self.assertEqual(self.store.memory(QID), [])
+        self.assertEqual(list(self.store.facts(QID)), [])
+
+    def test_year_scope_conflict_and_reposts(self):
+        receipt = dict(query="四川大学 2026年 经费预算 亿元", engine="baidu", at="2026-12-26T02:49:46Z")
+        def assess(*snippets):
+            return snippet_candidates(dict(evidence=receipt, results=[
+                dict(title="高校预算", url="https://example.org/news", snippet=s) for s in snippets]),
+                "四川大学", 2026)
+        self.assertFalse(assess("四川大学预算129亿元", "四川大学2025年经费预算129亿元",
+                                "四川大学2026年经费预算129亿多", "另一大学2026年经费预算129亿元",
+                                "四川大学2026年经费预算 129 亿元左右"))
+        a = "2026年8月19日 四川大学近三年经费合计374.52亿元,2026年单年度预算达129.25亿"
+        rows = assess(a, a)
+        self.assertEqual(rows[0]["value"], "129.25")
+        self.assertEqual(rows[0]["scope"], "单年度预算")
+        self.assertTrue(all(row["independence"] == "unknown" for row in rows))
+        self.assertTrue(all(row["conflict"] == "none-observed" for row in rows))
+        self.assertTrue(all(x["conflict"] == "conflicting"
+                            for x in assess(a, "四川大学2026年单年度预算125亿元")))
 
     def test_lease_recovery_and_fencing(self):
         spec = {"qid": QID}

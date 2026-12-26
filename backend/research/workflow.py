@@ -14,6 +14,42 @@ def compact(text):
     return re.sub(r"\s+", "", text or "")
 
 
+def snippet_candidates(page, name, year):
+    """Conservative Chinese budget matches. A search query cannot supply missing evidence."""
+    ev = page.get("evidence", {})
+    if not all(ev.get(k) for k in ("engine", "query", "at")):
+        return []
+    school = re.escape(compact(name))
+    period = str(year) + r"年(?:度)?"
+    # Keep the annual figure separate from any preceding multi-year aggregate.
+    subject = (school + r"(?:近[一二三四五六七八九十\d]+年经费合计[\d.]+亿元?[,，])?" + period
+               + "|" + period + school)
+    pattern = re.compile(
+        rf"(?:{subject})(?:的)?(?P<scope>单年度预算|经费预算|预算经费|预算总收入|收支总预算|预算)"
+        r"(?:为|达|是|[:：])?(?P<value>\d{1,15}(?:\.\d{1,6})?)(?P<unit>亿元|万元|元|亿)"
+        r"(?!元|多|左右|以上|以下|余|至|到|[-~～])")
+    candidates = []
+    for hit in page.get("results", []):
+        title, snippet, url = (hit.get(k, "") for k in ("title", "snippet", "url"))
+        if not title or not snippet or not url:
+            continue
+        match = pattern.search(compact(snippet))
+        if not match:
+            continue
+        date = re.search(r"((?:19|20)\d{2})[年./-]\d{1,2}[月./-]\d{1,2}", snippet)
+        candidates.append(dict(
+            name=name, fiscal_year=year, **match.groupdict(), includes_affiliated_hospitals=None,
+            grade="search-unverified", original_checked=False, independence="unknown",
+            published_year=int(date[1]) if date else None, source_url=url, title=title, snippet=snippet,
+            engine=ev["engine"], query=ev["query"], retrieved_at=ev["at"],
+            text_sha256=ev.get("text_sha256")))
+    for item in candidates:
+        amounts = {Decimal(x["value"]) * {"亿元": 10**8, "亿": 10**8, "万元": 10000, "元": 1}[x["unit"]]
+                   for x in candidates if x["scope"] == item["scope"]}
+        item["conflict"] = "conflicting" if len(amounts) > 1 else "none-observed"
+    return candidates
+
+
 def extract_pdf(raw, name, year):
     if not raw.startswith(b"%PDF-"):
         raise Fault("not-pdf")
@@ -140,6 +176,7 @@ def run(store, plan, batch, *, host="", offline=None, runtime=False, tools=None)
         try:
             search = tools.call("search", f"{name} {year}年 预算")
             result["search_hit"] = name in search["text"] and "亿" in search["text"]
+            result["search_candidates"] = snippet_candidates(search, name, year)
         except Fault as error:
             issues["search"] = str(error)
         try:
@@ -162,8 +199,11 @@ def run(store, plan, batch, *, host="", offline=None, runtime=False, tools=None)
                     result["diagnostics"] = error.diagnostics
     except (Fault, OSError, ImportError) as error:
         issues["official"] = str(error) if isinstance(error, Fault) else "local-dependency"
-        has_lead = any(r["name"] == name for r, _ in rows)
-        result.update(state="lead" if has_lead else "error", budget_total="execution_error")
+        if any(r["name"] == name for r, _ in rows) or result.get("search_candidates"):
+            result.update(state="candidate", budget_total="not_observed", official_verified=False)
+        else:
+            result.update(state="lead" if result.get("search_hit") else "error",
+                          budget_total="execution_error")
     completed = store.finish(key, token, result, rows, usage)
     store.project(qid)
     return dict(completed, reused=False)
