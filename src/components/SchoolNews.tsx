@@ -1,4 +1,4 @@
-import { Newspaper } from 'lucide-react';
+import { ChevronDown, Newspaper } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { differenceInCalendarDays, startOfTomorrow } from 'date-fns';
 import type { Locale } from '../lib/catalog-types';
@@ -66,9 +66,9 @@ export async function loadNews(id: string, apiBase: string, signal: AbortSignal)
 }
 
 const labels = {
-  zh: { heading: '最新新闻', today: '今天', open: '在新标签页打开原文' },
-  en: { heading: 'Latest news', today: 'Today', open: 'Open original in a new tab' },
-  ja: { heading: '最新ニュース', today: '今日', open: '原文を新しいタブで開く' },
+  zh: { more: '展开更多新闻', less: '收起新闻', heading: '最新新闻', today: '今天', open: '在新标签页打开原文' },
+  en: { more: 'More news', less: 'Show fewer stories', heading: 'Latest news', today: 'Today', open: 'Open original in a new tab' },
+  ja: { more: 'ニュースをもっと見る', less: '折りたたむ', heading: '最新ニュース', today: '今日', open: '原文を新しいタブで開く' },
 };
 
 export function relativeDay(value: string, locale: NewsLocale, now: number) {
@@ -114,8 +114,9 @@ function licensed(item: NewsItem) {
 
 export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLocale }) {
   const now = useLocalDay();
-  const section = useRef<HTMLElement>(null);
-  const candidate = items.find(licensed);
+  const [expanded, setExpanded] = useState(false);
+  const extra = useRef<HTMLUListElement>(null);
+  const candidate = items[0] && licensed(items[0]) ? items[0] : undefined;
   const [loaded, setLoaded] = useState('');
   const path = candidate?.image?.path;
   useEffect(() => {
@@ -125,12 +126,8 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
     preview.src = path;
     return () => { preview.onload = null; };
   }, [path]);
-  useEffect(() => {
-    if (!items.length) return;
-    if (location.hash === '#news') section.current?.scrollIntoView({ behavior: 'instant' });
-  }, [items]);
   if (!items.length) return null;
-  const lead = path && loaded === path ? candidate : undefined;
+  const lead = items[0];
   const copy = labels[locale];
   const dates = new Intl.DateTimeFormat(locale, {
     year: 'numeric', month: 'long', day: 'numeric',
@@ -152,18 +149,20 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
     return (
       <a href={item.url} target="_blank" rel="noopener noreferrer" hrefLang={item.language}
         className="group block min-w-0 wrap-anywhere">
-        {featured && <img src={path} alt="" onError={() => setLoaded('')}
+        {featured && path && loaded === path && <img src={path} alt="" onError={() => setLoaded('')}
           className="mb-4 aspect-[2/1] w-full bg-black object-contain" />}
         <span lang={translated ? entry.language : item.language} dir="auto"
           className={'display block font-semibold leading-snug underline-offset-4 group-hover:text-accent group-hover:underline ' +
-            (featured ? 'text-xl md:text-2xl' : 'text-lg')}>
+            (featured ? 'text-xl md:text-2xl' : 'text-base')}>
           {translated ? entry.title : item.title} <span aria-hidden="true" className="text-sm text-accent">↗</span>
         </span>
-        {summary && <span lang={locale} dir="auto"
+        {featured && summary && <span lang={locale} dir="auto"
           className="mt-2 block text-sm leading-6 text-muted" data-news-summary>{summary}</span>}
         <span className="mt-2 flex flex-wrap min-w-0 items-baseline gap-2 text-xs leading-5 text-muted sm:gap-3">
           <time dateTime={item.publishedAt} title={dates.format(new Date(item.publishedAt))}
-            className="shrink-0 whitespace-nowrap font-semibold text-accent tabular-nums">{relativeDay(item.publishedAt, locale, now)}</time>
+            className="shrink-0 whitespace-nowrap font-semibold text-accent tabular-nums">{dates.format(new Date(item.publishedAt))}</time>
+          {featured && <span>{relativeDay(item.publishedAt, locale, now)}</span>}
+          <cite className="min-w-0 not-italic wrap-anywhere">{item.source}</cite>
           {author && <bdi data-news-author className="min-w-0 wrap-anywhere">{author}</bdi>}
           {!translated && !sameLanguage && <span className="min-w-0 wrap-anywhere">{languages.of(original.baseName) || item.language}</span>}
         </span>
@@ -172,25 +171,40 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
     );
   }
 
-  const rest = items.filter(item => item !== lead);
+  const illustrated = path && loaded === path;
+  const row = (item: NewsItem) => (
+    <li key={item.url} className="min-w-0 border-line py-4">{story(item)}</li>
+  );
+  const remaining = items.length - 5;
   return (
-    <section id="news" ref={section} className="border-t border-line py-9" aria-label={copy.heading}
-      data-layout={lead ? 'feature' : 'digest'}>
-      <h2 className="mb-5 border-b-2 border-ink pb-4 text-lg font-semibold"><Newspaper className="school-icon" aria-hidden="true" />{copy.heading}</h2>
-      <div className={lead && rest.length ? 'grid gap-6 md:grid-cols-2 md:gap-10' : ''}>
-        {lead?.image && <figure className="min-w-0 max-w-2xl">
-          {story(lead, true)}
-        </figure>}
-        {!!rest.length && <ul className={lead ? 'divide-y divide-line' :
-          'grid gap-x-10 ' + (rest.length > 1 ? 'md:grid-cols-2' : '')}>
-          {rest.map((item, index) => (
-            <li key={item.url} className={'min-w-0 pb-4 ' + (index ? 'border-line border-t pt-4 ' : '') +
-              (!lead && index === 1 ? 'md:border-0 md:pt-0' : '')}>
-              {story(item)}
-            </li>
-          ))}
-        </ul>}
+    <section id="news" data-school-section={copy.heading} className="border-t border-line py-9" aria-label={copy.heading}>
+      <h2 className="mb-5 border-b-2 border-ink pb-4 text-lg font-semibold">
+        <Newspaper className="school-icon" aria-hidden="true" />{copy.heading}
+      </h2>
+      <div className={items.length > 1 && illustrated ? 'grid gap-6 md:grid-cols-2 md:gap-10' : ''}>
+        <article className="min-w-0 max-w-4xl">{story(lead, true)}</article>
+        {items.length > 1 && <ul className={illustrated
+          ? 'min-w-0 divide-y divide-line [&>li:first-child]:pt-0'
+          : 'mt-5 grid min-w-0 gap-x-10 md:grid-cols-2 [&>li]:border-t'}>{items.slice(1,5).map(row)}</ul>}
       </div>
+      {remaining > 0 && <>
+        <ul hidden={!expanded} ref={extra} id="news-extra" className="divide-y divide-line border-t border-line">
+          {expanded && items.slice(5).map(row)}
+        </ul>
+        <button type="button" className="school-more" aria-controls="news-extra" aria-expanded={expanded}
+          onClick={event => {
+            const button = event.currentTarget;
+            setExpanded(!expanded);
+            requestAnimationFrame(() => {
+              if (!button.isConnected) return;
+              if (expanded) button.scrollIntoView({block:'nearest',behavior:'instant'});
+              else extra.current?.querySelector('a')?.focus();
+            });
+          }}>
+          {expanded ? copy.less : copy.more + ' (' + remaining + ')'}
+          <ChevronDown aria-hidden="true" size={16} className={expanded ? 'rotate-180' : ''} />
+        </button>
+      </>}
     </section>
   );
 }
@@ -206,5 +220,5 @@ export default function SchoolNews({ id, locale, apiBase = 'https://api.unirank.
     });
     return () => controller.abort();
   }, [id, apiBase]);
-  return feed?.id === id ? <NewsList items={feed.items} locale={locale} /> : null;
+  return feed?.id === id ? <NewsList key={id} items={feed.items} locale={locale} /> : null;
 }

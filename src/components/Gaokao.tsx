@@ -141,7 +141,7 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query, catalog, year]);
   return (
-    <section id="gaokao" className="gaokao" aria-labelledby="g-heading" lang={locale}>
+    <section id="gaokao" data-school-section={!failed && available.length ? t.title : undefined} className="gaokao" aria-labelledby="g-heading" lang={locale}>
       <div className="g-top">
         <div>
           <h2 id="g-heading" className="display">

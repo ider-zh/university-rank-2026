@@ -1,5 +1,5 @@
 import { Landmark } from 'lucide-react';
-import { useEffect,useRef,useState } from 'react';
+import { useEffect,useState } from 'react';
 import type { Locale } from '../lib/catalog-types';
 type Metric={value:number|null;field:string;unit:string;sourceFile:string|null;reportingYear:string|null};
 type Safety={year:number;campusId:string;campusName:string;category:string;geography:string;facility?:string;conflict?:boolean;sourceFile:string;metrics:{key:string;value:number|null}[]};
@@ -16,15 +16,14 @@ const geographies:Record<string,string>={campus:'校内',housing:'学生宿舍�
 export default function UsSupplement({id,release,locale}:{id:string;release:string;locale:Locale|'ja'}){
   const zh=locale==='zh';
   const heading=zh?'美国校园安全与学生收入':locale==='ja'?'米国のキャンパス安全情報と学生の収入':'US campus safety and student earnings';
-  const section=useRef<HTMLElement>(null);
-  const [visible,setVisible]=useState(false);const [data,setData]=useState<Data|null>(null);const [error,setError]=useState(false);const [attempt,setAttempt]=useState(0);
+  const [data,setData]=useState<Data|null>(null);const [error,setError]=useState(false);const [attempt,setAttempt]=useState(0);
   const [unit,setUnit]=useState('');const [campus,setCampus]=useState('');const [year,setYear]=useState('');const [geography,setGeography]=useState('campus');const [category,setCategory]=useState('Criminal_Offenses');
-  useEffect(()=>{if(!section.current)return;const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setVisible(true);observer.disconnect();}},{rootMargin:'250px'});observer.observe(section.current);return()=>observer.disconnect();},[]);
+  // Resolve eligibility for the contents links before the reader scrolls here.
   useEffect(()=>{
-    if(!visible)return;const controller=new AbortController();setError(false);setData(null);
+    const controller=new AbortController();setError(false);setData(null);
     fetch(`/us-data/${release}/${id}.json`,{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error();return r.json();}).then(value=>{if(value.id!==id||value.release!==release)throw Error();setData(value);}).catch(e=>{if(e.name!=='AbortError')setError(true);});
     return()=>controller.abort();
-  },[visible,id,release,attempt]);
+  },[id,release,attempt]);
   const institution=data?.institutions.find(i=>i.unitid===unit)||data?.institutions[0];
   const campusOptions=[...new Map(institution?.safety.map(r=>[r.campusId,r.campusName])||[]).entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true}));
   const selectedCampus=campusOptions.some(([id])=>id===campus)?campus:campusOptions[0]?.[0];
@@ -34,7 +33,7 @@ export default function UsSupplement({id,release,locale}:{id:string;release:stri
   const rows=campusRows.filter(r=>r.year===selectedYear&&r.geography===geography&&r.category===category);
   const format=(value:number|null,kind:string)=>value===null?(zh?'未披露／无数据':'Not available'):kind==='percent'?`${value.toFixed(2)}%`:new Intl.NumberFormat(locale,{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
   const selectClass='mt-2 w-full rounded border border-line bg-white px-3 py-2 text-sm';
-  return <section ref={section} className="border-t border-line py-9" aria-label={heading}>
+  return <section id="us-data" data-school-section={institution ? heading : undefined} className="border-t border-line py-9" aria-label={heading}>
     <h2 className="text-lg font-semibold"><Landmark className="school-icon" aria-hidden="true" />{heading}</h2>
     {!data&&!error&&<p className="mt-5 text-sm text-muted" role="status">{zh?'正在读取本校补充资料…':'Loading this institution’s source data…'}</p>}
     {error&&<div role="alert" className="mt-5 text-sm"><p>{zh?'补充数据加载失败，学校基础资料仍可使用。':'Supplemental data could not be loaded.'}</p><button className="mt-3 underline" onClick={()=>setAttempt(a=>a+1)}>{zh?'重试':'Retry'}</button></div>}

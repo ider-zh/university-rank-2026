@@ -147,3 +147,20 @@ test('summaries use the site locale, preserve bylines, and leave no placeholders
   assert.doesNotMatch(render([{...article,summaryTranslations:null}], 'zh'), /data-news-summary/);
   assert.doesNotMatch(render([{...article,summary:undefined}], 'ja'), /data-news-summary/);
 });
+
+test('the first five stay in order and only the lead has a summary', () => {
+  const rows = Array.from({length: 7}, (_, i) => ({
+    ...item, title: 'Headline ' + i, url: item.url + i,
+    source: 'Publisher ' + i, author: 'Writer ' + i, summary: 'Summary ' + i,
+  }));
+  for (const count of [1, 2, 5, 7]) {
+    const html = render(rows.slice(0, count), 'en');
+    assert.equal((html.match(/<time /g) || []).length, Math.min(count,5));
+    assert.deepEqual(html.match(/Headline [0-9]/g), rows.slice(0, Math.min(count,5)).map(row => row.title));
+    assert.deepEqual(html.match(/Summary [0-9]/g), ['Summary 0']);
+    assert.equal(html.includes('aria-controls="news-extra"'), count > 5);
+    assert.match(html, /Writer 0/);
+    assert.match(html, /Publisher 0/);
+  }
+  assert.doesNotMatch(render([{...rows[0], summary: undefined}, rows[1]], 'en'), /data-news-summary/);
+});

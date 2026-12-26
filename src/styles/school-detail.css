@@ -97,3 +97,89 @@
   .school-alias { margin-top: 10px; font-size: 1rem; }
   .school-site { margin-top: 14px; }
 }
+
+/* A thin index follows the school heading and shares the section rules. */
+.school-contents {
+  display: flex;
+  align-items: baseline;
+  gap: 12px 26px;
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-line);
+  padding: 6px 0;
+  font-size: .875rem;
+}
+.school-contents > span { flex-shrink: 0; }
+.school-contents svg, .school-contents [aria-current], .school-contents a:hover { color: var(--color-accent); }
+.school-contents ol { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.school-contents a { display: flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.school-contents a:hover, .school-contents [aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+#main:has(.school-contents) [data-school-profile] {
+  margin-top: 0;
+  border-top: 0;
+}
+section[data-school-section], #us-data, #alumni { scroll-margin-top: 10px; }
+section[data-school-section]:focus-visible { outline: none; }
+section[data-school-section]:focus-visible h2:first-of-type { text-decoration: underline; text-underline-offset: 6px; }
+.school-more:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px auto 0;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 3px;
+  color: var(--color-accent);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.school-more:hover { border-color: currentColor; background: white; }
+.alumni-card { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .school-contents { display: block; padding: 0; }
+  .school-contents:not([data-open=true]) ol { display: none; }
+  .school-contents ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; padding-bottom: 6px; }
+  .school-contents li { border-top: 1px solid var(--color-line); }
+}
+.gallery-dialog .light-photo { height: min(62dvh, 70vw); }
+.light-thumbnails { display: none; }
+.gallery-dialog :focus-visible { outline-color: white; outline-offset: 2px; }
+@media (min-width: 768px) {
+  .gallery-dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    overflow-y: auto;
+  }
+  .gallery-dialog .light-photo {
+    min-height: 0;
+    height: 100%;
+    max-height: min(62dvh, calc(92dvh - 216px));
+  }
+  .gallery-dialog #gallery-detail { max-height: 4.5rem; overflow: auto; }
+  .light-thumbnails {
+    display: flex;
+    min-width: 0;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 16px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: #adbbbf #13212e;
+    background: #13212e;
+  }
+  .light-thumbnails button {
+    border: 2px solid transparent;
+    border-radius: 4px;
+    overflow: hidden;
+    flex: 0 0 82px;
+    height: 54px;
+    opacity: .64;
+  }
+  .light-thumbnails button:is(:hover,:focus-visible) { opacity: 1; }
+  .light-thumbnails [aria-current=true] { border-color: white; opacity: 1; box-shadow: 0 0 0 2px #d55e4f; }
+}
+@media (min-width: 768px) and (max-height: 560px) {
+  .gallery-dialog[open] > div { padding-block: 6px; }
+  .light-thumbnails button { height: 42px; flex-basis: 66px; }
+  .gallery-dialog .light-photo { max-height: max(90px, calc(92dvh - 184px)); }
+}

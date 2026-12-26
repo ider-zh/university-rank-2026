@@ -18,6 +18,7 @@ export default function Infobox({
   const showFields = mode === "full" && profile.infobox.length > 0;
   if (!showFields && !profile.externalRankings.length) return null;
   const zh = locale === "zh";
+  const title = zh ? "其他排名" : locale === 'ja' ? 'その他のランキング' : "Other rankings";
   const renderFields = (fields: CatalogProfile["infobox"]) => (
     <dl className="grid gap-x-10 md:grid-cols-2">
       {fields.map((field) => (
@@ -49,7 +50,7 @@ export default function Infobox({
     </dl>
   );
   return (
-    <section
+    <section id="other-rankings" data-school-section={profile.externalRankings.length ? title : undefined}
       className="border-t border-line py-9"
       aria-labelledby={showFields ? "infobox-heading" : "rankings-heading"}
     >
@@ -79,7 +80,7 @@ export default function Infobox({
             id="rankings-heading"
             className={showFields ? "mb-3 text-sm font-semibold" : "mb-4 text-lg font-semibold"}
           >
-            <Trophy className="school-icon" aria-hidden="true" />{zh ? "其他排名" : locale === 'ja' ? 'その他のランキング' : "Other rankings"}
+            <Trophy className="school-icon" aria-hidden="true" />{title}
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {profile.externalRankings.map((row) => (

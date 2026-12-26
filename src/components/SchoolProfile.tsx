@@ -100,6 +100,7 @@ export default function SchoolProfileView({
   if (!hasText && !fields.length) return null;
   return (
     <section
+      id="overview" data-school-section={hasText ? copy.introHeading : copy.infoboxHeading}
       data-school-profile={qid}
       data-profile-schema={active?.schemaVersion ?? 'catalog'}
       data-profile-locale={locale} data-facts={catalogFacts ? 'catalog' : 'workflow'}

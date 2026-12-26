@@ -1,4 +1,6 @@
-import { ChartColumn, UsersRound } from 'lucide-react';
+import SchoolMetrics from './SchoolMetrics';
+import SchoolContents from './SchoolContents';
+import AlumniBody from './AlumniBody';
 import { displayRank } from '../lib/school-detail.mjs';
 import { bindAlumni } from "../scripts/alumni";
 import { useEffect, useRef, useState } from "react";
@@ -17,8 +19,6 @@ import { gaokaoAllowed } from '../lib/gaokao-gate.mjs';
 import { browserProfileApiBase } from '../lib/runtime-config.mjs';
 import { labels, type Language } from '../lib/gaokao-copy';
 import {
-  METRICS,
-  metricLabels,
   type CatalogDetail,
   type Locale,
   type UniversityMedia,
@@ -99,14 +99,10 @@ function Alumni({ id, base, language }: {id:string; base:string; language:Langua
   useEffect(() => {
     if (ref.current) return bindAlumni(ref.current);
   }, [id,base]);
-  const zh = language==='zh', ja = language==='ja';
-  return <section className="border-t border-line py-9">
-    <details ref={ref} open data-alumni data-url={`${base}/universities/${id}/alumni.json`}
+  return <section id="alumni" className="border-t border-line py-9">
+    <details ref={ref} className="group" open data-alumni data-url={`${base}/universities/${id}/alumni.json`}
       data-locale={language} data-release={base.split('/').pop()}>
-      <summary className="cursor-pointer py-2 text-lg font-semibold"><UsersRound className="school-icon" aria-hidden="true" />{zh?'校友与人物':ja?'卒業生と人物':'Alumni & people'}</summary>
-      <div data-status role="status" aria-live="polite" className="py-6 text-sm text-muted" />
-      <button data-retry type="button" hidden className="mb-6 rounded border border-line px-4 py-2 text-sm">{zh?'重新加载':ja?'再読み込み':'Try again'}</button>
-      <div data-people className="alumni-grid mt-4" />
+      <AlumniBody locale={language} />
     </details>
   </section>;
 }
@@ -239,6 +235,7 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
         locale={language} description={shown.description} descriptionLanguage={shown.descriptionLanguage}
         website={shown.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
         showSummary={false} />
+      <SchoolContents locale={language} />
       <SchoolProfileView profile={schoolProfile} locale={language}
         catalog={shown} qid={id} release={release} overview={overview} />
       {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
@@ -253,30 +250,7 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
       <Infobox profile={shown} locale={language} mode="rankings-only" />
       <SchoolGallery id={u.id} locale={language} release={release} />
       <SchoolNews id={u.id} locale={language} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} />
-      <section className="border-t border-line py-9">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold"><ChartColumn className="school-icon" aria-hidden="true" />
-            {zh ? "五维表现" : language === 'ja' ? "五つの指標" : "Academic profile"}
-          </h2>
-          <p className="text-xs text-muted">
-            {rank !== undefined && <span>{zh ? "本站名次" : language === 'ja' ? "サイト順位" : "Site rank"} {rank} · </span>}
-            {zh ? "综合分" : language === 'ja' ? "総合スコア" : "Score"} {(u.sourceScore * 100).toFixed(2)}
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-          {METRICS.map((key) => (
-            <div
-              key={key}
-              className="rounded-lg border border-line bg-white/60 p-5"
-            >
-              <p className="text-xs text-muted">{metricLabels[language][key]}</p>
-              <p className="display mt-3 text-3xl">
-                {(u.metrics[key] * 100).toFixed(2)}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <SchoolMetrics university={u} locale={language} rank={rank} />
       {alumniBase && alumniIds?.includes(id) && <Alumni id={id} base={alumniBase} language={language} />}
     </>
   );

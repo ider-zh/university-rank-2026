@@ -1,9 +1,11 @@
 ---
-import { ChartColumn, UsersRound } from 'lucide-react';
+import SchoolMetrics from '../../../components/SchoolMetrics';
+import SchoolContents from '../../../components/SchoolContents';
+import AlumniBody from '../../../components/AlumniBody';
 import { displayRank } from '../../../lib/school-detail.mjs';
 import { socialCatalog } from '../../../lib/social-catalog';
 import Layout from '../../../layouts/Layout.astro';
-import { universities, profileFor, dataUrl, metricNames, type Locale } from '../../../lib/data';
+import { universities, profileFor, dataUrl, type Locale } from '../../../lib/data';
 import { catalogProfileFor, catalogMedia, catalogUniversities, catalogRelease } from '../../../lib/catalog';
 import Infobox from '../../../components/Infobox';
 import SchoolHeader from '../../../components/SchoolHeader';
@@ -61,35 +63,19 @@ const heroName =
     website={profile.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
     showSummary={false} client:load />
   <script is:inline set:html={`document.documentElement.dataset.profileLoad='${schoolProfile ? 'ok' : lookup.status === 'invalid' ? 'invalid' : 'missing'}';`} />
+  <SchoolContents locale={locale} client:load />
   <SchoolProfileView profile={schoolProfile} locale={locale}
     catalog={catalogDetail.profiles[catalogLocale]} qid={university.id} release={catalogRelease}
     overview={overview} refresh client:load />
   {showGaokao && <Gaokao school={school} locale={locale} countryCode={university.countryCode ?? ''} profileApiBase={profileApiBase} client:load />}
-  {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={locale} client:visible />}
+  {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={locale} client:idle />}
   <Infobox profile={catalogDetail.profiles[catalogLocale]} locale={locale} mode="rankings-only" />
   <SchoolGallery id={university.id} locale={locale} release={catalogRelease} client:load />
   <SchoolNews id={university.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} client:load />
-  <section class="border-t border-line py-9">
-    <div class="mb-7 flex flex-wrap items-center justify-between gap-3">
-      <h2 class="text-lg font-semibold"><ChartColumn className="school-icon" aria-hidden="true" />{zh ? '五维表现' : locale === 'ja' ? '五つの指標' : 'Academic profile'}</h2>
-      <p class="text-xs text-muted">{rank !== undefined && <span>{zh ? '本站名次' : locale === 'ja' ? 'サイト順位' : 'Site rank'} {rank} · </span>}{zh ? '综合分' : locale === 'ja' ? '総合スコア' : 'Score'} {(university.sourceScore * 100).toFixed(2)} / 100</p>
-    </div>
-    <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
-      {Object.entries(university.metrics).map(([key, value]) => (
-        <div class="rounded-lg border border-line bg-white/60 px-5 py-6">
-          <p class="text-xs text-muted">{metricNames[locale][key as keyof typeof metricNames.zh]}</p>
-          <p class="display mt-3 text-3xl tabular-nums">{(value * 100).toFixed(2)}</p>
-          <div class="mt-4 h-1 overflow-hidden rounded-full bg-line"><div class="h-full bg-ink/70" style={`width:${value * 100}%`}></div></div>
-        </div>
-      ))}
-    </div>
-  </section>
-  {featured && <section class="border-t border-line py-9">
-    <details open class="group" data-alumni data-url={`${dataUrl}/universities/${university.id}/alumni.json`} data-locale={catalogLocale} data-release={dataUrl.split('/').pop()}>
-      <summary class="flex items-center justify-between gap-4 py-2 text-lg font-semibold"><span><UsersRound className="school-icon" aria-hidden="true" />{zh ? '校友与人物' : locale === 'ja' ? '卒業生と人物' : 'Alumni & people'}</span><span class="text-sm font-normal text-muted"><span class="group-open:hidden">{zh ? '展开查看 ↓' : locale === 'ja' ? '開く ↓' : 'Explore ↓'}</span><span class="hidden group-open:inline">{zh ? '收起 ↑' : locale === 'ja' ? '閉じる ↑' : 'Collapse ↑'}</span></span></summary>
-      <div data-status role="status" aria-live="polite" class="py-6 text-sm text-muted"></div>
-      <button data-retry type="button" hidden class="mb-6 rounded border border-line px-4 py-2 text-sm">{zh ? '重新加载' : locale === 'ja' ? '再読み込み' : 'Try again'}</button>
-      <div data-people class="alumni-grid mt-4"></div>
+  <SchoolMetrics university={catalogDetail.university} locale={locale} rank={rank} />
+  {featured && <section id="alumni" class="border-t border-line py-9">
+    <details open class="group" data-alumni data-url={`${dataUrl}/universities/${university.id}/alumni.json`} data-locale={locale} data-release={dataUrl.split('/').pop()}>
+      <AlumniBody locale={locale} />
     </details>
   </section>}
   <script>

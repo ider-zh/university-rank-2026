@@ -54,6 +54,9 @@ function Album({ id, locale, release }: GalleryProps) {
   const [inView, setInView] = useState(false);
   const galleryRef = useRef<HTMLElement>(null);
   const lightRef = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const lightStrip = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{x:number; y:number} | null>(null);
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const t = labels[locale];
@@ -149,11 +152,21 @@ function Album({ id, locale, release }: GalleryProps) {
     return () => observer.disconnect();
   }, [id, multiple]);
 
-  // A fragment can arrive before the async manifest mounts the section.
-  const hasPhotos = count > 0;
   useEffect(() => {
-    if (hasPhotos && location.hash === '#gallery') galleryRef.current?.scrollIntoView({behavior:'instant'});
-  }, [hasPhotos]);
+    const strip = lightStrip.current;
+    if (!lightOpen || !strip) return;
+    const reveal = () => {
+      const thumb = strip.querySelector<HTMLButtonElement>('[aria-current=true]');
+      if (!thumb || !strip.clientWidth) return;
+      const offset = thumb.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+      strip.scrollLeft += offset + (thumb.offsetWidth - strip.clientWidth) / 2;
+      if (strip.contains(document.activeElement)) thumb.focus({preventScroll:true});
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, [lightOpen, index, count]);
 
   // One clock drives both the current segment and the advance. A stopped
   // frame keeps its elapsed time, even across tab switches and album updates.
@@ -197,6 +210,34 @@ function Album({ id, locale, release }: GalleryProps) {
     const offset = node.getBoundingClientRect().left - strip.getBoundingClientRect().left;
     strip.scrollBy({ left: offset + (node.offsetWidth - strip.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
   }, [index, photos.length]);
+
+  // A tap just after swiping can end without a compatibility click. Own the
+  // touch gesture on Close only, cancelling the synthetic click before hiding
+  // the modal. Mouse and keyboard activation still use the native button.
+  useEffect(() => {
+    const button = closeButton.current;
+    if (!lightOpen || !button) return;
+    let touch: number | undefined;
+    const begin = (event: TouchEvent) => {
+      touch = event.touches.length === 1 ? event.touches[0].identifier : undefined;
+      if (touch !== undefined && event.cancelable) event.preventDefault();
+    };
+    const finish = (event: TouchEvent) => {
+      const point = event.changedTouches[0];
+      if (!point || point.identifier !== touch) return;
+      touch = undefined;
+      if (event.cancelable) event.preventDefault();
+      const box = button.getBoundingClientRect();
+      if (!event.touches.length && point.clientX >= box.left && point.clientX <= box.right
+        && point.clientY >= box.top && point.clientY <= box.bottom) lightRef.current?.close();
+    };
+    button.addEventListener('touchstart', begin, {passive:false});
+    button.addEventListener('touchend', finish, {passive:false});
+    return () => {
+      button.removeEventListener('touchstart', begin);
+      button.removeEventListener('touchend', finish);
+    };
+  }, [lightOpen]);
 
   if (!current) return null;
   const go = (next: number) => setIndex((next + count) % count);
@@ -245,7 +286,7 @@ function Album({ id, locale, release }: GalleryProps) {
   function onTouchCancel() { setTouching(false); touchStart.current = null; }
 
   return (
-    <section id="gallery" ref={galleryRef} aria-label={t.heading} className="border-t border-line py-9" onKeyDown={onKeyDown}
+    <section id="gallery" data-school-section={t.heading} ref={galleryRef} aria-label={t.heading} className="border-t border-line py-9" onKeyDown={onKeyDown}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold"><Images className="school-icon" aria-hidden="true" />{t.heading}</h2>
@@ -266,7 +307,7 @@ function Album({ id, locale, release }: GalleryProps) {
         <div className="relative overflow-hidden rounded-xl border border-line bg-ink">
           <div className="relative touch-pan-y touch-pinch-zoom"
             onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}>
-            <button type="button" onClick={openLight} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
+            <button ref={opener} type="button" onClick={openLight} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
               <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer"
                 onLoad={() => setLoaded(current.hash)} alt={captionFor(current, captionIndex)} decoding="async"
                 className="aspect-[16/10] w-full max-h-[65vh] object-cover" />
@@ -328,8 +369,11 @@ function Album({ id, locale, release }: GalleryProps) {
         </>}
 
         {/* Lightbox dialog */}
-        <dialog ref={lightRef} onClose={() => setLightOpen(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}
-          className="gallery-dialog touch-pan-y touch-pinch-zoom w-[min(880px,94vw)] max-h-[92dvh] text-white" aria-labelledby="gallery-detail">
+        <dialog ref={lightRef} onClose={() => {
+            setLightOpen(false);
+            opener.current?.focus({preventScroll:true});
+          }}
+          className="gallery-dialog w-[min(880px,94vw)] max-h-[92dvh] text-white" aria-labelledby="gallery-detail">
           <div className="flex items-center justify-between gap-3 px-4 py-3">
             {multiple && <div className="flex items-center gap-3">
               <button type="button" onClick={() => go(index - 1)} aria-label={t.prev}
@@ -338,14 +382,27 @@ function Album({ id, locale, release }: GalleryProps) {
               <button type="button" onClick={() => go(index + 1)} aria-label={t.next}
                 className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">→</button>
             </div>}
-            <button type="button" onClick={closeLight} aria-label={t.close}
+            <button ref={closeButton} type="button" onClick={closeLight} aria-label={t.close}
               className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">✕</button>
           </div>
           <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={captionFor(current, captionIndex)}
-            className="max-h-[62dvh] w-full object-contain" />
+            onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}
+            className="light-photo touch-pan-y touch-pinch-zoom w-full object-contain" />
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-            <p id="gallery-detail" className="min-w-0 text-sm leading-7">{captionFor(current, captionIndex)}</p>
+            <p id="gallery-detail" className="min-w-0 text-sm leading-6 wrap-anywhere">{captionFor(current, captionIndex)}</p>
+            <a href={`/${locale}/image-credits/#${id}`} className="text-xs underline underline-offset-4">{t.credits}</a>
           </div>
+          {multiple && lightOpen && (
+            <div className="light-thumbnails" ref={lightStrip} role="group" aria-label={t.thumbs}>
+              {photos.map((photo, i) => (
+                <button key={photo.hash} type="button" onClick={() => go(i)} aria-current={i === index}
+                  tabIndex={i === index ? 0 : -1} aria-label={`${i + 1} / ${count} · ${captionFor(photo, captionIndex)}`}>
+                  <img {...imageProps(photo)} referrerPolicy="no-referrer" alt="" loading="lazy"
+                    decoding="async" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
         </dialog>
       </div>
     </section>
