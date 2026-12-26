@@ -1,3 +1,4 @@
+import { Images } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { mergeCampusUpdates, readManifest, captionFor } from '../lib/campus.mjs';
 import type { Locale } from '../lib/catalog-types';
@@ -247,7 +248,7 @@ function Album({ id, locale, release }: GalleryProps) {
     <section id="gallery" ref={galleryRef} aria-label={t.heading} className="border-t border-line py-9" onKeyDown={onKeyDown}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">{t.heading}</h2>
+        <h2 className="text-lg font-semibold"><Images className="school-icon" aria-hidden="true" />{t.heading}</h2>
         {multiple && (
           <button type="button" onClick={() => { setPaused(!stopped); setReduced(false); setKeyboardFocus(false); }}
             className="ml-auto inline-grid min-h-10 grid-cols-[1em_auto] items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-white">

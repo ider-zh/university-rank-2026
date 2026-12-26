@@ -1,3 +1,5 @@
+import { ChartColumn, UsersRound } from 'lucide-react';
+import { displayRank } from '../lib/school-detail.mjs';
 import { bindAlumni } from "../scripts/alumni";
 import { useEffect, useRef, useState } from "react";
 import Infobox from "./Infobox";
@@ -32,6 +34,7 @@ type Props = {
   introductionIds?: string[];
   alumniIds?: string[];
   alumniBase?: string;
+  socialVersions: Record<string, string>;
 };
 
 export default function UniversityDetail(props: Props) {
@@ -100,7 +103,7 @@ function Alumni({ id, base, language }: {id:string; base:string; language:Langua
   return <section className="border-t border-line py-9">
     <details ref={ref} open data-alumni data-url={`${base}/universities/${id}/alumni.json`}
       data-locale={language} data-release={base.split('/').pop()}>
-      <summary className="cursor-pointer py-2 text-lg font-semibold">{zh?'校友与人物':ja?'卒業生と人物':'Alumni & people'}</summary>
+      <summary className="cursor-pointer py-2 text-lg font-semibold"><UsersRound className="school-icon" aria-hidden="true" />{zh?'校友与人物':ja?'卒業生と人物':'Alumni & people'}</summary>
       <div data-status role="status" aria-live="polite" className="py-6 text-sm text-muted" />
       <button data-retry type="button" hidden className="mb-6 rounded border border-line px-4 py-2 text-sm">{zh?'重新加载':ja?'再読み込み':'Try again'}</button>
       <div data-people className="alumni-grid mt-4" />
@@ -108,7 +111,7 @@ function Alumni({ id, base, language }: {id:string; base:string; language:Langua
   </section>;
 }
 
-function CatalogProfile({ id, alumniIds, alumniBase, locale:language, baseUrl, release, mediaUrl, introductionIds = EMPTY_INTRODUCTION_IDS }: Props & {id:string}) {
+function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:language, baseUrl, release, mediaUrl, introductionIds = EMPTY_INTRODUCTION_IDS }: Props & {id:string}) {
   const locale: Locale = language === 'ja' ? 'en' : language;
   const zh = locale === "zh";
   const [data, setData] = useState<CatalogDetail | null>(null);
@@ -228,10 +231,12 @@ function CatalogProfile({ id, alumniIds, alumniBase, locale:language, baseUrl, r
     ? new Intl.DisplayNames([language], { type: "region" }).of(u.countryCode)
     : "";
   const school = schoolFor(u.id);
+  const rank = displayRank(u);
   return (
     <>
       <SchoolHeader name={heroName} englishName={u.names.en} country={country || ""}
-        locale={locale} description={shown.description} descriptionLanguage={shown.descriptionLanguage}
+        qid={id} rank={rank} socialVersion={socialVersions[id]}
+        locale={language} description={shown.description} descriptionLanguage={shown.descriptionLanguage}
         website={shown.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
         showSummary={false} />
       <SchoolProfileView profile={schoolProfile} locale={language}
@@ -244,17 +249,17 @@ function CatalogProfile({ id, alumniIds, alumniBase, locale:language, baseUrl, r
           profileApiBase={browserProfileApiBase()}
         />
       )}
-      {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={locale} />}
-      <Infobox profile={shown} locale={locale} mode="rankings-only" />
+      {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={language} />}
+      <Infobox profile={shown} locale={language} mode="rankings-only" />
       <SchoolGallery id={u.id} locale={language} release={release} />
       <SchoolNews id={u.id} locale={language} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} />
       <section className="border-t border-line py-9">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">
+          <h2 className="text-lg font-semibold"><ChartColumn className="school-icon" aria-hidden="true" />
             {zh ? "五维表现" : language === 'ja' ? "五つの指標" : "Academic profile"}
           </h2>
           <p className="text-xs text-muted">
-            {zh ? "本站名次" : language === 'ja' ? "サイト順位" : "Site rank"} {u.siteRank ?? u.sourceRank} ·{" "}
+            {rank !== undefined && <span>{zh ? "本站名次" : language === 'ja' ? "サイト順位" : "Site rank"} {rank} · </span>}
             {zh ? "综合分" : language === 'ja' ? "総合スコア" : "Score"} {(u.sourceScore * 100).toFixed(2)}
           </p>
         </div>

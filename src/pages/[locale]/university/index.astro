@@ -1,5 +1,6 @@
 ---
 import { universities, dataUrl } from '../../../lib/data';
+import { socialVersions } from '../../../lib/social-catalog';
 import Layout from '../../../layouts/Layout.astro';
 import UniversityDetail from '../../../components/UniversityDetail';
 import { catalogUrl, catalogRelease, mediaUrl } from '../../../lib/catalog';
@@ -10,7 +11,7 @@ const locale=Astro.params.locale as Language;
 ---
 <Layout title={labels(locale).profile} locale={locale}>
   <a class="mt-10 inline-block text-sm text-muted underline-offset-4 hover:underline" href={`/${locale}/#rankings`}>← {locale==='zh'?'大学排名':locale==='ja'?'大学ランキング':'University rankings'}</a>
-  <div lang={locale === 'ja' ? 'en' : locale}>
-    <UniversityDetail alumniIds={universities.map(u => u.id)} alumniBase={dataUrl} locale={locale} baseUrl={catalogUrl} release={catalogRelease} mediaUrl={mediaUrl} introductionIds={introductionIds} client:load />
+  <div lang={locale}>
+    <UniversityDetail socialVersions={socialVersions} alumniIds={universities.map(u => u.id)} alumniBase={dataUrl} locale={locale} baseUrl={catalogUrl} release={catalogRelease} mediaUrl={mediaUrl} introductionIds={introductionIds} client:load />
   </div>
 </Layout>

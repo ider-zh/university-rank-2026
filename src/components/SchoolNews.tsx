@@ -1,3 +1,4 @@
+import { Newspaper } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { differenceInCalendarDays, startOfTomorrow } from 'date-fns';
 import type { Locale } from '../lib/catalog-types';
@@ -175,7 +176,7 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
   return (
     <section id="news" ref={section} className="border-t border-line py-9" aria-label={copy.heading}
       data-layout={lead ? 'feature' : 'digest'}>
-      <h2 className="mb-5 border-b-2 border-ink pb-4 text-lg font-semibold">{copy.heading}</h2>
+      <h2 className="mb-5 border-b-2 border-ink pb-4 text-lg font-semibold"><Newspaper className="school-icon" aria-hidden="true" />{copy.heading}</h2>
       <div className={lead && rest.length ? 'grid gap-6 md:grid-cols-2 md:gap-10' : ''}>
         {lead?.image && <figure className="min-w-0 max-w-2xl">
           {story(lead, true)}

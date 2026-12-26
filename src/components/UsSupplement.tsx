@@ -1,3 +1,4 @@
+import { Landmark } from 'lucide-react';
 import { useEffect,useRef,useState } from 'react';
 import type { Locale } from '../lib/catalog-types';
 type Metric={value:number|null;field:string;unit:string;sourceFile:string|null;reportingYear:string|null};
@@ -12,8 +13,10 @@ const labels:Record<string,string>={
 };
 const categories:Record<string,string>={Criminal_Offenses:'刑事案件',VAWA_Offenses:'暴力与骚扰（VAWA）',Disciplinary_Actions:'纪律处分',Hate_Crimes:'仇恨犯罪',Fires:'宿舍火灾'};
 const geographies:Record<string,string>={campus:'校内',housing:'学生宿舍（校内子集）',noncampus:'校外学校物业',public:'公共区域'};
-export default function UsSupplement({id,release,locale}:{id:string;release:string;locale:Locale}){
-  const zh=locale==='zh';const section=useRef<HTMLElement>(null);
+export default function UsSupplement({id,release,locale}:{id:string;release:string;locale:Locale|'ja'}){
+  const zh=locale==='zh';
+  const heading=zh?'美国校园安全与学生收入':locale==='ja'?'米国のキャンパス安全情報と学生の収入':'US campus safety and student earnings';
+  const section=useRef<HTMLElement>(null);
   const [visible,setVisible]=useState(false);const [data,setData]=useState<Data|null>(null);const [error,setError]=useState(false);const [attempt,setAttempt]=useState(0);
   const [unit,setUnit]=useState('');const [campus,setCampus]=useState('');const [year,setYear]=useState('');const [geography,setGeography]=useState('campus');const [category,setCategory]=useState('Criminal_Offenses');
   useEffect(()=>{if(!section.current)return;const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setVisible(true);observer.disconnect();}},{rootMargin:'250px'});observer.observe(section.current);return()=>observer.disconnect();},[]);
@@ -31,8 +34,8 @@ export default function UsSupplement({id,release,locale}:{id:string;release:stri
   const rows=campusRows.filter(r=>r.year===selectedYear&&r.geography===geography&&r.category===category);
   const format=(value:number|null,kind:string)=>value===null?(zh?'未披露／无数据':'Not available'):kind==='percent'?`${value.toFixed(2)}%`:new Intl.NumberFormat(locale,{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
   const selectClass='mt-2 w-full rounded border border-line bg-white px-3 py-2 text-sm';
-  return <section ref={section} className="border-t border-line py-9" aria-label={zh?'美国校园安全与就业数据':'US campus safety and student outcomes'}>
-    <h2 className="text-lg font-semibold">{zh?'美国校园安全与就业数据':'US campus safety & student outcomes'}</h2>
+  return <section ref={section} className="border-t border-line py-9" aria-label={heading}>
+    <h2 className="text-lg font-semibold"><Landmark className="school-icon" aria-hidden="true" />{heading}</h2>
     {!data&&!error&&<p className="mt-5 text-sm text-muted" role="status">{zh?'正在读取本校补充资料…':'Loading this institution’s source data…'}</p>}
     {error&&<div role="alert" className="mt-5 text-sm"><p>{zh?'补充数据加载失败，学校基础资料仍可使用。':'Supplemental data could not be loaded.'}</p><button className="mt-3 underline" onClick={()=>setAttempt(a=>a+1)}>{zh?'重试':'Retry'}</button></div>}
     {data&&!institution&&<p className="mt-5 text-sm text-muted">{zh?'当前没有可匹配的美国教育部机构数据；这不代表零事件或零收入。':'No matching federal institution data is available; this does not mean zero incidents or earnings.'}</p>}

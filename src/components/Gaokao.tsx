@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Search } from 'lucide-react';
+import { ChevronDown, GraduationCap, Search } from 'lucide-react';
 import { labels, provinceNames, type Language } from '../lib/gaokao-copy';
 import {
   loadProvince,
@@ -145,7 +145,7 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
       <div className="g-top">
         <div>
           <h2 id="g-heading" className="display">
-            {t.title}
+            <GraduationCap className="school-icon" aria-hidden="true" />{t.title}
           </h2>
           <small lang="zh">{school.title}</small>
         </div>

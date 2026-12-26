@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { BookOpen, ChevronDown, List } from 'lucide-react';
+import { introductionLead } from '../lib/school-detail.mjs';
+import { useEffect, useRef, useState } from 'react';
 import { browserProfileApiBase } from '../lib/runtime-config.mjs';
 import type { CatalogProfile } from '../lib/catalog-types';
 import { copyFor, requestSchoolProfile } from '../lib/school-profile.mjs';
@@ -7,6 +9,11 @@ import { overviewText, type Overview } from './SchoolOverview';
 import Markdown, { MarkdownLines } from './Markdown';
 
 const VISIBLE_FIELDS = 8;
+const introActions = {
+  zh: ['展开简介', '收起简介'],
+  en: ['Read full introduction', 'Collapse introduction'],
+  ja: ['紹介文をすべて読む', '紹介文を折りたたむ'],
+};
 
 /**
  * Wikipedia-style profile header: the three-language introduction is the main
@@ -49,6 +56,19 @@ export default function SchoolProfileView({
   const prose = paragraphs.length ? paragraphs : [catalog.description];
   const text = entry?.descriptionMd ?? prose.join('');
   const proseLanguage = entry ? locale : paragraphs.length ? language : catalog.descriptionLanguage;
+  const [mobile, setMobile] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const intro = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 767px)');
+    const update = () => setMobile(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  const lead = mobile ? introductionLead(entry?.descriptionMd ?? prose.join('\n\n')) : '';
+  const folded = lead && !expanded;
+  const hasText = !!text.trim();
   // Short entries use the full width for facts instead of leaving an empty column.
   const sideBySide = fields.length > 0 && text.length >= (proseLanguage === 'en' ? 1000 : 480);
   const factsLayout = sideBySide ? '' : 'md:grid md:grid-cols-2 xl:grid-cols-3';
@@ -77,30 +97,53 @@ export default function SchoolProfileView({
       </dd>
     </div>
   );
+  if (!hasText && !fields.length) return null;
   return (
     <section
       data-school-profile={qid}
       data-profile-schema={active?.schemaVersion ?? 'catalog'}
       data-profile-locale={locale} data-facts={catalogFacts ? 'catalog' : 'workflow'}
       lang={locale}
-      aria-labelledby="school-intro-heading"
+      aria-labelledby={hasText ? 'school-intro-heading' : undefined}
       className="mt-8 border-t border-line py-8 md:mt-10"
     >
       <div className={sideBySide ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-10' : ''}>
-        <div className="min-w-0 wrap-anywhere">
+        {hasText && <div className="min-w-0 wrap-anywhere">
           <h2 id="school-intro-heading" className="mb-4 text-lg font-semibold">
-            {copy.introHeading}
+            <BookOpen className="school-icon" aria-hidden="true" />{copy.introHeading}
           </h2>
-          {entry ? <Markdown text={entry.descriptionMd}
+          <div id="school-introduction" ref={intro} tabIndex={-1} className="focus:outline-none">
+          {entry ? <Markdown text={folded ? lead : entry.descriptionMd}
             className="max-w-4xl text-sm leading-8 text-ink/90 md:text-base md:leading-8" />
             : <div lang={proseLanguage} className="max-w-4xl space-y-4 text-sm leading-8 text-ink/90 md:text-base md:leading-8">
-                {prose.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+                {folded ? <p>{lead}</p> : prose.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
               </div>}
-        </div>
+          </div>
+          {lead && <button type="button" aria-expanded={expanded} aria-controls="school-introduction"
+            className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline"
+            onClick={event => {
+              const button = event.currentTarget;
+              const start = intro.current;
+              setExpanded(!expanded);
+              if (!expanded) {
+                start?.focus({ preventScroll: true });
+              } else {
+                requestAnimationFrame(() => {
+                  if (button.getBoundingClientRect().top < 0) {
+                    start?.closest('section')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+                  }
+                  button.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+                });
+              }
+            }}>
+            {introActions[locale][expanded ? 1 : 0]}
+            <ChevronDown aria-hidden="true" size={16} className={expanded ? 'rotate-180' : ''} />
+          </button>}
+        </div>}
         {fields.length > 0 && <aside className={sideBySide ? 'min-w-0 mt-8 lg:mt-0' : 'min-w-0 mt-8'} lang={catalogFacts && locale==='ja'?'en':locale}>
           <div className="border border-line bg-white/70">
             <p className="border-b border-line bg-ink/[0.04] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
-              {copy.infoboxHeading}
+              <List className="school-icon" aria-hidden="true" />{copy.infoboxHeading}
             </p>
             <dl className={factsLayout}>{visible.map(row)}</dl>
             {rest.length > 0 && (
