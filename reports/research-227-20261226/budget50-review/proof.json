@@ -1,0 +1,514 @@
+{
+  "tables": {
+    "Q1074117-2026.png": "c68ff202a4f02d0e06ecb1789055e0553de3da75150648b31aed338b133a9596",
+    "Q1108197-2026.png": "69ba130fe49ad098fcfe08c69d59698fa8ed6ff8e7b6405a72f6ed6408bce345",
+    "Q1153539-2026.png": "3c6e6eedda0f459a69d6c228795621f653ce93b74c5ad7e58e6ec4ea6a478bd9",
+    "Q16952-2025.png": "1242d74700718f7a806c532543cadaaeeb3da0ed3e642af9fa1b69e68913eb60",
+    "Q16952-2026.png": "7413b1a7e6d1717daaaa818f8aa3597655afe334d4466e65ac8bf13da84c71bf",
+    "Q16955-2026.png": "5910d8e550b1b48c800292dd7795c8bc1a8a9bd6701c78120cf86845805a9c8d",
+    "Q178972-2026.txt": "ad7a66cd61d4c1c44833b0d0722f9f94efbb3fa16d1855436e13c157c2706303",
+    "Q197543-2026.png": "4059bdfde09d597950d98041f99fba444b231da568f17beda0f62c1a1d050e95",
+    "Q2031560-2026.png": "15d6bf7cc9766874057b4c81f338897ad19a5594323dd45d090b5dff35a0c1c8",
+    "Q5061828-2026.png": "89ea144be3a676e8d4195bb873d78c14b63f4e8718615b27f5876dfb0b01ab86"
+  },
+  "bindings": [
+    [
+      "北京大学",
+      2025,
+      "original",
+      "https://xxgk.pku.edu.cn/docs/2026-06/d26e126751e14387b337d3e06164e302.pdf",
+      "b25872e6b508bf26ca742c91b576856ceda07d0eb6b5d29c8b8482ddad7ffcb9",
+      "2026-12-26T11:04:41+00:00"
+    ],
+    [
+      "北京大学",
+      2026,
+      "original",
+      "https://xxgk.pku.edu.cn/docs/2026-06/80404337f1944c3196e27e54dcf78d65.pdf",
+      "e4a6d01d59b03a04adb4fae88599d475797707f875a9ac5b2e11217d93bceab9",
+      "2026-12-26T11:07:15+00:00"
+    ],
+    [
+      "厦门大学",
+      2026,
+      "original",
+      "https://gk.xmu.edu.cn/info/1047/37792.htm",
+      "451d4bc0f50ee71100a6d8d2a0e187110328060687ad4c27475f01d90a5ecce6",
+      "2026-12-26T12:02:31+00:00"
+    ],
+    [
+      "浙江大学",
+      2026,
+      "original",
+      "https://www.zju.edu.cn/_upload/article/files/bd/c0/1f37978e4a209b531d74efd3812b/3df95d7c-0be5-42d0-a115-ebbcb7996c7a.pdf",
+      "401ed07b3d56924ed437d4a4bbda72545ab82b99303523e39ded0555de10844d",
+      "2026-12-26T12:02:37+00:00"
+    ],
+    [
+      "武汉大学",
+      2026,
+      "original",
+      "https://info.whu.edu.cn/__local/A/76/61/41208BF4FD1C474C999C236805C_BEA2EA05_10AD4C.pdf",
+      "aa2bcdc2f9b74d1e270684aa267d6dea47f9776111ab2e8a76d3f733f60d6374",
+      "2026-12-26T12:03:18+00:00"
+    ],
+    [
+      "中山大学",
+      2026,
+      "original",
+      "https://xxgk.sysu.edu.cn/article/342",
+      "17216e4883c50bc083fc9c380d7290ed585a344a977d827f8bb48bccf2a5dba1",
+      "2026-12-26T12:02:10+00:00"
+    ],
+    [
+      "中南大学",
+      2026,
+      "original",
+      "https://xxgk.csu.edu.cn/__local/F/F9/A6/C2DAA607E9A11053CF7178145BB_A3E46BBA_5BA587.pdf",
+      "1a4c0bedd9431ac72b223c02f32f301c433cb57039b4eb295c649e6768ede2e0",
+      "2026-12-26T12:02:50+00:00"
+    ],
+    [
+      "中国人民大学",
+      2026,
+      "original",
+      "https://xxgk.ruc.edu.cn/docs/2026-04/d7678931a9234315a175bcdd04046fbc.pdf",
+      "20974b1b41b7fc25a220c19cb0dff31cf916714fa42e16f5eb9060a64bf656ad",
+      "2026-12-26T12:03:15+00:00"
+    ],
+    [
+      "清华大学",
+      2026,
+      "original",
+      "https://www.tsinghua.edu.cn/__local/B/DA/82/5C6F131EE6AB26E752548AD706D_9E6258EF_9DAAD.pdf",
+      "a3937b62e86080f69bf4657fbdc85b171531da5a849fbed8f2a63406eab6a14c",
+      "2026-12-26T11:58:02+00:00"
+    ],
+    [
+      "天津大学",
+      2026,
+      "original",
+      "https://xxgkw.tju.edu.cn/xwgb1/202604/P020260423312891850812.pdf",
+      "9796d76dc7f9bac70c91bb09e012bb3f701a02f852d13e31a5d604d3ce676ef9",
+      "2026-12-26T12:01:46+00:00"
+    ],
+    [
+      "武汉大学",
+      2025,
+      "copy",
+      "https://app.gaokaozhitongche.com/news/h/xO3EVbZ2",
+      "b9a609c74904146c6dc7f1b93876b1c3e0f97b36e9ecec2af4b2e50b96c109e4",
+      "2026-12-26T02:47:33+00:00"
+    ],
+    [
+      "复旦大学",
+      2026,
+      "copy",
+      "https://app.gaokaozhitongche.com/news/h/xO3EVbZ2",
+      "b9a609c74904146c6dc7f1b93876b1c3e0f97b36e9ecec2af4b2e50b96c109e4",
+      "2026-12-26T02:47:33+00:00"
+    ],
+    [
+      "复旦大学",
+      2026,
+      "copy",
+      "https://www.cnur.com/detail/4350.html",
+      "0b6c6dc7b6fa649d2ef91c7337dcbcf9bf0e59d835641a86c00d06823e67053d",
+      "2026-12-26T02:50:21+00:00"
+    ]
+  ],
+  "base": "3f97d43",
+  "csv_lf_sha256": "5ac0c9d143f14ea4ed2bed76dd90700375d25677742274079a22532043344fa9",
+  "period_bjt": "2026-12-26 19:57–20:06",
+  "before": {
+    "jobs": 50,
+    "attempts": 50,
+    "tasks": "07bd36b75cda29801e789b309917f039c7f4f548c920f300d5b73ce29a507035",
+    "gateway_calls": 151,
+    "ids": "b80fd9887025ab6da4e6a36c598940bedc53441aee5e62bf896a96268c1d864e",
+    "audit": "0f2d3240894054c522cabbe092d4b9da4018823297faa26ea79614d32314653c",
+    "zcmu": "ed4ac87ee69bd50cf358e8a2a408a0034897d939818ad250ea6ab77e9601e0a2",
+    "pending": "execution_unknown",
+    "bundle": "5033cf10f70df6248357bae6cc5c544e5afea9225ae0bb9d2fa56d6f29f4b197"
+  },
+  "after": {
+    "jobs": 50,
+    "attempts": 50,
+    "tasks": "07bd36b75cda29801e789b309917f039c7f4f548c920f300d5b73ce29a507035",
+    "gateway_calls": 151,
+    "ids": "b80fd9887025ab6da4e6a36c598940bedc53441aee5e62bf896a96268c1d864e",
+    "audit": "0f2d3240894054c522cabbe092d4b9da4018823297faa26ea79614d32314653c",
+    "zcmu": "ed4ac87ee69bd50cf358e8a2a408a0034897d939818ad250ea6ab77e9601e0a2",
+    "pending": "execution_unknown",
+    "bundle": "5033cf10f70df6248357bae6cc5c544e5afea9225ae0bb9d2fa56d6f29f4b197"
+  },
+  "reads": [
+    {
+      "school": "厦门大学",
+      "task": "390980007c754c996010d1314ec5a8cdd203199bc515429459d35e2f5dea17e9",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T11:57:45+00:00",
+      "mode": "http",
+      "sha256": "0823fecd9cde9379aab0c4d8cf09a558157fb10ed8dd0a1bf7e14daa6c36100e",
+      "attempts": [
+        {
+          "ms": 183,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "浙江大学",
+      "task": "90b77910416e4287b212b5200a6c5d691926014e1c7f05882ad0851d0b5ed89c",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T11:57:48+00:00",
+      "mode": "http",
+      "sha256": "50a9cf7ffe0d59acccadfd66cb8c94cca5c9ff46c9465d5da437a75738fad318",
+      "attempts": [
+        {
+          "ms": 531,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "中南大学",
+      "task": "c4395a527f91a583c1a3c5042154b9504fcedc5a4ac38992aec1628f4d72bd7a",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T11:57:50+00:00",
+      "mode": "http",
+      "sha256": "6d8ea1249fd565509633109f558486975bbe6ce3b0d98740ca03926a11ab24c6",
+      "attempts": [
+        {
+          "ms": 247,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "中山大学",
+      "task": "c3db108a052e5b1581c6ed4984573514b6e712ceebfa9e4f6db1b540afd1661b",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T11:57:54+00:00",
+      "mode": "http",
+      "sha256": "98f384a7d7d45af32471bcda81473f9fac522aef92a593c837c893fc656da1dc",
+      "attempts": [
+        {
+          "ms": 280,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "中国人民大学",
+      "task": "a8b82f0206c551d63600e3edf9797f2c6aab9d84542be8163bae37f9e5988c19",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T11:57:57+00:00",
+      "mode": "http",
+      "sha256": "63388dc1a35fc168be30ebae773e1656832d7ca531a67c9d501a488c2f11e296",
+      "attempts": [
+        {
+          "ms": 152,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "清华大学",
+      "task": "430430b71fddfc7a2a8e00ce16a482a221ce25f3f79fb5c64cb30dde4b04d2ba",
+      "action": "download",
+      "status": "ok",
+      "at": "2026-12-26T11:58:02+00:00",
+      "mode": "document",
+      "sha256": "a3937b62e86080f69bf4657fbdc85b171531da5a849fbed8f2a63406eab6a14c",
+      "attempts": [
+        {
+          "ms": 317,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "天津大学",
+      "task": "ce80942ac65cea72d4dfd119280fab9ec799f664ab55b67ac08d22bb08e44bf7",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T11:58:07+00:00",
+      "mode": "http",
+      "sha256": "c345b349a88342ebb2fc3dfdc3b37dc00cf16f116ae320611e8785ce2caff913",
+      "attempts": [
+        {
+          "ms": 233,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "武汉大学",
+      "task": "62eebab2a4b7fdfd6c40320d9bc76165da09e441070864f97a96907062db5cc7",
+      "action": "search",
+      "status": "ok",
+      "at": "2026-12-26T11:58:11+00:00",
+      "mode": "browser",
+      "sha256": "f7904bf18f5cb0953576207a9906b373cdf46985671202d89c6b6d29c0b0f0f5",
+      "attempts": [
+        {
+          "ms": 1967,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "天津大学",
+      "task": "6434ab070152bd69439550883fce80b597e567b287b516474010304f4edfc0a0",
+      "action": "download",
+      "status": "ok",
+      "at": "2026-12-26T12:01:46+00:00",
+      "mode": "document",
+      "sha256": "9796d76dc7f9bac70c91bb09e012bb3f701a02f852d13e31a5d604d3ce676ef9",
+      "attempts": [
+        {
+          "ms": 388,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "中南大学",
+      "task": "7cf95a318399b17ecae2b74ef60b87305af67e1eb1eb404ed48aaea1d8cc9afa",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T12:01:49+00:00",
+      "mode": "http",
+      "sha256": "48819379f20cb7aa72a46ce564a3b1ef193072de0e4e49bb521394d29f164bf0",
+      "attempts": [
+        {
+          "ms": 263,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "武汉大学",
+      "task": "b008f37aa3e1d97047f96589fe6bd33e872f503a8f5fd5e3018229246bd9784f",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T12:01:52+00:00",
+      "mode": "http",
+      "sha256": "60fc6aee56a55a821e93aa02603396b08dc0146c78889015e98e10a9b760b4a8",
+      "attempts": [
+        {
+          "ms": 207,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "厦门大学",
+      "task": "345c63d2eace6ac62943e0a6d96f0d7a12bc2b2e8fb2364ac01f94ef81bb219b",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T12:01:58+00:00",
+      "mode": "browser",
+      "sha256": "5056cb1ada1969f7c605dec78f512988ec6bf07a13815093d369d7b10dd2dd3b",
+      "attempts": [
+        {
+          "ms": 1262,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "浙江大学",
+      "task": "f1bd555506a243152d336d794c826db29f07876ac28dc4f552fa6b24bf0488c0",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T12:02:04+00:00",
+      "mode": "browser",
+      "sha256": "46fa18f8338c3471adcad378680cede00eafad96e3b2d12d7e1f2b0a482d7326",
+      "attempts": [
+        {
+          "ms": 3841,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "中国人民大学",
+      "task": "50c7b60fb0f3d2913c8e2548124c8eff37a0f6e1aaa071f11a6c5b7e623d9352",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T12:02:07+00:00",
+      "mode": "browser",
+      "sha256": "24ec9450f51199f36b0ff6cae6d1e5dd40ec443df40997a31f9bc4f4933629fe",
+      "attempts": [
+        {
+          "ms": 555,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "中山大学",
+      "task": "b8c98ea897a91b1f9bddd901af10a20b078c933268977e03b253d9da6a6d7ed2",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T12:02:10+00:00",
+      "mode": "browser",
+      "sha256": "17216e4883c50bc083fc9c380d7290ed585a344a977d827f8bb48bccf2a5dba1",
+      "attempts": [
+        {
+          "ms": 813,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "厦门大学",
+      "task": "c87a0da50dda530f642b599e850bb3d6cc7f0e4bd2906e71a92758c8ff3712e8",
+      "action": "download",
+      "status": "ok",
+      "at": "2026-12-26T12:02:31+00:00",
+      "mode": "document",
+      "sha256": "451d4bc0f50ee71100a6d8d2a0e187110328060687ad4c27475f01d90a5ecce6",
+      "attempts": [
+        {
+          "ms": 503,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "浙江大学",
+      "task": "8b68da9ecfa417d2815850d711aad66ccdd44ff86fd3b309dfad9f8b45559880",
+      "action": "download",
+      "status": "ok",
+      "at": "2026-12-26T12:02:37+00:00",
+      "mode": "document",
+      "sha256": "401ed07b3d56924ed437d4a4bbda72545ab82b99303523e39ded0555de10844d",
+      "attempts": [
+        {
+          "ms": 3556,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "武汉大学",
+      "task": "8f39c17253bf54df284e737d57d0f1b4fdb2fbdc32aeb3b3db84ed44da7dad79",
+      "action": "download",
+      "status": "ssh-preauth-closed",
+      "at": null,
+      "mode": null,
+      "sha256": null,
+      "attempts": []
+    },
+    {
+      "school": "中南大学",
+      "task": "28950b40f1c542898c1b096cd02a57cb34a9cb4926704a728fd2ba10f6261c68",
+      "action": "download",
+      "status": "ok",
+      "at": "2026-12-26T12:02:50+00:00",
+      "mode": "document",
+      "sha256": "1a4c0bedd9431ac72b223c02f32f301c433cb57039b4eb295c649e6768ede2e0",
+      "attempts": [
+        {
+          "ms": 5265,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "中国人民大学",
+      "task": "41f692b0e83aa2b37d4aed12fb82e0cbd764966321340b799f7fe2a926dca96d",
+      "action": "fetch",
+      "status": "ok",
+      "at": "2026-12-26T12:02:53+00:00",
+      "mode": "browser",
+      "sha256": "447d608880035c61401fb7915ecfeae187c5d8e8ec4df07f898589138ce6702a",
+      "attempts": [
+        {
+          "ms": 791,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "中国人民大学",
+      "task": "868656be7404f59e09f8d4a7e29e0d0fbe6f67d5805f67d0d5ec07618b8a4eb2",
+      "action": "download",
+      "status": "ok",
+      "at": "2026-12-26T12:03:15+00:00",
+      "mode": "document",
+      "sha256": "20974b1b41b7fc25a220c19cb0dff31cf916714fa42e16f5eb9060a64bf656ad",
+      "attempts": [
+        {
+          "ms": 343,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "school": "武汉大学",
+      "task": "0ba042118349f4baec06a14909caa1e726add4b12c2097eabbf5e86ec2acb3bc",
+      "action": "download",
+      "status": "ok",
+      "at": "2026-12-26T12:03:18+00:00",
+      "mode": "document",
+      "sha256": "aa2bcdc2f9b74d1e270684aa267d6dea47f9776111ab2e8a76d3f733f60d6374",
+      "attempts": [
+        {
+          "ms": 586,
+          "route": "direct",
+          "state": "ok",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}
