@@ -210,7 +210,7 @@ export function NewsList({ items, locale, nextCursor, loadPage }: NewsPage & {
         {featured && <img src={path} alt="" onError={() => setLoaded('')}
           className="mb-4 aspect-[2/1] w-full bg-black object-contain" />}
         <span lang={translated ? entry.language : item.language} dir="auto"
-          className={'display block font-semibold leading-snug underline-offset-4 group-hover:text-accent group-hover:underline ' +
+          className={'display block text-balance font-semibold leading-snug underline-offset-4 group-hover:text-accent group-hover:underline ' +
             (featured ? 'text-xl md:text-2xl' : 'text-lg')}>
           {translated ? entry.title : item.title} <span aria-hidden="true" className="text-sm text-accent">↗</span>
         </span>

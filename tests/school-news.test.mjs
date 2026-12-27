@@ -88,6 +88,20 @@ test('site locale selects the matching translation, retaining the original langu
   assert.match(render([translated], 'zh'), /example.org\/article.*hrefLang="en"/i);
 });
 
+test('news titles and decorative arrows share a balanced line box without changing link text', () => {
+  for (const [locale, title] of [
+    ['zh', '人工智能时代，做科学家意味着什么？'],
+    ['en', 'What does it mean to be a scientist in a world with AI?'],
+    ['ja', 'AI時代に科学者であるとはどういうことか'],
+  ]) {
+    const html = render([{ ...item, title, language: locale }], locale);
+    assert.match(html, /<a href="https:\/\/example\.org\/article"/);
+    assert.match(html, /<span [^>]*dir="auto" class="[^"]*\btext-balance\b[^"]*">/);
+    assert.ok(html.includes('>' + title + ' <span aria-hidden="true"'));
+    assert.ok(html.includes('>↗</span></span>'));
+  }
+});
+
 test('local dates cross calendar boundaries, including daylight saving, in each language', () => {
   const previous = process.env.TZ;
   try {
