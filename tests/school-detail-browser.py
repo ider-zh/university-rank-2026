@@ -166,6 +166,36 @@ def check_gallery(browser):
     assert page.evaluate('modalEvents') == ['closed']
     expect(page.locator('#gallery [aria-haspopup=dialog]')).to_be_focused()
     page.close()
+    # At 200% text size, reserve both playback labels without pushing the page
+    # past the viewport or shifting the photo when the control is toggled.
+    page = start(browser, 320)
+    for query, width in ((False, 320), (True, 375)):
+        page.set_viewport_size(dict(width=width, height=812))
+        visit(page, schools[0], 'ja', query=query, fragment='#gallery')
+        page.evaluate("document.documentElement.style.fontSize='32px'")
+        gallery = page.locator('#gallery')
+        toggle = gallery.get_by_role('button', name='スライドショーを再生', exact=True)
+        expect(toggle).to_be_visible()
+        page.evaluate('document.fonts.ready')
+        def measure():
+            return gallery.evaluate("""e => {
+              const photo = e.querySelector('[aria-haspopup="dialog"]')
+              const button = e.querySelector('button')
+              return [document.documentElement.scrollWidth, e.scrollWidth, e.clientWidth,
+                      photo.getBoundingClientRect().top - e.getBoundingClientRect().top,
+                      button.scrollWidth - button.clientWidth]
+            }""")
+        before = measure()
+        toggle.tap()
+        pause = gallery.get_by_role('button', name='スライドショーを一時停止', exact=True)
+        expect(pause).to_be_visible()
+        after = measure()
+        for total, content, available, _, extra in (before, after):
+            assert total <= width and content <= available + 1 and extra <= 1, (before, after)
+        assert abs(before[3] - after[3]) < 1, (before, after)
+        pause.tap()
+        expect(toggle).to_be_visible()
+    page.close()
 
 
 def check_news(browser):

@@ -292,9 +292,12 @@ function Album({ id, locale, release }: GalleryProps) {
         <h2 className="text-lg font-semibold"><Images className="school-icon" aria-hidden="true" />{t.heading}</h2>
         {multiple && (
           <button type="button" onClick={() => { setPaused(!stopped); setReduced(false); setKeyboardFocus(false); }}
-            className="ml-auto inline-grid min-h-10 grid-cols-[1em_auto] items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-white">
+            className="ml-auto inline-grid min-h-10 min-w-0 max-w-full grid-cols-[1em_minmax(0,1fr)] items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-white">
             <span aria-hidden="true">{stopped ? '▶' : 'Ⅱ'}</span>
-            <span className={locale === 'ja' ? 'min-w-[12em]' : locale === 'en' ? 'min-w-[8em]' : 'min-w-[4em]'}>
+            {/* Reserve the longer label's wrapped size without moving the photo on toggle. */}
+            <span aria-hidden="true" data-label={playback[locale].pause}
+              className="invisible col-start-2 row-start-1 min-w-0 wrap-anywhere after:content-[attr(data-label)]" />
+            <span className="col-start-2 row-start-1 min-w-0 wrap-anywhere">
               {stopped ? playback[locale].play : playback[locale].pause}
             </span>
           </button>
