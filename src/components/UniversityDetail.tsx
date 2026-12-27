@@ -11,6 +11,7 @@ import SchoolNews from './SchoolNews';
 import SchoolCourses from './SchoolCourses';
 import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
+import SchoolDegrees from './SchoolDegrees';
 import Gaokao from './Gaokao';
 import SchoolProfileView from './SchoolProfile';
 import { profileDisplayName, requestSchoolProfile } from '../lib/school-profile.mjs';
@@ -240,6 +241,7 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
       <SchoolContents locale={language} />
       <SchoolProfileView profile={schoolProfile} locale={language}
         catalog={shown} qid={id} release={release} overview={overview} />
+      {u.countryCode === 'CN' && <SchoolDegrees id={u.id} locale={language} />}
       {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
         <Gaokao
           school={school}

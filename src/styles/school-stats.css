@@ -16,22 +16,21 @@
   min-width: 0;
   border: 1px solid var(--color-line);
   border-radius: 6px;
-  background: white;
+  background: var(--school-surface, white);
   padding: clamp(14px, 2vw, 24px);
 }
-.outcome-grid > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: .65rem; }
+.outcome-grid > div { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: .65rem; }
 .outcome-grid dt { font-size: .9rem; font-weight: 600; }
-.outcome-grid dd:last-child, .stat-pane p, .stat-scale, .stat-fact dd:last-child, .outcome-defs p, .report-scope {
+.outcome-scope, .stat-pane p, .stat-scale, .stat-fact dd:last-child, .outcome-defs p, .report-scope {
   color: var(--color-muted);
   font-size: .825rem;
   line-height: 1.6;
 }
 .outcome-grid .outcome-value { font-size: clamp(24px, 1.7rem, 42px); line-height: 1.25; }
 .outcome-value small { font: 600 .55em/1.4 sans-serif; }
-.outcome-defs { margin-top: .75rem; font-size: .875rem; }
+.outcome-defs { border-top: 1px solid var(--color-line); font-size: .875rem; }
 .outcome-defs summary, .campus-reports summary { cursor: pointer; padding-block: .65rem; }
-.outcome-defs summary { text-decoration: underline; text-underline-offset: 4px; }
-.outcome-defs p + p { margin-top: .35rem; }
+.outcome-defs summary { color: var(--color-accent); min-height: 44px; font-weight: 600; }
 .campus-reports { margin-top: 1.25rem; border-block: 1px solid var(--color-line); padding-block: .25rem; }
 .campus-reports summary { font-weight: 600; }
 .campus-reports summary span { margin-inline-start: .8rem; font-size: .8rem; color: var(--color-muted); font-weight: 400; }
@@ -103,3 +102,37 @@
   .stat-track i { background: CanvasText; forced-color-adjust: none; }
   .stat-ring { border: 2px solid CanvasText; }
 }
+
+.external-ranks, .degree-grid, .degree-group dl {
+  display: grid;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.external-ranks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 40rem) { .external-ranks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.external-ranks > div {
+  padding: clamp(10px, 2vw, 18px);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--school-surface, white);
+}
+.external-ranks p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: .875rem; font-weight: 600; }
+.external-ranks span { color: var(--color-muted); font-size: .8rem; font-weight: 400; }
+.external-ranks .display { margin-top: .6rem; font-size: 1.45rem; }
+.degree-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.degree-group {
+  --stripe: var(--degree-doctoral, #42779b);
+  background: color-mix(in srgb, var(--stripe) 8%, var(--school-surface, white));
+  border-top: 3px solid var(--stripe);
+  border-radius: 6px;
+  padding: clamp(14px, 2vw, 22px);
+}
+.degree-masters { --stripe: var(--degree-masters, #8066a2); }
+.degree-national_key { --stripe: var(--degree-key, #ae842f); }
+.degree-group h3 { display: flex; align-items: start; gap: .4rem; font-weight: 600; }
+.degree-group svg { flex: none; margin-top: .2em; }
+.degree-group p { margin: .35rem 0 .8rem; color: var(--color-muted); font-size: .85rem; }
+.degree-group dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
+.degree-group dl > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: .4rem; border-top: 1px solid var(--color-line); padding-top: .55rem; font-size: .85rem; }
+.degree-group .display { font-size: 1.55rem; }

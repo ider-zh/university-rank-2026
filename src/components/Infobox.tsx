@@ -1,3 +1,4 @@
+import { externalRank } from '../lib/external-rank.mjs';
 import { Trophy } from 'lucide-react';
 import type { CatalogProfile, Locale } from "../lib/catalog-types";
 
@@ -82,19 +83,16 @@ export default function Infobox({
           >
             <Trophy className="school-icon" aria-hidden="true" />{title}
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {profile.externalRankings.map((row) => (
-              <div
-                key={row.publisher}
-                className="rounded border border-line bg-white/60 p-4"
-              >
-                <p className="text-xs text-muted">
-                  {row.publisher}
-                  {row.year ? ` · ${row.year}` : ""}
-                </p>
-                <p className="mt-2 text-lg">{row.rank}</p>
-              </div>
-            ))}
+          <div className="external-ranks">
+            {profile.externalRankings.map((row, index) => {
+              const { rank, year } = externalRank(row);
+              return (
+                <div key={row.publisher + index}>
+                  <p>{row.publisher}{year && <span> · {year}</span>}</p>
+                  <p className="display">{rank}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}

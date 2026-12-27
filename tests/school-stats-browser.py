@@ -139,7 +139,14 @@ def check_layout(browser, lang, width, query):
     assert q('.outcome-value').all_text_contents()==['USD 99,572','USD 101,817','USD 14,000','70.7143%']
     assert '202' not in q('.outcome-grid').inner_text()
     expect(q('[data-campus-safety]')).not_to_have_attribute('open','')
-    q('.outcome-defs summary').press('Enter')
+    summaries = q('.outcome-defs summary')
+    expect(summaries).to_have_count(4)
+    for i in range(4):
+        summaries.nth(i).press('Enter') if i % 2 else summaries.nth(i).click()
+        expect(q('.outcome-defs[open]')).to_have_count(i + 1)
+        expect(q('.outcome-defs p').nth(i)).to_be_visible()
+    summaries.first.press('Space')
+    expect(q('.outcome-defs[open]')).to_have_count(3)
     expect(q('.outcome-defs p').last).to_be_visible()
     summary=q('[data-campus-safety] summary')
     if width<768:

@@ -26,6 +26,19 @@ function outcomesOf(institution: Institution) {
 
 function Outcomes({ rows, locale }: { rows: ReturnType<typeof outcomesOf>; locale: Language }) {
   const t = text(locale);
+  const definition = t('指标定义', 'Definition', '指標の定義');
+  const earningsDefinition = (years: number) => t(
+    '将入学后第 ' + years + ' 年的年收入从低到高排列，取中间值。',
+    'The midpoint of annual earnings ' + years + ' years after entry.',
+    '入学' + years + '年後の年収を低い順に並べたときの中央値です。'
+  );
+  const definitions = {
+    median6: earningsDefinition(6),
+    median10: earningsDefinition(10),
+    debt: t('将毕业时的联邦学生贷款债务金额从低到高排列，取中间值。','The midpoint of federal student loan debt at graduation.','卒業時の連邦学生ローン債務額の中央値です。'),
+    repayment3: t('进入还款期后 3 年内至少偿还 1 美元本金的借款人比例。','The share of borrowers who paid down at least USD 1 of principal within 3 years of entering repayment.','返済開始から3年以内に元金を1米ドル以上返済した借り手の割合です。'),
+  };
+  const index = { zh: 0, en: 1, ja: 2 }[locale];
   const earnings = t('接受联邦资助、已工作且不再在读的往届学生','Federally aided former students working and not enrolled','連邦支援を受け、現在は就業し在学していない元学生');
   const debt = t('毕业时有联邦学生贷款的借款人','Graduates who borrowed federal student loans','連邦学生ローンを利用した卒業生');
   const borrowers = t('进入还款期的联邦学生贷款借款人','Federal student loan borrowers entering repayment','返済期間に入った連邦学生ローンの借り手');
@@ -35,19 +48,19 @@ function Outcomes({ rows, locale }: { rows: ReturnType<typeof outcomesOf>; local
     <h3 className="mb-4 mt-7 font-semibold">{title}</h3>
     <dl className="outcome-grid">
       {rows.map(({ key, rate, value, year }) => <div key={key}>
-        <dt>{outcomeTitles[key][{zh:0, en:1, ja:2}[locale]]}</dt>
+        <dt>{outcomeTitles[key][index]}</dt>
         <dd className="display outcome-value">
           {!rate && <small>USD </small>}{value.toLocaleString(locale, { maximumFractionDigits: 4 })}{rate && '%'}
         </dd>
-        <dd>{year && <span>{t('报告年 ','Reporting year ','報告年 ')}{year} · </span>}{rate ? borrowers : key === 'debt' ? debt : earnings}</dd>
+        <dd className="outcome-scope">{year && <span>{t('报告年 ','Reporting year ','報告年 ')}{year} · </span>}{rate ? borrowers : key === 'debt' ? debt : earnings}</dd>
+        <dd>
+          <details className="outcome-defs">
+            <summary>{definition}<span className="sr-only"> · {outcomeTitles[key][index]}</span></summary>
+            <p>{definitions[key]}</p>
+          </details>
+        </dd>
       </div>)}
     </dl>
-    <details className="outcome-defs">
-      <summary>{t('指标定义','Definitions','指標の定義')}</summary>
-      {has('median') && <p>{t('收入中位数按入学后相应年份的年收入排序，取中间值。','Median earnings are the midpoint of annual earnings in the indicated year after entry.','収入中央値は、入学から表示年数が経過した時点の年収の中央値です。')}</p>}
-      {has('debt') && <p>{t('债务中位数按毕业时的联邦学生贷款债务金额排序，取中间值。','Median debt is the midpoint of federal student loan debt at graduation.','債務中央値は卒業時の連邦学生ローン債務額の中央値です。')}</p>}
-      {has('repayment') && <p>{t('还款率指进入还款期后 3 年内至少偿还 1 美元本金的借款人比例。','The repayment rate is the share of borrowers who paid down at least USD 1 of principal within 3 years of entering repayment.','返済率は返済開始から3年以内に元金を1米ドル以上返済した借り手の割合です。')}</p>}
-    </details>
   </>;
 }
 

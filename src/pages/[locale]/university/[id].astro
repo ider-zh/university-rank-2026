@@ -14,6 +14,7 @@ import SchoolNews from '../../../components/SchoolNews';
 import SchoolCourses from '../../../components/SchoolCourses';
 import SchoolGallery from '../../../components/SchoolGallery';
 import UsSupplement from '../../../components/UsSupplement';
+import SchoolDegrees from '../../../components/SchoolDegrees';
 import Gaokao from '../../../components/Gaokao';
 import SchoolProfileView from '../../../components/SchoolProfile';
 import { schoolProfileFor } from '../../../lib/school-profile-node';
@@ -68,6 +69,7 @@ const heroName =
   <SchoolProfileView profile={schoolProfile} locale={locale}
     catalog={catalogDetail.profiles[catalogLocale]} qid={university.id} release={catalogRelease}
     overview={overview} refresh client:load />
+  {university.countryCode === 'CN' && <SchoolDegrees id={university.id} locale={locale} client:load />}
   {showGaokao && <Gaokao school={school} locale={locale} countryCode={university.countryCode ?? ''} profileApiBase={profileApiBase} client:load />}
   {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={locale} client:idle />}
   <Infobox profile={catalogDetail.profiles[catalogLocale]} locale={locale} mode="rankings-only" />
