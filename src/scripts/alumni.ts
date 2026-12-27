@@ -1,7 +1,10 @@
+import { personBio, schoolExtras } from '../lib/school-extras.mjs';
+
 interface AlumniPayload {
+  universityId: string;
   release: string;
   sprite: { url: string; width: number; height: number } | null;
-  people: { id: string; names: { en: string; zh: string }; description: string; rect: { x: number; y: number; width: number; height: number } }[];
+  people: { id: string; names: { en: string; zh: string }; rect: { x: number; y: number; width: number; height: number } }[];
 }
 
 export function bindAlumni(details: HTMLDetailsElement) {
@@ -63,7 +66,7 @@ export function bindAlumni(details: HTMLDetailsElement) {
       const response = await fetch(details.dataset.url!, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data: AlumniPayload = await response.json();
-      if (data.release !== details.dataset.release || !Array.isArray(data.people)) throw new Error('Invalid alumni release');
+      if (data.universityId !== details.dataset.school || data.release !== details.dataset.release || !Array.isArray(data.people)) throw new Error('Invalid alumni release');
       let imageAvailable = false;
       if (data.sprite) {
         const image = new Image();
@@ -107,6 +110,26 @@ export function bindAlumni(details: HTMLDetailsElement) {
           node.textContent = zh ? cards.length + ' 人' : ja ? cards.length + ' 人' : '(' + cards.length + ')';
         });
         layout();
+        // Names and portraits never wait for optional, separately reviewed notes.
+        void schoolExtras(data.universityId).then(({ people }) => {
+          if (controller.signal.aborted || !people.length) return;
+          const label = zh ? '人物简介' : ja ? '人物紹介' : 'About';
+          cards.forEach((card, i) => {
+            const member = data.people[i];
+            const bio = personBio(people, member, locale);
+            if (!bio) return;
+            const note = document.createElement('details');
+            note.className = 'alumni-bio';
+            const toggle = document.createElement('summary');
+            toggle.dataset.bioToggle = '';
+            toggle.textContent = label;
+            toggle.setAttribute('aria-label', label + ' · ' + (zh ? member.names.zh : member.names.en));
+            const text = document.createElement('p');
+            text.textContent = bio;
+            note.append(toggle, text);
+            card.append(note);
+          });
+        });
       }
       state = 'loaded';
     } catch {

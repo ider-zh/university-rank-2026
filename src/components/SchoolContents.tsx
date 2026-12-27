@@ -23,6 +23,12 @@ export default function SchoolContents({ locale }: { locale: Language }) {
       frame = requestAnimationFrame(() => {
         const target = document.getElementById(pending);
         if (!target?.matches('section[data-school-section]') || !main.contains(target)) return;
+        // A late section (e.g. courses) can still change layout after a
+        // reader focuses a button or link inside the deep-linked section.
+        if (document.activeElement !== target && target.contains(document.activeElement)) {
+          pending = '';
+          return;
+        }
         target.tabIndex = -1;
         if (document.activeElement !== target) target.focus({preventScroll:true});
         target.scrollIntoView({block:'start', behavior:'instant'});

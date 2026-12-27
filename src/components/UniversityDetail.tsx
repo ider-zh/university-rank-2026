@@ -8,6 +8,7 @@ import Infobox from "./Infobox";
 import SchoolHeader, { type Introduction } from "./SchoolHeader";
 import type { Overview } from './SchoolOverview';
 import SchoolNews from './SchoolNews';
+import SchoolCourses from './SchoolCourses';
 import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
 import Gaokao from './Gaokao';
@@ -122,7 +123,7 @@ function Alumni({ id, base, language }: {id:string; base:string; language:Langua
     if (ref.current) return bindAlumni(ref.current);
   }, [id,base]);
   return <section id="alumni" className="border-t border-line py-9">
-    <details ref={ref} className="group" open data-alumni data-url={`${base}/universities/${id}/alumni.json`}
+    <details ref={ref} className="group" open data-alumni data-school={id} data-url={`${base}/universities/${id}/alumni.json`}
       data-locale={language} data-release={base.split('/').pop()}>
       <AlumniBody locale={language} />
     </details>
@@ -251,6 +252,7 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
       <Infobox profile={shown} locale={language} mode="rankings-only" />
       <SchoolGallery id={u.id} locale={language} release={release} />
       <SchoolNews id={u.id} locale={language} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} />
+      <SchoolCourses id={u.id} locale={language} />
       <SchoolMetrics university={u} locale={language} rank={rank} />
       {alumniBase && alumniIds?.includes(id) && <Alumni id={id} base={alumniBase} language={language} />}
     </>

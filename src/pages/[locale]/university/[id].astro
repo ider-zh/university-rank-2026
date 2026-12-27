@@ -11,6 +11,7 @@ import Infobox from '../../../components/Infobox';
 import SchoolHeader from '../../../components/SchoolHeader';
 import { introductionFor } from '../../../lib/content';
 import SchoolNews from '../../../components/SchoolNews';
+import SchoolCourses from '../../../components/SchoolCourses';
 import SchoolGallery from '../../../components/SchoolGallery';
 import UsSupplement from '../../../components/UsSupplement';
 import Gaokao from '../../../components/Gaokao';
@@ -72,9 +73,10 @@ const heroName =
   <Infobox profile={catalogDetail.profiles[catalogLocale]} locale={locale} mode="rankings-only" />
   <SchoolGallery id={university.id} locale={locale} release={catalogRelease} client:load />
   <SchoolNews id={university.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} client:load />
+  <SchoolCourses id={university.id} locale={locale} client:load />
   <SchoolMetrics university={catalogDetail.university} locale={locale} rank={rank} />
   {featured && <section id="alumni" class="border-t border-line py-9">
-    <details open class="group" data-alumni data-url={`${dataUrl}/universities/${university.id}/alumni.json`} data-locale={locale} data-release={dataUrl.split('/').pop()}>
+    <details open class="group" data-alumni data-school={university.id} data-url={`${dataUrl}/universities/${university.id}/alumni.json`} data-locale={locale} data-release={dataUrl.split('/').pop()}>
       <AlumniBody locale={locale} />
     </details>
   </section>}

@@ -183,6 +183,76 @@ section[data-school-section]:focus-visible h2:first-of-type { text-decoration: u
 }
 .school-more:hover { border-color: currentColor; background: white; }
 .alumni-card { min-width: 0; overflow-wrap: anywhere; }
+.alumni-card:has(.alumni-bio) > a {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 32px;
+  align-items: center;
+}
+.alumni-bio summary {
+  cursor: pointer;
+  color: var(--color-accent);
+  min-height: 44px;
+  padding-block: 12px;
+  font-weight: 600;
+}
+.alumni-bio p { text-align: start; color: var(--color-ink); line-height: 1.75; }
+.course-controls { display: flex; gap: 4px; }
+.course-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+}
+.course-controls button[aria-disabled=true] { opacity: .45; cursor: default; }
+.course-controls button[aria-disabled=false]:hover { color: var(--color-accent); border-color: currentColor; }
+.course-list {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+}
+@media (min-width: 640px) { .course-list { grid-auto-columns: calc((100% - 16px) / 2); } }
+@media (min-width: 960px) { .course-list { grid-auto-columns: calc((100% - 32px) / 3); } }
+@media (min-width: 1280px) { .course-list { grid-auto-columns: calc((100% - 48px) / 4); } }
+.course-list li { min-width: 0; scroll-snap-align: start; }
+.course-list a {
+  display: block;
+  height: 100%;
+  background: white;
+  border: 1px solid var(--color-line);
+  overflow-wrap: anywhere;
+  padding-bottom: 16px;
+}
+.course-list a:focus-visible { outline-offset: -3px; }
+.course-cover {
+  display: grid;
+  place-items: center;
+  background: #e7eeef;
+  color: #48616c;
+  aspect-ratio: 2;
+}
+.course-cover img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.course-platform {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 14px 16px 6px;
+  color: var(--color-accent);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.course-platform svg { flex-shrink: 0; }
+.course-title { display: block; margin-inline: 16px; font-weight: 600; line-height: 1.55; }
+.course-list a:hover .course-title { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 767px) {
   .school-contents { display: block; padding: 0; }
   .school-contents:not([data-open=true]) ol { display: none; }

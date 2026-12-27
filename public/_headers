@@ -14,6 +14,10 @@
   X-Content-Type-Options: nosniff
   Content-Security-Policy: default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.unirank.net; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
 
+/data/school-extras/v1/index.json
+  Cache-Control: no-store
+  X-Content-Type-Options: nosniff
+
 /data/gaokao-trend/*
   Cache-Control: no-store
   X-Robots-Tag: noindex, nofollow
