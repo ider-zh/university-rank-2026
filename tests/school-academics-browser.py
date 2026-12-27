@@ -188,8 +188,10 @@ def picker(b, width):
     t.go_back()
     expect(select).to_have_attribute('value','13')
     if width != 320:
+        # Back displays the historical choice, but cannot undo a manual clear.
+        assert t.evaluate("localStorage.getItem('unirank.gaokao.provinceId')") is None
         f.open('zh',False,pku)
-        expect(select).to_have_attribute('value','13')
+        expect(select).to_have_attribute('value','')
     f.limit=10
     t.reload()
     expect(q('select[name=province] option')).to_have_count(11)
@@ -201,6 +203,46 @@ def picker(b, width):
     t.close()
     report['provinces'].append(width)
     print('picker',width,flush=True)
+
+def manual_history(b):
+    f = Fixture(b,375)
+    t = f.t
+    select = t.locator('[name=province]')
+    def preference():
+        return t.evaluate("localStorage.getItem('unirank.gaokao.provinceId')")
+    def visit(params, expected, stored):
+        f.open('zh',True,pku,'&year=2026'+params)
+        expect(select).to_have_attribute('value', expected)
+        t.wait_for_load_state('networkidle')
+        assert preference() == stored, (params,preference())
+    visit('&province=11', '11', None)
+    select.press('Enter')
+    search = t.locator('#province-panel input')
+    search.fill('河南')
+    search.press('Enter')
+    expect(select).to_have_attribute('value','41')
+    assert preference() == '41'
+    t.go_back()
+    expect(select).to_have_attribute('value','11')
+    assert preference() == '41'
+    t.go_forward()
+    expect(select).to_have_attribute('value','41')
+    assert preference() == '41'
+    visit('&province=11', '11', '41')
+    visit('', '41', '41')
+    visit('&province=', '', '41')
+    visit('', '41', '41')
+    # A previous choice outside the current year's available provinces survives geo.
+    t.evaluate("localStorage.setItem('unirank.gaokao.provinceId','31')")
+    f.geo = dict(provinceId=11)
+    visit('', '11', '31')
+    f.open('zh',False,pku,'?year=2025')
+    expect(select).to_have_attribute('value','31')
+    assert preference() == '31'
+    report['checks'].append('manual_preference_survives_deep_link_history_geo_reset')
+    print('manual history OK',flush=True)
+    t.close()
+
 
 def table(b,width):
     f = Fixture(b,width)
@@ -248,6 +290,7 @@ if __name__ == '__main__':
     with sync_playwright() as p:
         b=p.chromium.launch(channel=stats.args.channel)
         try:
+            manual_history(b)
             for width in (320,375,1440):
                 picker(b,width)
                 table(b,width)

@@ -125,12 +125,10 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
       storedId: readRememberedProvince(),
       choices,
     });
-    if (resolution.source === 'url') {
-      rememberProvince(resolution.id);
-      return;
-    }
+    // A deep link, history traversal or geo result is only a page choice.
+    // Only an explicit user selection (including clear) writes the preference.
+    if (resolution.source === 'url') return;
     if (resolution.id) {
-      rememberProvince(resolution.id);
       seedProvince(resolution.id);
       return;
     }
@@ -140,10 +138,7 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
     fetchGeoProvince(resolvedProfileApiBase).then((geoId) => {
       if (!active || !geoId) return;
       const id = validProvinceChoice(geoId, choices);
-      if (id) {
-        rememberProvince(id);
-        seedProvince(id);
-      }
+      if (id) seedProvince(id);
     });
     return () => {
       active = false;
