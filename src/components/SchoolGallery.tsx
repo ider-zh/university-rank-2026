@@ -6,6 +6,8 @@ import type { Locale } from '../lib/catalog-types';
 type Photo = {
   streamed?: boolean;
   hash: string;
+  width: number;
+  height: number;
   url: string;
   caption: (string | null)[];
 };
@@ -199,13 +201,23 @@ function Album({ id, locale, release }: GalleryProps) {
   }, [index, photos.length]);
 
   if (!current) return null;
-  const credit = nearbyCredit(id, current.hash, locale);
-  const creditLine = credit && (
-    <p className="px-4 py-3 text-sm leading-6 wrap-anywhere">
-      <a href={credit.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.author}</a>
-      {credit.license && <> · <a href={credit.licenseUrl} target="_blank" rel="noreferrer"
-        className="underline underline-offset-4">{credit.license}</a></>}
-    </p>
+  const credits = photos.map(photo => nearbyCredit(id, photo.hash, locale));
+  const credit = credits[index];
+  // A single grid cell sizes to this album's longest credit at the current
+  // width and language. Only the visible work gets links or accessible text.
+  const creditLine = credits.some(Boolean) && (
+    <div className="grid px-4 py-1 text-sm leading-6 wrap-anywhere">
+      {credits.map(item => item && item !== credit && (
+        <span key={item.hash} aria-hidden="true" className="invisible col-start-1 row-start-1">
+          {item.author}{item.license && <> · {item.license}</>}
+        </span>
+      ))}
+      {credit && <p className="col-start-1 row-start-1">
+        <a href={credit.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.author}</a>
+        {credit.license && <> · <a href={credit.licenseUrl} target="_blank" rel="noreferrer"
+          className="underline underline-offset-4">{credit.license}</a></>}
+      </p>}
+    </div>
   );
   const go = (next: number) => setIndex((next + count) % count);
 
@@ -353,10 +365,16 @@ function Album({ id, locale, release }: GalleryProps) {
               className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">✕</button>
           </div>
           <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={captionFor(current, captionIndex)}
+            style={creditLine ? { aspectRatio: Math.min(...photos.map(p => p.width / p.height)) } : undefined}
             className="max-h-[62dvh] w-full object-contain" />
           {creditLine}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-            <p id="gallery-detail" className="min-w-0 text-sm leading-7">{captionFor(current, captionIndex)}</p>
+          <div className={creditLine ? 'grid px-4 py-3 text-sm leading-7 wrap-anywhere' : 'flex flex-wrap items-center justify-between gap-3 px-4 py-3'}>
+            {creditLine && photos.map(photo => photo !== current && (
+              <span key={photo.hash} aria-hidden="true" className="invisible col-start-1 row-start-1">
+                {captionFor(photo, captionIndex)}
+              </span>
+            ))}
+            <p id="gallery-detail" className={creditLine ? 'col-start-1 row-start-1' : 'min-w-0 text-sm leading-7'}>{captionFor(current, captionIndex)}</p>
           </div>
         </dialog>
       </div>
