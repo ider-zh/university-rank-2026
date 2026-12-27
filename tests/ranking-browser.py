@@ -186,7 +186,7 @@ def compare(browser, mobile):
     expect(panel.locator('h3')).to_be_focused()
     expect(panel.locator('h3')).to_be_in_viewport()
     assert bar.bounding_box()['y'] + bar.bounding_box()['height'] <= panel.bounding_box()['y']
-    assert panel.locator('tbody tr').count() == 5
+    assert panel.locator('tbody:not(.compare-facts) tr').count() == 5
     if mobile:
         pane = panel.locator('.compare-scroll')
         edge = pane.locator('tbody th').first.bounding_box()['x']
@@ -226,7 +226,7 @@ def missing_and_tied(browser):
     page.locator('.compare-jump').click()
     panel = page.locator('#school-comparison')
     expect(panel.locator('thead img')).to_have_count(0)
-    rows = panel.locator('tbody tr')
+    rows = panel.locator('tbody:not(.compare-facts) tr')
     assert rows.count() == 4
     assert [row.locator('.metric-best').count() for row in rows.all()] == [2,2,1,1]
     assert rows.first.locator('td').last.inner_text() == '—'
@@ -480,10 +480,197 @@ def podium_and_weights(browser):
     results['checks'].append('custom_podium_slider_reverse')
 
 
+def comparison_link(browser, lang, mobile):
+    page = start(browser, mobile)
+    if mobile:
+        page.set_viewport_size(dict(width=320, height=510))
+    page.add_init_script("""Object.defineProperty(navigator,'clipboard',{value:{
+      writeText:async value=>{if(window.blockCopy)throw Error('denied');window.copied=value}
+    }})""")
+    prefix = f'{host}/{lang}/'
+    page.goto(prefix + '?university=Harvard&province=22&private=test#rankings')
+    expect(page.locator('.subject-trigger')).to_be_enabled()
+    page.locator('.ranking-filters input').fill('')
+    expect(page.locator('.ranking-entry')).to_have_count(20)
+    ids = ['Q16952', 'Q13371', 'Q41506', 'Q49088']
+    for i in (14, 0, 1, 2):
+        page.locator('.ranking-entry [role=checkbox]').nth(i).click()
+    page.locator('.weight-panel summary').click()
+    page.locator('.weight-panel input[type=number]').first.fill('87')
+    expected = [next(u for u in schools if u['id'] == k) for k in ids]
+
+    def facts():
+        rows = page.locator('.compare-facts tr')
+        expect(rows).to_have_count(3)
+        assert rows.nth(1).locator('td').all_text_contents() == [str(s['siteRank']) for s in expected]
+        assert rows.nth(2).locator('td').all_text_contents() == [f"{s['sourceScore']*100:.2f}" for s in expected]
+        assert rows.first.locator('td').first.inner_text() != rows.first.locator('td').last.inner_text()
+
+    facts()
+    open_subject(page, 'subject-7')
+    expect(page.locator('.ranking-year')).to_be_visible()
+    facts()
+    page.locator('.compare-jump').click()
+    copy = page.locator('.comparison-link button')
+    copy.press('Enter')
+    url = prefix + '?compare=' + ','.join(ids) + '#school-comparison'
+    assert page.evaluate('window.copied') == url
+    expect(page.locator('.comparison-link [role=status]')).not_to_be_empty()
+    page.evaluate('window.blockCopy=true')
+    copy.click()
+    field = page.locator('.comparison-link textarea')
+    expect(field).to_be_focused()
+    expect(field).to_have_value(url)
+    assert field.evaluate('e=>e.readOnly&&e.selectionStart===0&&e.selectionEnd===e.value.length')
+    # A fresh link has neither the filters nor the private history of the previous visit.
+    page.goto(url.replace('Q16952,', 'bad,Q999999999999,Q16952,Q16952,').replace('#', ',Q49108#'))
+    expect(page.locator('#compare-title')).to_be_focused()
+    expect(page.locator('#compare-title')).to_be_in_viewport()
+    facts()
+    expect(page.locator('.ranking-filters input')).to_have_value('')
+    assert not page.locator('.ranking-year').count()
+    page.locator('.compare-scroll thead button').first.click()
+    expect(field).to_have_count(0)
+    page.reload()
+    expect(page.locator('.compare-count strong')).to_have_text('3/4')
+    # Cold restoration must wait for the selected columns, including an off-screen link.
+    link = page.locator('.compare-school').last
+    link.evaluate("e=>e.scrollIntoView({block:'center',inline:'center'})")
+    pane = page.locator('.compare-scroll')
+    left = pane.evaluate("e=>e.scrollLeft")
+    link.press('Enter')
+    page.wait_for_url(prefix + 'university/?id=Q49088')
+    page.go_back()
+    expect(link).to_be_focused()
+    expect(page.locator('.compare-count strong')).to_have_text('3/4')
+    assert abs(pane.evaluate("e=>e.scrollLeft") - left) < 2
+    page.locator('.compare-heading button').click()
+    page.reload()
+    expect(page.locator('.subject-trigger')).to_be_enabled()
+    expect(page.locator('.compare-bar')).to_have_count(0)
+    page.goto(prefix + '?compare=wrong,Q0#school-comparison')
+    expect(page.locator('.subject-trigger')).to_be_enabled()
+    expect(page.locator('.compare-bar')).to_have_count(0)
+    page.close()
+    results['checks'].append('share_' + lang)
+
+
+def list_navigation(browser, lang, mobile):
+    page = start(browser, mobile)
+    if mobile:
+        page.set_viewport_size(dict(width=320, height=430))
+    page.goto(f'{host}/{lang}/')
+    expect(page.locator('.subject-trigger')).to_be_enabled()
+    entry = page.locator('.editorial-link')
+    expect(entry).to_be_in_viewport(ratio=1)
+    expect(page.locator('.cover-story img')).to_be_visible()
+    if mobile:
+        entry.tap()
+    else:
+        entry.press('Enter')
+    expect(page.locator('#rankings')).to_be_focused()
+    expect(page.locator('#rankings-title')).to_be_in_viewport()
+    page.locator('.ranking-entry [role=checkbox]').first.click()
+    page.locator('.ranking-filters input').fill('University')
+    page.locator('.ranking-choice select').first.select_option('Americas')
+    page.locator('.ranking-choice select').last.select_option('US')
+    page.locator('.weight-panel summary').click()
+    page.locator('.weight-panel input[type=number]').first.fill('33')
+    page.locator('.weight-panel [role=checkbox]').last.click()
+    if mobile:
+        page.locator('.ranking-sort select').select_option('score/asc')
+    else:
+        page.locator('th[data-col=score] button').click()
+    number = page.locator('.ranking-pages input')
+    number.fill('3')
+    number.press('Enter')
+    target = page.locator('.ranking-school').nth(9)
+    href = target.get_attribute('href')
+    assert '?id=' in href, href
+    target.evaluate("e=>e.scrollIntoView({block:'center'})")
+    top = target.bounding_box()['y']
+    if mobile:
+        target.tap()
+    else:
+        target.press('Enter')
+    page.wait_for_url(host + href)
+
+    def restored():
+        expect(page.locator('.subject-trigger')).to_be_enabled()
+        expect(target).to_be_focused()
+        expect(target).to_have_attribute('href', href)
+        expect(number).to_have_value('3')
+        expect(page.locator('.ranking-filters input')).to_have_value('University')
+        expect(page.locator('.ranking-choice select').first).to_have_value('Americas')
+        expect(page.locator('.weight-panel input[type=number]').first).to_have_value('33')
+        expect(page.locator('.weight-panel [role=checkbox]').last).not_to_be_checked()
+        expect(page.locator('.compare-count strong')).to_have_text('1/4')
+        assert abs(target.bounding_box()['y'] - top) < 3
+        assert 'University' not in page.url and 'US' not in page.url
+
+    page.go_back()
+    restored()
+    page.go_forward()
+    page.wait_for_url(host + href)
+    page.locator('main > a[href$="#rankings"]').click()
+    restored()
+    page.locator('#rankings > div:first-child button').click()
+    open_subject(page, 'subject-5')
+    expect(page.locator('.ranking-year')).to_be_visible()
+    school = page.locator('.ranking-school[href$="/Q41506/"]')
+    school.click()
+    page.wait_for_url(f'{host}/{lang}/university/Q41506/')
+    page.go_back()
+    expect(page.locator('.ranking-year')).to_be_visible()
+    expect(school).to_be_focused()
+    page.close()
+    results['checks'].append('navigation_' + lang)
+
+
+def empty_retry(browser):
+    page = start(browser, True)
+    page.route('**/ranking.json', lambda r: r.fulfill(status=503, body=''), times=1)
+    page.goto(host + '/en/?university=Harvard#rankings')
+    search = page.locator('.ranking-filters input')
+    retry = page.get_by_role('button', name='Retry', exact=True)
+    expect(retry).to_be_visible()
+    expect(page.locator('.ranking-empty')).to_have_count(0)
+    expect(search).to_have_value('Harvard')
+    retry.click()
+    expect(search).to_be_enabled()
+    expect(page.locator('.ranking-entry').first).to_contain_text('Harvard')
+    page.locator('.ranking-entry [role=checkbox]').first.click()
+    page.locator('.ranking-choice select').last.select_option('JP')
+    expect(page.locator('.ranking-empty')).to_be_visible()
+    page.route('**/subject-5.json', lambda r: r.fulfill(status=503, body=''), times=1)
+    open_subject(page, 'subject-5')
+    subject_retry = page.get_by_role('button', name='Retry subject')
+    expect(subject_retry).to_be_visible()
+    expect(page.locator('.ranking-empty')).to_have_count(0)
+    subject_retry.tap()
+    expect(page.locator('.ranking-year')).to_be_visible()
+    expect(search).to_have_value('Harvard')
+    page.locator('.ranking-empty button').press('Enter')
+    expect(search).to_be_focused()
+    expect(search).to_have_value('')
+    expect(page.locator('.ranking-entry')).to_have_count(20)
+    expect(page.locator('.compare-count strong')).to_have_text('1/4')
+    assert 'university=' not in page.url
+    page.reload()
+    expect(page.locator('.ranking-year')).to_be_visible()
+    expect(search).to_have_value('')
+    page.close()
+    results['checks'].append('empty_clear_and_retry')
+
+
 if __name__ == '__main__':
     with sync_playwright() as playwright:
         chrome = playwright.chromium.launch(channel=args.channel)
         try:
+            empty_retry(chrome)
+            for lang in ['zh', 'en', 'ja']:
+                comparison_link(chrome, lang, lang != 'en')
+                list_navigation(chrome, lang, lang != 'en')
             regions(chrome)
             paging(chrome, True)
             paging(chrome, False)

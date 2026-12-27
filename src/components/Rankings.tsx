@@ -26,6 +26,7 @@ import RankingRegions from "./RankingRegions";
 import SubjectPicker from "./SubjectPicker";
 import RankingTable, { MobileSort, type Ranked } from "./RankingTable";
 import RankingComparison from "./RankingComparison";
+import useRankingHistory from "./useRankingHistory";
 import { COMPARISON_LIMIT, points } from "../lib/ranking-display";
 import {
   DEFAULT_WEIGHTS,
@@ -40,6 +41,7 @@ import {
   type Featured,
   type Subject,
   type SubjectData,
+  type Weights,
   type Metric,
 } from "../lib/catalog-types";
 
@@ -85,11 +87,7 @@ export default function Rankings({
   const query = useDeferredValue(search);
   const [admissions, setAdmissions] = useState<Record<string,string>>();
   useEffect(() => {
-    const initialName = new URLSearchParams(location.search).get("university");
-    if (initialName) setSearch(initialName);
-  }, []);
-  useEffect(() => {
-    if (zh && query.trim() && !admissions) admissionSchools().then(setAdmissions).catch(() => {});
+    if (zh && query.trim() && !admissions) admissionSchools().then(setAdmissions).catch(() => setAdmissions({}));
   }, [query, admissions, zh]);
   const matches = useMemo(() => {
     const text = query.trim().replaceAll("(", "（").replaceAll(")", "）");
@@ -99,7 +97,7 @@ export default function Rankings({
   }, [query, admissions]);
   const [country, setCountry] = useState("");
   const [continent, setContinent] = useState("");
-  const [weights, setWeights] = useState({ ...DEFAULT_WEIGHTS });
+  const [weights, setWeights] = useState<Weights>({ ...DEFAULT_WEIGHTS });
   const [enabled, setEnabled] = useState<Record<Metric, boolean>>({
     reputation: true,
     academic: true,
@@ -116,6 +114,26 @@ export default function Rankings({
   const [fullNotice, setFullNotice] = useState(false);
   const [sorting, setSorting] = useState<SortingState>([]);
   const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 20 });
+  const filters = useMemo(
+    () => ({ search, country, continent, weights, enabled, custom, subject, sorting, pagination }),
+    [search, country, continent, weights, enabled, custom, subject, sorting, pagination],
+  );
+  useRankingHistory({
+    version: `1/${locale}/${release}`, subjects, data, ready, selected, select: setSelected,
+    filters,
+    settled: (!subject || !!subjectData) && query === search && (!zh || !query.trim() || !!admissions),
+    restore(state) {
+      setSearch(state.search);
+      setCountry(state.country);
+      setContinent(state.continent);
+      setWeights(state.weights);
+      setEnabled(state.enabled);
+      setCustom(state.custom);
+      setSubject(state.subject);
+      setSorting(state.sorting);
+      setPagination(state.pagination);
+    },
+  });
   const regions = useMemo(
     () => new Intl.DisplayNames([locale], { type: "region" }),
     [locale],
@@ -189,7 +207,7 @@ export default function Rankings({
     return () => controller.abort();
   }, [subject, subjects, release, zh, ja, subjectAttempt]);
   const ranked: Ranked[] = useMemo(() => {
-    if (invalid) return [];
+    if (invalid || error) return [];
     if (subject) {
       if (!subjectData) return [];
       const map = new Map(data.map((u) => [u.id, u]));
@@ -199,11 +217,20 @@ export default function Rankings({
       });
     }
     return rankUniversities(data, custom ? activeWeights : null);
-  }, [data, activeWeights, custom, invalid, subject, subjectData]);
+  }, [data, activeWeights, custom, invalid, error, subject, subjectData]);
   const filtered = useMemo(
     () => filterUniversities(ranked, { query, country, continent }),
     [ranked, query, country, continent],
   );
+  const schoolLink = useMemo(() => {
+    const profiles = new Set(featured.map(s => s.id));
+    return (id: string) => profiles.has(id) ? `/${locale}/university/${id}/` : `/${locale}/university/?id=${id}`;
+  }, [featured, locale]);
+  useEffect(() => {
+    if (!ready || error || (subject && !subjectData) || search !== query) return;
+    const last = Math.max(0, Math.ceil(filtered.length / pagination.pageSize) - 1);
+    if (pagination.pageIndex > last) setPagination(p => ({ ...p, pageIndex: last }));
+  }, [ready, error, subject, subjectData, query, search, filtered.length, pagination]);
   function firstPage() {
     setPagination((p) => ({ ...p, pageIndex: 0 }));
   }
@@ -274,15 +301,10 @@ export default function Rankings({
         header: zh ? "大学" : ja ? "大学" : "University",
         cell: ({ row }) => {
           const u = row.original;
-          const f = featured.find((x) => x.id === u.id);
           return (
             <a
               className="ranking-school hover:underline"
-              href={
-                f
-                  ? `/${locale}/university/${u.id}/`
-                  : `/${locale}/university/?id=${u.id}`
-              }
+              href={schoolLink(u.id)}
             >
               <SchoolLogo
                 url={logos[u.id]}
@@ -337,7 +359,7 @@ export default function Rankings({
           }))
         : []),
     ],
-    [locale, zh, ja, custom, subject, featured, logos, regions, names],
+    [locale, zh, ja, custom, subject, schoolLink, logos, regions, names],
   );
   const table = useReactTable({
     data: filtered,
@@ -362,10 +384,20 @@ export default function Rankings({
       }),
     [selected, data],
   );
-  function reset() {
+  function clearFilters() {
+    const url = new URL(location.href);
+    if (url.searchParams.has("university")) {
+      url.searchParams.delete("university");
+      history.replaceState(history.state, "", url);
+      window.dispatchEvent(new Event("unirank:locationchange"));
+    }
     setSearch("");
     setCountry("");
     setContinent("");
+    firstPage();
+  }
+  function reset() {
+    clearFilters();
     setSubject("");
     setWeights({ ...DEFAULT_WEIGHTS });
     setEnabled({
@@ -379,17 +411,16 @@ export default function Rankings({
     setSorting([]);
     setSelected([]);
     setFullNotice(false);
-    firstPage();
   }
   const busy = (!ready && !error) || Boolean(subject && !subjectData && !subjectError);
   return (
-    <section id="rankings" className="rankings-section scroll-mt-6 py-10">
+    <section id="rankings" tabIndex={-1} aria-labelledby="rankings-title" className="rankings-section scroll-mt-6 py-10">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="mb-2 text-xs tracking-widest text-muted uppercase">
             {zh ? "01 / 榜单索引" : ja ? "01 / 大学ランキング" : "01 / THE RANKINGS"}
           </p>
-          <h2 className="display text-3xl font-semibold">
+          <h2 id="rankings-title" className="display text-3xl font-semibold">
             {zh ? "世界大学排名" : ja ? "世界大学ランキング" : "World university rankings"}
           </h2>
         </div>
@@ -572,11 +603,17 @@ export default function Rankings({
       )}
       <RankingTable table={table} locale={locale} selected={selected} choose={choose} />
       {!busy && !error && !subjectError && !invalid && filtered.length === 0 && (
-        <p className="p-10 text-center text-muted">
-          {zh ? "请调整筛选条件，查找匹配的大学。"
-            : ja ? "条件を変更して大学を検索してください。"
-            : "Try different filters to find universities."}
-        </p>
+        <div className="ranking-empty">
+          <span>{zh ? "换个条件继续查找" : ja ? "条件を変えて検索" : "Try a different search"}</span>
+          <button type="button" className={control} onClick={() => {
+            clearFilters();
+            if (subject && !ranked.length) selectSubject("");
+            document.querySelector<HTMLInputElement>(".ranking-filters input")?.focus();
+          }}>
+            <RotateCcw size={15} aria-hidden="true" />
+            {zh ? "清除筛选条件" : ja ? "絞り込みを解除" : "Clear filters"}
+          </button>
+        </div>
       )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
         <label className="flex items-center gap-2 text-muted">
@@ -596,7 +633,7 @@ export default function Rankings({
         </label>
         <RankingPagination table={table} locale={locale} busy={busy} />
       </div>
-      <RankingComparison locale={locale} schools={compared} logos={logos} fullNotice={fullNotice}
+      <RankingComparison schoolLink={schoolLink} locale={locale} schools={compared} logos={logos} fullNotice={fullNotice}
         remove={removeSchool} clear={clearComparison} />
     </section>
   );

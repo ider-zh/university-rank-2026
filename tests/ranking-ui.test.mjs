@@ -11,6 +11,7 @@ const bundle = buildSync({
   stdin: {
     contents: `
       export * from './src/lib/ranking-display';
+      export * from './src/lib/ranking-links';
       export { default as RankingComparison } from './src/components/RankingComparison';
       export { default as SubjectPicker } from './src/components/SubjectPicker';
       export { default as Rankings } from './src/components/Rankings';
@@ -47,7 +48,7 @@ test('missing, nonnumeric and out-of-range values cannot create a comparison or 
 test('comparison headings identify schools, ties are announced, empty dimensions are omitted', () => {
   const schools = [{ reputation: 0.5, financial: 0 }, { reputation: 0.5, financial: null },
     { reputation: null, financial: 0.4 }].map((metrics, i) => ({ ...universities[i], metrics }));
-  const props = { schools, logos: { [schools[0].id]: '/h.svg' }, fullNotice: false };
+  const props = { schools, schoolLink: id => '/zh/university/?id=' + id, logos: { [schools[0].id]: '/h.svg' }, fullNotice: false };
   for (const [locale, best] of [['zh', '本项最高'], ['ja', 'この指標で最高'], ['en', 'Highest in this metric']]) {
     const html = render(RankingComparison, { ...props, locale });
     const body = html.split('<tbody>')[1].split('</tbody>')[0];
@@ -106,4 +107,31 @@ test('podium marks follow site ranks, including ties, gaps and a missing site ra
   assert.deepEqual(cells.map(cell => cell.match(/data-podium="(\d)"/)?.[1]),
     [undefined, '2', '2', '1', undefined, undefined, '3']);
   assert.equal(html.match(/weight-icon/g).length, 5);
+});
+
+test('comparison links allow only a localized home, valid public IDs in order and the anchor', () => {
+  const { comparisonIds, comparisonLink } = module.exports;
+  const ids = ['Q7', 'Q8', 'Q9', 'Q10', 'Q11'];
+  const mixed = ['Q0', 'id', 'Q8', 'Q99999', ' Q7 ', 'Q8', 'Q9', 'Q11', 'Q10'];
+  assert.deepEqual(comparisonIds(mixed, new Set(ids)), ['Q8', 'Q7', 'Q9', 'Q11']);
+  assert.deepEqual(comparisonIds(['', 'Q3', 'Q1#q'], new Set(ids)), []);
+  for (const lang of ['zh', 'en', 'ja']) {
+    const url = comparisonLink(lang, ['Q7', 'Q7', 'Q9&search=private', 'Q8'],
+      'https://www.unirank.net/zh/?university=private#rankings');
+    assert.equal(url, 'https://www.unirank.net/' + lang + '/?compare=Q7,Q8#school-comparison');
+  }
+});
+
+test('comparison uses only site rank and source score, preserving real zero and missing cells', () => {
+  const schools = [
+    { ...universities[0], siteRank: undefined, sourceRank: 1, sourceScore: 0, countryCode: null },
+    { ...universities[1], siteRank: 74, sourceScore: undefined, countryCode: 'JP' },
+  ];
+  const props = { schools, schoolLink: id => '/zh/university/?id=' + id, locale: 'zh', logos: {}, fullNotice: false };
+  const html = render(RankingComparison, props);
+  const facts = html.split('class="compare-facts">')[1].split('</tbody>')[0];
+  assert.match(facts, /国家或地区<\/th><td>—<\/td><td>日本/);
+  assert.match(facts, /本站综合名次<\/th><td>—<\/td><td>74/);
+  assert.match(facts, /本站综合总分<\/th><td>0.00<\/td><td>—/);
+  assert.doesNotMatch(render(RankingComparison, { ...props, schools: [schools[0]] }), /本站综合名次|国家或地区/);
 });

@@ -1,8 +1,9 @@
-import { useRef, type MouseEvent } from "react";
-import { ArrowDown, Trophy, X } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { ArrowDown, Link2, Trophy, X } from "lucide-react";
 import { METRICS, metricLabels, type Locale, type CatalogUniversity } from "../lib/catalog-types";
 import { localizedName } from "../lib/locale-routing.mjs";
-import { COMPARISON_LIMIT, comparisonScores } from "../lib/ranking-display";
+import { COMPARISON_LIMIT, comparisonScores, points } from "../lib/ranking-display";
+import { comparisonLink } from "../lib/ranking-links";
 import SchoolLogo from "./SchoolLogo";
 
 type Props = {
@@ -10,6 +11,7 @@ type Props = {
   schools: CatalogUniversity[];
   logos: Record<string, string>;
   fullNotice: boolean;
+  schoolLink: (id: string) => string;
   remove: (id: string) => void;
   clear: () => void;
 };
@@ -21,7 +23,14 @@ const labels = {
     open: "查看对比",
     clear: "清空",
     remove: "移除",
-    dimension: "综合榜五维",
+    dimension: "本站综合榜",
+    region: "国家或地区",
+    rank: "本站综合名次",
+    score: "本站综合总分",
+    copy: "复制对比链接",
+    copied: "对比链接已复制",
+    manual: "选中链接后复制",
+    link: "对比链接",
     best: "本项最高",
     limit: "已选满 4 所，请先移除一所",
   },
@@ -31,7 +40,14 @@ const labels = {
     open: "View comparison",
     clear: "Clear",
     remove: "Remove",
-    dimension: "Overall metrics",
+    dimension: "UniRank overall",
+    region: "Country or region",
+    rank: "UniRank overall rank",
+    score: "UniRank overall score",
+    copy: "Copy comparison link",
+    copied: "Comparison link copied",
+    manual: "Select and copy the link",
+    link: "Comparison link",
     best: "Highest in this metric",
     limit: "4 selected. Remove one to add another.",
   },
@@ -41,13 +57,59 @@ const labels = {
     open: "比較を見る",
     clear: "クリア",
     remove: "削除",
-    dimension: "総合評価の指標",
+    dimension: "サイト総合ランキング",
+    region: "国・地域",
+    rank: "サイト総合順位",
+    score: "サイト総合得点",
+    copy: "比較リンクをコピー",
+    copied: "比較リンクをコピーしました",
+    manual: "リンクを選択してコピー",
+    link: "比較リンク",
     best: "この指標で最高",
     limit: "4校を選択中です。1校外すと追加できます。",
   },
 };
 
-export default function RankingComparison({ locale, schools, logos, fullNotice, remove, clear }: Props) {
+function CopyComparison({ locale, schools }: Pick<Props, "locale" | "schools">) {
+  const text = labels[locale];
+  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
+  const link = useRef<HTMLTextAreaElement>(null);
+  const url = comparisonLink(locale, schools.map(s => s.id),
+    typeof location === "undefined" || location.protocol === "file:" ? "https://www.unirank.net" : location.origin);
+
+  useEffect(() => {
+    if (status !== "copied") return;
+    const timer = window.setTimeout(() => setStatus("idle"), 3000);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus("copied");
+    } catch {
+      setStatus("manual");
+      requestAnimationFrame(() => {
+        link.current?.focus();
+        link.current?.select();
+      });
+    }
+  }
+  return (
+    <div className="comparison-link">
+      <button type="button" onClick={copy}>
+        <Link2 size={16} aria-hidden="true" />{text.copy}
+      </button>
+      <span role="status">{status === "copied" ? text.copied : status === "manual" ? text.manual : ""}</span>
+      {status === "manual" && (
+        <textarea ref={link} aria-label={text.link} rows={1} value={url} readOnly
+          onFocus={e => e.target.select()} onClick={e => e.currentTarget.select()} />
+      )}
+    </div>
+  );
+}
+
+export default function RankingComparison({ locale, schools, logos, fullNotice, schoolLink, remove, clear }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const text = labels[locale];
   const names = metricLabels[locale];
@@ -67,6 +129,14 @@ export default function RankingComparison({ locale, schools, logos, fullNotice, 
     remove(button.value);
   }
 
+  const regions = new Intl.DisplayNames([locale], { type: "region" });
+  const facts = [
+    { label: text.region, values: schools.map(s =>
+      s.countryCode && /^[A-Z]{2}$/.test(s.countryCode) ? regions.of(s.countryCode) : undefined) },
+    { label: text.rank, values: schools.map(({ siteRank }) =>
+      siteRank && Number.isInteger(siteRank) && siteRank > 0 ? siteRank.toLocaleString(locale) : undefined) },
+    { label: text.score, values: schools.map(s => points(s.sourceScore)?.toFixed(2)) },
+  ];
   const count = schools.length + "/" + COMPARISON_LIMIT;
   return (
     <>
@@ -118,6 +188,7 @@ export default function RankingComparison({ locale, schools, logos, fullNotice, 
             {text.clear}
           </button>
         </div>
+        <CopyComparison key={schools.map(s => s.id).join(",")} schools={schools} locale={locale} />
         <div className="compare-scroll" role="region" aria-label={text.dimension} tabIndex={0}>
           <table>
             <thead>
@@ -128,7 +199,7 @@ export default function RankingComparison({ locale, schools, logos, fullNotice, 
                   return (
                     <th key={school.id} scope="col">
                       <SchoolLogo url={logos[school.id]} name={name} locale={locale} decorative />
-                      {name}
+                      <a className="compare-school" href={schoolLink(school.id)}>{name}</a>
                       <button
                         type="button"
                         value={school.id}
@@ -142,6 +213,14 @@ export default function RankingComparison({ locale, schools, logos, fullNotice, 
                 })}
               </tr>
             </thead>
+            <tbody className="compare-facts">
+              {facts.map(({ label, values }) => values.some(value => value !== undefined) && (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  {schools.map((s, i) => <td key={s.id}>{values[i] ?? "—"}</td>)}
+                </tr>
+              ))}
+            </tbody>
             <tbody>
               {METRICS.map((key) => {
                 const row = comparisonScores(schools.map((u) => u.metrics?.[key]));

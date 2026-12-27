@@ -20,6 +20,29 @@ const switchPath = Astro.url.pathname;
     <meta name="description" content={locale === 'zh' ? '探索世界大学排名、五维指标、校园信息和校友故事。' : locale === 'ja' ? '世界大学ランキング、五つの指標、キャンパス情報、卒業生の人物ストーリーを探索。' : 'Explore university rankings, academic strengths, campus facts, and alumni stories.'} />
     <title>{title} · UniRank</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {switchPath.startsWith(`/${locale}/university/`) && (
+      <script is:inline>
+        // The return link must work even before the deferred islands load.
+        document.addEventListener("click", event => {
+          if (event.button || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          const locale = document.documentElement.lang;
+          const link = event.target.closest?.(`a[href="/${locale}/#rankings"]`);
+          const nav = window.navigation;
+          if (!link || link.target || link.hasAttribute("download") || !nav?.currentEntry) return;
+          const current = nav.currentEntry.index;
+          const entries = nav.entries();
+          for (let i = current - 1; i >= 0; i--) {
+            // Skip section anchors within this school, never other pages.
+            if (entries[i].sameDocument) continue;
+            if (entries[i].getState()?.rankingTarget === location.pathname + location.search) {
+              event.preventDefault();
+              history.go(i - current);
+            }
+            return;
+          }
+        });
+      </script>
+    )}
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:p-3">{copy.skip}</a>
