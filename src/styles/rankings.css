@@ -351,3 +351,137 @@ html:has(.compare-bar) { scroll-padding-bottom: calc(90px + env(safe-area-inset-
   .ranking-details dd { font-size: 13px; }
   .ranking-sort { gap: 3px; }
 }
+
+/* Keep rank text in the same column and the same reading order on every board. */
+.ranking-position {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+}
+.ranking-position[data-podium] {
+  border-radius: 50%;
+  border: 1px solid var(--rim);
+  box-shadow: inset 0 0 0 2px #ffffffa6, inset 0 0 0 3px var(--rim);
+  background: linear-gradient(135deg, #ffffff80, transparent 70%), var(--metal);
+  font-weight: 700;
+  font-size: 15px;
+}
+.ranking-position[data-podium="1"] { --metal: #f3ce70; --rim: #ca952c; color: #593806; }
+.ranking-position[data-podium="2"] { --metal: #d2dce5; --rim: #91a2b1; color: #253c51; }
+.ranking-position[data-podium="3"] { --metal: #edb58e; --rim: #c17d51; color: #632e16; }
+.weight-icon { color: var(--color-accent); flex-shrink: 0; }
+.weight-panel label:has([aria-checked="false"]) .weight-icon { color: var(--color-muted); }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .weight-panel > .grid:lang(en) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Native menus retain type-ahead and mobile pickers. Mirror the value for wrapping. */
+.ranking-choice { display: block; position: relative; }
+.ranking-choice select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ranking-choice select + span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 42px;
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.ranking-choice svg { flex-shrink: 0; }
+.ranking-choice select:focus-visible + span { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.ranking-choice select:hover + span { border-color: var(--color-muted); }
+.ranking-choice select:disabled + span { opacity: .6; }
+.region-short { display: none; }
+@supports (appearance: base-select) {
+  .ranking-choice select, .ranking-choice select::picker(select) { appearance: base-select; }
+  .ranking-choice select::picker(select) {
+    min-width: min(240px, 86vw);
+    max-width: 90vw;
+    max-height: min(425px, 56dvh);
+    font-size: 14px;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+    box-shadow: 0 10px 22px rgb(25 44 60 / 13%);
+    overscroll-behavior: contain;
+  }
+  .ranking-choice optgroup {
+    border-top: 1px solid var(--color-line);
+    padding: 7px 0 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .ranking-choice option {
+    min-height: 42px;
+    padding: 8px 14px;
+    overflow-wrap: anywhere;
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .ranking-choice option:checked { color: var(--color-accent); background: #fdf2ef; font-weight: 600; }
+  .ranking-choice option:focus-visible { outline-offset: -3px; }
+}
+
+.ranking-table { scroll-margin-top: 14px; }
+.ranking-pages { font-size: 14px; font-variant-numeric: tabular-nums; }
+.ranking-pages-row, .ranking-neighbors, .ranking-pages form {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ranking-pages form { gap: 10px; padding-inline: 12px; color: var(--color-muted); }
+.ranking-pages button, .ranking-pages input {
+  display: inline-grid;
+  place-items: center;
+  text-align: center;
+  min-width: 40px;
+  min-height: 42px;
+  border-radius: 2px;
+  border: 1px solid var(--color-line);
+  background: white;
+  color: var(--color-ink);
+}
+.ranking-pages input { width: 52px; font-weight: 600; }
+.ranking-pages button[type="submit"] { padding-inline: 12px; font-weight: 600; }
+.ranking-pages button[aria-current] { background: var(--color-ink); border-color: var(--color-ink); color: white; }
+.ranking-pages button:not(:disabled):hover { border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+.ranking-pages :disabled { opacity: .45; cursor: default; }
+.ranking-pages :focus-visible { outline-offset: 1px; }
+.ranking-pages input[aria-invalid="true"] { border-color: var(--color-accent); }
+.ranking-pages [role="alert"] { text-align: right; margin-top: 8px; color: var(--color-accent); font-size: 13px; }
+html:has(.compare-notice) { scroll-padding-bottom: calc(152px + env(safe-area-inset-bottom)); }
+.compare-bar:has(.compare-notice) { margin-top: 80px; }
+
+@media (max-width: 767px) {
+  .ranking-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ranking-filters > label:first-child, .subject-picker { grid-column: 1 / -1; }
+  .rankings-section .ranking-filters > label > span.sr-only, .subject-picker > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    margin: 0;
+  }
+  .rankings-section .ranking-filters > label > svg { top: 14px; }
+  .ranking-choice, .ranking-choice select + span { height: 100%; }
+  .ranking-choice select + span { padding-inline: 9px; font-size: 13px; }
+  .ranking-choice select, .ranking-filters input, .ranking-pages input { font-size: 16px; }
+  .ranking-choice select + span, .ranking-filters .ranking-control { min-height: 44px; }
+  .region-long, .ranking-neighbors { display: none; }
+  .region-short { display: inline; }
+  .weight-panel summary > span { display: inline-block; }
+  .ranking-pages { flex: 1 0 min(100%, 265px); }
+  .ranking-pages-row { justify-content: space-between; }
+  .ranking-pages button, .ranking-pages input { min-height: 44px; min-width: 44px; }
+  .ranking-pages form { gap: 8px; padding: 0; }
+  .ranking-pages [role="alert"] { text-align: center; }
+}

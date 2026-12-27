@@ -93,3 +93,17 @@ test('server-rendered table still delivers one first page with two-decimal total
     assert.doesNotMatch(html, /compare-bar|logo unavailable|校徽暂缺/);
   }
 });
+
+test('podium marks follow site ranks, including ties, gaps and a missing site rank', () => {
+  const initial = [7, 2, 2, 1, 10, undefined, 3].map((siteRank, i) => ({
+    ...universities[i], siteRank, sourceRank: 1,
+  }));
+  const html = render(Rankings, {
+    locale: 'en', subjects, initial, release, url: '/ranking.json', count: universities.length,
+    logos: {}, featured: [],
+  });
+  const cells = [...html.matchAll(/<td data-col="rank">(.*?)<\/td>/g)].map(m => m[1]);
+  assert.deepEqual(cells.map(cell => cell.match(/data-podium="(\d)"/)?.[1]),
+    [undefined, '2', '2', '1', undefined, undefined, '3']);
+  assert.equal(html.match(/weight-icon/g).length, 5);
+});

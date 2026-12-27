@@ -8,8 +8,11 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import {
-  ChevronLeft,
-  ChevronRight,
+  Award,
+  BookOpen,
+  GraduationCap,
+  Landmark,
+  Presentation,
   RotateCcw,
   Search,
 } from "lucide-react";
@@ -18,6 +21,8 @@ import { Checkbox } from "./ui/Checkbox";
 import { admissionSchools, profilePath } from "../lib/gaokao-schools";
 import { localizedName } from "../lib/locale-routing.mjs";
 import SchoolLogo from "./SchoolLogo";
+import RankingPagination from "./RankingPagination";
+import RankingRegions from "./RankingRegions";
 import SubjectPicker from "./SubjectPicker";
 import RankingTable, { MobileSort, type Ranked } from "./RankingTable";
 import RankingComparison from "./RankingComparison";
@@ -49,6 +54,14 @@ interface Props {
   logos: Record<string, string>;
   subjects: Subject[];
 }
+const metricIcons = {
+  reputation: Award,
+  academic: BookOpen,
+  financial: Landmark,
+  faculty: Presentation,
+  alumnus: GraduationCap,
+};
+
 const control =
   "ranking-control border border-line bg-white px-3 py-2 text-sm text-ink";
 
@@ -191,40 +204,6 @@ export default function Rankings({
     () => filterUniversities(ranked, { query, country, continent }),
     [ranked, query, country, continent],
   );
-  const countryOptions = useMemo(
-    () =>
-      [
-        ...new Set(
-          data.map((u) => u.countryCode).filter((x): x is string => Boolean(x)),
-        ),
-      ].sort((a, b) =>
-        (regions.of(a) || a).localeCompare(regions.of(b) || b, locale),
-      ),
-    [data, regions, locale],
-  );
-  const continentOptions = useMemo(
-    () =>
-      [
-        ...new Set(
-          data.map((u) => u.continent).filter((x): x is string => Boolean(x)),
-        ),
-      ].sort(),
-    [data],
-  );
-  const continentNames: Record<string, string> = {
-    Asia: "亚洲",
-    Europe: "欧洲",
-    Africa: "非洲",
-    Americas: "美洲",
-    "North America": "北美洲",
-    "South America": "南美洲",
-    Oceania: "大洋洲",
-    Antarctica: "南极洲",
-  };
-  const continentNamesJa: Record<string, string> = {
-    Asia: "アジア", Europe: "ヨーロッパ", Africa: "アフリカ", Americas: "南北アメリカ",
-    "North America": "北アメリカ", "South America": "南アメリカ", Oceania: "オセアニア", Antarctica: "南極",
-  };
   function firstPage() {
     setPagination((p) => ({ ...p, pageIndex: 0 }));
   }
@@ -278,11 +257,16 @@ export default function Rankings({
             : custom
               ? "Custom rank"
               : "Site rank",
-        cell: ({ getValue }) => (
-          <span className="font-semibold tabular-nums">
-            {getValue<number>().toLocaleString(locale)}
-          </span>
-        ),
+        cell: ({ getValue, row }) => {
+          const rank = getValue<number>();
+          const place = subject || custom ? rank : row.original.siteRank;
+          return (
+            <span className="ranking-position font-semibold tabular-nums"
+              data-podium={place === 1 || place === 2 || place === 3 ? place : undefined}>
+              {rank.toLocaleString(locale)}
+            </span>
+          );
+        },
       },
       {
         id: "name",
@@ -441,49 +425,12 @@ export default function Rankings({
             placeholder={zh ? "校名或校区 / English" : ja ? "大学名" : "University or campus"}
           />
         </label>
-        <label>
-          <span className="sr-only">{zh ? "大洲" : ja ? "大陸" : "Continent"}</span>
-          <select
-            disabled={!ready}
-            value={continent}
-            onChange={(e) => {
-              setContinent(e.target.value);
-              setCountry("");
-              firstPage();
-            }}
-            className={`${control} w-full`}
-          >
-            <option value="">{zh ? "所有大洲" : ja ? "すべての大陸" : "All continents"}</option>
-            {continentOptions.map((c) => (
-              <option key={c} value={c}>
-                {zh ? continentNames[c] || c : ja ? continentNamesJa[c] || c : c}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span className="sr-only">
-            {zh ? "国家 / 地区" : ja ? "国・地域" : "Country / region"}
-          </span>
-          <select
-            disabled={!ready}
-            value={country}
-            onChange={(e) => {
-              setCountry(e.target.value);
-              firstPage();
-            }}
-            className={`${control} w-full`}
-          >
-            <option value="">
-              {zh ? "所有国家 / 地区" : ja ? "すべての国・地域" : "All countries / regions"}
-            </option>
-            {countryOptions.map((c) => (
-              <option key={c} value={c}>
-                {regions.of(c)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <RankingRegions data={data} ready={ready} locale={locale} regions={regions}
+          country={country} continent={continent} onChange={(area, code) => {
+            setContinent(area);
+            setCountry(code);
+            firstPage();
+          }} />
         <SubjectPicker locale={locale} subjects={subjects} selected={subject} ready={ready} onSelect={selectSubject} />
       </div>
       {zh && !!matches.length && <aside className="mb-5 border-l-2 border-accent bg-white px-4 py-3 text-sm">
@@ -523,64 +470,68 @@ export default function Rankings({
           </p>
         ) : (
           <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-            {METRICS.map((key) => (
-              <div key={key}>
-                <div className="mb-3 flex items-center justify-between gap-2">
-                  <label className="flex items-center gap-2 text-sm">
-                    <Checkbox
-                      checked={enabled[key]}
-                      disabled={!ready}
-                      aria-label={`${zh ? "启用" : ja ? "有効にする" : "Enable"} ${names[key]}`}
-                      onCheckedChange={(v) => {
-                        setEnabled((x) => ({ ...x, [key]: v === true }));
+            {METRICS.map((key) => {
+              const Icon = metricIcons[key];
+              return (
+                <div key={key}>
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <label className="flex items-center gap-2 text-sm">
+                      <Checkbox
+                        checked={enabled[key]}
+                        disabled={!ready}
+                        aria-label={`${zh ? "启用" : ja ? "有効にする" : "Enable"} ${names[key]}`}
+                        onCheckedChange={(v) => {
+                          setEnabled((x) => ({ ...x, [key]: v === true }));
+                          setCustom(true);
+                          firstPage();
+                        }}
+                      />
+                      <Icon size={18} className="weight-icon" aria-hidden="true" />
+                      {names[key]}
+                    </label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={100}
+                      aria-label={`${names[key]} ${zh ? "权重" : ja ? "重み" : "weight"}`}
+                      disabled={!ready || !enabled[key]}
+                      value={weights[key]}
+                      className="w-14 rounded border border-line bg-white px-1 py-1 text-right text-xs tabular-nums"
+                      onChange={(e) => {
+                        setWeights((w) => ({
+                          ...w,
+                          [key]: Math.max(
+                            0,
+                            Math.min(100, Number(e.target.value) || 0),
+                          ),
+                        }));
                         setCustom(true);
                         firstPage();
                       }}
                     />
-                    {names[key]}
-                  </label>
-                  <input
-                    type="number"
+                  </div>
+                  <Slider
                     min={0}
                     max={100}
-                    aria-label={`${names[key]} ${zh ? "权重" : ja ? "重み" : "weight"}`}
+                    step={1}
+                    value={[weights[key]]}
                     disabled={!ready || !enabled[key]}
-                    value={weights[key]}
-                    className="w-14 rounded border border-line bg-white px-1 py-1 text-right text-xs tabular-nums"
-                    onChange={(e) => {
-                      setWeights((w) => ({
-                        ...w,
-                        [key]: Math.max(
-                          0,
-                          Math.min(100, Number(e.target.value) || 0),
-                        ),
-                      }));
+                    aria-label={`${names[key]} ${zh ? "权重滑块" : ja ? "重みの調整" : "weight slider"}`}
+                    onValueChange={([v]) => {
+                      setWeights((w) => ({ ...w, [key]: v }));
                       setCustom(true);
                       firstPage();
                     }}
                   />
+                  <p className="mt-1 text-right text-xs text-muted">
+                    {weightSum
+                      ? ((activeWeights[key] / weightSum) * 100).toFixed(1)
+                      : "0.0"}
+                    %
+                  </p>
                 </div>
-                <Slider
-                  min={0}
-                  max={100}
-                  step={1}
-                  value={[weights[key]]}
-                  disabled={!ready || !enabled[key]}
-                  aria-label={`${names[key]} ${zh ? "权重滑块" : ja ? "重みの調整" : "weight slider"}`}
-                  onValueChange={([v]) => {
-                    setWeights((w) => ({ ...w, [key]: v }));
-                    setCustom(true);
-                    firstPage();
-                  }}
-                />
-                <p className="mt-1 text-right text-xs text-muted">
-                  {weightSum
-                    ? ((activeWeights[key] / weightSum) * 100).toFixed(1)
-                    : "0.0"}
-                  %
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </details>
@@ -591,7 +542,7 @@ export default function Rankings({
             : error || subjectError ||
               (zh ? `找到 ${filtered.length.toLocaleString("zh")} 所大学`
                 : ja ? `${filtered.length.toLocaleString("ja")}大学`
-                : `${filtered.length.toLocaleString("en")} universities found`)}
+                : filtered.length === 1 ? "1 university found" : `${filtered.length.toLocaleString("en")} universities found`)}
           {subject && !busy && !subjectError && <span className="ranking-year"> · 2025</span>}
         </div>
         <MobileSort table={table} locale={locale} />
@@ -643,28 +594,7 @@ export default function Rankings({
             ))}
           </select>
         </label>
-        <div className="flex items-center gap-4">
-          <button
-            aria-label={zh ? "上一页" : ja ? "前のページ" : "Previous page"}
-            className={`${control} disabled:opacity-30`}
-            onClick={() => table.previousPage()}
-            disabled={busy || !table.getCanPreviousPage()}
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <span className="tabular-nums">
-            {filtered.length ? pagination.pageIndex + 1 : 0} /{" "}
-            {table.getPageCount()}
-          </span>
-          <button
-            aria-label={zh ? "下一页" : ja ? "次のページ" : "Next page"}
-            className={`${control} disabled:opacity-30`}
-            onClick={() => table.nextPage()}
-            disabled={busy || !table.getCanNextPage()}
-          >
-            <ChevronRight size={16} />
-          </button>
-        </div>
+        <RankingPagination table={table} locale={locale} busy={busy} />
       </div>
       <RankingComparison locale={locale} schools={compared} logos={logos} fullNotice={fullNotice}
         remove={removeSchool} clear={clearComparison} />

@@ -63,6 +63,8 @@ def first_page(page, records):
       r.querySelector('a').getAttribute('href'),
       Number(r.querySelector('[data-col=rank]').textContent.replace(/,/g,'')),
       r.querySelector('[data-col=score]').textContent])""")
+    marks = rows.evaluate_all("""rows => rows.map(r => r.querySelector('[data-podium]')?.dataset.podium || '')""")
+    assert marks == [str(n) if 1 <= n <= 3 else '' for _, n, _ in data]
     for record, (href, rank, score) in zip(records, data, strict=True):
         value = record['score'] if 'score' in record else record['sourceScore'] * 100
         assert href.endswith(('/' + record['id'] + '/', '=' + record['id'])), (record['id'], href)
@@ -78,6 +80,11 @@ def layout(page, lang, width):
     old_width = row.locator('[data-col=name]').bounding_box()['width']
     assert button.is_visible() == mobile
     if mobile:
+        search, area, region, subject = page.locator(
+            '.ranking-filters input, .ranking-choice select, .subject-trigger').all()
+        assert area.bounding_box()['y'] == region.bounding_box()['y']
+        assert search.bounding_box()['width'] == subject.bounding_box()['width']
+        assert search.bounding_box()['y'] < area.bounding_box()['y'] < subject.bounding_box()['y']
         button.tap()
         expect(button).to_have_attribute('aria-expanded', 'true')
         details = page.locator('.ranking-details')
@@ -333,10 +340,154 @@ def admissions_routes(browser):
     results['checks'].append('admissions_routes')
     page.close()
 
+
+def regions(browser):
+    page = start(browser, True)
+    visit(page, 'zh')
+    area, country = page.locator('.ranking-choice select').all()
+    shortcuts = country.locator('optgroup:first-of-type option')
+    codes = sorted({s['countryCode'] for s in schools if s['countryCode']})
+
+    def history(want):
+        expect(shortcuts).to_have_count(len(want))
+        assert shortcuts.evaluate_all("nodes => nodes.map(o=>o.value.slice(7))") == want
+
+    history([])
+    for code in ('CN', 'US', 'JP', 'GB', 'JP', ''):
+        country.select_option(code)
+    history(['JP', 'GB', 'US'])
+    assert sorted(country.locator('optgroup').last.locator('option').evaluate_all(
+        'nodes => nodes.map(o=>o.value)')) == codes
+    visit(page, 'en')
+    expect(shortcuts).to_have_text(['Japan', 'United Kingdom', 'United States'])
+    area.select_option('Asia')
+    history(['JP'])
+    assert not country.locator('option[value=US]').count()
+    country.select_option('recent:JP')
+    first_page(page, [s for s in schools if s['countryCode'] == 'JP'][:20])
+    area.select_option('')
+    expect(country).to_have_value('')
+    history(['JP', 'GB', 'US'])
+    if page.evaluate("CSS.supports('appearance: base-select')"):
+        country.evaluate("e=>e.scrollIntoView({block:'center'})")
+        country.tap()
+        expect(shortcuts.last).to_be_in_viewport()
+        shortcuts.last.tap()
+    else:
+        country.select_option('recent:US')
+    history(['US', 'JP', 'GB'])
+    visit(page, 'ja')
+    expect(shortcuts).to_have_text(['アメリカ合衆国', '日本', 'イギリス'])
+    key = 'unirank.recentRegions.v1'
+    for stored, want in [('bad JSON', []), ('{}', []), ('["ZZ",0,"jp","JP","JP",null,"CN",{}]', ['JP', 'CN'])]:
+        page.evaluate('([k,s])=>localStorage.setItem(k,s)', [key, stored])
+        page.reload(wait_until='domcontentloaded')
+        expect(country).to_be_enabled()
+        history(want)
+    page.add_init_script("""Object.defineProperty(window,'localStorage',{get(){throw new Error('disabled')}})""")
+    visit(page, 'zh')
+    country.select_option('JP')
+    history(['JP'])
+    area.select_option('Americas')
+    history([])
+    area.select_option('')
+    history(['JP'])
+    page.close()
+    results['checks'].append('recent_locales_continent_dirty_disabled')
+
+
+def paging(browser, mobile):
+    page = start(browser, mobile)
+    visit(page, 'en')
+    if mobile:
+        page.set_viewport_size(dict(width=320, height=680))
+    pager = page.locator('.ranking-pages')
+    number = pager.locator('input')
+    submit = pager.locator('button[type=submit]')
+    arrows = pager.locator('.ranking-pages-row > button')
+    assert pager.locator('.ranking-neighbors').is_visible() != mobile
+    expect(arrows.first).to_be_disabled()
+    for i in range(5):
+        page.locator('.ranking-entry [role=checkbox]').nth(i).click()
+    expect(page.locator('.compare-notice')).to_be_visible()
+    for value in ('', '0', '51', '-1', '2.7', '2e1', 'abc'):
+        number.fill(value)
+        number.press('Enter')
+        expect(number).to_be_focused()
+        expect(pager.get_by_role('alert')).to_be_visible()
+        first_page(page, schools[:20])
+    number.fill('５０')
+    if mobile:
+        submit.tap()
+    else:
+        number.press('Enter')
+    expect(page.locator('.ranking-table')).to_be_focused()
+    expect(page.locator('.ranking-entry').first).to_be_in_viewport()
+    first_page(page, schools[-20:])
+    expect(arrows.last).to_be_disabled()
+    expect(number).to_have_value('50')
+    pager.evaluate("e=>e.scrollIntoView({block:'center'})")
+    box = pager.bounding_box()
+    assert box['y'] + box['height'] < page.locator('.compare-notice').bounding_box()['y']
+    if mobile:
+        arrows.first.tap()
+    else:
+        expect(pager.locator('[aria-current=page]')).to_have_text('50')
+        pager.get_by_role('button', name='Page 49').click()
+    first_page(page, schools[-40:-20])
+    expect(page.locator('[data-podium]')).to_have_count(0)
+    number.fill('47')
+    page.get_by_role('combobox', name='Rows per page').select_option('100')
+    expect(number).to_have_value('1')
+    first_page(page, schools[:100])
+    number.fill('10')
+    number.press('Enter')
+    first_page(page, schools[-100:])
+    search = page.locator('.ranking-filters input')
+    search.fill('Q13371')
+    expect(number).to_have_value('1')
+    expect(number).to_be_disabled()
+    search.fill('no-such-id')
+    expect(number).to_have_value('0')
+    expect(submit).to_be_disabled()
+    search.fill('')
+    expect(number).to_have_value('1')
+    expect(page.locator('.compare-count strong')).to_have_text('4/4')
+    page.close()
+    results['checks'].append('paging_' + ('touch' if mobile else 'keyboard'))
+
+
+def podium_and_weights(browser):
+    page = start(browser, True)
+    visit(page, 'en')
+    panel = page.locator('.weight-panel')
+    panel.locator('summary').tap()
+    expect(panel.locator('.weight-icon')).to_have_count(5)
+    panel.get_by_role('checkbox').first.press('Space')
+    expect(panel.locator('input[type=number]').first).to_be_disabled()
+    panel.get_by_role('checkbox').first.press('Space')
+    slider = panel.get_by_role('slider').first
+    slider.press('ArrowRight')
+    expect(panel.locator('input[type=number]').first).to_have_value('26')
+    expect(panel.locator('p').first).to_have_text('25.7%')
+    expect(page.locator('[data-podium]')).to_have_text(['1', '2', '3'])
+    page.locator('.ranking-sort select').select_option('rank/desc')
+    expect(page.locator('[data-podium]')).to_have_count(0)
+    page.locator('.ranking-pages input').fill('50')
+    page.locator('.ranking-pages input').press('Enter')
+    expect(page.locator('[data-podium]')).to_have_text(['3', '2', '1'])
+    page.close()
+    results['checks'].append('custom_podium_slider_reverse')
+
+
 if __name__ == '__main__':
     with sync_playwright() as playwright:
         chrome = playwright.chromium.launch(channel=args.channel)
         try:
+            regions(chrome)
+            paging(chrome, True)
+            paging(chrome, False)
+            podium_and_weights(chrome)
             matrix(chrome)
             compare(chrome, True)
             compare(chrome, False)
