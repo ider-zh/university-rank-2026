@@ -12,7 +12,7 @@ export function Slider(props: ComponentProps<typeof Primitive.Root>) {
       </Primitive.Track>
       <Primitive.Thumb
         aria-label={props["aria-label"]}
-        className="block size-4 rounded-full border-2 border-ink bg-white shadow-sm focus-visible:ring-4 focus-visible:ring-ink/15"
+        className="block size-4 rounded-full border-2 border-ink bg-surface shadow-sm focus-visible:ring-4 focus-visible:ring-ink/15"
       />
     </Primitive.Root>
   );

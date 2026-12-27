@@ -110,7 +110,7 @@ function AdmissionProfile({ code, locale }: { code:string; locale:Language }) {
   if (failed) return <button className="block py-10 underline" onClick={() => { setFailed(false); retry(i => i+1); }}>{t.retry}</button>;
   if (!title) return <SchoolLoading message={t.loading} />;
   return <>
-    <header className="my-8 border-b-4 border-accent bg-ink p-8 text-white">
+    <header className="my-8 border-b-4 border-accent bg-night p-8 text-white">
       <p className="mb-4 text-sm">{t.profile}</p>
       <h1 className="display text-4xl" lang="zh">{title}</h1>
     </header>

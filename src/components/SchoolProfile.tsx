@@ -1,4 +1,5 @@
 import { BookOpen, ChevronDown, List } from 'lucide-react';
+import { overviewList } from '../lib/overview-list.mjs';
 import { introductionLead } from '../lib/school-detail.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { browserProfileApiBase } from '../lib/runtime-config.mjs';
@@ -66,8 +67,12 @@ export default function SchoolProfileView({
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
   }, []);
-  const lead = mobile ? introductionLead(entry?.descriptionMd ?? prose.join('\n\n')) : '';
-  const folded = lead && !expanded;
+  const firstList: string[] | undefined = !entry && mobile ? overviewList(prose[0]) : undefined;
+  const longList = firstList && text.trim().length > (proseLanguage === 'en' ? 380 : 180)
+    && (firstList.length > 3 || prose.length > 1);
+  const lead = mobile && !firstList ? introductionLead(entry?.descriptionMd ?? prose.join('\n\n')) : '';
+  const collapsible = !!(lead || longList);
+  const folded = collapsible && !expanded;
   const hasText = !!text.trim();
   // Short entries use the full width for facts instead of leaving an empty column.
   const sideBySide = fields.length > 0 && text.length >= (proseLanguage === 'en' ? 1000 : 480);
@@ -117,10 +122,17 @@ export default function SchoolProfileView({
           {entry ? <Markdown text={folded ? lead : entry.descriptionMd}
             className="max-w-4xl text-sm leading-8 text-ink/90 md:text-base md:leading-8" />
             : <div lang={proseLanguage} className="max-w-4xl space-y-4 text-sm leading-8 text-ink/90 md:text-base md:leading-8">
-                {folded ? <p>{lead}</p> : prose.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+                {folded && lead ? <p>{lead}</p> : prose.map((paragraph, i) => {
+                  if (folded && i > 0) return null;
+                  const items: string[] | undefined = overviewList(paragraph);
+                  if (!items) return <p key={i}>{paragraph}</p>;
+                  return <ul key={i} className="list-disc space-y-1.5 pl-5 marker:text-accent">
+                    {(folded ? items.slice(0, 2) : items).map((item, j) => <li key={j}>{item}</li>)}
+                  </ul>;
+                })}
               </div>}
           </div>
-          {lead && <button type="button" aria-expanded={expanded} aria-controls="school-introduction"
+          {collapsible && <button type="button" aria-expanded={expanded} aria-controls="school-introduction"
             className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline"
             onClick={event => {
               const button = event.currentTarget;
@@ -142,7 +154,7 @@ export default function SchoolProfileView({
           </button>}
         </div>}
         {fields.length > 0 && <aside className={sideBySide ? 'min-w-0 mt-8 lg:mt-0' : 'min-w-0 mt-8'} lang={catalogFacts && locale==='ja'?'en':locale}>
-          <div className="border border-line bg-white/70">
+          <div className="border border-line bg-surface/70">
             <p className="border-b border-line bg-ink/[0.04] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
               <List className="school-icon" aria-hidden="true" />{copy.infoboxHeading}
             </p>

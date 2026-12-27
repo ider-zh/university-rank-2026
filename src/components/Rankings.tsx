@@ -65,7 +65,7 @@ const metricIcons = {
 };
 
 const control =
-  "ranking-control border border-line bg-white px-3 py-2 text-sm text-ink";
+  "ranking-control border border-line bg-surface px-3 py-2 text-sm text-ink";
 
 export default function Rankings({
   locale,
@@ -464,7 +464,7 @@ export default function Rankings({
           }} />
         <SubjectPicker locale={locale} subjects={subjects} selected={subject} ready={ready} onSelect={selectSubject} />
       </div>
-      {zh && !!matches.length && <aside className="mb-5 border-l-2 border-accent bg-white px-4 py-3 text-sm">
+      {zh && !!matches.length && <aside className="mb-5 border-l-2 border-accent bg-surface px-4 py-3 text-sm">
         <h3 className="mb-2 font-semibold">{zh ? "高考招生院校与校区" : "Gaokao universities and campuses"}</h3>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {matches.map(([code, title]) => <li key={code}>
@@ -527,7 +527,7 @@ export default function Rankings({
                       aria-label={`${names[key]} ${zh ? "权重" : ja ? "重み" : "weight"}`}
                       disabled={!ready || !enabled[key]}
                       value={weights[key]}
-                      className="w-14 rounded border border-line bg-white px-1 py-1 text-right text-xs tabular-nums"
+                      className="w-14 rounded border border-line bg-surface px-1 py-1 text-right text-xs tabular-nums"
                       onChange={(e) => {
                         setWeights((w) => ({
                           ...w,

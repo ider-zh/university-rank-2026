@@ -6,11 +6,11 @@
 .g-top a, .g-filters > button { font-size:14px; color:var(--color-accent); font-weight:600; }
 .g-section small, .g-table small { font-size:13px; color:var(--color-muted); font-weight:400; }
 .g-section h3 { font-size:18px; font-weight:600; }
-.g-table tbody:hover { background:#f0f3f4; }
+.g-table tbody:hover { background:var(--color-soft); }
 .gaokao button:hover:not(:disabled) { color:var(--color-accent); }
 .g-filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) auto; align-items:end; gap:16px; border-top:3px solid; padding:20px 0; border-bottom:1px solid var(--color-line); }
 .g-filters label { font-size:13px; font-weight:600; min-width:0; }
-.gaokao select,.gaokao input,.g-pages button { min-height:42px; background:white; border:1px solid #b8c1c7; border-radius:2px; font-size:14px; font-weight:400; padding-inline:10px; }
+.gaokao select,.gaokao input,.g-pages button { min-height:42px; background: var(--color-surface); border:1px solid var(--color-field); border-radius:2px; font-size:14px; font-weight:400; padding-inline:10px; }
 .g-filters select { margin-top:6px; display:block; width:100%; text-overflow:ellipsis; }
 .g-filters > button { min-height:42px; }
 .g-results { margin-top:36px; scroll-margin-top:calc(var(--school-nav-offset, 0px) + 16px); }
@@ -21,7 +21,7 @@
 .g-search input { width:100%; padding-left:38px; }
 .g-table { width:100%; table-layout:fixed; border-top:2px solid; font-size:14px; font-variant-numeric:tabular-nums; }
 .g-table th,.g-table td { text-align:left; padding:13px 16px; }
-.g-table thead { font-size:13px; background:#e9edef; }
+.g-table thead { font-size:13px; background:var(--color-panel); }
 .g-table thead th { font-weight:600; width:19%; }
 .g-table thead th:first-child { width:38%; }
 .g-table tbody { border-bottom:1px solid var(--color-line); }
@@ -34,11 +34,11 @@
 .g-table small { display:block; margin-top:3px; }
 .g-score { font-size:17px; font-weight:600; color:var(--color-accent); }
 .g-mobile { display:none; }
-.g-detail { background:#edf1f2; line-height:2; border-left:3px solid var(--color-accent); }
+.g-detail { background:var(--color-panel); line-height:2; border-left:3px solid var(--color-accent); }
 .g-pages { justify-content:flex-end; font-size:13px; margin-top:18px; gap:12px; }
 .g-pages input { width:76px; margin-right:8px; text-align:center; }
 .g-pages button:disabled { cursor:default; opacity:.55; }
-.g-message { padding:32px 16px; background:#edf0f2; margin-top:16px; text-align:center; }
+.g-message { padding:32px 16px; background:var(--color-panel); margin-top:16px; text-align:center; }
 @media(max-width:1100px) {
   .g-table td,.g-table th { padding:12px 8px; }
   .g-filters { gap:10px; }
@@ -70,7 +70,7 @@
   .g-section small { margin-left:2px; font-size:12px; }
 }
 
-.g-campus { margin: 4px 0 18px; padding: 10px 14px; border-left: 2px solid var(--color-accent); background: #f7f5f2; }
+.g-campus { margin: 4px 0 18px; padding: 10px 14px; border-left: 2px solid var(--color-accent); background: var(--color-soft); }
 .g-campus p { font-size: 13px; line-height: 1.7; color: var(--color-muted); }
 .g-campus p + p { margin-top: 4px; }
 @media(max-width:720px) { .g-campus { margin: 0 0 14px; } }
@@ -80,8 +80,8 @@
 .g-picker button { font-size: 14px; min-height: 44px; color: var(--color-ink); }
 .g-picker-control button, .g-picker-options button, .g-picker-search input {
   border-radius: 3px;
-  border: 1px solid var(--school-control-line, #a4b2bc);
-  background: var(--school-surface, white);
+  border: 1px solid var(--color-field);
+  background: var(--color-surface);
 }
 .g-picker-control button {
   display: flex;
@@ -102,7 +102,7 @@
   grid-row: 2;
   padding: clamp(9px, 2vw, 18px);
   border: 1px solid var(--color-line);
-  background: var(--school-surface, white);
+  background: var(--color-surface);
   border-radius: 6px;
 }
 .g-picker-search, .g-picker-status { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
@@ -124,7 +124,7 @@
   position: sticky;
   top: var(--school-nav-offset, 0px);
   z-index: 2;
-  background: var(--school-table-heading, color-mix(in srgb, var(--color-ink) 8%, var(--school-surface, white)));
+  background: var(--color-panel);
   box-shadow: 0 -2px var(--color-ink), 0 1px var(--color-line);
 }
 .g-table--paged button { scroll-margin-top: calc(var(--school-nav-offset, 0px) + 84px); }

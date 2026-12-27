@@ -57,16 +57,21 @@ const articleCredits = catalogUniversities.map(university => {
   return { name: localizedName(university.names, locale), zh: profiles.zh.wikiUrl, en: profiles.en.wikiUrl };
 });
 
+const sourceFallback = zh ? '参见原始来源' : locale === 'ja' ? '原作品を参照' : 'See original source';
+function licenseText(value?: string | null) {
+  if (value === 'All rights reserved') return zh ? '保留所有权利' : locale === 'ja' ? 'すべての権利を留保' : value;
+  return value || (zh ? '查看授权' : locale === 'ja' ? 'ライセンスを見る' : 'View license');
+}
 ---
 <Layout title={zh ? '图片来源与授权' : locale === 'ja' ? '画像のクレジットとライセンス' : 'Image credits & licenses'} locale={locale}>
   <a href={`/${locale}/`} class="mt-10 inline-block text-sm text-muted underline underline-offset-4">← {zh ? '大学排名' : locale === 'ja' ? '大学ランキング' : 'University rankings'}</a>
   <header class="max-w-3xl py-10">
     <h1 class="display text-3xl md:text-4xl">{zh ? '图片来源与授权' : locale === 'ja' ? '画像のクレジットとライセンス' : 'Image credits & licenses'}</h1>
-    <p class="mt-3 text-sm text-muted">{zh ? `校徽与主图 ${entries.length} 张` : `Logos and cover images · ${entries.length}`}</p>
+    <p class="mt-3 text-sm text-muted">{zh ? `校徽与主图 ${entries.length} 张` : locale === 'ja' ? `校章とカバー画像 · ${entries.length} 点` : `Logos and cover images · ${entries.length}`}</p>
   </header>
   <section class="mb-6 text-sm leading-7">
-    <h2 class="font-semibold">{zh ? '新闻配图 · 小行星贝努' : 'News photography · Asteroid Bennu'}</h2>
-    <a href="https://commons.wikimedia.org/wiki/File:Bennu.png" class="underline underline-offset-4">NASA Goddard Space Flight Center / University of Arizona · {zh ? '公有领域' : 'Public domain'}</a>
+    <h2 class="font-semibold">{zh ? '新闻配图 · 小行星贝努' : locale === 'ja' ? 'ニュース写真 · 小惑星ベンヌ' : 'News photography · Asteroid Bennu'}</h2>
+    <a href="https://commons.wikimedia.org/wiki/File:Bennu.png" class="underline underline-offset-4">NASA Goddard Space Flight Center / University of Arizona · {zh ? '公有领域' : locale === 'ja' ? 'パブリックドメイン' : 'Public domain'}</a>
   </section>
   <section id="campus" hidden data-release={catalogRelease} data-locale={locale} class="mb-8 scroll-mt-6">
     <h2 class="text-lg font-semibold">{zh ? '校园相册照片署名' : locale === 'ja' ? 'キャンパス写真のクレジット' : 'Campus gallery credits'}</h2>
@@ -145,17 +150,17 @@ const articleCredits = catalogUniversities.map(university => {
         <section id={`${university.id}-${kind}`} class="grid scroll-mt-6 gap-4 py-6 md:grid-cols-[1fr_2fr]">
           <div>
             <h2 class="font-semibold">{localizedName(university.names, locale)}</h2>
-            <p class="mt-1 text-xs text-muted">{kind === 'logo' ? (zh ? '校徽 / Logo' : 'Logo / emblem') : (zh ? '校园照片' : 'Campus photograph')}</p>
+            <p class="mt-1 text-xs text-muted">{kind === 'logo' ? (zh ? '校徽 / Logo' : locale === 'ja' ? '校章・ロゴ' : 'Logo / emblem') : (zh ? '校园照片' : locale === 'ja' ? 'キャンパス写真' : 'Campus photograph')}</p>
           </div>
           <div class="min-w-0 text-sm leading-7 [overflow-wrap:anywhere]">
-            <p>{zh ? '作者：' : locale === 'ja' ? '作者：' : 'Author: '}{asset.artist ? creditText(asset.artist) : (zh ? '参见原始来源' : 'See original source')}</p>
+            <p>{zh ? '作者：' : locale === 'ja' ? '作者：' : 'Author: '}{asset.artist ? creditText(asset.artist) : sourceFallback}</p>
             {asset.attribution && asset.attribution !== asset.artist && <p class="text-muted">{creditText(asset.attribution)}</p>}
             <p>{zh ? '授权：' : locale === 'ja' ? 'ライセンス：' : 'License: '}{asset.licenseUrl ? (
-              <a href={asset.licenseUrl} target="_blank" rel="noreferrer" class="underline underline-offset-4">{asset.license === 'All rights reserved' && zh ? '保留所有权利' : asset.license || (zh ? '查看授权' : 'View license')}</a>
-            ) : (asset.license || (zh ? '参见原始来源' : 'See original source'))}</p>
+              <a href={asset.licenseUrl} target="_blank" rel="noreferrer" class="underline underline-offset-4">{licenseText(asset.license)}</a>
+            ) : (asset.license ? licenseText(asset.license) : sourceFallback)}</p>
             <div class="mt-1 flex flex-wrap gap-x-5 gap-y-1">
               <a href={asset.sourcePage || asset.sourceUrl} target="_blank" rel="noreferrer" class="underline underline-offset-4">{zh ? '原始来源' : locale === 'ja' ? '原作品' : 'Original source'} ↗</a>
-              <a href={asset.url} class="underline underline-offset-4">{zh ? '本地图片副本' : 'Local image copy'}</a>
+              <a href={asset.url} class="underline underline-offset-4">{zh ? '本地图片副本' : locale === 'ja' ? '画像のコピー' : 'Local image copy'}</a>
             </div>
           </div>
         </section>
@@ -177,10 +182,10 @@ const articleCredits = catalogUniversities.map(university => {
                 </div>
                 <div class="min-w-0 text-sm leading-7 [overflow-wrap:anywhere]">
                   <p>{zh ? '原作：' : locale === 'ja' ? '作品名：' : 'Work: '}{cleanTitle(credit.title)}</p>
-                  <p>{zh ? '作者：' : locale === 'ja' ? '作者：' : 'Author: '}{credit.author || (zh ? '参见原始来源' : 'See original source')}</p>
+                  <p>{zh ? '作者：' : locale === 'ja' ? '作者：' : 'Author: '}{credit.author || sourceFallback}</p>
                   <p>{zh ? '授权：' : locale === 'ja' ? 'ライセンス：' : 'License: '}{credit.licenseUrl ? (
-                    <a href={credit.licenseUrl} target="_blank" rel="noreferrer" class="underline underline-offset-4">{credit.license || (zh ? '查看授权' : 'View license')}</a>
-                  ) : (credit.license || (zh ? '参见原始来源' : 'See original source'))}</p>
+                    <a href={credit.licenseUrl} target="_blank" rel="noreferrer" class="underline underline-offset-4">{licenseText(credit.license)}</a>
+                  ) : (credit.license ? licenseText(credit.license) : sourceFallback)}</p>
                   <div class="mt-1 flex flex-wrap gap-x-5 gap-y-1">
                     <a href={credit.source} target="_blank" rel="noreferrer" class="underline underline-offset-4">{zh ? '原始来源' : locale === 'ja' ? '原作品' : 'Original source'} ↗</a>
                     <a href={photo.url} class="underline underline-offset-4">WebP</a>
@@ -194,8 +199,8 @@ const articleCredits = catalogUniversities.map(university => {
     </section>
   )}
   <section class="mt-10 border-t border-line py-6 text-sm leading-7">
-    <h2 class="font-semibold">{zh ? '学校介绍与资料' : 'University descriptions and facts'}</h2>
-    <p>{zh ? '维基百科贡献者 · 节选与改编' : 'Wikipedia contributors · Excerpts and adaptations'} ·
+    <h2 class="font-semibold">{zh ? '学校介绍与资料' : locale === 'ja' ? '大学の概要と基本情報' : 'University descriptions and facts'}</h2>
+    <p>{zh ? '维基百科贡献者 · 节选与改编' : locale === 'ja' ? 'ウィキペディアの執筆者 · 抜粋および翻案' : 'Wikipedia contributors · Excerpts and adaptations'} ·
       <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
     </p>
     <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

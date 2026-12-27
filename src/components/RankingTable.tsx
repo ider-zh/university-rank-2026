@@ -144,7 +144,12 @@ function RankingRow({
                   {metrics.map(({ key, score }) => (
                     <div key={key}>
                       <dt>{metricLabels[locale][key]}</dt>
-                      <dd>{score.toFixed(2)}</dd>
+                      <dd>
+                        {score.toFixed(2)}
+                        <span aria-hidden="true" className="ranking-scale">
+                          <span style={{ width: Math.min(100, Math.max(0, score)) + "%" }} />
+                        </span>
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -161,7 +166,7 @@ export default function RankingTable({ table, locale, selected, choose }: TableP
   const text = labels[locale];
   return (
     <div
-      className="ranking-table overflow-x-auto border-y border-line bg-white"
+      className="ranking-table overflow-x-auto border-y border-line bg-surface"
       role="region"
       tabIndex={0}
       aria-label={text.title}

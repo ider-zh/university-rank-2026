@@ -20,7 +20,7 @@ export default function SchoolLogo({
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const available = url && failedUrl !== url;
   const label =
-    decorative ? undefined : locale === "zh" ? `${name}：校徽暂缺` : locale === "ja" ? `${name}の校章` : `${name}: logo unavailable`;
+    decorative ? undefined : locale === "zh" ? `${name}：校徽暂缺` : locale === "ja" ? `${name}の校章なし` : `${name}: logo unavailable`;
   return (
     <span
       aria-hidden={decorative || undefined}
@@ -42,12 +42,12 @@ export default function SchoolLogo({
           role="img"
           aria-label={label}
           title={label}
-          className="flex h-full flex-col items-center justify-center gap-2 text-muted"
+          className="flex h-full flex-col items-center justify-center gap-2 text-[#59636b]"
         >
           <School size={large ? 36 : list ? 30 : 22} strokeWidth={1.5} aria-hidden="true" />
           {large && !decorative && (
             <span className="text-[10px]">
-              {locale === "zh" ? "校徽待补充" : "Logo unavailable"}
+              {locale === "zh" ? "校徽待补充" : locale === "ja" ? "校章なし" : "Logo unavailable"}
             </span>
           )}
         </span>

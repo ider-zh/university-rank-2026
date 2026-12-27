@@ -16,7 +16,7 @@
   min-width: 0;
   border: 1px solid var(--color-line);
   border-radius: 6px;
-  background: var(--school-surface, white);
+  background: var(--color-surface);
   padding: clamp(14px, 2vw, 24px);
 }
 .outcome-grid > div { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: .65rem; }
@@ -39,7 +39,7 @@
 #us-data select {
   width: 100%;
   min-width: 0;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   padding: .5rem 10px;
   min-height: 44px;
@@ -50,12 +50,12 @@
 .report-scroll { max-height: min(28rem, 64vh); overflow-y: auto; margin-bottom: 1rem; }
 .report-scroll table { table-layout: fixed; width: 100%; border-spacing: 0; border-collapse: separate; font-size: .9rem; }
 .report-scroll :is(th,td) { padding: .65rem clamp(6px, 2vw, 16px); text-align: start; border-bottom: 1px solid var(--color-line); }
-.report-scroll thead th { position: sticky; top: 0; background: #e8eeef; font-weight: 600; }
+.report-scroll thead th { position: sticky; top: 0; background: var(--color-panel); font-weight: 600; }
 .report-scroll tbody th { font-weight: 400; }
 .report-scroll tr > :last-child { width: 36%; text-align: end; }
-.stat-pair { --basis: 28rem; --track: #e6eded; --tone: #225474; }
-.stat-pane:nth-child(2), .stat-rate:nth-child(2) { --tone: #116e66; }
-.stat-rate:nth-child(3) { --tone: #a4442f; }
+.stat-pair { --basis: 28rem; --track: var(--color-meter-track); --tone: var(--color-highlight); }
+.stat-pane:nth-child(2), .stat-rate:nth-child(2) { --tone: var(--color-turquoise); }
+.stat-rate:nth-child(3) { --tone: var(--color-clay); }
 .stat-pane h3 { border-bottom: 1px solid var(--color-line); padding-bottom: .8rem; font-weight: 600; margin-bottom: 1rem; }
 .stat-pane h4 { font-size: .95rem; font-weight: 600; }
 .stat-rates { --basis: 8.5rem; text-align: center; }
@@ -66,7 +66,7 @@
   border-radius: 50%;
   width: 100%;
   height: 100%;
-  background: white;
+  background: var(--color-surface);
   font-size: min(1.15rem, 7vw);
 }
 .stat-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .8rem; }
@@ -84,7 +84,7 @@
   gap: 1rem;
 }
 .stat-prices .stat-fact { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: .35rem; }
-.stat-prices .stat-fact dd:first-of-type { color: #225474; font-size: 1.35rem; }
+.stat-prices .stat-fact dd:first-of-type { color: var(--color-highlight); font-size: 1.35rem; }
 .stat-pane .stat-prices .stat-fact { margin-top: 0; border: 0; padding: 0; }
 .stat-prices + dl { margin-top: 1.25rem; border-top: 2px solid var(--color-line); padding-top: 1rem; }
 .stat-exam .stat-track i { position: absolute; }
@@ -115,7 +115,7 @@
   padding: clamp(10px, 2vw, 18px);
   border: 1px solid var(--color-line);
   border-radius: 6px;
-  background: var(--school-surface, white);
+  background: var(--color-surface);
 }
 .external-ranks p:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: .875rem; font-weight: 600; }
 .external-ranks span { color: var(--color-muted); font-size: .8rem; font-weight: 400; }
@@ -123,7 +123,7 @@
 .degree-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 .degree-group {
   --stripe: var(--degree-doctoral, #42779b);
-  background: color-mix(in srgb, var(--stripe) 8%, var(--school-surface, white));
+  background: color-mix(in srgb, var(--stripe) 8%, var(--color-surface));
   border-top: 3px solid var(--stripe);
   border-radius: 6px;
   padding: clamp(14px, 2vw, 22px);

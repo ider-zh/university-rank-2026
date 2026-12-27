@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import appearance from '../lib/appearance.js?raw';
 import type { Locale } from '../lib/data';
 import { copyForLocale, localePath, SITE_LOCALES } from '../lib/locale-routing.mjs';
 interface Props {
@@ -10,17 +11,25 @@ const { title, locale = 'zh' } = Astro.props;
 const copy = copyForLocale(locale);
 const home = locale;
 const switchPath = Astro.url.pathname;
+const school = switchPath.startsWith(`/${locale}/university/`);
+const ui = {
+  zh: { theme: '外观', system: '跟随系统', light: '浅色', dark: '深色', top: '回到顶部' },
+  en: { theme: 'Appearance', system: 'System', light: 'Light', dark: 'Dark', top: 'Back to top' },
+  ja: { theme: '外観', system: 'システム設定', light: 'ライト', dark: 'ダーク', top: 'ページ上部へ' },
+}[locale];
 ---
 <!doctype html>
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline set:html={appearance}></script>
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content={locale === 'zh' ? '探索世界大学排名、五维指标、校园信息和校友故事。' : locale === 'ja' ? '世界大学ランキング、五つの指標、キャンパス情報、卒業生の人物ストーリーを探索。' : 'Explore university rankings, academic strengths, campus facts, and alumni stories.'} />
     <title>{title} · UniRank</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {switchPath.startsWith(`/${locale}/university/`) && (
+    {school && (
       <script is:inline>
         // The return link must work even before the deferred islands load.
         document.addEventListener("click", event => {
@@ -45,15 +54,16 @@ const switchPath = Astro.url.pathname;
     )}
   </head>
   <body>
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:p-3">{copy.skip}</a>
-    <header class="masthead">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-surface focus:p-3">{copy.skip}</a>
+    <header class="masthead" id="page-top" tabindex="-1">
       <nav aria-label={copy.navLabel} class="page-shell masthead-inner">
         <a href={`/${home}/`} class="wordmark" aria-label={copy.homeLabel}>
           <img src="/unirank.svg" width="224" height="60" alt="UniRank" />
         </a>
+        {school && <a href="#main" class="reading-title" />}
         <div class="masthead-links">
           <span class="edition">{copy.edition}</span>
-          <a href={`/${home}/#rankings`} class="text-sm hover:underline">{copy.rankings}</a>
+          <a href={`/${home}/#rankings`} class="browse-link text-sm hover:underline"><span aria-hidden="true">←</span>{copy.rankings}</a>
           <span class="locale-switch flex items-center gap-2" role="group" aria-label={copy.languageLabel}>
             {SITE_LOCALES.map((target) => target === locale ? (
               <span aria-current="page" class="text-sm font-semibold">{copy.languageNames[target]}</span>
@@ -66,17 +76,35 @@ const switchPath = Astro.url.pathname;
               >{copy.languageNames[target]}</a>
             ))}
           </span>
+          <label class="appearance-picker">
+            <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <g class="os-icon"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></g>
+              <g class="day-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+              <path class="night-icon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+            </svg>
+            <span aria-hidden="true">{ui.theme}</span>
+            <select data-appearance-select aria-label={ui.theme}>
+              <option value="system">{ui.system}</option>
+              <option value="light">{ui.light}</option>
+              <option value="dark">{ui.dark}</option>
+            </select>
+          </label>
         </div>
       </nav>
     </header>
     <main id="main" class="page-shell"><slot /></main>
     <footer class="page-shell site-footer mt-20 flex flex-wrap justify-between gap-4 py-8 text-xs leading-6 text-muted">
       <p>{copy.footer}</p>
-      <a href={`/${home}/image-credits/`} class="underline underline-offset-4">{copy.credits}</a>
+      <div class="footer-links">
+        <a href={`/${home}/image-credits/`}>{copy.credits}</a>
+        <a href="#page-top">{ui.top} <span aria-hidden="true">↑</span></a>
+      </div>
     </footer>
     <script>
       import { installLocaleSwitchContext } from '../lib/locale-routing.mjs';
+      import { installReadingNav } from '../lib/reading-nav.mjs';
       installLocaleSwitchContext();
+      installReadingNav();
     </script>
   </body>
 </html>

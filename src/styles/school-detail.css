@@ -1,13 +1,13 @@
 /* Match the masthead's ink rule and the brick-red editorial links. */
 .school-cover {
   color: var(--color-ink);
-  background: #eef1f1;
+  background: var(--color-panel);
   border-top: 2px solid var(--color-ink);
   padding: clamp(24px, 4vw, 48px);
   display: grid;
   align-items: center;
 }
-.school-cover.has-campus { color: white; background: var(--color-ink); border-top: 0; }
+.school-cover.has-campus { color: white; background: var(--color-night); border-top: 0; }
 .school-cover.has-campus::before {
   content: "";
   position: absolute;
@@ -41,7 +41,7 @@
 .school-initial {
   display: grid;
   place-items: center;
-  color: var(--color-ink);
+  color: var(--color-night);
   width: 76px;
   height: 76px;
   padding: 0;
@@ -66,7 +66,7 @@
   border-left: 4px solid var(--color-accent);
   border-radius: 2px;
   box-shadow: 0 2px 8px #0c19211a;
-  color: var(--color-ink);
+  color: var(--color-night);
 }
 .school-rank span { font: bold 15px/1 Georgia, serif; }
 .school-rank small { display: block; margin-top: 4px; font: 500 12px/1.15 var(--font-sans); color: #4b565d; }
@@ -125,14 +125,14 @@
   margin: 28px 0;
   padding: 24px 20px;
   border-top: 2px solid var(--color-ink);
-  background: #eef1f1;
+  background: var(--color-panel);
   color: var(--color-muted);
   font-size: .875rem;
 }
 .school-loading span {
   grid-area: 1 / 1 / span 2;
   height: 52px;
-  border: 1px solid #bfccce;
+  border: 1px solid var(--color-line);
   border-radius: 8px;
   background: #ffffffb3;
 }
@@ -142,7 +142,7 @@
   width: min(85%, 18rem);
   height: 1.125rem;
   border-radius: 3px;
-  background: #d5dfe1;
+  background: var(--color-skeleton);
 }
 
 /* A thin index follows the school heading and shares the section rules. */
@@ -181,7 +181,7 @@ section[data-school-section]:focus-visible h2:first-of-type { text-decoration: u
   font-size: .875rem;
   font-weight: 600;
 }
-.school-more:hover { border-color: currentColor; background: white; }
+.school-more:hover { border-color: currentColor; background: var(--color-surface); }
 .alumni-card { min-width: 0; overflow-wrap: anywhere; }
 .alumni-card:has(.alumni-bio) > a {
   display: inline-flex;
@@ -226,7 +226,7 @@ section[data-school-section]:focus-visible h2:first-of-type { text-decoration: u
 .course-list a {
   display: block;
   height: 100%;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--color-line);
   overflow-wrap: anywhere;
   padding-bottom: 16px;
@@ -235,8 +235,8 @@ section[data-school-section]:focus-visible h2:first-of-type { text-decoration: u
 .course-cover {
   display: grid;
   place-items: center;
-  background: #e7eeef;
-  color: #48616c;
+  background: var(--color-panel);
+  color: var(--color-muted);
   aspect-ratio: 2;
 }
 .course-cover img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }

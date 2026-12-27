@@ -292,7 +292,7 @@ function Album({ id, locale, release }: GalleryProps) {
         <h2 className="text-lg font-semibold"><Images className="school-icon" aria-hidden="true" />{t.heading}</h2>
         {multiple && (
           <button type="button" onClick={() => { setPaused(!stopped); setReduced(false); setKeyboardFocus(false); }}
-            className="ml-auto inline-grid min-h-10 min-w-0 max-w-full grid-cols-[1em_minmax(0,1fr)] items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-white">
+            className="ml-auto inline-grid min-h-10 min-w-0 max-w-full grid-cols-[1em_minmax(0,1fr)] items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-surface">
             <span aria-hidden="true">{stopped ? '▶' : 'Ⅱ'}</span>
             {/* Reserve the longer label's wrapped size without moving the photo on toggle. */}
             <span aria-hidden="true" data-label={playback[locale].pause}
@@ -307,7 +307,7 @@ function Album({ id, locale, release }: GalleryProps) {
 
       <div onFocus={event => setKeyboardFocus(event.target.matches(':focus-visible'))}
         onPointerDown={() => setKeyboardFocus(false)}>
-        <div className="relative overflow-hidden rounded-xl border border-line bg-ink">
+        <div className="relative overflow-hidden rounded-xl border border-line bg-night">
           <div className="relative touch-pan-y touch-pinch-zoom"
             onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}>
             <button ref={opener} type="button" onClick={openLight} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
@@ -317,11 +317,11 @@ function Album({ id, locale, release }: GalleryProps) {
             </button>
             {multiple && <>
               <button type="button" onClick={() => go(index - 1)} aria-label={t.prev}
-                className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-ink/55 text-2xl text-white backdrop-blur-sm hover:bg-ink/75">
+                className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-night/75 text-2xl text-white backdrop-blur-sm hover:bg-night/90">
                 ‹
               </button>
               <button type="button" onClick={() => go(index + 1)} aria-label={t.next}
-                className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-ink/55 text-2xl text-white backdrop-blur-sm hover:bg-ink/75">
+                className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-night/75 text-2xl text-white backdrop-blur-sm hover:bg-night/90">
                 ›
               </button>
             </>}
@@ -363,7 +363,7 @@ function Album({ id, locale, release }: GalleryProps) {
               <button key={photo.hash} ref={el => { thumbRefs.current[photoIndex] = el; }}
                 type="button" onClick={() => go(photoIndex)} aria-current={photoIndex === index}
                 aria-label={captionFor(photo, captionIndex)}
-                className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-white/60 transition-colors ${photoIndex === index ? 'border-accent' : 'border-line hover:border-muted'}`}>
+                className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-surface/60 transition-colors ${photoIndex === index ? 'border-accent' : 'border-line hover:border-muted'}`}>
                 <img {...imageProps(photo)} referrerPolicy="no-referrer" alt="" loading="lazy" decoding="async"
                   className="h-full w-full object-cover" />
               </button>

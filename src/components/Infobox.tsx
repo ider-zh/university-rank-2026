@@ -25,11 +25,11 @@ export default function Infobox({
       {fields.map((field) => (
         <div
           key={field.key}
-          className="grid grid-cols-[7rem_1fr] gap-4 border-b border-line/60 py-4 text-sm leading-7"
+          className="fact-row flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line/60 py-4 text-sm leading-7"
         >
-          <dt className="font-medium">{field.label}</dt>
+          <dt className="w-28 max-w-full wrap-anywhere font-medium">{field.label}</dt>
           <dd
-            className="min-w-0 whitespace-pre-line break-words text-muted"
+            className="min-w-0 flex-[1_1_10rem] whitespace-pre-line wrap-anywhere text-muted"
             lang={field.language}
           >
             {field.value.length > 240 ? (
@@ -37,7 +37,7 @@ export default function Infobox({
                 <summary>
                   {field.value.slice(0, 100)}…{" "}
                   <span className="text-xs underline">
-                    {zh ? "展开" : "More"}
+                    {zh ? "展开" : locale === "ja" ? "詳しく見る" : "More"}
                   </span>
                 </summary>
                 <p className="mt-2">{field.value}</p>
@@ -59,7 +59,7 @@ export default function Infobox({
         <>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 id="infobox-heading" className="text-lg font-semibold">
-              {zh ? "学校与校园信息" : "University & campus facts"}
+              {zh ? "学校与校园信息" : locale === "ja" ? "大学とキャンパスの基本情報" : "University & campus facts"}
             </h2>
           </div>
           {renderFields(profile.infobox.slice(0, 8))}
@@ -68,6 +68,7 @@ export default function Infobox({
               <summary className="text-sm font-medium">
                 {zh
                   ? `更多学校信息（${profile.infobox.length - 8} 项）`
+                  : locale === "ja" ? `その他の基本情報（${profile.infobox.length - 8} 件）`
                   : `More university facts (${profile.infobox.length - 8})`}
               </summary>
               {renderFields(profile.infobox.slice(8))}

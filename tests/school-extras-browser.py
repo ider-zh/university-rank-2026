@@ -159,6 +159,23 @@ def check_layout(browser,lang,width,query):
     toggle.press('Space')
     expect(q('.alumni-bio p')).to_be_hidden()
     expect(toggle).to_be_focused()
+    if width == 375:
+        # Immediately alternate touch and keyboard, including autorepeat.
+        for _ in range(3):
+            toggle.tap()
+            expect(q('.alumni-bio')).to_have_attribute('open', '')
+            t.keyboard.down('Space')
+            t.keyboard.down('Space')
+            expect(q('.alumni-bio')).to_have_attribute('open', '')
+            t.keyboard.up('Space')
+            expect(q('.alumni-bio p')).to_be_hidden()
+            expect(toggle).to_be_focused()
+        # Moving focus away cancels pending activation, even when it returns.
+        t.keyboard.down('Space')
+        name.focus()
+        toggle.focus()
+        t.keyboard.up('Space')
+        expect(q('.alumni-bio p')).to_be_hidden()
     assert q('.alumni-card:visible').count()==(4 if width<768 else 16)
     report['matrix'].append(dict(lang=lang,width=width,query=query,requests=len(f.requests)))
     t.close()

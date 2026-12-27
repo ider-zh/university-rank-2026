@@ -33,7 +33,7 @@ export default function SchoolMetrics({ university, locale, rank }: {
       </div>
       {!!bars.length && <dl className="metric-grid">
         {bars.map(({key, value}) => (
-          <div key={key} className="min-w-0 rounded-lg border border-line bg-white/60">
+          <div key={key} className="min-w-0 rounded-lg border border-line bg-surface/60">
             <dt className="text-xs text-muted">{metricLabels[locale][key]}</dt>
             <dd className="display mt-3 text-3xl tabular-nums">
               {value.toFixed(2)}<span className="sr-only"> / 100</span>

@@ -7,6 +7,29 @@ interface AlumniPayload {
   people: { id: string; names: { en: string; zh: string }; rect: { x: number; y: number; width: number; height: number } }[];
 }
 
+// After a touch activation Chromium can deliver both Space events to a
+// focused summary without generating the click. Keep native Enter and touch
+// handling and make a single Space release activate the same disclosure.
+function bindBioSpace(toggle: HTMLElement) {
+  let armed = false;
+  const cancel = () => { armed = false; };
+  toggle.addEventListener('keydown', event => {
+    if (event.key !== ' ' || event.defaultPrevented || event.isComposing ||
+        event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    if (!event.repeat) armed = true;
+  });
+  toggle.addEventListener('keyup', event => {
+    if (event.key !== ' ' || !armed) return;
+    cancel();
+    if (event.defaultPrevented || event.isComposing || document.activeElement !== toggle) return;
+    event.preventDefault();
+    toggle.click();
+  });
+  toggle.addEventListener('blur', cancel);
+  toggle.addEventListener('click', cancel);
+}
+
 export function bindAlumni(details: HTMLDetailsElement) {
   const controller = new AbortController();
   const status = details.querySelector<HTMLElement>('[data-status]')!;
@@ -122,6 +145,7 @@ export function bindAlumni(details: HTMLDetailsElement) {
             note.className = 'alumni-bio';
             const toggle = document.createElement('summary');
             toggle.dataset.bioToggle = '';
+            bindBioSpace(toggle);
             toggle.textContent = label;
             toggle.setAttribute('aria-label', label + ' · ' + (zh ? member.names.zh : member.names.en));
             const text = document.createElement('p');
