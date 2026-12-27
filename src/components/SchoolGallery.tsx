@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { mergeCampusUpdates, readManifest, captionFor } from '../lib/campus.mjs';
 import { nearbyCredit } from '../lib/nearby-credits.mjs';
 import type { Locale } from '../lib/catalog-types';
@@ -55,7 +55,12 @@ function Album({ id, locale, release }: GalleryProps) {
   const [hidden, setHidden] = useState(true);
   const [inView, setInView] = useState(false);
   const galleryRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const arrowRef = useRef<HTMLButtonElement>(null);
+  const captionProbe = useRef<HTMLDivElement>(null);
+  const [captionBelow, setCaptionBelow] = useState(false);
   const lightRef = useRef<HTMLDialogElement>(null);
+  const lightBody = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{x:number; y:number} | null>(null);
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const t = labels[locale];
@@ -137,7 +142,26 @@ function Album({ id, locale, release }: GalleryProps) {
     };
   }, []);
 
+  useLayoutEffect(() => {
+    if (lightOpen && lightBody.current) lightBody.current.scrollTop = 0;
+  }, [lightOpen, current?.hash]);
+
   const multiple = count > 1;
+  // Measure the overlay hit box, including its gradient padding. Neither the
+  // frame nor the probe changes size when the visible caption moves below.
+  useLayoutEffect(() => {
+    const frame = frameRef.current, arrow = arrowRef.current, probe = captionProbe.current;
+    if (!frame || !arrow || !probe) { setCaptionBelow(false); return; }
+    const measure = () => setCaptionBelow(probe.offsetHeight > (frame.clientHeight - arrow.offsetHeight) / 2);
+    if (typeof ResizeObserver === 'undefined') {
+      setCaptionBelow(true);
+      return;
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
+    for (const el of [frame, arrow, probe]) observer.observe(el);
+    return () => observer.disconnect();
+  }, [multiple]);
   useEffect(() => {
     const section = galleryRef.current;
     setInView(false);
@@ -201,6 +225,7 @@ function Album({ id, locale, release }: GalleryProps) {
   }, [index, photos.length]);
 
   if (!current) return null;
+  const overlayLayout = 'gap-x-6 gap-y-1 sm:flex sm:flex-wrap sm:items-baseline sm:justify-between sm:px-6 sm:pb-5 sm:pt-12';
   const credits = photos.map(photo => nearbyCredit(id, photo.hash, locale));
   const credit = credits[index];
   // A single grid cell sizes to this album's longest credit at the current
@@ -284,7 +309,7 @@ function Album({ id, locale, release }: GalleryProps) {
       <div onFocus={event => setKeyboardFocus(event.target.matches(':focus-visible'))}
         onPointerDown={() => setKeyboardFocus(false)}>
         <div className="relative overflow-hidden rounded-xl border border-line bg-ink">
-          <div className="relative touch-pan-y touch-pinch-zoom"
+          <div ref={frameRef} className="relative touch-pan-y touch-pinch-zoom"
             onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}>
             <button type="button" onClick={openLight} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
               <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer"
@@ -292,7 +317,7 @@ function Album({ id, locale, release }: GalleryProps) {
                 className="aspect-[16/10] w-full max-h-[65vh] object-cover" />
             </button>
             {multiple && <>
-              <button type="button" onClick={() => go(index - 1)} aria-label={t.prev}
+              <button ref={arrowRef} type="button" onClick={() => go(index - 1)} aria-label={t.prev}
                 className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-ink/55 text-2xl text-white backdrop-blur-sm hover:bg-ink/75">
                 ‹
               </button>
@@ -300,15 +325,25 @@ function Album({ id, locale, release }: GalleryProps) {
                 className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-ink/55 text-2xl text-white backdrop-blur-sm hover:bg-ink/75">
                 ›
               </button>
+              <div ref={captionProbe} aria-hidden="true" className="invisible absolute hidden sm:inset-x-0 sm:block" style={{top: 0}}>
+                <div className="grid">
+                  {photos.map(photo => (
+                    <div key={photo.hash} className={`col-start-1 row-start-1 min-w-0 ${overlayLayout}`}>
+                      <span className="min-w-0 text-sm leading-6 wrap-anywhere">{captionFor(photo, captionIndex)}</span>
+                      <span className="text-xs">{t.credits}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </>}
           </div>
           {/* On narrow screens the caption can be several lines tall. */}
-          {creditLine && <div className="text-white sm:hidden">{creditLine}</div>}
-          <div className="grid gap-x-6 gap-y-1 px-4 py-3 text-white sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex sm:flex-wrap sm:items-baseline sm:justify-between sm:bg-gradient-to-t sm:from-black/85 sm:to-transparent sm:px-6 sm:pb-5 sm:pt-12">
+          {creditLine && <div className={captionBelow ? 'text-white' : 'text-white sm:hidden'}>{creditLine}</div>}
+          <div className={`grid px-4 py-3 text-white ${captionBelow ? 'gap-x-6 gap-y-1' : `${overlayLayout} sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-gradient-to-t sm:from-black/85 sm:to-transparent`}`}>
             {/* Size the mobile caption to the longest slide so the controls stay put. */}
             <div className="grid min-w-0 text-sm leading-6 wrap-anywhere">
               {photos.map(photo => (
-                <p key={photo.hash} className={`col-start-1 row-start-1 ${photo === current ? '' : 'invisible sm:hidden'}`}>
+                <p key={photo.hash} className={`col-start-1 row-start-1 ${photo === current ? '' : captionBelow ? 'invisible' : 'invisible sm:hidden'}`}>
                   {captionFor(photo, captionIndex)}
                 </p>
               ))}
@@ -317,7 +352,7 @@ function Album({ id, locale, release }: GalleryProps) {
               className="justify-self-start text-xs underline underline-offset-4">{t.credits}</a>
           </div>
         </div>
-        {creditLine && <div className="hidden sm:block">{creditLine}</div>}
+        {!captionBelow && creditLine && <div className="hidden sm:block">{creditLine}</div>}
 
         {multiple && <>
           <div className="mt-1 flex items-center gap-3">
@@ -353,28 +388,32 @@ function Album({ id, locale, release }: GalleryProps) {
         {/* Lightbox dialog */}
         <dialog ref={lightRef} onClose={() => setLightOpen(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}
           className="gallery-dialog touch-pan-y touch-pinch-zoom w-[min(880px,94vw)] max-h-[92dvh] text-white" aria-labelledby="gallery-detail">
-          <div className="flex items-center justify-between gap-3 px-4 py-3">
-            {multiple && <div className="flex items-center gap-3">
-              <button type="button" onClick={() => go(index - 1)} aria-label={t.prev}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">←</button>
-              <span aria-live="polite" aria-atomic="true" className="text-sm tabular-nums">{index + 1} / {photos.length}</span>
-              <button type="button" onClick={() => go(index + 1)} aria-label={t.next}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">→</button>
-            </div>}
-            <button type="button" onClick={closeLight} aria-label={t.close}
-              className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">✕</button>
-          </div>
-          <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={captionFor(current, captionIndex)}
-            style={creditLine ? { aspectRatio: Math.min(...photos.map(p => p.width / p.height)) } : undefined}
-            className="max-h-[62dvh] w-full object-contain" />
-          {creditLine}
-          <div className={creditLine ? 'grid px-4 py-3 text-sm leading-7 wrap-anywhere' : 'flex flex-wrap items-center justify-between gap-3 px-4 py-3'}>
-            {creditLine && photos.map(photo => photo !== current && (
-              <span key={photo.hash} aria-hidden="true" className="invisible col-start-1 row-start-1">
-                {captionFor(photo, captionIndex)}
-              </span>
-            ))}
-            <p id="gallery-detail" className={creditLine ? 'col-start-1 row-start-1' : 'min-w-0 text-sm leading-7'}>{captionFor(current, captionIndex)}</p>
+          <div className="flex max-h-[92dvh] flex-col">
+            <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3">
+              {multiple && <div className="flex items-center gap-3">
+                <button type="button" onClick={() => go(index - 1)} aria-label={t.prev}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">←</button>
+                <span aria-live="polite" aria-atomic="true" className="text-sm tabular-nums">{index + 1} / {photos.length}</span>
+                <button type="button" onClick={() => go(index + 1)} aria-label={t.next}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">→</button>
+              </div>}
+              <button type="button" onClick={closeLight} aria-label={t.close}
+                className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">✕</button>
+            </div>
+            <div ref={lightBody} className="overflow-y-auto">
+              <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={captionFor(current, captionIndex)}
+                style={creditLine ? { aspectRatio: Math.min(...photos.map(p => p.width / p.height)) } : undefined}
+                className="max-h-[62dvh] w-full object-contain" />
+              {creditLine}
+              <div className={creditLine ? 'grid px-4 py-3 text-sm leading-7 wrap-anywhere' : 'flex flex-wrap items-center justify-between gap-3 px-4 py-3'}>
+                {creditLine && photos.map(photo => photo !== current && (
+                  <span key={photo.hash} aria-hidden="true" className="invisible col-start-1 row-start-1">
+                    {captionFor(photo, captionIndex)}
+                  </span>
+                ))}
+                <p id="gallery-detail" className={creditLine ? 'col-start-1 row-start-1' : 'min-w-0 text-sm leading-7'}>{captionFor(current, captionIndex)}</p>
+              </div>
+            </div>
           </div>
         </dialog>
       </div>
