@@ -1,4 +1,5 @@
 import { ChartColumn } from 'lucide-react';
+import { points } from '../lib/ranking-display';
 import { METRICS, metricLabels, type CatalogUniversity, type Locale } from '../lib/catalog-types';
 
 const copy = {
@@ -6,11 +7,6 @@ const copy = {
   en: ['Academic profile', 'Site rank', 'Score'],
   ja: ['五つの指標', 'サイト順位', '総合スコア'],
 };
-
-function points(value: unknown) {
-  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1
-    ? value * 100 : undefined;
-}
 
 export default function SchoolMetrics({ university, locale, rank }: {
   university: Pick<CatalogUniversity, 'sourceScore' | 'metrics'>;

@@ -4,23 +4,24 @@ import {
   getCoreRowModel,
   getSortedRowModel,
   getPaginationRowModel,
-  flexRender,
   type ColumnDef,
   type SortingState,
 } from "@tanstack/react-table";
 import {
-  ArrowDownUp,
   ChevronLeft,
   ChevronRight,
   RotateCcw,
   Search,
-  X,
 } from "lucide-react";
 import { Slider } from "./ui/Slider";
 import { Checkbox } from "./ui/Checkbox";
 import { admissionSchools, profilePath } from "../lib/gaokao-schools";
 import { localizedName } from "../lib/locale-routing.mjs";
 import SchoolLogo from "./SchoolLogo";
+import SubjectPicker from "./SubjectPicker";
+import RankingTable, { MobileSort, type Ranked } from "./RankingTable";
+import RankingComparison from "./RankingComparison";
+import { COMPARISON_LIMIT, points } from "../lib/ranking-display";
 import {
   DEFAULT_WEIGHTS,
   rankUniversities,
@@ -29,7 +30,6 @@ import {
 import {
   METRICS,
   metricLabels,
-  subjectNames,
   type Locale,
   type CatalogUniversity,
   type Featured,
@@ -38,7 +38,6 @@ import {
   type Metric,
 } from "../lib/catalog-types";
 
-type Ranked = CatalogUniversity & { rank: number; score: number };
 interface Props {
   locale: Locale | "ja";
   url: string;
@@ -101,7 +100,7 @@ export default function Rankings({
   const [subjectError, setSubjectError] = useState("");
   const [subjectAttempt, setSubjectAttempt] = useState(0);
   const [selected, setSelected] = useState<string[]>([]);
-  const [selectionNotice, setSelectionNotice] = useState("");
+  const [fullNotice, setFullNotice] = useState(false);
   const [sorting, setSorting] = useState<SortingState>([]);
   const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 20 });
   const regions = useMemo(
@@ -133,19 +132,20 @@ export default function Rankings({
           value.universities.length !== count
         )
           throw new Error();
+        if (controller.signal.aborted) return;
         setData(value.universities);
         setReady(true);
       })
       .catch((error) => {
-        if (error.name !== "AbortError")
+        if (!controller.signal.aborted && error.name !== "AbortError")
           setError(
-            zh
+            ja ? "ランキングを読み込めませんでした。もう一度お試しください。" : zh
               ? "完整榜单加载失败，请重试。"
               : "Unable to load the complete ranking. Please retry.",
           );
       });
     return () => controller.abort();
-  }, [url, release, count, attempt, zh]);
+  }, [url, release, count, attempt, zh, ja]);
   useEffect(() => {
     setSubjectData(null);
     setSubjectError("");
@@ -161,19 +161,20 @@ export default function Rankings({
         if (
           value.release !== release ||
           value.source !== "legacy-2025" ||
-          !Array.isArray(value.rows)
+          value.name !== target.name ||
+          !Array.isArray(value.rows) || value.rows.length !== target.count
         )
           throw new Error();
-        setSubjectData(value);
+        if (!controller.signal.aborted) setSubjectData(value);
       })
       .catch((error) => {
-        if (error.name !== "AbortError")
+        if (!controller.signal.aborted && error.name !== "AbortError")
           setSubjectError(
-            zh ? "学科榜加载失败。" : "Unable to load subject rankings.",
+            zh ? "学科榜加载失败。" : ja ? "分野別ランキングを読み込めませんでした。" : "Unable to load subject rankings.",
           );
       });
     return () => controller.abort();
-  }, [subject, subjects, release, zh, subjectAttempt]);
+  }, [subject, subjects, release, zh, ja, subjectAttempt]);
   const ranked: Ranked[] = useMemo(() => {
     if (invalid) return [];
     if (subject) {
@@ -220,22 +221,38 @@ export default function Rankings({
     Oceania: "大洋洲",
     Antarctica: "南极洲",
   };
+  const continentNamesJa: Record<string, string> = {
+    Asia: "アジア", Europe: "ヨーロッパ", Africa: "アフリカ", Americas: "南北アメリカ",
+    "North America": "北アメリカ", "South America": "南アメリカ", Oceania: "オセアニア", Antarctica: "南極",
+  };
   function firstPage() {
     setPagination((p) => ({ ...p, pageIndex: 0 }));
   }
+  function selectSubject(id: string) {
+    setSubjectData(null);
+    setSubjectError("");
+    setSubject(id);
+    setSorting([]);
+    firstPage();
+  }
   function choose(id: string, checked: boolean) {
-    setSelectionNotice("");
-    if (checked && selected.length >= 4) {
-      setSelectionNotice(
-        zh
-          ? "最多对比 4 所大学，请先移除一所。"
-          : "Compare up to four universities. Remove one first.",
-      );
+    if (checked && selected.length >= COMPARISON_LIMIT) {
+      setFullNotice(true);
       return;
     }
-    setSelected((ids) =>
-      checked ? [...new Set([...ids, id])] : ids.filter((x) => x !== id),
-    );
+    setFullNotice(false);
+    setSelected(ids => checked ? [...new Set([...ids, id])] : ids.filter(x => x !== id));
+  }
+  function clearComparison() {
+    setSelected([]);
+    setFullNotice(false);
+    const target = document.querySelector<HTMLElement>('.ranking-entry [aria-checked="true"]')
+      || document.querySelector<HTMLElement>(".ranking-table");
+    target?.focus();
+  }
+  function removeSchool(id: string) {
+    if (selected.length === 1) clearComparison();
+    else choose(id, false);
   }
   const columns = useMemo<ColumnDef<Ranked>[]>(
     () => [
@@ -247,19 +264,10 @@ export default function Rankings({
           </span>
         ),
         enableSorting: false,
-        cell: ({ row }) => (
-          <Checkbox
-            aria-label={`${zh ? "对比" : ja ? "比較" : "Compare"} ${localizedName(row.original.names, locale)}`}
-            checked={selected.includes(row.original.id)}
-            onCheckedChange={(checked) =>
-              choose(row.original.id, checked === true)
-            }
-          />
-        ),
       },
       {
         accessorKey: "rank",
-        header: zh
+        header: ja ? (subject ? "分野別順位" : custom ? "カスタム順位" : "サイト順位") : zh
           ? subject
             ? "学科名次"
             : custom
@@ -285,7 +293,7 @@ export default function Rankings({
           const f = featured.find((x) => x.id === u.id);
           return (
             <a
-              className="flex min-w-64 items-center gap-3 sm:gap-4 hover:underline"
+              className="ranking-school hover:underline"
               href={
                 f
                   ? `/${locale}/university/${u.id}/`
@@ -295,13 +303,14 @@ export default function Rankings({
               <SchoolLogo
                 url={logos[u.id]}
                 name={localizedName(u.names, locale)}
-                locale={ja ? "en" : locale}
+                locale={locale}
+                decorative
                 list
               />
               <span>
                 <span className="block font-medium">{localizedName(u.names, locale)}</span>
                 {zh && u.names.zh !== u.names.en && (
-                  <span className="mt-1 block text-xs text-muted">
+                  <span lang="en" className="ranking-secondary-name mt-1 block text-xs text-muted">
                     {u.names.en}
                   </span>
                 )}
@@ -316,36 +325,39 @@ export default function Rankings({
         header: zh ? "国家 / 地区" : ja ? "国・地域" : "Country / region",
         cell: ({ getValue }) => (
           <span className="whitespace-nowrap text-muted">
-            {getValue<string>() || (zh ? "未知" : ja ? "不明" : "Unknown")}
+            {getValue<string>() || "—"}
           </span>
         ),
       },
       {
         accessorKey: "score",
-        header: zh ? "综合分" : ja ? "総合得点" : "Score",
+        header: subject ? (zh ? "学科得分" : ja ? "分野別得点" : "Subject score")
+          : zh ? "综合分" : ja ? "総合得点" : "Score",
         cell: ({ getValue }) => (
           <span className="font-semibold tabular-nums">
-            {getValue<number>().toFixed(2)}
+            {Number.isFinite(getValue()) ? getValue<number>().toFixed(2) : "—"}
           </span>
         ),
       },
       ...(!subject
         ? METRICS.map((key) => ({
             id: key,
-            accessorFn: (u: Ranked) => u.metrics[key] * 100,
+            accessorFn: (u: Ranked) => points(u.metrics?.[key]),
+            sortUndefined: "last" as const,
             header: names[key],
             cell: ({ getValue }: { getValue: () => unknown }) => (
               <span className="tabular-nums text-muted">
-                {Number(getValue()).toFixed(2)}
+                {Number.isFinite(getValue()) ? Number(getValue()).toFixed(2) : "—"}
               </span>
             ),
           }))
         : []),
     ],
-    [locale, zh, custom, subject, featured, logos, selected, regions],
+    [locale, zh, ja, custom, subject, featured, logos, regions, names],
   );
   const table = useReactTable({
     data: filtered,
+    getRowId: (u) => u.id,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
@@ -382,10 +394,10 @@ export default function Rankings({
     setCustom(false);
     setSorting([]);
     setSelected([]);
-    setSelectionNotice("");
+    setFullNotice(false);
     firstPage();
   }
-  const busy = !ready || Boolean(subject && !subjectData && !subjectError);
+  const busy = (!ready && !error) || Boolean(subject && !subjectData && !subjectError);
   return (
     <section id="rankings" className="rankings-section scroll-mt-6 py-10">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -444,7 +456,7 @@ export default function Rankings({
             <option value="">{zh ? "所有大洲" : ja ? "すべての大陸" : "All continents"}</option>
             {continentOptions.map((c) => (
               <option key={c} value={c}>
-                {zh ? continentNames[c] || c : c}
+                {zh ? continentNames[c] || c : ja ? continentNamesJa[c] || c : c}
               </option>
             ))}
           </select>
@@ -472,26 +484,7 @@ export default function Rankings({
             ))}
           </select>
         </label>
-        <label>
-          <span className="sr-only">{zh ? "学科" : ja ? "分野" : "Subject"}</span>
-          <select
-            disabled={!ready}
-            value={subject}
-            onChange={(e) => {
-              setSubject(e.target.value);
-              setSorting([]);
-              firstPage();
-            }}
-            className={`${control} w-full`}
-          >
-            <option value="">{zh ? "综合排名" : ja ? "総合ランキング" : "Overall ranking"}</option>
-            {subjects.map((s) => (
-              <option key={s.id} value={s.id}>
-                {zh ? subjectNames[s.name] || s.name : s.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <SubjectPicker locale={locale} subjects={subjects} selected={subject} ready={ready} onSelect={selectSubject} />
       </div>
       {zh && !!matches.length && <aside className="mb-5 border-l-2 border-accent bg-white px-4 py-3 text-sm">
         <h3 className="mb-2 font-semibold">{zh ? "高考招生院校与校区" : "Gaokao universities and campuses"}</h3>
@@ -510,22 +503,23 @@ export default function Rankings({
           <span className="ml-2 text-xs font-normal text-muted">
             {subject
               ? zh
-                ? "学科榜不适用"
-                : "Not applicable to subject rankings"
+                ? "综合榜专用"
+                : ja ? "総合ランキング用" : "Overall ranking only"
               : custom
                 ? zh
                   ? "自定义模式"
-                  : "Custom mode"
+                  : ja ? "カスタム" : "Custom mode"
                 : zh
                   ? "默认权重"
-                  : "Default weights"}
+                  : ja ? "標準の重み" : "Default weights"}
           </span>
         </summary>
         {subject ? (
           <p className="mt-3 text-sm text-muted">
             {zh
-              ? "当前学科数据沿用旧版（2025），仅显示能映射至当前学校集合的前 2000 名；不与综合指标混算。"
-              : "Subject rankings use the legacy 2025 dataset, limited to mapped universities in the source top 2,000. Overall weights do not affect these ranks."}
+              ? "学科榜展示 2025 年该学科前 2,000 名中本站收录的大学。切回综合排名可调整五维权重。"
+              : ja ? "分野別ランキングは、2025年の各分野上位2,000校のうち当サイトに掲載する大学を表示します。総合ランキングで指標の重みを調整できます。"
+              : "Subject rankings show universities in our collection among the top 2,000 in each field in 2025. Switch to the overall ranking to adjust weights."}
           </p>
         ) : (
           <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
@@ -590,16 +584,17 @@ export default function Rankings({
           </div>
         )}
       </details>
-      <div role="status" aria-live="polite" className="mb-3 text-sm text-muted">
-        {busy
-          ? zh
-            ? "正在加载完整榜单…"
-            : "Loading complete rankings…"
-          : error ||
-            subjectError ||
-            (zh
-              ? `找到 ${filtered.length.toLocaleString("zh")} 所大学`
-              : ja ? `${filtered.length.toLocaleString("ja")}大学` : `${filtered.length.toLocaleString("en")} universities found`)}
+      <div className="ranking-results">
+        <div role="status" aria-live="polite" className="text-sm text-muted">
+          {busy
+            ? zh ? "正在加载榜单…" : ja ? "ランキングを読み込み中…" : "Loading rankings…"
+            : error || subjectError ||
+              (zh ? `找到 ${filtered.length.toLocaleString("zh")} 所大学`
+                : ja ? `${filtered.length.toLocaleString("ja")}大学`
+                : `${filtered.length.toLocaleString("en")} universities found`)}
+          {subject && !busy && !subjectError && <span className="ranking-year"> · 2025</span>}
+        </div>
+        <MobileSort table={table} locale={locale} />
       </div>
       {error && (
         <button className={control} onClick={() => setAttempt((a) => a + 1)}>
@@ -611,7 +606,7 @@ export default function Rankings({
           className={control}
           onClick={() => setSubjectAttempt((a) => a + 1)}
         >
-          {zh ? "重新加载学科榜" : "Retry subject"}
+          {zh ? "重新加载学科榜" : ja ? "分野別ランキングを再読み込み" : "Retry subject"}
         </button>
       )}
       {invalid && (
@@ -621,83 +616,17 @@ export default function Rankings({
         >
           {zh
             ? "请至少启用一项大于 0 的权重。"
-            : "Enable at least one positive weight."}
+            : ja ? "1つ以上の指標に正の重みを設定してください。" : "Enable at least one positive weight."}
         </p>
       )}
-      {selectionNotice && (
-        <p role="alert" className="my-3 text-sm">
-          {selectionNotice}
+      <RankingTable table={table} locale={locale} selected={selected} choose={choose} />
+      {!busy && !error && !subjectError && !invalid && filtered.length === 0 && (
+        <p className="p-10 text-center text-muted">
+          {zh ? "请调整筛选条件，查找匹配的大学。"
+            : ja ? "条件を変更して大学を検索してください。"
+            : "Try different filters to find universities."}
         </p>
       )}
-      <div
-        className="ranking-table overflow-x-auto border-y border-line bg-white"
-        tabIndex={0}
-        role="region"
-        aria-label={
-          zh
-            ? "大学排名表，可横向滚动"
-            : "University rankings, horizontally scrollable"
-        }
-      >
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-line bg-ink/5">
-            <tr>
-              {table.getHeaderGroups()[0].headers.map((header) => (
-                <th
-                  key={header.id}
-                  className="whitespace-nowrap px-4 py-4 text-xs font-medium"
-                  aria-sort={
-                    header.column.getIsSorted() === "asc"
-                      ? "ascending"
-                      : header.column.getIsSorted() === "desc"
-                        ? "descending"
-                        : undefined
-                  }
-                >
-                  {header.column.getCanSort() ? (
-                    <button
-                      className="flex items-center gap-1"
-                      onClick={header.column.getToggleSortingHandler()}
-                    >
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext(),
-                      )}
-                      <ArrowDownUp size={12} />
-                    </button>
-                  ) : (
-                    flexRender(
-                      header.column.columnDef.header,
-                      header.getContext(),
-                    )
-                  )}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.getRowModel().rows.map((row) => (
-              <tr
-                key={row.original.id}
-                className="border-b border-line/70 last:border-0 hover:bg-paper/80"
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className="px-4 py-4">
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {!busy && filtered.length === 0 && (
-          <p className="p-10 text-center text-muted">
-            {zh
-              ? "暂无匹配大学，请调整条件。"
-              : "No matching universities. Try different filters."}
-          </p>
-        )}
-      </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
         <label className="flex items-center gap-2 text-muted">
           {zh ? "每页" : ja ? "表示件数" : "Rows per page"}
@@ -737,62 +666,8 @@ export default function Rankings({
           </button>
         </div>
       </div>
-      {compared.length > 0 && (
-        <section
-          className="mt-8 rounded-lg border border-line bg-white/60 p-5"
-          aria-label={zh ? "大学对比" : ja ? "大学比較" : "University comparison"}
-        >
-          <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-semibold">
-              {zh ? "大学对比" : ja ? "大学を比較" : "Compare universities"} ({compared.length}/4)
-            </h3>
-            <button
-              className="text-xs underline"
-              onClick={() => {
-                setSelected([]);
-                setSelectionNotice("");
-              }}
-            >
-              {zh ? "清空" : ja ? "クリア" : "Clear"}
-            </button>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr>
-                  <th className="p-3 text-left">
-                    {zh ? "维度 / 源指标" : ja ? "評価指標" : "Dimension / source metric"}
-                  </th>
-                  {compared.map((u) => (
-                    <th key={u.id} className="min-w-40 p-3">
-                      <span>{localizedName(u.names, locale)}</span>
-                      <button
-                        className="ml-2"
-                        aria-label={`${zh ? "移除" : ja ? "削除" : "Remove"} ${localizedName(u.names, locale)}`}
-                        onClick={() => choose(u.id, false)}
-                      >
-                        <X size={13} />
-                      </button>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {METRICS.map((key) => (
-                  <tr key={key} className="border-t border-line">
-                    <td className="p-3">{names[key]}</td>
-                    {compared.map((u) => (
-                      <td className="p-3 text-center tabular-nums" key={u.id}>
-                        {(u.metrics[key] * 100).toFixed(2)}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
+      <RankingComparison locale={locale} schools={compared} logos={logos} fullNotice={fullNotice}
+        remove={removeSchool} clear={clearComparison} />
     </section>
   );
 }
