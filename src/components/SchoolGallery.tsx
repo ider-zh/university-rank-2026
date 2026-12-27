@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { mergeCampusUpdates, readManifest, captionFor } from '../lib/campus.mjs';
+import { nearbyCredit } from '../lib/nearby-credits.mjs';
 import type { Locale } from '../lib/catalog-types';
 
 type Photo = {
@@ -198,6 +199,14 @@ function Album({ id, locale, release }: GalleryProps) {
   }, [index, photos.length]);
 
   if (!current) return null;
+  const credit = nearbyCredit(id, current.hash, locale);
+  const creditLine = credit && (
+    <p className="px-4 py-3 text-sm leading-6 wrap-anywhere">
+      <a href={credit.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.author}</a>
+      {credit.license && <> · <a href={credit.licenseUrl} target="_blank" rel="noreferrer"
+        className="underline underline-offset-4">{credit.license}</a></>}
+    </p>
+  );
   const go = (next: number) => setIndex((next + count) % count);
 
   function imageProps(photo: Photo) {
@@ -281,6 +290,8 @@ function Album({ id, locale, release }: GalleryProps) {
               </button>
             </>}
           </div>
+          {/* On narrow screens the caption can be several lines tall. */}
+          {creditLine && <div className="text-white sm:hidden">{creditLine}</div>}
           <div className="grid gap-x-6 gap-y-1 px-4 py-3 text-white sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex sm:flex-wrap sm:items-baseline sm:justify-between sm:bg-gradient-to-t sm:from-black/85 sm:to-transparent sm:px-6 sm:pb-5 sm:pt-12">
             {/* Size the mobile caption to the longest slide so the controls stay put. */}
             <div className="grid min-w-0 text-sm leading-6 wrap-anywhere">
@@ -294,6 +305,7 @@ function Album({ id, locale, release }: GalleryProps) {
               className="justify-self-start text-xs underline underline-offset-4">{t.credits}</a>
           </div>
         </div>
+        {creditLine && <div className="hidden sm:block">{creditLine}</div>}
 
         {multiple && <>
           <div className="mt-1 flex items-center gap-3">
@@ -342,6 +354,7 @@ function Album({ id, locale, release }: GalleryProps) {
           </div>
           <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={captionFor(current, captionIndex)}
             className="max-h-[62dvh] w-full object-contain" />
+          {creditLine}
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
             <p id="gallery-detail" className="min-w-0 text-sm leading-7">{captionFor(current, captionIndex)}</p>
           </div>
