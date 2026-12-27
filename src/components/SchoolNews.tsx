@@ -45,29 +45,54 @@ function validItem(value: unknown): value is NewsItem {
   }
 }
 
-export async function loadNews(id: string, apiBase: string, signal: AbortSignal): Promise<NewsItem[]> {
-  if (!/^Q[1-9]\d*$/.test(id)) return [];
+type NewsPage = { items: NewsItem[]; nextCursor?: string };
+
+export async function loadNews(id: string, apiBase: string, signal: AbortSignal, cursor?: string): Promise<NewsPage | null> {
+  if (!/^Q[1-9]\d*$/.test(id)) return null;
   const base = apiBase.trim().replace(/\/+$/, '');
   try {
-    const response = await fetch(base + '/api/v1/schools/' + id + '/news', {
+    const query = cursor ? '?' + new URLSearchParams({ cursor }) : '';
+    const response = await fetch(base + '/api/v1/schools/' + id + '/news' + query, {
       signal, mode: 'cors', cache: 'no-store', credentials: 'omit', redirect: 'error',
     });
-    if (!response.ok) return [];
+    if (!response.ok) return null;
     const data = await response.json();
     if (signal.aborted || data?.schemaVersion !== 1 || data.entityId !== id
-      || !Array.isArray(data.items) || !data.items.length || !utcTime(data.updatedAt)) return [];
+      || !Array.isArray(data.items) || !utcTime(data.updatedAt)) return null;
     const items: NewsItem[] = data.items.filter(validItem);
-    return items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+    items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+    const nextCursor = typeof data.nextCursor === 'string' && data.nextCursor ? data.nextCursor : undefined;
+    return { items, nextCursor };
   } catch {
     // News is optional. A failed request must leave the rest of the profile intact.
-    return [];
+    return null;
   }
 }
 
+type Feed = NewsPage & { used: Set<string> };
+
+export function appendPage(page: NewsPage, feed?: Feed): Feed {
+  const items = feed ? [...feed.items] : [];
+  const urls = new Set(items.map(item => item.url));
+  const used = new Set(feed?.used);
+  if (feed?.nextCursor) used.add(feed.nextCursor);
+  for (const item of page.items) {
+    if (urls.has(item.url)) continue;
+    urls.add(item.url);
+    items.push(item);
+  }
+  const added = items.length > (feed?.items.length ?? 0);
+  const nextCursor = added && page.nextCursor && !used.has(page.nextCursor) ? page.nextCursor : undefined;
+  return { items, nextCursor, used };
+}
+
 const labels = {
-  zh: { heading: '最新新闻', today: '今天', open: '在新标签页打开原文' },
-  en: { heading: 'Latest news', today: 'Today', open: 'Open original in a new tab' },
-  ja: { heading: '最新ニュース', today: '今日', open: '原文を新しいタブで開く' },
+  zh: { heading: '最新新闻', today: '今天', open: '在新标签页打开原文',
+    more: '查看更早新闻', loading: '正在加载更早新闻…', retry: '重新加载更早新闻', count: (n: number) => '已显示 ' + n + ' 条新闻' },
+  en: { heading: 'Latest news', today: 'Today', open: 'Open original in a new tab',
+    more: 'View older news', loading: 'Loading older news…', retry: 'Retry loading older news', count: (n: number) => n + (n === 1 ? ' article shown' : ' articles shown') },
+  ja: { heading: '最新ニュース', today: '今日', open: '原文を新しいタブで開く',
+    more: '以前のニュースを見る', loading: '以前のニュースを読み込み中…', retry: '以前のニュースを再読み込み', count: (n: number) => 'ニュースを' + n + '件表示しました' },
 };
 
 export function relativeDay(value: string, locale: NewsLocale, now: number) {
@@ -111,9 +136,39 @@ function licensed(item: NewsItem) {
     && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s]+$/.test(image.source);
 }
 
-export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLocale }) {
+export function NewsList({ items, locale, nextCursor, loadPage }: NewsPage & {
+  locale: NewsLocale;
+  loadPage?: (cursor: string, signal: AbortSignal) => Promise<NewsPage | null>;
+}) {
   const now = useLocalDay();
   const section = useRef<HTMLElement>(null);
+  const [feed, setFeed] = useState(() => appendPage({ items, nextCursor }));
+  const [status, setStatus] = useState<'idle' | 'loading' | 'retry'>('idle');
+  const pending = useRef<AbortController | null>(null);
+  const firstAdded = useRef<HTMLAnchorElement>(null);
+  const [focusItem, setFocusItem] = useState<NewsItem>();
+  useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => { firstAdded.current?.focus(); }, [focusItem]);
+
+  async function more(button: HTMLButtonElement) {
+    if (!loadPage || !feed.nextCursor || pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    setStatus('loading');
+    const page = await loadPage(feed.nextCursor, controller.signal);
+    if (controller.signal.aborted) return;
+    pending.current = null;
+    if (!page) {
+      setStatus('retry');
+      return;
+    }
+    const updated = appendPage(page, feed);
+    if (document.activeElement === button) setFocusItem(updated.items[feed.items.length]);
+    setFeed(updated);
+    setStatus('idle');
+  }
+
+  // Keep the featured image and the #news scroll target tied to the first page.
   const candidate = items.find(licensed);
   const [loaded, setLoaded] = useState('');
   const path = candidate?.image?.path;
@@ -150,6 +205,7 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
         ? localized.summary.trim() : '';
     return (
       <a href={item.url} target="_blank" rel="noopener noreferrer" hrefLang={item.language}
+        ref={item === focusItem ? firstAdded : undefined}
         className="group block min-w-0 wrap-anywhere">
         {featured && <img src={path} alt="" onError={() => setLoaded('')}
           className="mb-4 aspect-[2/1] w-full bg-black object-contain" />}
@@ -171,7 +227,7 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
     );
   }
 
-  const rest = items.filter(item => item !== lead);
+  const rest = feed.items.filter(item => item !== lead);
   return (
     <section id="news" ref={section} className="border-t border-line py-9" aria-label={copy.heading}
       data-layout={lead ? 'feature' : 'digest'}>
@@ -190,20 +246,34 @@ export function NewsList({ items, locale }: { items: NewsItem[]; locale: NewsLoc
           ))}
         </ul>}
       </div>
+      <span role="status" className="sr-only">
+        {status === 'idle' ? feed.used.size > 0 && copy.count(feed.items.length) : copy[status]}
+      </span>
+      {feed.nextCursor && loadPage && <div className="mt-4 flex justify-center">
+        <button type="button" aria-disabled={status === 'loading'} onClick={event => more(event.currentTarget)}
+          className="min-h-11 rounded border border-line px-4 py-2 text-sm font-semibold text-accent hover:underline">
+          {status === 'loading' || status === 'retry' ? copy[status] : copy.more}
+        </button>
+      </div>}
     </section>
   );
 }
 
-export default function SchoolNews({ id, locale, apiBase = 'https://api.unirank.net' }: {
-  id: string; locale: NewsLocale; apiBase?: string;
-}) {
-  const [feed, setFeed] = useState<{ id: string; items: NewsItem[] } | null>(null);
+type NewsProps = { id: string; locale: NewsLocale; apiBase?: string };
+
+function SchoolFeed({ id, locale, apiBase = 'https://api.unirank.net' }: NewsProps) {
+  const [page, setPage] = useState<NewsPage | null>(null);
   useEffect(() => {
     const controller = new AbortController();
-    loadNews(id, apiBase, controller.signal).then(items => {
-      if (!controller.signal.aborted) setFeed({ id, items });
+    loadNews(id, apiBase, controller.signal).then(result => {
+      if (!controller.signal.aborted) setPage(result);
     });
     return () => controller.abort();
   }, [id, apiBase]);
-  return feed?.id === id ? <NewsList items={feed.items} locale={locale} /> : null;
+  return page && <NewsList {...page} locale={locale}
+    loadPage={(cursor, signal) => loadNews(id, apiBase, signal, cursor)} />;
+}
+
+export default function SchoolNews(props: NewsProps) {
+  return <SchoolFeed key={JSON.stringify([props.id, props.locale, props.apiBase])} {...props} />;
 }

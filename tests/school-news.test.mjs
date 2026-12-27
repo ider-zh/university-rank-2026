@@ -12,7 +12,7 @@ const compiled = ts.transpileModule(source, {
 }).outputText;
 const module = { exports: {} };
 new Function('require', 'module', 'exports', compiled)(createRequire(import.meta.url), module, module.exports);
-const { loadNews, NewsList, relativeDay, default: SchoolNews } = module.exports;
+const { loadNews, appendPage, NewsList, relativeDay, default: SchoolNews } = module.exports;
 
 const id = 'Q49108';
 const item = {
@@ -21,7 +21,58 @@ const item = {
 };
 const feed = { schemaVersion: 1, entityId: id, updatedAt: '2026-11-12T00:00:00.000Z', items: [item] };
 const render = (items, locale) => renderToStaticMarkup(createElement(NewsList, { items, locale }));
-const request = (qid = id, signal = new AbortController().signal) => loadNews(qid, 'https://api.example.org/', signal);
+const request = async (qid = id, signal = new AbortController().signal) =>
+  (await loadNews(qid, 'https://api.example.org/', signal))?.items ?? [];
+
+test('pagination needs an explicit cursor, even with exactly 20 articles, and never prefetches', async t => {
+  const items = Array.from({ length: 20 }, (_, n) => ({ ...item, url: item.url + n }));
+  const loadPage = t.mock.fn();
+  for (const [locale, label] of [['zh', '查看更早新闻'], ['en', 'View older news'], ['ja', '以前のニュースを見る']]) {
+    const html = nextCursor => renderToStaticMarkup(createElement(NewsList, { items, locale, nextCursor, loadPage }));
+    assert.doesNotMatch(html(), /<button/);
+    assert.doesNotMatch(html(''), /<button/);
+    assert.ok(html('opaque').includes(label));
+    assert.doesNotMatch(html('opaque'), /opaque/);
+  }
+  assert.equal(loadPage.mock.callCount(), 0);
+});
+
+test('older pages encode the opaque cursor, validate school and preserve the original feed on failure', async t => {
+  const cursor = ' ?x&=+/%#';
+  const first = appendPage({ items: [item], nextCursor: cursor });
+  const other = { ...item, url: item.url + '/other' };
+  const responses = [new Response(null, { status: 400 }), Response.json({ ...feed, entityId: 'Q13371' }),
+    Response.json({ ...feed, items: [item, other, other], nextCursor: 2 })];
+  const fetch = t.mock.method(globalThis, 'fetch', async () => responses.shift());
+  const more = () => loadNews(id, 'https://api.example.org/', new AbortController().signal, first.nextCursor);
+  assert.equal(await more(), null);
+  assert.equal(await more(), null);
+  const next = appendPage(await more(), first);
+  assert.deepEqual(first.items, [item]);
+  assert.deepEqual(next.items, [item, other]);
+  assert.equal(next.nextCursor, undefined);
+  for (const { arguments: [url, options] } of fetch.mock.calls) {
+    assert.equal(url, 'https://api.example.org/api/v1/schools/Q49108/news?' + new URLSearchParams({ cursor }));
+    assert.equal(options.cache, 'no-store');
+    assert.equal(options.credentials, 'omit');
+  }
+});
+
+test('stop on empty pages, repeated first pages and cursor cycles without replacing earlier articles', () => {
+  const first = appendPage({ items: [item], nextCursor: 'a' });
+  for (const items of [[], [item], [{ ...item, title: 'Changed' }]]) {
+    const page = appendPage({ items, nextCursor: 'b' }, first);
+    assert.deepEqual(page.items, [item]);
+    assert.equal(page.nextCursor, undefined);
+  }
+  const second = appendPage({ items: [{ ...item, url: item.url + '2' }], nextCursor: 'b' }, first);
+  assert.equal(second.nextCursor, 'b');
+  for (const nextCursor of ['a', 'b']) {
+    const last = appendPage({ items: [{ ...item, url: item.url + '3' }], nextCursor }, second);
+    assert.equal(last.items.length, 3);
+    assert.equal(last.nextCursor, undefined);
+  }
+});
 
 test('site locale selects the matching translation, retaining the original language and URL', () => {
   const translated = { ...item, translations: {
