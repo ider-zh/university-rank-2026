@@ -1,3 +1,4 @@
+import '../styles/school-stats.css';
 import { ChartColumn } from 'lucide-react';
 import { points } from '../lib/ranking-display';
 import { METRICS, metricLabels, type CatalogUniversity, type Locale } from '../lib/catalog-types';
@@ -30,9 +31,9 @@ export default function SchoolMetrics({ university, locale, rank }: {
           {total !== undefined && <span>{scoreName} {total.toFixed(2)} / 100</span>}
         </p>}
       </div>
-      {!!bars.length && <dl className="grid grid-cols-2 gap-4 md:grid-cols-5">
+      {!!bars.length && <dl className="metric-grid">
         {bars.map(({key, value}) => (
-          <div key={key} className="min-w-0 rounded-lg border border-line bg-white/60 px-4 py-6 sm:px-5">
+          <div key={key} className="min-w-0 rounded-lg border border-line bg-white/60">
             <dt className="text-xs text-muted">{metricLabels[locale][key]}</dt>
             <dd className="display mt-3 text-3xl tabular-nums">
               {value.toFixed(2)}<span className="sr-only"> / 100</span>

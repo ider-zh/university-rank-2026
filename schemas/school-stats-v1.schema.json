@@ -1,0 +1,451 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UniRank reviewed school statistics v1",
+  "description": "Structural checks only. Run scripts/validate-school-stats.mjs for school membership, shared identity, dates, text, precision, percentile order, totals, unique keys, file digests and snapshot checks.",
+  "oneOf": [
+    {
+      "$ref": "#/definitions/index"
+    },
+    {
+      "$ref": "#/definitions/packet"
+    }
+  ],
+  "definitions": {
+    "qid": {
+      "type": "string",
+      "pattern": "^Q[1-9][0-9]{0,15}$"
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "percentage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "label": {
+      "type": "object",
+      "properties": {
+        "zh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "ja": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "zh",
+        "en",
+        "ja"
+      ],
+      "additionalProperties": false
+    },
+    "index": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "by_qid": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/definitions/qid"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "by_qid"
+      ],
+      "additionalProperties": false
+    },
+    "packet": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "publication": {
+          "const": "approved"
+        },
+        "qid": {
+          "$ref": "#/definitions/qid"
+        },
+        "school_verified": {
+          "const": true
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": {
+            "$ref": "#/definitions/row"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "publication",
+        "qid",
+        "school_verified",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "row": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "school_qid": {
+              "$ref": "#/definitions/qid"
+            },
+            "reviewed": {
+              "const": true
+            },
+            "year": {
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 9007199254740991
+            },
+            "kind": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "school_qid",
+            "reviewed",
+            "year",
+            "kind"
+          ]
+        },
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "school_qid": true,
+                "reviewed": true,
+                "year": true,
+                "kind": {
+                  "enum": [
+                    "admission",
+                    "graduation_4",
+                    "graduation_6",
+                    "graduation_8",
+                    "graduation_lt4_150",
+                    "graduation_lt4_200"
+                  ]
+                },
+                "value": {
+                  "$ref": "#/definitions/percentage"
+                },
+                "n": {
+                  "$ref": "#/definitions/positive"
+                }
+              },
+              "required": [
+                "school_qid",
+                "reviewed",
+                "year",
+                "kind",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "school_qid": true,
+                "reviewed": true,
+                "year": true,
+                "kind": {
+                  "enum": [
+                    "sat_erw",
+                    "sat_math"
+                  ]
+                },
+                "p25": {
+                  "type": "integer",
+                  "minimum": 200,
+                  "maximum": 800
+                },
+                "p75": {
+                  "type": "integer",
+                  "minimum": 200,
+                  "maximum": 800
+                },
+                "n": {
+                  "$ref": "#/definitions/positive"
+                }
+              },
+              "required": [
+                "school_qid",
+                "reviewed",
+                "year",
+                "kind",
+                "p25",
+                "p75"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "school_qid": true,
+                "reviewed": true,
+                "year": true,
+                "kind": {
+                  "enum": [
+                    "sat_total"
+                  ]
+                },
+                "p25": {
+                  "type": "integer",
+                  "minimum": 400,
+                  "maximum": 1600
+                },
+                "p75": {
+                  "type": "integer",
+                  "minimum": 400,
+                  "maximum": 1600
+                },
+                "n": {
+                  "$ref": "#/definitions/positive"
+                }
+              },
+              "required": [
+                "school_qid",
+                "reviewed",
+                "year",
+                "kind",
+                "p25",
+                "p75"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "school_qid": true,
+                "reviewed": true,
+                "year": true,
+                "kind": {
+                  "enum": [
+                    "act_composite"
+                  ]
+                },
+                "p25": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 36
+                },
+                "p75": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 36
+                },
+                "n": {
+                  "$ref": "#/definitions/positive"
+                }
+              },
+              "required": [
+                "school_qid",
+                "reviewed",
+                "year",
+                "kind",
+                "p25",
+                "p75"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "school_qid": true,
+                "reviewed": true,
+                "year": true,
+                "kind": {
+                  "enum": [
+                    "students",
+                    "majors"
+                  ]
+                },
+                "denominator": {
+                  "$ref": "#/definitions/positive"
+                },
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 80,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "$ref": "#/definitions/label"
+                          },
+                          "count": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "count"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 80,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "$ref": "#/definitions/label"
+                          },
+                          "value": {
+                            "anyOf": [
+                              {
+                                "$ref": "#/definitions/percentage"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "school_qid",
+                "reviewed",
+                "year",
+                "kind",
+                "denominator",
+                "items"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "school_qid": true,
+                "reviewed": true,
+                "year": true,
+                "kind": {
+                  "enum": [
+                    "annual_cost",
+                    "net_price",
+                    "tuition_in",
+                    "tuition_out",
+                    "room_board"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "school_qid",
+                "reviewed",
+                "year",
+                "kind",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "school_qid": true,
+                "reviewed": true,
+                "year": true,
+                "kind": {
+                  "enum": [
+                    "retention_ft4",
+                    "retention_pt4",
+                    "retention_ft_lt4",
+                    "retention_pt_lt4"
+                  ]
+                },
+                "value": {
+                  "$ref": "#/definitions/percentage"
+                }
+              },
+              "required": [
+                "school_qid",
+                "reviewed",
+                "year",
+                "kind",
+                "value"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "school_qid": true,
+                "reviewed": true,
+                "year": true,
+                "kind": {
+                  "enum": [
+                    "student_faculty"
+                  ]
+                },
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "school_qid",
+                "reviewed",
+                "year",
+                "kind",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
