@@ -19,7 +19,7 @@
 .school-cover.full-cover { min-height: 470px; }
 .school-identity { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .school-identity > :not(.school-mark) { grid-column: 1; }
-.school-country { font-size: .875rem; letter-spacing: .09em; font-weight: 500; }
+.school-country { overflow-wrap: anywhere; font-size: .875rem; letter-spacing: .09em; font-weight: 500; }
 .school-mark {
   grid-column: 2;
   grid-row: 1 / span 4;
@@ -32,6 +32,21 @@
   width: clamp(96px, 10vw, 144px);
   height: clamp(96px, 10vw, 144px);
   padding: clamp(12px, 1.6vw, 24px);
+}
+.school-mark.is-wide {
+  width: clamp(152px, 16vw, 208px);
+  height: clamp(84px, 8vw, 108px);
+  padding: 12px;
+}
+.school-initial {
+  display: grid;
+  place-items: center;
+  color: var(--color-ink);
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  font-size: 2rem;
+  line-height: 1;
 }
 .school-name { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
 .school-country ~ .school-name { margin-top: 16px; }
@@ -82,13 +97,17 @@
 }
 @media (max-width: 767px) {
   .school-cover { padding: 24px 20px; }
-  .school-cover.full-cover { min-height: 394px; }
+  .school-cover.full-cover { min-height: 280px; }
   .school-cover.has-campus::before { background: linear-gradient(80deg, #122737f0, #12273799); }
   .school-identity { grid-template-columns: auto minmax(0,1fr); }
   .school-identity > :not(.school-mark) { grid-column: 1 / -1; }
   .school-mark { grid-area: 1 / 1; margin: 0; width: 52px; height: 52px; padding: 6px; }
+  .school-mark.is-wide { width: clamp(112px, 36vw, 156px); height: 52px; padding: 7px 9px; }
+  .school-initial { width: 40px; height: 40px; padding: 0; font-size: min(1.375rem, 32px); }
   .school-identity:has(.school-mark) > .school-country { grid-area: 1 / 2; padding-left: 12px; }
   .school-mark ~ .school-name { margin-top: 18px; }
+  .school-cover:not(.has-campus):has(.school-initial) { padding-block: 16px; }
+  .school-cover:not(.has-campus) .school-initial ~ .school-name { margin-top: 13px; }
   .school-name { gap: 12px 14px; }
   .school-name h1 { font-size: clamp(1.75rem, 8vw, 2.35rem); }
   .school-rank { padding: 6px 10px; gap: 8px; }
@@ -96,6 +115,34 @@
   .school-rank strong { font-size: 22px; }
   .school-alias { margin-top: 10px; font-size: 1rem; }
   .school-site { margin-top: 14px; }
+}
+
+.school-loading {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 8px 16px;
+  align-items: center;
+  margin: 28px 0;
+  padding: 24px 20px;
+  border-top: 2px solid var(--color-ink);
+  background: #eef1f1;
+  color: var(--color-muted);
+  font-size: .875rem;
+}
+.school-loading span {
+  grid-area: 1 / 1 / span 2;
+  height: 52px;
+  border: 1px solid #bfccce;
+  border-radius: 8px;
+  background: #ffffffb3;
+}
+.school-loading::before {
+  content: "";
+  grid-area: 1 / 2;
+  width: min(85%, 18rem);
+  height: 1.125rem;
+  border-radius: 3px;
+  background: #d5dfe1;
 }
 
 /* A thin index follows the school heading and shares the section rules. */

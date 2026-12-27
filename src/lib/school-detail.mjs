@@ -1,3 +1,15 @@
+/** First readable grapheme of the displayed name, without a leading quote or dash.
+ * @param {string} name
+ */
+export function schoolInitial(name) {
+  const text = name.replace(/^[\p{P}\p{Z}\p{C}\s]+/u, '');
+  if (!text) return '';
+  if (typeof Intl.Segmenter === 'function') {
+    return new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text).containing(0)?.segment ?? '';
+  }
+  return text.match(/^.\p{M}*(?:\u200D.\p{M}*)*/u)?.[0] ?? '';
+}
+
 /** Only the rank assigned after admission belongs under the UniRank label.
  * @param {{siteRank?:number}} university
  */

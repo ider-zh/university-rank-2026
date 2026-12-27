@@ -289,10 +289,191 @@ def check_links(browser):
         page.close()
 
 
+def check_identity(browser):
+    page = start(browser, 375)
+    for lang, label in [('zh', '学校官网'), ('en', 'University website'), ('ja', '大学公式サイト')]:
+        for query in (False, True):
+            visit(page, schools[0], lang, query)
+            site = page.get_by_role('link', name=label, exact=True)
+            expect(site).to_have_attribute('target', '_blank')
+            expect(site.locator('svg[aria-hidden=true]')).to_have_count(2)
+            site.focus()
+            expect(site).to_be_focused()
+            mark = page.locator('img.school-mark')
+            expect(mark).to_have_attribute('alt', '')
+            assert mark.evaluate("e=>e.width>110 && getComputedStyle(e).objectFit==='contain'")
+            cover = page.locator('.school-cover')
+            assert cover.evaluate('e=>e.offsetHeight < 394 && e.scrollHeight<=e.clientHeight+1')
+        visit(page, schools[3], lang)
+        initial = page.locator('.school-initial')
+        expect(initial).to_have_text('W')
+        expect(initial).to_have_attribute('aria-hidden','true')
+        expect(page.locator('.school-cover > img')).to_have_count(0)
+    visit(page, schools[0])
+    page.set_viewport_size(dict(width=1440, height=900))
+    expect(page.locator('.full-cover')).to_be_visible()
+    assert page.locator('.full-cover').evaluate('e=>e.offsetHeight===470')
+    page.route('**/logos/Q13371.*', lambda r:r.fulfill(body='broken',content_type='image/webp'))
+    for query in (False, True):
+        visit(page, schools[0], query=query)
+        expect(page.locator('.school-initial')).to_have_text('哈')
+        expect(page.locator('.has-campus')).to_be_visible()
+    page.route('**/heros/Q13371.*', lambda r:r.abort())
+    visit(page, schools[0], query=False)
+    expect(page.locator('.school-initial')).to_have_text('哈')
+    expect(page.locator('.has-campus')).to_have_count(0)
+    assert page.locator('.school-cover').evaluate('e=>e.offsetHeight < 470')
+    page.close()
+
+
+def check_facts(browser):
+    page = start(browser, 320)
+    q = page.locator
+    file = next(root.glob('data/catalog-*/universities/Q581046.json'))
+    payload = json.loads(file.read_text(encoding='utf8'))
+    profile = payload['profiles']['zh']
+    fields = profile['infobox']
+    page.route('**/overviews/**', lambda r:r.fulfill(status=404, body=''))
+    page.route('**/data/*/universities/Q581046.json', lambda r:r.fulfill(json=payload))
+    profile['infobox'] = fields[:8] + [dict(key='empty',label=' ',value=' ')]
+    profile['description'] = '学校。'
+    visit(page, schools[2])
+    expect(q('#overview aside dt')).to_have_count(8)
+    expect(q('#overview details')).to_have_count(0)
+    profile['infobox'].insert(2, dict(key='address', label='CampusAddress' * 2, value='Street' * 30))
+    visit(page, schools[2])
+    rows = q('#overview aside dt:visible')
+    expect(rows).to_have_count(8)
+    summary = q('#overview summary')
+    expect(summary).to_contain_text('1')
+    summary.tap()
+    expect(rows).to_have_count(9)
+    assert len(set(rows.evaluate_all('els=>els.map(e=>e.offsetLeft)')))==1
+    assert q('#overview aside').evaluate('e=>e.scrollWidth<=e.clientWidth')
+    assert q('[data-profile-field=address] > *').evaluate_all(
+        'cells=>cells.every(e=>e.scrollWidth<=e.clientWidth+1)')
+    expect(q('[data-profile-field=address] dd')).to_have_text('Street' * 30)
+    summary.press('Enter')
+    expect(rows).to_have_count(8)
+    expect(summary).to_be_focused()
+    page.set_viewport_size(dict(width=1440, height=900))
+    assert len(set(rows.evaluate_all('els=>els.map(e=>e.offsetLeft)')))==3
+    profile['infobox'] = [dict(key='empty',label='Empty',value=' ')]
+    visit(page, schools[2])
+    expect(q('#overview aside')).to_have_count(0)
+    visit(page, schools[0], query=False)
+    assert q('#overview aside').bounding_box()['x'] > q('#school-introduction').bounding_box()['x']
+    page.set_viewport_size(dict(width=320, height=812))
+    data = json.loads(next(root.glob('school-profiles/v1/*/Q13371.json')).read_text(encoding='utf8'))
+    url = 'https://example.org/' + 'department' * 15
+    for entry in data['locales'].values():
+        entry['infobox'] = [dict(key='website', label='Website', valueMd=url)]
+    page.route('**/school-profiles/v1/*/Q13371.json', lambda r:r.fulfill(json=data))
+    visit(page, schools[0])
+    website = q('[data-profile-field=website] a')
+    expect(website).to_have_text(url)
+    expect(website).to_have_attribute('href', url)
+    for size in (16, 24, 32):
+        page.evaluate("n=>document.documentElement.style.fontSize=n+'px'", size)
+        assert website.locator('..').evaluate('e=>e.clientWidth>100 && e.scrollWidth<=e.clientWidth+1')
+        label = q('[data-profile-field=website] dt').bounding_box()
+        value = website.locator('..').bounding_box()
+        if size == 16:
+            assert label['y'] == value['y']
+        else:
+            assert label['y'] + label['height'] <= value['y']
+    page.close()
+
+
+def check_loading(browser):
+    # Hold the mandatory catalog response. Virtual time isolates the fast path from CPU speed.
+    for lang, loading, retry in [('zh','正在加载大学资料…','重试'),
+                                 ('en','Loading university details…','Retry'),
+                                 ('ja','大学情報を読み込んでいます…','再試行')]:
+        page = start(browser, 320)
+        q = page.locator
+        path = host + '/' + lang + '/university/?id='
+        held = []
+        pattern = '**/data/*/universities/Q581046.json'
+        page.route(pattern, lambda r:held.append(r))
+        page.clock.install()
+        page.goto(path+schools[2], wait_until='domcontentloaded')
+        expect(q('main [role=status]')).to_have_count(1)
+        expect(q('.school-loading')).to_have_text(loading)
+        expect(q('.school-loading span')).to_have_attribute('aria-hidden','true')
+        held.pop().fulfill(status=503, body='')
+        expect(q('main [role=alert]')).to_be_visible()
+        expect(q('.school-loading')).to_have_count(0)
+        page.get_by_role('button',name=retry,exact=True).press('Enter')
+        expect(q('.school-loading')).to_have_text(loading)
+        local(held.pop())
+        expect(q('.school-cover')).to_be_visible()
+        expect(q('.school-loading, main [role=alert]')).to_have_count(0)
+        page.evaluate("""() => {
+          window.flashes = 0;
+          new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{
+            if(n.matches?.('.school-loading')) flashes++;
+          }))).observe(document.body,{childList:true,subtree:true});
+          window.moveToSchool = id=>{
+            history.pushState(null,'','?id='+id);
+            dispatchEvent(new PopStateEvent('popstate'));
+          };
+        }""")
+        page.clock.pause_at(page.evaluate('new Date(Date.now()+1000).toISOString()'))
+        page.evaluate("moveToSchool('Q4118834')")
+        expect(q('[data-school-profile]')).to_have_attribute('data-school-profile',schools[3])
+        page.evaluate("moveToSchool('Q581046')")
+        expect(q('main [role=status]')).to_have_count(1)
+        page.clock.fast_forward(250)
+        assert not page.evaluate('flashes')
+        local(held.pop())
+        expect(q('[data-school-profile]')).to_have_attribute('data-school-profile',schools[2])
+        page.clock.fast_forward(1000)
+        assert not page.evaluate('flashes')
+        page.evaluate("moveToSchool('bad')")
+        expect(q('main [role=alert]')).to_be_visible()
+        page.clock.fast_forward(600)
+        assert not page.evaluate('flashes')
+        expect(q('main button')).to_have_count(0)
+        page.evaluate("moveToSchool('Q581046')")
+        expect(q('main [role=status]')).to_have_count(1)
+        page.clock.fast_forward(350)
+        expect(q('.school-loading')).to_be_visible()
+        page.evaluate("moveToSchool('Q4118834')")
+        expect(q('[data-school-profile]')).to_have_attribute('data-school-profile',schools[3])
+        local(held.pop())
+        page.clock.fast_forward(500)
+        expect(q('.school-initial')).to_have_text('W')
+        expect(q('.school-loading')).to_have_count(0)
+        page.evaluate("moveToSchool('Q581046')")
+        expect(q('main [role=status]')).to_have_count(1)
+        page.clock.fast_forward(400)
+        expect(q('.school-loading')).to_be_visible()
+        held.pop().fulfill(status=404,body='')
+        expect(q('main [role=alert]')).to_be_visible()
+        expect(q('.school-loading, main button')).to_have_count(0)
+        page.close()
+
+    # School-code queries resolve their title via the admissions directory.
+    page = start(browser, 320)
+    held = []
+    page.route('**/data/admissions-schools.json', lambda r:held.append(r))
+    page.goto(host + '/zh/university/?school=1457', wait_until='domcontentloaded')
+    expect(page.locator('.school-loading')).to_be_visible()
+    held.pop().fulfill(status=503, body='')
+    expect(page.locator('.school-loading')).to_have_count(0)
+    page.get_by_role('button', name='重试', exact=True).tap()
+    expect(page.locator('.school-loading')).to_be_visible()
+    local(held.pop())
+    expect(page.locator('h1')).to_have_text('哈尔滨工业大学（威海）')
+    expect(page.locator('.school-loading')).to_have_count(0)
+    page.close()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(channel=args.channel)
     passed = []
-    for check in (check_news, check_gallery, check_alumni, check_links, check_fallbacks, check_matrix):
+    for check in (check_loading, check_identity, check_facts, check_news, check_gallery, check_alumni, check_links, check_fallbacks, check_matrix):
         check(browser)
         assert not errors, errors
         passed.append(check.__name__)

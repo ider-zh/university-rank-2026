@@ -59,6 +59,28 @@ export default function UniversityDetail(props: Props) {
   return <CatalogProfile key={route.id} {...props} id={route.id} />;
 }
 
+const queryMessages = {
+  zh: { loading: '正在加载大学资料…', missing: '请从排名列表选择一所大学。', failed: '请重试加载大学资料。' },
+  en: { loading: 'Loading university details…', missing: 'Choose a university from the rankings.', failed: 'Please try loading the university details again.' },
+  ja: { loading: '大学情報を読み込んでいます…', missing: 'ランキングから大学を選択してください。', failed: '大学情報をもう一度読み込んでください。' },
+};
+
+function SchoolLoading({ message }: { message: string }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), 300);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return (
+    <div role="status" aria-atomic="true">
+      {slow && <div className="school-loading">
+        <span aria-hidden="true" />
+        {message}
+      </div>}
+    </div>
+  );
+}
+
 function AdmissionProfile({ code, locale }: { code:string; locale:Language }) {
   const t = labels(locale);
   const [title,setTitle] = useState('');
@@ -84,7 +106,7 @@ function AdmissionProfile({ code, locale }: { code:string; locale:Language }) {
     return () => { active = false; };
   }, [code, locale, attempt]);
   if (failed) return <button className="block py-10 underline" onClick={() => { setFailed(false); retry(i => i+1); }}>{t.retry}</button>;
-  if (!title) return <p role="status" className="py-10">{t.loading}</p>;
+  if (!title) return <SchoolLoading message={t.loading} />;
   return <>
     <header className="my-8 border-b-4 border-accent bg-ink p-8 text-white">
       <p className="mb-4 text-sm">{t.profile}</p>
@@ -111,7 +133,9 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
   const locale: Locale = language === 'ja' ? 'en' : language;
   const zh = locale === "zh";
   const [data, setData] = useState<CatalogDetail | null>(null);
-  const [error, setError] = useState("");
+  const copy = queryMessages[language];
+  const validId = /^Q[1-9]\d*$/.test(id);
+  const [error, setError] = useState<'failed' | 'missing'>();
   const [attempt, setAttempt] = useState(0);
   const [media, setMedia] = useState<UniversityMedia | null>(null);
   const [introduction, setIntroduction] = useState<Introduction | null>(null);
@@ -123,16 +147,8 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
     document.documentElement.dataset.profileLoad = profileState;
   },[profileState]);
   useEffect(() => {
-    if (!/^Q[1-9]\d*$/.test(id)) {
-      setError(
-        zh
-          ? "请从排名列表选择一所大学。"
-          : "Choose a university from the rankings.",
-      );
-      return;
-    }
+    if (!validId) return;
     const controller = new AbortController();
-    setError("");
     setMedia(null);
     setIntroduction(null);
     setOverview(null);
@@ -175,43 +191,28 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
           !value.profiles?.[locale]
         )
           throw new Error("invalid");
+        if (controller.signal.aborted) return;
         setData(value);
         document.title = `${value.profiles[locale].name} · UniRank`;
       })
       .catch((error) => {
-        if (error.name !== "AbortError")
-          setError(
-            error.message === "missing"
-              ? zh
-                ? "该记录不在当前学校收录名单中。"
-                : "This record is not in the current university selection."
-              : zh
-                ? "详情加载失败，请重试。"
-                : "Unable to load the university. Please retry.",
-          );
+        if (!controller.signal.aborted) setError(error.message === 'missing' ? 'missing' : 'failed');
       });
     return () => controller.abort();
-  }, [id, locale, baseUrl, mediaUrl, release, attempt, zh, introductionIds]);
-  if (error)
+  }, [id, validId, locale, baseUrl, mediaUrl, release, attempt, introductionIds]);
+  if (!validId || error)
     return (
       <section className="py-16">
-        <p role="alert" className="mb-5">
-          {error}
-        </p>
-        <button
+        <p role="alert" className="mb-5">{copy[error ?? 'missing']}</p>
+        {error === 'failed' && <button
           className="rounded border border-line px-4 py-2"
-          onClick={() => setAttempt((n) => n + 1)}
+          onClick={() => { setError(undefined); setAttempt(n => n + 1); }}
         >
-          {zh ? "重试" : "Retry"}
-        </button>
+          {labels(language).retry}
+        </button>}
       </section>
     );
-  if (!data)
-    return (
-      <p role="status" className="py-16 text-muted">
-        {zh ? "正在加载大学资料…" : "Loading university details…"}
-      </p>
-    );
+  if (!data) return <SchoolLoading message={copy.loading} />;
   const u = data.university,
     p = data.profiles[locale];
   // Japanese pages keep catalog prose in English and take the introduction and

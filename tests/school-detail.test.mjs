@@ -4,9 +4,17 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { displayRank, introductionLead } from '../src/lib/school-detail.mjs';
+import { displayRank, introductionLead, schoolInitial } from '../src/lib/school-detail.mjs';
 import { isSocialLink, requestSocialLinks, validSocialLinks } from '../src/lib/school-social.mjs';
 import { readPublicSocial } from '../src/lib/school-social-node.mjs';
+
+test('detail initials skip punctuation and keep the complete first grapheme', () => {
+  for (const [name, expected] of [
+    ['「北京大学」', '北'], ['  …“Weill Cornell”', 'W'], ['・か\u3099く', 'か\u3099'],
+    ['(École)', 'É'], ['E\u0301cole', 'E\u0301'], ['𠮷野', '𠮷'], ['👩🏽‍🎓 School', '👩🏽‍🎓'],
+    [' -- 3D', '3'], [' …「 」 ', ''], ['', ''],
+  ]) assert.equal(schoolInitial(name), expected);
+});
 
 test('only a valid admission rank can appear as the site rank, even when sourceRank exists', () => {
   assert.equal(displayRank({ siteRank: 3, sourceRank: 16 }), 3);

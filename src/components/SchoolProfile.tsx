@@ -48,9 +48,9 @@ export default function SchoolProfileView({
   const entry = active?.locales[locale] ?? active?.locales.en;
   const generated = entry?.infobox.length ? entry.infobox : profile?.locales[locale]?.infobox;
   const catalogFacts = !generated?.length;
-  const fields = catalogFacts ? catalog.infobox.map(f => ({
+  const fields = (catalogFacts ? catalog.infobox.map(f => ({
     key:f.key, label:f.label, valueMd:f.value
-  })) : generated;
+  })) : generated).filter(field => field.label?.trim() && field.valueMd?.trim());
   // Show the complete overview once when a localized profile is unavailable.
   const { paragraphs, language } = overviewText(overview, locale === 'ja' ? 'en' : locale);
   const prose = paragraphs.length ? paragraphs : [catalog.description];
@@ -78,10 +78,10 @@ export default function SchoolProfileView({
     <div
       key={field.key}
       data-profile-field={field.key}
-      className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 border-b border-line/60 px-4 py-3 text-sm leading-6 last:border-b-0"
+      className="flex flex-wrap gap-x-3 gap-y-1 border-b border-line/60 px-4 py-3 text-sm leading-6 last:border-b-0"
     >
-      <dt className="font-medium text-ink/80">{field.label}</dt>
-      <dd className="min-w-0 wrap-anywhere text-muted">
+      <dt className="w-[6.5rem] max-w-full wrap-anywhere font-medium text-ink/80">{field.label}</dt>
+      <dd className="min-w-0 flex-[1_1_7rem] wrap-anywhere text-muted">
         {catalogFacts ? <span className="whitespace-pre-line">{field.valueMd}</span> : field.key === 'website' ? (
           <a
             href={field.valueMd}

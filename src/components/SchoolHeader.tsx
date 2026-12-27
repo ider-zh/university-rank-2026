@@ -1,5 +1,6 @@
 import '../styles/school-detail.css';
 import { useEffect, useState } from 'react';
+import { schoolInitial } from '../lib/school-detail.mjs';
 import { ArrowUpRight, Globe2 } from 'lucide-react';
 import type { Locale, UniversityMedia } from '../lib/catalog-types';
 import { requestSocialLinks, validSocialLinks, type SocialLink } from '../lib/school-social.mjs';
@@ -13,9 +14,9 @@ export interface Introduction {
 }
 
 const labels = {
-  zh: { overview: '学校概览', site: '学校官网', rank: '本站名次', social: '学校官方账号', logo: '校徽', open: '在新标签页打开' },
-  en: { overview: 'University overview', site: 'University website', rank: 'Site rank', social: 'Official university accounts', logo: ' logo', open: 'opens in a new tab' },
-  ja: { overview: '大学概要', site: '大学公式サイト', rank: 'サイト順位', social: '大学公式アカウント', logo: 'の校章', open: '新しいタブで開く' },
+  zh: { overview: '学校概览', site: '学校官网', rank: '本站名次', social: '学校官方账号', open: '在新标签页打开' },
+  en: { overview: 'University overview', site: 'University website', rank: 'Site rank', social: 'Official university accounts', open: 'opens in a new tab' },
+  ja: { overview: '大学概要', site: '大学公式サイト', rank: 'サイト順位', social: '大学公式アカウント', open: '新しいタブで開く' },
 };
 
 function SocialLinks({ qid, version, initial, locale }: {
@@ -62,6 +63,7 @@ export default function SchoolHeader({ name, englishName, country, locale, qid, 
   const copy = labels[locale];
   const photo = media?.hero?.url && media.hero.url !== failedPhoto ? media.hero : null;
   const logo = media?.logo?.url && media.logo.url !== failedLogo ? media.logo : null;
+  const initial = logo ? '' : schoolInitial(name);
   const summary = polishedSummary || introduction?.introductions[locale === 'ja' ? 'en' : locale]?.text;
   return (
     <section className={`school-cover relative my-7 isolate overflow-hidden md:my-9 ${photo ? 'has-campus' : ''} ${photo && logo ? 'full-cover' : ''}`}
@@ -74,10 +76,12 @@ export default function SchoolHeader({ name, englishName, country, locale, qid, 
         onError={() => setFailedPhoto(photo.url)} />}
       <div className="school-identity">
         {country && <p className="school-country">{country}</p>}
-        {logo && <img key={logo.url} className="school-mark" src={logo.url} alt={name + copy.logo}
+        {logo ? <img key={logo.url} className={logo.width >= logo.height * 1.6 ? 'school-mark is-wide' : 'school-mark'}
+          src={logo.url} alt="" aria-hidden="true"
           width={logo.width} height={logo.height} decoding="async"
           ref={img => { if (img?.complete && !img.naturalWidth) setFailedLogo(logo.url); }}
-          onError={() => setFailedLogo(logo.url)} />}
+          onError={() => setFailedLogo(logo.url)} /> :
+          initial && <span className="school-mark school-initial display" aria-hidden="true">{initial}</span>}
         <div className="school-name">
           <h1 className="display">{name}</h1>
           {rank !== undefined && <div className="school-rank">
