@@ -1,3 +1,5 @@
+import CampusPhoto from './CampusPhoto';
+import { campusDisplay } from '../lib/campus-display.mjs';
 import { useState } from "react";
 import SchoolLogo from "./SchoolLogo";
 import { coverCredit } from "../lib/nearby-credits.mjs";
@@ -25,12 +27,12 @@ export default function SchoolHeader({ id, name, englishName, country, locale,
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const zh = locale === "zh";
   const photo = media?.hero;
-  const available = photo && failedUrl !== photo.url;
+  const available = photo && failedUrl !== photo.url && campusDisplay(id, photo.sha256) !== 'omit';
   const credit = available ? coverCredit(id, photo) : null;
   const summary = polishedSummary || introduction?.introductions[locale]?.text;
   return (
     <section className="school-cover relative my-7 isolate overflow-hidden bg-ink text-white md:my-9" aria-label={zh ? "学校概览" : "University overview"}>
-      {available && <img src={photo.url} width={photo.width} height={photo.height}
+      {available && <CampusPhoto school={id} digest={photo.sha256} frame="cover" src={photo.url} width={photo.width} height={photo.height}
         alt="" aria-hidden="true" fetchPriority="high" decoding="async"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
         style={{ objectPosition: photo.width < photo.height ? "center 48%" : "center" }}

@@ -50,6 +50,7 @@ export interface Featured {
   logo: { url: string } | null;
 }
 export interface MediaAsset {
+  sha256?: string;
   url: string;
   width: number;
   height: number;

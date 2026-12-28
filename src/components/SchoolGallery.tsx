@@ -1,3 +1,5 @@
+import CampusPhoto from './CampusPhoto';
+import { campusDisplay } from '../lib/campus-display.mjs';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { mergeCampusUpdates, readManifest, captionFor } from '../lib/campus.mjs';
 import { nearbyCredit } from '../lib/nearby-credits.mjs';
@@ -166,7 +168,7 @@ function Album({ id, locale, release }: GalleryProps) {
     };
   }, [id, release, apiBase]);
 
-  const photos = manifest?.photos.filter(photo => !failed.has(photo.hash)) ?? [];
+  const photos = manifest?.photos.filter(photo => !failed.has(photo.hash) && campusDisplay(id, photo.hash) !== 'omit') ?? [];
 
   const count = photos.length;
   const index = Math.max(0, Math.min(position, count - 1));
@@ -370,7 +372,7 @@ function Album({ id, locale, release }: GalleryProps) {
           <div ref={frameRef} className="relative touch-pan-y touch-pinch-zoom"
             onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}>
             <button type="button" onClick={openLight} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
-              <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer"
+              <CampusPhoto school={id} digest={current.hash} frame="main" key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer"
                 onLoad={() => setLoaded(current.hash)} alt={captionFor(current, captionIndex)} decoding="async"
                 className="aspect-[16/10] w-full max-h-[65vh] object-cover" />
             </button>
@@ -436,7 +438,7 @@ function Album({ id, locale, release }: GalleryProps) {
                 type="button" onClick={() => go(photoIndex)} aria-current={photoIndex === index}
                 aria-label={captionFor(photo, captionIndex)}
                 className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-white/60 transition-colors ${photoIndex === index ? 'border-accent' : 'border-line hover:border-muted'}`}>
-                <img {...imageProps(photo)} referrerPolicy="no-referrer" alt="" loading="lazy" decoding="async"
+                <CampusPhoto school={id} digest={photo.hash} frame="thumb" {...imageProps(photo)} referrerPolicy="no-referrer" alt="" loading="lazy" decoding="async"
                   className="h-full w-full object-cover" />
               </button>
             ))}
@@ -459,7 +461,7 @@ function Album({ id, locale, release }: GalleryProps) {
                 className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">✕</button>
             </div>
             <div ref={lightBody} className="overflow-y-auto">
-              <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={captionFor(current, captionIndex)}
+              <CampusPhoto school={id} digest={current.hash} frame="dialog" key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={captionFor(current, captionIndex)}
                 style={creditLine ? { aspectRatio: Math.min(...photos.map(p => p.width / p.height)) } : undefined}
                 className="max-h-[62dvh] w-full object-contain" />
               {creditLine}
