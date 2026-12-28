@@ -57,6 +57,9 @@ function Album({ id, locale, release }: GalleryProps) {
   const galleryRef = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const lightPrevRef = useRef<HTMLButtonElement>(null);
+  const lightNextRef = useRef<HTMLButtonElement>(null);
   const captionProbe = useRef<HTMLDivElement>(null);
   const [captionBelow, setCaptionBelow] = useState(false);
   const lightRef = useRef<HTMLDialogElement>(null);
@@ -237,7 +240,7 @@ function Album({ id, locale, release }: GalleryProps) {
           {item.author}{item.license && <> · {item.license}</>}
         </span>
       ))}
-      {credit && <p className="col-start-1 row-start-1">
+      {credit && <p data-photo-credit className="col-start-1 row-start-1">
         <a href={credit.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.author}</a>
         {credit.license && <> · <a href={credit.licenseUrl} target="_blank" rel="noreferrer"
           className="underline underline-offset-4">{credit.license}</a></>}
@@ -266,9 +269,18 @@ function Album({ id, locale, release }: GalleryProps) {
   }
 
   function onKeyDown(event: React.KeyboardEvent) {
-    if (!multiple) return;
-    if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
-    else if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
+    const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+    if (!multiple || !step) return;
+    event.preventDefault();
+    // A credit link can disappear on the next slide. Move focus while it
+    // still belongs to this gallery, keeping the dialog's focus trap intact.
+    if (event.target instanceof HTMLAnchorElement && event.target.closest('[data-photo-credit]')) {
+      const button = lightRef.current?.open
+        ? (step < 0 ? lightPrevRef : lightNextRef)
+        : (step < 0 ? arrowRef : nextRef);
+      button.current?.focus({ preventScroll: true });
+    }
+    go(index + step);
   }
 
   function onTouchStart(event: React.TouchEvent) {
@@ -321,7 +333,7 @@ function Album({ id, locale, release }: GalleryProps) {
                 className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-ink/55 text-2xl text-white backdrop-blur-sm hover:bg-ink/75">
                 ‹
               </button>
-              <button type="button" onClick={() => go(index + 1)} aria-label={t.next}
+              <button ref={nextRef} type="button" onClick={() => go(index + 1)} aria-label={t.next}
                 className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-ink/55 text-2xl text-white backdrop-blur-sm hover:bg-ink/75">
                 ›
               </button>
@@ -391,10 +403,10 @@ function Album({ id, locale, release }: GalleryProps) {
           <div className="flex max-h-[92dvh] flex-col">
             <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3">
               {multiple && <div className="flex items-center gap-3">
-                <button type="button" onClick={() => go(index - 1)} aria-label={t.prev}
+                <button ref={lightPrevRef} type="button" onClick={() => go(index - 1)} aria-label={t.prev}
                   className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">←</button>
                 <span aria-live="polite" aria-atomic="true" className="text-sm tabular-nums">{index + 1} / {photos.length}</span>
-                <button type="button" onClick={() => go(index + 1)} aria-label={t.next}
+                <button ref={lightNextRef} type="button" onClick={() => go(index + 1)} aria-label={t.next}
                   className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">→</button>
               </div>}
               <button type="button" onClick={closeLight} aria-label={t.close}
