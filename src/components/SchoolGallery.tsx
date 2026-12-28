@@ -55,6 +55,7 @@ function Album({ id, locale, release }: GalleryProps) {
   const [hidden, setHidden] = useState(true);
   const [inView, setInView] = useState(false);
   const galleryRef = useRef<HTMLElement>(null);
+  const pendingFocus = useRef<{ node: HTMLElement; next?: HTMLElement } | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -69,6 +70,42 @@ function Album({ id, locale, release }: GalleryProps) {
   const t = labels[locale];
   const captionIndex = locale === 'zh' ? 0 : locale === 'ja' ? 2 : 1;
   const apiBase = import.meta.env.PUBLIC_CAMPUS_API_BASE ?? '';
+
+  // Capture only for asynchronous replacement or removal, never for a
+  // carousel advance. A school change unmounts this Album and its snapshot.
+  function rememberFocus() {
+    const gallery = galleryRef.current;
+    const node = document.activeElement;
+    pendingFocus.current = null;
+    if (!gallery || !(node instanceof HTMLElement) || !gallery.contains(node)) return;
+    const headings = gallery.closest('main')?.querySelectorAll<HTMLElement>('h2') ?? [];
+    const next = Array.from(headings).find(h => !gallery.contains(h) &&
+      (gallery.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING));
+    pendingFocus.current = { node, next };
+  }
+
+  useLayoutEffect(() => {
+    const previous = pendingFocus.current;
+    pendingFocus.current = null;
+    const dialog = lightRef.current;
+    if (!galleryRef.current) setLightOpen(false);
+    if (!previous || previous.node.isConnected || !document.hasFocus() ||
+        (document.activeElement !== document.body && document.activeElement !== dialog)) return;
+    const target = dialog?.open
+      ? lightNextRef.current ?? dialog.querySelector('button')
+      : nextRef.current ?? frameRef.current?.querySelector('button');
+    if (target) {
+      target.focus({preventScroll: true});
+    } else if (previous.next?.isConnected) {
+      // The entire album vanished. Continue at the next school section.
+      const heading = previous.next;
+      if (!heading.hasAttribute('tabindex')) {
+        heading.tabIndex = -1;
+        heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), {once:true});
+      }
+      heading.focus();
+    }
+  }, [manifest, failed]);
 
   useEffect(() => {
     if (!/^Q[1-9]\d*$/.test(id)) return;
@@ -105,10 +142,16 @@ function Album({ id, locale, release }: GalleryProps) {
         const response = await fetch(origin+'/api/campus/v1/updates/'+id, {
           credentials:'omit', cache:'no-store', signal:AbortSignal.any([controller.signal,AbortSignal.timeout(10000)])
         });
-        if (response.status === 404 && !cancelled) setManifest(base);
+        if (response.status === 404 && !cancelled) {
+          rememberFocus();
+          setManifest(base);
+        }
         if (!response.ok) return;
         const delta = await response.json();
-        if (!cancelled) setManifest(mergeCampusUpdates(base,delta,id,release));
+        if (!cancelled) {
+          rememberFocus();
+          setManifest(mergeCampusUpdates(base,delta,id,release));
+        }
       } catch { /* keep the last valid gallery */ }
       finally { busy = false; }
     }
@@ -255,7 +298,10 @@ function Album({ id, locale, release }: GalleryProps) {
       src: cdn ? `https://cdn.knogen.com:10444/buckets/unirank-campus/${id}/${photo.hash}.webp` : photo.url,
       onError: () => {
         if (cdn && !photo.streamed) setLocalOnly(previous => new Set(previous).add(photo.url));
-        else setFailed(previous => new Set(previous).add(photo.hash));
+        else {
+          rememberFocus();
+          setFailed(previous => new Set(previous).add(photo.hash));
+        }
       },
     };
   }
