@@ -37,7 +37,7 @@ npm run preview
 
 中英文详情页在浏览器中按学校 QID 请求 `GET https://api.unirank.net/api/v1/schools/{QID}/news`。如需使用其他接口，在启动或构建前设置 `PUBLIC_NEWS_API_BASE` 为可公开的服务地址（不含 `/api/v1`）。跨域服务需允许页面来源，浏览器不发送凭据。构建不请求新闻，也没有静态新闻回退。
 
-新闻按发布时间倒序显示最多八条，区分校方和媒体，保留原文标题、语言、来源、UTC 日期与原文链接。接口不可用、返回其他学校的数据或没有有效条目时隐藏该区块。可用 `/zh/university/Q13371/#news`（哈佛）或 `/en/university/?id=Q49108#news`（MIT）直达有新闻的学校。
+新闻按发布时间倒序显示最多五条，区分校方和媒体，保留原文标题、语言、来源、UTC 日期与原文链接。接口不可用、返回其他学校的数据或没有有效条目时隐藏该区块。可用 `/zh/university/Q13371/#news`（哈佛）或 `/en/university/?id=Q49108#news`（MIT）直达有新闻的学校。
 
 ## 重新导出
 

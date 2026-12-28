@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { differenceInCalendarDays, startOfTomorrow } from 'date-fns';
 import type { Locale } from '../lib/catalog-types';
-import { Newspaper } from 'lucide-react';
 
 type NewsLocale = Locale | 'ja';
 type NewsItem = {
@@ -47,7 +46,6 @@ function validItem(value: unknown): value is NewsItem {
 }
 
 type NewsPage = { items: NewsItem[]; nextCursor?: string };
-const MAX_NEWS_ITEMS = 8;
 
 export async function loadNews(id: string, apiBase: string, signal: AbortSignal, cursor?: string): Promise<NewsPage | null> {
   if (!/^Q[1-9]\d*$/.test(id)) return null;
@@ -83,12 +81,9 @@ export function appendPage(page: NewsPage, feed?: Feed): Feed {
     urls.add(item.url);
     items.push(item);
   }
-  items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-  const latest = items.slice(0, MAX_NEWS_ITEMS);
-  const added = latest.length > (feed?.items.length ?? 0);
-  const nextCursor = latest.length < MAX_NEWS_ITEMS && added && page.nextCursor && !used.has(page.nextCursor)
-    ? page.nextCursor : undefined;
-  return { items: latest, nextCursor, used };
+  const added = items.length > (feed?.items.length ?? 0);
+  const nextCursor = added && page.nextCursor && !used.has(page.nextCursor) ? page.nextCursor : undefined;
+  return { items, nextCursor, used };
 }
 
 const labels = {
@@ -156,7 +151,7 @@ export function NewsList({ items, locale, nextCursor, loadPage }: NewsPage & {
   useEffect(() => { firstAdded.current?.focus(); }, [focusItem]);
 
   async function more(button: HTMLButtonElement) {
-    if (!loadPage || feed.items.length >= MAX_NEWS_ITEMS || !feed.nextCursor || pending.current) return;
+    if (!loadPage || !feed.nextCursor || pending.current) return;
     const controller = new AbortController();
     pending.current = controller;
     setStatus('loading');
@@ -174,7 +169,7 @@ export function NewsList({ items, locale, nextCursor, loadPage }: NewsPage & {
   }
 
   // Keep the featured image and the #news scroll target tied to the first page.
-  const candidate = feed.items.find(licensed);
+  const candidate = items.find(licensed);
   const [loaded, setLoaded] = useState('');
   const path = candidate?.image?.path;
   useEffect(() => {
@@ -224,7 +219,6 @@ export function NewsList({ items, locale, nextCursor, loadPage }: NewsPage & {
         <span className="mt-2 flex flex-wrap min-w-0 items-baseline gap-2 text-xs leading-5 text-muted sm:gap-3">
           <time dateTime={item.publishedAt} title={dates.format(new Date(item.publishedAt))}
             className="shrink-0 whitespace-nowrap font-semibold text-accent tabular-nums">{relativeDay(item.publishedAt, locale, now)}</time>
-          <cite className="min-w-0 not-italic wrap-anywhere">{item.source}</cite>
           {author && <bdi data-news-author className="min-w-0 wrap-anywhere">{author}</bdi>}
           {!translated && !sameLanguage && <span className="min-w-0 wrap-anywhere">{languages.of(original.baseName) || item.language}</span>}
         </span>
@@ -235,11 +229,9 @@ export function NewsList({ items, locale, nextCursor, loadPage }: NewsPage & {
 
   const rest = feed.items.filter(item => item !== lead);
   return (
-    <section id="news" data-school-section={copy.heading} ref={section} className="border-t border-line py-9" aria-label={copy.heading}
+    <section id="news" ref={section} className="border-t border-line py-9" aria-label={copy.heading}
       data-layout={lead ? 'feature' : 'digest'}>
-      <h2 className="mb-5 border-b-2 border-ink pb-4 text-lg font-semibold">
-        <Newspaper className="school-icon" aria-hidden="true" />{copy.heading}
-      </h2>
+      <h2 className="mb-5 border-b-2 border-ink pb-4 text-lg font-semibold">{copy.heading}</h2>
       <div className={lead && rest.length ? 'grid gap-6 md:grid-cols-2 md:gap-10' : ''}>
         {lead?.image && <figure className="min-w-0 max-w-2xl">
           {story(lead, true)}
@@ -257,7 +249,7 @@ export function NewsList({ items, locale, nextCursor, loadPage }: NewsPage & {
       <span role="status" className="sr-only">
         {status === 'idle' ? feed.used.size > 0 && copy.count(feed.items.length) : copy[status]}
       </span>
-      {feed.items.length < MAX_NEWS_ITEMS && feed.nextCursor && loadPage && <div className="mt-4 flex justify-center">
+      {feed.nextCursor && loadPage && <div className="mt-4 flex justify-center">
         <button type="button" aria-disabled={status === 'loading'} onClick={event => more(event.currentTarget)}
           className="min-h-11 rounded border border-line px-4 py-2 text-sm font-semibold text-accent hover:underline">
           {status === 'loading' || status === 'retry' ? copy[status] : copy.more}

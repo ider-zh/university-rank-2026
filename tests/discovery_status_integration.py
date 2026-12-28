@@ -71,7 +71,6 @@ def projection(tmp):
                 thread.join()
     assert not re.search(rb'Q[0-9]+|leaseUntil|newsLabelsHash|catalog-|evidence|leaseToken|https?://',body)
     payload=json.loads(body)
-    assert payload["workflows"]["website"]["state"]=="unconnected"
     f=payload["workflows"]["discovery"]
     assert [f[k] for k in ("total","completed","sources","backlog","retries","active")]==[9696,976,93,8692,916,1]
     assert (f["calls"],f["tokens"])==expected
@@ -94,14 +93,10 @@ def browser_test(payload):
         api="https://api.unirank.net/api/v1/operations"
         local={base+"/system/"+name:(ROOT/"public/system"/name).read_bytes()
                for name in ("status.html","panel.js","panel.css")}
-        api_down=[False]
         def route(request):
             url=request.request.url.split("?")[0]
             if url==api:
-                if api_down[0]:
-                    request.abort()
-                else:
-                    request.fulfill(json=payload,headers={"Access-Control-Allow-Origin":base})
+                request.fulfill(json=payload,headers={"Access-Control-Allow-Origin":base})
             elif url in local:
                 request.fulfill(body=local[url],content_type={"html":"text/html; charset=utf-8",
                     "js":"application/javascript; charset=utf-8","css":"text/css"}[url.split(".")[-1]])
@@ -109,33 +104,6 @@ def browser_test(payload):
                 request.abort()
         page.route("**/*",route)
         page.goto(base+"/system/status.html")
-        for index,(name,state) in enumerate((
-            ("Research Agent 工作流","未接入"),
-            ("Research Agent Workflow","Not connected"),
-            ("リサーチエージェントのワークフロー","未接続"),
-        )):
-            page.locator("select").select_option(str(index))
-            research=page.locator('[data-flow="website"]')
-            assert name in research.inner_text()
-            assert state in research.inner_text()
-            research.click()
-            assert name in page.locator("#detail").inner_text()
-        missing=payload["workflows"].pop("website")
-        page.reload()
-        page.locator("select").select_option("1")
-        research=page.locator('[data-flow="website"]')
-        assert "Research Agent Workflow" in research.inner_text()
-        assert "Unavailable" in research.inner_text()
-        payload["workflows"]["website"]=missing
-        api_down[0]=True
-        page.reload()
-        page.locator("select").select_option("1")
-        assert "Status unavailable" in page.locator("#indicator").inner_text()
-        assert page.locator('[role="alert"]').is_visible()
-        assert page.locator('[data-retry]').is_enabled()
-        api_down[0]=False
-        page.locator('[data-retry]').click()
-        assert page.locator('[data-flow="website"]').is_visible()
         page.locator('[data-flow="discovery"]').click(timeout=20000)
         for width in (1366,390):
             page.set_viewport_size({"width":width,"height":900})

@@ -24,31 +24,17 @@ const render = (items, locale) => renderToStaticMarkup(createElement(NewsList, {
 const request = async (qid = id, signal = new AbortController().signal) =>
   (await loadNews(qid, 'https://api.example.org/', signal))?.items ?? [];
 
-test('only the eight newest stories render, and complete feeds do not request older pages', async t => {
+test('pagination needs an explicit cursor, even with exactly 20 articles, and never prefetches', async t => {
   const items = Array.from({ length: 20 }, (_, n) => ({ ...item, url: item.url + n }));
   const loadPage = t.mock.fn();
-  for (const locale of ['zh', 'en', 'ja']) {
+  for (const [locale, label] of [['zh', '查看更早新闻'], ['en', 'View older news'], ['ja', '以前のニュースを見る']]) {
     const html = nextCursor => renderToStaticMarkup(createElement(NewsList, { items, locale, nextCursor, loadPage }));
-    for (const cursor of [undefined, '', 'opaque']) {
-      const rendered = html(cursor);
-      assert.equal((rendered.match(/<time /g) || []).length, 8);
-      assert.doesNotMatch(rendered, /<button|opaque/);
-    }
+    assert.doesNotMatch(html(), /<button/);
+    assert.doesNotMatch(html(''), /<button/);
+    assert.ok(html('opaque').includes(label));
+    assert.doesNotMatch(html('opaque'), /opaque/);
   }
   assert.equal(loadPage.mock.callCount(), 0);
-});
-
-test('page accumulation keeps the newest eight items and stops pagination at the cap', () => {
-  const items = Array.from({ length: 10 }, (_, n) => ({
-    ...item, title: 'Story ' + n, url: item.url + n,
-    publishedAt: `2026-11-${String(n + 1).padStart(2, '0')}T00:00:00Z`,
-  }));
-  const first = appendPage({ items: items.slice(0, 5), nextCursor: 'page-2' });
-  const latest = appendPage({ items: items.slice(5), nextCursor: 'page-3' }, first);
-  assert.deepEqual(latest.items.map(story => story.title), [
-    'Story 9', 'Story 8', 'Story 7', 'Story 6', 'Story 5', 'Story 4', 'Story 3', 'Story 2',
-  ]);
-  assert.equal(latest.nextCursor, undefined);
 });
 
 test('older pages encode the opaque cursor, validate school and preserve the original feed on failure', async t => {
@@ -225,20 +211,4 @@ test('summaries use the site locale, preserve bylines, and leave no placeholders
   }
   assert.doesNotMatch(render([{...article,summaryTranslations:null}], 'zh'), /data-news-summary/);
   assert.doesNotMatch(render([{...article,summary:undefined}], 'ja'), /data-news-summary/);
-});
-
-test('the first eight stay in order with summaries and bylines', () => {
-  const rows = Array.from({length: 10}, (_, i) => ({
-    ...item, title: 'Headline ' + i, url: item.url + i,
-    source: 'Publisher ' + i, author: 'Writer ' + i, summary: 'Summary ' + i,
-  }));
-  for (const count of [1, 2, 5, 8, 10]) {
-    const html = render(rows.slice(0, count), 'en');
-    assert.equal((html.match(/<time /g) || []).length, Math.min(count,8));
-    assert.deepEqual(html.match(/Headline [0-9]/g), rows.slice(0, Math.min(count,8)).map(row => row.title));
-    assert.deepEqual(html.match(/Summary [0-9]/g), rows.slice(0, Math.min(count,8)).map(row => row.summary));
-    assert.match(html, /Writer 0/);
-    assert.match(html, /Publisher 0/);
-  }
-  assert.doesNotMatch(render([{...rows[0], summary: undefined}], 'en'), /data-news-summary/);
 });

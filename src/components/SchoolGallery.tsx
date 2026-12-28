@@ -3,7 +3,6 @@ import { campusDisplay } from '../lib/campus-display.mjs';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { mergeCampusUpdates, readManifest, captionFor } from '../lib/campus.mjs';
 import { nearbyCredit } from '../lib/nearby-credits.mjs';
-import { Images } from 'lucide-react';
 import type { Locale } from '../lib/catalog-types';
 
 type Photo = {
@@ -64,9 +63,6 @@ function Album({ id, locale, release }: GalleryProps) {
   const nextRef = useRef<HTMLButtonElement>(null);
   const lightPrevRef = useRef<HTMLButtonElement>(null);
   const lightNextRef = useRef<HTMLButtonElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
-  const closeButton = useRef<HTMLButtonElement>(null);
-  const lightStrip = useRef<HTMLDivElement>(null);
   const captionProbe = useRef<HTMLDivElement>(null);
   const [captionBelow, setCaptionBelow] = useState(false);
   const lightRef = useRef<HTMLDialogElement>(null);
@@ -197,21 +193,6 @@ function Album({ id, locale, release }: GalleryProps) {
   useLayoutEffect(() => {
     if (lightOpen && lightBody.current) lightBody.current.scrollTop = 0;
   }, [lightOpen, current?.hash]);
-  useEffect(() => {
-    const strip = lightStrip.current;
-    if (!lightOpen || !strip) return;
-    const reveal = () => {
-      const thumb = strip.querySelector<HTMLButtonElement>('[aria-current=true]');
-      if (!thumb || !strip.clientWidth) return;
-      const offset = thumb.getBoundingClientRect().left - strip.getBoundingClientRect().left;
-      strip.scrollLeft += offset + (thumb.offsetWidth - strip.clientWidth) / 2;
-      if (strip.contains(document.activeElement)) thumb.focus({preventScroll:true});
-    };
-    reveal();
-    const observer = new ResizeObserver(reveal);
-    observer.observe(strip);
-    return () => observer.disconnect();
-  }, [lightOpen, index, count]);
 
   const multiple = count > 1;
   // Measure the overlay hit box, including its gradient padding. Neither the
@@ -313,31 +294,6 @@ function Album({ id, locale, release }: GalleryProps) {
   );
   const go = (next: number) => setIndex((next + count) % count);
 
-  useEffect(() => {
-    const button = closeButton.current;
-    if (!lightOpen || !button) return;
-    let touch: number | undefined;
-    const begin = (event: TouchEvent) => {
-      touch = event.touches.length === 1 ? event.touches[0].identifier : undefined;
-      if (touch !== undefined && event.cancelable) event.preventDefault();
-    };
-    const finish = (event: TouchEvent) => {
-      const point = event.changedTouches[0];
-      if (!point || point.identifier !== touch) return;
-      touch = undefined;
-      if (event.cancelable) event.preventDefault();
-      const box = button.getBoundingClientRect();
-      if (!event.touches.length && point.clientX >= box.left && point.clientX <= box.right
-        && point.clientY >= box.top && point.clientY <= box.bottom) lightRef.current?.close();
-    };
-    button.addEventListener('touchstart', begin, {passive:false});
-    button.addEventListener('touchend', finish, {passive:false});
-    return () => {
-      button.removeEventListener('touchstart', begin);
-      button.removeEventListener('touchend', finish);
-    };
-  }, [lightOpen]);
-
   function imageProps(photo: Photo) {
     const cdn = photo.streamed || (id === 'Q13371' && !manifest?.preview && !localOnly.has(photo.url));
     return {
@@ -394,17 +350,15 @@ function Album({ id, locale, release }: GalleryProps) {
   function onTouchCancel() { setTouching(false); touchStart.current = null; }
 
   return (
-    <section id="gallery" data-school-section={t.heading} ref={galleryRef} aria-label={t.heading} className="border-t border-line py-9" onKeyDown={onKeyDown}
+    <section id="gallery" ref={galleryRef} aria-label={t.heading} className="border-t border-line py-9" onKeyDown={onKeyDown}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold"><Images className="school-icon" aria-hidden="true" />{t.heading}</h2>
+        <h2 className="text-lg font-semibold">{t.heading}</h2>
         {multiple && (
           <button type="button" onClick={() => { setPaused(!stopped); setReduced(false); setKeyboardFocus(false); }}
-            className="ml-auto inline-grid min-h-10 min-w-0 max-w-full grid-cols-[1em_minmax(0,1fr)] items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-surface">
+            className="ml-auto inline-grid min-h-10 grid-cols-[1em_auto] items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-white">
             <span aria-hidden="true">{stopped ? '▶' : 'Ⅱ'}</span>
-            <span aria-hidden="true" data-label={playback[locale].pause}
-              className="invisible col-start-2 row-start-1 min-w-0 wrap-anywhere after:content-[attr(data-label)]" />
-            <span className="col-start-2 row-start-1 min-w-0 wrap-anywhere">
+            <span className={locale === 'ja' ? 'min-w-[12em]' : locale === 'en' ? 'min-w-[8em]' : 'min-w-[4em]'}>
               {stopped ? playback[locale].play : playback[locale].pause}
             </span>
           </button>
@@ -414,21 +368,21 @@ function Album({ id, locale, release }: GalleryProps) {
 
       <div onFocus={event => setKeyboardFocus(event.target.matches(':focus-visible'))}
         onPointerDown={() => setKeyboardFocus(false)}>
-        <div className="relative overflow-hidden rounded-xl border border-line bg-night">
+        <div className="relative overflow-hidden rounded-xl border border-line bg-ink">
           <div ref={frameRef} className="relative touch-pan-y touch-pinch-zoom"
             onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}>
-            <button ref={opener} type="button" onClick={openLight} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
+            <button type="button" onClick={openLight} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
               <CampusPhoto school={id} digest={current.hash} frame="main" key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer"
                 onLoad={() => setLoaded(current.hash)} alt={captionFor(current, captionIndex)} decoding="async"
                 className="aspect-[16/10] w-full max-h-[65vh] object-cover" />
             </button>
             {multiple && <>
               <button ref={arrowRef} type="button" onClick={() => go(index - 1)} aria-label={t.prev}
-                className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-night/75 text-2xl text-white backdrop-blur-sm hover:bg-night/90">
+                className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-ink/55 text-2xl text-white backdrop-blur-sm hover:bg-ink/75">
                 ‹
               </button>
               <button ref={nextRef} type="button" onClick={() => go(index + 1)} aria-label={t.next}
-                className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-night/75 text-2xl text-white backdrop-blur-sm hover:bg-night/90">
+                className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-ink/55 text-2xl text-white backdrop-blur-sm hover:bg-ink/75">
                 ›
               </button>
               <div ref={captionProbe} aria-hidden="true" className="invisible absolute hidden sm:inset-x-0 sm:block" style={{top: 0}}>
@@ -492,11 +446,8 @@ function Album({ id, locale, release }: GalleryProps) {
         </>}
 
         {/* Lightbox dialog */}
-        <dialog ref={lightRef} onClose={() => {
-            setLightOpen(false);
-            opener.current?.focus({preventScroll:true});
-          }}
-          className="gallery-dialog w-[min(880px,94vw)] max-h-[92dvh] text-white" aria-labelledby="gallery-detail">
+        <dialog ref={lightRef} onClose={() => setLightOpen(false)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}
+          className="gallery-dialog touch-pan-y touch-pinch-zoom w-[min(880px,94vw)] max-h-[92dvh] text-white" aria-labelledby="gallery-detail">
           <div className="flex max-h-[92dvh] flex-col">
             <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3">
               {multiple && <div className="flex items-center gap-3">
@@ -506,20 +457,9 @@ function Album({ id, locale, release }: GalleryProps) {
                 <button ref={lightNextRef} type="button" onClick={() => go(index + 1)} aria-label={t.next}
                   className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">→</button>
               </div>}
-              <button ref={closeButton} type="button" onClick={closeLight} aria-label={t.close}
+              <button type="button" onClick={closeLight} aria-label={t.close}
                 className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">✕</button>
             </div>
-            {multiple && lightOpen && (
-              <div className="light-thumbnails" ref={lightStrip} role="group" aria-label={t.thumbs}>
-                {photos.map((photo, i) => (
-                  <button key={photo.hash} type="button" onClick={() => go(i)} aria-current={i === index}
-                    tabIndex={i === index ? 0 : -1} aria-label={`${i + 1} / ${count} · ${captionFor(photo, captionIndex)}`}>
-                    <CampusPhoto school={id} digest={photo.hash} frame="thumb" {...imageProps(photo)}
-                      referrerPolicy="no-referrer" alt="" loading="lazy" decoding="async" />
-                  </button>
-                ))}
-              </div>
-            )}
             <div ref={lightBody} className="overflow-y-auto">
               <CampusPhoto school={id} digest={current.hash} frame="dialog" key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={captionFor(current, captionIndex)}
                 style={creditLine ? { aspectRatio: Math.min(...photos.map(p => p.width / p.height)) } : undefined}

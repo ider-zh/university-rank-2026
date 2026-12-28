@@ -1,17 +1,11 @@
-import SchoolMetrics from './SchoolMetrics';
-import SchoolContents from './SchoolContents';
-import AlumniBody from './AlumniBody';
-import { displayRank } from '../lib/school-detail.mjs';
 import { bindAlumni } from "../scripts/alumni";
 import { useEffect, useRef, useState } from "react";
 import Infobox from "./Infobox";
 import SchoolHeader, { type Introduction } from "./SchoolHeader";
 import type { Overview } from './SchoolOverview';
 import SchoolNews from './SchoolNews';
-import SchoolCourses from './SchoolCourses';
 import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
-import SchoolDegrees from './SchoolDegrees';
 import Gaokao from './Gaokao';
 import SchoolProfileView from './SchoolProfile';
 import { profileDisplayName, requestSchoolProfile } from '../lib/school-profile.mjs';
@@ -21,6 +15,8 @@ import { gaokaoAllowed } from '../lib/gaokao-gate.mjs';
 import { browserProfileApiBase } from '../lib/runtime-config.mjs';
 import { labels, type Language } from '../lib/gaokao-copy';
 import {
+  METRICS,
+  metricLabels,
   type CatalogDetail,
   type Locale,
   type UniversityMedia,
@@ -36,7 +32,6 @@ type Props = {
   introductionIds?: string[];
   alumniIds?: string[];
   alumniBase?: string;
-  socialVersions: Record<string, string>;
 };
 
 export default function UniversityDetail(props: Props) {
@@ -46,10 +41,6 @@ export default function UniversityDetail(props: Props) {
       const query = new URLSearchParams(location.search);
       const id = query.get('id') || '';
       const code = id ? '' : query.get('school') || '';
-      if (id && ['Q13371','Q41506','Q34433','Q16952','Q16955','Q738236'].includes(id)) {
-        location.replace(`/${props.locale}/university/${id}/${location.hash}`);
-        return;
-      }
       if (schoolByCode(code)) {
         location.replace(profilePath(props.locale, code, query));
         return;
@@ -63,28 +54,6 @@ export default function UniversityDetail(props: Props) {
   if (!route) return null;
   if (route.code) return <AdmissionProfile key={route.code} code={route.code} locale={props.locale} />;
   return <CatalogProfile key={route.id} {...props} id={route.id} />;
-}
-
-const queryMessages = {
-  zh: { loading: '正在加载大学资料…', missing: '请从排名列表选择一所大学。', failed: '请重试加载大学资料。' },
-  en: { loading: 'Loading university details…', missing: 'Choose a university from the rankings.', failed: 'Please try loading the university details again.' },
-  ja: { loading: '大学情報を読み込んでいます…', missing: 'ランキングから大学を選択してください。', failed: '大学情報をもう一度読み込んでください。' },
-};
-
-function SchoolLoading({ message }: { message: string }) {
-  const [slow, setSlow] = useState(false);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSlow(true), 300);
-    return () => window.clearTimeout(timer);
-  }, []);
-  return (
-    <div role="status" aria-atomic="true">
-      {slow && <div className="school-loading">
-        <span aria-hidden="true" />
-        {message}
-      </div>}
-    </div>
-  );
 }
 
 function AdmissionProfile({ code, locale }: { code:string; locale:Language }) {
@@ -112,9 +81,9 @@ function AdmissionProfile({ code, locale }: { code:string; locale:Language }) {
     return () => { active = false; };
   }, [code, locale, attempt]);
   if (failed) return <button className="block py-10 underline" onClick={() => { setFailed(false); retry(i => i+1); }}>{t.retry}</button>;
-  if (!title) return <SchoolLoading message={t.loading} />;
+  if (!title) return <p role="status" className="py-10">{t.loading}</p>;
   return <>
-    <header className="my-8 border-b-4 border-accent bg-night p-8 text-white">
+    <header className="my-8 border-b-4 border-accent bg-ink p-8 text-white">
       <p className="mb-4 text-sm">{t.profile}</p>
       <h1 className="display text-4xl" lang="zh">{title}</h1>
     </header>
@@ -127,21 +96,23 @@ function Alumni({ id, base, language }: {id:string; base:string; language:Langua
   useEffect(() => {
     if (ref.current) return bindAlumni(ref.current);
   }, [id,base]);
-  return <section id="alumni" className="border-t border-line py-9">
-    <details ref={ref} className="group" open data-alumni data-school={id} data-url={`${base}/universities/${id}/alumni.json`}
+  const zh = language==='zh', ja = language==='ja';
+  return <section className="border-t border-line py-9">
+    <details ref={ref} open data-alumni data-url={`${base}/universities/${id}/alumni.json`}
       data-locale={language} data-release={base.split('/').pop()}>
-      <AlumniBody locale={language} />
+      <summary className="cursor-pointer py-2 text-lg font-semibold">{zh?'校友与人物':ja?'卒業生と人物':'Alumni & people'}</summary>
+      <div data-status role="status" aria-live="polite" className="py-6 text-sm text-muted" />
+      <button data-retry type="button" hidden className="mb-6 rounded border border-line px-4 py-2 text-sm">{zh?'重新加载':ja?'再読み込み':'Try again'}</button>
+      <div data-people className="alumni-grid mt-4" />
     </details>
   </section>;
 }
 
-function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:language, baseUrl, release, mediaUrl, introductionIds = EMPTY_INTRODUCTION_IDS }: Props & {id:string}) {
+function CatalogProfile({ id, alumniIds, alumniBase, locale:language, baseUrl, release, mediaUrl, introductionIds = EMPTY_INTRODUCTION_IDS }: Props & {id:string}) {
   const locale: Locale = language === 'ja' ? 'en' : language;
   const zh = locale === "zh";
   const [data, setData] = useState<CatalogDetail | null>(null);
-  const copy = queryMessages[language];
-  const validId = /^Q[1-9]\d*$/.test(id);
-  const [error, setError] = useState<'failed' | 'missing'>();
+  const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [media, setMedia] = useState<UniversityMedia | null>(null);
   const [introduction, setIntroduction] = useState<Introduction | null>(null);
@@ -153,8 +124,16 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
     document.documentElement.dataset.profileLoad = profileState;
   },[profileState]);
   useEffect(() => {
-    if (!validId) return;
+    if (!/^Q[1-9]\d*$/.test(id)) {
+      setError(
+        zh
+          ? "请从排名列表选择一所大学。"
+          : "Choose a university from the rankings.",
+      );
+      return;
+    }
     const controller = new AbortController();
+    setError("");
     setMedia(null);
     setIntroduction(null);
     setOverview(null);
@@ -197,28 +176,43 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
           !value.profiles?.[locale]
         )
           throw new Error("invalid");
-        if (controller.signal.aborted) return;
         setData(value);
         document.title = `${value.profiles[locale].name} · UniRank`;
       })
       .catch((error) => {
-        if (!controller.signal.aborted) setError(error.message === 'missing' ? 'missing' : 'failed');
+        if (error.name !== "AbortError")
+          setError(
+            error.message === "missing"
+              ? zh
+                ? "该记录不在当前学校收录名单中。"
+                : "This record is not in the current university selection."
+              : zh
+                ? "详情加载失败，请重试。"
+                : "Unable to load the university. Please retry.",
+          );
       });
     return () => controller.abort();
-  }, [id, validId, locale, baseUrl, mediaUrl, release, attempt, introductionIds]);
-  if (!validId || error)
+  }, [id, locale, baseUrl, mediaUrl, release, attempt, zh, introductionIds]);
+  if (error)
     return (
       <section className="py-16">
-        <p role="alert" className="mb-5">{copy[error ?? 'missing']}</p>
-        {error === 'failed' && <button
+        <p role="alert" className="mb-5">
+          {error}
+        </p>
+        <button
           className="rounded border border-line px-4 py-2"
-          onClick={() => { setError(undefined); setAttempt(n => n + 1); }}
+          onClick={() => setAttempt((n) => n + 1)}
         >
-          {labels(language).retry}
-        </button>}
+          {zh ? "重试" : "Retry"}
+        </button>
       </section>
     );
-  if (!data) return <SchoolLoading message={copy.loading} />;
+  if (!data)
+    return (
+      <p role="status" className="py-16 text-muted">
+        {zh ? "正在加载大学资料…" : "Loading university details…"}
+      </p>
+    );
   const u = data.university,
     p = data.profiles[locale];
   // Japanese pages keep catalog prose in English and take the introduction and
@@ -234,18 +228,14 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
     ? new Intl.DisplayNames([language], { type: "region" }).of(u.countryCode)
     : "";
   const school = schoolFor(u.id);
-  const rank = displayRank(u);
   return (
     <>
       <SchoolHeader name={heroName} id={u.id} englishName={u.names.en} country={country || ""}
-        qid={id} rank={rank} socialVersion={socialVersions[id]}
-        locale={language} description={shown.description} descriptionLanguage={shown.descriptionLanguage}
+        locale={locale} description={shown.description} descriptionLanguage={shown.descriptionLanguage}
         website={shown.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
         showSummary={false} />
-      <SchoolContents locale={language} />
       <SchoolProfileView profile={schoolProfile} locale={language}
-        catalog={shown} qid={id} release={release} overview={overview} refresh={false} />
-      {u.countryCode === 'CN' && <SchoolDegrees id={u.id} locale={language} />}
+        catalog={shown} qid={id} release={release} overview={overview} />
       {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
         <Gaokao
           school={school}
@@ -254,12 +244,34 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
           profileApiBase={browserProfileApiBase()}
         />
       )}
-      {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={language} />}
-      <Infobox profile={shown} locale={language} mode="rankings-only" />
+      {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={locale} />}
+      <Infobox profile={shown} locale={locale} mode="rankings-only" />
       <SchoolGallery id={u.id} locale={language} release={release} />
       <SchoolNews id={u.id} locale={language} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} />
-      <SchoolCourses id={u.id} locale={language} />
-      <SchoolMetrics university={u} locale={language} rank={rank} />
+      <section className="border-t border-line py-9">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">
+            {zh ? "五维表现" : language === 'ja' ? "五つの指標" : "Academic profile"}
+          </h2>
+          <p className="text-xs text-muted">
+            {zh ? "本站名次" : language === 'ja' ? "サイト順位" : "Site rank"} {u.siteRank ?? u.sourceRank} ·{" "}
+            {zh ? "综合分" : language === 'ja' ? "総合スコア" : "Score"} {(u.sourceScore * 100).toFixed(2)}
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+          {METRICS.map((key) => (
+            <div
+              key={key}
+              className="rounded-lg border border-line bg-white/60 p-5"
+            >
+              <p className="text-xs text-muted">{metricLabels[language][key]}</p>
+              <p className="display mt-3 text-3xl">
+                {(u.metrics[key] * 100).toFixed(2)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
       {alumniBase && alumniIds?.includes(id) && <Alumni id={id} base={alumniBase} language={language} />}
     </>
   );
