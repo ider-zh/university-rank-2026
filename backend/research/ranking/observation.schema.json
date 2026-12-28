@@ -1,0 +1,559 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UniRank research observation 2.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ob\\.[a-f0-9]{64}$"
+    },
+    "schema": {
+      "const": "research.observation/2.0.0"
+    },
+    "qid": {
+      "type": "string",
+      "pattern": "^Q[1-9][0-9]*$"
+    },
+    "metric": {
+      "enum": [
+        "students.headcount",
+        "students.undergraduate",
+        "students.masters",
+        "students.doctoral",
+        "students.postgraduate",
+        "students.international",
+        "students.fte",
+        "faculty.headcount",
+        "faculty.full_time",
+        "faculty.fte",
+        "staff.headcount",
+        "finance.endowment_balance",
+        "finance.budget_total",
+        "finance.budget_income",
+        "finance.budget_expenditure",
+        "finance.revenue",
+        "finance.public_grant",
+        "finance.donation_income",
+        "finance.expenditure",
+        "finance.research_expenditure"
+      ]
+    },
+    "definition": {
+      "const": "v1"
+    },
+    "scope": {
+      "enum": [
+        "institution",
+        "unit"
+      ]
+    },
+    "period": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "precision": {
+              "const": "year"
+            },
+            "year": {
+              "type": "integer",
+              "minimum": 1700,
+              "maximum": 2100
+            },
+            "endYear": {
+              "type": "integer",
+              "minimum": 1700,
+              "maximum": 2100
+            },
+            "source": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "precision",
+            "year",
+            "endYear",
+            "source"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "precision": {
+              "const": "year_span"
+            },
+            "startYear": {
+              "type": "integer",
+              "minimum": 1700,
+              "maximum": 2100
+            },
+            "endYear": {
+              "type": "integer",
+              "minimum": 1700,
+              "maximum": 2100
+            },
+            "source": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "precision",
+            "startYear",
+            "endYear",
+            "source"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "precision": {
+              "enum": [
+                "day",
+                "fiscal_end"
+              ]
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "endYear": {
+              "type": "integer",
+              "minimum": 1700,
+              "maximum": 2100
+            },
+            "source": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "precision",
+            "date",
+            "endYear",
+            "source"
+          ]
+        }
+      ]
+    },
+    "periodRaw": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "unit": {
+      "enum": [
+        "money",
+        "person",
+        "fte"
+      ]
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "raw": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9][0-9., ]*$"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z, -]{1,159}$"
+        }
+      ]
+    },
+    "scale": {
+      "enum": [
+        1,
+        1000,
+        10000,
+        1000000,
+        100000000,
+        1000000000
+      ]
+    },
+    "currency": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      ]
+    },
+    "accountingBasis": {
+      "enum": [
+        null,
+        "budget",
+        "reported_actual",
+        "end_of_period"
+      ]
+    },
+    "review": {
+      "const": "hold"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "textSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^?#\\s]+$"
+        },
+        "origin": {
+          "enum": [
+            "institution",
+            "authority",
+            "repository"
+          ]
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "block": {
+          "type": "string",
+          "pattern": "^s[1-9][0-9]*$"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quote": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 220
+        },
+        "step": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "captured": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sha256",
+        "textSha256",
+        "url",
+        "origin",
+        "page",
+        "block",
+        "offset",
+        "quote",
+        "step",
+        "captured"
+      ]
+    },
+    "quality": {
+      "enum": [
+        "exact",
+        "approximate",
+        "lower_bound",
+        "unknown",
+        "not_applicable",
+        "suppressed"
+      ]
+    },
+    "flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]{1,70}$"
+      }
+    },
+    "missing_reason": {
+      "enum": [
+        "unknown",
+        "not_applicable",
+        "suppressed"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "schema",
+    "qid",
+    "metric",
+    "definition",
+    "scope",
+    "period",
+    "periodRaw",
+    "unit",
+    "value",
+    "raw",
+    "scale",
+    "currency",
+    "accountingBasis",
+    "review",
+    "evidence",
+    "quality",
+    "flags"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "raw": {
+            "const": null
+          },
+          "scale": {
+            "const": 1
+          }
+        },
+        "required": [
+          "missing_reason"
+        ],
+        "oneOf": [
+          {
+            "properties": {
+              "quality": {
+                "const": "unknown"
+              },
+              "missing_reason": {
+                "const": "unknown"
+              }
+            }
+          },
+          {
+            "properties": {
+              "quality": {
+                "const": "not_applicable"
+              },
+              "missing_reason": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          {
+            "properties": {
+              "quality": {
+                "const": "suppressed"
+              },
+              "missing_reason": {
+                "const": "suppressed"
+              }
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "raw": {
+            "type": "string"
+          },
+          "quality": {
+            "enum": [
+              "exact",
+              "approximate",
+              "lower_bound"
+            ]
+          }
+        },
+        "not": {
+          "required": [
+            "missing_reason"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metric": {
+            "enum": [
+              "students.headcount",
+              "students.undergraduate",
+              "students.masters",
+              "students.doctoral",
+              "students.postgraduate",
+              "students.international",
+              "faculty.headcount",
+              "faculty.full_time",
+              "staff.headcount"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "person"
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "accountingBasis": {
+            "const": null
+          },
+          "currency": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metric": {
+            "enum": [
+              "students.fte",
+              "faculty.fte"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "fte"
+          },
+          "accountingBasis": {
+            "const": null
+          },
+          "currency": {
+            "const": null
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metric": {
+            "enum": [
+              "finance.revenue",
+              "finance.public_grant",
+              "finance.donation_income",
+              "finance.expenditure",
+              "finance.research_expenditure"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "money"
+          },
+          "accountingBasis": {
+            "const": "reported_actual"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metric": {
+            "enum": [
+              "finance.endowment_balance"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "money"
+          },
+          "accountingBasis": {
+            "const": "end_of_period"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "metric": {
+            "enum": [
+              "finance.budget_total",
+              "finance.budget_income",
+              "finance.budget_expenditure"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit": {
+            "const": "money"
+          },
+          "accountingBasis": {
+            "const": "budget"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "unit": {
+            "const": "money"
+          },
+          "currency": {
+            "const": null
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "flags": {
+            "contains": {
+              "const": "currency-unverified"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

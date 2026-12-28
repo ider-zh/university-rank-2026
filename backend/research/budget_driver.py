@@ -95,10 +95,10 @@ class Meter(BaseHTTPRequestHandler):
             upstream.close()
 
 
-def prepare(job, seed=True):
+def prepare(job, seed=True, *, ranking=False):
     """Seed only the pinned helper from the authorized SCU installation before dispatch."""
     binary = Path("home/.cache/opencode/bin/rg")
-    installed = BASE.parent / "scu-public-20261226" / binary
+    installed = (BASE.parent.parent if ranking else BASE.parent) / "scu-public-20261226" / binary
     target = job / binary
     expected = "ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2"
     if seed and not target.exists():
@@ -132,11 +132,11 @@ def check_skill(work, output):
     return fingerprint
 
 
-def run(port, live, job, prompt):
+def run(port, live, job, prompt, *, ranking=False):
     work = BASE / "workspace"
     profile = job / "home"
     profile.mkdir(exist_ok=True)
-    options = dict(baseURL=f"http://127.0.0.1:{port}/v1", apiKey=TOKEN, timeout=600000)
+    options = dict(baseURL=f"http://127.0.0.1:{port}/v1", apiKey=TOKEN, timeout=1_150_000 if ranking else 600000)
     config = dict(
         model="newapi/" + MODEL,
         small_model="newapi/" + MODEL,
@@ -172,6 +172,11 @@ def run(port, live, job, prompt):
             }
         },
     )
+    if ranking:
+        # This profile can read only its local, sealed evidence packet.
+        config["permission"].pop("research_search")
+        config["permission"].pop("research_download")
+        config["mcp"]["research"]["command"][3] = str(Path(__file__).with_name("ranking") / "reader.py")
     env = dict(
         HOME=str(profile),
         PATH=f"{profile}/.cache/opencode/bin:/usr/local/bin:/usr/bin:/bin",
@@ -248,7 +253,7 @@ def run(port, live, job, prompt):
             stdout=out,
             stderr=err,
         )
-        until = time.monotonic() + 900
+        until = time.monotonic() + (1300 if ranking else 900)
         startup = time.monotonic() + 180
         while cli.poll() is None:
             if time.monotonic() > until or not Meter.seen and time.monotonic() > startup:
@@ -260,7 +265,7 @@ def run(port, live, job, prompt):
         record(kind="exit", code=cli.wait(timeout=610))
 
 
-def launch(job, prompt, live):
+def launch(job, prompt, live, *, ranking=False):
     global provider, gateway, RUN
     RUN = job / "audit"
     RUN.mkdir(parents=True, exist_ok=True)
@@ -277,11 +282,11 @@ def launch(job, prompt, live):
     ):
         raise RuntimeError("provider mismatch")
     if not live:
-        return run(1, False, job, prompt)
+        return run(1, False, job, prompt, ranking=ranking)
     else:
         with HTTPServer(("127.0.0.1", 0), Meter) as server:
             threading.Thread(target=server.serve_forever, daemon=True).start()
-            run(server.server_port, True, job, prompt)
+            run(server.server_port, True, job, prompt, ranking=ranking)
             server.shutdown()
 
 
