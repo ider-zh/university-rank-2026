@@ -75,7 +75,9 @@ export async function generateReuseAlbums({ rootDir = root, dryRun = false } = {
     const credit = {
       title: row.title,
       source: row.commonsPage,
-      author: row.author,
+      // Keep the spreadsheet escape in CSV, but display this verified account verbatim.
+      author: qid === 'Q1517021' && hash === 'db924aa6cd05c05f4ed1a06e36f52612834cfaf53d87cb2d9df9bcc98670c36e' &&
+        row.author === "'-wuppertaler" ? row.author.slice(1) : row.author,
       license: row.license,
       licenseUrl: String(row.licenseUrl).replace(/^http:\/\/creativecommons\.org\//, 'https://creativecommons.org/'),
     };

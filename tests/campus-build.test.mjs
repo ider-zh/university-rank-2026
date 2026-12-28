@@ -160,3 +160,16 @@ test('production output excludes unlisted WebP hashes and QA badges', { skip }, 
   assert.deepEqual(badgeHits, []);
   assert.equal(existsSync(join(dist, 'campus-qa.html')), false);
 });
+
+test('reused Perth photograph displays the exact original account without the CSV escape', { skip }, async () => {
+  const { release } = await json('src/data/catalog.json');
+  const media = join(dist, 'media', release);
+  const { hero } = await json(join(media, 'universities/Q1517021.json'));
+  const album = await json(join(media, 'campus/Q1517021.json'));
+  const photo = album.photos.find(p => p.hash === hero.sha256);
+  assert.equal(hero.artist, '-wuppertaler');
+  assert.equal(photo.credits[0].author, hero.artist);
+  assert.equal(photo.credits[0].source, hero.sourcePage);
+  assert.equal(photo.credits[0].licenseUrl, hero.licenseUrl);
+  assert.equal(photo.rightsStatus, 'pending-rights');
+});
