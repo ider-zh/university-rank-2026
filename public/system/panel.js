@@ -83,7 +83,7 @@ function agent(key,x){
 const flowNames={
   ranking:'种子院校 · 排名参数|Ranking extraction|ランキング指標の抽出',
   profile:'三语简介与信息框|Profiles & infoboxes|3言語の紹介と情報欄',
-  website:'官网与多源采集|Web research|公式サイト調査',
+  website:'Research Agent 工作流|Research Agent Workflow|リサーチエージェントのワークフロー',
   translation:'新闻三语翻译|News translation|ニュース翻訳',
   discovery:'新闻源发现|News source discovery|ニュース配信元の探索',
   campus:'校园图片发现|Campus photos|キャンパス写真'
@@ -92,7 +92,7 @@ const flowState={...states,backoff:'等待重试|Retry wait|再試行待ち',run
   quarantined:'待核验|Needs verification|確認待ち',deferred:'延后重试|Deferred|再試行待ち',interrupted:'已中断|Interrupted|中断',
   attention:'待处理|Review|要確認',idle:'空闲|Idle|待機',complete:'已结束|Finished|終了',
   stopped:states.down,unconnected:states.pending,done:'已完成|Done|完了',failed:'失败|Failed|失敗',blocked:'阻塞|Blocked|保留'};
-let chosen='campus';
+let chosen='campus',loadState='loading',refreshFailed=false;
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const value=x=>number(x)?fmt(x):'—';
 function taskName(job){
@@ -112,7 +112,7 @@ function flowDetail(key,f={state:'missing'}){
   const info={
     ranking:'全量种子院校 · 按学校去重|All seed universities · unique institutions|全シード大学・大学単位で重複を除外',
     profile:'Wikipedia 正文和信息框 · 中英日|Wikipedia · ZH / EN / JA|Wikipedia 本文・情報欄 · 中英日',
-    website:'初筛后启动深采，尚无独立上报|Deep research follows screening. No feed yet.|選考後に詳細調査。未接続',
+    website:'Research Agent 工作流状态|Research Agent Workflow status|リサーチエージェントの状態',
     translation:'标题与摘要 · 待处理仅计标题|Titles and summaries · title queue only|見出しと要約・待ち件数は見出しのみ',
     discovery:'按院校核验新闻源|News sources checked by university|大学ごとにニュース配信元を確認',
     campus:'持续发布 · 当前补采学校按批次顺序推断|Rolling publication · current school inferred from batch order|随時公開・現在の学校は処理順から推定'
@@ -135,11 +135,10 @@ function flowDetail(key,f={state:'missing'}){
     (number(f.meteredCalls)?' <small> · '+fmt(f.meteredCalls)+' '+t(f.meteredCalls===1?'次调用|call|回の呼び出し':'次调用|calls|回の呼び出し')+'</small>':''):'');
 }
 function workflowView(s){
- const w=s.workflows,m=s.data.model||{};
- if(!w)return '<p>'+t(states.missing)+'</p>';
- const alerts=[],keys=Object.keys(flowNames).filter(k=>w[k]);
+ const w=s.workflows||{},m=s.data.model||{};
+ const alerts=[],keys=Object.keys(flowNames);
  for(const k of keys){
-   const f=w[k];
+   const f=w[k]||{state:'missing'};
    if(f.dailyPartial)alerts.push(t("日常采集部分完成|Daily collection partial|日次収集は一部完了"));
    else if(f.dailyFailed)alerts.push(t('校园图片日常批次失败|Daily photo run failed|写真の日次処理失敗'));
    if(f.publishErrors||f.publishAt&&Date.now()/1000-f.publishAt>600)alerts.push(t('图片发布异常|Photo publishing needs attention|写真公開を確認'));
@@ -155,22 +154,23 @@ function workflowView(s){
  (alerts.length?'<div class="notice">'+alerts.map(a=>'<span>'+a+'</span>').join('')+'</div>':'')+
  '<div class="kpis">'+pair('今日共享 Token|Shared tokens today|本日の共有 Token',value(m.d0))+
  pair('上一完整小时 Token|Last full hour · tokens|直前の1時間 Token',value(m.h1))+
- pair('较前一小时|Hourly change|前時比',delta)+pair('运行中的工作流|Running workflows|実行中のフロー',fmt(keys.filter(k=>w[k].state==='running').length)+' / '+keys.length)+'</div>'+
+ pair('较前一小时|Hourly change|前時比',delta)+pair('运行中的工作流|Running workflows|実行中のフロー',fmt(keys.filter(k=>(w[k]||{state:'missing'}).state==='running').length)+' / '+keys.length)+'</div>'+
  '<div class="monitor"><div class="overview">'+row('<h3>'+t('Agent 工作流|Agent workflows|Agent ワークフロー')+'</h3>','<a href="https://api.unirank.net/api/v1/operations" target="_blank" rel="noopener">API ↗</a>')+
  '<div class="flowline titles"><span>'+t('工作流|Workflow|処理')+'</span><span>'+t('状态|State|状態')+'</span><span>'+t('执行 / 排队|Live / Queue|実行 / 待ち')+'</span><span>Token · 24 h</span><span>'+t('每小时结束数|Hourly results|毎時の終了数')+'</span></div>'+
  keys.map(k=>{
-   const f=w[k],tone=f.state==='running'?'on':['backoff','attention','stopped','missing','stale'].includes(f.state)?'issue':'';
+   const f=w[k]||{state:'missing'},tone=f.state==='running'?'on':['backoff','attention','stopped','missing','stale','unconnected'].includes(f.state)?'issue':'';
    return '<button class="flowline" data-flow="'+k+'" aria-controls="detail" aria-pressed="'+(chosen===k)+'"><b>'+t(flowNames[k])+'</b><span class="'+tone+'">'+t(flowState[f.state]||states.missing)+'</span><span>'+value(f.active)+' / '+value(f.backlog)+'</span><span>'+value(f.tokens)+'</span><span>'+heat(f.hours)+'</span></button>';
  }).join('')+'<p>'+t('选择一行查看任务。色块从左到右为近 24 个整点时段，含本小时。颜色越深，该工作流结束的任务越多。横线表示无数据。|Select a row. Darker cells mean more results within that workflow across 24 hourly bins, including this hour. A dash means unavailable.|行を選択。濃い色ほど各処理の終了数が多く、右端は進行中の時間帯です。横線は未集計です。')+'</p></div>'+
- '<aside id="detail" tabindex="-1">'+flowDetail(chosen,w[chosen])+'</aside></div></section>';
+ '<aside id="detail" tabindex="-1">'+flowDetail(chosen,w[chosen]||{state:'missing'})+'</aside></div></section>';
 }
 main.addEventListener('click',event=>{
+ if(event.target.closest('[data-retry]')){refresh();return}
  const b=event.target.closest('[data-flow]');
  if(!b)return;
  chosen=b.dataset.flow;
  main.querySelectorAll('[data-flow]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
  const detail=document.querySelector('#detail');
- detail.innerHTML=flowDetail(chosen,snapshot.workflows[chosen]);
+ detail.innerHTML=flowDetail(chosen,snapshot.workflows?.[chosen]||{state:'missing'});
  if(matchMedia('(max-width: 960px)').matches)detail.focus();
 });
 
@@ -265,11 +265,21 @@ function render(){
   document.documentElement.lang=['zh-CN','en','ja'][select.value];
   document.title=t(title)+' · UniRank';
   const d=snapshot?.data;
-  indicator.className=d?'':'warn';
-  indicator.textContent=t(d?'已连接|Connected|接続中':'连接中断|Offline|接続切れ');
+  indicator.className=d&&!refreshFailed?'':'warn';
+  indicator.textContent=t(d
+    ?refreshFailed?'状态更新不可用|Status refresh unavailable|状態を更新できません':'已连接|Connected|接続中'
+    :loadState==='loading'?'正在读取状态|Loading status|状態を読み込み中':'状态暂不可用|Status unavailable|状態を取得できません');
   const intro=row('<h1>'+t(title)+'</h1>','<time>'+t('北京时间|Beijing time|北京時間')+' · '+
     (d?date(snapshot.time)+' · ':'')+t('每 30 秒刷新|Refresh every 30s|30秒ごとに更新')+'</time>');
-  if(!d){main.innerHTML=intro+'<h2>'+t(states.missing)+'</h2>';return}
+  if(!d){
+    const loading=loadState==='loading';
+    main.innerHTML=intro+'<section class="card load-state" role="'+(loading?'status':'alert')+'"><h2>'+
+      t(loading?'正在读取工作流状态|Loading workflow status|ワークフロー状態を読み込み中':'状态暂不可用|Status unavailable|状態を取得できません')+
+      '</h2><p>'+t(loading?'正在连接状态记录。|Connecting to current status records.|最新の状態を取得しています。':
+        '状态记录未加载。请重新尝试。|Status records did not load. Retry to check again.|状態を読み込めませんでした。再試行してください。')+
+      '</p>'+(!loading?'<button type="button" class="retry" data-retry>'+t('重新读取|Retry|再読み込み')+'</button>':'')+'</section>';
+    return;
+  }
   const get=k=>d[k]||{state:'missing'};
   const model=get('model'),disc=get('discovery'),tr=get('translation');
   const dispatch=number(snapshot.workflows?.discovery?.coverageAt);
@@ -280,7 +290,9 @@ function render(){
   });
   const activity=Object.keys(labels).filter(k=>number(get(k).last)).sort((a,b)=>get(b).last-get(a).last)
     .map(k=>'<div><time>'+date(get(k).last)+'</time><b>'+t(labels[k])+'</b>'+badge(get(k))+'</div>');
-  main.innerHTML=intro+workflowView(snapshot)+collectionView(snapshot)+
+  main.innerHTML=intro+(refreshFailed?'<div class="notice" role="status"><span>'+
+    t('状态更新暂不可用，继续显示最近读取的记录。|Status refresh is unavailable; showing the last loaded records.|状態を更新できないため、最後に読み込んだ記録を表示しています。')+
+    '</span></div>':'')+workflowView(snapshot)+collectionView(snapshot)+
     '<div class="grid top"><section class="card lead">'+heading(labels.model,model)+
     (model.state==='ok'?'<small>'+t('今日 Token|Tokens today|本日 Token')+'</small><strong>'+fmt(model.d0)+'</strong><small>'+
       t('累计 Token|Total tokens|累計 Token')+'</small><b>'+fmt(model.total)+'</b>'+foot(start(model)+
@@ -312,6 +324,7 @@ function render(){
 }
 
 async function refresh(){
+  if(!snapshot)loadState='loading';
   try{
     const res=await fetch('https://api.unirank.net/api/v1/operations',
       {cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
@@ -319,7 +332,12 @@ async function refresh(){
     const result=await res.json();
     if(result.v!==1||!number(result.time)||!result.data)throw Error();
     snapshot=result;
-  }catch{snapshot=null}
+    loadState='ready';
+    refreshFailed=false;
+  }catch{
+    loadState='error';
+    refreshFailed=true;
+  }
   render();
 }
 select.onchange=render;
