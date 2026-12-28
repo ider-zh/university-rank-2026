@@ -1,6 +1,12 @@
-import { useState } from "react";
-import SchoolLogo from "./SchoolLogo";
-import type { Locale, UniversityMedia } from "../lib/catalog-types";
+import '../styles/school-detail.css';
+import { useEffect, useState } from 'react';
+import { schoolInitial } from '../lib/school-detail.mjs';
+import { ArrowUpRight, Globe2 } from 'lucide-react';
+import type { Locale, UniversityMedia } from '../lib/catalog-types';
+import { requestSocialLinks, validSocialLinks, type SocialLink } from '../lib/school-social.mjs';
+import CampusPhoto from './CampusPhoto';
+import { campusDisplay } from '../lib/campus-display.mjs';
+import { coverCredit } from '../lib/nearby-credits.mjs';
 
 export interface Introduction {
   release: string;
@@ -10,50 +16,101 @@ export interface Introduction {
   sourceUrls: string[];
 }
 
-export default function SchoolHeader({ name, englishName, country, locale,
+const labels = {
+  zh: { overview: '学校概览', site: '学校官网', rank: '本站名次', social: '学校官方账号', open: '在新标签页打开' },
+  en: { overview: 'University overview', site: 'University website', rank: 'Site rank', social: 'Official university accounts', open: 'opens in a new tab' },
+  ja: { overview: '大学概要', site: '大学公式サイト', rank: 'サイト順位', social: '大学公式アカウント', open: '新しいタブで開く' },
+};
+
+function SocialLinks({ qid, version, initial, locale }: {
+  qid: string; version?: string; initial?: SocialLink[]; locale: keyof typeof labels;
+}) {
+  const [result, setResult] = useState<SocialLink[]>([]);
+  useEffect(() => {
+    if (!version) return;
+    const controller = new AbortController();
+    requestSocialLinks(qid, version, controller.signal).then(links => {
+      if (!controller.signal.aborted) setResult(links);
+    });
+    return () => controller.abort();
+  }, [qid, version]);
+  const links = initial ?? result;
+  if (!validSocialLinks(links)) return null;
+  const copy = labels[locale];
+  const names = { youtube: 'YouTube', x: 'X', instagram: 'Instagram', facebook: 'Facebook',
+    bilibili: locale === 'zh' ? '哔哩哔哩' : 'Bilibili', weibo: locale === 'zh' ? '微博' : 'Weibo' };
+  return (
+    <nav aria-label={copy.social} className="school-social">
+      {links.map(({platform, canonical_url}) => (
+        <a key={platform} href={canonical_url} target="_blank" rel="noopener noreferrer"
+          aria-label={`${names[platform]} · ${copy.social} · ${copy.open}`}>
+          {names[platform]} <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+export default function SchoolHeader({ id, name, englishName, country, locale, qid, rank, socials, socialVersion,
   description, descriptionLanguage, website, media, introduction, polishedSummary,
   showSummary = true,
 }: {
-  name: string; englishName: string; country: string; locale: Locale;
+  id: string;
+  name: string; englishName: string; country: string; locale: keyof typeof labels;
+  qid: string; rank?: number; socials?: SocialLink[]; socialVersion?: string;
   description: string; descriptionLanguage: Locale; website: string | null;
   media?: UniversityMedia | null; introduction?: Introduction | null;
-  polishedSummary?: string;
-  /** Off when the school profile at the top of the page already carries the introduction. */
-  showSummary?: boolean;
+  polishedSummary?: string; showSummary?: boolean;
 }) {
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const zh = locale === "zh";
+  const [failedPhoto, setFailedPhoto] = useState<string>();
+  const [failedLogo, setFailedLogo] = useState<string>();
+  const copy = labels[locale];
   const photo = media?.hero;
-  const available = photo && failedUrl !== photo.url;
-  const summary = polishedSummary || introduction?.introductions[locale]?.text;
+  const availablePhoto = photo && photo.url !== failedPhoto && campusDisplay(id, photo.sha256) !== 'omit'
+    ? photo : null;
+  const credit = availablePhoto ? coverCredit(id, availablePhoto) : null;
+  const logo = media?.logo?.url && media.logo.url !== failedLogo ? media.logo : null;
+  const initial = logo ? '' : schoolInitial(name);
+  const summary = polishedSummary || introduction?.introductions[locale === 'ja' ? 'en' : locale]?.text;
   return (
-    <section className="school-cover relative my-7 isolate overflow-hidden bg-ink text-white md:my-9" aria-label={zh ? "学校概览" : "University overview"}>
-      {available && <img src={photo.url} width={photo.width} height={photo.height}
+    <section className={`school-cover relative my-7 isolate overflow-hidden md:my-9 ${availablePhoto ? 'has-campus' : ''} ${availablePhoto && logo ? 'full-cover' : ''}`}
+      aria-label={copy.overview}>
+      {availablePhoto && <CampusPhoto school={id} digest={availablePhoto.sha256} frame="cover"
+        key={availablePhoto.url} src={availablePhoto.url} width={availablePhoto.width} height={availablePhoto.height}
         alt="" aria-hidden="true" fetchPriority="high" decoding="async"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
-        style={{ objectPosition: photo.width < photo.height ? "center 48%" : "center" }}
-        onError={() => setFailedUrl(photo.url)} />}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#152534]/95 via-[#152534]/85 to-[#152534]/30" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#152534]/75 via-transparent to-transparent" />
-      <div className="flex min-h-[420px] flex-col justify-center px-6 py-9 sm:px-10 md:min-h-[470px] md:px-12 md:py-12">
-        <div className="flex items-start justify-between gap-5">
-          <div className="max-w-3xl">
-            <p className="mb-5 text-xs tracking-widest text-white/75">{country}</p>
-            <h1 className="display text-4xl leading-tight [overflow-wrap:anywhere] md:text-5xl">{name}</h1>
-            {zh && <p className="mt-3 text-base text-white/80 md:text-lg">{englishName}</p>}
-          </div>
-          <div className="hidden shrink-0 sm:block"><SchoolLogo url={media?.logo?.url} name={name} locale={locale} large /></div>
+        style={{ objectPosition: availablePhoto.width < availablePhoto.height ? 'center 48%' : 'center' }}
+        onError={() => setFailedPhoto(availablePhoto.url)} />}
+      <div className="school-identity">
+        {country && <p className="school-country">{country}</p>}
+        {logo ? <img key={logo.url} className={logo.width >= logo.height * 1.6 ? 'school-mark is-wide' : 'school-mark'}
+          src={logo.url} alt="" aria-hidden="true"
+          width={logo.width} height={logo.height} decoding="async"
+          ref={img => { if (img?.complete && !img.naturalWidth) setFailedLogo(logo.url); }}
+          onError={() => setFailedLogo(logo.url)} /> :
+          initial && <span className="school-mark school-initial display" aria-hidden="true">{initial}</span>}
+        <div className="school-name">
+          <h1 className="display">{name}</h1>
+          {rank !== undefined && <div className="school-rank">
+            <span>UniRank<small>{copy.rank}</small></span>
+            <strong>#{rank}</strong>
+          </div>}
         </div>
-        {showSummary && <div className="mt-6 max-w-2xl">
-          <p lang={summary ? locale : descriptionLanguage} className="text-sm leading-7 text-white/95 md:text-base md:leading-8">
-            {summary || description}
-          </p>
-        </div>}
-        <div className="mt-7 flex flex-wrap items-center gap-5 text-sm">
-          <div className="sm:hidden"><SchoolLogo url={media?.logo?.url} name={name} locale={locale} /></div>
-          {website && <a href={website} target="_blank" rel="noreferrer" className="border-b border-white/50 pb-1">{zh ? "学校官网" : "University website"} ↗</a>}
-        </div>
+        {locale === 'zh' && englishName && englishName !== name &&
+          <p className="school-alias" lang="en">{englishName}</p>}
+        {showSummary && <p lang={summary ? locale : descriptionLanguage} className="mt-6 max-w-2xl text-sm leading-7">
+          {summary || description}
+        </p>}
+        {website && <a href={website} target="_blank" rel="noopener noreferrer" className="school-site">
+          <Globe2 size={16} aria-hidden="true" />{copy.site}<ArrowUpRight size={16} aria-hidden="true" />
+        </a>}
+        <SocialLinks key={`${qid}/${socialVersion}`} qid={qid} version={socialVersion} initial={socials} locale={locale} />
       </div>
+      {credit && <p data-photo-credit className="bg-ink px-6 py-2 text-sm leading-6 wrap-anywhere sm:px-10 md:px-12">
+        <a href={credit.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.author}</a>
+        {' · '}
+        <a href={credit.licenseUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.license}</a>
+      </p>}
     </section>
   );
 }

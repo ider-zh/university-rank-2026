@@ -1,37 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
-import { mergeCampusUpdates, readManifest, altText, captionFor } from '../lib/campus.mjs';
+import CampusPhoto from './CampusPhoto';
+import { campusDisplay } from '../lib/campus-display.mjs';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { mergeCampusUpdates, readManifest, captionFor } from '../lib/campus.mjs';
+import { nearbyCredit } from '../lib/nearby-credits.mjs';
+import { Images } from 'lucide-react';
 import type { Locale } from '../lib/catalog-types';
 
-type Credit = {
-  author: string;
-  title: string;
-  license: string;
-  licenseUrl: string;
-  source: string;
-};
 type Photo = {
   streamed?: boolean;
   hash: string;
-  url: string;
   width: number;
   height: number;
+  url: string;
   caption: (string | null)[];
-  affiliationPending?: boolean;
-  rightsStatus?: 'licensed' | 'pending-rights';
-  parts: number[] | null;
-  total: number | null;
-  low: boolean;
-  small: boolean;
-  credits: Credit[];
 };
-type Manifest = { preview?: boolean; pendingReview?: boolean; verified?: boolean; schemaVersion: number; release: string; id: string; photos: Photo[]; galleryStatus?: 'empty' | 'ready'; emptyReason?: string; runId?: string; generatedAt?: string };
-
-declare const __CAMPUS_QA__: boolean;
-const previewMode = import.meta.env.DEV || typeof __CAMPUS_QA__ !== 'undefined' && __CAMPUS_QA__ && import.meta.env.PUBLIC_CAMPUS_QA === 'loopback' && typeof window !== 'undefined' && window.location.hostname === '127.0.0.1';
-const previewLabels = previewMode ? {
-  zh: { small: '小图', pending: '校属待核', access: '待授权', checking: '待核实', verified: '已验证' },
-  en: { small: 'Small image', pending: 'Affiliation pending', access: 'Authorization pending', checking: 'Verification pending', verified: 'Verified' },
-} : null;
+type Manifest = { preview?: boolean; release: string; id: string; photos: Photo[] };
 
 const playback = {
   zh: {pause: '暂停轮播', play: '播放轮播'},
@@ -40,60 +23,97 @@ const playback = {
 };
 const SLIDE_MS = 6000;
 
-const PART_LABELS = ['subject', 'quality', 'composition', 'diversity'] as const;
-const PART_LIMITS = [35, 30, 20, 15];
-
-const labels: Record<Locale | 'ja', {
-  heading: string; thumbs: string; score: string; credits: string; prev: string; next: string; close: string;
-  subject: string; quality: string; composition: string; diversity: string; low: string; countUnit: string;
-  rightsPending: string; emptyMessage: string; emptyAttempt: string;
-}> = {
-  zh: {
-    heading: '校园相册', thumbs: '缩略图', score: '评分', credits: '图片来源与授权', prev: '上一张', next: '下一张', close: '关闭',
-    subject: '主题', quality: '技术', composition: '构图', diversity: '多样性', low: '评分偏低', countUnit: '张',
-    rightsPending: '权利待补', emptyMessage: '暂无可用校园图片', emptyAttempt: '最近一次尝试',
-  },
-  en: {
-    heading: 'Campus gallery', thumbs: 'Thumbnails', score: 'Score', credits: 'Image credits and licenses', prev: 'Previous', next: 'Next', close: 'Close',
-    subject: 'Subject', quality: 'Quality', composition: 'Composition', diversity: 'Diversity', low: 'Low score', countUnit: 'photos',
-    rightsPending: 'Rights pending', emptyMessage: 'No available campus photos', emptyAttempt: 'Last attempt',
-  },
-  ja: {
-    heading: 'キャンパス写真', thumbs: 'サムネイル', score: 'スコア', credits: '画像の出典とライセンス', prev: '前へ', next: '次へ', close: '閉じる',
-    subject: '主題', quality: '技術', composition: '構図', diversity: '多様性', low: 'スコア低め', countUnit: '枚',
-    rightsPending: '権利未確認', emptyMessage: 'キャンパス写真', emptyAttempt: '更新日',
-  },
+const labels = {
+  zh: {heading:'校园相册', thumbs:'缩略图', credits:'图片来源与授权', prev:'上一张', next:'下一张', close:'关闭', countUnit:'张'},
+  en: {heading:'Campus gallery', thumbs:'Thumbnails', credits:'Image credits and licenses', prev:'Previous', next:'Next', close:'Close', countUnit:'photos'},
+  ja: {heading:'キャンパス写真', thumbs:'サムネイル', credits:'画像の出典とライセンス', prev:'前へ', next:'次へ', close:'閉じる', countUnit:'枚'},
 };
 
-export default function SchoolGallery({ id, locale, release }: {
-  id: string; locale: Locale | 'ja'; release: string;
-}) {
+type GalleryProps = {id: string; locale: Locale | 'ja'; release: string};
+
+export default function SchoolGallery(props: GalleryProps) {
+  return <Album key={props.id + ':' + props.release} {...props} />;
+}
+
+function Album({ id, locale, release }: GalleryProps) {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [localOnly, setLocalOnly] = useState<Set<string>>(() => new Set());
-  const [position, setIndex] = useState(0);
+  const storageKey = `unirank-gallery:index:${id}`;
+  const [position, setIndex] = useState(() => {
+    // The stored position may be in a later update, beyond the static album.
+    try {
+      const stored = Number(sessionStorage.getItem(storageKey));
+      return Number.isSafeInteger(stored) && stored >= 0 ? stored : 0;
+    } catch { return 0; }
+  });
   const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [reduced, setReduced] = useState(true);
+  const [lightOpen, setLightOpen] = useState(false);
+  const [loaded, setLoaded] = useState('');
+  const [failed, setFailed] = useState<Set<string>>(() => new Set());
+  const progress = useRef<HTMLSpanElement>(null);
+  const elapsed = useRef(0);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [touching, setTouching] = useState(false);
   const [hidden, setHidden] = useState(true);
   const [inView, setInView] = useState(false);
   const galleryRef = useRef<HTMLElement>(null);
+  const pendingFocus = useRef<{ node: HTMLElement; next?: HTMLElement } | null>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const arrowRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const lightPrevRef = useRef<HTMLButtonElement>(null);
+  const lightNextRef = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const lightStrip = useRef<HTMLDivElement>(null);
+  const captionProbe = useRef<HTMLDivElement>(null);
+  const [captionBelow, setCaptionBelow] = useState(false);
   const lightRef = useRef<HTMLDialogElement>(null);
-  const touchStart = useRef<number | null>(null);
+  const lightBody = useRef<HTMLDivElement>(null);
+  const touchStart = useRef<{x:number; y:number} | null>(null);
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const t = labels[locale];
-  const qa = manifest?.preview && locale !== 'ja' ? previewLabels?.[locale] : null;
   const captionIndex = locale === 'zh' ? 0 : locale === 'ja' ? 2 : 1;
-  const storageKey = `unirank-gallery:index:${id}`;
-
   const apiBase = import.meta.env.PUBLIC_CAMPUS_API_BASE ?? '';
 
+  // Capture only for asynchronous replacement or removal, never for a
+  // carousel advance. A school change unmounts this Album and its snapshot.
+  function rememberFocus() {
+    const gallery = galleryRef.current;
+    const node = document.activeElement;
+    pendingFocus.current = null;
+    if (!gallery || !(node instanceof HTMLElement) || !gallery.contains(node)) return;
+    const headings = gallery.closest('main')?.querySelectorAll<HTMLElement>('h2') ?? [];
+    const next = Array.from(headings).find(h => !gallery.contains(h) &&
+      (gallery.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING));
+    pendingFocus.current = { node, next };
+  }
+
+  useLayoutEffect(() => {
+    const previous = pendingFocus.current;
+    pendingFocus.current = null;
+    const dialog = lightRef.current;
+    if (!galleryRef.current) setLightOpen(false);
+    if (!previous || previous.node.isConnected || !document.hasFocus() ||
+        (document.activeElement !== document.body && document.activeElement !== dialog)) return;
+    const target = dialog?.open
+      ? lightNextRef.current ?? dialog.querySelector('button')
+      : nextRef.current ?? frameRef.current?.querySelector('button');
+    if (target) {
+      target.focus({preventScroll: true});
+    } else if (previous.next?.isConnected) {
+      // The entire album vanished. Continue at the next school section.
+      const heading = previous.next;
+      if (!heading.hasAttribute('tabindex')) {
+        heading.tabIndex = -1;
+        heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), {once:true});
+      }
+      heading.focus();
+    }
+  }, [manifest, failed]);
+
   useEffect(() => {
-    setManifest(null);
-    setIndex(0);
-    setHovered(false);
-    setFocused(false);
-    setTouching(false);
     if (!/^Q[1-9]\d*$/.test(id)) return;
     const controller = new AbortController();
     let cancelled = false;
@@ -107,20 +127,12 @@ export default function SchoolGallery({ id, locale, release }: {
       for (const url of sources) {
         if (cancelled) return;
         try {
-          const response = await fetch(url, { signal: controller.signal, credentials: 'omit' });
-          const value = await readManifest(response, id, release, previewMode);
+          const response = await fetch(url, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]), credentials: 'omit' });
+          const value = await readManifest(response, id, release, import.meta.env.DEV);
           if (cancelled) return;
           if (value) {
             base = value;
             setManifest(value);
-            try {
-              const raw = sessionStorage.getItem(storageKey);
-              const parsed = raw == null ? 0 : Number.parseInt(raw, 10);
-              const len = value.photos.length;
-              setIndex(Number.isFinite(parsed) ? Math.max(0, Math.min(parsed, len - 1)) : 0);
-            } catch {
-              setIndex(0);
-            }
             return;
           }
         } catch { /* fall through to the next source */ }
@@ -136,10 +148,16 @@ export default function SchoolGallery({ id, locale, release }: {
         const response = await fetch(origin+'/api/campus/v1/updates/'+id, {
           credentials:'omit', cache:'no-store', signal:AbortSignal.any([controller.signal,AbortSignal.timeout(10000)])
         });
-        if (response.status === 404 && !cancelled) setManifest(base);
+        if (response.status === 404 && !cancelled) {
+          rememberFocus();
+          setManifest(base);
+        }
         if (!response.ok) return;
         const delta = await response.json();
-        if (!cancelled) setManifest(mergeCampusUpdates(base,delta,id,release));
+        if (!cancelled) {
+          rememberFocus();
+          setManifest(mergeCampusUpdates(base,delta,id,release));
+        }
       } catch { /* keep the last valid gallery */ }
       finally { busy = false; }
     }
@@ -152,17 +170,19 @@ export default function SchoolGallery({ id, locale, release }: {
       document.removeEventListener('visibilitychange',refresh);
       controller.abort();
     };
-  }, [id, release, apiBase, storageKey]);
+  }, [id, release, apiBase]);
 
-  const photos = manifest?.id === id && manifest.release === release ? manifest.photos : [];
+  const photos = manifest?.photos.filter(photo => !failed.has(photo.hash) && campusDisplay(id, photo.hash) !== 'omit') ?? [];
 
   const count = photos.length;
   const index = Math.max(0, Math.min(position, count - 1));
-  const rotating = count > 1 && !paused && !hovered && !focused && !touching && !hidden && inView;
+  const current = photos[index];
+  const stopped = paused || reduced || keyboardFocus;
+  const rotating = count > 1 && loaded === current.hash && !stopped && !lightOpen && !touching && !hidden && inView;
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const motionChanged = () => setPaused(preference.matches);
+    const motionChanged = () => setReduced(preference.matches);
     const visibilityChanged = () => setHidden(document.hidden);
     motionChanged();
     visibilityChanged();
@@ -174,9 +194,44 @@ export default function SchoolGallery({ id, locale, release }: {
     };
   }, []);
 
+  useLayoutEffect(() => {
+    if (lightOpen && lightBody.current) lightBody.current.scrollTop = 0;
+  }, [lightOpen, current?.hash]);
+  useEffect(() => {
+    const strip = lightStrip.current;
+    if (!lightOpen || !strip) return;
+    const reveal = () => {
+      const thumb = strip.querySelector<HTMLButtonElement>('[aria-current=true]');
+      if (!thumb || !strip.clientWidth) return;
+      const offset = thumb.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+      strip.scrollLeft += offset + (thumb.offsetWidth - strip.clientWidth) / 2;
+      if (strip.contains(document.activeElement)) thumb.focus({preventScroll:true});
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(strip);
+    return () => observer.disconnect();
+  }, [lightOpen, index, count]);
+
   const multiple = count > 1;
+  // Measure the overlay hit box, including its gradient padding. Neither the
+  // frame nor the probe changes size when the visible caption moves below.
+  useLayoutEffect(() => {
+    const frame = frameRef.current, arrow = arrowRef.current, probe = captionProbe.current;
+    if (!frame || !arrow || !probe) { setCaptionBelow(false); return; }
+    const measure = () => setCaptionBelow(probe.offsetHeight > (frame.clientHeight - arrow.offsetHeight) / 2);
+    if (typeof ResizeObserver === 'undefined') {
+      setCaptionBelow(true);
+      return;
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
+    for (const el of [frame, arrow, probe]) observer.observe(el);
+    return () => observer.disconnect();
+  }, [multiple]);
   useEffect(() => {
     const section = galleryRef.current;
+    setInView(false);
     if (!section || !multiple) return;
     if (!window.IntersectionObserver) {
       setInView(true);
@@ -187,19 +242,42 @@ export default function SchoolGallery({ id, locale, release }: {
     return () => observer.disconnect();
   }, [id, multiple]);
 
+  // A fragment can arrive before the async manifest mounts the section.
+  const hasPhotos = count > 0;
+  useEffect(() => {
+    if (hasPhotos && location.hash === '#gallery') galleryRef.current?.scrollIntoView({behavior:'instant'});
+  }, [hasPhotos]);
+
+  // One clock drives both the current segment and the advance. A stopped
+  // frame keeps its elapsed time, even across tab switches and album updates.
+  useEffect(() => {
+    elapsed.current = 0;
+    if (progress.current) progress.current.style.transform = 'scaleX(0)';
+  }, [current?.hash, multiple]);
+
   useEffect(() => {
     if (!rotating) return;
-    const timer = window.setTimeout(() => {
-      if (!document.hidden && !lightRef.current?.open) setIndex((index + 1) % count);
-    }, SLIDE_MS);
-    return () => window.clearTimeout(timer);
-  }, [rotating, id, index, count]);
+    const start = performance.now() - elapsed.current;
+    let frame: number;
+    function tick() {
+      if (document.hidden || lightRef.current?.open) return;
+      elapsed.current = Math.min(SLIDE_MS, performance.now() - start);
+      if (progress.current) progress.current.style.transform = `scaleX(${elapsed.current / SLIDE_MS})`;
+      if (elapsed.current >= SLIDE_MS) {
+        setIndex((index + 1) % count);
+      } else {
+        frame = requestAnimationFrame(tick);
+      }
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [rotating, current?.hash, index, count]);
 
   // Persist the current index per school so switching site language keeps position.
   useEffect(() => {
-    if (!photos.length) return;
+    if (!photos.length || position !== index) return;
     try { sessionStorage.setItem(storageKey, String(index)); } catch { /* storage unavailable */ }
-  }, [index, photos.length, storageKey]);
+  }, [index, position, photos.length, storageKey]);
 
   // Keep the active thumb visible inside the horizontally scrollable strip.
   useEffect(() => {
@@ -213,178 +291,248 @@ export default function SchoolGallery({ id, locale, release }: {
     strip.scrollBy({ left: offset + (node.offsetWidth - strip.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
   }, [index, photos.length]);
 
-  if (manifest == null) return null;
+  if (!current) return null;
+  const overlayLayout = 'gap-x-6 gap-y-1 sm:flex sm:flex-wrap sm:items-baseline sm:justify-between sm:px-6 sm:pb-5 sm:pt-12';
+  const credits = photos.map(photo => nearbyCredit(id, photo.hash, locale));
+  const credit = credits[index];
+  // A single grid cell sizes to this album's longest credit at the current
+  // width and language. Only the visible work gets links or accessible text.
+  const creditLine = credits.some(Boolean) && (
+    <div className="grid px-4 py-1 text-sm leading-6 wrap-anywhere">
+      {credits.map(item => item && item !== credit && (
+        <span key={item.hash} aria-hidden="true" className="invisible col-start-1 row-start-1">
+          {item.author}{item.license && <> · {item.license}</>}
+        </span>
+      ))}
+      {credit && <p data-photo-credit className="col-start-1 row-start-1">
+        <a href={credit.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.author}</a>
+        {credit.license && <> · <a href={credit.licenseUrl} target="_blank" rel="noreferrer"
+          className="underline underline-offset-4">{credit.license}</a></>}
+      </p>}
+    </div>
+  );
+  const go = (next: number) => setIndex((next + count) % count);
 
-  // Terminal empty state: a finished discovery run that produced no publishable
-  // photo. Rendered as a restrained block; no hero, no placeholder image.
-  if (photos.length === 0) {
-    const attempt = manifest.generatedAt && Number.isFinite(Date.parse(manifest.generatedAt))
-      ? new Date(manifest.generatedAt).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US')
-      : null;
-    return (
-      <section id="gallery" aria-label={t.heading} className="border-t border-line py-9">
-        <h2 className="text-lg font-semibold">{t.heading}</h2>
-        <p className="mt-2 text-sm text-muted">{t.emptyMessage}</p>
-        {attempt && <p className="mt-1 text-xs text-muted">{t.emptyAttempt}：{attempt}</p>}
-      </section>
-    );
-  }
-
-  const current = photos[Math.min(index, photos.length - 1)];
-  const go = (next: number) => setIndex(() => (next + photos.length) % photos.length);
+  useEffect(() => {
+    const button = closeButton.current;
+    if (!lightOpen || !button) return;
+    let touch: number | undefined;
+    const begin = (event: TouchEvent) => {
+      touch = event.touches.length === 1 ? event.touches[0].identifier : undefined;
+      if (touch !== undefined && event.cancelable) event.preventDefault();
+    };
+    const finish = (event: TouchEvent) => {
+      const point = event.changedTouches[0];
+      if (!point || point.identifier !== touch) return;
+      touch = undefined;
+      if (event.cancelable) event.preventDefault();
+      const box = button.getBoundingClientRect();
+      if (!event.touches.length && point.clientX >= box.left && point.clientX <= box.right
+        && point.clientY >= box.top && point.clientY <= box.bottom) lightRef.current?.close();
+    };
+    button.addEventListener('touchstart', begin, {passive:false});
+    button.addEventListener('touchend', finish, {passive:false});
+    return () => {
+      button.removeEventListener('touchstart', begin);
+      button.removeEventListener('touchend', finish);
+    };
+  }, [lightOpen]);
 
   function imageProps(photo: Photo) {
-    if (photo.streamed) return {src:'https://cdn.knogen.com:10444/buckets/unirank-campus/'+id+'/'+photo.hash+'.webp'};
-    if (id !== 'Q13371' || manifest?.preview || localOnly.has(photo.url)) return { src: photo.url };
+    const cdn = photo.streamed || (id === 'Q13371' && !manifest?.preview && !localOnly.has(photo.url));
     return {
-      src: `https://cdn.knogen.com:10444/buckets/unirank-campus/Q13371/${photo.hash}.webp`,
-      // Both views switch together. The local image has no error handler.
-      onError: () => setLocalOnly(previous => new Set(previous).add(photo.url)),
+      src: cdn ? `https://cdn.knogen.com:10444/buckets/unirank-campus/${id}/${photo.hash}.webp` : photo.url,
+      onError: () => {
+        if (cdn && !photo.streamed) setLocalOnly(previous => new Set(previous).add(photo.url));
+        else {
+          rememberFocus();
+          setFailed(previous => new Set(previous).add(photo.hash));
+        }
+      },
     };
   }
 
-  function openLight(photoIndex: number) {
-    setIndex(photoIndex);
-    requestAnimationFrame(() => lightRef.current?.showModal());
+  function openLight() {
+    lightRef.current?.showModal();
+    setLightOpen(true);
   }
   function closeLight() {
     lightRef.current?.close();
   }
 
   function onKeyDown(event: React.KeyboardEvent) {
-    if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
-    else if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
-    else if (event.key === 'Escape') { closeLight(); }
+    const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+    if (!multiple || !step) return;
+    event.preventDefault();
+    // A credit link can disappear on the next slide. Move focus while it
+    // still belongs to this gallery, keeping the dialog's focus trap intact.
+    if (event.target instanceof HTMLAnchorElement && event.target.closest('[data-photo-credit]')) {
+      const button = lightRef.current?.open
+        ? (step < 0 ? lightPrevRef : lightNextRef)
+        : (step < 0 ? arrowRef : nextRef);
+      button.current?.focus({ preventScroll: true });
+    }
+    go(index + step);
   }
 
-  function onTouchStart(event: React.TouchEvent) { setTouching(true); touchStart.current = event.touches[0].clientX; }
+  function onTouchStart(event: React.TouchEvent) {
+    if (!multiple) return;
+    setTouching(true);
+    const point = event.touches[0];
+    touchStart.current = event.touches.length === 1 ? {x:point.clientX, y:point.clientY} : null;
+  }
   function onTouchEnd(event: React.TouchEvent) {
-    setTouching(false);
-    if (touchStart.current === null) return;
-    const dx = event.changedTouches[0].clientX - touchStart.current;
-    if (Math.abs(dx) > 50) go(index + (dx > 0 ? -1 : 1));
-    touchStart.current = null;
+    const start = touchStart.current;
+    onTouchCancel();
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      go(index + (dx > 0 ? -1 : 1));
+    }
   }
   function onTouchCancel() { setTouching(false); touchStart.current = null; }
 
-  const qaBadges = qa ? [
-    current.small ? qa.small : null,
-    current.affiliationPending ? qa.pending : null,
-  ].filter(Boolean) : [];
-
   return (
-    <section id="gallery" ref={galleryRef} aria-label={t.heading} className="border-t border-line py-9" onKeyDown={onKeyDown}>
+    <section id="gallery" data-school-section={t.heading} ref={galleryRef} aria-label={t.heading} className="border-t border-line py-9" onKeyDown={onKeyDown}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">{t.heading}</h2>
+        <h2 className="text-lg font-semibold"><Images className="school-icon" aria-hidden="true" />{t.heading}</h2>
         {multiple && (
-          <button type="button" onClick={() => setPaused(value => !value)}
-            className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-white">
-            <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
-            {paused ? playback[locale].play : playback[locale].pause}
+          <button type="button" onClick={() => { setPaused(!stopped); setReduced(false); setKeyboardFocus(false); }}
+            className="ml-auto inline-grid min-h-10 min-w-0 max-w-full grid-cols-[1em_minmax(0,1fr)] items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-surface">
+            <span aria-hidden="true">{stopped ? '▶' : 'Ⅱ'}</span>
+            <span aria-hidden="true" data-label={playback[locale].pause}
+              className="invisible col-start-2 row-start-1 min-w-0 wrap-anywhere after:content-[attr(data-label)]" />
+            <span className="col-start-2 row-start-1 min-w-0 wrap-anywhere">
+              {stopped ? playback[locale].play : playback[locale].pause}
+            </span>
           </button>
         )}
-        <p className="text-xs text-muted">
-          {photos.length} {t.countUnit}
-          {qa && ` · ${manifest?.verified ? qa.verified : manifest?.pendingReview ? `${qa.access} · ${qa.checking}` : qa.checking}`}
-        </p>
+        {multiple && <p className="hidden text-xs text-muted sm:block">{count} {t.countUnit}</p>}
       </div>
 
-      <div onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }}
-        onPointerLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
-        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
-        {/* Hero carousel */}
-        <div className="relative overflow-hidden rounded-xl border border-line bg-white/60"
-          onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}>
-          <button type="button" onClick={() => openLight(index)} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
-            <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer"
-              alt={altText(current, captionIndex)} decoding="async"
-              className={`aspect-[16/10] w-full max-h-[68vh] object-cover ${current.low ? 'grayscale-[30%]' : ''}`} />
-          </button>
-
-          <button type="button" onClick={() => go(index - 1)} aria-label={t.prev}
-            className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-ink/45 text-white backdrop-blur-sm hover:bg-ink/65">
-            ‹
-          </button>
-          <button type="button" onClick={() => go(index + 1)} aria-label={t.next}
-            className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-ink/45 text-white backdrop-blur-sm hover:bg-ink/65">
-            ›
-          </button>
-
-          {/* Caption card: compact in-flow block on mobile, overlay card on desktop */}
-          <div className="relative mt-3 rounded-xl bg-ink/65 px-3 py-2.5 text-white backdrop-blur-sm sm:absolute sm:bottom-3 sm:left-3 sm:right-auto sm:mt-0 sm:max-w-lg sm:px-4 sm:py-3">
-            <p className="text-xs leading-5 sm:text-sm sm:leading-6">{captionFor(current, captionIndex)}</p>
-            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] sm:mt-2 sm:text-xs">
-              {current.total !== null && (
-                <span className="rounded bg-white/15 px-2 py-0.5 font-semibold">{t.score} {current.total}/100</span>
-              )}
-              {current.low && (
-                <span className="rounded bg-accent px-2 py-0.5 font-semibold">{t.low}</span>
-              )}
-              {qaBadges.map(label => <span key={label} className="rounded bg-white/15 px-2 py-0.5">{label}</span>)}
-              {current.rightsStatus === 'pending-rights' && (
-                <span className="rounded bg-accent/80 px-2 py-0.5">{t.rightsPending}</span>
-              )}
-              {current.streamed ? current.credits.map(c => (
-                <span key={c.source} className="break-words text-white">
-                  <a className="underline" href={c.source} target="_blank" rel="noreferrer">{c.title} · {c.author}</a>
-                  {' · '}<a className="underline" href={c.licenseUrl} target="_blank" rel="noreferrer">{c.license}</a> · WebP
-                </span>
-              )) : <a href={`/${locale}/image-credits/#${id}`} className="underline underline-offset-4 text-white/90">{t.credits}</a>}
+      <div onFocus={event => setKeyboardFocus(event.target.matches(':focus-visible'))}
+        onPointerDown={() => setKeyboardFocus(false)}>
+        <div className="relative overflow-hidden rounded-xl border border-line bg-night">
+          <div ref={frameRef} className="relative touch-pan-y touch-pinch-zoom"
+            onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}>
+            <button ref={opener} type="button" onClick={openLight} aria-haspopup="dialog" className="block w-full cursor-zoom-in">
+              <CampusPhoto school={id} digest={current.hash} frame="main" key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer"
+                onLoad={() => setLoaded(current.hash)} alt={captionFor(current, captionIndex)} decoding="async"
+                className="aspect-[16/10] w-full max-h-[65vh] object-cover" />
+            </button>
+            {multiple && <>
+              <button ref={arrowRef} type="button" onClick={() => go(index - 1)} aria-label={t.prev}
+                className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-night/75 text-2xl text-white backdrop-blur-sm hover:bg-night/90">
+                ‹
+              </button>
+              <button ref={nextRef} type="button" onClick={() => go(index + 1)} aria-label={t.next}
+                className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-night/75 text-2xl text-white backdrop-blur-sm hover:bg-night/90">
+                ›
+              </button>
+              <div ref={captionProbe} aria-hidden="true" className="invisible absolute hidden sm:inset-x-0 sm:block" style={{top: 0}}>
+                <div className="grid">
+                  {photos.map(photo => (
+                    <div key={photo.hash} className={`col-start-1 row-start-1 min-w-0 ${overlayLayout}`}>
+                      <span className="min-w-0 text-sm leading-6 wrap-anywhere">{captionFor(photo, captionIndex)}</span>
+                      <span className="text-xs">{t.credits}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>}
+          </div>
+          {/* On narrow screens the caption can be several lines tall. */}
+          {creditLine && <div className={captionBelow ? 'text-white' : 'text-white sm:hidden'}>{creditLine}</div>}
+          <div className={`grid px-4 py-3 text-white ${captionBelow ? 'gap-x-6 gap-y-1' : `${overlayLayout} sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-gradient-to-t sm:from-black/85 sm:to-transparent`}`}>
+            {/* Size the mobile caption to the longest slide so the controls stay put. */}
+            <div className="grid min-w-0 text-sm leading-6 wrap-anywhere">
+              {photos.map(photo => (
+                <p key={photo.hash} className={`col-start-1 row-start-1 ${photo === current ? '' : captionBelow ? 'invisible' : 'invisible sm:hidden'}`}>
+                  {captionFor(photo, captionIndex)}
+                </p>
+              ))}
             </div>
+            <a href={`/${locale}/image-credits/#${id}`}
+              className="justify-self-start text-xs underline underline-offset-4">{t.credits}</a>
           </div>
         </div>
+        {!captionBelow && creditLine && <div className="hidden sm:block">{creditLine}</div>}
 
-        {/* Dots + counter */}
-        <div className="mt-3 flex items-center justify-center gap-3">
-          <div className="flex items-center gap-1.5">
+        {multiple && <>
+          <div className="mt-1 flex items-center gap-3">
+            <div className="flex min-w-0 flex-1 gap-1">
+              {photos.map((photo, photoIndex) => (
+                <button key={photo.hash} type="button" onClick={() => go(photoIndex)}
+                  aria-label={`${photoIndex + 1} / ${count}`} aria-current={photoIndex === index}
+                  className="group flex h-10 min-w-0 flex-1 items-center aria-[current=true]:grow-3">
+                  <span className={`block h-1.5 w-full overflow-hidden rounded-full group-hover:bg-muted/50 ${photoIndex < index ? 'bg-ink/60' : photoIndex === index ? 'bg-accent/25' : 'bg-line'}`}>
+                    {photoIndex === index && <span ref={progress} data-progress aria-hidden="true"
+                      className="block h-full origin-left bg-accent" style={{transform:'scaleX(0)'}} />}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <span aria-live={rotating ? "off" : "polite"} aria-atomic="true" className="text-xs tabular-nums text-muted">{index + 1} / {count}</span>
+          </div>
+
+          {/* Thumbnail strip (horizontal scroll, no wrap) */}
+          <div className="flex gap-2 overflow-x-auto pb-1" aria-label={t.thumbs}>
             {photos.map((photo, photoIndex) => (
-              <button key={photo.hash} type="button" onClick={() => go(photoIndex)}
-                aria-label={`${photoIndex + 1} / ${photos.length}`} aria-current={photoIndex === index}
-                className={`h-2.5 w-2.5 rounded-full transition-colors ${photoIndex === index ? 'bg-accent' : 'bg-line hover:bg-muted'}`} />
+              <button key={photo.hash} ref={el => { thumbRefs.current[photoIndex] = el; }}
+                type="button" onClick={() => go(photoIndex)} aria-current={photoIndex === index}
+                aria-label={captionFor(photo, captionIndex)}
+                className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-white/60 transition-colors ${photoIndex === index ? 'border-accent' : 'border-line hover:border-muted'}`}>
+                <CampusPhoto school={id} digest={photo.hash} frame="thumb" {...imageProps(photo)} referrerPolicy="no-referrer" alt="" loading="lazy" decoding="async"
+                  className="h-full w-full object-cover" />
+              </button>
             ))}
           </div>
-          <span aria-live={rotating ? "off" : "polite"} aria-atomic="true" className="text-xs tabular-nums text-muted">{index + 1} / {photos.length}</span>
-        </div>
-
-        {/* Thumbnail strip (horizontal scroll, no wrap) */}
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1" aria-label={t.thumbs}>
-          {photos.map((photo, photoIndex) => (
-            <button key={photo.hash} ref={el => { thumbRefs.current[photoIndex] = el; }}
-              type="button" onClick={() => go(photoIndex)} aria-current={photoIndex === index}
-              aria-label={altText(photo, captionIndex)}
-              className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-white/60 transition-colors ${photoIndex === index ? 'border-accent' : 'border-line hover:border-muted'}`}>
-              <img {...imageProps(photo)} referrerPolicy="no-referrer" alt="" loading="lazy" decoding="async"
-                className={`h-full w-full object-cover ${photo.low ? 'grayscale-[30%] opacity-80' : ''}`} />
-              {photo.low && <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-accent" aria-label={t.low} />}
-            </button>
-          ))}
-        </div>
+        </>}
 
         {/* Lightbox dialog */}
-        <dialog ref={lightRef} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}
+        <dialog ref={lightRef} onClose={() => {
+            setLightOpen(false);
+            opener.current?.focus({preventScroll:true});
+          }}
           className="gallery-dialog w-[min(880px,94vw)] max-h-[92dvh] text-white" aria-labelledby="gallery-detail">
-          <div className="flex items-center justify-between gap-3 px-4 py-3">
-            <div className="flex items-center gap-3">
-              <button type="button" onClick={() => go(index - 1)} aria-label={t.prev}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">←</button>
-              <span aria-live="polite" aria-atomic="true" className="text-sm tabular-nums">{index + 1} / {photos.length}</span>
-              <button type="button" onClick={() => go(index + 1)} aria-label={t.next}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">→</button>
+          <div className="flex max-h-[92dvh] flex-col">
+            <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3">
+              {multiple && <div className="flex items-center gap-3">
+                <button ref={lightPrevRef} type="button" onClick={() => go(index - 1)} aria-label={t.prev}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">←</button>
+                <span aria-live="polite" aria-atomic="true" className="text-sm tabular-nums">{index + 1} / {photos.length}</span>
+                <button ref={lightNextRef} type="button" onClick={() => go(index + 1)} aria-label={t.next}
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">→</button>
+              </div>}
+              <button ref={closeButton} type="button" onClick={closeLight} aria-label={t.close}
+                className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">✕</button>
             </div>
-            <button type="button" onClick={closeLight} aria-label={t.close}
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/30 hover:bg-white/10">✕</button>
-          </div>
-          <img key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={altText(current, captionIndex)}
-            className="max-h-[62dvh] w-full object-contain" />
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-            <p id="gallery-detail" className="min-w-0 text-sm leading-7">{captionFor(current, captionIndex)}</p>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-white/80">
-              {current.parts?.map((value, part) => (
-                <span key={PART_LABELS[part]}>{t[PART_LABELS[part]]} <b className="text-white">{value}</b>/{PART_LIMITS[part]}</span>
-              ))}
-              {current.total !== null && <span className="text-white">{t.score} {current.total}/100</span>}
-              {current.low && <span className="text-accent">{t.low}</span>}
+            {multiple && lightOpen && (
+              <div className="light-thumbnails" ref={lightStrip} role="group" aria-label={t.thumbs}>
+                {photos.map((photo, i) => (
+                  <button key={photo.hash} type="button" onClick={() => go(i)} aria-current={i === index}
+                    tabIndex={i === index ? 0 : -1} aria-label={`${i + 1} / ${count} · ${captionFor(photo, captionIndex)}`}>
+                    <CampusPhoto school={id} digest={photo.hash} frame="thumb" {...imageProps(photo)}
+                      referrerPolicy="no-referrer" alt="" loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            )}
+            <div ref={lightBody} className="overflow-y-auto">
+              <CampusPhoto school={id} digest={current.hash} frame="dialog" key={current.hash} {...imageProps(current)} referrerPolicy="no-referrer" alt={captionFor(current, captionIndex)}
+                style={creditLine ? { aspectRatio: Math.min(...photos.map(p => p.width / p.height)) } : undefined}
+                className="max-h-[62dvh] w-full object-contain" />
+              {creditLine}
+              <div className={creditLine ? 'grid px-4 py-3 text-sm leading-7 wrap-anywhere' : 'flex flex-wrap items-center justify-between gap-3 px-4 py-3'}>
+                {creditLine && photos.map(photo => photo !== current && (
+                  <span key={photo.hash} aria-hidden="true" className="invisible col-start-1 row-start-1">
+                    {captionFor(photo, captionIndex)}
+                  </span>
+                ))}
+                <p id="gallery-detail" className={creditLine ? 'col-start-1 row-start-1' : 'min-w-0 text-sm leading-7'}>{captionFor(current, captionIndex)}</p>
+              </div>
             </div>
           </div>
         </dialog>

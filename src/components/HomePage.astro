@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Rankings from './Rankings';
+import '../styles/rankings.css';
 import { universities, type Locale } from '../lib/data';
 import { catalogManifest, catalogUniversities, catalogUrl, catalogRelease, catalogMedia } from '../lib/catalog';
 interface Props { locale: Locale | 'ja'; }
@@ -24,5 +25,5 @@ const cover = catalogMedia.universities.Q34433?.hero;
   </section>
   <div class="atlas-index" aria-label={zh ? '收录概览' : ja ? '収録内容' : 'Collection overview'}><span><strong>{catalogManifest.universityCount.toLocaleString(locale)}</strong> {zh ? '所精选大学' : ja ? '大学' : 'universities'}</span><span><strong>{catalogManifest.subjects.length}</strong> {zh ? '个学科榜' : ja ? '分野別ランキング' : 'subject rankings'}</span><span><strong>05</strong> {zh ? '个可调维度' : ja ? '評価指標' : 'adjustable dimensions'}</span><span class="index-note">{zh ? '发现 · 比较 · 深入了解' : ja ? '探す · 比べる · 詳しく見る' : 'DISCOVER · COMPARE · EXPLORE'}</span></div>
   <Rankings locale={locale} url={`${catalogUrl}/ranking.json`} release={catalogRelease} count={catalogManifest.universityCount} excludedCount={catalogManifest.excludedCount} initial={catalogUniversities.slice(0,20)} featured={universities.map(u=>({id:u.id,logo:u.logo}))} logos={Object.fromEntries(Object.entries(catalogMedia.universities).flatMap(([id, media])=> media.logo ? [[id, media.logo.url]] : []))} subjects={catalogManifest.subjects} client:load />
-  <noscript>{zh?'默认首页排名可直接查看。搜索、筛选和自定义权重需要启用 JavaScript。':'The default first page is available without JavaScript. Enable it for search, filters, and custom weights.'}</noscript>
+  <noscript>{zh?'默认首页排名可直接查看。搜索、筛选和自定义权重需要启用 JavaScript。':ja?'最初のページはそのまま閲覧できます。検索、絞り込み、重み付けには JavaScript が必要です。':'The default first page is available without JavaScript. Enable it for search, filters, and custom weights.'}</noscript>
 </Layout>

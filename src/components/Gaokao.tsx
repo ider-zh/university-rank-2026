@@ -1,5 +1,6 @@
+import ProvincePicker from './ProvincePicker';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Search } from 'lucide-react';
+import { ChevronDown, GraduationCap, Search } from 'lucide-react';
 import { labels, provinceNames, type Language } from '../lib/gaokao-copy';
 import {
   loadProvince,
@@ -89,7 +90,16 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
 
   const change: Change = (values, replace) => {
     const url = new URL(location.href);
-    for (const [k, v] of Object.entries(values)) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+    for (const [k, v] of Object.entries(values)) {
+      // A manual reset must survive reload. A year change re-resolves defaults.
+      if (v || (k === 'province' && !values.year)) url.searchParams.set(k, v);
+      else url.searchParams.delete(k);
+    }
+    // With storage disabled the current URL still remembers a manual choice.
+    if (values.year && !readRememberedProvince()) {
+      const keep = validProvinceChoice(query?.get('province'), catalog?.[values.year as Year]);
+      if (keep) url.searchParams.set('province', keep);
+    }
     url.hash = 'gaokao';
     history[replace ? 'replaceState' : 'pushState'](history.state, '', url);
     setQuery(url.searchParams);
@@ -115,12 +125,10 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
       storedId: readRememberedProvince(),
       choices,
     });
-    if (resolution.source === 'url') {
-      rememberProvince(resolution.id);
-      return;
-    }
+    // A deep link, history traversal or geo result is only a page choice.
+    // Only an explicit user selection (including clear) writes the preference.
+    if (resolution.source === 'url') return;
     if (resolution.id) {
-      rememberProvince(resolution.id);
       seedProvince(resolution.id);
       return;
     }
@@ -130,10 +138,7 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
     fetchGeoProvince(resolvedProfileApiBase).then((geoId) => {
       if (!active || !geoId) return;
       const id = validProvinceChoice(geoId, choices);
-      if (id) {
-        rememberProvince(id);
-        seedProvince(id);
-      }
+      if (id) seedProvince(id);
     });
     return () => {
       active = false;
@@ -141,11 +146,11 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query, catalog, year]);
   return (
-    <section id="gaokao" className="gaokao" aria-labelledby="g-heading" lang={locale}>
+    <section id="gaokao" data-school-section={!failed && available.length ? t.title : undefined} className="gaokao" aria-labelledby="g-heading" lang={locale}>
       <div className="g-top">
         <div>
           <h2 id="g-heading" className="display">
-            {t.title}
+            <GraduationCap className="school-icon" aria-hidden="true" />{t.title}
           </h2>
           <small lang="zh">{school.title}</small>
         </div>
@@ -173,7 +178,6 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
         <p role="status">{t.loading}</p>
       ) : (
         <ProvinceView
-          key={year + '-' + province?.id}
           {...{ locale, school, province, query, change, year, choices, available }}
         />
       )}
@@ -204,18 +208,27 @@ function ProvinceView({
   available,
 }: Props & Omit<View, 'province'> & { province?: Province; choices: Province[]; available: Year[] }) {
   const t = labels(locale);
-  const [data, setData] = useState<Data>();
-  const [failed, setFailed] = useState(false);
+  // Keep the filters mounted for keyboard focus. Each Province belongs to
+  // one annual catalog; old responses are never rendered for a new choice.
+  const [result, setResult] = useState<{ province: Province; year: Year; data?: Data }>();
+  const current = result && result.province === province && result.year === year ? result : undefined;
+  const data = current?.data;
+  const failed = current && !data;
+  function choose(id: string) {
+    rememberProvince(id);
+    change({ ...clear, province: id });
+  }
   const [attempt, retry] = useState(0);
   useEffect(() => {
+    setResult(undefined);
     if (!province) return;
     const controller = new AbortController();
     loadProvince(year, province, String(school.school_id), school.title, controller.signal)
       .then((result) => {
-        if (!controller.signal.aborted) setData(result);
+        if (!controller.signal.aborted) setResult({ province, year, data: result });
       })
       .catch(() => {
-        if (!controller.signal.aborted) setFailed(true);
+        if (!controller.signal.aborted) setResult({ province, year });
       });
     return () => controller.abort();
   }, [province, school.school_id, school.title, attempt, year]);
@@ -242,24 +255,17 @@ function ProvinceView({
             ))}
           </select>
         </label>
-        <label>
-          {t.province}
-          <select
-            name="province"
-            value={province?.id ?? ''}
-            onChange={(e) => {
-              rememberProvince(e.target.value);
-              change({ ...clear, province: e.target.value });
-            }}
-          >
-            <option value="">{t.choose}</option>
-            {choices.map((p) => (
-              <option key={p.id} value={p.id}>
-                {name(p, locale)}
-              </option>
-            ))}
-          </select>
-        </label>
+        {choices.length > 10 ? (
+          <ProvincePicker key={year} choices={choices} province={province} onChange={choose} />
+        ) : (
+          <label>
+            {t.province}
+            <select name="province" value={province?.id ?? ''} onChange={e => choose(e.target.value)}>
+              <option value="">{t.choose}</option>
+              {choices.map(p => <option key={p.id} value={p.id}>{name(p, locale)}</option>)}
+            </select>
+          </label>
+        )}
         {(['subject', 'batch'] as const).map((k) => (
           <label key={k}>
             {t[k]}
@@ -283,7 +289,7 @@ function ProvinceView({
           <Retry
             locale={locale}
             onClick={() => {
-              setFailed(false);
+              setResult(undefined);
               retry((n) => n + 1);
             }}
           />
@@ -366,7 +372,7 @@ function Results({ locale, query, change, province, data, major, year }: View & 
       {!rows.length ? (
         <p className="g-message">{t.noMatches}</p>
       ) : (
-        <table className="g-table">
+        <table className={pages > 1 ? "g-table g-table--paged" : "g-table"}>
           <caption className="sr-only">
             {name(province, locale)} {year} {title}
           </caption>

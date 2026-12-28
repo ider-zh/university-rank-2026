@@ -3,6 +3,7 @@
 // non-mainland schools and unmapped QIDs never mount the module.
 export const GAOKAO_MAINLAND_CODE = 'CN';
 
+/** @param {{locale?: string, countryCode?: string | null, mapped?: boolean}} options */
 export function gaokaoAllowed({ locale, countryCode = GAOKAO_MAINLAND_CODE, mapped = true } = {}) {
   return locale === 'zh' && countryCode === GAOKAO_MAINLAND_CODE && mapped !== false;
 }
@@ -21,6 +22,7 @@ export function validProvinceChoice(id, choices = []) {
 // Resolution order agreed for issue #173 follow-up:
 // explicit URL choice -> remembered manual choice -> gateway/IP geo -> selector.
 // An empty ?province= is an explicit reset and must not be overridden.
+/** @param {{urlPresent?: boolean, urlId?: string, storedId?: string, geoId?: string | null, choices?: {id: string | number}[]}} options */
 export function resolveProvinceId({ urlPresent, urlId, storedId, geoId, choices = [] } = {}) {
   if (urlPresent) {
     if (urlId === '') return { id: '', source: 'url-reset' };

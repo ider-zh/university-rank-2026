@@ -18,15 +18,17 @@ test('campus safety uses a native disclosure closed by default',()=>{
  assert.ok(!panel.openingElement.attributes.properties.some(p=>p.name?.getText(ast)==='open'||ts.isJsxSpreadAttribute(p)));
  const summary=panel.children.find(n=>ts.isJsxElement(n)&&n.openingElement.tagName.getText(ast)==='summary');
  assert.ok(summary);
- assert.match(summary.getText(ast),/校园安全报告/);
- assert.match(summary.getText(ast),/Campus safety reports/);
+ assert.match(summary.getText(ast), /heading/);
+ for (const title of ['校园安全报告','Campus safety reports','キャンパス安全報告']) assert.ok(source.includes(title));
  assert.match(summary.getText(ast),/展开查看/);
  assert.match(summary.getText(ast),/收起/);
 });
 
-test('filters, counts, definitions and sources fold together; earnings stay outside',()=>{
+test('filters and a scoped report table fold together, definitions and outcomes stay separate',()=>{
  const text=panels[0].getText(ast);
- for(const marker of ['campusOptions.map','years.map','geographies','categories','rows.flatMap','历史报告数量','sources.safetyArchive'])assert.ok(text.includes(marker),marker);
- assert.ok(!text.includes('institution.outcomes'));
- assert.ok(source.includes('institution.outcomes'));
+ assert.equal(text.match(/<select /g)?.length,4);
+ for(const marker of ['campusOptions.map','years.map','geographies','categories','counts.map','<table>','scope="col"','scope="row"'])assert.ok(text.includes(marker),marker);
+ assert.ok(!text.includes('outcome-grid') && source.includes('outcome-grid'));
+ assert.equal((source.match(/<details /g)??[]).length,2);
+ assert.doesNotMatch(source,/sources\.|UNITID|mappingVersion|历史报告数量|安全评分|职业起薪|涨幅|source archive/);
 });
