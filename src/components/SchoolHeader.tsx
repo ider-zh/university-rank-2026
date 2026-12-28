@@ -4,6 +4,9 @@ import { schoolInitial } from '../lib/school-detail.mjs';
 import { ArrowUpRight, Globe2 } from 'lucide-react';
 import type { Locale, UniversityMedia } from '../lib/catalog-types';
 import { requestSocialLinks, validSocialLinks, type SocialLink } from '../lib/school-social.mjs';
+import CampusPhoto from './CampusPhoto';
+import { campusDisplay } from '../lib/campus-display.mjs';
+import { coverCredit } from '../lib/nearby-credits.mjs';
 
 export interface Introduction {
   release: string;
@@ -48,10 +51,11 @@ function SocialLinks({ qid, version, initial, locale }: {
   );
 }
 
-export default function SchoolHeader({ name, englishName, country, locale, qid, rank, socials, socialVersion,
+export default function SchoolHeader({ id, name, englishName, country, locale, qid, rank, socials, socialVersion,
   description, descriptionLanguage, website, media, introduction, polishedSummary,
   showSummary = true,
 }: {
+  id: string;
   name: string; englishName: string; country: string; locale: keyof typeof labels;
   qid: string; rank?: number; socials?: SocialLink[]; socialVersion?: string;
   description: string; descriptionLanguage: Locale; website: string | null;
@@ -61,19 +65,22 @@ export default function SchoolHeader({ name, englishName, country, locale, qid, 
   const [failedPhoto, setFailedPhoto] = useState<string>();
   const [failedLogo, setFailedLogo] = useState<string>();
   const copy = labels[locale];
-  const photo = media?.hero?.url && media.hero.url !== failedPhoto ? media.hero : null;
+  const photo = media?.hero;
+  const availablePhoto = photo && photo.url !== failedPhoto && campusDisplay(id, photo.sha256) !== 'omit'
+    ? photo : null;
+  const credit = availablePhoto ? coverCredit(id, availablePhoto) : null;
   const logo = media?.logo?.url && media.logo.url !== failedLogo ? media.logo : null;
   const initial = logo ? '' : schoolInitial(name);
   const summary = polishedSummary || introduction?.introductions[locale === 'ja' ? 'en' : locale]?.text;
   return (
-    <section className={`school-cover relative my-7 isolate overflow-hidden md:my-9 ${photo ? 'has-campus' : ''} ${photo && logo ? 'full-cover' : ''}`}
+    <section className={`school-cover relative my-7 isolate overflow-hidden md:my-9 ${availablePhoto ? 'has-campus' : ''} ${availablePhoto && logo ? 'full-cover' : ''}`}
       aria-label={copy.overview}>
-      {photo && <img key={photo.url} src={photo.url} width={photo.width} height={photo.height}
+      {availablePhoto && <CampusPhoto school={id} digest={availablePhoto.sha256} frame="cover"
+        key={availablePhoto.url} src={availablePhoto.url} width={availablePhoto.width} height={availablePhoto.height}
         alt="" aria-hidden="true" fetchPriority="high" decoding="async"
         className="absolute inset-0 -z-20 h-full w-full object-cover"
-        style={{ objectPosition: photo.width < photo.height ? 'center 48%' : 'center' }}
-        ref={img => { if (img?.complete && !img.naturalWidth) setFailedPhoto(photo.url); }}
-        onError={() => setFailedPhoto(photo.url)} />}
+        style={{ objectPosition: availablePhoto.width < availablePhoto.height ? 'center 48%' : 'center' }}
+        onError={() => setFailedPhoto(availablePhoto.url)} />}
       <div className="school-identity">
         {country && <p className="school-country">{country}</p>}
         {logo ? <img key={logo.url} className={logo.width >= logo.height * 1.6 ? 'school-mark is-wide' : 'school-mark'}
@@ -99,6 +106,11 @@ export default function SchoolHeader({ name, englishName, country, locale, qid, 
         </a>}
         <SocialLinks key={`${qid}/${socialVersion}`} qid={qid} version={socialVersion} initial={socials} locale={locale} />
       </div>
+      {credit && <p data-photo-credit className="bg-ink px-6 py-2 text-sm leading-6 wrap-anywhere sm:px-10 md:px-12">
+        <a href={credit.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.author}</a>
+        {' · '}
+        <a href={credit.licenseUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.license}</a>
+      </p>}
     </section>
   );
 }

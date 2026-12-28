@@ -53,6 +53,26 @@ export function readReuseQids(rootDir = root) {
   return new Set(parseCsv(text).map((row) => row.qid));
 }
 
+function reuseCaption(row) {
+  if (row.qid === 'Q4173330' && row.sha256 === 'b3467d6cac9e889007dd5533a07b2ef785914bd89952b59b426ff8bef1287d1f' &&
+      row.title === 'Pont-à-Mousson ancienne université jésuite 1.jpg' && row.name_zh === '洛林大学' && row.name_en === 'University of Lorraine') {
+    return [
+      "蓬塔穆松旧耶稣会大学的庭院",
+      "Courtyard of the former Jesuit university in Pont-à-Mousson",
+      "ポンタ＝ムッソンの旧イエズス会大学の中庭",
+    ];
+  }
+  if (row.qid === 'Q3551621' && row.sha256 === '465de50b7c4087e6a24e676d55615bf5f21860951a8f6d7af1d499ba8d7f3bbb' &&
+      row.title === 'Sciences po.jpg' && row.name_zh === '里尔大学' && row.name_en === 'University of Lille') {
+    return [
+      "里尔政治学院正面的三座拱门",
+      "Three arches on the facade of Sciences Po Lille",
+      "リール政治学院の正面に並ぶ三つのアーチ",
+    ];
+  }
+  return [`${row.name_zh}校园主图`, `${row.name_en} campus view`, 'キャンパス'];
+}
+
 export async function generateReuseAlbums({ rootDir = root, dryRun = false } = {}) {
   const release = readRelease(rootDir);
   const rows = await readReuseRows(rootDir);
@@ -75,7 +95,9 @@ export async function generateReuseAlbums({ rootDir = root, dryRun = false } = {
     const credit = {
       title: row.title,
       source: row.commonsPage,
-      author: row.author,
+      // Keep the spreadsheet escape in CSV, but display this verified account verbatim.
+      author: qid === 'Q1517021' && hash === 'db924aa6cd05c05f4ed1a06e36f52612834cfaf53d87cb2d9df9bcc98670c36e' &&
+        row.author === "'-wuppertaler" ? row.author.slice(1) : row.author,
       license: row.license,
       licenseUrl: String(row.licenseUrl).replace(/^http:\/\/creativecommons\.org\//, 'https://creativecommons.org/'),
     };
@@ -88,11 +110,7 @@ export async function generateReuseAlbums({ rootDir = root, dryRun = false } = {
         hash,
         width,
         height,
-        caption: [
-          `${row.name_zh}校园主图`,
-          `${row.name_en} campus view`,
-          'キャンパス',
-        ],
+        caption: reuseCaption(row),
         parts: null,
         total: null,
         low: false,

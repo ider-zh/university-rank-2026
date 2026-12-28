@@ -58,7 +58,7 @@ const heroName =
 ---
 <Layout title={heroName} locale={locale}>
   <a href={`/${locale}/#rankings`} class="mt-10 inline-block text-sm text-muted underline-offset-4 hover:underline">← {zh ? '大学排名' : locale === 'ja' ? '大学ランキング' : 'University rankings'}</a>
-  <SchoolHeader name={heroName} englishName={university.names.en}
+  <SchoolHeader name={heroName} id={university.id} englishName={university.names.en}
     qid={university.id} rank={rank} socials={socialCatalog.get(university.id)?.links}
     country={university.countryCode ? new Intl.DisplayNames([locale], {type:'region'}).of(university.countryCode) || '' : ''} locale={locale}
     description={profile.description} descriptionLanguage={profile.descriptionLanguage}

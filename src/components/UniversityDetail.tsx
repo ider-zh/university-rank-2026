@@ -233,7 +233,7 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
   const rank = displayRank(u);
   return (
     <>
-      <SchoolHeader name={heroName} englishName={u.names.en} country={country || ""}
+      <SchoolHeader name={heroName} id={u.id} englishName={u.names.en} country={country || ""}
         qid={id} rank={rank} socialVersion={socialVersions[id]}
         locale={language} description={shown.description} descriptionLanguage={shown.descriptionLanguage}
         website={shown.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}

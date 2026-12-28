@@ -1,0 +1,75 @@
+[
+  {
+    "id": "Q24401",
+    "hash": "0d0a55485caa5b858dae9c5e04853d30ce9df9632218b08e7302d270996847c7",
+    "author": "Photo by CEphoto, Uwe Aranas",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_UTM-Campus-Kuala-Lumpur-04.jpg"
+  },
+  {
+    "id": "Q24401",
+    "hash": "b75b3f602c01492934568a382f9957f43a615aa1071b6be05a111506d265cedc",
+    "author": "Photo by CEphoto, Uwe Aranas",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_UTM-Campus-Kuala-Lumpur-03.jpg"
+  },
+  {
+    "id": "Q1144565",
+    "hash": "be31f04a0df308ec09b24fbf29b84682ed6e851ac34d232cb8c6b375761e7a84",
+    "author": {
+      "zh": "摄影：Gudrun Norstedt",
+      "en": "Photo: Gudrun Norstedt",
+      "ja": "撮影：Gudrun Norstedt"
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Designhgsk.jpg"
+  },
+  {
+    "id": "Q1144565",
+    "hash": "0f53e9b293590aa5babdb51be8e13a514d42666d16ad72352aafe40a6aff4a19",
+    "author": "Bergslagsbild AB",
+    "source": "https://commons.wikimedia.org/wiki/File:Flygbild_konstcampus_131_1272_130722_bsb.jpg",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "id": "Q659706",
+    "hash": "8072032617bd5e0f4c382de48b1b1639e83d9ef37662550d24c06d15f1dafa8d",
+    "author": "Joe Ravi",
+    "source": "https://commons.wikimedia.org/wiki/File:IIT_Galvin_Library.jpg",
+    "license": "CC-BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "Q659706",
+    "hash": "c54318496b84944147839062e44abbd278f302346e3f3d51350ec9bac88c23ba",
+    "author": "Joe Ravi",
+    "source": "https://commons.wikimedia.org/wiki/File:IIT_Armour_Laboratory.jpg",
+    "license": "CC-BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "Q1857293",
+    "hash": "d604d4123afe4ad9ad9ba984f94bb0535e187581a7cdd32fe8b89e724a13cf0f",
+    "author": "© Peter Potrowl",
+    "source": "https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_-_Pontifical_Catholic_University.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "cover": true
+  },
+  {
+    "id": "Q525169",
+    "hash": "7a5e627d0323935c38977145d87e50fb7711716c0e1c70f3100a4336899aadd2",
+    "author": "© Peter Potrowl",
+    "source": "https://commons.wikimedia.org/wiki/File:Shanghai_Jiao_Tong_University_1.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "cover": true
+  },
+  {
+    "id": "Q837320",
+    "hash": "32ad7272f819a1c2c60466328541b5670e4056de51abb84aff776c7376b93876",
+    "author": "Photo : Anton Zelenov",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_Universidad_de_La_Habana.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "cover": true
+  }
+]
