@@ -74,8 +74,11 @@ const articleCredits = catalogUniversities.map(university => {
   </section>
   <script>
     import { mergeCampusUpdates, captionFor, cleanTitle } from '../../lib/campus.mjs';
+    import { originalFor } from '../../lib/original-photo.mjs';
+    let request = 0;
+    const linked = new Set<string>();
     // Live additions are published between site builds. Fetch only the selected album.
-    async function showAlbumCredits() {
+    async function showAlbumCredits(version: number) {
       const id = location.hash.slice(1);
       const section = document.getElementById('campus');
       if (!section || !id || !/^Q[1-9]\d*$/.test(id)) return;
@@ -83,17 +86,29 @@ const articleCredits = catalogUniversities.map(university => {
       const base = import.meta.env.PUBLIC_CAMPUS_API_BASE || 'https://api.unirank.net';
       const response = await fetch(base + '/api/campus/v1/updates/' + id, {credentials:'omit', cache:'no-store'});
       if (!response.ok) return;
-      const album = mergeCampusUpdates(null, await response.json(), id, release);
+      const delta = await response.json();
+      if (version !== request) return;
+      const album = mergeCampusUpdates(null, delta, id, release);
       if (!album?.photos.length) return;
-      if (location.hash.slice(1) !== id) return;
+      const originals = await Promise.all(album.photos.map((photo: {hash: string; credits: unknown[]}) => originalFor(delta, photo)));
+      if (version !== request || location.hash.slice(1) !== id) return;
       const heading = document.getElementById(id);
       const list = heading?.parentElement?.querySelector('ol') ?? section.querySelector('ul')!;
       const known = new Set([...list.querySelectorAll<HTMLElement>('[data-photo]')].map(item => item.dataset.photo));
-      for (const photo of album.photos) {
-        if (known.has(photo.hash)) continue;
+      for (const [index, photo] of album.photos.entries()) {
+        const url = originals[index];
+        if (known.has(photo.hash)) {
+          // A previous response can predate the supported credit field.
+          const previous = url && list.querySelector('li[data-photo="' + photo.hash + '"]:not([id])');
+          if (!previous) continue;
+          previous.remove();
+          known.delete(photo.hash);
+        }
         known.add(photo.hash);
         const row = document.createElement('li');
         row.dataset.photo = photo.hash;
+        if (url) linked.add(photo.hash);
+        if (linked.has(photo.hash) || photo.credits.some((c: {originalPhoto?: unknown}) => c.originalPhoto)) row.dataset.originalRecord = '';
         row.className = 'grid scroll-mt-6 gap-2 py-5 md:grid-cols-[1fr_2fr] text-sm leading-7 wrap-anywhere';
         const caption = document.createElement('p');
         caption.textContent = captionFor(photo, locale === 'zh' ? 0 : locale === 'ja' ? 2 : 1);
@@ -114,6 +129,14 @@ const articleCredits = catalogUniversities.map(university => {
           source.className = license.className = 'underline';
           const line = document.createElement('p');
           line.append(source, ' · ', credit.author, ' · ', license);
+          if (url) {
+            const original = document.createElement('a');
+            original.href = url;
+            original.rel = 'noreferrer';
+            original.className = 'underline';
+            original.textContent = locale === 'zh' ? 'Flickr 原照' : locale === 'ja' ? 'Flickr の原写真' : 'Original on Flickr';
+            line.append(' · ', original);
+          }
           info.append(line);
         }
         const webp = document.createElement('a');
@@ -134,10 +157,15 @@ const articleCredits = catalogUniversities.map(university => {
         fallback.hidden = true;
         fallback.querySelector('ul')?.replaceChildren();
       }
-      void showAlbumCredits().catch(() => {});
+      // A school with static photos keeps its list across hash changes.
+      document.querySelectorAll('li[data-original-record]').forEach(row => row.remove());
+      void showAlbumCredits(++request).catch(() => {});
     }
     updateAlbumCredits();
     window.addEventListener('hashchange', updateAlbumCredits);
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) updateAlbumCredits();
+    });
   </script>
   {entries.length > 0 && (
     <div class="divide-y divide-line border-y border-line">
