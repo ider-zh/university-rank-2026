@@ -230,7 +230,7 @@ function CatalogProfile({ id, alumniIds, alumniBase, locale:language, baseUrl, r
   const school = schoolFor(u.id);
   return (
     <>
-      <SchoolHeader name={heroName} englishName={u.names.en} country={country || ""}
+      <SchoolHeader name={heroName} id={u.id} englishName={u.names.en} country={country || ""}
         locale={locale} description={shown.description} descriptionLanguage={shown.descriptionLanguage}
         website={shown.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
         showSummary={false} />

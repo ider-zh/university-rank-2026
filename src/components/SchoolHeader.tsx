@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SchoolLogo from "./SchoolLogo";
+import { coverCredit } from "../lib/nearby-credits.mjs";
 import type { Locale, UniversityMedia } from "../lib/catalog-types";
 
 export interface Introduction {
@@ -10,11 +11,11 @@ export interface Introduction {
   sourceUrls: string[];
 }
 
-export default function SchoolHeader({ name, englishName, country, locale,
+export default function SchoolHeader({ id, name, englishName, country, locale,
   description, descriptionLanguage, website, media, introduction, polishedSummary,
   showSummary = true,
 }: {
-  name: string; englishName: string; country: string; locale: Locale;
+  id: string; name: string; englishName: string; country: string; locale: Locale;
   description: string; descriptionLanguage: Locale; website: string | null;
   media?: UniversityMedia | null; introduction?: Introduction | null;
   polishedSummary?: string;
@@ -25,6 +26,7 @@ export default function SchoolHeader({ name, englishName, country, locale,
   const zh = locale === "zh";
   const photo = media?.hero;
   const available = photo && failedUrl !== photo.url;
+  const credit = available ? coverCredit(id, photo) : null;
   const summary = polishedSummary || introduction?.introductions[locale]?.text;
   return (
     <section className="school-cover relative my-7 isolate overflow-hidden bg-ink text-white md:my-9" aria-label={zh ? "学校概览" : "University overview"}>
@@ -54,6 +56,11 @@ export default function SchoolHeader({ name, englishName, country, locale,
           {website && <a href={website} target="_blank" rel="noreferrer" className="border-b border-white/50 pb-1">{zh ? "学校官网" : "University website"} ↗</a>}
         </div>
       </div>
+      {credit && <p data-photo-credit className="bg-ink px-6 py-2 text-sm leading-6 wrap-anywhere sm:px-10 md:px-12">
+        <a href={credit.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.author}</a>
+        {" · "}
+        <a href={credit.licenseUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.license}</a>
+      </p>}
     </section>
   );
 }

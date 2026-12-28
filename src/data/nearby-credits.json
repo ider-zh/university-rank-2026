@@ -44,5 +44,32 @@
     "source": "https://commons.wikimedia.org/wiki/File:IIT_Armour_Laboratory.jpg",
     "license": "CC-BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "id": "Q1857293",
+    "hash": "d604d4123afe4ad9ad9ba984f94bb0535e187581a7cdd32fe8b89e724a13cf0f",
+    "author": "© Peter Potrowl",
+    "source": "https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_-_Pontifical_Catholic_University.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "cover": true
+  },
+  {
+    "id": "Q525169",
+    "hash": "7a5e627d0323935c38977145d87e50fb7711716c0e1c70f3100a4336899aadd2",
+    "author": "© Peter Potrowl",
+    "source": "https://commons.wikimedia.org/wiki/File:Shanghai_Jiao_Tong_University_1.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "cover": true
+  },
+  {
+    "id": "Q837320",
+    "hash": "32ad7272f819a1c2c60466328541b5670e4056de51abb84aff776c7376b93876",
+    "author": "Photo : Anton Zelenov",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_Universidad_de_La_Habana.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "cover": true
   }
 ]
