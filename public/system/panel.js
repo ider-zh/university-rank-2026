@@ -34,7 +34,7 @@ const title = '系统状态|System status|システム状況';
 const added='今日新增|Added today|本日追加', updated='今日更新|Updated today|本日更新';
 const pending='积压|Queued|待機中', success='成功率|Success rate|成功率';
 const agentKeys=['wiki','pipeline','gaokao'];
-let snapshot;
+let snapshot,loadedAt=0,loadState='loading',refreshFailed=false,isRefreshing=false;
 
 function graph(x) {
   const hours=[];
@@ -81,98 +81,194 @@ function agent(key,x){
 }
 
 const flowNames={
-  ranking:'种子院校 · 排名参数|Ranking extraction|ランキング指標の抽出',
+  ranking:'Wikipedia 排名参数|Wikipedia ranking data|Wikipedia ランキング指標',
+  research:'Research Agent 工作流|Research Agent Workflow|リサーチエージェントのワークフロー',
+  refresh:'Wikipedia 增量|Wikipedia updates|Wikipedia 差分更新',
   profile:'三语简介与信息框|Profiles & infoboxes|3言語の紹介と情報欄',
-  website:'Research Agent 工作流|Research Agent Workflow|リサーチエージェントのワークフロー',
-  translation:'新闻三语翻译|News translation|ニュース翻訳',
+  campus:'校园相册|Campus photos|キャンパス写真',
   discovery:'新闻源发现|News source discovery|ニュース配信元の探索',
-  campus:'校园图片发现|Campus photos|キャンパス写真'
+  translation:'新闻三语翻译|News translation|ニュース翻訳',
+  website:'官网与多源采集|Website collection|公式サイト収集'
 };
 const flowState={...states,backoff:'等待重试|Retry wait|再試行待ち',running:'运行中|Running|実行中',queued:'排队中|Queued|待機中',
   quarantined:'待核验|Needs verification|確認待ち',deferred:'延后重试|Deferred|再試行待ち',interrupted:'已中断|Interrupted|中断',
   attention:'待处理|Review|要確認',idle:'空闲|Idle|待機',complete:'已结束|Finished|終了',
   stopped:states.down,unconnected:states.pending,done:'已完成|Done|完了',failed:'失败|Failed|失敗',blocked:'阻塞|Blocked|保留'};
-let chosen='campus',loadState='loading',refreshFailed=false;
+const requestedFlow=location.hash.slice(1);
+let chosen=Object.hasOwn(flowNames,requestedFlow)?requestedFlow:'research';
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const value=x=>number(x)?fmt(x):'—';
+const scopeNumber=(label,n,detail)=>'<div><small>'+t(label)+'</small><b>'+value(n)+'</b><span>'+detail+'</span></div>';
+function cohortsView(c){
+  if(c?.state!=='ok'||![c.universe,c.seeds,c.published,c.excluded,c.held,c.withSite,c.refresh].every(number))return '';
+  return '<section class="cohorts" aria-label="'+t('高校名单|University rosters|大学リスト')+'">'+
+    scopeNumber('高校候选全集|University candidates|候補大学',c.universe,
+      t('排除 |Excluded |除外 ')+fmt(c.excluded)+' · '+t('暂缓 |Held |保留 ')+fmt(c.held))+
+    scopeNumber('高校采集种子|Collection seeds|収集対象校',c.seeds,
+      t('有百科站点 |With Wikipedia pages |Wikipedia 掲載 ')+fmt(c.withSite))+
+    scopeNumber('已发布入榜高校|Published universities|掲載大学',c.published,
+      t('百科增量范围 |Update scope |差分更新対象 ')+fmt(c.refresh))+'</section>';
+}
 function taskName(job){
   const name=job.school?.[select.value==='0'?'zh':'en'];
-  return [safe(name || (job.seq?'#'+value(job.seq):'')),job.kind?t(job.kind==='title'?'标题|Title|見出し':'摘要|Summary|要約'):'',
+  return [safe(name || (job.seq?'#'+value(job.seq):'')),number(job.year)?String(job.year):'',
+    job.kind?t(job.kind==='title'?'标题|Title|見出し':'摘要|Summary|要約'):'',
     ['en','zh','ja'].includes(job.target)?job.target.toUpperCase():'',
     number(job.retryAt)?t('重试|Retry|再試行')+' × '+value(job.retries)+' · '+date(job.retryAt).slice(5,16):'',
     number(job.photos)?value(job.photos)+t(' 张候选| candidates| 枚の候補'):''].filter(Boolean).join(' · ')||'—';
 }
-function flowDetail(key,f={state:'missing'}){
-  const measured=key==='discovery'&&number(f.coverageAt);
-  const unavailable=['missing','stale','unconnected'].includes(f.state);
-  const list=(k,label)=>'<h4>'+t(label)+'</h4>'+((f[k]||[]).map(j=>
-    row('<b>'+taskName(j)+'</b>','<small>'+(number(j.at)&&k==='recent'?date(j.at).slice(5,16)+' · ':'')+t(flowState[j.result]||states.missing)+'</small>')).join('')||
-    '<small>'+(unavailable?'—':f[k==='current'?'active':k==='queued'?'backlog':'completed']?
-    t('暂无明细|Details unavailable|詳細なし'):t('暂无记录|No entries|記録なし'))+'</small>');
-  const info={
-    ranking:'全量种子院校 · 按学校去重|All seed universities · unique institutions|全シード大学・大学単位で重複を除外',
-    profile:'Wikipedia 正文和信息框 · 中英日|Wikipedia · ZH / EN / JA|Wikipedia 本文・情報欄 · 中英日',
-    website:'Research Agent 工作流状态|Research Agent Workflow status|リサーチエージェントの状態',
-    translation:'标题与摘要 · 待处理仅计标题|Titles and summaries · title queue only|見出しと要約・待ち件数は見出しのみ',
-    discovery:'按院校核验新闻源|News sources checked by university|大学ごとにニュース配信元を確認',
-    campus:'持续发布 · 当前补采学校按批次顺序推断|Rolling publication · current school inferred from batch order|随時公開・現在の学校は処理順から推定'
-  };
-  return '<h3>'+t(flowNames[key])+'</h3><p>'+t(info[key])+'</p>'+
-   (number(f.total)?'<p>'+t(key==='discovery'?'已巡检院校|Universities checked|確認済み大学':'已结束|Finished|終了')+' '+fmt(f.completed)+' / '+fmt(f.total)+'</p>':'')+
-   (number(f.failed)?'<p>'+t(measured?'待核验、延后或中断的巡检次数 · 24 小时|Checks needing verification, deferred or interrupted · 24 h|確認待ち・延期・中断の件数 · 24時間':'失败或阻塞|Failed or blocked|失敗・保留')+' '+fmt(f.failed)+'</p>':'')+
-   (number(f.enqueued)&&number(f.total)&&f.enqueued!==f.total?'<p>'+t('已入队|Enqueued|キュー済み')+' '+fmt(f.enqueued)+'</p>':'')+
-   (number(f.sources)?'<p>'+t('已有新闻源的院校|Universities with news sources|配信元がある大学')+' '+fmt(f.sources)+'</p>':'')+
-   (number(f.retries)?'<p>'+t('待重试|Awaiting retry|再試行待ち')+' '+fmt(f.retries)+'</p>':'')+
-   (number(f.at)?'<p><small>'+t('更新|Updated|更新')+' '+date(measured?f.coverageAt:f.at)+'</small></p>':'')+
-   (key==='campus'&&number(f.failed)&&f.completed?'<p>'+t('补采达标率|Schools meeting target|目標達成率')+' '+(100*(f.completed-f.failed)/f.completed).toFixed(1)+'% ('+fmt(f.completed-f.failed)+' / '+fmt(f.completed)+')</p>':'')+
-   (key==='campus'&&number(f.withPhotos)&&f.completed?'<p>'+t('补采有图率|Schools yielding photos|写真取得校の割合')+' '+(100*f.withPhotos/f.completed).toFixed(1)+'% ('+fmt(f.withPhotos)+' / '+fmt(f.completed)+')</p>':'')+
-   (key==='campus'&&number(f.published)?'<p>'+t('增量发布率（含日常）|Publication rate incl. daily|公開率（日次含む）')+' '+(f.reviewTotal?(100*f.published/f.reviewTotal).toFixed(1)+'% ':'')+'('+fmt(f.published)+' / '+fmt(f.reviewTotal)+')'+' · '+fmt(f.publishedSchools)+t(' 校| schools| 校')+'</p><p>'+t('待上传 / 错误重试|Pending / retrying|待機 / 再試行')+' '+fmt(f.publishPending)+' / '+fmt(f.publishErrors)+'</p>':'')+
-   (key==='campus'&&number(f.dailySelected)?'<p>'+t('日常采集入选|Daily selected|日次採用')+' '+fmt(f.dailySelected)+'</p>':'')+
-   (number(f.photos)?'<p>'+fmt(f.photos)+t(' 张补采候选| top-up candidates| 枚の追加候補')+'</p>':'')+
-   list('current','正在处理|In progress|処理中')+list('recent','最近结束|Latest results|直近の結果')+list('queued','接下来|Up next|次の処理')+
-   (measured&&number(f.calls)?'<h4>'+t('模型调用次数 · 24 小时|Model calls · 24 h|モデル呼び出し回数 · 24時間')+'</h4><b>'+fmt(f.calls)+'</b>':'')+
-   (number(f.tokens)?'<h4>'+t('已记录的输入与输出 Token · 24 小时|Recorded input and output tokens · 24 h|記録済みの入出力トークン · 24時間')+'</h4><b>'+fmt(f.tokens)+'</b>'+
-    (number(f.meteredCalls)?' <small> · '+fmt(f.meteredCalls)+' '+t(f.meteredCalls===1?'次调用|call|回の呼び出し':'次调用|calls|回の呼び出し')+'</small>':''):'');
+const known=(f,key,label)=>number(f[key])?pair(label,fmt(f[key])):'';
+const readouts=(items)=>items?'<div class="readouts">'+items+'</div>':'';
+const heading4=label=>'<h4>'+t(label)+'</h4>';
+const instant=(label,n)=>number(n)?row('<small>'+t(label)+'</small>','<time>'+date(n)+'</time>'):'';
+function progressLine(f,label){
+  if(!number(f.total)||!number(f.completed)||!f.total||f.completed>f.total)return '';
+  return '<div class="countline"><span>'+t(label)+'</span><b>'+fmt(f.completed)+' <small>/ '+fmt(f.total)+'</small></b></div>'+
+    '<progress value="'+f.completed+'" max="'+f.total+'" aria-label="'+t(label)+'"></progress>';
 }
+function taskLists(f){
+  const list=(k,label)=>!Array.isArray(f[k])||!f[k].length?'':heading4(label)+f[k].slice(0,3).map(j=>
+    row('<b>'+taskName(j)+'</b>','<small>'+(number(j.at)&&k==='recent'?date(j.at).slice(5,16)+' · ':'')+
+      t(flowState[j.result]||states.missing)+'</small>')).join('');
+  return list('current','正在处理|In progress|処理中')+list('recent','最近结束|Latest results|直近の結果')+
+    list('queued','接下来|Up next|次の処理');
+}
+function researchDetail(f){
+  const period=number(f.firstYear)&&number(f.lastYear)?f.firstYear+(f.firstYear===f.lastYear?'':'–'+f.lastYear):'';
+  const knownReview=number(f.candidates)&&number(f.review);
+  const split=knownReview&&f.completed>0?'<div class="outcome" aria-hidden="true"><i></i><i></i><i></i></div>':'';
+  const breakdown=knownReview?heading4('复核结果|Review outcomes|確認結果')+split+
+    '<div class="verdicts"><span>'+t('候选|Candidates|候補')+' <b>'+fmt(f.candidates)+'</b></span>'+
+    '<span>'+t('留审|For review|要確認')+' <b>'+fmt(f.review)+'</b></span>'+
+    (f.unreviewed?'<span>'+t('待复核|Awaiting review|確認前')+' <b>'+value(f.unreviewed)+'</b></span>':'')+'</div>':'';
+  return '<p class="context">'+t('高校预算试跑|University budget pilot|大学予算の試行')+' · '+period+' · '+value(f.schools)+
+    t(' 所| universities| 校')+'</p>'+
+    progressLine(f,'已结算年度任务|School-years finished|大学・年度別の終了数')+
+    readouts(known(f,'succeeded','执行成功|Successful|実行成功')+known(f,'failed','执行失败|Failed|実行失敗')+
+      (f.unstarted?known(f,'unstarted','未启动|Not started|未開始'):'')+
+      (f.unresolved?known(f,'unresolved','待对账|Unresolved|照合待ち'):''))+
+    breakdown+heading4('本批次用量|Batch usage|バッチ累計')+
+    readouts(pair('模型请求|Model calls|モデル呼び出し',value(f.allCalls))+pair('累计 Token|Total tokens|累計トークン',value(f.allTokens)))+
+    row('<small>'+t('近 24 小时请求|Calls in 24 h|24時間の呼び出し')+'</small>','<b>'+value(f.calls)+'</b>')+
+    instant('最近结算|Last result|直近の終了',f.progressAt)+taskLists(f);
+}
+function flowDetail(key,f={state:'missing'}){
+  const unavailable=['missing','stale','unconnected'].includes(f.state);
+  const state=t(flowState[f.state]||states.missing);
+  const title=row('<h3>'+t(flowNames[key])+'</h3>','<small class="detailState">'+state+'</small>');
+  if(unavailable)return title+'<p>'+t(f.state==='unconnected'?'等待独立采集记录|Awaiting collection records|収集記録を待っています':
+    f.state==='stale'?'等待新一期采样|Awaiting a fresh sample|次の集計を待っています':'等待采样数据|Awaiting data|集計待ち')+'</p>';
+  const stamp=instant('采样时间|Sampled|集計時刻',f.at);
+  if(key==='research')return title+researchDetail(f)+stamp;
+  const measured=key==='discovery'&&number(f.coverageAt);
+  const info={
+    ranking:'高校采集种子 · 按学校去重|Collection seeds · unique universities|収集対象校・大学単位で集計',
+    refresh:'已发布名单与当日种子的交集|Published schools eligible for collection|掲載大学のうち当日の収集対象校',
+    profile:'Wikipedia 正文和信息框 · 中英日|Wikipedia · ZH / EN / JA|Wikipedia 本文・情報欄 · 中英日',
+    translation:'标题与摘要 · 队列按标题计|Titles and summaries · title queue|見出しと要約・待機件数は見出しのみ',
+    discovery:'按院校核验新闻源|News sources checked by university|大学ごとにニュース配信元を確認',
+    campus:'当前轮次 · 按学校统计|Current cycle · universities|現在の巡回・大学単位で集計'
+  };
+  let details='';
+  if(key==='ranking'){
+    if([f.total,f.completed,f.structured].every(number)&&f.total>=f.structured&&f.completed>=f.structured){
+      details=progressLine({total:f.total-f.structured,completed:f.completed-f.structured},
+        '有站点学校已处理|Schools with pages processed|記事のある大学の処理数');
+    }
+    details+=readouts(known(f,'withValues','有数值|With values|数値あり')+known(f,'empty','空值|Empty|数値なし')+
+      known(f,'structured','仅结构化|Structured only|構造化のみ')+known(f,'held','暂缓|On hold|保留')+
+      known(f,'noPage','无页面|Page missing|記事なし')+known(f,'failed','失败|Failed|失敗'));
+  }else if(key==='refresh'){
+    details=readouts(known(f,'reused','基线复用|Baseline reuse|基準データ再利用')+known(f,'succeeded','已完成|Completed|完了')+
+      known(f,'dead','死信|Dead letters|再試行上限')+known(f,'approved','核准名单|Approved list|承認校数')+
+      (f.unstarted?known(f,'unstarted','未启动|Not started|未開始'):''))+
+      instant('上次完整扫描|Last full scan|前回の全件確認',f.lastScanAt);
+  }else if(key==='profile'&&number(f.exported)){
+    details=readouts(known(f,'exported','已导出|Exported|出力済み')+known(f,'blocked','校验拦截|Blocked|検証保留')+
+      known(f,'executionFailed','执行失败|Failed|実行失敗'));
+  }else if(key==='campus'){
+    details=readouts(known(f,'succeeded','成功|Succeeded|成功')+known(f,'noCandidate','无候选|No candidates|候補なし')+
+      known(f,'failed','失败|Failed|失敗')+known(f,'activeBatchPending','本批待处理|Open batch left|処理中の組の残り')+
+      known(f,'photos','本轮候选图片|Cycle candidates|今回の候補画像')+known(f,'withPhotos','有图院校|With photos|写真取得校')+
+      known(f,'dailySelected','日常入选图片|Daily selections|日次採用画像'))+
+      (number(f.published)?heading4('增量发布|Photo publication|追加公開')+readouts(
+      known(f,'published','已发布图片|Photos published|公開画像')+known(f,'publishedSchools','覆盖院校|Universities|掲載大学')+
+      known(f,'publishPending','待上传|Pending|待機')+known(f,'publishErrors','错误重试|Retrying|再試行中')):'');
+  }else{
+    details=readouts(known(f,'failed',measured?'24 小时巡检异常|Check issues · 24 h|24時間の確認異常':'失败或阻塞|Failed or blocked|失敗・保留')+
+      (number(f.enqueued)&&f.enqueued!==f.total?known(f,'enqueued','已入队|Enqueued|キュー済み'):'')+
+      known(f,'sources','有新闻源的院校|With news sources|配信元あり')+known(f,'retries','待重试|Awaiting retry|再試行待ち'));
+  }
+  return title+'<p>'+t(info[key]||'')+'</p>'+progressLine(f,key==='discovery'?'已巡检院校|Universities checked|確認済み大学':'已结算|Finished|終了')+
+   details+taskLists(f)+
+   (number(f.tokens)?heading4('近 24 小时用量|Usage · 24 h|直近24時間の使用量')+
+    readouts(known(f,'tokens','Token|Tokens|トークン')+known(f,'meteredCalls','已计量请求|Metered calls|計測済み')+
+      (measured?known(f,'calls','全部请求|All calls|全呼び出し'):'')):'')+
+   (measured?instant('调度更新|Schedule updated|スケジュール更新',f.coverageAt):stamp);
+}
+const compact=matchMedia('(max-width: 960px)');
 function workflowView(s){
- const w=s.workflows||{},m=s.data.model||{};
- const alerts=[],keys=Object.keys(flowNames);
+ const m=s.data.model||{},keys=Object.keys(flowNames);
+ const w=Object.fromEntries(keys.map(k=>[k,s.workflows?.[k]||{state:'missing'}]));
+ const alerts=[];
  for(const k of keys){
-   const f=w[k]||{state:'missing'};
-   if(f.dailyPartial)alerts.push(t("日常采集部分完成|Daily collection partial|日次収集は一部完了"));
-   else if(f.dailyFailed)alerts.push(t('校园图片日常批次失败|Daily photo run failed|写真の日次処理失敗'));
-   if(f.publishErrors||f.publishAt&&Date.now()/1000-f.publishAt>600)alerts.push(t('图片发布异常|Photo publishing needs attention|写真公開を確認'));
-   if(['backoff','stopped','missing','stale','unconnected'].includes(f.state))alerts.push(t(flowNames[k])+' · '+t(flowState[f.state]));
-   if(f.failed&&k!=='discovery')alerts.push(t(flowNames[k])+' '+fmt(f.failed)+t(' 项异常| issues| 件要確認'));
+   const f=w[k];
+   if(f.dailyPartial)alerts.push(t('相册批次部分完成|Photo batch partly complete|写真の一部を処理'));
+   else if(f.dailyFailed)alerts.push(t('相册批次失败|Photo batch failed|写真バッチ失敗'));
+   if(f.publishErrors||f.publishAt&&s.time-f.publishAt>600)alerts.push(t('图片发布异常|Photo publishing needs attention|写真公開を確認'));
+   if(['stopped','missing','stale'].includes(f.state))alerts.push(t(flowNames[k])+' · '+t(flowState[f.state]));
  }
  const delta=number(m.h1)&&m.h2>0?((m.h1/m.h2-1)*100).toFixed(1)+'%':'—';
- const heat=(bins)=>!bins||!number(s.window?.start)?'—':'<span class="heat">'+bins.map((v,i)=>{
+ const heat=bins=>!Array.isArray(bins)||bins.length!==24||!number(s.window?.start)?'—':'<span class="heat">'+bins.map((v,i)=>{
    const label=date(s.window.start+i*3600).slice(5,13)+':00 · '+value(v);
    return '<i title="'+label+'" aria-label="'+label+'" class="l'+(v?Math.ceil(Math.sqrt(v/Math.max(...bins))*4):0)+'"></i>';
  }).join('')+'</span>';
- return '<section id="flows">'+
+ const live=keys.filter(k=>w[k].state==='running').length;
+ const details='<aside id="detail" tabindex="-1" aria-label="'+t('工作流详情|Workflow details|処理の詳細')+'">'+flowDetail(chosen,w[chosen])+'</aside>';
+ const line=k=>{
+   const f=w[k],tone=f.state==='running'||f.state==='complete'?'on':['backoff','attention','stopped','missing','stale'].includes(f.state)?'issue':'';
+   const result=number(f.completed)&&number(f.total)?value(f.completed)+' / '+value(f.total):'';
+   const problem=number(f.failed)&&f.failed>0?value(f.failed)+t(k==='discovery'?' 次巡检异常| check issues| 件の確認異常':k==='refresh'||k==='research'?' 项失败| failed| 件失敗':' 项异常| issues| 件要確認'):'';
+   const meta=[result,problem].filter(Boolean).map(text=>'<span>'+text+'</span>').join('');
+   return '<button class="flowline" data-flow="'+k+'" aria-controls="detail" aria-pressed="'+(chosen===k)+'">'+
+   '<span class="flowLabel"><b>'+(k==='research'?'Research Agent':t(flowNames[k]))+'</b>'+(meta?'<small>'+meta+'</small>':'')+'</span>'+
+   '<span class="'+tone+'">'+t(flowState[f.state]||states.missing)+'</span><span>'+value(f.active)+' / '+value(f.backlog)+'</span><span>'+value(f.tokens)+'</span><span>'+heat(f.hours)+'</span></button>';
+ };
+ return '<section id="flows">'+cohortsView(s.cohorts)+
+ '<div class="monitor"><div class="overview">'+row('<h3>'+t('Agent 工作流|Agent workflows|Agent ワークフロー')+'</h3>',
+   '<span class="flowTools"><small>'+value(live)+' / '+keys.length+t(' 运行中| running| 稼働中')+'</small>'+
+   '<a href="https://api.unirank.net/api/v1/operations" target="_blank" rel="noopener">API ↗</a></span>')+
+ '<div class="flowline titles"><span>'+t('工作流 · 已结算 / 总量|Workflow · finished / total|処理・終了 / 合計')+'</span><span>'+t('状态|State|状態')+'</span><span>'+t('执行 / 排队|Live / Queue|実行 / 待ち')+'</span><span>Token · 24 h</span><span>'+t('每小时结束数|Hourly results|毎時の終了数')+'</span></div>'+
+ keys.map(k=>line(k)+(compact.matches&&chosen===k?details:'')).join('')+
+ '<p>'+t('每格代表一小时，最右侧是本小时。颜色越深，该工作流结束的任务越多。横线表示无数据。|Each cell is one hour, with the current hour on the right. Darker cells mean more results in that workflow. A dash means unavailable.|1マスは1時間で、右端が現在の時間帯です。濃い色ほど終了数が多く、横線は未集計を表します。')+'</p></div>'+
+ (compact.matches?'':details)+'</div>'+
  (alerts.length?'<div class="notice">'+alerts.map(a=>'<span>'+a+'</span>').join('')+'</div>':'')+
  '<div class="kpis">'+pair('今日共享 Token|Shared tokens today|本日の共有 Token',value(m.d0))+
  pair('上一完整小时 Token|Last full hour · tokens|直前の1時間 Token',value(m.h1))+
- pair('较前一小时|Hourly change|前時比',delta)+pair('运行中的工作流|Running workflows|実行中のフロー',fmt(keys.filter(k=>(w[k]||{state:'missing'}).state==='running').length)+' / '+keys.length)+'</div>'+
- '<div class="monitor"><div class="overview">'+row('<h3>'+t('Agent 工作流|Agent workflows|Agent ワークフロー')+'</h3>','<a href="https://api.unirank.net/api/v1/operations" target="_blank" rel="noopener">API ↗</a>')+
- '<div class="flowline titles"><span>'+t('工作流|Workflow|処理')+'</span><span>'+t('状态|State|状態')+'</span><span>'+t('执行 / 排队|Live / Queue|実行 / 待ち')+'</span><span>Token · 24 h</span><span>'+t('每小时结束数|Hourly results|毎時の終了数')+'</span></div>'+
- keys.map(k=>{
-   const f=w[k]||{state:'missing'},tone=f.state==='running'?'on':['backoff','attention','stopped','missing','stale','unconnected'].includes(f.state)?'issue':'';
-   return '<button class="flowline" data-flow="'+k+'" aria-controls="detail" aria-pressed="'+(chosen===k)+'"><b>'+t(flowNames[k])+'</b><span class="'+tone+'">'+t(flowState[f.state]||states.missing)+'</span><span>'+value(f.active)+' / '+value(f.backlog)+'</span><span>'+value(f.tokens)+'</span><span>'+heat(f.hours)+'</span></button>';
- }).join('')+'<p>'+t('选择一行查看任务。色块从左到右为近 24 个整点时段，含本小时。颜色越深，该工作流结束的任务越多。横线表示无数据。|Select a row. Darker cells mean more results within that workflow across 24 hourly bins, including this hour. A dash means unavailable.|行を選択。濃い色ほど各処理の終了数が多く、右端は進行中の時間帯です。横線は未集計です。')+'</p></div>'+
- '<aside id="detail" tabindex="-1">'+flowDetail(chosen,w[chosen]||{state:'missing'})+'</aside></div></section>';
+ pair('较前一小时|Hourly change|前時比',delta)+pair('运行中的工作流|Running workflows|実行中のフロー',fmt(live)+' / '+keys.length)+'</div></section>';
+}
+function markOutcome(){
+  const f=snapshot?.workflows?.research,track=main.querySelector('.outcome');
+  if(track&&f&&[f.candidates,f.review,f.unreviewed].every(number)){
+    track.style.gridTemplateColumns=[f.candidates,f.review,f.unreviewed].map(v=>v+'fr').join(' ');
+  }
 }
 main.addEventListener('click',event=>{
  if(event.target.closest('[data-retry]')){refresh();return}
  const b=event.target.closest('[data-flow]');
- if(!b)return;
+ if(!b||!snapshot||!Object.hasOwn(flowNames,b.dataset.flow))return;
  chosen=b.dataset.flow;
  main.querySelectorAll('[data-flow]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
  const detail=document.querySelector('#detail');
  detail.innerHTML=flowDetail(chosen,snapshot.workflows?.[chosen]||{state:'missing'});
- if(matchMedia('(max-width: 960px)').matches)detail.focus();
+ markOutcome();
+ if(compact.matches){
+   b.after(detail);
+   detail.focus({preventScroll:true});
+   b.scrollIntoView({block:'start'});
+ }
 });
+compact.addEventListener('change',()=>{if(snapshot)render()});
 
 const channels={googleNews:'Google News RSS',gdelt:'GDELT'};
 const reading={...flowState,waiting:'等待调度|Scheduled|実行待ち',budget:'已达上限|Limit reached|上限到達'};
@@ -262,6 +358,7 @@ function render(){
   const opened=[...main.querySelectorAll('details[open]')].map(el=>el.dataset.list);
   const focusChoice=document.activeElement?.dataset.choice;
   const focusKey=document.activeElement?.dataset.flow;
+  const detailFocused=document.activeElement?.id==='detail';
   document.documentElement.lang=['zh-CN','en','ja'][select.value];
   document.title=t(title)+' · UniRank';
   const d=snapshot?.data;
@@ -291,8 +388,8 @@ function render(){
   const activity=Object.keys(labels).filter(k=>number(get(k).last)).sort((a,b)=>get(b).last-get(a).last)
     .map(k=>'<div><time>'+date(get(k).last)+'</time><b>'+t(labels[k])+'</b>'+badge(get(k))+'</div>');
   main.innerHTML=intro+(refreshFailed?'<div class="notice" role="status"><span>'+
-    t('状态更新暂不可用，继续显示最近读取的记录。|Status refresh is unavailable; showing the last loaded records.|状態を更新できないため、最後に読み込んだ記録を表示しています。')+
-    '</span></div>':'')+workflowView(snapshot)+collectionView(snapshot)+
+    t('状态更新暂不可用，继续显示最近读取的记录。|Status refresh is unavailable. Showing the last loaded records.|状態を更新できないため、最後に読み込んだ記録を表示しています。')+
+    '</span><button type="button" class="retry" data-retry>'+t('重新读取|Retry|再読み込み')+'</button></div>':'')+workflowView(snapshot)+collectionView(snapshot)+
     '<div class="grid top"><section class="card lead">'+heading(labels.model,model)+
     (model.state==='ok'?'<small>'+t('今日 Token|Tokens today|本日 Token')+'</small><strong>'+fmt(model.d0)+'</strong><small>'+
       t('累计 Token|Total tokens|累計 Token')+'</small><b>'+fmt(model.total)+'</b>'+foot(start(model)+
@@ -314,6 +411,8 @@ function render(){
     '<h2>'+t('Agent 活动|Agent activity|エージェントの稼働状況')+'</h2><div class="grid">'+agentKeys.map(k=>agent(k,get(k))).join('')+'</div>'+
     '<p>'+t('成功率按当日已结束任务计算。心跳超过 120 秒标记为过期。|Success rate covers finished tasks today. Heartbeats expire after 120 seconds.|成功率は本日の終了タスクが対象です。心拍は120秒で期限切れになります。')+'</p>'+
     '<h2>'+t('最近成功记录|Latest successes|直近の成功記録')+'</h2><section class="card activity">'+(activity.join('')||t(states.missing))+'</section>';
+  markOutcome();
+  if(detailFocused)main.querySelector('#detail')?.focus({preventScroll:true});
   for(const el of main.querySelectorAll('details'))el.open=opened.includes(el.dataset.list);
   if(focusKey)main.querySelector('[data-flow][aria-pressed="true"]')?.focus({preventScroll:true});
   if(focusChoice)main.querySelector('[data-choice="'+focusChoice+'"][aria-pressed="true"]')?.focus({preventScroll:true});
@@ -324,20 +423,24 @@ function render(){
 }
 
 async function refresh(){
-  if(!snapshot)loadState='loading';
+  if(isRefreshing)return;
+  isRefreshing=true;
+  if(!snapshot){loadState='loading';render()}
   try{
     const res=await fetch('https://api.unirank.net/api/v1/operations',
       {cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
     if(!res.ok)throw Error();
     const result=await res.json();
-    if(result.v!==1||!number(result.time)||!result.data)throw Error();
+    if(result?.v!==1||!number(result.time)||!result.data||typeof result.data!=='object'||Array.isArray(result.data))throw Error();
     snapshot=result;
+    loadedAt=Date.now();
     loadState='ready';
     refreshFailed=false;
   }catch{
+    if(Date.now()-loadedAt>120000)snapshot=null;
     loadState='error';
     refreshFailed=true;
-  }
+  }finally{isRefreshing=false}
   render();
 }
 select.onchange=render;
