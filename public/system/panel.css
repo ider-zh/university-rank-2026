@@ -230,3 +230,25 @@ h4{margin:14px 0 6px;font-size:13px;color:var(--muted);border-top:1px solid var(
 .retry{align-self:flex-start;border:1px solid var(--line);border-radius:6px;background:#edf3fb;color:var(--ink);padding:8px 13px;font:inherit;font-weight:600;cursor:pointer}
 .retry:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .flowLabel b,#detail h3{text-wrap:balance}
+.metricSplit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;gap:9px}
+.metricSplit span{display:flex;flex-direction:column;justify-content:space-between;gap:3px;line-height:1.25}
+.metricSplit span+span{padding-left:10px;border-left:1px solid var(--line)}
+.metricSplit b{font-size:21px;font-weight:650;letter-spacing:-.025em;color:var(--aqua)}
+.metricSplit span:nth-child(2) b{color:var(--blue)}
+.metricSplit span:last-child b,.awaiting{color:var(--amber)}
+#detail .batchNote{font-size:12px;line-height:1.55;margin:9px 0 14px;color:var(--muted)}
+.rankBreakdown{border-bottom:1px solid var(--line);margin-bottom:12px}
+.rankBreakdown details{border-top:1px solid var(--line);font-size:13px}
+.rankBreakdown summary{cursor:pointer;font-weight:600;padding:10px 2px;color:var(--ink)}
+.rankBreakdown summary::marker{color:var(--blue)}
+.rankBreakdown summary b{float:right;font-weight:650;margin-left:5px}
+.rankBreakdown summary:focus-visible{outline:2px solid var(--blue);outline-offset:-1px}
+.rankBreakdown summary:hover,.rankBreakdown details[open]>summary{color:var(--blue)}
+#detail .rankBreakdown details[open]{padding-bottom:10px}
+#detail .rankBreakdown .row{color:var(--muted);margin:0;padding:3px 0;line-height:1.45}
+#detail .rankBreakdown .row b{color:var(--ink);font-weight:600}
+@media(max-width:375px){
+  .metricSplit{gap:5px}
+  .metricSplit span+span{padding-left:6px}
+  #detail .metricSplit small{font-size:11px}
+}

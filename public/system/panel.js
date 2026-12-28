@@ -133,6 +133,70 @@ function taskLists(f){
   return list('current','正在处理|In progress|処理中')+list('recent','最近结束|Latest results|直近の結果')+
     list('queued','接下来|Up next|次の処理');
 }
+// The archived school-year pilot and the seed-based metric batch use distinct units.
+function currentResearch(f){
+  const r=f?.rankingResearch;
+  if(!r||!['attention','idle'].includes(r.state)||r.schools!==20||r.metrics!==20||r.total!==400)return null;
+  const fields='schools metrics total completed submitted noData failed waiting blocked pending active unresolved completeSchools partialSchools unresolvedSchools pendingSchools schoolNotFound metricNotFound periodNotFound scopeNotFound candidates held leads approved revoked inReview events recovered searchIssues readIssues parseIssues runtimeIssues gatewayIssues requests verified tokens modelSchools directInputs webSteps progressAt baselineRetained baselineMissing scoreRows scoreChanges rankChanges'.split(' ');
+  if(!fields.every(k=>number(r[k]))||r.completed!==r.submitted+r.noData||
+     r.total!==r.completed+r.failed+r.waiting+r.blocked+r.active+r.pending+r.unresolved||
+     r.noData!==r.schoolNotFound+r.metricNotFound+r.scopeNotFound+r.periodNotFound||
+     r.submitted!==r.candidates+r.inReview||r.requests!==r.verified||
+     r.schools!==r.completeSchools+r.partialSchools+r.unresolvedSchools+r.pendingSchools||
+     r.events!==r.recovered+r.searchIssues+r.readIssues+r.parseIssues+r.runtimeIssues+r.gatewayIssues||
+     r.baselineRetained+r.baselineMissing!==3*r.schools)return null;
+  const sum=items=>items.reduce((a,b)=>a+b,0);
+  for(const [key,limit] of [['hours',r.completed],['requestHours',r.requests],['tokenHours',r.tokens]]){
+    if(!Array.isArray(r[key])||r[key].length!==24||!r[key].every(number)||sum(r[key])>limit)return null;
+  }
+  return {...r,at:f.at,backlog:r.pending,tokens:sum(r.tokenHours),
+    allTokens:r.tokens,calls:sum(r.requestHours),archive:number(f.total)?f:null};
+}
+function rankingPanel(r){
+  const stat=(label,n)=>row('<span>'+t(label)+'</span>','<b>'+value(n)+'</b>');
+  const list=(id,label,total,body)=>'<details data-list="rank-'+id+'"><summary>'+t(label)+
+    (number(total)?'<b>'+value(total)+'</b>':'')+'</summary>'+body+'</details>';
+  const share=(100*r.completed/r.total).toFixed(1).replace(/\.0$/,'')+'%';
+  const intro='<p class="context">'+t('高校采集种子前 |First |収集対象の先頭 ')+fmt(r.schools)+
+    t(' 所 × | seeds × | 校 × ')+fmt(r.metrics)+t(' 个指标| metrics| 指標')+'</p>';
+  const bar=progressLine(r,t('有效完成|Completed|完了')+' · '+share);
+  const signals='<div class="metricSplit">'+
+    pair('已提交|Submitted|提出済み',value(r.submitted))+
+    pair('查无数据|Not found|該当なし',value(r.noData))+
+    pair('待处理|Open|未完了',value(r.total-r.completed))+'</div>';
+  const subtitle='<p class="batchNote">'+t('查无数据计入完成，排名沿用已有合格值。|A verified absence counts as complete. Eligible existing values stay in use.|該当なしは完了に含め、ランキングには既存の適格な値を使います。')+'</p>';
+  const states=readouts(known(r,'failed','执行失败|Failed|失敗')+known(r,'waiting','可重试|Retry eligible|再試行可能')+
+    known(r,'blocked','阻塞|Blocked|保留')+known(r,'unresolved','待对账|Unreconciled|照合待ち'))+
+    ((r.pending||r.active)?readouts(known(r,'pending','待执行|Pending|未実行')+known(r,'active','执行中|Running|処理中')):'');
+  const school=list('schools','高校进度|University progress|大学別の進捗',r.schools,
+    stat('全部完成|Complete|全件完了',r.completeSchools)+stat('部分完成|Partial|一部完了',r.partialSchools)+
+    stat('待处理|Unresolved|要対応',r.unresolvedSchools)+stat('尚未完成首项|Awaiting first result|最初の結果待ち',r.pendingSchools));
+  const absent=list('missing','查无数据明细 · 指标|Not found · metrics|該当なしの内訳・指標',r.noData,
+    stat('未找到高校|University not found|大学を特定できず',r.schoolNotFound)+stat('未找到指标|Metric not found|指標なし',r.metricNotFound)+
+    stat('缺少适用年份|No matching period|該当年なし',r.periodNotFound)+stat('缺少相同统计范围|No matching scope|対象範囲が異なる',r.scopeNotFound));
+  const submitted=list('quality','已提交 · 指标|Submissions · metrics|提出済みの指標',r.submitted,
+    stat('候选指标|Candidate metrics|候補の指標',r.candidates)+stat('需复核指标|Metrics to check|要確認の指標',r.inReview)+
+    stat('涉及排名参数|Scoring parameters|評価指標',r.directInputs)+
+    heading4('证据记录|Evidence records|根拠の件数')+stat('待核记录|Awaiting review|確認待ち',r.held)+
+    stat('补充线索|Other leads|参考情報',r.leads)+stat('已核准|Approved|承認済み',r.approved)+stat('已撤回|Withdrawn|撤回済み',r.revoked));
+  const impact=list('scores','排名输入对照|Ranking input check|評価入力の比較',r.baselineRetained+r.baselineMissing,
+    stat('沿用原值|Retained inputs|元の値を維持',r.baselineRetained)+stat('保留缺失|Kept missing|欠損のまま',r.baselineMissing)+
+    stat('存档成绩 · 高校|Archived scores · schools|記録済みスコア・大学',r.scoreRows)+stat('分数变化 · 高校|Score changes · schools|スコア変動・大学',r.scoreChanges)+
+    stat('名次变化 · 高校|Rank changes · schools|順位変動・大学',r.rankChanges));
+  const events=list('events','故障事件|Incidents|障害件数',r.events,
+    stat('已恢复|Recovered|復旧済み',r.recovered)+heading4('待处理事件|Open incidents|未解決の障害')+
+    stat('搜索|Search|検索',r.searchIssues)+stat('读取与下载|Fetch & download|取得とダウンロード',r.readIssues)+
+    stat('解析与校验|Parsing & validation|解析と検証',r.parseIssues)+stat('运行环境|Runtime|実行環境',r.runtimeIssues)+
+    stat('模型与网关|Model & gateway|モデルとゲートウェイ',r.gatewayIssues));
+  const usage=list('usage','采集与用量|Collection and usage|収集と使用量',null,
+    stat('网络步骤|Web steps|ウェブ処理',r.webSteps)+stat('调用模型的高校|Schools using the model|モデルを使用した大学',r.modelSchools)+
+    stat('模型请求|Model requests|モデル呼び出し',r.requests)+stat('已对账|Reconciled|照合済み',r.verified)+
+    stat('累计 Token|Total tokens|累計トークン',r.allTokens)+stat('近 24 小时请求|Requests · 24 h|24時間の呼び出し',r.calls)+
+    stat('近 24 小时 Token|Tokens · 24 h|24時間のトークン',r.tokens));
+  const archive=r.archive?list('archive','往期预算 · 校年|Budget pilot · school-years|予算試行・大学年度',r.archive.total,researchDetail(r.archive)):'';
+  return intro+bar+signals+subtitle+states+'<div class="rankBreakdown">'+school+absent+submitted+events+impact+usage+archive+'</div>'+
+    instant('最近结算|Last result|直近の終了',r.progressAt);
+}
 function researchDetail(f){
   const period=number(f.firstYear)&&number(f.lastYear)?f.firstYear+(f.firstYear===f.lastYear?'':'–'+f.lastYear):'';
   const knownReview=number(f.candidates)&&number(f.review);
@@ -153,13 +217,15 @@ function researchDetail(f){
     instant('最近结算|Last result|直近の終了',f.progressAt)+taskLists(f);
 }
 function flowDetail(key,f={state:'missing'}){
+  const r=key==='research'?currentResearch(f):null;
   const unavailable=['missing','stale','unconnected'].includes(f.state);
-  const state=t(flowState[f.state]||states.missing);
+  const state=t(flowState[r?.state||f.state]||states.missing);
   const title=row('<h3>'+t(flowNames[key])+'</h3>','<small class="detailState">'+state+'</small>');
+  if(r)return title+rankingPanel(r)+instant('采样时间|Sampled|集計時刻',r.at);
   if(unavailable)return title+'<p>'+t(f.state==='unconnected'?'等待独立采集记录|Awaiting collection records|収集記録を待っています':
     f.state==='stale'?'等待新一期采样|Awaiting a fresh sample|次の集計を待っています':'等待采样数据|Awaiting data|集計待ち')+'</p>';
   const stamp=instant('采样时间|Sampled|集計時刻',f.at);
-  if(key==='research')return title+researchDetail(f)+stamp;
+  if(key==='research')return title+(f.rankingResearch?'<p class="awaiting">'+t('排名补采等待有效采样|Awaiting a valid ranking sample|ランキング補完の集計待ち')+'</p>':'')+researchDetail(f)+stamp;
   const measured=key==='discovery'&&number(f.coverageAt);
   const info={
     ranking:'高校采集种子 · 按学校去重|Collection seeds · unique universities|収集対象校・大学単位で集計',
@@ -210,6 +276,8 @@ const compact=matchMedia('(max-width: 960px)');
 function workflowView(s){
  const m=s.data.model||{},keys=Object.keys(flowNames);
  const w=Object.fromEntries(keys.map(k=>[k,s.workflows?.[k]||{state:'missing'}]));
+ const rank=currentResearch(w.research);
+ if(rank)w.research=rank;
  const alerts=[];
  for(const k of keys){
    const f=w[k];
@@ -224,12 +292,13 @@ function workflowView(s){
    return '<i title="'+label+'" aria-label="'+label+'" class="l'+(v?Math.ceil(Math.sqrt(v/Math.max(...bins))*4):0)+'"></i>';
  }).join('')+'</span>';
  const live=keys.filter(k=>w[k].state==='running').length;
- const details='<aside id="detail" tabindex="-1" aria-label="'+t('工作流详情|Workflow details|処理の詳細')+'">'+flowDetail(chosen,w[chosen])+'</aside>';
+ const details='<aside id="detail" tabindex="-1" aria-label="'+t('工作流详情|Workflow details|処理の詳細')+'">'+flowDetail(chosen,s.workflows?.[chosen]||{state:'missing'})+'</aside>';
  const line=k=>{
    const f=w[k],tone=f.state==='running'||f.state==='complete'?'on':['backoff','attention','stopped','missing','stale'].includes(f.state)?'issue':'';
    const result=number(f.completed)&&number(f.total)?value(f.completed)+' / '+value(f.total):'';
    const problem=number(f.failed)&&f.failed>0?value(f.failed)+t(k==='discovery'?' 次巡检异常| check issues| 件の確認異常':k==='refresh'||k==='research'?' 项失败| failed| 件失敗':' 项异常| issues| 件要確認'):'';
-   const meta=[result,problem].filter(Boolean).map(text=>'<span>'+text+'</span>').join('');
+   const amount=k==='research'&&rank?result+t(' 项| metrics| 指標'):result;
+   const meta=[amount,problem].filter(Boolean).map(text=>'<span>'+text+'</span>').join('');
    return '<button class="flowline" data-flow="'+k+'" aria-controls="detail" aria-pressed="'+(chosen===k)+'">'+
    '<span class="flowLabel"><b>'+(k==='research'?'Research Agent':t(flowNames[k]))+'</b>'+(meta?'<small>'+meta+'</small>':'')+'</span>'+
    '<span class="'+tone+'">'+t(flowState[f.state]||states.missing)+'</span><span>'+value(f.active)+' / '+value(f.backlog)+'</span><span>'+value(f.tokens)+'</span><span>'+heat(f.hours)+'</span></button>';
@@ -356,6 +425,7 @@ main.addEventListener('click',event=>{
 
 function render(){
   const opened=[...main.querySelectorAll('details[open]')].map(el=>el.dataset.list);
+  const focusList=document.activeElement?.closest('details[data-list]')?.dataset.list;
   const focusChoice=document.activeElement?.dataset.choice;
   const focusKey=document.activeElement?.dataset.flow;
   const detailFocused=document.activeElement?.id==='detail';
@@ -414,6 +484,7 @@ function render(){
   markOutcome();
   if(detailFocused)main.querySelector('#detail')?.focus({preventScroll:true});
   for(const el of main.querySelectorAll('details'))el.open=opened.includes(el.dataset.list);
+  if(focusList)Array.from(main.querySelectorAll('details[data-list]')).find(x=>x.dataset.list===focusList)?.querySelector('summary')?.focus({preventScroll:true});
   if(focusKey)main.querySelector('[data-flow][aria-pressed="true"]')?.focus({preventScroll:true});
   if(focusChoice)main.querySelector('[data-choice="'+focusChoice+'"][aria-pressed="true"]')?.focus({preventScroll:true});
   for(const bar of main.querySelectorAll('.bar')){
