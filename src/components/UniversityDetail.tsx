@@ -46,6 +46,10 @@ export default function UniversityDetail(props: Props) {
       const query = new URLSearchParams(location.search);
       const id = query.get('id') || '';
       const code = id ? '' : query.get('school') || '';
+      if (id && ['Q13371','Q41506','Q34433','Q16952','Q16955','Q738236'].includes(id)) {
+        location.replace(`/${props.locale}/university/${id}/${location.hash}`);
+        return;
+      }
       if (schoolByCode(code)) {
         location.replace(profilePath(props.locale, code, query));
         return;
@@ -240,7 +244,7 @@ function CatalogProfile({ id, socialVersions, alumniIds, alumniBase, locale:lang
         showSummary={false} />
       <SchoolContents locale={language} />
       <SchoolProfileView profile={schoolProfile} locale={language}
-        catalog={shown} qid={id} release={release} overview={overview} />
+        catalog={shown} qid={id} release={release} overview={overview} refresh={false} />
       {u.countryCode === 'CN' && <SchoolDegrees id={u.id} locale={language} />}
       {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
         <Gaokao

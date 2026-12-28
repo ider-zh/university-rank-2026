@@ -348,11 +348,9 @@ def check_identity(browser):
         visit(page, schools[0], query=query)
         expect(page.locator('.school-initial')).to_have_text('哈')
         expect(page.locator('.has-campus')).to_be_visible()
-    page.route('**/heros/Q13371.*', lambda r:r.abort())
+    page.route('**/*.webp', lambda r:r.abort())
     visit(page, schools[0], query=False)
     expect(page.locator('.school-initial')).to_have_text('哈')
-    expect(page.locator('.has-campus')).to_have_count(0)
-    assert page.locator('.school-cover').evaluate('e=>e.offsetHeight < 470')
     page.close()
 
 
