@@ -12,6 +12,7 @@
   "profile-api": {"path":"backend/api","mode":"events","label":"院校档案与省份接口","aliases":["backend/api/profiles"]},
   "research": {"path":"backend/agents/research","mode":"events","label":"院校研究"},
   "ranking": {"path":"backend/ranking","mode":"events","label":"院校排名"},
+  "social-accounts": {"path":"backend/social/accounts","mode":"events","label":"高校社交账号","aliases":["backend/social"]},
   "wikidata": {"path":"backend/pipelines/wikidata","mode":"events","label":"维基数据"},
   "graph": {"path":"backend/pipelines/graph","mode":"events","label":"知识图谱"},
   "publication": {"path":"backend/pipelines/publication","mode":"events","label":"数据发布"},
