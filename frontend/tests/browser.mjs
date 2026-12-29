@@ -63,7 +63,7 @@ try {
   const calls = [], errors = [];
   page.on('pageerror',err=>errors.push(err.message));
   await page.setRequestInterception(true);
-  let withdrawn = false, badSchool = false;
+  let withdrawn = false, badSchool = false, removeProfile = false;
   page.on('request',request=>{
     const url = new URL(request.url());
     const path = url.pathname;
@@ -79,7 +79,7 @@ try {
     if (path.startsWith(base+'/media/')) return request.respond({headers,contentType:'image/png',
       body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64')});
     const data = path==='/api/v1/site' ? site
-      : path==='/api/v1/universities/Q1/profile' ? (badSchool ? {...live,qid:'Q2'} : live)
+      : path==='/api/v1/universities/Q1/profile' ? (removeProfile ? null : badSchool ? {...live,qid:'Q2'} : live)
       : path==='/api/v1/schools/Q1/news' ? {schemaVersion:1,entityId:id,updatedAt:'2020-01-01T00:00:00Z',
         items:[{title:'News headline',source:'Example',sourceType:'official',language:'en',
           publishedAt:'2020-01-01T00:00:00Z',url:'https://example.org/news'}]}
@@ -114,11 +114,37 @@ try {
   await has('Undisclosed');
   assert.deepEqual(await page.$$eval('[data-campus-safety] dd',nodes=>nodes.map(n=>n.textContent)),['0','Undisclosed']);
   assert(!(await body()).includes('Hidden sentence.'));
+  // The snapshot may still carry older text when a live record is withdrawn.
+  directory.set('universities/Q1/profile', {...live,locales:{...live.locales,
+    en:{...live.locales.en,descriptionMd:'Older approved text.'}}});
+  await page.reload();
+  await has('Live English text.');
+  await has('Example Person');
+  removeProfile=true;
+  await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+  await has('Original text');
+  assert(!(await body()).includes('Live English text.'));
+  assert(!(await body()).includes('Older approved text.'));
+  directory.delete('universities/Q1/profile');
+  removeProfile=false;
   badSchool=true;
   await go('/en/university/Q1');
   await has('Original text');
   await has('Example Person');
   assert(!(await body()).includes('Live English text.'));
+  site.alumniIds=[];
+  site.coverId=null;
+  directory.get('rankings').featured=[{id,logo:null}];
+  for (const name of ['alumni','campus','media','us']) directory.delete('universities/Q1/'+name);
+  badSchool=false;
+  await go('/zh/');
+  await page.waitForSelector('tbody a[href="/zh/university/Q1/"]');
+  await page.click('tbody a[href="/zh/university/Q1/"]');
+  await has('动态简介。');
+  await has('News headline');
+  assert.equal(await page.$('[data-alumni],#gallery,[role=alert]'),null);
+  await go('/en/university/Q1/');
+  await has('Live English text.');
   withdrawn=true;
   await page.reload();
   await has('Choose a university');

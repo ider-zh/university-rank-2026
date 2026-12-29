@@ -52,7 +52,7 @@ export function installLocaleSwitchContext(doc = globalThis.document, win = glob
   syncAll();
 }
 
-export function installLocaleMenu(doc = globalThis.document, win = globalThis.window) {
+export function installLocaleMenu(doc = globalThis.document) {
   if (!doc || doc.__unirankLocaleMenuInstalled) return;
   Object.defineProperty(doc, '__unirankLocaleMenuInstalled', { value: true });
   doc.querySelectorAll('[data-language-menu]').forEach((menu) => {
@@ -129,7 +129,6 @@ export function installLocaleMenu(doc = globalThis.document, win = globalThis.wi
       });
     }
   });
-  if (win) win.addEventListener('unirank:locationchange', () => {});
 }
 
 export function localizedName(names, locale) {

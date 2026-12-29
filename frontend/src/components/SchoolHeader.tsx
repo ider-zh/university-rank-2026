@@ -33,7 +33,7 @@ export default function SchoolHeader({ id, name, nameLanguage, englishName, coun
         onError={() => setFailedUrl(photo.url)} />}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#152534]/95 via-[#152534]/85 to-[#152534]/30" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#152534]/75 via-transparent to-transparent" />
-      <div className="flex min-h-[420px] flex-col justify-center px-6 py-9 sm:px-10 md:min-h-[470px] md:px-12 md:py-12">
+      <div className={'flex flex-col justify-center px-6 py-9 sm:px-10 md:px-12 md:py-12 ' + (available ? 'min-h-[420px] md:min-h-[470px]' : '')}>
         <div className="flex items-start justify-between gap-5">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs tracking-widest text-white/75">{country}</p>

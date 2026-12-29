@@ -48,7 +48,7 @@ test('the old catalogue infobox keeps its rankings when a profile supplies the f
 
 test('both routes send the full fallback to the introduction and avoid duplicate teasers', () => {
   const page = read('src/components/UniversityDetail.tsx');
-  assert.match(page, /overview=\{overview\}/);
+  assert.match(page, /overview=\{withdrawn \? null : overview\}/);
   assert.doesNotMatch(page, /<SchoolOverview|overviewTeaser/);
   assert.match(read('src/components/SchoolProfile.tsx'), /prose\.map/);
   assert.match(page, /<SchoolProfileView profile=\{schoolProfile\}/);

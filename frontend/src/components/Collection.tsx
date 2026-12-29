@@ -41,6 +41,21 @@ function Cover({site, locale, university}: {site:Site; locale:Language; universi
   </figure>;
 }
 
+function Intro({locale, children}:{locale:Language;children?:React.ReactNode}) {
+  const zh = locale === 'zh', ja = locale === 'ja';
+  return (
+    <section className="atlas-intro">
+      <div className="intro-copy">
+      <p className="eyebrow">{zh ? '高等教育 / 院校与排名' : ja ? '高等教育 / 大学とランキング' : 'HIGHER EDUCATION / UNIVERSITIES & RANKINGS'}</p>
+      <h1 className="display">{zh ? '世界大学，' : ja ? '世界の大学、' : 'A world of'}<br /><span>{zh ? '各有所长。' : ja ? 'それぞれの強み。' : 'possibilities.'}</span></h1>
+      <p className="intro-deck">{zh ? '从学术实力到校园生活，读懂一所大学。以你关心的维度，寻找值得深入了解的学校。' : ja ? '研究力からキャンパスライフまで、気になる大学をさまざまな視点で比べてみましょう。' : 'Understand a university, from academic strengths to campus life. Explore institutions through the dimensions that matter to you.'}</p>
+      <a className="editorial-link" href="#rankings">{zh ? '探索大学排名' : ja ? '大学ランキングを見る' : 'Explore the rankings'} <span aria-hidden="true">↓</span></a>
+      </div>
+      {children}
+    </section>
+  );
+}
+
 function Collection({locale}: {locale:Language}) {
   const current = useSite();
   const [ranking, setRanking] = useState<Awaited<ReturnType<typeof loadRanking>>>();
@@ -60,24 +75,21 @@ function Collection({locale}: {locale:Language}) {
   useEffect(() => {
     if (ranking && location.hash === '#rankings') document.getElementById('rankings')?.scrollIntoView();
   }, [!!ranking]);
-  if (!ranking) return failed ? <Retry locale={locale} retry={() => retry(n => n+1)} /> : <Loading locale={locale} />;
+  if (!ranking) return <>
+    <Intro locale={locale} />
+    {failed ? <Retry locale={locale} retry={() => retry(n => n+1)} /> : <Loading locale={locale} />}
+  </>;
   const {site, universities, featured, logos} = ranking;
   const university = universities.find(u => u.id === site.coverId);
   return <>
-    <section className="atlas-intro">
-    <div className="intro-copy">
-      <p className="eyebrow">{zh ? '高等教育 / 院校与排名' : ja ? '高等教育 / 大学とランキング' : 'HIGHER EDUCATION / UNIVERSITIES & RANKINGS'}</p>
-      <h1 className="display">{zh ? '世界大学，' : ja ? '世界の大学、' : 'A world of'}<br /><span>{zh ? '各有所长。' : ja ? 'それぞれの強み。' : 'possibilities.'}</span></h1>
-      <p className="intro-deck">{zh ? '从学术实力到校园生活，读懂一所大学。以你关心的维度，寻找值得深入了解的学校。' : ja ? '研究力からキャンパスライフまで、気になる大学をさまざまな視点で比べてみましょう。' : 'Understand a university, from academic strengths to campus life. Explore institutions through the dimensions that matter to you.'}</p>
-      <a className="editorial-link" href="#rankings">{zh ? '探索大学排名' : ja ? '大学ランキングを見る' : 'Explore the rankings'} <span aria-hidden="true">↓</span></a>
-    </div>
-    {university && <Cover key={site.version} {...{university, site, locale}} />}
-    </section>
+    <Intro locale={locale}>
+      {university && <Cover key={site.version} {...{university, site, locale}} />}
+    </Intro>
   <div className="atlas-index" aria-label={zh ? '收录概览' : ja ? '収録内容' : 'Collection overview'}><span><strong>{site.universityCount.toLocaleString(locale)}</strong> {zh ? '所精选大学' : ja ? '大学' : 'universities'}</span><span><strong>{site.subjects.length}</strong> {zh ? '个学科榜' : ja ? '分野別ランキング' : 'subject rankings'}</span><span><strong>05</strong> {zh ? '个可调维度' : ja ? '評価指標' : 'adjustable dimensions'}</span><span className="index-note">{zh ? '发现 · 比较 · 深入了解' : ja ? '探す · 比べる · 詳しく見る' : 'DISCOVER · COMPARE · EXPLORE'}</span></div>
     <Rankings locale={locale} site={site} data={universities} featured={featured} logos={logos} />
   </>;
 }
 
 export default function Home({locale}: {locale:Language}) {
-  return <SiteProvider locale={locale}><Collection locale={locale} /></SiteProvider>;
+  return <SiteProvider locale={locale} intro={<Intro locale={locale} />}><Collection locale={locale} /></SiteProvider>;
 }

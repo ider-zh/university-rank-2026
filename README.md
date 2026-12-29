@@ -1,16 +1,19 @@
 # University Rank 2026
 
-Astro + Tailwind CSS + React 的世界大学静态站点。预处理先审核高等教育机构资格和资料完整性，再按来源综合分保留前 1,000 所学校。支持搜索、地区筛选、五维调权、排序分页、旧版学科榜和四校对比；学校详情及 infobox 按需加载。学校 Logo 和已获取的真实校园主图保存在本地，六所样本大学额外提供校友雪碧图。
-
-当前是开发核验版，不是官方榜单。企业、非高等教育学校及身份不明记录不会直接进入公开排名；收录依据和排除原因保留在质量报告。网站名次在通过筛选的集合内重算，原始分数和来源名次保留用于追溯，不修改源数据库。调权仅重排已入选的 1,000 所学校，不会召回预筛选之外的学校。
+前端使用 Astro、Tailwind CSS 和 React。静态站发布三语页面、样式、界面词典和图标。浏览器从[站点 API](contracts/site-v1.md)读取获准公开的榜单、学校资料与媒体地址。搜索、地区筛选、五维调权、排序、分页与四校比较共用本批次的收录集合。综合分以 0 到 1 的原值乘 100，学科分按接口原值展示。先对全部收录学校排名，再筛选。
 
 ## 本地运行
 
-干净检出后从仓库根执行 `npm --prefix frontend ci`，再执行 `npm run test:sample` 和 `npm run dev:sample`。本机样本仅生成两所虚构学校，检查中、英、日首页与详情页，关闭 API 代理。使用终端显示的回环地址访问 `/zh/`、`/en/`、`/ja/`。这条路径无需 Python、历史数据、制品地址或发布锁。
+使用 Node.js 24 和 npm 11。在源码根执行以下命令。
 
-在 `frontend/` 使用 Node.js 24 和 npm 11。依赖由该目录的 `package-lock.json` 锁定。首次使用在该目录执行 `npm ci`。在仓库根执行 `npm run frontend:stage -- <隔离样本目录>`，从已审核的本地样本准备开发资源。该命令校验两份版本指针和目录摘要，保留已存在的资源。
+```sh
+npm --prefix frontend ci
+npm run dev
+```
 
-在 `frontend/` 或仓库根执行 `npm run dev`，访问 `/zh/`、`/en/`、`/ja/`。开发代理只接受站点用到的查询与 GET、HEAD 请求。Windows 局域网预览可在前端目录运行 `./scripts/dev-preview.ps1 -Port 4322`。需要额外主机名时在本地配置 Astro 的允许列表。
+Windows 上的局域网开发预览可以从 frontend 目录运行 ./scripts/dev-preview.ps1 -Port 4322。请按需配置允许的开发主机名。
+
+访问终端显示的回环地址。默认中文入口为 /，三语入口为 /zh/、/en/、/ja/。开发服务器为同源的只读 API 请求提供代理。使用本地网关时，请将 PUBLIC_API_BASE 设为网关地址，并在后端允许本地站点的实际来源。开发与预览测试可使用独立的浏览器测试命令，详见下文。
 
 ## 独立验收与发布
 
@@ -24,22 +27,29 @@ Astro + Tailwind CSS + React 的世界大学静态站点。预处理先审核高
 
 ### 独立前端
 
-单独复制 `frontend/` 到空目录。预置与 `src/data/catalog.json` 和 `src/data/release.json` 版本匹配的公开资源到 `public/{content,data,media,news,overviews,school-profiles,us-data}`，在前端目录依次运行以下命令。
+Cloudflare Pages 选用下表中与项目根目录对应的一行。使用 Node.js 24 和锁文件安装依赖。构建期间不访问站点 API。前端目录应只含版本控制下的公开源码。构建会拒绝遗留在 public 下的业务数据和媒体。
+
+| Pages 根目录 | 构建命令 | 输出目录 |
+| --- | --- | --- |
+| frontend | npm run build | dist |
+| 仓库根 | npm --prefix frontend ci && npm run build | frontend/dist |
+
+在空目录中单独放入 frontend 的内容，依次执行以下命令。
 
 ```sh
 npm ci
-npm run assets:prepare
 npm run check
 npm test
 npm run build
+npm run test:browser
 npm run preview
 ```
 
-发布锁 `assets.lock.json` 由发布端提供，含 `version: 1`、`scope: public`、`rights: approved`、`review: approved`、`catalog`、`sample`、`withdrawalWatermark`、`withdrawn`、`inventory`。用 `scripts/assets.mjs` 的 `inventory(root)` 计算文件数和内容摘要。`withdrawn` 列出已撤回文件的 SHA-256，无撤回时传空数组。构建先核锁，再校验公开数据与媒体，最后输出 `dist/`。私有审核仍在发布端执行。
+本地合成样本使用 npm run test:browser，需设置 CHROME_BIN 指向本机 Chromium 或 Chrome。测试只在测试进程拦截 API 请求。预览使用编译时配置的公开基址。生产域名 unirank.net、www.unirank.net 和 university-rank-2026.pages.dev 默认使用 https://api.unirank.net，其他域名默认同源。使用自定义媒体域名时需要核对 public/_headers 的 img-src 白名单。自定义 Pages 域或分支预览域需配置 PUBLIC_API_BASE，并核准 API 与新闻服务的跨域来源。显式空值表示同源。状态页保持独立专域读取、禁止缓存和索引。
 
-仅在隔离验收时设置 `UNIRANK_ISOLATED_TEST=1` 使用样本目录生成的 `.cache/isolated.lock.json`。隔离产物仅供本地核查。Pages 使用 `frontend` 为根、`npm run build` 为构建命令、`dist` 为输出，监听 `frontend/*`。生产与预览的公开地址变量见 `.env.example`。
+保留输出中的 _headers 和 _redirects。Pages 通过[站内重写](https://developers.cloudflare.com/pages/configuration/redirects/)将 /{locale}/university/{Qid}/ 交给同一语言的详情壳，兼容 ?id= 与 ?school= 旧入口。页面加载后更新学校标题。榜单筛选、权重、比较与分页保存在 URL，切换语言时保留查询和锚点。沿用原布局的 noindex 策略。
 
-Pages 的干净构建需要随源码提供两份版本指针和已批准的锁。将 `UNIRANK_ASSET_URL` 配成无鉴权、无查询串、无重定向的固定 HTTPS 文件地址。锁的 `archive` 对象必须含压缩包的 `bytes` 和小写十六进制 `sha256`。用 gzip 压缩 USTAR，仅打包上述七个 `public/` 子目录，保留空目录。准备命令先检查压缩字节和摘要，再在临时目录核对内容清单、授权和撤回记录，最后安装。已预置的目录只做离线核对。隔离测试只接受预置目录或本地 `assets.tar.gz`，不会下载生产包。
+可见页面约每分钟复核站点版本，回到前台立即复查。直接请求版本化的学科、单校、招生分片和相册。并发冲突仅自动复查一次。404 的可选分区省略，故障可手动重试。媒体授权与撤回校验由后端发布和服务层完成。发布前先验证新网关与快照，再切换页面。需要回退时选择与最新撤回要求相符的已核准快照，前端可独立回退到兼容的静态壳。
 
 跨模块联测在仓库根执行 `npm ci`、`npm --prefix backend ci` 和 `npm --prefix frontend ci`，在独立 Python 3.14 环境执行 `python -m pip install -r requirements-dev.txt`。公开契约维护在 `contracts/`，运行 `npm run contracts:sync` 更新前端白名单副本，`npm run contracts:check` 检查漂移。根 `npm test` 依次检查契约、后端及前端。分别运行 `npm run test:node`、`npm run test:python`、`npm run test:frontend` 可定位失败。用 `UNIRANK_DATA_ROOT` 指定隔离数据目录，`UNIRANK_TEST_DIST` 指向已构建的前端目录。
 
@@ -49,7 +59,7 @@ Pages 的干净构建需要随源码提供两份版本指针和已批准的锁�
 
 三语档案只读接口、ETag/last-good/旧资料兜底和隐私优先的 IP 省份接口见 [`docs/profile-api.md`](docs/profile-api.md)。本地可运行 `npm run api:profile`，默认监听 `127.0.0.1:8788`。
 
-浏览器端档案与高考省份请求按以下顺序解析基址：构建/运行时显式设置的 `PUBLIC_PROFILE_API_BASE`（也兼容 `PUBLIC_API_BASE`）优先；页面运行在 `unirank.net` 或 `www.unirank.net` 时默认使用 `https://api.unirank.net`；本地和预览域名默认同源。显式设置为空字符串可强制同源。档案 API 失败时动态详情回退到静态 `school-profile-v1` 文件；省份接口无法确认时不猜测，高考筛选保持手动选择招生省。
+在役动态档案与高考地域查询可通过 PUBLIC_PROFILE_API_BASE 单独配置。详情优先显示与当前学校、发布标识相符的动态档案。站点 API 还提供同版本档案、简介与目录。缺少地域信息时可手动选择招生省。相册增量使用 PUBLIC_CAMPUS_API_BASE，新闻使用 PUBLIC_NEWS_API_BASE。各自未配置时使用公共基址。
 
 ## 学校新闻
 

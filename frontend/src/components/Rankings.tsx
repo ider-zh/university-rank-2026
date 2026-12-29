@@ -218,11 +218,7 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
   function choose(id: string, checked: boolean) {
     setSelectionNotice("");
     if (checked && selected.length >= 4) {
-      setSelectionNotice(
-        zh
-          ? "最多对比 4 所大学，请先移除一所。"
-          : "Compare up to four universities. Remove one first.",
-      );
+      setSelectionNotice(ui(locale, "compareLimit"));
       return;
     }
     setSelected((ids) =>
@@ -477,7 +473,7 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
         </label>
       </div>
       {zh && !!matches.length && <aside className="mb-5 border-l-2 border-accent bg-white px-4 py-3 text-sm">
-        <h3 className="mb-2 font-semibold">{zh ? "高考招生院校与校区" : "Gaokao universities and campuses"}</h3>
+        <h3 className="mb-2 font-semibold">高考招生院校与校区</h3>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {matches.map(([code, title]) => <li key={code}>
             <a lang="zh" className="text-accent hover:underline"
@@ -492,16 +488,10 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
           {zh ? "自定义五维权重" : ja ? "評価指標の重みを調整" : "Customize your weights"}{" "}
           <span className="ml-2 text-xs font-normal text-muted">
             {subject
-              ? zh
-                ? "学科榜不适用"
-                : "Not applicable to subject rankings"
+              ? ui(locale, "subjectWeights")
               : custom
-                ? zh
-                  ? "自定义模式"
-                  : "Custom mode"
-                : zh
-                  ? "默认权重"
-                  : "Default weights"}
+                ? ui(locale, "customMode")
+                : ui(locale, "defaultMode")}
           </span>
         </summary>
         {subject ? (
@@ -574,9 +564,7 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
       </details>
       <div role="status" aria-live="polite" className="mb-3 text-sm text-muted">
         {busy
-          ? zh
-            ? "正在加载完整榜单…"
-            : "Loading complete rankings…"
+          ? ui(locale, "listLoading")
           : subjectError ||
             ui(locale, "results", { count:filtered.length.toLocaleString(locale) })}
       </div>
@@ -585,7 +573,7 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
           className={control}
           onClick={() => setSubjectAttempt((a) => a + 1)}
         >
-          {zh ? "重新加载学科榜" : "Retry subject"}
+          {zh ? "重新加载学科榜" : ja ? "分野別ランキングを再読み込み" : "Retry subject"}
         </button>
       )}
       {invalid && (
@@ -593,9 +581,7 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
           role="alert"
           className="mb-4 rounded bg-amber-50 p-3 text-sm text-amber-900"
         >
-          {zh
-            ? "请至少启用一项大于 0 的权重。"
-            : "Enable at least one positive weight."}
+          {ui(locale, "weightsRequired")}
         </p>
       )}
       {selectionNotice && (
@@ -608,9 +594,7 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
         tabIndex={0}
         role="region"
         aria-label={
-          zh
-            ? "大学排名表，可横向滚动"
-            : "University rankings, horizontally scrollable"
+          ui(locale, "tableDescription")
         }
       >
         <table className="w-full text-left text-sm">

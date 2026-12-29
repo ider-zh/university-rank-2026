@@ -6,7 +6,7 @@ import { localizedText, messages, score, ui } from '../src/lib/i18n.mjs';
 import { labels } from '../src/lib/gaokao-copy.ts';
 import { profileCopy } from '../src/lib/school-profile.mjs';
 import { nearbyCredit, coverCredit } from '../src/lib/nearby-credits.mjs';
-import { schoolRoute } from '../src/lib/dev-api.mjs';
+import { schoolRoute, statusRoute } from '../src/lib/dev-api.mjs';
 
 for (const locale of SITE_LOCALES) {
   test(locale + ' dictionary has matching keys and interpolation variables', () => {
@@ -64,4 +64,18 @@ test('the production entry points cannot read a local university release', () =>
     assert.doesNotMatch(source,/UNIRANK_(?:SAMPLE|STATIC|ASSET|ISOLATED)|\/data\/gaokao|\/school-profiles\/|\/us-data\/|catalog-\d{8}T|sample-\d{8}T/,file);
   }
   assert.equal(JSON.parse(readFileSync('package.json')).scripts.build,'astro build');
+});
+
+test('preview and development keep the status shell read-only and private', () => {
+  for (const path of ['/system/status','/system/status.html']) {
+    const headers = {};
+    const req = {url:path,method:'GET'};
+    statusRoute(req,{setHeader:(key,value)=>{headers[key]=value;}},()=>{});
+    assert.equal(req.url,'/system/status.html');
+    assert.equal(headers['Cache-Control'],'no-store');
+    assert.equal(headers['X-Robots-Tag'],'noindex, nofollow');
+    let status;
+    statusRoute({url:path,method:'POST'},{writeHead(code){status=code;return {end(){}};}},assert.fail);
+    assert.equal(status,405);
+  }
 });

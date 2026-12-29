@@ -56,6 +56,7 @@ export async function loadNews(id: string, apiBase: string, signal: AbortSignal,
     const response = await fetch(base + '/api/v1/schools/' + id + '/news' + query, {
       signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]), mode: 'cors', cache: 'no-store', credentials: 'omit', redirect: 'error',
     });
+    if (response.status === 404 || response.status === 410) return {items:[]};
     if (!response.ok) return null;
     const data = await response.json();
     if (signal.aborted || data?.schemaVersion !== 1 || data.entityId !== id

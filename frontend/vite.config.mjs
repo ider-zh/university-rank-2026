@@ -1,4 +1,4 @@
-import { schoolRoute } from './src/lib/dev-api.mjs';
+import { schoolRoute, statusRoute } from './src/lib/dev-api.mjs';
 
 export default {
   appType: 'mpa',
@@ -6,6 +6,7 @@ export default {
     name: 'school-links',
     configurePreviewServer(server) {
       server.middlewares.use(schoolRoute);
+      server.middlewares.use(statusRoute);
     },
   }],
 };

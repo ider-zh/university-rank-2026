@@ -162,7 +162,7 @@ node --test tests/profile-api.test.mjs
 ## 4. 回滚
 
 1. 网关移除 `/api/v1/universities/` 与 `/api/v1/geo/province` 到本服务的路由，或回退到上一版本分支/镜像。
-2. 静态档案文件仍保留在 `public/school-profiles/`，现有前端可继续按原静态 URL 读取。
+2. 动态档案和版本化站点 API 均由后端提供。前端仅携带界面与契约，详见[站点 API](../contracts/site-v1.md)。
 3. 如 last-good 缓存异常，可删除 `PROFILE_LAST_GOOD_DIR` 对应 release/QID 缓存；该目录只是公开 JSON 缓存，不包含 evidence。
 4. 省份接口失败时前端按 `province=null` 走原有手动选择，不影响学校档案页。
 

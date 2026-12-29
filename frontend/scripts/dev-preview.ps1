@@ -21,10 +21,6 @@ $settings = @{
     ASTRO_DEV_BACKGROUND = '1'
     ASTRO_DISABLE_UPDATE_CHECK = 'true'
     ASTRO_TELEMETRY_DISABLED = '1'
-    PUBLIC_PROFILE_API_BASE = $null
-    PUBLIC_API_BASE = $null
-    PUBLIC_NEWS_API_BASE = '/'
-    PUBLIC_CAMPUS_API_BASE = '/'
 }
 $saved = @{}
 try {

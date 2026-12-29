@@ -38,12 +38,20 @@ function AlbumCredits({id,locale,anchor}:Props & {id:string;anchor:string}) {
       })));
       if (!signal.aborted) setPhotos(rows);
     }
-    void update().catch(() => { if (!signal.aborted) setFailed(true); });
+    let pending = false;
+    const refresh = () => {
+      if (pending) return;
+      pending = true;
+      void update().catch(() => { if (!signal.aborted) setFailed(true); })
+        .finally(() => { pending = false; });
+    };
+    refresh();
+    window.addEventListener('unirank:refresh', refresh, {signal});
     return () => controller.abort();
   }, [site, id, attempt]);
   useEffect(() => {
     if (photos) document.getElementById(anchor)?.scrollIntoView();
-  }, [photos, anchor]);
+  }, [!!photos, anchor]);
   if (failed) return <Retry locale={locale} retry={() => retry(n=>n+1)} />;
   if (!photos) return <Loading locale={locale} />;
   return <ol className="mt-3 divide-y divide-line border-y border-line">

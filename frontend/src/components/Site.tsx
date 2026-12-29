@@ -24,7 +24,7 @@ export function Loading({ locale }: { locale: Language }) {
 
 // Keep a single snapshot for a whole page, including lazy sections. Only a
 // conflicting read may bypass the normal interval, once per refresh cycle.
-export default function SiteProvider({ locale, children }: { locale: Language; children: ReactNode }) {
+export default function SiteProvider({ locale, children, intro }: { locale: Language; children: ReactNode; intro?:ReactNode }) {
   const [site, setSite] = useState<Site>();
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
@@ -48,7 +48,14 @@ export default function SiteProvider({ locale, children }: { locale: Language; c
       lastCheck = Date.now();
       if (!conflict) recovered = false;
       try {
-        const next = validateSite(await getJSON<Site>(endpoint, controller.signal));
+        let next:Site;
+        try {
+          next = validateSite(await getJSON<Site>(endpoint, controller.signal));
+        } catch (error) {
+          if (conflict || !(error instanceof Error) || error.message !== '409') throw error;
+          recovered = true;
+          next = validateSite(await getJSON<Site>(endpoint, controller.signal));
+        }
         if (conflict && current?.version === next.version) throw Error('Expired snapshot');
         if (current?.version !== next.version) {
           current = next;
@@ -61,7 +68,7 @@ export default function SiteProvider({ locale, children }: { locale: Language; c
       } catch (error) {
         if (controller.signal.aborted) return;
         failures++;
-        if (conflict || (error instanceof Error && ['404','410'].includes(error.message))) {
+        if (conflict || (error instanceof Error && ['404','410','503'].includes(error.message))) {
           current = undefined;
           setSite(undefined);
         }
@@ -72,7 +79,9 @@ export default function SiteProvider({ locale, children }: { locale: Language; c
       }
     }
     function expired(event: Event) {
-      if (!current || !(event instanceof CustomEvent) || !event.detail.startsWith(prefix(current))) return;
+      if (!current || !(event instanceof CustomEvent) || typeof event.detail !== 'string' ||
+          !event.detail.startsWith(prefix(current))) return;
+      if (pending) return;
       if (recovered) {
         current = undefined;
         setSite(undefined);
@@ -101,6 +110,7 @@ export default function SiteProvider({ locale, children }: { locale: Language; c
     };
   }, [attempt]);
   return <>
+    {!site && intro}
     {failed && <Retry locale={locale} retry={() => { setFailed(false); retry(n => n + 1); }} />}
     {site ? <Snapshot.Provider value={site}>{children}</Snapshot.Provider> : !failed && <Loading locale={locale} />}
   </>;

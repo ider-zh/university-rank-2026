@@ -6,7 +6,7 @@ import { previewApi } from './src/lib/dev-api.mjs';
 
 export default defineConfig({
   output: 'static',
-  server: { host: '0.0.0.0', allowedHosts: ['lambdax220'] },
+  server: { host: '0.0.0.0' },
   integrations: [react(), {
     name: 'unirank-preview',
     hooks: {

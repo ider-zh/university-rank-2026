@@ -49,17 +49,12 @@ export function previewApi(root) {
     name: 'unirank-preview-api',
     configureServer(server) {
       server.middlewares.use(schoolRoute);
+      server.middlewares.use(statusRoute);
       server.middlewares.use(readPreviewApi);
       // Public files bypass Vite transforms. Keep the production panel intact
       // and mirror its extensionless URL on the development server.
       server.middlewares.use(async (req, res, next) => {
         const path = req.url.split('?')[0];
-        if (path === '/system/status' || path === '/system/status.html') {
-          if (!['GET', 'HEAD'].includes(req.method)) return res.writeHead(405, { Allow: 'GET, HEAD', ...privateHeaders }).end();
-          res.setHeader('Cache-Control', 'no-store');
-          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-          req.url = '/system/status.html';
-        }
         if (path !== '/system/panel.js' || !['GET', 'HEAD'].includes(req.method)) return next();
         try {
           const panel = await readFile(new URL('public/system/panel.js', root), 'utf8');
@@ -75,5 +70,16 @@ export function previewApi(root) {
 
 export function schoolRoute(req, _res, next) {
   req.url = req.url.replace(/^(\/(?:zh|ja|en)\/university\/)Q[1-9]\d*\/?(?=\?|$)/, '$1');
+  next();
+}
+
+export function statusRoute(req, res, next) {
+  const path = req.url.split('?')[0];
+  if (path === '/system/status' || path === '/system/status.html') {
+    if (!['GET', 'HEAD'].includes(req.method)) return res.writeHead(405, { Allow: 'GET, HEAD', ...privateHeaders }).end();
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    req.url = '/system/status.html';
+  }
   next();
 }

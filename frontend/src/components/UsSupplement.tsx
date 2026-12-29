@@ -15,6 +15,8 @@ const labels:Record<string,string>={
 };
 const categories:Record<string,string>={Criminal_Offenses:'刑事案件',VAWA_Offenses:'暴力与骚扰（VAWA）',Disciplinary_Actions:'纪律处分',Hate_Crimes:'仇恨犯罪',Fires:'宿舍火灾'};
 const geographies:Record<string,string>={campus:'校内',housing:'学生宿舍（校内子集）',noncampus:'校外学校物业',public:'公共区域'};
+const categoriesJa:Record<string,string>={Criminal_Offenses:'刑事事件',VAWA_Offenses:'暴力・ハラスメント（VAWA）',Disciplinary_Actions:'懲戒処分',Hate_Crimes:'ヘイトクライム',Fires:'学生寮の火災'};
+const geographiesJa:Record<string,string>={campus:'学内',housing:'学生寮（学内の内数）',noncampus:'学外の大学施設',public:'公共エリア'};
 export default function UsSupplement({id,release,locale}:{id:string;release:string;locale:Language}){
   const site = useSite();
   const t = (key:string) => ui(locale,key);
@@ -37,7 +39,11 @@ export default function UsSupplement({id,release,locale}:{id:string;release:stri
   const campusRows=institution?.safety.filter(r=>r.campusId===selectedCampus)||[];
   const years=[...new Set(campusRows.map(r=>r.year))].sort((a,b)=>b-a);
   const selectedYear=years.includes(Number(year))?Number(year):years[0];
-  const rows=campusRows.filter(r=>r.year===selectedYear&&r.geography===geography&&r.category===category);
+  const annual=campusRows.filter(r=>r.year===selectedYear);
+  const selectedCategory=annual.some(r=>r.category===category)?category:annual[0]?.category;
+  const byCategory=annual.filter(r=>r.category===selectedCategory);
+  const selectedGeography=byCategory.some(r=>r.geography===geography)?geography:byCategory[0]?.geography;
+  const rows=byCategory.filter(r=>r.geography===selectedGeography);
   const format = (m:Metric) => new Intl.NumberFormat(locale, m.unit === 'percent'
     ? {style:'percent', minimumFractionDigits:2, maximumFractionDigits:2}
     : {style:'currency', currency:'USD', currencyDisplay:'code', maximumFractionDigits:0})
@@ -73,12 +79,12 @@ export default function UsSupplement({id,release,locale}:{id:string;release:stri
         <div className="my-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="text-xs">{t('campusName')}<select className={selectClass} value={selectedCampus} onChange={e=>{setCampus(e.target.value);setYear('');}}>{campusOptions.map(([id,name])=><option key={id} value={id}>{name||institution.name}</option>)}</select></label>
           <label className="text-xs">{t('year')}<select className={selectClass} value={selectedYear} onChange={e=>setYear(e.target.value)}>{years.map(y=><option key={y}>{y}</option>)}</select></label>
-          <label className="text-xs">{t('geography')}<select className={selectClass} value={geography} onChange={e=>setGeography(e.target.value)}>{Object.entries(geographies).map(([key,value])=><option key={key} value={key}>{zh?value:key}</option>)}</select></label>
-          <label className="text-xs">{t('category')}<select className={selectClass} value={category} onChange={e=>{setCategory(e.target.value);if(e.target.value==='Fires')setGeography('housing');}}>{Object.entries(categories).map(([key,value])=><option key={key} value={key}>{zh?value:key.replaceAll('_',' ')}</option>)}</select></label>
+          <label className="text-xs">{t('geography')}<select className={selectClass} value={selectedGeography} onChange={e=>setGeography(e.target.value)}>{Object.entries(geographies).filter(([key])=>byCategory.some(r=>r.geography===key)).map(([key,value])=><option key={key} value={key}>{zh?value:ja?geographiesJa[key]:key}</option>)}</select></label>
+          <label className="text-xs">{t('category')}<select className={selectClass} value={selectedCategory} onChange={e=>{setCategory(e.target.value);if(e.target.value==='Fires')setGeography('housing');}}>{Object.entries(categories).filter(([key])=>annual.some(r=>r.category===key)).map(([key,value])=><option key={key} value={key}>{zh?value:ja?categoriesJa[key]:key.replaceAll('_',' ')}</option>)}</select></label>
         </div>
         {!!rows.length && <>
           <p className="mb-2 text-xs text-muted">{t('reports')}</p>
-          <div className="max-h-[28rem] overflow-y-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label={zh?'安全报告明细':'Safety report details'}>
+          <div className="max-h-[28rem] overflow-y-auto rounded-lg border border-line" tabIndex={0} role="region" aria-label={t('reports')}>
             <dl className="grid grid-cols-1 gap-px bg-line/60 sm:grid-cols-2 xl:grid-cols-3">
               {rows.flatMap((r,i)=>r.metrics.map(m=><div className="flex min-w-0 items-center justify-between gap-3 bg-white px-3 py-2.5" key={`${i}-${m.key}`}>
                 <dt lang={zh && labels[m.key] ? "zh" : "en"} className="min-w-0 break-words text-xs leading-5">{r.facility|| (zh?labels[m.key]||m.key:m.key)}</dt>

@@ -168,6 +168,8 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
   const [data,setData] = useState<CatalogDetail>();
   const [page,setPage] = useState<Awaited<ReturnType<typeof loadSections>>>();
   const [live,setLive] = useState<SchoolProfile | null>(null);
+  const [withdrawn,setWithdrawn] = useState(false);
+  const hadLive = useRef(false);
   const [error,setError] = useState('');
   const [attempt,retry] = useState(0);
   const reload = () => { setError(''); retry(n => n+1); };
@@ -181,9 +183,16 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
       pending = true;
       try {
         const profile = await liveProfile(id,release,signal);
-        if (!signal.aborted) setLive(profile);
+        if (!signal.aborted) {
+          hadLive.current = true;
+          setWithdrawn(false);
+          setLive(profile);
+        }
       } catch (e) {
-        if (!signal.aborted && e instanceof Error && ['404','410'].includes(e.message)) setLive(null);
+        if (!signal.aborted && e instanceof Error && ['404','410'].includes(e.message)) {
+          setWithdrawn(hadLive.current || e.message === '410');
+          setLive(null);
+        }
       } finally { pending = false; }
     }
     loadDetail(site, id, signal).then(async detail => {
@@ -196,7 +205,7 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
     }).catch(e => { if (!signal.aborted) setError(e.message); });
     return () => controller.abort();
   }, [site, id, language, release, attempt]);
-  const schoolProfile = live ?? page?.schoolProfile ?? null;
+  const schoolProfile = withdrawn ? null : live ?? page?.schoolProfile ?? null;
   const shown = data?.profiles[language] ?? data?.profiles.en;
   const heroName = data && shown && (data.university.names[language] ||
     (schoolProfile ? profileDisplayName(schoolProfile, language, '', data.university.names.en) : '') ||
@@ -208,8 +217,8 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
     return () => {document.title = previous;};
   }, [heroName]);
   useEffect(() => {
-    document.documentElement.dataset.profileLoad = live ? 'ok' : page?.status ?? 'loading';
-  }, [live,page]);
+    document.documentElement.dataset.profileLoad = withdrawn ? 'missing' : live ? 'ok' : page?.status ?? 'loading';
+  }, [withdrawn,live,page]);
   if (error === '404') return <Choose locale={language} />;
   if (error) return <Retry locale={language} retry={reload} />;
   if (!data || !shown || !heroName) return <Loading locale={language} />;
@@ -228,7 +237,7 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
         locale={language}
         website={shown.website} media={media} />
       <SchoolProfileView profile={schoolProfile} locale={language}
-        catalog={shown} qid={id} overview={overview} introduction={introduction ?? null} />
+        catalog={shown} qid={id} overview={withdrawn ? null : overview} introduction={withdrawn ? null : introduction ?? null} />
       {page?.failed && <Retry locale={language} retry={reload} />}
       {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
         <Gaokao

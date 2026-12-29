@@ -21,8 +21,8 @@ description: 在 UniRank 仓库用 Codex 或 Orca 修复缺陷、开发功能、
 
 稀疏分支可从同仓已固定的提交提取最小依赖到隔离目录做定向验收，记录来源和范围。整合后在根目录和 `backend/`、`frontend/` 分别执行 `npm ci`，在独立 Python 环境执行 `python -m pip install -r requirements-dev.txt`，准备隔离数据后从根执行 `npm test`。逐项列出跳过、已知缺口及补验命令。
 
-- 迁移前在仓库根运行 `npm run check`、`npm test`、`npm run build`。构建已含 `data:validate`。若环境只有 `python`，用它执行脚本中对应的 Python 命令，分别记录结果。
-- 前端独立后先在根执行 `npm run contracts:check`。在大小写敏感的空目录只放 `frontend/` 的内容及对应的授权验收资源。隔离锁仅用于 `UNIRANK_ISOLATED_TEST=1`。依次运行 `npm ci`、`npm run assets:prepare`、`npm run check`、`npm test`、`npm run build`、`npm run preview`。实测缺校友图、摘要变化和命中撤回清单会阻止构建。开发代理另用 `npm run dev` 验证。
+- 在仓库根运行 `npm run check`、`npm test`、`npm run build`。离线数据验收独立执行 `npm run data:validate -- <隔离数据目录>`，检查缺校友图、摘要变化、撤回和发布阻断。
+- 前端先在根执行 `npm run contracts:check`。在大小写敏感的空目录只放 `frontend/` 的内容，依次运行 `npm ci`、`npm run check`、`npm test`、`npm run build`、`npm run test:browser`、`npm run preview`。浏览器测试用 `CHROME_BIN` 指定 Chromium。验证 `CF_PAGES=1` 下无需业务数据、资源锁、测试开关或构建期 API，产物不含本地资料，隔离 API 的版本切换和撤回生效。开发代理另用 `npm run dev` 验证。
 - 后端先查 `git ls-files '*test.mjs' '*_test.py' '*/test_*.py'`。PowerShell 读取文本用 `-Encoding UTF8`，运行 Python 前设 `$env:PYTHONUTF8='1'`。涉及 Agent 执行器时在独立虚拟环境按 `backend/harness/requirements.txt` 安装锁定依赖，运行 `python -m unittest discover -s tests -p "harness*_test.py"`。前端独立验收只用 Node 环境。
 - 名单测试用临时 `UNIRANK_ROSTER_ROOT`，核对 `current` 指向的 `releases/<清单摘要>` 和成员摘要，再运行 `python -m unittest discover -s tests -p "shared_rosters_test.py"`。业务输入与输出留在隔离的 `UNIRANK_DATA_ROOT`。
 - 状态契约在根安装 Node 依赖后运行 `node --test tests/status-contract.test.mjs tests/status-campus-contract.test.mjs` 和 `python -m unittest discover -s tests -p "status*_test.py"`。新增服务或批处理按 `docs/status-module.md` 核注册、漏接、跨日和重放。检查状态页只读、无入链、禁止索引和缓存。

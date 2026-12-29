@@ -1,6 +1,13 @@
 import { SITE_LOCALES } from './locale-routing.mjs';
 
 export const messages = {
+  compareLimit: ["最多对比 4 所大学，请先移除一所。", "Compare up to four universities. Remove one first.", "比較できる大学は4校までです。先に1校を外してください。"],
+  subjectWeights: ["学科榜不适用", "Not applicable to subject rankings", "分野別ランキングは対象外です"],
+  customMode: ["自定义模式", "Custom mode", "カスタム設定"],
+  defaultMode: ["默认权重", "Default weights", "標準の重み"],
+  listLoading: ["正在加载完整榜单…", "Loading complete rankings…", "ランキングを読み込み中…"],
+  weightsRequired: ["请至少启用一项大于 0 的权重。", "Enable at least one positive weight.", "少なくとも1項目の重みを0より大きくしてください。"],
+  tableDescription: ["大学排名表，可横向滚动", "University rankings, horizontally scrollable", "大学ランキング表、横にスクロールできます"],
   loading: ['正在加载…', 'Loading…', '読み込み中…'],
   retry: ['重新加载', 'Try again', '再読み込み'],
   choose: ['请从榜单选择大学', 'Choose a university from the rankings', 'ランキングから大学を選択してください'],
