@@ -5,7 +5,6 @@ import os
 import re
 import subprocess
 import tempfile
-from itertools import chain
 from dataclasses import asdict
 from pathlib import Path
 
@@ -27,7 +26,9 @@ def restricted(media):
     """Derive the internal deny list from the reviewed edition before selecting any subset."""
     require(media.is_dir() and media.absolute() == media.resolve(), "invalid media directory")
     blocked = set()
-    for file in sorted(path(media, "campus").glob("*.json")):
+    albums = path(media, "campus")
+    require(albums.is_dir(), "missing campus records")
+    for file in sorted(albums.glob("*.json")):
         album = json.loads(regular(file).read_bytes())
         require(album["release"] == media.name and album["id"] == file.stem, "wrong album")
         for item in album["photos"]:
@@ -58,6 +59,8 @@ def decision(file, *, inspect=False):
         require(re.fullmatch(key + r"-[0-9]{8}T[0-9]{6}Z", data[key]), "invalid edition")
     floor = data["withdrawalWatermark"]
     require(type(floor) is int and 0 <= floor < 2**53, "invalid withdrawal watermark")
+    if "frozen" in data:
+        require(isinstance(data["frozen"], dict) and "catalog" in data["frozen"], "missing frozen catalog")
     if isolated():
         data.setdefault("restricted", [])
     for key in ("withdrawn", "restricted"):
@@ -68,7 +71,7 @@ def decision(file, *, inspect=False):
 
 
 def manifest(data, files, *, inspect=False):
-    denied = set(chain(data["withdrawn"], data["restricted"]))
+    denied = set(data["withdrawn"]) | set(data["restricted"])
     require(files and all(0 < f.size <= 64 * 1024**2 and f.sha256 not in denied for f in files),
             "withdrawn or oversized member")
     keys = ["scope", "catalog", "sample", "withdrawalWatermark", "withdrawn"]
@@ -91,7 +94,7 @@ def prepare(source, data_root, approval, sequence=None, commit=None, created=Non
         stage = Path(tmp)
         if "frozen" not in data:
             subprocess.run(["node", ROOT / "validate-publication.mjs", source], cwd=ROOT, check=True)
-        subprocess.run(["node", Path(__file__).with_name("site-project.mjs"), stage], cwd=source,
+        subprocess.run(["node", Path(__file__).with_name("site-project.mjs"), stage.resolve()], cwd=source,
                        input=encode(data), check=True)
         names = sorted(p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file())
         files = [File.inspect(stage, name) for name in names]
