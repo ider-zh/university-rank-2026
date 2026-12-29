@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { commonsTitle, reusableMetadata, isCampusCandidate } from '../scripts/media-policy.mjs';
+import { commonsTitle, reusableMetadata, isCampusCandidate } from '../backend/pipelines/publication/media-policy.mjs';
 const info = {width:1600,height:900,mime:'image/jpeg',descriptionurl:'https://commons.wikimedia.org/wiki/File:Campus.jpg',extmetadata:{
   Artist:{value:'<a>Photographer</a>'},LicenseShortName:{value:'CC BY-SA 4.0'},LicenseUrl:{value:'https://creativecommons.org/licenses/by-sa/4.0/'},ImageDescription:{value:'Campus main building'},
 }};

@@ -22,10 +22,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
 
 from backend.status import metrics  # noqa: E402
-from gaokao import status, runner, tasks  # noqa: E402
+from backend.pipelines.admissions.gaokao import status, runner, tasks  # noqa: E402
 
 MODULE = "gaokao"
 NOW = 1_000_000_000  # a fixed past second, far below the local clock
@@ -245,45 +244,13 @@ class ReporterBehaviorTests(unittest.TestCase):
             lines = [json.loads(l) for l in Path(path).read_text().splitlines()]
             self.assertEqual([e["kind"] for e in lines][0], "heartbeat")
 
-    def test_shipping_failure_keeps_event_and_backs_off(self):
-        captured = {}
-
-        def fake_run(args, **kwargs):
-            captured["input"] = kwargs.get("input")
-            raise RuntimeError("ssh down")
-
-        rep = status.Reporter(min_interval=0.0)
-        with mock.patch.object(status.subprocess, "run", side_effect=fake_run):
-            with mock.patch.dict(os.environ, {"STATUS_ENABLED": "1",
-                                              "STATUS_SSH": "collector-alias"}):
-                item = status.task_event("b", "t", True, at=NOW)
-                rep.send(item)
-                self.assertTrue(rep.wait_idle(timeout=5))
-        self.assertEqual(rep.errors, 1)
-        self.assertEqual(rep.shipped, 0)
-        sent = json.loads(captured["input"])
-        self.assertEqual((sent["id"], sent["at"]), (item["id"], item["at"]))
-        self.assertGreater(rep._backoff, 0)
-
-    def test_runner_result_unaffected_by_report_failure(self):
-        with mock.patch.object(status.subprocess, "run",
-                               side_effect=RuntimeError("down")):
-            with mock.patch.dict(os.environ, {"STATUS_ENABLED": "1",
-                                              "STATUS_SSH": "collector-alias"}):
-                rep = status.Reporter(min_interval=0.0)
-                r = runner.Runner(rep, heartbeat_interval=30)
-                res = r.run([runner.Task("coverage", "b", func=lambda: True)])
-                self.assertTrue(rep.wait_idle(timeout=5))
-        self.assertEqual(res, [{"task": "b:coverage", "ok": True}])
-        self.assertGreater(rep.errors, 0)
-
 
 class ReceiverBoundaryTests(unittest.TestCase):
     """Exercise the vendored metrics.py __main__ via subprocess (isolated HOME)."""
 
     def _run_receiver(self, payload, args, home):
         env = dict(os.environ, USERPROFILE="", HOMEDRIVE="", HOMEPATH="", HOME="")
-        env.update(USERPROFILE=home, HOME=home)
+        env.update(USERPROFILE=home, HOME=home, STATUS_DB=str(Path(home)/".local/share/unirank-status/events.db"))
         return subprocess.run([sys.executable, str(ROOT / "backend/status/metrics.py")] + args,
                               input=payload, text=True, env=env,
                               capture_output=True, timeout=30)
@@ -335,7 +302,7 @@ class SensitiveInfoTests(unittest.TestCase):
                 self.assertNotIn(word, data)
 
     def test_env_credentials_never_in_events(self):
-        with mock.patch.dict(os.environ, {"STATUS_SSH": "collector-alias-xyz"}):
+        with mock.patch.dict(os.environ, {"STATUS_OUTBOX": "collector-alias-xyz"}):
             e = status.task_event("b", "t", True, at=NOW)
             self.assertNotIn("collector-alias-xyz", dumps(e))
 

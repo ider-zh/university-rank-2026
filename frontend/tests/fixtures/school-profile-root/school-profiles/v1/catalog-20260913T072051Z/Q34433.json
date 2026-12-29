@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q34433",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**牛津大学**（University of Oxford）位于英国牛津市，是一所以书院联邦制运作的公立研究型大学，其历史通常追溯至 1096 年。学校由多个自治书院（college）与学术部门共同组成，校训为拉丁语 Dominus Illuminatio Mea，意为“主是我的光”。",
+      "infobox": [
+        { "key": "established", "label": "建校时间", "valueMd": "约 1096 年" },
+        { "key": "type", "label": "学校类型", "valueMd": "公立、书院联邦制研究型大学" },
+        { "key": "motto", "label": "校训", "valueMd": "Dominus Illuminatio Mea（主是我的光）" },
+        { "key": "location", "label": "所在地", "valueMd": "英国牛津市" },
+        { "key": "campus", "label": "校园环境", "valueMd": "大学城" },
+        { "key": "website", "label": "学校官网", "valueMd": "https://ox.ac.uk/" }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**The University of Oxford** is a collegiate public research university in Oxford, England, with a history usually dated to around 1096. It is made up of self-governing colleges together with academic departments, and its motto is *Dominus illuminatio mea* (The Lord is my light).",
+      "infobox": [
+        { "key": "established", "label": "Established", "valueMd": "c. 1096" },
+        { "key": "type", "label": "Institution type", "valueMd": "Collegiate public research university" },
+        { "key": "motto", "label": "Motto", "valueMd": "Dominus illuminatio mea (The Lord is my light)" },
+        { "key": "location", "label": "Location", "valueMd": "Oxford, England, United Kingdom" },
+        { "key": "campus", "label": "Campus setting", "valueMd": "University town" },
+        { "key": "website", "label": "Website", "valueMd": "https://ox.ac.uk/" }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**オックスフォード大学**（University of Oxford）は、イギリスのオックスフォードにある公立研究型大学で、その歴史は通常 1096 年ごろにさかのぼるとされます。自治権を持つカレッジと学術部門によって構成され、校訓はラテン語の Dominus illuminatio mea（主はわが光）です。",
+      "infobox": [
+        { "key": "established", "label": "創立", "valueMd": "1096 年ごろ" },
+        { "key": "type", "label": "設置形態", "valueMd": "公立・カレッジ制研究型大学" },
+        { "key": "motto", "label": "校訓", "valueMd": "Dominus illuminatio mea（主はわが光）" },
+        { "key": "location", "label": "所在地", "valueMd": "イギリス・オックスフォード" },
+        { "key": "campus", "label": "キャンパス", "valueMd": "大学街" },
+        { "key": "website", "label": "公式サイト", "valueMd": "https://ox.ac.uk/" }
+      ]
+    }
+  }
+}

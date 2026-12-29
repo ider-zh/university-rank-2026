@@ -1,6 +1,6 @@
 """Isolated mock tests for the 227 campus pipeline scheduling and pacing.
 
-No network, OpenCode binary or gateway is contacted: run_cli and direct are
+No network or gateway is contacted. Planning and visual transport are
 patched, and the state dir is a temp directory.
 """
 import hashlib
@@ -14,7 +14,7 @@ import time
 import unittest
 from pathlib import Path
 
-CAMPAIGN_DIR = Path(__file__).resolve().parents[1] / 'scripts' / 'campus'
+CAMPAIGN_DIR = Path(__file__).resolve().parents[1] / 'backend/pipelines/campus/collection'
 sys.path.insert(0, str(CAMPAIGN_DIR))
 
 import vision  # noqa: E402
@@ -57,24 +57,20 @@ class VisionPipeline(unittest.TestCase):
         links = [f'File:{i}.jpg' for i in range(16)]
         indices = [0]
 
-        def fake_cli(text, data, version):
-            if text.startswith(vision.DISCOVERY_INTRO):
-                return json.dumps({'indices': indices, 'categories': ['Yard']}), 'mock-model', None
-            return json.dumps({'objects': 'hall', 'colors': 'warm', 'campusEvidence': 'Yard', 'confidence': 0.8}), 'mock-model', None
+        def fake_planning(qid, text, links, record, legacy):
+            return {'indices': indices, 'categories': ['Yard']}
 
-        vision.run_cli = fake_cli
+        from unittest.mock import patch
         prompt = vision.discovery_prompt('Campus')
-
-        discovery = vision.call('1.19.6', text=prompt + json.dumps(dict(enumerate(links))), links=links)
-        review = vision.call('1.19.6', text=vision.review)
-
+        with patch.object(vision, 'planning', fake_planning):
+            discovery = vision.call('discovery', text=prompt + json.dumps(dict(enumerate(links))),
+                                    links=links, qid='Q1')
         self.assertNotIn('error', discovery)
-        self.assertNotIn('error', review)
+        with self.assertRaises(vision.InvalidResult):
+            vision.call('review', text=vision.review)
         gallery = (vision.STATE_DIR / 'gallery.jsonl').read_text(encoding='utf-8').strip().splitlines()
-        verified = (vision.STATE_DIR / 'verified.jsonl').read_text(encoding='utf-8').strip().splitlines()
         self.assertEqual(len(gallery), 1)
-        self.assertEqual(len(verified), 1)
-        self.assertEqual(json.loads(gallery[0])['qid'], None)
+        self.assertEqual(json.loads(gallery[0])['qid'], 'Q1')
 
     def test_direct_resume_key_is_input_hash(self):
         # The resume set is rebuilt from successful direct records by input hash.
@@ -131,24 +127,28 @@ class VisionPipeline(unittest.TestCase):
             'QB': {'catalog': 'b.json', 'name': 'School B', 'links': 'links.json'},
         }
 
-        calls = {'direct': 0, 'cli': 0, 'prompts': []}
+        calls = {'direct': 0, 'review': 0, 'prompts': []}
 
-        def fake_direct(data):
+        def fake_direct(data, text=vision.prompt):
+            if text == vision.review:
+                return fake_review(text)
             calls['direct'] += 1
             return json.dumps({'image': True, 'zh': '中', 'en': 'EN', 'ja': 'JA',
                                'theme': 20, 'technical': 20, 'composition': 15,
                                'evidence': ['a', 'b', 'c']}), 'mock', None
 
-        def fake_cli(text, data, version):
-            calls['cli'] += 1
+        def fake_review(text):
+            calls['review'] += 1
             calls['prompts'].append(text)
             if text.startswith(vision.DISCOVERY_INTRO):
                 return json.dumps({'indices': [0], 'categories': ['Yard']}), 'mock', None
             return json.dumps({'objects': 'x', 'colors': 'y', 'campusEvidence': 'Yard',
                                'confidence': 0.8}), 'mock', None
 
-        vision.direct = fake_direct
-        vision.run_cli = fake_cli
+        from unittest.mock import patch
+        self.enterContext(patch.object(vision, 'direct', fake_direct))
+        self.enterContext(patch.object(vision, 'planning',
+                                       lambda q, text, *args: json.loads(fake_review(text)[0])))
 
         # Default discover=True, no injected links_map: links load from the catalog dir.
         # Under the 2026-12-19 decision an unreviewed but structurally valid
@@ -159,7 +159,7 @@ class VisionPipeline(unittest.TestCase):
         self.assertEqual(first['errors'], 0)
         # One direct score, one hard review; two bounded discovery calls.
         self.assertEqual(calls['direct'], 1)
-        self.assertEqual(calls['cli'], 3)
+        self.assertEqual(calls['review'], 3)
         # Discovery prompt carries the per-school name, never a fixed Harvard label.
         self.assertIn('School A', calls['prompts'][0])
         self.assertIn('School B', calls['prompts'][1])
@@ -171,14 +171,14 @@ class VisionPipeline(unittest.TestCase):
         ratings = (vision.STATE_DIR / 'ratings.jsonl').read_text(encoding='utf-8').strip().splitlines()
         self.assertEqual(len(ratings), 2)
 
-        before = {'direct': calls['direct'], 'cli': calls['cli']}
+        before = {'direct': calls['direct'], 'review': calls['review']}
         second = vision.pipeline(registry=registry, catalog_dir=self.cat_dir,
                                 cache_dir=self.cache_dir)
         self.assertEqual(second['jobs'], 0)
         self.assertEqual(second['errors'], 0)
         # Discovery and scoring both resume from cache: no model call at all.
         self.assertEqual(calls['direct'], before['direct'])
-        self.assertEqual(calls['cli'], before['cli'])
+        self.assertEqual(calls['review'], before['review'])
 
 
 if __name__ == '__main__':

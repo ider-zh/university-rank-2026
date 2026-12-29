@@ -45,20 +45,20 @@ writeFileSync(rosterPath, JSON.stringify(roster));
 process.env.NEWS_ROSTER = rosterPath;
 process.env.NEWS_STATE_DB = ':memory:';
 
-const { openStore } = await import('../backend/news/store.mjs');
-const { newsServer } = await import('../backend/news/server.mjs');
-const { refresh } = await import('../backend/news/refresh.mjs');
-const { translateNext } = await import('../backend/news/translate.mjs');
-const { extractDetails } = await import('../backend/news/details.mjs');
+const { openStore } = await import('../backend/api/news/store.mjs');
+const { newsServer } = await import('../backend/api/news/server.mjs');
+const { refresh } = await import('../backend/pipelines/news/refresh.mjs');
+const { translateNext } = await import('../backend/pipelines/news/translate.mjs');
+const { extractDetails } = await import('../backend/pipelines/news/details.mjs');
 const {
   discoverBatch,
   inspectCandidates,
   allowedModel,
   needsDiscovery,
-} = await import('../scripts/news/discover.mjs');
-const { visibleURL, verifiedItems } = await import('../scripts/news/verified.mjs');
-const { identity } = await import('../scripts/news/catalog.mjs');
-const { openState } = await import('../scripts/news/state.mjs');
+} = await import('../backend/pipelines/news/discovery/discover.mjs');
+const { visibleURL, verifiedItems } = await import('../backend/pipelines/news/discovery/verified.mjs');
+const { identity } = await import('../backend/pipelines/news/discovery/catalog.mjs');
+const { openState } = await import('../backend/pipelines/news/discovery/state.mjs');
 
 const T = Date.parse('2026-12-23T08:00:00Z');
 const HOUR = 3600_000;
@@ -257,7 +257,7 @@ test('175 proxy timeout persists exponential backoff and survives reopening the 
     state,
     now: T,
     load,
-    openCodeJSON: async () => {
+    infer: async () => {
       modelCalls++;
       return { model, value: { picks: [] } };
     },

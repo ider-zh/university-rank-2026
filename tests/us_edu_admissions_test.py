@@ -7,16 +7,18 @@ All fixtures are local; no network and no published tree is modified.
 import json
 import sys
 import unittest
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / 'backend/pipelines/education'))
 import us_edu_admissions_lib as A
 
-BASE = ROOT / "data/updates/us-edu-admissions-20261102"
+DATA = Path(os.getenv("UNIRANK_DATA_ROOT", ROOT))
+BASE = DATA / "data/updates/us-edu-admissions-20261102"
 REPORTS = BASE / "reports"
 GENERATED = BASE / "generated"
-OLD = ROOT / "data/updates/us-edu-20261102"
+OLD = DATA / "data/updates/us-edu-20261102"
 
 
 def read_json(path):

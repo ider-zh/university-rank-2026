@@ -27,13 +27,12 @@ test('private roster drives the API, discovery, collection and measured queue ac
   process.env.NEWS_STATE_DB = join(dir,'discovery.sqlite');
   process.env.NEWS_DB = join(dir,'news.sqlite');
   put(make(ids));
-  const catalog = await import('../scripts/news/catalog.mjs');
-  const { openState } = await import('../scripts/news/state.mjs');
-  const { openStore } = await import('../backend/news/store.mjs');
-  const { discoveryPlan,publishPlan, modelQueue } = await import('../backend/news/translate.mjs');
-  const { discoverBatch,allowedModel } = await import('../scripts/news/discover.mjs');
-  const { collectNews } = await import('../scripts/news/collect.mjs');
-  const { tokenUsage } = await import('../backend/news/opencode.mjs');
+  const catalog = await import('../backend/pipelines/news/discovery/catalog.mjs');
+  const { openState } = await import('../backend/pipelines/news/discovery/state.mjs');
+  const { openStore } = await import('../backend/api/news/store.mjs');
+  const { discoveryPlan,publishPlan, modelQueue } = await import('../backend/pipelines/news/translate.mjs');
+  const { discoverBatch,allowedModel } = await import('../backend/pipelines/news/discovery/discover.mjs');
+  const { collectNews } = await import('../backend/pipelines/news/discovery/collect.mjs');
   const state = openState();
   const store = openStore();
   const db = new DatabaseSync(process.env.NEWS_STATE_DB,{readOnly:true});
@@ -69,16 +68,14 @@ test('private roster drives the API, discovery, collection and measured queue ac
   assert.equal(query('SELECT count(*) n FROM discovery_roster')[0].n,1008);
   assert.equal(query('SELECT qid FROM discovery_roster').some(r=>r.qid===ids.at(-1)),false);
   const load = async url => url.endsWith('robots.txt') ? '' : '<link type="application/rss+xml" href="/news/feed/" />';
-  const usage = tokenUsage(JSON.stringify({type:'step_finish',part:{tokens:{input:123,output:21}}}));
-  assert.deepEqual(usage,{input:123,output:21});
-  assert.equal(tokenUsage('{"type":"step_finish","part":{}}'),undefined);
+  const usage = {input:123,output:21};
   const lanes = modelQueue(async (prompt,kind,observe) => {
     assert.equal(kind,'discovery');
     observe({started:true}); observe(usage);
     assert.deepEqual(query('SELECT status,phase,calls FROM discovery_events'),[{status:'running',phase:'model',calls:1}]);
     return {model:allowedModel,value:{picks:[]}};
   },undefined,()=>{});
-  const job = discoverBatch([added],{state,load,openCodeJSON:lanes('discovery')});
+  const job = discoverBatch([added],{state,load,infer:lanes('discovery')});
   assert.equal(publishPlan(state,9,now)[0],ids[2]);
   const [out] = await job;
   assert.equal(out.status,'quarantined');
@@ -91,6 +88,6 @@ test('private roster drives the API, discovery, collection and measured queue ac
   assert.equal(query('SELECT status FROM discovery_events ORDER BY id DESC')[0].status,'interrupted');
   writeFileSync(join(dir,'roster.previous.json'), make(ids));
   put('{}');
-  const cold = await import('../scripts/news/catalog.mjs?cold-start');
+  const cold = await import('../backend/pipelines/news/discovery/catalog.mjs?cold-start');
   assert.equal(cold.release,'catalog-20261222T000001Z');
 });

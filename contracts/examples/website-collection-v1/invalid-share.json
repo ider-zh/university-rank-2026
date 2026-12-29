@@ -1,0 +1,17 @@
+{
+  "qid": "Q900000001",
+  "social_accounts": [{
+    "platform": "facebook",
+    "handle": "sharer",
+    "canonical_url": "https://www.facebook.com/sharer/sharer.php?u=https://university.example/",
+    "scope": "unknown",
+    "verification_status": "candidate",
+    "evidence": [{
+      "source_kind": "official-html",
+      "url": "https://university.example/news",
+      "locator": "article a.share",
+      "observed_value": "https://www.facebook.com/sharer/sharer.php",
+      "captured_at": "2026-12-21T08:00:00Z"
+    }]
+  }]
+}

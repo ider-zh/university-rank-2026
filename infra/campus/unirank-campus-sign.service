@@ -1,0 +1,12 @@
+[Unit]
+Description=UniRank reviewed campus upload signer
+
+[Service]
+WorkingDirectory=%h/.local/share/unirank/current
+ExecStart=/usr/bin/python3 -B -m backend.api.campus.sign_server --config %h/.config/unirank-campus/sign.json --token-file %h/.config/unirank-campus/sign-token
+Restart=on-failure
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

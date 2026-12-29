@@ -5,10 +5,10 @@ import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { buildRecords, validateManifest, altText, buildManifest } from '../scripts/campus/manifest.mjs';
-import { exportSchool, memoryStore, fsStore } from '../scripts/campus/export-site.mjs';
-import { authorized, HASH_RE } from '../scripts/campus/album.mjs';
-import { licensed, readManifest } from '../src/lib/campus.mjs';
+import { buildRecords, validateManifest, altText, buildManifest } from '../backend/pipelines/campus/release/manifest.mjs';
+import { exportSchool, memoryStore, fsStore } from '../backend/pipelines/campus/release/export-site.mjs';
+import { authorized, HASH_RE } from '../backend/pipelines/campus/release/album.mjs';
+import { licensed, readManifest } from '../contracts/campus.mjs';
 
 const sha = (data) => createHash('sha256').update(data).digest('hex');
 

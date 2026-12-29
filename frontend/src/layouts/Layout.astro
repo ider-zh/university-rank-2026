@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../lib/data';
+import { copyForLocale, localePath, SITE_LOCALES } from '../lib/locale-routing.mjs';
+interface Props {
+  title: string;
+  locale?: Locale | 'ja';
+}
+const { title, locale = 'zh' } = Astro.props;
+const copy = copyForLocale(locale);
+const home = locale;
+const switchPath = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={locale === 'zh' ? '探索世界大学排名、五维指标、校园信息和校友故事。' : locale === 'ja' ? '世界大学ランキング、五つの指標、キャンパス情報、卒業生の人物ストーリーを探索。' : 'Explore university rankings, academic strengths, campus facts, and alumni stories.'} />
+    <title>{title} · UniRank</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-white focus:p-3">{copy.skip}</a>
+    <header class="masthead">
+      <nav aria-label={copy.navLabel} class="page-shell masthead-inner">
+        <a href={`/${home}/`} class="wordmark" aria-label={copy.homeLabel}>
+          <img src="/unirank.svg" width="224" height="60" alt="UniRank" />
+        </a>
+        <div class="masthead-links">
+          <span class="edition">{copy.edition}</span>
+          <a href={`/${home}/#rankings`} class="text-sm hover:underline">{copy.rankings}</a>
+          <div class="locale-switch" data-language-menu>
+            <button type="button" class="locale-trigger" data-language-trigger
+              aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path>
+              </svg>
+              <span>{copy.languageNames[locale]}</span>
+              <span class="locale-code">{locale === 'zh' ? 'ZH' : locale === 'ja' ? 'JP' : 'EN'}</span>
+              <svg aria-hidden="true" class="locale-chevron" viewBox="0 0 12 12" width="12" height="12">
+                <path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+              </svg>
+            </button>
+            <div id="language-menu" class="locale-panel" role="menu" aria-label={copy.languageLabel} hidden>
+              {SITE_LOCALES.map((target) => (
+                <a
+                  data-locale-switch={target}
+                  data-language-item
+                  href={localePath(switchPath, target)}
+                  lang={target}
+                  role="menuitem"
+                  aria-current={target === locale ? 'page' : undefined}
+                  class:list={['locale-option', { 'is-current': target === locale }]}
+                >
+                  <span class="locale-name">{copy.languageNames[target]}</span>
+                  <span class="locale-code">{target === 'zh' ? 'ZH' : target === 'ja' ? 'JP' : 'EN'}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="main" class="page-shell"><slot /></main>
+    <footer class="page-shell site-footer mt-20 flex flex-wrap justify-between gap-4 py-8 text-xs leading-6 text-muted">
+      <p>{copy.footer}</p>
+      <a href={`/${home}/image-credits/`} class="underline underline-offset-4">{copy.credits}</a>
+    </footer>
+    <script>
+      import { installLocaleMenu, installLocaleSwitchContext } from '../lib/locale-routing.mjs';
+      installLocaleSwitchContext();
+      installLocaleMenu();
+    </script>
+  </body>
+</html>

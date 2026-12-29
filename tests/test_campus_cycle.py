@@ -7,14 +7,15 @@ from unittest.mock import patch
 import pytest
 import requests
 
-from backend.campus import cycle, discover, fetch, inference, scenes, worker
-from backend.campus.fetch import Capture, save, sha
+from backend.pipelines.campus import cycle, discover, fetch, inference, scenes, worker
+from backend.pipelines.campus.fetch import Capture, save, sha
 
 
 def test_only_commons_receives_proxy(tmp_path, monkeypatch):
     path = tmp_path / ".config/unirank/wiki-proxy.env"
     path.parent.mkdir(parents=True)
-    addr = "http://192.168.1.220:1234"
+    monkeypatch.setenv("CAMPUS_PROXY_HOST", "192.0.2.15")
+    addr = "http://192.0.2.15:1234"
     path.write_text("HTTPS_PROXY=discard\nWIKI_HTTPS_PROXY=" + addr + "\n")
     monkeypatch.setattr(fetch.Path, "home", lambda: tmp_path)
     monkeypatch.setenv("HTTPS_PROXY", "discard")
@@ -80,11 +81,12 @@ def test_transit_ambiguity_and_series():
 
 def test_all_schools_restart_and_full_round(tmp_path, monkeypatch):
     src = tmp_path / "public/data" / cycle.config.RELEASE / "ranking.json"
-    monkeypatch.setattr(cycle.config, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(cycle.config, "DATA_ROOT", tmp_path)
     qs = [f"Q{i}" for i in range(1, 1001)]
     save(src, {"universities": [{"id": q, "eligibility": {"status": "eligible"}} for q in qs]})
     coverage = {"ranking_sha256": sha(src.read_bytes()), "albums": {q: i % 3 for i, q in enumerate(qs)}}
     assert cycle.catalog(coverage) == qs
+    assert [row["id"] for row in worker.load_ranking()] == qs
     with pytest.raises(ValueError):
         cycle.catalog({**coverage, "albums": {"Q1": 0}})
     planned = cycle.rotation(qs, coverage["albums"], Counter())

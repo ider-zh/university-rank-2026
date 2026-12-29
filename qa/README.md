@@ -39,9 +39,13 @@
 
 ## 验收工具用法
 
+为原始档案回归设置绝对目录 `UNIRANK_QA_ROOT`。其下按版本 `catalog-20260913T072051Z` 放置只读的 `public/school-profiles/v1/<版本>/<QID>.json` 与 `evidence/<版本>/<QID>.json`。九校编号见 `tests/test_real_three.py`。另在验收检出预置 `qa/baseline/baseline.json`。校验学校、版本和证据对应的公开文件 SHA-256，缺件直接失败。公开仓库不保存证据。
+
+只有获授权重新准备历史输入时，才运行 `baseline/fetch_*_wikitext.py`。显式指定 `UNIRANK_QA_SSH_HOST`。远端绝对目录 `UNIRANK_QA_LIVE_CACHE` 下包含 `cache/wikipedia/`，`UNIRANK_QA_STATE_CACHE` 直接指向按语言分目录的缓存。普通离线验收无需 SSH。
+
 ```sh
 python -B -X utf8 qa/acceptance_tool.py --profile <候选.json> --qid Q152838 \
-  --evidence-dir ../school-profile-134/backend/evidence/catalog-20260913T072051Z
+  --evidence-dir "$UNIRANK_QA_ROOT/evidence/catalog-20260913T072051Z"
 python -B -X utf8 qa/acceptance_tool.py --profiles-dir <目录> --out report.txt --evidence-dir <目录>
 python -B -X utf8 qa/acceptance_tool.py --self-test
 python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
@@ -51,8 +55,9 @@ python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
 
 ## 自测与 probe 复跑结果
 
+以下为历史记录。独立 probe 为原验收工具，仓库内复验只含现行脚本。
+
 ```sh
-python -B -X utf8 ../school-profile-134/independent/probe.py
 python -B -X utf8 qa/acceptance_tool.py --self-test
 python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
 python -B -X utf8 qa/selftest/mutation_regression.py
@@ -72,7 +77,6 @@ python -B -X utf8 qa/selftest/mutation_regression.py
 ## 复现步骤
 
 ```sh
-python -B -X utf8 ../school-profile-134/independent/probe.py
 python -B -X utf8 qa/acceptance_tool.py --self-test
 python -B -X utf8 -m unittest discover -s qa/tests -p 'test_*.py' -v
 python -B -X utf8 qa/selftest/mutation_regression.py

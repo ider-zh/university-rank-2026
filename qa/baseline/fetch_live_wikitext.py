@@ -22,16 +22,19 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "inputs", "live_wikitext.jsonl")
-REMOTE_CWD = "~/.local/share/unirank/wiki-extract/thousand-a0e30d/live"
-HOST = "ider@192.168.1.227"
 
 QIDS = ["Q13371", "Q49088", "Q34433", "Q16952", "Q16955", "Q11942",
         "Q738236", "Q336264", "Q15570", "Q221653", "Q152838", "Q632558"]
 
 
 def main() -> int:
+    host = os.environ["UNIRANK_QA_SSH_HOST"]
+    cache = os.environ["UNIRANK_QA_LIVE_CACHE"]
+    if not host or host.startswith("-") or not cache.startswith("/"):
+        raise ValueError("Expected a QA host and an absolute remote cache directory")
     remote = """import json,glob,hashlib,os
 qids=set(%r)
+os.chdir(%r)
 rows=[]
 for f in sorted(glob.glob('cache/wikipedia/*/*.json')):
     x=json.load(open(f,encoding='utf-8'))
@@ -49,11 +52,11 @@ for f in sorted(glob.glob('cache/wikipedia/*/*.json')):
     })
 for r in rows:
     print(json.dumps(r,ensure_ascii=False))
-""" % QIDS
+""" % (QIDS, cache)
 
     raw = subprocess.check_output(
-        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", HOST,
-         f"cd {REMOTE_CWD} && python3 -B -"],
+        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host,
+         "python3 -B -"],
         input=remote.encode("utf-8"),
     )
     lines = [ln for ln in raw.decode("utf-8").splitlines() if ln.strip()]

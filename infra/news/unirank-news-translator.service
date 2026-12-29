@@ -1,0 +1,11 @@
+[Unit]
+Description=UniRank news translator
+
+[Service]
+WorkingDirectory=%h/.local/share/unirank/current
+Environment=UNIRANK_HARNESS_LIVE=0 STATUS_ENABLED=0
+EnvironmentFile=%h/.config/unirank-news/worker
+ExecStart=/usr/bin/env node backend/pipelines/news/translate.mjs
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=yes

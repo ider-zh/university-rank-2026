@@ -15,14 +15,14 @@ Every accepted image was inspected on a labelled contact sheet. A Wikidata `P154
 Reproducible commands (from repository root):
 
 ```sh
-node scripts/logo-discover.mjs
-node scripts/logo-s3-recover.mjs
-node scripts/logo-contact-sheet.mjs
+node backend/pipelines/publication/logo-discover.mjs
+node backend/pipelines/publication/logo-s3-recover.mjs
+node backend/pipelines/publication/logo-contact-sheet.mjs
 # Inspect every contact sheet and resolve questionable identities before preparing.
-node scripts/logo-prepare-additions.mjs
+node backend/pipelines/publication/logo-prepare-additions.mjs
 # One coordinator serializes all media increments, avoiding concurrent manifest writes.
-node scripts/media-merge-additions.mjs --kind logo --bundle archives/logo-staging
-node scripts/media-validate.mjs
+node backend/pipelines/publication/media-merge-additions.mjs --kind logo --bundle archives/logo-staging
+node backend/pipelines/publication/media-validate.mjs
 ```
 
 `--skip-entities` skips network entity refresh when continuing an interrupted acquisition. `logo-entity-fallback.mjs` optionally tries the cached `Special:EntityData` endpoint and stops on HTTP 429. Commons API acquisition is batched and serial; do not run multiple acquisition passes over the same staging cache simultaneously. External throttling is not interpreted as missing permission or permission to use an unverified substitute.

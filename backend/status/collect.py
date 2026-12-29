@@ -9,11 +9,14 @@ import sqlite3
 import subprocess
 import time
 
-from sources import STATE, checked, save
+from .sources import STATE, checked, save
+from . import collection_stats
 
 HOME = Path.home()
-NEWS = HOME/"project/unirank-news/backend/news/data"
-CAMPUS = HOME/".local/share/unirank-campus"
+NEWS = Path(os.environ.get("NEWS_DATA_DIR", HOME/".local/share/unirank-news"))
+CAMPUS = Path(os.environ.get("CAMPUS_HOME", HOME/".local/share/unirank-campus"))
+AGGREGATE = Path(os.environ.get(
+    "NEWS_AGGREGATE_ROOT", HOME/".local/share/unirank-news-aggregate"))
 MODULES = json.loads(Path(__file__).with_name("modules.json").read_bytes())
 
 
@@ -73,14 +76,8 @@ def translation(now):
           SELECT count(*),coalesce(sum(t>=?),0),max(t) FROM (
           SELECT unixepoch(translatedAt) t FROM news_titles UNION ALL
           SELECT unixepoch(translatedAt) FROM news_summaries)""",(midnight(now),)).fetchone()
-        backlog = db.execute("""
-          WITH items AS (SELECT DISTINCT qid,title,language FROM news WHERE status='approved'),
-          targets(target) AS (VALUES ('en'),('ja'),('zh'))
-          SELECT count(*) FROM items n CROSS JOIN targets t
-          WHERE NOT (lower(substr(n.language,1,2))=t.target AND
-            (t.target!='zh' OR lower(n.language) NOT IN ('zh-hant','zh-tw','zh-hk','zh-mo')))
-          AND NOT EXISTS (SELECT 1 FROM news_titles s WHERE s.qid=n.qid AND s.original=n.title
-                          AND s.language=n.language AND s.target=t.target)""").fetchone()[0]
+        from .workflows import translation_queue
+        backlog = translation_queue(db,now,NEWS)["backlog"]
     return dict(total=total, today=today, last=last, backlog=backlog)
 
 
@@ -129,14 +126,20 @@ def photos(now):
 
 
 def service(name):
+    if name in ("unirank-news-collector-1", "unirank-news-translator-1"):
+        unit = name.removesuffix("-1") + ".service"
+        if (HOME/".config/systemd/user"/unit).is_file():
+            return int(subprocess.run(["systemctl","--user","is-active","--quiet",unit],
+                                      timeout=3,stderr=subprocess.DEVNULL).returncode == 0)
     return int(subprocess.check_output(["docker","inspect","--format","{{.State.Status}}",name],
                                        timeout=3,stderr=subprocess.DEVNULL).strip()==b"running")
 
 
 def module(name, now):
-    if not (STATE/"events.db").exists():
+    path = Path(os.environ.get("STATUS_DB", STATE/"events.db"))
+    if not path.exists():
         return {"state":"pending"}
-    with readonly(STATE/"events.db") as db:
+    with readonly(path.resolve()) as db:
         beat = db.execute("""SELECT at,json_extract(data,'$.active'),json_extract(data,'$.backlog')
             FROM events WHERE module=? AND kind='heartbeat' ORDER BY at DESC LIMIT 1""",(name,)).fetchone()
         start, last = db.execute("""SELECT min(at),max(at) FILTER (WHERE kind='task' AND json_extract(data,'$.ok'))
@@ -175,7 +178,7 @@ def snapshot(now, labels=None):
             result[name] = dict({"at":now}, **item)
         except Exception:
             result[name] = {"state":"missing"}
-    from workflows import sample
+    from .workflows import sample
     result["workflows"] = sample(now, readonly, NEWS, result, labels)
     flow = result["workflows"]["discovery"]
     if "coverageAt" in flow:
@@ -188,6 +191,19 @@ def snapshot(now, labels=None):
             result["discovery"] = {"state":"missing"}
     else:
         result["discovery"] = {"state":"missing"}
+    try:
+        aggregate_labels = collection_stats.roster_labels(AGGREGATE)
+        aggregate_labels.update(labels or {})
+        collections = collection_stats.sample(now, AGGREGATE, aggregate_labels)
+        with closing(sqlite3.connect(STATE/"history.db")) as history_db, history_db:
+            collection_stats.save_history(history_db, now, collections)
+            collection_stats.attach_history(history_db, now, collections)
+        result["collections"] = collections
+    except Exception as exc:
+        print("collection sampler", type(exc).__name__)
+        result["collections"] = {
+            name: {"at": now, "day": collection_stats.beijing_day(now), "state": "missing"}
+            for name in collection_stats.PROVIDERS}
     return result
 
 
@@ -197,10 +213,30 @@ def save_snapshot(path, result, labels):
     if labels:
         save(path.with_name("news-labels.json"),labels)
         result["newsLabelsHash"] = sha256(path.with_name("news-labels.json").read_bytes()).hexdigest()
+    collection_qids = set()
+    collections = result.get("collections")
+    if isinstance(collections, dict):
+        for item in collections.values():
+            if not isinstance(item, dict):
+                continue
+            for key in ("schools", "anomalies"):
+                for row in item.get(key, [])[:200]:
+                    if isinstance(row, dict) and isinstance(row.get("qid"), str):
+                        collection_qids.add(row["qid"])
+    if collection_qids:
+        all_labels = collection_stats.roster_labels(AGGREGATE)
+        all_labels.update(labels or {})
+        chosen = {qid: all_labels[qid] for qid in collection_qids
+                  if qid in all_labels and isinstance(all_labels[qid], list)}
+        if chosen and len(chosen) <= 500:
+            label_path = path.with_name("collection-labels.json")
+            save(label_path, chosen)
+            result["collectionLabelsHash"] = sha256(label_path.read_bytes()).hexdigest()
     save(path,result)
 
 
 if __name__ == "__main__":
     os.umask(0o077)
+    (STATE/"public").mkdir(parents=True, exist_ok=True)
     labels = {}
     save_snapshot(STATE/"public"/"snapshot.json",snapshot(int(time.time()),labels),labels)

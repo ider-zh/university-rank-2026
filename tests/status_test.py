@@ -1,18 +1,16 @@
 import http.client
+import json
+import os
+import subprocess
+import sys
 from contextlib import closing
 from pathlib import Path
 import sqlite3
-import sys
 import tempfile
 import threading
 import unittest
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"backend/status"))
-import collect
-import metrics
-import serve
-import sources
-import upstream
+from backend.status import collect, metrics, serve, sources, upstream
 from unittest.mock import patch
 
 
@@ -38,7 +36,7 @@ class Status(unittest.TestCase):
             self.assertNotIn("h2",row)
 
     def test_events(self):
-        with tempfile.TemporaryDirectory() as d, patch.object(collect,"STATE",Path(d)):
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, STATUS_DB=str(Path(d)/"events.db")):
             p=Path(d)/"events.db"
             with closing(sqlite3.connect(p)) as db, db:
                 for i,(k,ts,values) in enumerate([
@@ -71,6 +69,22 @@ class Status(unittest.TestCase):
         self.assertNotIn("total",serve.project("model",dict(at=1,total=5),122))
         with self.assertRaises(ValueError):
             sources.checked("catalog",dict(at=1,last=1,schools=1,facts=2,other=3))
+
+    def test_cli_conflicting_retry_cannot_acknowledge_another_payload(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def send(item, *args):
+                return subprocess.run([sys.executable, "-B", "-m", "backend.status.metrics", *args],
+                                      input=json.dumps(item), capture_output=True, text=True,
+                                      env=dict(os.environ, STATUS_DB=str(Path(tmp)/"events.db")))
+
+            event = metrics.event("graph", "output", "partition", at=57600, action="added", count=3)
+            self.assertEqual(send(event).stdout.strip(), "accepted")
+            for conflict in [dict(event, count=4), dict(event, at=57601)]:
+                invalid = send(conflict)
+                self.assertNotEqual(invalid.returncode, 0)
+                self.assertEqual(invalid.stdout, "")
+            self.assertEqual(send(event).stdout.strip(), "duplicate")
+            self.assertEqual(send(event, "--verify").stdout.strip(), "verified")
 
     def test_http(self):
         with tempfile.TemporaryDirectory() as tmp:

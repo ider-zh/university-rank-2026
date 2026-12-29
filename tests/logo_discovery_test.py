@@ -1,6 +1,6 @@
 import unittest,importlib.util
 from pathlib import Path
-spec=importlib.util.spec_from_file_location('logo_coverage',Path(__file__).parents[1]/'scripts/logo-coverage.py')
+spec=importlib.util.spec_from_file_location('logo_coverage',Path(__file__).parents[1]/'backend/pipelines/publication/logo-coverage.py')
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 class LogoDiscoveryTests(unittest.TestCase):
  def test_boolean_html_attributes_do_not_break_discovery(self):

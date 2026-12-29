@@ -21,4 +21,13 @@
 
 ## 新模块监控
 
-新增服务、采集、数据管道或批处理时遵循 docs/status-module.md 开发模板和上线检查清单。独立模块在 backend 或 scripts 下单设目录，在 backend/status/modules.json 注册，按 schemas/status-v1.json 和共用适配器上报心跳、积压、任务结果及适用的用量、产出。上线前运行契约及漏接测试，核实去重、北京时间跨日、故障降级与脱敏。状态入口保持只读、无入链、禁止索引。
+新增服务、采集、数据管道或批处理时遵循 docs/status-module.md 开发模板和上线检查清单。独立模块在 backend 下单设目录，在 backend/status/modules.json 注册，按 contracts/status-v1.json 和共用适配器上报心跳、积压、任务结果及适用的用量、产出。上线前运行契约及漏接测试，核实去重、北京时间跨日、故障降级与脱敏。状态入口保持只读、无入链、禁止索引。
+
+# Engineering principles
+- 优先删除冗余代码，再增加代码。
+- 修复根因，不用临时补丁掩盖错误。
+- 使用明确的类型和业务模型表达约束。
+- 不添加不必要的注释、文档、兼容层。
+- 涉及代码变更时，执行 [$poteto-mode](.agents/skills/poteto-mode/SKILL.md) 的相关流程。
+- 完成前运行真实功能、测试及检查最终 diff。
+- 重复发生的问题应转化为自动化检查。

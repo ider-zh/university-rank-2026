@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mergeCampusUpdates as merge, validManifest} from '../src/lib/campus.mjs';
+import {mergeCampusUpdates as merge, validManifest} from '../contracts/campus.mjs';
 const item={hash:'a'.repeat(64),caption:['A','B','C'],width:800,height:600,credits:[{source:'https://commons.wikimedia.org/wiki/File:A.jpg',author:'X',license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0',title:'File:A.jpg'}]};
 const delta={id:'Q1',release:'r',photos:[item,item]};
 test('incremental photos validate, deduplicate, and keep existing images',()=>{

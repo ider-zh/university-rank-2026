@@ -10,9 +10,18 @@ import pytest
 import requests
 from PIL import Image
 
-from backend.campus import discover, fetch, sources, stage, worker
-from backend.campus.fetch import Capture, Paused, save, sha
-from backend.campus.fingerprints import Index, source_id
+from backend.pipelines.campus import discover, fetch, sources, stage, worker
+from backend.pipelines.campus.fetch import Capture, Paused, save, sha
+from backend.pipelines.campus.fingerprints import Index, source_id
+
+
+@pytest.fixture(autouse=True)
+def published_ranking(tmp_path, monkeypatch):
+    monkeypatch.setattr(worker.config, "DATA_ROOT", tmp_path)
+    ids = ["Q336264", "Q49088", "Q34433", *(f"Q{i}" for i in range(1, 29))]
+    rows = [{"id": q, "eligibility": {"status": "eligible"},
+             "names": {"en": "Kyoto University" if q == "Q336264" else f"College {q}"}} for q in ids]
+    save(tmp_path / "public/data" / worker.config.RELEASE / "ranking.json", {"universities": rows})
 
 
 def page():

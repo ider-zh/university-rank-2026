@@ -11,8 +11,8 @@ from pathlib import Path
 from unittest import mock
 
 from backend.status import metrics
-from scripts.pipeline.programs import __main__ as job
-from scripts.pipeline.programs.sources import BASE, ROOT
+from backend.pipelines.education.pipeline.programs import __main__ as job
+from backend.pipelines.education.pipeline.programs.sources import BASE
 
 
 class ProgramStatus(unittest.TestCase):
@@ -37,9 +37,9 @@ class ProgramStatus(unittest.TestCase):
 
     def test_dry_receiver_and_unchanged_batch(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(
-                os.environ, {"HOME": tmp, "USERPROFILE": tmp, "STATUS_ENABLED": "0"}):
+                os.environ, {"HOME": tmp, "USERPROFILE": tmp, "STATUS_ENABLED": "0",
+                             "STATUS_DB": str(Path(tmp)/"events.db")}):
             home = Path(tmp)
-            (home / ".local/share/unirank-status").mkdir(parents=True)
             log = home / "events"
             reporter = job.status.Reporter(dry_run_path=log, min_interval=0)
             result = {}, [], dict(total=4, metrics={"x": {"rows": 4}, "empty": {"rows": 0}})
@@ -58,7 +58,7 @@ class ProgramStatus(unittest.TestCase):
                 self.assertLessEqual(len(json.dumps(e).encode()), 1024)
             payload = json.dumps(next(e for e in events if e["kind"] == "output"))
             for args, expected in [([], "accepted"), ([], "duplicate"), (["--verify"], "verified")]:
-                cmd = [sys.executable, str(ROOT / "backend/status/metrics.py"), *args]
+                cmd = [sys.executable, metrics.__file__, *args]
                 self.assertEqual(subprocess.check_output(cmd, input=payload, text=True).strip(), expected)
 
     def test_errors_have_no_payload_or_output(self):

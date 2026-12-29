@@ -1,0 +1,4 @@
+-r backend/harness/requirements.txt
+-r backend/pipelines/requirements.txt
+-r backend/pipelines/campus/requirements.txt
+pytest==9.2.0

@@ -3,7 +3,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-spec = importlib.util.spec_from_file_location("content_generate", Path(__file__).parents[1] / "scripts/content_generate.py")
+spec = importlib.util.spec_from_file_location("content_generate", Path(__file__).parents[1] / "backend/pipelines/publication/content_generate.py")
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 

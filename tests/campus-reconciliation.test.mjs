@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { validateAlbum } from '../scripts/campus/interface.mjs';
+import { validateAlbum } from '../backend/pipelines/campus/release/interface.mjs';
 
 test('the cross-school operations total cannot be used as a school album count', async () => {
   const file = 'docs/examples/campus-album-v1/Q13371.json';

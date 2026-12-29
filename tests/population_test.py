@@ -1,6 +1,6 @@
 import sys,unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).parents[1]/'scripts'))
+sys.path.insert(0,str(Path(__file__).parents[1]/'backend/pipelines/publication'))
 from population_rules import count_value,select_observation,times_pair,InfoboxHTML
 from population_overlay import validate_overlay
 

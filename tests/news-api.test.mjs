@@ -1,19 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { once } from 'node:events';
+import { listen } from './api-listen.mjs';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
-import { openStore } from '../backend/news/store.mjs';
-import { newsServer } from '../backend/news/server.mjs';
-import { refresh } from '../backend/news/refresh.mjs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { normalizeNews, openStore } from '../backend/api/news/store.mjs';
+import { newsServer } from '../backend/api/news/server.mjs';
+import { refresh } from '../backend/pipelines/news/refresh.mjs';
 
 const id = 'Q13371';
 const article = {
   title: '研究成果', url: 'https://example.org/story', publishedAt: '2026-10-03T09:00:00.000Z',
   source: 'Campus News', language: 'zh', sourceType: 'official',
 };
+
+test('the aggregate publisher normalizes the same public row as ingestion', () => {
+  const row = normalizeNews({
+    ...article, title: '  研究成果 ', url: article.url + '?utm_source=feed#top',
+    publishedAt: '2026-10-03T17:00:00+08:00', private: true,
+  });
+  assert.deepEqual(row, article);
+  assert.throws(() => normalizeNews({ ...article, url: 'http://example.org' }));
+});
 
 test('real HTTP serves only catalog schools and sees committed CLI imports across restarts', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'news-test-'));
@@ -26,9 +36,7 @@ test('real HTTP serves only catalog schools and sees committed CLI imports acros
     store.close();
     rmSync(dir, { recursive: true, force: true });
   });
-  server.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  const api = 'http://127.0.0.1:' + server.address().port + '/api/v1/schools/';
+  const api = await listen(server) + '/api/v1/schools/';
   const url = api + id + '/news';
   const empty = { schemaVersion: 1, entityId: id, updatedAt: null, items: [] };
   const origin = 'https://www.unirank.net';
@@ -50,7 +58,7 @@ test('real HTTP serves only catalog schools and sees committed CLI imports acros
     article, { ...article, url: article.url + '2', publishedAt: '2026-10-04T10:00:00+08:00', sourceType: 'media' },
   ]));
   for (let n = 0; n < 2; n++) {
-    execFileSync(process.execPath, ['backend/news/refresh.mjs', 'import', id, file], {
+    await promisify(execFile)(process.execPath, ['backend/pipelines/news/refresh.mjs', 'import', id, file], {
       env: { ...process.env, NEWS_DB: path, NEWS_REVIEW: 'approved' },
     });
   }
@@ -105,5 +113,5 @@ test('manual moderation survives later fetches and results are bounded', t => {
   store.ingest(id, [article]);
   assert.equal(store.list(id).items.length, 0);
   store.ingest(id, Array.from({ length: 21 }, (_, index) => ({ ...article, url: article.url + index })));
-  assert.equal(store.list(id).items.length, 20);
+  assert.equal(store.list(id).items.length, 8);
 });

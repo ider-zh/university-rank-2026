@@ -8,18 +8,20 @@ import csv
 import json
 import sys
 import unittest
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / 'backend/pipelines/education'))
 import us_edu_update_lib as L
 import us_edu_ipeds_lib as I
 
-BASE = ROOT / "data/updates/us-edu-item105-ipeds"
+DATA = Path(os.getenv("UNIRANK_DATA_ROOT", ROOT))
+BASE = DATA / "data/updates/us-edu-item105-ipeds"
 REPORTS = BASE / "reports"
 GENERATED = BASE / "generated"
 IMPORTED = BASE / "imported"
-OLD = ROOT / "data/updates/us-edu-20261102"
+OLD = DATA / "data/updates/us-edu-20261102"
 
 
 def read_json(path):

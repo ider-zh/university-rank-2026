@@ -13,7 +13,7 @@ from pathlib import Path
 
 from PIL import Image
 
-CAMPUS_DIR = Path(__file__).resolve().parents[1] / 'scripts' / 'campus'
+CAMPUS_DIR = Path(__file__).resolve().parents[1] / 'backend/pipelines/campus/collection'
 sys.path.insert(0, str(CAMPUS_DIR))
 
 import collector  # noqa: E402
@@ -71,7 +71,7 @@ class QueueTest(unittest.TestCase):
                     'evidence': ['hall', 'interior', 'warm']}}
             self.calls['cli'] += 1
             if links is not None:
-                return {'route': route, 'qid': qid, 'result': {'indices': [0], 'categories': ['Yard']}}
+                return {'route': '1.19.6', 'qid': qid, 'result': {'indices': [0], 'categories': ['Yard']}}
             return {'route': route, 'qid': qid, 'result': {
                 'objects': 'hall', 'colors': 'warm', 'campusEvidence': 'Yard', 'confidence': 0.8}}
 

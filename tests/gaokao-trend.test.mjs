@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildTrend, classify, index2025, normalize2025, normalize2026, parseName, MANIFEST_SHA256, EXPECTED,
-} from '../scripts/gaokao/trend-2025.mjs';
-import { normalizeCampus } from '../scripts/gaokao/trend-labels.mjs';
+} from '../backend/pipelines/admissions/gaokao/trend-2025.mjs';
+import { normalizeCampus } from '../backend/pipelines/admissions/gaokao/trend-labels.mjs';
 
 const r = (over = {}) => normalize2025({
   school_id: 1, admission_province_id: 11, batch_name: '本科批', subject_category: '综合',

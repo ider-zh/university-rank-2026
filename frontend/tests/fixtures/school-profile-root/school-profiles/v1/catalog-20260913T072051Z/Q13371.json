@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q13371",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**哈佛大学**（Harvard University，简称哈佛）位于美国马萨诸塞州剑桥市，是一所私立研究型大学。学校于 1636 年由马萨诸塞湾殖民地大议会（Massachusetts General Court）决议设立，最初称新学院（New College），后为纪念捐赠者约翰·哈佛而更名为哈佛学院（Harvard College）。校训为拉丁语 Veritas，意为“真理”。\n\n学校现设多个学院，校区分布于剑桥的哈佛园（Harvard Yard）、波士顿的长木医学区（Longwood Medical Area）以及奥尔斯顿（Allston）等地。",
+      "infobox": [
+        { "key": "established", "label": "建校时间", "valueMd": "1636 年" },
+        { "key": "type", "label": "学校类型", "valueMd": "私立、研究型" },
+        { "key": "formerNames", "label": "历史名称", "valueMd": "新学院（New College）\n哈佛学院（Harvard College）" },
+        { "key": "motto", "label": "校训", "valueMd": "Veritas（真理）" },
+        { "key": "location", "label": "所在地", "valueMd": "美国马萨诸塞州剑桥市" },
+        { "key": "campus", "label": "校园环境", "valueMd": "市区" },
+        { "key": "website", "label": "学校官网", "valueMd": "https://harvard.edu" }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**Harvard University** is a private research university in Cambridge, Massachusetts. It was established in 1636 by a vote of the Massachusetts General Court (the colonial legislature) as New College, and was later renamed Harvard College after its benefactor John Harvard. Its motto is *Veritas* (Latin for truth).\n\nThe university is organised into several faculties, with campuses in Harvard Yard in Cambridge, the Longwood Medical Area in Boston, and Allston.",
+      "infobox": [
+        { "key": "established", "label": "Established", "valueMd": "1636" },
+        { "key": "type", "label": "Institution type", "valueMd": "Private research university" },
+        { "key": "formerNames", "label": "Former names", "valueMd": "New College\nHarvard College" },
+        { "key": "motto", "label": "Motto", "valueMd": "Veritas (truth)" },
+        { "key": "location", "label": "Location", "valueMd": "Cambridge, Massachusetts, United States" },
+        { "key": "campus", "label": "Campus setting", "valueMd": "Midsize city" },
+        { "key": "website", "label": "Website", "valueMd": "https://harvard.edu" }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**ハーバード大学**（Harvard University）は、アメリカ合衆国マサチューセッツ州ケンブリッジにある私立研究型大学です。1636 年、マサチューセッツ湾植民地の大議会（Massachusetts General Court）の決議により新学院（New College）として設立され、のちに寄付者ジョン・ハーバードにちなんでハーバード学院（Harvard College）と改称されました。校訓はラテン語の Veritas（真理）です。\n\n複数の学部で構成され、ケンブリッジのハーバード・ヤード（Harvard Yard）、ボストンのロングウッド医学地区（Longwood Medical Area）、オールストン（Allston）などにキャンパスを持ちます。",
+      "infobox": [
+        { "key": "established", "label": "創立", "valueMd": "1636 年" },
+        { "key": "type", "label": "設置形態", "valueMd": "私立・研究型" },
+        { "key": "formerNames", "label": "旧称", "valueMd": "ニュー・カレッジ（New College）\nハーバード・カレッジ（Harvard College）" },
+        { "key": "motto", "label": "校訓", "valueMd": "Veritas（真理）" },
+        { "key": "location", "label": "所在地", "valueMd": "アメリカ合衆国マサチューセッツ州ケンブリッジ" },
+        { "key": "campus", "label": "キャンパス", "valueMd": "市街地" },
+        { "key": "website", "label": "公式サイト", "valueMd": "https://harvard.edu" }
+      ]
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # 新闻发现私有名单与 227 切换
 
+以下为旧版部署记录。当前目录和服务边界见 [新闻 API](news-api.md)，旧版命令仅供比对。
+
 ## 发布链路
 
 仓库中 `npm run data:catalog` 生成筛选后的本地目录，`npm run data:simplify` 也能生成一个新版本。227 的 `~/project/unirank-releases/f9a5e25/release.json` 有 Pages 直接发布记录，项目还连接 Git。未找到覆盖两条路径的统一生产发布脚本或定时任务。229 的旧项目生成 rank_list 或 rank 分片，不使用本站目录格式。

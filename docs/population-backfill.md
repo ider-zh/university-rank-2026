@@ -34,7 +34,7 @@ THE 的学生数和师生比必须来自同一条来源记录，其商仅记为 
 
 ## 管道接入
 
-`scripts/population_overlay.py` 提供 `validate_overlay`、`export_parquet` 和 `apply_population_backfill`。在 UniDataPipeline 的 Polars 环境运行：
+`backend/pipelines/publication/population_overlay.py` 提供 `validate_overlay`、`export_parquet` 和 `apply_population_backfill`。在 UniDataPipeline 的 Polars 环境运行：
 
 ```python
 from population_overlay import apply_population_backfill

@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import sharp from 'sharp';
-const script=resolve('scripts/media-merge-additions.mjs');
+const script=resolve('backend/pipelines/publication/media-merge-additions.mjs');
 async function fixture(){
   const root=await mkdtemp(resolve(tmpdir(),'university-media-test-')),release='catalog-test';
   const base=resolve(root,`public/media/${release}`),bundle=resolve(root,'increment');

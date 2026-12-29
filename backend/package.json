@@ -1,0 +1,21 @@
+{
+  "name": "unirank-backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "api:profile": "node api/server.mjs",
+    "api:news": "node api/news/server.mjs",
+    "api:gateway": "node api/path-gateway.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "entities": "4.5.0",
+    "opencc-js": "1.4.2",
+    "sax": "1.6.1",
+    "sharp": "0.35.4",
+    "ultrahtml": "1.7.0"
+  }
+}

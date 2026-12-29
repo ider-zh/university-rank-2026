@@ -1,0 +1,17 @@
+{
+  "qid": "Q900000001",
+  "social_accounts": [{
+    "platform": "youtube",
+    "account_id": "UCabcdefghijklmnopqrstuv",
+    "canonical_url": "https://www.youtube.com/watch?v=abcdefghijk",
+    "scope": "unknown",
+    "verification_status": "candidate",
+    "evidence": [{
+      "source_kind": "official-html",
+      "url": "https://university.example/news",
+      "locator": "article a",
+      "observed_value": "https://www.youtube.com/watch?v=abcdefghijk",
+      "captured_at": "2026-12-21T08:00:00Z"
+    }]
+  }]
+}

@@ -1,11 +1,18 @@
 {
-  "news": {"path":"backend/news","mode":"snapshot"},
-  "discovery": {"path":"scripts/news","mode":"snapshot"},
-  "campus": {"path":"scripts/campus","mode":"snapshot"},
-  "campus-db": {"path":"backend/campus","mode":"snapshot"},
-  "wiki": {"path":"scripts/wiki","aliases":["wiki-extract"],"mode":"events","label":"百科抽取"},
-  "pipeline": {"path":"scripts/pipeline","aliases":["baseline","db","deploy","qa"],"mode":"events","label":"院校数据处理"},
-  "gaokao": {"path":"scripts/gaokao","aliases":["scripts/province-lines","samples"],"mode":"events","label":"高考录取线"},
-  "profiles": {"path":"scripts/school-profiles","mode":"events","label":"院校三语简介"},
-  "profile-api": {"path":"backend/api","aliases":["backend/profiles"],"mode":"events","label":"院校档案与省份接口"}
+  "news-aggregate": {"path":"backend/pipelines/news/aggregate","mode":"events","label":"五校新闻候选"},
+  "news": {"path":"backend/pipelines/news","mode":"snapshot","aliases":["backend/api/news","backend/agents/news"]},
+  "discovery": {"path":"backend/pipelines/news/discovery","mode":"snapshot"},
+  "campus": {"path":"backend/pipelines/campus/collection","mode":"snapshot","aliases":["backend/pipelines/campus/release","backend/agents/campus"]},
+  "campus-db": {"path":"backend/pipelines/campus","mode":"snapshot","aliases":["backend/api/campus"]},
+  "wiki": {"path":"backend/pipelines/wiki","mode":"events","label":"百科抽取"},
+  "pipeline": {"path":"backend/pipelines/education/pipeline","mode":"events","label":"院校数据处理","aliases":["backend/pipelines/education"]},
+  "gaokao": {"path":"backend/pipelines/admissions/gaokao","mode":"events","label":"高考录取线","aliases":["backend/pipelines/admissions","backend/pipelines/admissions/province-lines"]},
+  "profiles": {"path":"backend/agents/profiles","mode":"events","label":"院校三语简介"},
+  "profile-api": {"path":"backend/api","mode":"events","label":"院校档案与省份接口","aliases":["backend/api/profiles"]},
+  "research": {"path":"backend/agents/research","mode":"events","label":"院校研究"},
+  "ranking": {"path":"backend/ranking","mode":"events","label":"院校排名"},
+  "wikidata": {"path":"backend/pipelines/wikidata","mode":"events","label":"维基数据"},
+  "graph": {"path":"backend/pipelines/graph","mode":"events","label":"知识图谱"},
+  "publication": {"path":"backend/pipelines/publication","mode":"events","label":"数据发布"},
+  "website-collection": {"path":"backend/pipelines/website_collection","mode":"events","label":"官网采集"}
 }

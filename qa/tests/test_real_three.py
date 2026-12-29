@@ -14,13 +14,11 @@ import sys
 import unittest
 
 QA_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.dirname(QA_DIR)
 sys.path.insert(0, QA_DIR)
 
 import acceptance_tool as at  # noqa: E402
+from profile_samples import read_pair
 
-BACKEND = os.path.join(os.path.dirname(ROOT), "school-profile-134", "backend")
-RELEASE = "catalog-20260913T072051Z"
 QIDS = ["Q16955", "Q49088", "Q336264", "Q11942", "Q13371", "Q16952",
         "Q152838", "Q34433", "Q738236"]
 
@@ -36,12 +34,8 @@ class RealThreeTests(unittest.TestCase):
         cls.baseline = load(os.path.join(QA_DIR, "baseline", "baseline.json"))
         cls.data = {}
         for qid in QIDS:
-            cls.data[qid] = {
-                "profile": load(os.path.join(
-                    BACKEND, "public", "school-profiles", "v1", RELEASE, f"{qid}.json")),
-                "evidence": load(os.path.join(
-                    BACKEND, "evidence", RELEASE, f"{qid}.json")),
-            }
+            profile, evidence = read_pair(qid)
+            cls.data[qid] = {"profile": profile, "evidence": evidence}
 
     def errors(self, qid: str, profile: dict | None = None, evidence=True):
         d = self.data[qid]

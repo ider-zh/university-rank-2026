@@ -4,9 +4,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { openStore } from '../backend/news/store.mjs';
-import { modelQueue, discoveryOrder, translateNext } from '../backend/news/translate.mjs';
-import { claimSlot, decodeEvents, model, openCodeJSON } from '../backend/news/opencode.mjs';
+import { openStore } from '../backend/api/news/store.mjs';
+import { modelQueue, discoveryOrder, translateNext } from '../backend/pipelines/news/translate.mjs';
+import { claimSlot, model, requireDispatch } from '../backend/agents/news/model.mjs';
 
 const qid = 'Q49112';
 const item = {
@@ -14,7 +14,7 @@ const item = {
   source: 'Example', sourceType: 'official', url: 'https://example.org/1',
 };
 
-test('batch alignment and restarts protect existing translations and retry failed rows individually', async t => {
+test('batch alignment and restarts protect existing translations and freeze misaligned rows', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'news-batch-'));
   const path = join(dir, 'batch.sqlite');
   const store = openStore(path, new Set([qid]));
@@ -24,17 +24,12 @@ test('batch alignment and restarts protect existing translations and retry faile
   const wrongLength = { model, value: {items:[{zh:'错误数据',ja:'誤ったデータ'}]} };
   assert.equal(await translateNext(db, () => wrongLength, 1), 'deferred');
   assert.equal(await translateNext(db, assert.fail, 2), 'idle');
-  const inference = prompt => {
-    assert.equal(prompt.includes(item.title) && prompt.includes('A second article'), false);
-    return {model,value:{zh:'文章标题',ja:'記事の見出し'}};
-  };
-  assert.equal(await translateNext(db, inference, 601000), 'saved');
-  assert.equal(await translateNext(db, inference, 602000), 'saved');
-  assert.equal(await translateNext(db, assert.fail, 603000), 'idle');
-  for (const row of store.list(qid).items) assert.equal(row.translations.zh.title, '文章标题');
+  assert.equal(await translateNext(db, assert.fail, 601000), 'idle');
+  assert.equal(db.prepare("SELECT count(*) n FROM translation_results WHERE state='review' AND reason='alignment'").get().n,4);
+  assert.equal(db.prepare('SELECT count(*) n FROM news_titles').get().n,0);
 });
 
-test('public titles deduplicate, persist, retry missing languages and never follow a changed headline', async t => {
+test('public titles deduplicate, persist, isolate invalid languages and never follow a changed headline', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'news-titles-'));
   const path = join(dir, 'db.sqlite');
   let store = openStore(path, new Set([qid]));
@@ -44,7 +39,6 @@ test('public titles deduplicate, persist, retry missing languages and never foll
   assert.equal(await translateNext(db, assert.fail), 'idle');
   store.review(qid, item.url, 'approved');
   store.ingest(qid, [{...item, url: item.url + '2'}]);
-  await assert.rejects(translateNext(db, () => ({model:'opencode/other-free', value:{}})), /Unapproved/);
   assert.equal(await translateNext(db, prompt => {
     assert.ok(prompt.includes(item.title));
     assert.ok(!prompt.includes('example.org') && !prompt.includes('Q49112'));
@@ -53,43 +47,25 @@ test('public titles deduplicate, persist, retry missing languages and never foll
   assert.equal(await translateNext(db, assert.fail, 11), 'idle');
   store.close();
   store = openStore(path, new Set([qid]));
-  assert.equal(await translateNext(db, prompt => {
-    assert.ok(prompt.includes('"targets":["ja"]'));
-    return {model, value:{zh:'禁止覆盖',ja:'大学の図書館が開館'}};
-  }, 700000), 'saved');
+  assert.equal(await translateNext(db, assert.fail, 700000), 'idle');
   for (const row of store.list(qid).items) {
     assert.equal(row.title, item.title);
     assert.equal(row.translations.zh.title, '大学图书馆开馆');
     assert.equal(row.translations.zh.language, 'zh-Hans');
-    assert.equal(row.translations.ja.source, 'machine');
-    assert.equal(row.translations.ja.model, 'newapi/qwen4-35b-a3b');
+    assert.equal(row.translations.zh.source, 'machine');
+    assert.equal(row.translations.zh.model, 'newapi/qwen4-35b-a3b');
+    assert.equal(row.translations.ja, undefined);
     assert.equal(row.translations.en, undefined);
   }
   assert.equal(await translateNext(db, assert.fail), 'idle');
   store.ingest(qid, [{...item, title:'New headline'}]);
   assert.equal(store.list(qid).items.find(i => i.title === 'New headline').translations, undefined);
   await assert.rejects(translateNext(db, () => { throw Error('offline'); }), /offline/);
-  assert.equal(db.prepare('SELECT count(*) AS n FROM news_titles').get().n, 2);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM news_titles').get().n, 1);
 });
 
-test('reject incomplete, billed, tool or error events and honor the shared persisted lease', async t => {
-  const text = JSON.stringify({type:'text',part:{text:'{"picks":[]}'}}) + '\n';
-  const end = JSON.stringify({type:'step_finish',part:{reason:'stop',cost:0}});
-  assert.deepEqual(decodeEvents(text + end), {picks:[]});
-  for (const output of [text, text + end.replace(':0', ':1'), text + '{"type":"tool_use"}\n' + end,
-    text + '{"type":"error"}\n' + end]) assert.throws(() => decodeEvents(output));
-  const dir = mkdtempSync(join(tmpdir(), 'news-lock-'));
-  const prev = process.env.NEWS_DB;
-  process.env.NEWS_DB = join(dir, 'db.sqlite');
-  t.after(() => {
-    if (prev) process.env.NEWS_DB = prev; else delete process.env.NEWS_DB;
-    rmSync(dir, { recursive: true });
-  });
-  const db = new DatabaseSync(process.env.NEWS_DB);
-  db.exec('CREATE TABLE news_local_inference(id INTEGER PRIMARY KEY,next INTEGER,failures INTEGER);' +
-    'INSERT INTO news_local_inference VALUES(1,9999999999999,0)');
-  db.close();
-  await assert.rejects(openCodeJSON('test'), /Cooldown/);
+test('dispatch is disabled by default', () => {
+  assert.throws(()=>requireDispatch({}),{category:'dispatch-disabled'});
 });
 
 test('model calls are serial and alternate fairly through a busy lease and a gateway failure', async () => {
@@ -112,16 +88,6 @@ test('model calls are serial and alternate fairly through a busy lease and a gat
   assert.match(JSON.stringify(logs),/gateway-429/);
 });
 
-test('diagnostics distinguish gateway, CLI, JSON and shape without echoing remote messages', () => {
-  const end = JSON.stringify({type:'step_finish',part:{reason:'stop',cost:0}});
-  const reply = text => JSON.stringify({type:'text',part:{text}})+'\n'+end;
-  for (const [stdout,category] of [
-    ['bad','cli-events-json'], [reply('private text'),'model-json'], [reply('[]'),'model-shape'],
-    [JSON.stringify({type:'error',error:{data:{statusCode:503,message:'private text'}}}),'gateway-503']]) {
-    assert.throws(()=>decodeEvents(stdout),{category,message:category});
-  }
-});
-
 test('untested schools precede retries, with an explicit retry turn and no leased/blocked work', () => {
   const previous = 'Q49114';
   const state = {read:id=>id===previous?{attemptedAt:10}:id==='Q49088'?{leaseUntil:40}:id==='Q7842'?{nextRetry:40}:{}};
@@ -131,7 +97,7 @@ test('untested schools precede retries, with an explicit retry turn and no lease
   assert.ok(!ordered.includes('Q49088')&&!ordered.includes('Q7842'));
 });
 
-test('a timed-out batch retries individual headlines after one minute', async t=>{
+test('a timed-out batch remains frozen after the former retry deadline', async t=>{
   const dir=mkdtempSync(join(tmpdir(),'news-timeout-'));
   const path=join(dir,'news.sqlite');
   const store=openStore(path,new Set([qid]));
@@ -142,10 +108,8 @@ test('a timed-out batch retries individual headlines after one minute', async t=
     throw Object.assign(Error('timeout'),{category:'cli-timeout-generation'});
   },1),/timeout/);
   assert.equal(await translateNext(db,assert.fail,59000),'idle');
-  assert.equal(await translateNext(db,prompt=>{
-    assert.ok(!prompt.includes(item.title)||!prompt.includes('A second article'));
-    return {model,value:{zh:'新图书馆开放',ja:'新しい図書館が開館'}};
-  },61000),'saved');
+  assert.equal(await translateNext(db,assert.fail,61000),'idle');
+  assert.equal(db.prepare("SELECT count(*) n FROM translation_results WHERE reason='execution_unknown'").get().n,4);
 });
 
 test('eight leases include vision and expire independently', t => {
@@ -154,12 +118,12 @@ test('eight leases include vision and expire independently', t => {
   const old = claimSlot(db, 'vision', 0);
   for (let i=0;i<7;i++) assert.ok(claimSlot(db,'title',10));
   assert.equal(claimSlot(db,'discovery',20),null);
-  assert.ok(claimSlot(db,'discovery',150000));
+  assert.ok(claimSlot(db,'discovery',660000));
   assert.equal(db.prepare('DELETE FROM slots WHERE token=?').run(old).changes,0);
-  assert.equal(claimSlot(db,'title',150001),null);
+  assert.equal(claimSlot(db,'title',660001),null);
 });
 
-test('parallel workers skip claimed titles and release on error', async t => {
+test('parallel workers skip claimed titles and quarantine unknown models', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'news-parallel-'));
   const path = join(dir,'test.sqlite');
   const store = openStore(path,new Set([qid]));
@@ -171,7 +135,7 @@ test('parallel workers skip claimed titles and release on error', async t => {
   assert.equal(await translateNext(db,assert.fail),'idle');
   release({model:'unapproved', value:{}});
   await assert.rejects(first,/Unapproved/);
-  assert.equal(await translateNext(db,()=>({model,value:{zh:'\u5927\u5b66',ja:'\u3042'}})),'saved');
+  assert.equal(await translateNext(db,assert.fail),'idle');
 });
 
 test('parallel queue can lend eight slots to either producer', async () => {

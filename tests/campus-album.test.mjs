@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
-import { authorized, collect, score, sha } from '../scripts/campus/album.mjs';
+import { authorized, collect, score, sha } from '../backend/pipelines/campus/release/album.mjs';
 
-const catalog = JSON.parse(await readFile(new URL('../scripts/campus/harvard.json', import.meta.url)));
+const catalog = JSON.parse(await readFile(new URL('../backend/pipelines/campus/collection/harvard.json', import.meta.url)));
 const sample = catalog[0];
 
 test('Harvard catalog has reviewed three-language captions, attribution and validated measurements', () => {

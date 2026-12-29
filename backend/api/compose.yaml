@@ -14,6 +14,7 @@ services:
     environment:
       HOST: 0.0.0.0
       PORT: "8788"
+      UNIRANK_DATA_ROOT: /published
       PROFILE_LAST_GOOD_DIR: /data/profile-last-good
       # Required: direct peer CIDRs of the trusted CDN/nginx/gateway. Leave
       # empty when the service is not behind a trusted proxy; geo then returns
@@ -26,7 +27,12 @@ services:
       GEO_GATEWAY_REWRITES_PROVINCE: ${GEO_GATEWAY_REWRITES_PROVINCE:-}
       API_ORIGINS: ${API_ORIGINS:-}
     volumes:
-      - ../..:/app:ro
+      - ./server.mjs:/app/backend/api/server.mjs:ro
+      - ./province.mjs:/app/backend/api/province.mjs:ro
+      - ./profiles:/app/backend/api/profiles:ro
+      - ../../contracts:/app/contracts:ro
+      - ${UNIRANK_DATA_ROOT:?Set UNIRANK_DATA_ROOT}/src/data/catalog.json:/published/src/data/catalog.json:ro
+      - ${UNIRANK_DATA_ROOT:?Set UNIRANK_DATA_ROOT}/public:/published/public:ro
       - ./data:/data
     ports:
       - "127.0.0.1:18788:8788"

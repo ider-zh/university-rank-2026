@@ -15,7 +15,7 @@ node --test tests/status-campus-contract.test.mjs
 python -B tests/discovery_status_integration.py
 ```
 
-最后一项需本地 Playwright Chromium 和新闻侧准备的 `backend/news/data/isolated/discovery.sqlite` 演练库。脚本使用演练快照时间，打开只读事务，仅将结果写入临时目录，并在回环地址启动临时 GET 服务。浏览器离线，页面资源和响应均在本地拦截。不要将演练文件复制到正式快照目录。
+最后一项需本地 Playwright Chromium 和新闻侧准备的 `$NEWS_DATA_DIR/isolated/discovery.sqlite` 演练库。脚本使用演练快照时间，打开只读事务，仅将结果写入临时目录，并在回环地址启动临时 GET 服务。浏览器离线，页面资源和响应均在本地拦截。不要将演练文件复制到正式快照目录。
 
 - 12 项工作流、5 项校园状态和 4 项注册契约测试通过。覆盖事务中并发换队列、同毫秒按事件 ID 排序、采样与请求间租约过期、完整零值、部分与全部缺失用量、损坏校名文件和异常字符过滤。
 - 仅隔离库的演练结果为 9696 校、976 已巡检、93 已有新闻源、8692 可派发、916 退避。3 条模拟终态各记录 1 次调用，每次 52 个输入与 10 个输出 Token。直接 SQL 与 HTTP 投影均为 3 次、186 Token。1 条运行中记录不计入终态用量。

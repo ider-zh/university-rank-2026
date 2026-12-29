@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { cleanTitle } from '../src/lib/campus.mjs';
+import { cleanTitle } from '../contracts/campus.mjs';
 
 test('strip File: namespace only at the start of titles', () => {
   for (const prefix of ['File:', 'FILE : ', 'file: ', ' fIlE :  ']) {
@@ -12,7 +12,7 @@ test('strip File: namespace only at the start of titles', () => {
 
 test('30 schools, 48 normalized titles, 0 File: prefixes and the original 32 unreviewed entries', async () => {
   const rows = JSON.parse(await readFile('reports/campus-122-pilot.json'));
-  const pilot = JSON.parse(await readFile('scripts/campus/pilot.json'));
+  const pilot = JSON.parse(await readFile('backend/pipelines/campus/collection/pilot.json'));
   const school = qid => rows.filter(row => row.qid === qid);
   assert.equal(Object.keys(pilot).length, 30);
   assert.deepEqual(new Set(rows.map(row => row.qid)), new Set(Object.keys(pilot)));

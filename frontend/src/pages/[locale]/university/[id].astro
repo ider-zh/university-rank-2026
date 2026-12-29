@@ -1,0 +1,94 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { alumniIds, universities, profileFor, countryName, dataUrl, metricNames, type Locale } from '../../../lib/data';
+import { catalogProfileFor, catalogMedia, catalogUniversities, catalogRelease } from '../../../lib/catalog';
+import Infobox from '../../../components/Infobox';
+import SchoolHeader from '../../../components/SchoolHeader';
+import { introductionFor } from '../../../lib/content';
+import SchoolNews from '../../../components/SchoolNews';
+import SchoolGallery from '../../../components/SchoolGallery';
+import UsSupplement from '../../../components/UsSupplement';
+import Gaokao from '../../../components/Gaokao';
+import SchoolProfileView from '../../../components/SchoolProfile';
+import { schoolProfileFor } from '../../../lib/school-profile-node';
+import { profileDisplayName } from '../../../lib/school-profile.mjs';
+import { schoolFor } from '../../../lib/gaokao-schools';
+import { gaokaoAllowed } from '../../../lib/gaokao-gate.mjs';
+import { overviewFor } from '../../../lib/supplements';
+export function getStaticPaths() {
+  // The default site links the six featured schools statically and the rest via SPA.
+  // Opt in to exercising the same static template against every catalog profile.
+  const schools = process.env.UNIRANK_STATIC_SCOPE === 'catalog' ? catalogUniversities : universities;
+  // Japanese reuses the same template: catalog prose stays zh/en, the school
+  // profile supplies the ja introduction and facts.
+  return ['zh', 'en', 'ja'].flatMap(locale => schools.map(university => ({ params: { locale, id: university.id }, props: { university } })));
+}
+const locale = Astro.params.locale as 'zh' | 'en' | 'ja';
+const zh = locale === 'zh';
+const catalogLocale: Locale = locale === 'ja' ? 'en' : locale;
+const { university } = Astro.props;
+const school = schoolFor(university.id);
+const profileApiBase = import.meta.env.PUBLIC_PROFILE_API_BASE;
+const showGaokao = school && gaokaoAllowed({ locale, countryCode: university.countryCode, mapped: true });
+const catalogDetail = catalogProfileFor(university.id);
+const featured = universities.some(school => school.id === university.id);
+const profile = featured && locale !== 'ja' ? profileFor(university.id, locale) : catalogDetail.profiles[catalogLocale];
+const media = catalogMedia.universities[university.id];
+const introduction = introductionFor(university.id);
+const overview=overviewFor(university.id);
+// school-profile-v1: three-language introduction + facts box. A missing or
+// invalid profile falls back to the verified catalog introduction.
+const lookup = schoolProfileFor(catalogRelease, university.id);
+const schoolProfile = lookup.status === 'ok' ? lookup.profile : null;
+// The catalogue has no ja names, so the ja page takes the profile's own name fact
+// instead of being titled with the English proper noun.
+const heroName =
+  (university.names as Record<string, string | undefined>)[locale] ||
+  (schoolProfile ? profileDisplayName(schoolProfile, locale, '', university.names.en) : '') ||
+  profile.name;
+
+---
+<Layout title={heroName} locale={locale}>
+  <a href={`/${locale}/#rankings`} class="mt-10 inline-block text-sm text-muted underline-offset-4 hover:underline">← {zh ? '大学排名' : locale === 'ja' ? '大学ランキング' : 'University rankings'}</a>
+  <SchoolHeader name={heroName} id={university.id} englishName={university.names.en}
+    country={countryName(university.countryCode, catalogLocale) || ''} locale={catalogLocale}
+    description={profile.description} descriptionLanguage={profile.descriptionLanguage}
+    website={profile.website} media={media} introduction={introduction} polishedSummary={zh?overview?.polish?.summary:undefined}
+    showSummary={false} client:load />
+  <script is:inline set:html={`document.documentElement.dataset.profileLoad='${schoolProfile ? 'ok' : lookup.status === 'invalid' ? 'invalid' : 'missing'}';`} />
+  <SchoolProfileView profile={schoolProfile} locale={locale}
+    catalog={catalogDetail.profiles[catalogLocale]} qid={university.id} release={catalogRelease}
+    overview={overview} refresh client:load />
+  {showGaokao && <Gaokao school={school} locale={locale} countryCode={university.countryCode ?? ''} profileApiBase={profileApiBase} client:load />}
+  {['US','PR','GU','VI','AS','MP'].includes(university.countryCode||'')&&<UsSupplement id={university.id} release={catalogRelease} locale={catalogLocale} client:visible />}
+  <Infobox profile={catalogDetail.profiles[catalogLocale]} locale={catalogLocale} mode="rankings-only" />
+  <SchoolGallery id={university.id} locale={locale} release={catalogRelease} client:load />
+  <SchoolNews id={university.id} locale={locale} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE} client:load />
+  <section class="border-t border-line py-9">
+    <div class="mb-7 flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-lg font-semibold">{zh ? '五维表现' : locale === 'ja' ? '五つの指標' : 'Academic profile'}</h2>
+      <p class="text-xs text-muted">{zh ? '本站名次' : locale === 'ja' ? 'サイト順位' : 'Site rank'} {catalogDetail.university.siteRank ?? catalogDetail.university.sourceRank} · {zh ? '综合分' : locale === 'ja' ? '総合スコア' : 'Score'} {(university.sourceScore * 100).toFixed(2)} / 100</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
+      {Object.entries(university.metrics).map(([key, value]) => (
+        <div class="rounded-lg border border-line bg-white/60 px-5 py-6">
+          <p class="text-xs text-muted">{metricNames[locale][key as keyof typeof metricNames.zh]}</p>
+          <p class="display mt-3 text-3xl tabular-nums">{(value * 100).toFixed(2)}</p>
+          <div class="mt-4 h-1 overflow-hidden rounded-full bg-line"><div class="h-full bg-ink/70" style={`width:${value * 100}%`}></div></div>
+        </div>
+      ))}
+    </div>
+  </section>
+  {alumniIds.includes(university.id) && <section class="border-t border-line py-9">
+    <details open class="group" data-alumni data-url={`${dataUrl}/universities/${university.id}/alumni.json`} data-locale={catalogLocale} data-release={dataUrl.split('/').pop()}>
+      <summary class="flex items-center justify-between gap-4 py-2 text-lg font-semibold"><span>{zh ? '校友与人物' : locale === 'ja' ? '卒業生と人物' : 'Alumni & people'}</span><span class="text-sm font-normal text-muted"><span class="group-open:hidden">{zh ? '展开查看 ↓' : locale === 'ja' ? '開く ↓' : 'Explore ↓'}</span><span class="hidden group-open:inline">{zh ? '收起 ↑' : locale === 'ja' ? '閉じる ↑' : 'Collapse ↑'}</span></span></summary>
+      <div data-status role="status" aria-live="polite" class="py-6 text-sm text-muted"></div>
+      <button data-retry type="button" hidden class="mb-6 rounded border border-line px-4 py-2 text-sm">{zh ? '重新加载' : locale === 'ja' ? '再読み込み' : 'Try again'}</button>
+      <div data-people class="alumni-grid mt-4"></div>
+    </details>
+  </section>}
+  <script>
+    import { bindAlumni } from '../../../scripts/alumni';
+    document.querySelectorAll<HTMLDetailsElement>('[data-alumni]').forEach(bindAlumni);
+  </script>
+</Layout>

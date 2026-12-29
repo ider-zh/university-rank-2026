@@ -4,7 +4,8 @@ Description=UniRank read-only snapshot
 [Service]
 Type=oneshot
 EnvironmentFile=%h/.config/unirank-status/catalog
-ExecStart=/usr/bin/python3 %h/project/unirank-status/collect.py
+WorkingDirectory=%h/.local/share/unirank/current
+ExecStart=/usr/bin/python3 -B -m backend.status.collect
 Nice=10
 UMask=0077
 NoNewPrivileges=true

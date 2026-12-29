@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.pipeline.programs.build import publish
-from scripts.pipeline.programs.extract import check_cip, eligible, normalize, records
-from scripts.pipeline.programs.sources import BASE, FIELDS, sha
+from backend.pipelines.education.pipeline.programs.build import publish
+from backend.pipelines.education.pipeline.programs.extract import check_cip, eligible, normalize, records
+from backend.pipelines.education.pipeline.programs.sources import BASE, FIELDS, sha
 
 
 def read(name):

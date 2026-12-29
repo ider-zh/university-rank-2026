@@ -4,9 +4,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative, resolve, sep } from 'node:path';
 import test from 'node:test';
-import { readRelease } from '../scripts/campus/release.mjs';
-import { validManifest } from '../src/lib/campus.mjs';
-import { simplifyDisplay } from '../scripts/simplify-zh.mjs';
+import { readRelease } from '../backend/pipelines/campus/release/release.mjs';
+import { validManifest } from '../contracts/campus.mjs';
+import { simplifyDisplay } from '../backend/pipelines/publication/simplify-zh.mjs';
 
 const dist = resolve(process.env.UNIRANK_TEST_DIST || 'dist');
 const catalogScope = process.env.UNIRANK_STATIC_SCOPE === 'catalog';
@@ -28,7 +28,7 @@ async function albumIndex() {
 }
 
 function reuseCount() {
-  const file = 'scripts/campus/reuse-783.csv';
+  const file = 'backend/pipelines/campus/release/reuse-783.csv';
   if (!existsSync(file)) return 0;
   return readFileSync(file, 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).length - 1;
 }

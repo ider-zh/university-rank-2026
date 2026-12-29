@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {currentLogoMetadata,currentClaim,isStandaloneMotto} from '../scripts/logo-policy.mjs';
+import {currentLogoMetadata,currentClaim,isStandaloneMotto} from '../backend/pipelines/publication/logo-policy.mjs';
 const info=description=>({width:100,height:100,descriptionurl:'https://commons.wikimedia.org/wiki/File:Example.svg',extmetadata:{Artist:{value:'University'},LicenseShortName:{value:'Public domain'},ImageDescription:{value:description}}});
 test('standalone motto images cannot be university logos',()=>{
  assert.equal(currentLogoMetadata({...info('Own work'),canonicaltitle:'File:Motto of Nanjing University .jpg'}),null);

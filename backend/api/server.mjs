@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { ProfileStore, normalizeIfNoneMatch } from '../profiles/store.mjs';
+import { ProfileStore, normalizeIfNoneMatch } from './profiles/store.mjs';
 import { provinceResponse } from './province.mjs';
 
 const DEFAULT_ORIGINS = new Set([

@@ -6,13 +6,13 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
-import { validateRelease } from '../scripts/validate-data.mjs';
+import { validateRelease } from '../backend/pipelines/publication/validate-data.mjs';
 
 // libvips' operation cache can keep an mmap handle on a validated WebP, which
 // blocks recursive temp cleanup on Windows. Validation is one-shot here.
 sharp.cache(false);
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const root = resolve(process.env.UNIRANK_DATA_ROOT ?? dirname(fileURLToPath(import.meta.url)) + '/..');
 const { release } = JSON.parse(await readFile(resolve(root, 'src/data/release.json'), 'utf8'));
 const base = `public/data/${release}`;
 

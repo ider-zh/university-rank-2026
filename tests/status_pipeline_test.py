@@ -20,10 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
 
 from backend.status import metrics  # noqa: E402
-from pipeline import status, runner, tasks  # noqa: E402
+from backend.pipelines.education.pipeline import status, runner, tasks  # noqa: E402
 
 MODULE = "pipeline"
 NOW = 1_000_000_000  # a fixed past second, far below the local clock
@@ -207,46 +206,13 @@ class ReporterBehaviorTests(unittest.TestCase):
             lines = [json.loads(l) for l in Path(path).read_text().splitlines()]
             self.assertEqual([e["kind"] for e in lines][0], "heartbeat")
 
-    def test_shipping_failure_keeps_event_and_backs_off(self):
-        captured = {}
-
-        def fake_run(args, **kwargs):
-            captured["input"] = kwargs.get("input")
-            raise RuntimeError("ssh down")
-
-        rep = status.Reporter(min_interval=0.0)
-        with mock.patch.object(status.subprocess, "run", side_effect=fake_run):
-            with mock.patch.dict(os.environ, {"STATUS_ENABLED": "1",
-                                              "STATUS_SSH": "collector-alias"}):
-                item = status.task_event("b", "t", True, at=NOW)
-                rep.send(item)
-                self.assertTrue(rep.wait_idle(timeout=5))
-        self.assertEqual(rep.errors, 1)
-        self.assertEqual(rep.shipped, 0)
-        sent = json.loads(captured["input"])
-        self.assertEqual(sent["id"], item["id"])
-        self.assertEqual(sent["at"], item["at"])
-        self.assertGreater(rep._backoff, 0)  # exponential backoff engaged
-
-    def test_runner_result_unaffected_by_report_failure(self):
-        with mock.patch.object(status.subprocess, "run",
-                               side_effect=RuntimeError("down")):
-            with mock.patch.dict(os.environ, {"STATUS_ENABLED": "1",
-                                              "STATUS_SSH": "collector-alias"}):
-                rep = status.Reporter(min_interval=0.0)
-                r = runner.Runner(rep, heartbeat_interval=30)
-                res = r.run([runner.Task("import", "b", func=lambda: True)])
-                self.assertTrue(rep.wait_idle(timeout=5))
-        self.assertEqual(res, [{"task": "b:import", "ok": True}])
-        self.assertGreater(rep.errors, 0)
-
 
 class ReceiverBoundaryTests(unittest.TestCase):
     """Exercise the vendored metrics.py __main__ via subprocess (isolated HOME)."""
 
     def _run_receiver(self, payload, args, home):
         env = dict(os.environ, USERPROFILE="", HOMEDRIVE="", HOMEPATH="", HOME="")
-        env.update(USERPROFILE=home, HOME=home)
+        env.update(USERPROFILE=home, HOME=home, STATUS_DB=str(Path(home)/".local/share/unirank-status/events.db"))
         return subprocess.run([sys.executable, str(ROOT / "backend/status/metrics.py")] + args,
                               input=payload, text=True, env=env,
                               capture_output=True, timeout=30)
@@ -297,23 +263,32 @@ class SensitiveInfoTests(unittest.TestCase):
             self.assertNotIn(forbidden, dumps(e))
 
     def test_env_credentials_never_in_events(self):
-        with mock.patch.dict(os.environ, {"STATUS_SSH": "collector-alias-xyz"}):
+        with mock.patch.dict(os.environ, {"STATUS_OUTBOX": "collector-alias-xyz"}):
             e = status.task_event("b", "t", True, at=NOW)
             self.assertNotIn("collector-alias-xyz", dumps(e))
 
 
 class PipelineBatchTests(unittest.TestCase):
-    def test_ipeds_output_is_single_aggregated_event(self):
-        t = runner.Task("import", tasks.IPEDS, func=lambda: True)
-        outs = tasks.ipeds_outputs(t, commit_s=NOW)
-        self.assertEqual(len(outs), 1)  # aggregated, not 350 row-by-row
-        e = outs[0]
-        self.assertEqual(e["kind"], "output")
-        self.assertEqual(e["action"], "added")
-        self.assertEqual(e["count"], 350)
-        self.assertEqual(e["at"], NOW)
-        self.assertLessEqual(len(dumps(e).encode("utf-8")), 1024)
-        self.assertEqual(set(e), {"v", "module", "kind", "id", "at", "action", "count"})
+    def test_external_batches_emit_one_event_each(self):
+        ids = set()
+        for batch, outputs in ((tasks.IPEDS, tasks.ipeds_outputs), (tasks.ADMISSIONS, tasks.admissions_outputs)):
+            with self.subTest(batch=batch), tempfile.TemporaryDirectory() as tmp, \
+                    mock.patch.dict(os.environ, UNIRANK_DATA_ROOT=tmp):
+                task = runner.Task("import", batch, func=lambda: True)
+                folder = Path(tmp)/"data/updates"/batch/"generated/us-data"
+                folder.mkdir(parents=True)
+                (folder/"Q999.json").mkdir()
+                (folder/"index.json").write_text("{}")
+                self.assertEqual(outputs(task, commit_s=NOW), [])
+                for i in range(350):
+                    (folder/f"Q{i+1}.json").write_text("{}")
+                event, = outputs(task, commit_s=NOW)
+                self.assertEqual(event, status.aggregated_output(batch, "all", "added", 350, NOW))
+                self.assertEqual(outputs(task, commit_s=NOW), [event])
+                metrics.validate(event, NOW)
+                self.assertLessEqual(len(dumps(event).encode("utf-8"))+1, 1024)
+                ids.add(event["id"])
+        self.assertEqual(len(ids), 2)
 
     def test_empty_batch_skips_output(self):
         # non-import tasks carry no output events; an empty record set yields

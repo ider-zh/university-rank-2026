@@ -1,0 +1,25 @@
+{
+  "schema": "unirank.research-metrics/2.0.0",
+  "metrics": [
+    {"id":"students.headcount","version":"v1","label":"在校学生总人数","unit":"person","kind":"enrolment-or-staff","legacy":true,"rankingInput":true,"definition":"All enrolled students, all levels. Exclude offers, annual admissions, applicants, entrants, degrees and graduates."},
+    {"id":"students.undergraduate","version":"v1","label":"本科在校生","unit":"person","kind":"enrolment-or-staff","legacy":false,"rankingInput":false,"definition":"Current students at bachelor's/undergraduate level. Record local degree scope, exclude incoming class."},
+    {"id":"students.masters","version":"v1","label":"硕士在校生","unit":"person","kind":"enrolment-or-staff","legacy":false,"rankingInput":false,"definition":"Enrolled master's students only. Do not treat all graduate or postgraduate students as masters."},
+    {"id":"students.doctoral","version":"v1","label":"博士在校生","unit":"person","kind":"enrolment-or-staff","legacy":false,"rankingInput":false,"definition":"Enrolled doctoral students, not the count of doctoral degrees awarded."},
+    {"id":"students.postgraduate","version":"v1","label":"研究生总人数","unit":"person","kind":"enrolment-or-staff","legacy":false,"rankingInput":false,"definition":"All enrolled postgraduate students. Not a mutually exclusive group with master's and doctoral students."},
+    {"id":"students.international","version":"v1","label":"国际在校生","unit":"person","kind":"enrolment-or-staff","legacy":false,"rankingInput":false,"definition":"Enrolled international students, all levels. Preserve published definition. Exclude mobility events, countries, and percentages."},
+    {"id":"students.fte","version":"v1","label":"学生全时当量","unit":"fte","kind":"enrolment-or-staff","legacy":true,"rankingInput":false,"definition":"All enrolled students measured in full-time equivalents, distinct from full-time student headcount."},
+    {"id":"faculty.headcount","version":"v1","label":"教学科研师资总人数","unit":"person","kind":"enrolment-or-staff","legacy":true,"rankingInput":true,"definition":"Teaching/research faculty headcount of this institution. Not total employees or only full-time faculty."},
+    {"id":"faculty.full_time","version":"v1","label":"专任或全职教师人数","unit":"person","kind":"enrolment-or-staff","legacy":false,"rankingInput":false,"definition":"Full-time teaching faculty headcount. Preserve source wording. Exclude 'full-time equivalent'."},
+    {"id":"faculty.fte","version":"v1","label":"师资全时当量","unit":"fte","kind":"enrolment-or-staff","legacy":false,"rankingInput":false,"definition":"Teaching/research faculty as full-time equivalents. Exclude total employees."},
+    {"id":"staff.headcount","version":"v1","label":"教职工总人数","unit":"person","kind":"enrolment-or-staff","legacy":true,"rankingInput":false,"definition":"All employees. May include faculty. Never add to or substitute for faculty."},
+    {"id":"finance.endowment_balance","version":"v1","label":"捐赠基金期末余额","unit":"money","kind":"stock","legacy":false,"rankingInput":true,"definition":"Closing market value of the institution's endowment at a stated date. Exclude fundraising flows, assets and returns."},
+    {"id":"finance.budget_total","version":"v1","label":"年度预算总额","unit":"money","kind":"budget","legacy":false,"rankingInput":false,"definition":"Published overall annual budget. Never add projected income and expenditure together."},
+    {"id":"finance.budget_income","version":"v1","label":"年度收入预算","unit":"money","kind":"budget","legacy":false,"rankingInput":false,"definition":"Projected annual income in an approved budget. Not actual revenue."},
+    {"id":"finance.budget_expenditure","version":"v1","label":"年度支出预算","unit":"money","kind":"budget","legacy":false,"rankingInput":false,"definition":"Projected annual expenditures in an approved budget. Not actual expenses."},
+    {"id":"finance.revenue","version":"v1","label":"年度实际收入","unit":"money","kind":"flow","legacy":true,"rankingInput":false,"definition":"Total realised revenue. Not projected budget income."},
+    {"id":"finance.public_grant","version":"v1","label":"政府拨款","unit":"money","kind":"flow","legacy":true,"rankingInput":false,"definition":"Realised government appropriations for this institution. Exclude student financial aid."},
+    {"id":"finance.donation_income","version":"v1","label":"年度捐赠收入","unit":"money","kind":"flow","legacy":false,"rankingInput":false,"definition":"Actual contributions received during the year. Not endowment value, earnings or fundraising pledges."},
+    {"id":"finance.expenditure","version":"v1","label":"年度实际支出","unit":"money","kind":"flow","legacy":false,"rankingInput":false,"definition":"Realised total annual expenditure. Not budget, assets or revenue."},
+    {"id":"finance.research_expenditure","version":"v1","label":"年度科研支出","unit":"money","kind":"flow","legacy":false,"rankingInput":false,"definition":"Realised expenditure on research. Exclude competitive grants awarded and project count."}
+  ]
+}

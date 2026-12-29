@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "school-profile-v1",
+  "release": "catalog-20260913T072051Z",
+  "qid": "Q49088",
+  "locales": {
+    "zh": {
+      "descriptionMd": "**哥伦比亚大学**（Columbia University）是位于美国纽约市的一所私立研究型大学，常以“哥大”简称。学校于 1754 年以国王学院（King's College）之名创立，1784 年更名为哥伦比亚学院（Columbia College），1896 年起使用现名。校训为拉丁语 In lumine Tuo videbimus lumen，意为“在你的光中我们看见光”。\n\n学校地处纽约曼哈顿，涵盖本科与研究生教育，是美洲大学协会（AAU）的成员。",
+      "infobox": [
+        { "key": "established", "label": "建校时间", "valueMd": "1754 年" },
+        { "key": "type", "label": "学校类型", "valueMd": "私立研究型大学" },
+        { "key": "formerNames", "label": "历史名称", "valueMd": "国王学院（King's College，1754–1784）\n哥伦比亚学院（Columbia College，1784–1896）" },
+        { "key": "motto", "label": "校训", "valueMd": "In lumine Tuo videbimus lumen" },
+        { "key": "location", "label": "所在地", "valueMd": "美国纽约市曼哈顿" },
+        { "key": "campus", "label": "校园环境", "valueMd": "城区" },
+        { "key": "affiliations", "label": "所属联盟", "valueMd": "美洲大学协会（AAU）" },
+        { "key": "website", "label": "学校官网", "valueMd": "https://columbia.edu" }
+      ]
+    },
+    "en": {
+      "descriptionMd": "**Columbia University** is a private research university in New York City. It was founded in 1754 as King's College, renamed Columbia College in 1784, and has used its present name since 1896. Its motto is *In lumine Tuo videbimus lumen* (In your light we shall see light).\n\nBased in Manhattan, the university covers undergraduate and graduate education and is a member of the Association of American Universities (AAU).",
+      "infobox": [
+        { "key": "established", "label": "Established", "valueMd": "1754" },
+        { "key": "type", "label": "Institution type", "valueMd": "Private research university" },
+        { "key": "formerNames", "label": "Former names", "valueMd": "King's College (1754–1784)\nColumbia College (1784–1896)" },
+        { "key": "motto", "label": "Motto", "valueMd": "In lumine Tuo videbimus lumen" },
+        { "key": "location", "label": "Location", "valueMd": "Manhattan, New York City, United States" },
+        { "key": "campus", "label": "Campus setting", "valueMd": "Large city" },
+        { "key": "affiliations", "label": "Affiliations", "valueMd": "Association of American Universities (AAU)" },
+        { "key": "website", "label": "Website", "valueMd": "https://columbia.edu" }
+      ]
+    },
+    "ja": {
+      "descriptionMd": "**コロンビア大学**（Columbia University）は、アメリカ合衆国ニューヨーク市にある私立研究型大学です。1754 年にキングス・カレッジ（King's College）として創設され、1784 年にコロンビア・カレッジ（Columbia College）と改称、1896 年から現在の名称を用いています。校訓はラテン語の In lumine Tuo videbimus lumen（あなたの光のうちに光を見る）です。\n\nマンハッタンに位置し、学部教育と大学院教育を担うほか、アメリカ大学協会（AAU）の加盟校でもあります。",
+      "infobox": [
+        { "key": "established", "label": "創立", "valueMd": "1754 年" },
+        { "key": "type", "label": "設置形態", "valueMd": "私立研究型大学" },
+        { "key": "formerNames", "label": "旧称", "valueMd": "キングス・カレッジ（King's College、1754–1784）\nコロンビア・カレッジ（Columbia College、1784–1896）" },
+        { "key": "motto", "label": "校訓", "valueMd": "In lumine Tuo videbimus lumen" },
+        { "key": "location", "label": "所在地", "valueMd": "アメリカ合衆国ニューヨーク市マンハッタン" },
+        { "key": "campus", "label": "キャンパス", "valueMd": "大都市" },
+        { "key": "affiliations", "label": "加盟", "valueMd": "アメリカ大学協会（AAU）" },
+        { "key": "website", "label": "公式サイト", "valueMd": "https://columbia.edu" }
+      ]
+    }
+  }
+}

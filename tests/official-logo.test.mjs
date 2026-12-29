@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {officialLogos,isReviewedOfficialLogo} from '../scripts/official-logo-policy.mjs';
+import {officialLogos,isReviewedOfficialLogo} from '../backend/pipelines/publication/official-logo-policy.mjs';
 const fixture=id=>{
  const spec=officialLogos[id];
  return {license:'All rights reserved',sourceUrl:spec.sourceUrl,sourcePage:spec.sourcePage,licenseUrl:spec.rightsUrl,artist:spec.artist,

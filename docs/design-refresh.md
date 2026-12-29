@@ -19,11 +19,11 @@
 
 ## 实现位置
 
-- `src/styles/global.css`：色彩、刊头、首页、表格、响应式布局。
-- `src/layouts/Layout.astro`：站点导航及公共框架。
+- `frontend/src/styles/global.css`：色彩、刊头、首页、表格、响应式布局。
+- `frontend/src/layouts/Layout.astro`：站点导航及公共框架。
 - `src/pages/[locale]/index.astro`：双语导读、摄影及收录索引。
-- `src/components/Rankings.tsx`：查询界面与权重披露。
-- `src/components/SchoolHeader.tsx`：学校页配色和边界。
+- `frontend/src/components/Rankings.tsx`：查询界面与权重披露。
+- `frontend/src/components/SchoolHeader.tsx`：学校页配色和边界。
 
 字体使用本机回退，不保证各操作系统中文衬线字形一致。后续若统一字体，应先确认字体授权并做本地子集化。
 

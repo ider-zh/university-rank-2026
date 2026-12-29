@@ -4,7 +4,8 @@ Description=UniRank usage and catalog sampler
 [Service]
 Type=oneshot
 EnvironmentFile=%h/.config/unirank-status/sources
-ExecStart=/usr/bin/python3 %h/project/unirank-status/upstream.py
+WorkingDirectory=%h/.local/share/unirank/current
+ExecStart=/usr/bin/python3 -B -m backend.status.upstream
 TimeoutStartSec=50
 Nice=10
 UMask=0077

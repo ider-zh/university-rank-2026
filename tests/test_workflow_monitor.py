@@ -1,14 +1,11 @@
-import sys
+from unittest.mock import patch
 import unittest
 from contextlib import closing
 from pathlib import Path
 import json
 import sqlite3
 import tempfile
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"backend/status"))
-import workflows as w
-import serve
-import collect
+from backend.status import collect, serve, workflows as w
 
 class Monitor(unittest.TestCase):
     def test_task_privacy(self):
@@ -70,7 +67,7 @@ class Monitor(unittest.TestCase):
         release="catalog-test"
         with tempfile.TemporaryDirectory() as home:
             self.assertIsNone(w.catalog_pool(release,Path(home)))
-            path=Path(home)/"project/unirank-news/public/data"/release
+            path=Path(home)/"public/data"/release
             path.mkdir(parents=True)
             (path/"manifest.json").write_bytes(json.dumps(
                 {"release":release,"selection":{"qualityPassedCount":9696}}).encode())
@@ -91,7 +88,8 @@ class Monitor(unittest.TestCase):
             out=w.discovery(now,ro,Path(tmp),{"translator":dict(running=1)},pool=9696)
         self.assertEqual((out["total"],out["enqueued"],out["completed"]),(9696,3,3))
 
-    def test_discovery_four_tables(self):
+    @patch("backend.ranking.rosters.monitor.union")
+    def test_discovery_four_tables(self, union):
         release="catalog-four"
         base=1797907122460
         now=base//1000+1
@@ -109,6 +107,7 @@ class Monitor(unittest.TestCase):
               CREATE TABLE discovery(release TEXT,qid TEXT,data TEXT);
             """)
             roster = list(ids)+["Q%d"%i for i in range(1,9697-len(ids))]
+            union.return_value = set(roster)
             db.executemany("INSERT INTO discovery_roster VALUES(?,?,?)",
                            [(q,"College "+str(i),"示范大学"+str(i)) for i,q in enumerate(roster)])
             db.execute("INSERT INTO discovery_coverage VALUES(1,?,?,9696,976,93,8692,916,1)",
@@ -151,7 +150,8 @@ class Monitor(unittest.TestCase):
         self.assertEqual(public["tokens"],186)
         self.assertEqual(public["sources"],93)
 
-    def test_discovery_unknown_usage_and_event_order(self):
+    @patch("backend.ranking.rosters.monitor.union", return_value={"Q1","Q2","Q3","Q4"})
+    def test_discovery_unknown_usage_and_event_order(self, union):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             now = 180000

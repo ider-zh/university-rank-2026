@@ -1,0 +1,93 @@
+{
+  "qid": "Q900000001",
+  "name": "Example University",
+  "language": "en",
+  "facts": [],
+  "missing_codes": ["total_students", "faculty_count", "established_year"],
+  "social_accounts": [
+    {
+      "platform": "youtube",
+      "account_id": "UCabcdefghijklmnopqrstuv",
+      "canonical_url": "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv",
+      "scope": "institution",
+      "verification_status": "verified",
+      "verified_at": "2026-12-23T10:00:00Z",
+      "primary_for": ["en", "zh"],
+      "evidence": [
+        {
+          "source_kind": "wikidata",
+          "url": "https://www.wikidata.org/wiki/Q900000001",
+          "locator": "P2397",
+          "rank": "normal",
+          "observed_value": "UCabcdefghijklmnopqrstuv",
+          "captured_at": "2026-12-21T08:30:00Z"
+        },
+        {
+          "source_kind": "official-html",
+          "url": "https://university.example/social",
+          "locator": "main > a[aria-label=YouTube]",
+          "observed_value": "https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv",
+          "captured_at": "2026-12-22T09:30:00Z"
+        }
+      ]
+    },
+    {
+      "platform": "youtube",
+      "handle": "ExampleEngineering",
+      "canonical_url": "https://www.youtube.com/@ExampleEngineering",
+      "scope": "department",
+      "verification_status": "candidate",
+      "evidence": [{
+        "source_kind": "official-html",
+        "url": "https://university.example/engineering",
+        "locator": "footer a.youtube",
+        "observed_value": "https://www.youtube.com/@ExampleEngineering",
+        "captured_at": "2026-12-22T09:32:00Z"
+      }]
+    },
+    {
+      "platform": "bilibili",
+      "account_id": "90000000000000001",
+      "canonical_url": "https://space.bilibili.com/90000000000000001",
+      "scope": "institution",
+      "verification_status": "verified",
+      "verified_at": "2026-12-23T10:01:00Z",
+      "evidence": [{
+        "source_kind": "official-html",
+        "url": "https://university.example/zh",
+        "locator": "footer a.bilibili",
+        "observed_value": "https://space.bilibili.com/90000000000000001",
+        "captured_at": "2026-12-22T09:33:00Z"
+      }]
+    },
+    {
+      "platform": "weibo",
+      "account_id": "9876543210",
+      "canonical_url": "https://weibo.com/u/9876543210",
+      "scope": "unknown",
+      "verification_status": "candidate",
+      "evidence": [{
+        "source_kind": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q900000001",
+        "locator": "P3579",
+        "rank": "preferred",
+        "observed_value": "9876543210",
+        "captured_at": "2026-12-21T08:30:00Z"
+      }]
+    },
+    {
+      "platform": "facebook",
+      "handle": "example.university",
+      "canonical_url": "https://www.facebook.com/example.university",
+      "scope": "institution",
+      "verification_status": "conflict",
+      "evidence": [{
+        "source_kind": "platform",
+        "url": "https://www.facebook.com/example.university",
+        "locator": "About",
+        "observed_value": "example.university",
+        "captured_at": "2026-12-22T09:34:00Z"
+      }]
+    }
+  ]
+}

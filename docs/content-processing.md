@@ -2,23 +2,19 @@
 
 学校首屏将校园图作为装饰背景，与校名、Logo、简介、官网链接合并。深色渐变遮罩保证文字可读，无图或加载失败时保留深绿色背景，图片署名和授权仍可访问。静态样例与通用详情页共用 `SchoolHeader`。
 
-## 离线模型处理
+## 冻结输入与候选
 
-首次使用离线处理前，将 `scripts/content.config.example.json` 复制为 `scripts/content.config.json`，再配置 API 凭据（或设置 `UNIVERSITY_CONTENT_API_KEY`）。本机配置已被 Git 忽略，公开仓库只保存无密钥示例。
+双语首屏和[中文详述](overview-polish-workflow.md)分别使用 `content`、`polish` 分区。设置绝对路径 `UNIRANK_DATA_ROOT`，预置同版目录指针、名单、学校详情、百科摘录和原始来源审计。首屏取已有百科快照及信息框，核对学校、数字、引用字段、语言和格式。浏览器仅读取 `public/content/<release>/<QID>.json`。证据原文、用量和审核记录留在内部。
 
-`scripts/content.config.json` 配置用户提供的 API 地址、模型 `qwen3.8-27b` 和凭据；只供离线预处理使用，不在 `src/` 或浏览器包中。可用 `UNIVERSITY_CONTENT_API_KEY` 覆盖配置。网页只读取结果 JSON，不访问模型服务。
+227 先按[共用索引说明](../README.md#227-共用模型索引)固定身份并封存旧键。只有获准的主机可显式设置 `UNIRANK_PUBLICATION_LIVE=1`，通过共用执行器运行 `npm run data:content -- --prepare --ids Q13371`。每轮核账后才可继续。遇到未决项，查看 `reports/<release>/content-jobs.json`，按原键核实结算并恢复，禁止另建键重派。旧缓存和旧审批记录只能阻止重复派发。回环模拟使用独立临时索引。
 
-```sh
-# 默认前六所，或明确选择学校
-npm run data:content -- --ids Q13371,Q41506,Q34433,Q16955,Q16952,Q738236
-# 批量扩展到当前入选的全部 1000 所；默认并发 2，按内容哈希断点复用
-npm run data:content -- --limit 1000
-npm run build
-```
+关闭派发并撤下正式和回环开关后，沿用相同参数加 `--freeze <metadata.json>`，元数据包含 `commit`、`created`、`upstream`、`version`、`first`、`last`、`withdrawal`。仅核账完成的非模拟记录进入 `exchange/outgoing/<batch>`。传输、独立签核和启用各自执行。
 
-当前已生成六所样例学校的中英文简介；其他学校使用已有简介回退，未宣称全量模型处理完成。模型依据既有百科快照的前三段和精选 infobox 字段，不读取私人人物或数据库凭据。提示词限制虚构优势、排名、时效性人数与争议细节，结果保留引用字段、源资料哈希、模型、提示词版本和生成时间。数值必须出现在引用资料中；格式、语言和明显宣传用语会校验。自动校验不能证明每句事实成立，页面明确标注 AI 辅助、待人工复核。
+## 只读签核与消费
 
-生成文件在 `public/content/<catalog release>/<QID>.json`，六校静态页面构建时读取，通用页面只请求自己的文件。证据原文在 `reports/<release>/content-sources/`，缓存留在非公开 `archives/content-cache/`。源资料更改后需要重新生成；失败不伪造替代内容。
+229 使用已初始化的接收分区和 `exchange/incoming/<batch>`，不设置模型、回环、网关和账本配置。独立审批方核验批摘要、来源、实际核账与撤回水位后，将 `private/publication/approvals/{content,polish}.json` 的原字节 SHA-256 分别固定为 `UNIRANK_PUBLICATION_CONTENT_APPROVAL` 与 `UNIRANK_PUBLICATION_POLISH_APPROVAL`。决策含 `batch`、`release`、`epoch`、`withdrawal`、`model`、`partition`、`review: approved`、`origin`。已核账投影用 `settled`，仅独立冻结的旧发布材料可用 `archive`。收件回执不能替代签核。
+
+运行 `npm run data:content -- --ids Q13371`。核准批次还须覆盖同版已存在的首屏条目。缺签核、来源不匹配或水位不符时停止。完整离线校验使用 `npm run data:validate -- <隔离数据目录>`。
 
 ## 简体中文
 

@@ -25,12 +25,9 @@ ROOT = os.path.dirname(QA_DIR)
 sys.path.insert(0, QA_DIR)
 
 import acceptance_tool as at  # noqa: E402
+from profile_samples import profile_directories, read_pair
 
-BACKEND = os.path.join(os.path.dirname(ROOT), "school-profile-134", "backend")
-RELEASE = "catalog-20260913T072051Z"
 THREE = ["Q16955", "Q49088", "Q336264"]
-PROFILE_DIR = os.path.join(BACKEND, "public", "school-profiles", "v1", RELEASE)
-EVIDENCE_DIR = os.path.join(BACKEND, "evidence", RELEASE)
 OUT = os.path.join(QA_DIR, "REAL_THREE_ATTRIBUTION.md")
 
 
@@ -89,13 +86,13 @@ def main() -> int:
     old_baseline = load_pre_fix_baseline()
     old = load_tool_from_commit("5ac8f12", "pre_fix_tool")
     prev = load_tool_from_commit("62ec0f1", "prev_tool")
-    profiles = sorted(f[:-5] for f in os.listdir(PROFILE_DIR) if f.endswith(".json"))
+    directory, _ = profile_directories()
+    profiles = {path.stem: read_pair(path.stem) for path in sorted(directory.glob("*.json"))}
     rows: list[str] = []
     total = {"原始ERROR": 0, "误报": 0, "实错": 0, "待核": 0, "缺口": 0}
 
     for qid in THREE:
-        profile = load(os.path.join(PROFILE_DIR, f"{qid}.json"))
-        evidence = load(os.path.join(EVIDENCE_DIR, f"{qid}.json"))
+        profile, evidence = profiles[qid]
         before = old.Checker(profile, old_baseline, qid).run()
         after = at.Checker(profile, baseline, qid, evidence=evidence).run()
         before_errors = [f for f in before if f.status == old.ERROR]
@@ -112,7 +109,7 @@ def main() -> int:
         rows.append(
             f"- 当前修订：en={src.get('revisions', {}).get('en')}，"
             f"zh={src.get('revisions', {}).get('zh')}，ja={src.get('revisions', {}).get('ja', '缺口')}；"
-            f"primary={src.get('primary_language')}；SHA 与 227 state 缓存一致=True"
+            f"primary={src.get('primary_language')}；档案原始字节与证据匹配，SHA-256={evidence['public_sha256']}"
         )
         rows.append(f"- 原始 findings：{at.status_counts(before)}；归因后：{counts}")
         rows.append("")
@@ -156,12 +153,7 @@ def main() -> int:
     rows.append("| QID | 检查 | locale | 摘要 | 归因 | 依据 |")
     rows.append("| --- | --- | --- | --- | --- | --- |")
     nine_total = 0
-    for qid in profiles:
-        profile = load(os.path.join(PROFILE_DIR, f"{qid}.json"))
-        ep = os.path.join(EVIDENCE_DIR, f"{qid}.json")
-        if not os.path.exists(ep):
-            continue
-        evidence = load(ep)
+    for qid, (profile, evidence) in profiles.items():
         et = evidence_text(evidence)
         bounds = " ".join(str(s.get("cachePath", "")) for s in baseline_sources(baseline, qid))
         for f in at.Checker(profile, baseline, qid, evidence=evidence).run():
@@ -187,12 +179,7 @@ def main() -> int:
     rows.append("| QID | 62ec0f1 | 当前 | 变化 |")
     rows.append("| --- | --- | --- | --- |")
     old_tot = new_tot = 0
-    for qid in profiles:
-        p = load(os.path.join(PROFILE_DIR, f"{qid}.json"))
-        ep = os.path.join(EVIDENCE_DIR, f"{qid}.json")
-        if not os.path.exists(ep):
-            continue
-        e = load(ep)
+    for qid, (p, e) in profiles.items():
         old_c = sum(1 for f in prev.Checker(p, old_baseline, qid, evidence=e).run()
                     if f.status == prev.ERROR)
         new_c = sum(1 for f in at.Checker(p, baseline, qid, evidence=e).run()
@@ -265,7 +252,7 @@ def columbia_real_basis(finding, src: dict) -> str:
 def three_basis(check: str, qid: str, evidence: dict, src: dict) -> str:
     rev = src.get("revisions", {})
     if qid == "Q49088":
-        return (f"227 state 缓存 rev={rev.get('en')}、sha 7de0c1dd… 与 evidence.source 一致；"
+        return (f"evidence.source 英文修订 rev={rev.get('en')}；"
                 "students 35,173 / undergrad 9,164 / postgrad 26,009（fall 2024）为当前修订字段证据")
     if check == "FACT.key_parenthesis":
         return "evidence aliases/claims 引文含英文原名与等价表述，非错译/丢失"

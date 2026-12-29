@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.news.publish_roster import build, install, read
+from backend.pipelines.news.discovery.publish_roster import build, install, read
 
 
 class NewsRoster(unittest.TestCase):

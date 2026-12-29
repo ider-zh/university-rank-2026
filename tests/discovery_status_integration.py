@@ -5,18 +5,18 @@ from http.client import HTTPConnection
 import json
 from pathlib import Path
 import re
+import os
 import sys
 import tempfile
 import threading
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/"backend/status"))
-import collect
-import workflows
-import serve
+sys.path.insert(0,str(ROOT))
+from backend.status import collect, workflows, serve
 
-NEWS = ROOT/"backend/news/data/isolated"
+DATA = Path(os.environ["UNIRANK_DATA_ROOT"])
+NEWS = DATA/"news/isolated"
 
 
 def projection(tmp):
@@ -45,8 +45,8 @@ def projection(tmp):
     assert [i["school"] for i in flow["queued"]]==["Q1542386","Q3183295","Q491511"]
     assert [i["school"] for i in flow["current"]]==["Q500154"]
     assert len(labels)==7
-    release=json.loads((ROOT/"src/data/catalog.json").read_bytes())["release"]
-    ranked=json.loads((ROOT/"public/data"/release/"ranking.json").read_bytes())["universities"]
+    release=json.loads((DATA/"src/data/catalog.json").read_bytes())["release"]
+    ranked=json.loads((DATA/"public/data"/release/"ranking.json").read_bytes())["universities"]
     static={r["id"]:[r["names"].get("zh",""),r["names"]["en"]] for r in ranked}
     pinned=tmp/"workflow-labels.json"
     pinned.write_bytes(json.dumps(static,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode())
@@ -91,7 +91,7 @@ def browser_test(payload):
         page.on("pageerror",lambda error: errors.append(str(error)))
         base="https://status.invalid"
         api="https://api.unirank.net/api/v1/operations"
-        local={base+"/system/"+name:(ROOT/"public/system"/name).read_bytes()
+        local={base+"/system/"+name:(DATA/"public/system"/name).read_bytes()
                for name in ("status.html","panel.js","panel.css")}
         def route(request):
             url=request.request.url.split("?")[0]

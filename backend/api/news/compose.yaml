@@ -1,0 +1,26 @@
+name: unirank-news
+
+services:
+  api:
+    image: node:24-bookworm-slim
+    user: "1000:1000"
+    working_dir: /app
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./server.mjs:/app/backend/api/news/server.mjs:ro
+      - ./store.mjs:/app/backend/api/news/store.mjs:ro
+      - ../../pipelines/news/discovery:/app/backend/pipelines/news/discovery:ro
+      - ${NEWS_DATA_DIR:?Set NEWS_DATA_DIR}:/data:ro
+      - ${UNIRANK_ROSTER_ROOT:?Set UNIRANK_ROSTER_ROOT}:/rosters:ro
+    environment:
+      NEWS_DB: /data/news.sqlite
+      NEWS_ROSTER: /rosters/current/inputs/published.json
+      HOST: 0.0.0.0
+      NEWS_ORIGINS: ${NEWS_ORIGINS:-}
+    container_name: unirank-news-api
+    command: ["node", "backend/api/news/server.mjs"]
+    ports:
+      - "127.0.0.1:18787:8787"

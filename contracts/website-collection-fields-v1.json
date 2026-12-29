@@ -1,0 +1,21 @@
+{
+  "schema": "website-collection-v1.schema.json",
+  "key": "qid",
+  "fields": {
+    "social_accounts": {
+      "schema_path": "#/properties/social_accounts",
+      "required": false,
+      "multiple": true,
+      "on_missing": "preserve",
+      "on_empty": "preserve",
+      "platforms": {
+        "bilibili":  { "wikidata": "P6455", "account_id": "https://space.bilibili.com/" },
+        "weibo":     { "wikidata": "P3579", "account_id": "https://weibo.com/u/" },
+        "youtube":   { "wikidata": "P2397", "account_id": "https://www.youtube.com/channel/", "handle": "https://www.youtube.com/@" },
+        "facebook":  { "wikidata": "P2013", "handle": "https://www.facebook.com/" },
+        "x":         { "wikidata": "P2002", "handle": "https://x.com/" },
+        "instagram": { "wikidata": "P2003", "handle": "https://www.instagram.com/" }
+      }
+    }
+  }
+}

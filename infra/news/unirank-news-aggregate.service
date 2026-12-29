@@ -1,0 +1,10 @@
+[Unit]
+Description=UniRank news aggregate intake
+
+[Service]
+WorkingDirectory=%h/.local/share/unirank/current
+Environment=UNIRANK_HARNESS_LIVE=0 STATUS_ENABLED=0
+EnvironmentFile=%h/.config/unirank-news/worker
+ExecStart=/usr/bin/env node backend/pipelines/news/aggregate/pilot.mjs
+UMask=0077
+NoNewPrivileges=yes

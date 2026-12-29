@@ -1,0 +1,233 @@
+---
+import { validManifest, captionFor, cleanTitle } from '../../../contracts/campus.mjs';
+import Layout from '../../layouts/Layout.astro';
+import { catalogMedia, catalogUniversities, catalogRelease, catalogProfileFor } from '../../lib/catalog';
+import type { Locale } from '../../lib/catalog-types';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { SITE_LOCALES, localizedName } from '../../lib/locale-routing.mjs';
+export function getStaticPaths() {
+  return SITE_LOCALES.map(locale => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale | 'ja';
+const zh = locale === 'zh';
+// Some logo attributions embed Commons file references inside the artist list.
+const creditText = (value: string) => value.replace(/\bfile\s*:\s*/gi, '');
+const entries = catalogUniversities.flatMap(university => {
+  const media = catalogMedia.universities[university.id];
+  return (['logo', 'hero'] as const).flatMap(kind => {
+    const asset = media?.[kind];
+    return asset ? [{ university, kind, asset }] : [];
+  });
+});
+
+// Campus gallery credits are read from the generated per-school manifests at
+// build time. Each photo carries its original author, title, license and source
+// page; the local copy link points to the bundled WebP derivative.
+type CampusCredit = {
+  author: string; title: string; license: string; licenseUrl: string; source: string;
+};
+type CampusPhoto = {
+  hash: string; caption: (string | null)[]; url: string; credits: CampusCredit[];
+};
+const campusDir = join(process.cwd(), 'public', 'media', catalogRelease, 'campus');
+const campusBySchool = new Map<string, { university: (typeof catalogUniversities)[number]; photos: CampusPhoto[] }>();
+if (existsSync(campusDir)) {
+  for (const file of readdirSync(campusDir).filter(name => name.endsWith('.json'))) {
+    const qid = file.slice(0, -5);
+    const university = catalogUniversities.find(u => u.id === qid);
+    if (!university) continue;
+    try {
+      const manifest = JSON.parse(readFileSync(join(campusDir, file), 'utf8'));
+      if (validManifest(manifest, qid, catalogRelease) && manifest.photos.length) {
+        campusBySchool.set(qid, { university, photos: manifest.photos });
+      }
+    } catch { /* An unavailable album does not affect other schools. */ }
+  }
+}
+const campusGroups = [...campusBySchool.values()];
+// Keep required text attribution alongside the existing image licenses.
+const articleCredits = catalogUniversities.map(university => {
+  const { profiles } = catalogProfileFor(university.id);
+  return { name: localizedName(university.names, locale), zh: profiles.zh.wikiUrl, en: profiles.en.wikiUrl };
+});
+
+---
+<Layout title={zh ? '图片来源与授权' : locale === 'ja' ? '画像のクレジットとライセンス' : 'Image credits & licenses'} locale={locale}>
+  <a href={`/${locale}/`} class="mt-10 inline-block text-sm text-muted underline underline-offset-4">← {zh ? '大学排名' : locale === 'ja' ? '大学ランキング' : 'University rankings'}</a>
+  <header class="max-w-3xl py-10">
+    <h1 class="display text-3xl md:text-4xl">{zh ? '图片来源与授权' : locale === 'ja' ? '画像のクレジットとライセンス' : 'Image credits & licenses'}</h1>
+    <p class="mt-3 text-sm text-muted">{zh ? `校徽与主图 ${entries.length} 张` : `Logos and cover images · ${entries.length}`}</p>
+  </header>
+  <section class="mb-6 text-sm leading-7">
+    <h2 class="font-semibold">{zh ? '新闻配图 · 小行星贝努' : 'News photography · Asteroid Bennu'}</h2>
+    <a href="https://commons.wikimedia.org/wiki/File:Bennu.png" class="underline underline-offset-4">NASA Goddard Space Flight Center / University of Arizona · {zh ? '公有领域' : 'Public domain'}</a>
+  </section>
+  <section id="campus" hidden data-release={catalogRelease} data-locale={locale} class="mb-8 scroll-mt-6">
+    <h2 class="text-lg font-semibold">{zh ? '校园相册照片署名' : locale === 'ja' ? 'キャンパス写真のクレジット' : 'Campus gallery credits'}</h2>
+    <ul class="mt-3 divide-y divide-line border-y border-line text-sm leading-7 wrap-anywhere"></ul>
+  </section>
+  <script>
+    import { mergeCampusUpdates, captionFor, cleanTitle } from '../../../contracts/campus.mjs';
+    import { originalFor } from '../../lib/original-photo.mjs';
+    let request = 0;
+    const linked = new Set<string>();
+    // Live additions are published between site builds. Fetch only the selected album.
+    async function showAlbumCredits(version: number) {
+      const id = location.hash.slice(1);
+      const section = document.getElementById('campus');
+      if (!section || !id || !/^Q[1-9]\d*$/.test(id)) return;
+      const {release, locale} = section.dataset;
+      const api = import.meta.env.PUBLIC_CAMPUS_API_BASE;
+      const base = import.meta.env.DEV && api === '/' ? '' : api || 'https://api.unirank.net';
+      const response = await fetch(base + '/api/campus/v1/updates/' + id, {credentials:'omit', cache:'no-store'});
+      if (!response.ok) return;
+      const delta = await response.json();
+      if (version !== request) return;
+      const album = mergeCampusUpdates(null, delta, id, release);
+      if (!album?.photos.length) return;
+      const originals = await Promise.all(album.photos.map((photo: {hash: string; credits: unknown[]}) => originalFor(delta, photo)));
+      if (version !== request || location.hash.slice(1) !== id) return;
+      const heading = document.getElementById(id);
+      const list = heading?.parentElement?.querySelector('ol') ?? section.querySelector('ul')!;
+      const known = new Set([...list.querySelectorAll<HTMLElement>('[data-photo]')].map(item => item.dataset.photo));
+      for (const [index, photo] of album.photos.entries()) {
+        const url = originals[index];
+        if (known.has(photo.hash)) {
+          // A previous response can predate the supported credit field.
+          const previous = url && list.querySelector('li[data-photo="' + photo.hash + '"]:not([id])');
+          if (!previous) continue;
+          previous.remove();
+          known.delete(photo.hash);
+        }
+        known.add(photo.hash);
+        const row = document.createElement('li');
+        row.dataset.photo = photo.hash;
+        if (url) linked.add(photo.hash);
+        if (linked.has(photo.hash) || photo.credits.some((c: {originalPhoto?: unknown}) => c.originalPhoto)) row.dataset.originalRecord = '';
+        row.className = 'grid scroll-mt-6 gap-2 py-5 md:grid-cols-[1fr_2fr] text-sm leading-7 wrap-anywhere';
+        const caption = document.createElement('p');
+        caption.textContent = captionFor(photo, locale === 'zh' ? 0 : locale === 'ja' ? 2 : 1);
+        const number = document.createElement('p');
+        number.className = 'mt-1 text-xs text-muted';
+        number.textContent = '#' + known.size;
+        const label = document.createElement('div');
+        label.append(caption, number);
+        const info = document.createElement('div');
+        row.append(label, info);
+        for (const credit of photo.credits) {
+          const source = document.createElement('a');
+          source.href = credit.source;
+          source.textContent = cleanTitle(credit.title);
+          const license = document.createElement('a');
+          license.href = credit.licenseUrl;
+          license.textContent = credit.license;
+          source.className = license.className = 'underline';
+          const line = document.createElement('p');
+          line.append(source, ' · ', credit.author, ' · ', license);
+          if (url) {
+            const original = document.createElement('a');
+            original.href = url;
+            original.rel = 'noreferrer';
+            original.className = 'underline';
+            original.textContent = locale === 'zh' ? 'Flickr 原照' : locale === 'ja' ? 'Flickr の原写真' : 'Original on Flickr';
+            line.append(' · ', original);
+          }
+          info.append(line);
+        }
+        const webp = document.createElement('a');
+        webp.className = 'underline';
+        webp.href = 'https://cdn.knogen.com:10444/buckets/unirank-campus/' + id + '/' + photo.hash + '.webp';
+        webp.textContent = 'WebP';
+        info.append(webp);
+        list.append(row);
+      }
+      if (!heading) {
+        section.hidden = false;
+        section.scrollIntoView({behavior:'instant'});
+      }
+    }
+    function updateAlbumCredits() {
+      const fallback = document.getElementById('campus');
+      if (fallback) {
+        fallback.hidden = true;
+        fallback.querySelector('ul')?.replaceChildren();
+      }
+      // A school with static photos keeps its list across hash changes.
+      document.querySelectorAll('li[data-original-record]').forEach(row => row.remove());
+      void showAlbumCredits(++request).catch(() => {});
+    }
+    updateAlbumCredits();
+    window.addEventListener('hashchange', updateAlbumCredits);
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) updateAlbumCredits();
+    });
+  </script>
+  {entries.length > 0 && (
+    <div class="divide-y divide-line border-y border-line">
+      {entries.map(({ university, kind, asset }) => (
+        <section id={`${university.id}-${kind}`} class="grid scroll-mt-6 gap-4 py-6 md:grid-cols-[1fr_2fr]">
+          <div>
+            <h2 class="font-semibold">{localizedName(university.names, locale)}</h2>
+            <p class="mt-1 text-xs text-muted">{kind === 'logo' ? (zh ? '校徽 / Logo' : 'Logo / emblem') : (zh ? '校园照片' : 'Campus photograph')}</p>
+          </div>
+          <div class="min-w-0 text-sm leading-7 [overflow-wrap:anywhere]">
+            <p>{zh ? '作者：' : locale === 'ja' ? '作者：' : 'Author: '}{asset.artist ? creditText(asset.artist) : (zh ? '参见原始来源' : 'See original source')}</p>
+            {asset.attribution && asset.attribution !== asset.artist && <p class="text-muted">{creditText(asset.attribution)}</p>}
+            <p>{zh ? '授权：' : locale === 'ja' ? 'ライセンス：' : 'License: '}{asset.licenseUrl ? (
+              <a href={asset.licenseUrl} target="_blank" rel="noreferrer" class="underline underline-offset-4">{asset.license === 'All rights reserved' && zh ? '保留所有权利' : asset.license || (zh ? '查看授权' : 'View license')}</a>
+            ) : (asset.license || (zh ? '参见原始来源' : 'See original source'))}</p>
+            <div class="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+              <a href={asset.sourcePage || asset.sourceUrl} target="_blank" rel="noreferrer" class="underline underline-offset-4">{zh ? '原始来源' : locale === 'ja' ? '原作品' : 'Original source'} ↗</a>
+              <a href={asset.url} class="underline underline-offset-4">{zh ? '本地图片副本' : 'Local image copy'}</a>
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  )}
+  {campusGroups.length > 0 && (
+    <section class="mt-10">
+      <h2 class="text-lg font-semibold">{zh ? '校园相册照片署名' : locale === 'ja' ? 'キャンパス写真のクレジット' : 'Campus gallery credits'}</h2>
+      {campusGroups.map(group => (
+        <div class="mt-6">
+          <h3 id={group.university.id} class="scroll-mt-6 font-medium">{localizedName(group.university.names, locale)}</h3>
+          <ol class="mt-3 divide-y divide-line border-y border-line">
+            {group.photos.map((photo, index) => photo.credits.map((credit, creditIndex) => (
+              <li data-photo={photo.hash} id={`${group.university.id}-${index}-${creditIndex}`} class="grid scroll-mt-6 gap-2 py-5 md:grid-cols-[1fr_2fr]">
+                <div>
+                  <p class="text-sm">{captionFor(photo, locale === 'zh' ? 0 : locale === 'ja' ? 2 : 1)}</p>
+                  <p class="mt-1 text-xs text-muted">#{index + 1}</p>
+                </div>
+                <div class="min-w-0 text-sm leading-7 [overflow-wrap:anywhere]">
+                  <p>{zh ? '原作：' : locale === 'ja' ? '作品名：' : 'Work: '}{cleanTitle(credit.title)}</p>
+                  <p>{zh ? '作者：' : locale === 'ja' ? '作者：' : 'Author: '}{credit.author || (zh ? '参见原始来源' : 'See original source')}</p>
+                  <p>{zh ? '授权：' : locale === 'ja' ? 'ライセンス：' : 'License: '}{credit.licenseUrl ? (
+                    <a href={credit.licenseUrl} target="_blank" rel="noreferrer" class="underline underline-offset-4">{credit.license || (zh ? '查看授权' : 'View license')}</a>
+                  ) : (credit.license || (zh ? '参见原始来源' : 'See original source'))}</p>
+                  <div class="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+                    <a href={credit.source} target="_blank" rel="noreferrer" class="underline underline-offset-4">{zh ? '原始来源' : locale === 'ja' ? '原作品' : 'Original source'} ↗</a>
+                    <a href={photo.url} class="underline underline-offset-4">WebP</a>
+                  </div>
+                </div>
+              </li>
+            )))}
+          </ol>
+        </div>
+      ))}
+    </section>
+  )}
+  <section class="mt-10 border-t border-line py-6 text-sm leading-7">
+    <h2 class="font-semibold">{zh ? '学校介绍与资料' : 'University descriptions and facts'}</h2>
+    <p>{zh ? '维基百科贡献者 · 节选与改编' : 'Wikipedia contributors · Excerpts and adaptations'} ·
+      <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+    </p>
+    <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {articleCredits.map(({name, zh, en}) => (zh || en) && <li>{name}
+        {zh && <a class="ml-2 underline" href={zh}>中文</a>}
+        {en && <a class="ml-2 underline" href={en}>English</a>}
+      </li>)}
+    </ul>
+  </section>
+</Layout>

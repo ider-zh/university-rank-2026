@@ -17,21 +17,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 QA_DIR = os.path.dirname(HERE)
-ROOT = os.path.dirname(QA_DIR)
 sys.path.insert(0, QA_DIR)
 
 import acceptance_tool as at  # noqa: E402
+from profile_samples import read_pair
 
-BACKEND = os.path.join(os.path.dirname(ROOT), "school-profile-134", "backend")
-RELEASE = "catalog-20260913T072051Z"
-PD = os.path.join(BACKEND, "public", "school-profiles", "v1", RELEASE)
-ED = os.path.join(BACKEND, "evidence", RELEASE)
 OUT = os.path.join(QA_DIR, "MUTATION_REGRESSION.md")
-
-
-def load(q: str):
-    return (json.load(open(os.path.join(PD, f"{q}.json"), encoding="utf-8")),
-            json.load(open(os.path.join(ED, f"{q}.json"), encoding="utf-8")))
 
 
 def checks(q: str, profile: dict, evidence: dict):
@@ -46,7 +37,7 @@ def main() -> int:
 
     # 1 ETH budget: swap the total and third-party funding groups.
     q = "Q11942"
-    p, e = load(q)
+    p, e = read_pair(q)
     p1 = "**CHF 2.051 billion** (2'051 Mio. CHF)"
     p2 = "CHF 666 million (666 Mio. CHF)"
     orig = len(checks(q, p, e))
@@ -68,7 +59,7 @@ def main() -> int:
 
     # 2 Göttingen: swap academic staff and professor counts.
     q = "Q152838"
-    p, e = load(q)
+    p, e = read_pair(q)
     orig = len(checks(q, p, e))
     m = copy.deepcopy(p)
     for it in m["locales"]["en"]["infobox"]:
@@ -96,7 +87,7 @@ def main() -> int:
 
     # 4 PKU: after 1949 -> after 1948 / 1987.
     q = "Q16952"
-    p, e = load(q)
+    p, e = read_pair(q)
     orig = len(checks(q, p, e))
     for year in ("1948", "1987"):
         m = copy.deepcopy(p)

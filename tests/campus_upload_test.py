@@ -3,20 +3,18 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sys
 import tempfile
 import threading
 import unittest
 from datetime import datetime, timezone
+from io import BytesIO
 from pathlib import Path
-from urllib.error import URLError
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "campus"))
-
-import sigv4  # noqa: E402
-import sign_server  # noqa: E402
-import upload  # noqa: E402
+from backend.api.campus import sign_server, sigv4
+from backend.pipelines.campus.collection import upload
 
 DIGEST = "a" * 64
 OTHER = "b" * 64
@@ -43,7 +41,7 @@ def write_catalog(root: Path, qid: str = "Q13371", reviewed: bool = True, licenc
 class SigV4Test(unittest.TestCase):
     def test_presign_is_deterministic(self):
         kwargs = dict(
-            endpoint="http://192.168.1.227:8333",
+            endpoint="http://192.0.2.15:8333",
             bucket="unirank-campus",
             key=f"Q13371/{DIGEST}.webp",
             access_key="AK",
@@ -58,7 +56,7 @@ class SigV4Test(unittest.TestCase):
         self.assertIn("X-Amz-Signature=", first)
         self.assertIn("X-Amz-Expires=300", first)
         self.assertIn("X-Amz-SignedHeaders=host%3Bif-none-match", first)
-        self.assertTrue(first.startswith("http://192.168.1.227:8333/unirank-campus/Q13371/"))
+        self.assertTrue(first.startswith("http://192.0.2.15:8333/unirank-campus/Q13371/"))
 
     def test_ttl_and_header_changes_change_signature(self):
         base = dict(
@@ -108,7 +106,7 @@ class SignerDecideTest(unittest.TestCase):
         creds.write_text(json.dumps({"accessKey": "AK", "secretKey": "SK"}), encoding="utf-8")
         config = {
             "bucket": "unirank-campus",
-            "endpoint": "http://192.168.1.227:8333",
+            "endpoint": "http://192.0.2.15:8333",
             "filer": "http://127.0.0.1:8889",
             "region": "us-east-1",
             "expiresSeconds": 300,
@@ -316,15 +314,20 @@ class HttpTest(unittest.TestCase):
         self.assertEqual(body["status"], "ok")
         self.assertEqual(body["bucket"], "unirank-campus")
 
+    def assert_refused(self, request, status, error):
+        with patch.object(self.server.signer, "decide") as decide:
+            with self.assertRaises(HTTPError) as caught:
+                urlopen(request, timeout=5)
+            with caught.exception as response:
+                self.assertEqual(response.code, status)
+                self.assertEqual(json.loads(response.read()), {"error": error})
+            decide.assert_not_called()
+
     def test_sign_requires_token(self):
         request = Request(f"http://127.0.0.1:{self.port}/sign", data=b"{}", method="POST")
-        with self.assertRaises(Exception) as caught:
-            urlopen(request, timeout=5)
-        self.assertEqual(getattr(caught.exception, "code", None), 401)
+        self.assert_refused(request, 401, "unauthorised")
 
     def test_sign_with_token(self):
-        import urllib.error
-
         payload = json.dumps({"qid": "Q13371", "hash": DIGEST}).encode()
         request = Request(
             f"http://127.0.0.1:{self.port}/sign",
@@ -337,17 +340,25 @@ class HttpTest(unittest.TestCase):
         self.assertEqual(body["status"], "signed")
 
     def test_delete_is_refused(self):
-        import urllib.error
-
         request = Request(
             f"http://127.0.0.1:{self.port}/sign",
             data=b"{}",
             method="DELETE",
             headers={"Authorization": "Bearer tok"},
         )
-        with self.assertRaises(urllib.error.HTTPError) as caught:
-            urlopen(request, timeout=5)
-        self.assertEqual(caught.exception.code, 405)
+        self.assert_refused(request, 405, "method-not-allowed")
+
+    def test_delete_consumes_only_bounded_body_before_reply(self):
+        for length, expected in (("2", 2), ("4096", 4096), ("4097", 0), ("-1", 0)):
+            with self.subTest(length=length):
+                head = f"DELETE /sign HTTP/1.1\r\nHost: localhost\r\nContent-Length: {length}\r\n\r\n".encode()
+                incoming = BytesIO(head + b"x" * 4097)
+                client = Mock()
+                client.makefile.return_value = incoming
+                positions = []
+                client.sendall.side_effect = lambda data: positions.append(incoming.tell())
+                sign_server.Handler(client, ("127.0.0.1", 0), self.server)
+                self.assertEqual(positions[0] - len(head), expected)
 
 
 if __name__ == "__main__":

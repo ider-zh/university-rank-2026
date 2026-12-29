@@ -4,15 +4,15 @@ import { copyFile, mkdir, readFile, mkdtemp, writeFile } from 'node:fs/promises'
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import sharp from 'sharp';
-import { convert, materialize, validateAlbum } from '../scripts/campus/interface.mjs';
-import { readRelease, selectReleased, releaseIndex } from '../scripts/campus/release.mjs';
-import { sha } from '../scripts/campus/album.mjs';
-import { exportSite, memoryStore } from '../scripts/campus/export-site.mjs';
-import { validManifest, altText } from '../src/lib/campus.mjs';
+import { convert, materialize, validateAlbum } from '../backend/pipelines/campus/release/interface.mjs';
+import { readRelease, selectReleased, releaseIndex } from '../backend/pipelines/campus/release/release.mjs';
+import { sha } from '../backend/pipelines/campus/release/album.mjs';
+import { exportSite, memoryStore } from '../backend/pipelines/campus/release/export-site.mjs';
+import { validManifest, altText } from '../contracts/campus.mjs';
 
 const file = 'docs/examples/campus-album-v1/Q13371.json';
 const sample = JSON.parse(await readFile(file));
-const legacy = JSON.parse(await readFile('scripts/campus/harvard.json'));
+const legacy = JSON.parse(await readFile(new URL('../backend/pipelines/campus/collection/harvard.json', import.meta.url)));
 const index = await readRelease();
 
 const signed = album => {

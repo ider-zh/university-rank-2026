@@ -1,6 +1,7 @@
 """Run on the gateway host. Reads one model and sends numeric aggregates over SSH."""
 import json
 import os
+import shlex
 import subprocess
 import time
 from pathlib import Path
@@ -62,7 +63,7 @@ SSH = ["ssh", "-oBatchMode=yes", "-oStrictHostKeyChecking=yes", "-oConnectTimeou
 
 
 def send(name, result):
-    run([*SSH, os.environ["STATUS_SSH"], "python3 ~/project/unirank-status/sources.py "+name],
+    run([*SSH, os.environ["STATUS_SSH"], "python3 ~/.local/share/unirank/current/backend/status/sources.py "+name],
         json.dumps(result))
 
 
@@ -75,7 +76,8 @@ def main():
     if not stamp.exists() or time.time()-stamp.stat().st_mtime > 300:
         try:
             schools, facts, last = json.loads(run([*SSH, os.environ["DATA_SSH"],
-                "cd ~/workspace/UniDataPipeline && POLARS_MAX_THREADS=2 .venv/bin/python -"], FACTS))
+                "cd -- "+shlex.quote(os.environ["STATUS_FACTS_DIR"])+
+                " && POLARS_MAX_THREADS=2 .venv/bin/python -"], FACTS))
             send("catalog", dict(at=int(time.time()), schools=schools, facts=facts, last=last))
             stamp.touch()
         except Exception:

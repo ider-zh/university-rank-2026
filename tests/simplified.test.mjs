@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { simplifyDisplay } from '../scripts/simplify-zh.mjs';
+import { simplifyDisplay } from '../backend/pipelines/publication/simplify-zh.mjs';
+
+test('both admissions builders load the shared publication converter', async () => {
+  for (const entry of ['build-lines', 'build-2025']) {
+    const builder = await import(`../backend/pipelines/admissions/gaokao/${entry}.mjs`);
+    assert.equal(typeof builder.validatePartition, 'function');
+  }
+});
 test('removes empty extraction brackets while preserving meaningful parentheses and URLs',()=>{
   assert.equal(simplifyDisplay('耶鲁大学（），简称耶鲁（），创办于1701年。'),'耶鲁大学，简称耶鲁，创办于1701年。');
   assert.equal(simplifyDisplay('大学（，）（ ； ）（（ ））()（Yale University）（1701年）'),'大学（Yale University）（1701年）');

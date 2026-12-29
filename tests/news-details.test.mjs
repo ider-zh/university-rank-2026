@@ -4,11 +4,11 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { extractDetails } from '../backend/news/details.mjs';
-import { translateSummaries } from '../backend/news/translate.mjs';
-import { openStore } from '../backend/news/store.mjs';
-import { model } from '../backend/news/opencode.mjs';
-import { parseFeed } from '../scripts/news/sources.mjs';
+import { extractDetails, listExcerpt } from '../backend/pipelines/news/details.mjs';
+import { translateSummaries } from '../backend/pipelines/news/translate.mjs';
+import { openStore } from '../backend/api/news/store.mjs';
+import { model } from '../backend/agents/news/model.mjs';
+import { parseFeed, parseList, supplements } from '../backend/pipelines/news/discovery/sources.mjs';
 
 const item = { title:'New telescope', url:'https://example.org/news/story', source:'University News',
   language:'en', publishedAt:'2026-12-15T01:00:00Z', sourceType:'official' };
@@ -70,7 +70,7 @@ test('only translate stored excerpts, preserve names and stop serving stale data
   assert.equal(store.list('Q13371').items[0].summary,undefined);
 });
 
-test('long excerpts, independent target retries and stale in-flight summaries survive restart', async t=>{
+test('long excerpts, independent target holds and stale in-flight summaries survive restart', async t=>{
   const dir=mkdtempSync(join(tmpdir(),'summary-retry-'));
   const path=join(dir,'db.sqlite');
   const id='Q13371';
@@ -86,12 +86,22 @@ test('long excerpts, independent target retries and stale in-flight summaries su
   const translated=store.list(id).items[0].summaryTranslations;
   assert.ok(translated.en.summary.length>1024);
   assert.doesNotMatch(translated.en.summary,/\n/);
-  assert.equal(await translateSummaries(db,()=>({model,value:{items:[{ja:'<html>'}]}}),2),'deferred');
-  assert.equal(await translateSummaries(db,assert.fail,3),'idle');
   assert.equal(await translateSummaries(db,()=>{
     store.ingest(id,[{...item,title:'Updated headline'}]);
     return {model,value:{items:[{ja:'新しい望遠鏡で銀河を観測します。'}]}};
   },610000),'deferred');
   assert.equal(db.prepare('SELECT count(*) n FROM news_summaries').get().n,1);
   assert.equal(store.list(id).items[0].summaryTranslations,undefined);
+});
+
+test('a supplementary newsroom excerpt must match article, title and publication time', () => {
+  const [profile] = supplements.get('Q13371');
+  const rows = parseList(`<div class="hms_card" data-entity-display="search_result">
+    <h2><a href="/news/new-telescope">${item.title}</a></h2>
+    <div class="every_card__details"><time datetime="${item.publishedAt}"></time>
+    <p class="field-teaser-text">${summary}</p></div></div>`, profile);
+  const story = {...item, url:'https://hms.harvard.edu/news/new-telescope'};
+  assert.equal(listExcerpt(rows,profile,story),summary);
+  for (const change of [{title:'Updated'}, {publishedAt:'2026-12-16T01:00:00Z'}, {url:item.url}])
+    assert.equal(listExcerpt(rows,profile,{...story,...change}),undefined);
 });

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.unirank.net/schemas/website-collection-v1.schema.json",
+  "title": "官网与多源采集 · 学校记录扩展 v1（内部）",
+  "description": "Validates the account projection only. Other school fields retain their existing contracts.",
+  "type": "object",
+  "required": ["qid"],
+  "properties": {
+    "qid": { "type": "string", "pattern": "^Q[1-9][0-9]*$" },
+    "social_accounts": {
+      "title": "社交账号",
+      "description": "Optional, multi-valued. Omission and [] supply no updates.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/account" }
+    }
+  },
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+    },
+    "uid": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_kind", "url", "locator", "observed_value", "captured_at"],
+      "properties": {
+        "source_kind": { "enum": ["wikidata", "official-html", "official-pdf", "platform", "other"] },
+        "url": { "type": "string", "pattern": "^https://[A-Za-z0-9.-]+\\.[A-Za-z]+(/[^\\s?#]*)?$" },
+        "locator": { "type": "string", "pattern": "\\S" },
+        "observed_value": { "type": "string", "pattern": "\\S" },
+        "captured_at": { "$ref": "#/$defs/timestamp" },
+        "rank": { "enum": ["normal", "preferred"] }
+      },
+      "if": { "properties": { "source_kind": { "const": "wikidata" } } },
+      "then": {
+        "required": ["rank"],
+        "properties": {
+          "url": { "pattern": "^https://www\\.wikidata\\.org/wiki/Q[1-9][0-9]*$" },
+          "locator": { "pattern": "^P[1-9][0-9]*$" }
+        }
+      },
+      "else": { "properties": { "rank": false } }
+    },
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "canonical_url", "scope", "verification_status", "evidence"],
+      "properties": {
+        "platform": { "type": "string" },
+        "account_id": { "type": "string" },
+        "handle": { "type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$" },
+        "canonical_url": { "type": "string" },
+        "scope": { "enum": ["institution", "campus", "department", "affiliate", "unknown"] },
+        "verification_status": { "enum": ["candidate", "verified", "conflict", "rejected", "revoked"] },
+        "verified_at": { "$ref": "#/$defs/timestamp" },
+        "primary_for": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["zh", "en", "ja"] }
+        },
+        "evidence": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/evidence" }
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["account_id"],
+          "properties": {
+            "platform": { "const": "bilibili" },
+            "account_id": { "$ref": "#/$defs/uid" },
+            "canonical_url": { "pattern": "^https://space\\.bilibili\\.com/[1-9][0-9]*$" }
+          }
+        },
+        {
+          "required": ["account_id"],
+          "properties": {
+            "platform": { "const": "weibo" },
+            "account_id": { "$ref": "#/$defs/uid" },
+            "canonical_url": { "pattern": "^https://weibo\\.com/u/[1-9][0-9]*$" }
+          }
+        },
+        {
+          "required": ["account_id"],
+          "properties": {
+            "platform": { "const": "youtube" },
+            "account_id": { "pattern": "^UC[A-Za-z0-9_-]{22}$" },
+            "canonical_url": { "pattern": "^https://www\\.youtube\\.com/channel/UC[A-Za-z0-9_-]{22}$" }
+          }
+        },
+        {
+          "required": ["handle"],
+          "properties": {
+            "platform": { "const": "youtube" },
+            "account_id": false,
+            "verification_status": { "enum": ["candidate", "conflict", "rejected"] },
+            "canonical_url": { "pattern": "^https://www\\.youtube\\.com/@[A-Za-z0-9_][A-Za-z0-9_.-]*$" }
+          }
+        },
+        {
+          "required": ["handle"],
+          "properties": {
+            "platform": { "const": "facebook" },
+            "account_id": false,
+            "handle": { "pattern": "^[a-z0-9][a-z0-9.]*$" },
+            "canonical_url": { "pattern": "^https://www\\.facebook\\.com/(?!(?:share|sharer|login|watch|reel|groups|events|videos|posts|dialog|.*\\.php)$)[a-z0-9][a-z0-9.]*$" }
+          }
+        },
+        {
+          "required": ["handle"],
+          "properties": {
+            "platform": { "const": "x" },
+            "account_id": false,
+            "handle": { "pattern": "^[a-z0-9_]{1,15}$" },
+            "canonical_url": { "pattern": "^https://x\\.com/(?!(?:intent|share|login|home|search|i|explore)$)[a-z0-9_]{1,15}$" }
+          }
+        },
+        {
+          "required": ["handle"],
+          "properties": {
+            "platform": { "const": "instagram" },
+            "account_id": false,
+            "handle": { "pattern": "^[a-z0-9_][a-z0-9_.]*$" },
+            "canonical_url": { "pattern": "^https://www\\.instagram\\.com/(?!(?:p|reel|reels|stories|share|explore|accounts)$)[a-z0-9_][a-z0-9_.]*$" }
+          }
+        }
+      ],
+      "if": { "properties": { "verification_status": { "const": "verified" } } },
+      "then": {
+        "required": ["verified_at"],
+        "properties": {
+          "scope": { "const": "institution" },
+          "evidence": {
+            "contains": {
+              "type": "object",
+              "properties": { "source_kind": { "enum": ["official-html", "official-pdf"] } }
+            }
+          }
+        }
+      },
+      "else": { "properties": { "verified_at": false, "primary_for": false } },
+      "dependentSchemas": {
+        "primary_for": { "properties": { "platform": { "const": "youtube" } } }
+      }
+    }
+  }
+}

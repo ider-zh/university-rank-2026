@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { appendRow, splitProvince, validatePartition } from '../scripts/gaokao/build-lines.mjs';
-import { assertSameRows, increment, linkGroups, majorKey } from '../scripts/gaokao/groups.mjs';
-import { decodeRows, displayedNumber, displayText, groupName } from '../src/lib/gaokao.mjs';
-import { verify } from '../scripts/gaokao/verify-lines.mjs';
+import { appendRow, splitProvince, validatePartition } from '../backend/pipelines/admissions/gaokao/build-lines.mjs';
+import { assertSameRows, increment, linkGroups, majorKey } from '../backend/pipelines/admissions/gaokao/groups.mjs';
+import { decodeRows, displayedNumber, displayText, groupName } from '../contracts/gaokao.mjs';
+import { verify } from '../backend/pipelines/admissions/gaokao/verify-lines.mjs';
 
 const fixture = JSON.parse(readFileSync(new URL('fixtures/gaokao/lines.json', import.meta.url)));
 

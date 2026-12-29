@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { readReceipts, summarize, withReceipts } from '../scripts/campus/receipts.mjs';
+import { readReceipts, summarize, withReceipts } from '../backend/pipelines/campus/release/receipts.mjs';
 
 const qid = 'Q13371';
 const row = { qid, runId: 'a', sha256: 'd'.repeat(64), status: 'success' };

@@ -12,7 +12,7 @@
   - 专业分数线：`apidata/api/gk/score/special`
 - 这是第三方聚合的“院校/专业录取线”，**不是省级考试院投档线**，不得用各省投档线替代，也不得与官方批次、线上排名混同。
 - 只做公开 GET；不登录、不携带 Cookie、不绕过签名/访问控制；逐页缓存、限速、退避、可续跑。
-- 当前全量入口：`scripts/gaokao_cn_full.py`。离线验收：`scripts/gaokao_cn_verify.py`。
+- 当前全量入口：`backend/pipelines/admissions/gaokao_cn_full.py`。离线验收：`backend/pipelines/admissions/gaokao_cn_verify.py`。
 
 ## 2. 请求与分页
 

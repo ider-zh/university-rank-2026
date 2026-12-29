@@ -1,0 +1,14 @@
+[Unit]
+Description=Reconcile durable model usage with the local status database
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/unirank/current
+EnvironmentFile=%h/.config/unirank-news/worker
+ExecCondition=/usr/bin/test "${STATUS_ENABLED}" = 1
+ExecCondition=/usr/bin/test -n "${STATUS_DB}"
+ExecStartPre=/usr/bin/test -f "${UNIRANK_MODEL_INDEX}"
+ExecStartPre=/usr/bin/test -n "${UNIRANK_MODEL_INDEX_ID}"
+ExecStart=/usr/bin/env "${UNIRANK_HARNESS_PYTHON}" -B -m backend.harness --root "${UNIRANK_HARNESS_ROOT}" --action flush
+UMask=0077
+NoNewPrivileges=yes

@@ -16,7 +16,7 @@ import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPTS = os.path.normpath(os.path.join(HERE, "..", "..", "scripts", "province-lines"))
+SCRIPTS = os.path.normpath(os.path.join(HERE, "..", "..", 'backend/pipelines/admissions/province-lines'))
 INGEST = os.path.join(SCRIPTS, "ingest.py")
 sys.path.insert(0, SCRIPTS)
 

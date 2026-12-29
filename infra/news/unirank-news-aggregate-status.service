@@ -1,0 +1,11 @@
+[Unit]
+Description=Publish local aggregate status metrics
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/unirank/current
+Environment=STATUS_ENABLED=0
+EnvironmentFile=%h/.config/unirank-news/worker
+ExecStart=/usr/bin/python3 -B -m backend.pipelines.news.aggregate.status
+UMask=0077
+NoNewPrivileges=yes

@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { once } from 'node:events';
+import { listen } from './api-listen.mjs';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { readdirSync } from 'node:fs';
-import { validateSchoolProfile } from '../src/lib/school-profile.mjs';
+import { validateSchoolProfile } from '../contracts/school-profile.mjs';
 import { createApiServer } from '../backend/api/server.mjs';
-import { ProfileStore } from '../backend/profiles/store.mjs';
+import { ProfileStore } from '../backend/api/profiles/store.mjs';
 import {
   isTrustedPeer,
   normalizeChinaProvince,
@@ -41,12 +41,6 @@ function profile(qid = QID, release = RELEASE) {
 function writeJson(file, value) {
   mkdirSync(join(file, '..'), { recursive: true });
   writeFileSync(file, JSON.stringify(value));
-}
-
-async function listen(server) {
-  server.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  return `http://127.0.0.1:${server.address().port}`;
 }
 
 test('profile API serves only the public locale contract with ETag and validation errors', async (t) => {
@@ -201,15 +195,12 @@ test('pinned current release uses qualified introductions on cold and warm reads
   assert.equal((await (await fetch(pinned)).json()).schemaVersion, 'school-profile-v1');
 });
 
-test('committed pilot profiles contain only the public school-profile-v1 shape', () => {
-  const release = JSON.parse(readFileSync(resolve('src/data/catalog.json'), 'utf8')).release;
-  const dir = resolve('public/school-profiles/v1', release);
-  let files = [];
-  try {
-    files = readdirSync(dir).filter((name) => /^Q[1-9]\d*\.json$/.test(name));
-  } catch {
-    return;
-  }
+test('published pilot profiles contain only the public school-profile-v1 shape', t => {
+  const root = process.env.UNIRANK_DATA_ROOT;
+  if (!root) return t.skip('Set UNIRANK_DATA_ROOT to check a published pilot');
+  const release = JSON.parse(readFileSync(resolve(root, 'src/data/catalog.json'), 'utf8')).release;
+  const dir = resolve(root, 'public/school-profiles/v1', release);
+  const files = readdirSync(dir).filter((name) => /^Q[1-9]\d*\.json$/.test(name));
   assert.ok(files.length >= 12, `expected the 12-school pilot, found ${files.length}`);
   for (const file of files) {
     const qid = file.replace('.json', '');
@@ -228,7 +219,7 @@ test('province endpoint fails closed for spoofed headers and never returns the a
   const server = createApiServer({
     profiles: new ProfileStore({ root: join(dir, 'empty'), release: RELEASE }),
     geo: {
-      trustedProxies: ['10.0.0.0/8', '127.0.0.1/32'],
+      trustedProxies: ['192.0.2.0/24', '127.0.0.1/32'],
       gatewayRewriteVerified: true,
     },
   });
@@ -290,8 +281,8 @@ test('province normalization and trusted CIDR matching cover gateway formats', (
   assert.deepEqual(normalizeChinaProvince('浙江省'), { adcode: '33', iso: 'ZJ', name: '浙江' });
   assert.equal(normalizeChinaProvince('99'), null);
   assert.equal(normalizeChinaProvince('ZJ', 'US'), null);
-  assert.equal(isTrustedPeer('10.20.30.40', ['10.0.0.0/8']), true);
-  assert.equal(isTrustedPeer('11.20.30.40', ['10.0.0.0/8']), false);
+  assert.equal(isTrustedPeer('192.0.2.15', ['192.0.2.0/24']), true);
+  assert.equal(isTrustedPeer('198.51.100.15', ['192.0.2.0/24']), false);
   assert.equal(isTrustedPeer('::ffff:127.0.0.1', ['127.0.0.1/32']), true);
   assert.equal(provinceFromGateway({ 'x-unirank-province-code': '33' }, {
     remoteAddress: '127.0.0.1', trustedProxies: [],

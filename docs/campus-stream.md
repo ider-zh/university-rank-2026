@@ -9,14 +9,14 @@ success. An incomplete cursor, failed cycle or partial cycle without photos fail
 ## Installation
 
 The base is ~/.local/share/unirank-campus/discovery-20261221-blind.
-Install backend/campus/stream.py beside db.py in ~/project/unirank-campus,
+Install backend/pipelines/campus/stream.py beside db.py in ~/project/unirank-campus,
 with the existing campus virtualenv, private environment file, sign-token,
-reviewed signing catalog and upload.py. The two user units in backend/campus
+reviewed signing catalog and upload.py. The two user units in backend/pipelines/campus
 run up to 24 photos per pass, 15 seconds after the preceding pass completes.
-Run python -B -m backend.campus.stream without a limit for a read-only check.
+Run python -B -m backend.pipelines.campus.stream without a limit for a read-only check.
 Do not launch a second publisher. Keep the original baseline fixed.
 
-Use backend/campus/path-gateway.mjs on the existing API gateway. Bind only
+Use backend/api/path-gateway.mjs on the existing API gateway. Bind only
 the base directory's stream/public subdirectory at /campus read-only.
 GET /api/campus/v1/updates/Q1422903 returns additions for that school.
 The frontend merges by content hash, checks the release and keeps static images.

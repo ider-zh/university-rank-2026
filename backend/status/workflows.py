@@ -5,8 +5,8 @@ import json
 import os
 import subprocess
 
-ROOT = Path.home()/".local/share/unirank"
-PHOTO = ROOT.parent/"unirank-campus/discovery-20261221-blind"
+ROOT = Path(os.environ.get("UNIRANK_DATA_ROOT", Path.home()/".local/share/unirank"))
+PHOTO = Path(os.environ.get("CAMPUS_WORK_DIR", ROOT/"campus"))
 
 
 def read(p):
@@ -66,27 +66,14 @@ def batch(rows, now):
 
 
 def ranking(now, readonly):
-    root = ROOT/"wiki-extract/global-20261207-r1"
-    jobs, calls = {}, []
-    for phase in ("trial","pilot"):
-        path = root/phase
-        with readonly(path/"state/queue/queue.db") as db:
-            for q, s, t, lease in db.execute("select qid,status,updated_at,lease_expires_at from messages order by first_seen,qid"):
-                state = "done" if s=="done" else "failed" if s=="dead" else (
-                    "running" if s=="leased" and (lease or 0)>now else "queued")
-                jobs[q] = task(q, int(t), state)
-        for kind in ("facts","tags","profile"):
-            calls.extend(read(p)["provenance"] for p in (path/"cache"/kind).glob("*.json"))
-    if not jobs:
-        raise ValueError()
-    for i,q in enumerate(sorted(jobs),1):
-        jobs[q]["seq"]=i
-    return dict(batch(list(jobs.values()),now), **usage(calls,now))
+    from backend.ranking.rosters import monitor as roster_scope
+    return roster_scope.ranking(now,readonly,ROOT,active("unirank-ranking-full.service"),task,history)
 
 
 def profiles(now):
     jobs, calls = [], []
-    for path in (ROOT/"school-profile-134/state/schools").glob("*/status.json"):
+    folder = Path(os.environ.get("STATUS_PROFILE_DIR", ROOT/"profiles"))
+    for path in (folder/"state/schools").glob("*/status.json"):
         s = read(path)
         state = {"exported":"done","blocked":"blocked","failed":"failed",
                  "queued":"queued","running":"running"}[s["status"]]
@@ -95,58 +82,102 @@ def profiles(now):
             calls.append(read(p)["meta"])
     if not jobs:
         raise ValueError()
-    jobs.sort(key=lambda x:x["at"])
-    return dict(batch(jobs,now), **usage(calls,now))
+    # A bulk enqueue shares timestamps. Preserve the publisher's actual order.
+    plan = folder/"queue.json"
+    if plan.is_file():
+        order = {q:i for i,q in enumerate(read(plan)["qids"])}
+        from backend.ranking.rosters import monitor as roster_scope
+        if set(order) != roster_scope.union(ROOT) or {j["school"] for j in jobs} != set(order) or len(jobs)!=len(order):
+            raise ValueError("profile roster")
+        jobs.sort(key=lambda x:order.get(x["school"],len(order)))
+    else:
+        jobs.sort(key=lambda x:x["at"])
+    result = dict(batch(jobs,now), **usage(calls,now))
+    result.update(exported=sum(j["result"]=="done" for j in jobs),
+                  blocked=sum(j["result"]=="blocked" for j in jobs),
+                  executionFailed=sum(j["result"]=="failed" for j in jobs))
+    if plan.is_file() and (result["active"] or result["backlog"]) and active("unirank-profile-134.service") != "active":
+        result["state"]="stopped"
+        result["current"]=[]
+        result["active"]=0
+    return result
 
 
 def photos(now):
-    folder = PHOTO/"fill10-20261221"
-    plan = read(folder/"plan.json")["schools"]
-    state = read(folder/"state.json")
-    progress = read(folder/"progress.json")
-    live = active("unirank-campus-fill10-20261221.service")
-    group = state.get("active") or {}
-    todo = list(group.get("qids",[]))
-    done = dict(state["done"])
-    run = group.get("id")
-    for q in todo[:]:
-        p = PHOTO/"stage/runs"/run/(q+".json")
-        if p.is_file():
-            x = read(p)
-            done[q] = dict(run=run,status=x["status"],selected=x["detail"]["selected"])
-            todo.remove(q)
-    rows = []
-    for q, d in done.items():
-        if not d.get("run"):
+    from backend.ranking.rosters import monitor as roster_scope
+    return roster_scope.photos(now,ROOT,PHOTO,active,task,batch)
+
+
+def translation_queue(db, now, news):
+    """Count only approved, current, distinct targets. Never emit source text or job hashes."""
+    from hashlib import sha256
+    tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if os.environ.get("UNIRANK_ROSTER_ROOT"):
+        from backend.ranking.rosters import monitor as roster_scope
+        from backend.ranking.rosters.roster_client import decode, verified, membership, require
+
+        bundle = roster_scope.live(ROOT)
+        roster = decode(verified(bundle, "inputs/published.json"))
+        members = {u["id"] for u in roster["universities"]}
+        scope = bundle[1]["ranked_university_union"]
+        require(len(members) == len(roster["universities"]) == scope["count"]
+                and membership(members) == scope["qidDigest"], "news scope")
+    else:
+        roster = news/"roster.json"
+        members = {u["id"] for u in read(roster)["universities"]} if roster.exists() else None
+    held = {}
+    if "translation_results" in tables:
+        held = dict(db.execute("""SELECT job,state FROM translation_results
+            WHERE state IN ('running','preview','review') ORDER BY rowid"""))
+    ready, terminal, review, delayed = [], 0, 0, 0
+    for kind, table, retry in [("title","news_titles","news_target_retry"),
+                                ("summary","news_summaries","summary_target_retry")]:
+        if table not in tables or kind=="summary" and "news_details" not in tables:
             continue
-        p = PHOTO/"stage/runs"/d["run"]/(q+".json")
-        if not p.is_file():
-            p = p.parent/"report.json"
-        rows.append(task(q,int(p.stat().st_mtime),"done" if d["status"]=="succeeded"
-                         else "failed", photos=d["selected"]))
-    if live=="active" and progress["phase"]=="running" and todo:
-        rows.append(task(todo.pop(0),None,"running"))
-    rows.extend(task(q,None,"queued") for q in todo+[x["qid"] for x in plan
-                if x["qid"] not in done and x["qid"] not in group.get("qids",[])])
-    out = batch(rows,now)
-    out.update(total=len(plan),completed=len(done),photos=sum(x["selected"] for x in done.values()),
-               progressAt=stamp(progress["at"]), dailyFailed=int(active("unirank-campus-discovery.service")=="failed"))
-    out['withPhotos']=sum(int(d.get('selected',0)>0) for d in done.values())
-    try:
-        stream=read(PHOTO/'stream/stats.json')
-        out.update(published=stream['published'],publishedSchools=stream['schools'],
-                   publishPending=stream['pending'],publishAt=stream['checked'],
-                   publishErrors=max(stream.get('errors',0),stream.get('retrying',0)),reviewTotal=stream['total'])
-    except (OSError,ValueError,KeyError,TypeError):
-        pass
-    try:
-        daily=read(PHOTO/'stage/latest.json')
-        out.update(dailySelected=daily['totals']['selected'],dailyPartial=int(daily['status']=='partial'))
-    except (OSError,ValueError,KeyError,TypeError):
-        pass
-    if live!="active" and out["backlog"]:
-        out["state"]="stopped"
-    return out
+        source = ("SELECT qid,title AS original,language,publishedAt FROM news WHERE status='approved'"
+                  if kind=="title" else
+                  """SELECT n.qid,d.summary,n.language,n.publishedAt FROM news n JOIN news_details d
+                  ON n.qid=d.qid AND n.url=d.url AND n.title=d.original
+                  WHERE n.status='approved' AND d.summary IS NOT NULL""")
+        targets = []
+        if retry in tables:
+            targets.append("LEFT JOIN "+retry+" r USING(qid,original,language,target)")
+        else:
+            targets.append("LEFT JOIN (SELECT 0 tries,0 next,0 gap) r ON 1")
+        if kind=="title" and "news_retry" in tables:
+            targets.append("LEFT JOIN news_retry a USING(qid,original,language)")
+        else:
+            targets.append("LEFT JOIN (SELECT 0 tries,0 next) a ON 1")
+        gap = "r.gap" if kind=="title" else "0"
+        rows = db.execute(f"""WITH items(qid,original,language,published) AS ({source}),
+          targets(target) AS (VALUES ('en'),('ja'),('zh'))
+          SELECT n.qid,n.original,n.language,t.target,coalesce(r.tries,a.tries,0),
+                 max(coalesce(r.next,0),coalesce(a.next,0)),{gap},max(n.published)
+          FROM items n CROSS JOIN targets t {' '.join(targets)}
+          WHERE NOT (lower(substr(n.language,1,2))=t.target AND
+            (t.target!='zh' OR lower(n.language) NOT IN ('zh-hant','zh-tw','zh-hk','zh-mo')))
+          AND NOT EXISTS (SELECT 1 FROM {table} s WHERE s.qid=n.qid AND s.original=n.original
+            AND s.language=n.language AND s.target=t.target)
+          GROUP BY n.qid,n.original,n.language,t.target""")
+        for q,text,lang,target,tries,due,gap,published in rows:
+            if members is not None and q not in members:
+                continue
+            key = json.dumps([kind,q,text,lang,target],ensure_ascii=False,separators=(",",":"))
+            state = held.get(sha256(key.encode()).hexdigest())
+            if state=="running":
+                continue
+            if gap:
+                terminal += 1
+            elif state in ("preview","review") or kind=="summary" and tries>=3:
+                review += 1
+            elif due > now*1000:
+                delayed += 1
+            else:
+                ready.append((published,kind,q,target,tries))
+    ready.sort(reverse=True)
+    return dict(backlog=sum(r[1]=="title" for r in ready),enqueued=len(ready),
+                failed=terminal,reviewTotal=review,retries=delayed,
+                queued=[task(q,None,"queued",target=l,kind=k,retries=n) for _,k,q,l,n in ready[:3]])
 
 
 def translation(now, readonly, news, data):
@@ -154,45 +185,39 @@ def translation(now, readonly, news, data):
         rows = db.execute("""SELECT qid,target,unixepoch(translatedAt) AS t,'title' FROM news_titles
           UNION ALL SELECT qid,target,unixepoch(translatedAt),'summary' FROM news_summaries
           ORDER BY t DESC""").fetchall()
-        waiting = db.execute("""WITH targets(target) AS (VALUES ('en'),('ja'),('zh'))
-          SELECT n.qid,t.target,r.tries,r.next FROM news n CROSS JOIN targets t
-          LEFT JOIN news_retry r ON r.qid=n.qid AND r.original=n.title AND r.language=n.language
-          WHERE n.status='approved'
-          AND NOT (lower(substr(n.language,1,2))=t.target AND
-          (t.target!='zh' OR lower(n.language) NOT IN ('zh-hant','zh-tw','zh-hk','zh-mo')))
-          AND NOT EXISTS (SELECT 1 FROM news_titles s WHERE s.qid=n.qid AND s.original=n.title
-          AND s.language=n.language AND s.target=t.target)
-          GROUP BY n.qid,n.title,n.language,t.target ORDER BY
-          CASE WHEN r.next>? THEN r.next ELSE 0 END,max(n.publishedAt) DESC LIMIT 3""",(now*1000,)).fetchall()
+        counts = translation_queue(db,now,news)
+        metering = {}
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='translation_calls'").fetchone():
+            start = now//3600*3600-23*3600
+            calls = db.execute("""SELECT finished/1000,input,output FROM translation_calls
+                WHERE kind IN ('title','summary') AND sent=1 AND finished>=? AND finished<?""",
+                (start*1000,(now+1)*1000)).fetchall()
+            bins = [None]*24
+            measured = 0
+            for t,i,o in calls:
+                if i is not None and o is not None:
+                    index = (int(t)-start)//3600
+                    bins[index] = (bins[index] or 0)+i+o
+                    measured += 1
+            metering = dict(calls=len(calls),meteredCalls=measured,tokenHours=bins)
     with readonly(news/"inference.sqlite") as db:
         running = [dict(kind=k,result="running") for k, in db.execute(
             "select kind from slots where expires>? and kind in ('title','summary')",(now*1000,))]
-    backlog=data["translation"]["backlog"]
-    delayed=bool(waiting and (waiting[0][3] or 0)>now*1000)
     return dict(state="stopped" if not data["translator"]["running"] else
-                "running" if running else "backoff" if delayed else "queued" if backlog else "idle",
+                "running" if running else "queued" if counts["enqueued"] else
+                "backoff" if counts["retries"] else "attention" if counts["failed"] or counts["reviewTotal"] else "idle",
                 recent=[task(q,t,"done",target=l,kind=k) for q,l,t,k in rows[:3]],
-                active=len(running),current=running,backlog=backlog,
-                queued=[task(q,None,"queued",target=l,kind="title",retries=n,
-                             retryAt=t//1000 if t and t>now*1000 else None) for q,l,n,t in waiting],
+                active=len(running),current=running,**counts,**metering,
                 hours=history((r[2] for r in rows if r[2]),now))
 
 
 def catalog_pool(release, home=None):
-    # Denominator for ranked coverage. Read the release manifest every sample so a new
-    # catalog carries its own count; never hardcode it. Any local copy of that release
-    # is equivalent, so a stale release directory still reports the right number.
-    home = home or Path.home()
-    paths = [home/"project/unirank-news/public/data"/release/"manifest.json"]
-    paths += sorted((home/"project/unirank-releases").glob("*/dist/data/"+release+"/manifest.json"))
-    for path in reversed(paths):
-        try:
-            count = json.loads(path.read_bytes())["selection"]["qualityPassedCount"]
-        except Exception:
-            continue
-        if type(count) is int and count > 0:
-            return count
-    return None
+    path = (home or ROOT)/"public/data"/release/"manifest.json"
+    try:
+        count = json.loads(path.read_bytes())["selection"]["qualityPassedCount"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return count if type(count) is int and count > 0 else None
 
 
 def discovery_four(now, db, data, labels=None, extra=()):
@@ -201,6 +226,9 @@ def discovery_four(now, db, data, labels=None, extra=()):
     if not coverage:
         raise ValueError("Coverage not initialized")
     updated, total, attempted, sources, ready, deferred = coverage
+    from backend.ranking.rosters import monitor as roster_scope
+    if {r[0] for r in db.execute("select qid from discovery_roster")} != roster_scope.union(ROOT):
+        raise ValueError("news roster")
     count, unique = db.execute("SELECT count(*),count(DISTINCT qid) FROM discovery_roster").fetchone()
     if not total or total != count or unique != total or not all(
             type(v) is int and 0 <= v <= total for v in (attempted,sources,ready,deferred)):
@@ -219,19 +247,20 @@ def discovery_four(now, db, data, labels=None, extra=()):
         ORDER BY q.position LIMIT 3""",(ms,))]
     recent = [task(q,ended//1000,"done" if status=="active" else status)
               for q,ended,status in db.execute("""
-        SELECT qid,finishedAt,status FROM discovery_events
+        SELECT qid,finishedAt,status FROM discovery_events JOIN discovery_roster USING(qid)
         WHERE finishedAt IS NOT NULL AND finishedAt<? AND status!='running'
         ORDER BY finishedAt DESC,id DESC LIMIT 3""",(end,))]
     # A missing token pair is unknown, including when just one half was recorded.
     # Calls with a complete pair contribute their measured usage, including zero.
     hours, bins = [0]*24, [None]*24
     calls = metered = failed = 0
-    for ended,status,n,tin,tout in db.execute("""
-        SELECT finishedAt,status,calls,inputTokens,outputTokens FROM discovery_events
+    for ended,status,n,tin,tout,in_scope in db.execute("""
+        SELECT finishedAt,status,calls,inputTokens,outputTokens,qid IN (select qid from discovery_roster) FROM discovery_events
         WHERE finishedAt>=? AND finishedAt<? AND status!='running'""",(start,end)):
         i = (ended-start)//3600000
-        hours[i] += 1
-        failed += status != "active"
+        if in_scope:
+            hours[i] += 1
+            failed += status != "active"
         if type(n) is not int or n < 0:
             raise ValueError("Invalid discovery call count")
         calls += n
@@ -308,7 +337,13 @@ def sample(now, readonly, news, data, labels=None):
         extra = [item["school"] for group in ("recent","current","queued")
                  for item in translation_tasks.get(group,[])[:3] if "school" in item]
         return discovery(now,readonly,news,data,labels=labels,extra=extra)
+    def ledger(key, *args):
+        from . import research_monitor
+        return getattr(research_monitor, key)(*args)
     for key, fn in dict(ranking=lambda:ranking(now,readonly),profile=lambda:profiles(now),
+                        research=lambda:ledger("research",now,readonly,ROOT),
+                        refresh=lambda:ledger("refresh",now,readonly,ROOT,active("unirank-wiki-extract.service")),
+                        cohorts=lambda:ledger("cohorts",ROOT),
                         translation=lambda:translation(now,readonly,news,data),
                         discovery=news_discovery,
                         campus=lambda:photos(now)).items():

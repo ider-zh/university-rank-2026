@@ -1,6 +1,6 @@
 import sys,unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).parents[1]/'scripts'))
+sys.path.insert(0,str(Path(__file__).parents[1]/'backend/pipelines/publication'))
 from overview_polish import validate_candidate,number_in_evidence
 
 class PolishTests(unittest.TestCase):

@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 import unittest
-spec=importlib.util.spec_from_file_location('rules',Path(__file__).parents[1]/'scripts/supplement_rules.py')
+spec=importlib.util.spec_from_file_location('rules',Path(__file__).parents[1]/'backend/pipelines/publication/supplement_rules.py')
 r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
 class SupplementTests(unittest.TestCase):
  def test_missing_suppressed_values_are_not_zero(self):

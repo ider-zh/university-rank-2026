@@ -29,7 +29,7 @@
 ## 3. HTTP 接口
 
 ```powershell
-python scripts/province-lines/serve.py --db .cache/province-lines.sqlite3 --port 8795
+python backend/pipelines/admissions/province-lines/serve.py --db .cache/province-lines.sqlite3 --port 8795
 ```
 
 只允许 GET，其余方法 405。
@@ -88,7 +88,7 @@ python scripts/province-lines/serve.py --db .cache/province-lines.sqlite3 --port
 ## 5. 静态导出（供发布）
 
 ```powershell
-python scripts/province-lines/export.py --db .cache/province-lines.sqlite3 --out dist/province-lines
+python backend/pipelines/admissions/province-lines/export.py --db .cache/province-lines.sqlite3 --out dist/province-lines
 ```
 
 产出 `p<省码>.json`、同名 `.json.gz` 与 `manifest.json`（含每文件 SHA-256 与行数）。行结构与接口一致，`schema = province-lines/1`。发布由 Jack 统一执行。

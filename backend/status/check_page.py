@@ -1,6 +1,9 @@
 """Run from the repo root with Playwright Chromium. --live verifies Pages."""
 from pathlib import Path
 import sys
+import os
+import time
+from urllib.parse import urlsplit
 import tempfile
 from playwright.sync_api import sync_playwright
 
@@ -8,7 +11,7 @@ LIVE = "--live" in sys.argv
 ORIGIN = "https://www.unirank.net"
 URL = ORIGIN+"/system/status"
 API = "https://api.unirank.net/api/v1/operations"
-ROOT = Path("public")
+ROOT = Path(__file__).resolve().parents[2]/"frontend/public"
 
 
 def check(browser,width):
@@ -18,9 +21,24 @@ def check(browser,width):
     calls=[]
     page.on("response",lambda r:calls.append(r.status) if r.url==API else None)
     if not LIVE:
-        for path in ("system/status","system/panel.js","system/panel.css","unirank.svg"):
-            local=ROOT/(path+".html" if path.endswith("status") else path)
-            page.route(ORIGIN+"/"+path,lambda route,request,f=local:route.fulfill(path=f))
+        if __package__:
+            from .serve import response as project
+        else:
+            from serve import response as project
+        with tempfile.TemporaryDirectory() as tmp:
+            payload = project(Path(tmp)/"empty.json", int(time.time()))
+
+        def offline(route):
+            url = urlsplit(route.request.url)
+            if route.request.url == API:
+                return route.fulfill(json=payload, headers={"Access-Control-Allow-Origin": ORIGIN})
+            if url.netloc == urlsplit(ORIGIN).netloc and url.path in {
+                "/system/status","/system/panel.js","/system/panel.css","/unirank.svg","/favicon.svg"
+            }:
+                path = "system/status.html" if url.path == "/system/status" else url.path[1:]
+                return route.fulfill(path=ROOT/path)
+            route.abort()
+        page.route("**/*", offline)
     response=page.goto(URL)
     assert response.status==200
     if LIVE:
@@ -31,7 +49,7 @@ def check(browser,width):
     for lang in ("1","2","0"):
         page.select_option("select",lang)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-        assert page.locator("a").count()==0
+        assert page.locator("a").evaluate_all("(links,api)=>links.every(a=>a.href===api)", API)
         assert page.locator(".agent").count()==3
         assert "undefined" not in page.locator("body").inner_text()
     assert "候选产出" in page.locator("body").inner_text()
@@ -41,7 +59,7 @@ def check(browser,width):
         assert len(calls)>before
     page.reload()
     page.wait_for_selector(".agent")
-    assert all(code==200 for code in calls)
+    assert calls and all(code==200 for code in calls)
     page.route(API,lambda route:route.abort())
     page.reload()
     page.wait_for_selector("#indicator.warn")
@@ -52,7 +70,7 @@ def check(browser,width):
 
 if __name__=="__main__":
     with sync_playwright() as playwright:
-        browser=playwright.chromium.launch()
+        browser=playwright.chromium.launch(channel=os.getenv("PLAYWRIGHT_CHANNEL"))
         for size in (1440,390,320):
             check(browser,size)
         browser.close()

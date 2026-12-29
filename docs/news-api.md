@@ -4,21 +4,21 @@ Astro 继续生成静态页面。新闻只从独立的 Node 24 服务读取，SQ
 
 ## 本机验证
 
-在仓库根目录执行，使用 Node 24 内置的 `node:sqlite`，后端本身无 npm 依赖。
+在仓库根目录使用 Node 24，执行 `npm --prefix backend ci`，指定隔离的 `NEWS_DB` 和 `UNIRANK_ROSTER_ROOT`。
 
 ```sh
 node --test tests/news-api.test.mjs
-node backend/news/server.mjs
+node backend/api/news/server.mjs
 ```
 
 另开终端执行以下命令。导入文件是一个新闻条目数组，只在内网或本机使用。
 
 ```sh
-node backend/news/refresh.mjs import Q13371 /path/to/items.json
+node backend/pipelines/news/refresh.mjs import Q13371 /path/to/items.json
 curl http://127.0.0.1:8787/api/v1/schools/Q13371/news
 ```
 
-默认本地数据库为 `backend/news/news.sqlite`。服务端和命令行须指向同一个 `NEWS_DB`。可设 `HOST`、`PORT` 及逗号分隔的 `NEWS_ORIGINS` 扩充允许跨域读取的来源。默认允许 HTTPS 的 www.unirank.net、unirank.net 和 university-rank-2026.pages.dev。接口只支持 GET 和 HEAD，未收录学校返回 404，禁止通过 URL、参数或 POST 触发采集。成功响应允许缓存 60 秒。
+默认本地数据库为 `backend/api/news/news.sqlite`。服务端和命令行须指向同一个 `NEWS_DB`。可设 `HOST`、`PORT` 及逗号分隔的 `NEWS_ORIGINS` 扩充允许跨域读取的来源。默认允许 HTTPS 的 www.unirank.net、unirank.net 和 university-rank-2026.pages.dev。接口只支持 GET 和 HEAD，未收录学校返回 404，禁止通过 URL、参数或 POST 触发采集。成功响应允许缓存 60 秒。
 
 ```json
 {
@@ -38,7 +38,7 @@ curl http://127.0.0.1:8787/api/v1/schools/Q13371/news
 }
 ```
 
-无成功导入时 `updatedAt` 为 null、`items` 为空。成功导入时记录 UTC 时间，按学校和去除追踪参数及片段的 URL 去重，增量更新，按发布时间倒序返回最新 20 条已发布记录。来源类型仅接受 official 或 media。整批先校验再事务写入，遇空数组、格式错误、采集超时或异常会保留上次内容及更新时间。
+无成功导入时 `updatedAt` 为 null、`items` 为空。成功导入时记录 UTC 时间，按学校和去除追踪参数及片段的 URL 去重，增量更新，按发布时间倒序返回最新 8 条已发布记录，分页使用 cursor。网站只展示首批 8 条。来源类型仅接受 official 或 media。整批先校验再事务写入，遇空数组、格式错误、采集超时或异常会保留上次内容及更新时间。
 
 ## 新闻语言和配图
 
@@ -60,7 +60,7 @@ GET /api/v1/schools/{QID}/news 沿用 v1。每条记录的 `title`、`language`�
 }
 ```
 
-翻译元数据只供审计。站点目前提供中英文路由。新闻组件另支持 ja，未新增日语站点。客户端使用浏览器本地日历日显示相对日期，原始时间戳保留在 time 元素中。新闻区位于学校与校园信息之后，保留 #news、学校 ID 和原文链接。无新闻时隐藏整个区块。
+翻译元数据只供审计。站点提供中、英、日三语路由。客户端使用浏览器本地日历日显示相对日期，原始时间戳保留在 time 元素中。新闻区位于学校与校园信息之后，保留 #news、学校 ID 和原文链接。无新闻时隐藏整个区块。
 
 只给已核对的文章关联 `image`，包括站内 `path`、作者 `credit`、授权 `license` 和凭证页 `source`。首条授权图来自 [Futurity 的耶鲁报道](https://www.futurity.org/asteroids-carbon-3356282/)，原图 [Bennu.png](https://commons.wikimedia.org/wiki/File:Bennu.png) 由 NASA Goddard Space Flight Center 和 University of Arizona 制作，页面标明公有领域。未修改的原图存放在 public/news，授权信息见图片版权页。没有授权图或加载失败时改为双栏文字。新图须逐项核对授权、原文关联和版权页，禁止采用任意远程图片地址。
 
@@ -70,66 +70,29 @@ GET /api/v1/schools/{QID}/news 沿用 v1。每条记录的 `title`、`language`�
 
 可选的 `summaryTranslations.zh.summary`、`summaryTranslations.en.summary` 和 `summaryTranslations.ja.summary` 提供站点译文，同对象的 language、source、model 和 translatedAt 记录溯源。模型只翻译已有摘要，原文署名不进模型。未得到当前页面语言的摘要时隐藏该段。署名与本地相对日期同排，摘要至多两行。
 
-在部署目录可执行 `docker compose exec -T collector node backend/news/details.mjs` 手动处理到期的回填任务。使用 `docker compose exec -T collector node backend/news/status.mjs` 查看 details 的摘要、作者、两者都有和翻译数量。
+在隔离的采集环境中从仓库根执行 `node backend/pipelines/news/details.mjs`，处理到期的回填任务。
 
 ## 后台刷新与审核
 
-采集进程调用 `scripts/news/collect.mjs` 导出的 `collectNews(qid)`。可一次更新多个 QID，或在独立进程中周期运行。指定 QID 必须属于当前目录。只启动一个循环实例，同批去重并串行处理，每校上限 120 秒。每轮结束等待 30 分钟，跳过 6 小时内成功的学校，失败项下轮重试。单次更新忽略过期时间，部分失败时退出码为 1。
+采集进程调用 `backend/pipelines/news/discovery/collect.mjs` 导出的 `collectNews(qid)`。可一次更新多个 QID，或在独立进程中周期运行。指定 QID 必须属于当前目录。只启动一个循环实例，同批去重并串行处理，每校上限 120 秒。每轮结束等待 30 分钟，跳过 6 小时内成功的学校，失败项下轮重试。单次更新忽略过期时间，部分失败时退出码为 1。
 
 ```sh
-node backend/news/refresh.mjs once Q13371
-node backend/news/refresh.mjs loop
+node backend/pipelines/news/refresh.mjs once Q13371
+node backend/pipelines/news/refresh.mjs loop
 ```
 
 默认自动发布。设 `NEWS_REVIEW=pending` 让新条目待审，已存在的记录保持不变。可用 SQLite 查询 `SELECT qid,url,title FROM news WHERE status='pending'`，用以下命令调整单条状态。状态可选 approved、rejected 或 pending，后两种不会被后续自动采集重新发布。
 
 ```sh
-node backend/news/refresh.mjs review Q13371 https://example.org/article approved
+node backend/pipelines/news/refresh.mjs review Q13371 https://example.org/article approved
 ```
 
-## 227 部署
+## 服务边界
 
-部署目录为 `~/project/unirank-news`，按仓库结构放置下列文件。勿复制凭据、测试数据、Git 目录或本地数据库。
+`backend/api/news/compose.yaml` 定义只读 API，数据库挂载自 `NEWS_DATA_DIR`，发布名单挂载自 `UNIRANK_ROSTER_ROOT`。在该目录执行 `docker compose config --quiet` 检查已获授权环境的配置。数据库和名单须持久保留。
 
-- `backend/news/` 下的 mjs 文件及 compose.yaml、`scripts/news/` 下的采集与发现模块
-- `scripts/news/publish_roster.py` 和私有 `backend/news/data/roster.json`。原有公开目录挂载保留供旧版回退。
-- 根目录 `npm ci` 后的 `node_modules/sax`、`node_modules/ultrahtml` 和 `node_modules/entities` 三个纯 JS 包。更新锁文件后重新检查这三项与其依赖。
+采集、翻译、聚合与状态任务的宿主机模板在 `infra/news/`。准备运行目录时参照 `infra/news/worker.env.example` 和 `infra/news/roster.env.example`。采集及模型执行与只读 API 分开运行，先核验模型调用、审批、用量回执和中断恢复权限。
 
-在部署目录执行以下命令，运行用户 UID/GID 均为 1000。`NEWS_ORIGINS` 可持久化在部署目录 `backend/news/.env`，保持每行一项。
-
-```sh
-cd backend/news
-mkdir -p data
-export NEWS_ORIGINS=http://127.0.0.1:4323,http://localhost:4323
-test -s data/roster.json
-docker compose up -d api
-curl http://127.0.0.1:18787/api/v1/schools/Q13371/news
-docker compose exec -T api node backend/news/refresh.mjs once Q13371
-docker compose --profile collect up -d collector
-```
-
-SQLite 使用 WAL，宿主机目录 `backend/news/data/` 必须持久保留。备份时使用 SQLite 在线备份或停掉写入进程后完整备份目录。更新源码后执行 `docker compose restart api`，同时重启使用中的 collector。关闭采集可用 `docker compose --profile collect stop collector`，不会中断读取。
-
-### 本地 OpenCode、增量补译与发现
-
-227 使用独立安装的 OpenCode 1.19.6，保留用户原来的 CLI。Compose 将宿主机 `~/.local/share/unirank-oc/1.19.6/package/bin/opencode` 和只含 newapi provider 的 `~/.local/share/unirank-oc/newapi.json` 只读挂载到 translator。目录权限 0700，凭据文件 0600，只经 SSH 传入，在仓库和部署树之外管理。API、collector 和 Pages 不挂载该文件。用户配置修改前的备份保存在原配置目录。连接 220 的地址沿用现有局域网 HTTP 设置。
-
-每次调用在临时目录使用独立 HOME、最小环境、禁止工具权限、禁共享和插件的 CLI，固定 `newapi/qwen4-35b-a3b` 为唯一模型与辅助模型，不开放模型端口。核对 CLI 完成事件、费用、会话 providerID 和 modelID 后才解析结果。翻译仅发送已批准的标题或已有摘要、学校名和必要语言。发现仅传公开院校信息和候选的序号、类型、标签、主机名和路径，验证器核对真实来源与文章。两者均调用 `openCodeJSON(prompt)`，返回 `{ model, value }`。网关认证、限流和服务错误触发共享退避，单条校验失败仅重试对应任务。
-
-翻译按学校、原始标题、原始语言和目标语言去重，四条以内同校合批，合批标题共计不超过 200 字符。多条标题生成超时后一分钟起单条重试。原文变化时旧译文保留但不再命中。新增文章无需再次导入。翻译失败期间保留原文。标题与摘要轮换，摘要按目标语言独立退避，优先语言游标持久化。每次摘要只请求一个目标，最多三条同校记录、总计 480 字符，翻译字段最多 2400 字符。失败不覆盖任何已有译文。发现与翻译有积压时轮流分配空位。只运行一个 translator，8 个翻译循环在同一事件循环中同步标记在途批次，完成或失败后释放。与校园识图共用 227 本机的 `backend/news/data/inference.sqlite`（容器内 `/data/inference.sqlite`），只存临时令牌、类型和过期时间。新闻租约 150 秒，图片租约 300 秒。总计最多 8 路，其中图片最多 3 路。图片等待时优先获得下一个空位。空闲时新闻可用全部 8 路。只统计接入这一租约库的任务，CLI 启动和校验也会占用名额。
-
-发现按目录持续推进，优先未尝试的院校，每十次给到期重试一次优先机会。可在后台 Compose 的 .env 中设置 NEWS_DISCOVERY_CONCURRENCY（1–16，默认 12）及 NEWS_DISCOVERY_INTERVAL_MS（1000–600000，默认 1000），只需重建 translator。每个并发任务都等到网络、模型及证据复核结束才领取下一校。域名请求仍由共享 SQLite 限速，各校租约每两分钟续期，异常退出后最多十分钟解锁。collector 每 30 秒检查新激活来源并重新核验，常规批次维持半小时间隔与六小时缓存。新闻与翻译、模型限速存放在 `NEWS_DB=/data/news.sqlite`，发现、证据、去重及下载退避独立存放在 `NEWS_STATE_DB=/data/discovery.sqlite`。两个文件均需备份。
-
-```sh
-docker compose --profile collect --profile translate config --quiet
-docker compose --profile collect --profile translate up -d --no-deps api collector translator
-docker compose exec -T collector node backend/news/status.mjs
-docker compose logs --tail=20 translator
-```
-
-生产循环自动使用全部质量合格的在榜院校。预置和已核验的新闻来源以及曾有已批准新闻的学校进入常规刷新。`outsideConfigured` 统计没有预置来源的学校，`available` 按语言合计原文与可用译文。状态命令只读。
-
-宿主机只映射回环地址。生产机还将 `compose.tunnel.yaml` 放在 `compose.yaml` 旁并命名为 `compose.override.yaml`，让 Compose 在重建时自动将 API 加入现有的 `cloudflared-tunnel_default` 网络。collector 保持在独立网络。部署前可用 `docker compose config --quiet` 校验，再用 `docker compose up -d --no-deps api` 更新 API，无需重启隧道。
 
 生产入口 [api.unirank.net](https://api.unirank.net/api/v1/schools/Q13371/news) 通过代理 CNAME 指向已有隧道，专用主机名规则转发到 `http://unirank-news-api:8787`。规则放在兜底 404 前，保留其他规则及顺序。更新后用 `curl -i -H "Origin: https://www.unirank.net" https://api.unirank.net/api/v1/schools/Q13371/news` 核对状态码、跨域响应、来源和时间。
 

@@ -2,7 +2,7 @@
 
 ## 结论先行
 
-- 全量命令：`scripts/gaokao_cn_full.py`；离线验收：`scripts/gaokao_cn_verify.py`；离线回归：`tests/gaokao_cn_offline_test.py`。
+- 全量命令：`backend/pipelines/admissions/gaokao_cn_full.py`；离线验收：`backend/pipelines/admissions/gaokao_cn_verify.py`；离线回归：`tests/gaokao_cn_offline_test.py`。
 - 140 校 / 2026 / 全省（不传省筛选）小样已联网跑通：
   - 院校：`numFound=146`，8 页，146 行，146 唯一，重复 0，缺失 0；实际覆盖 24 个招生省。
   - 专业：`numFound=179`，9 页，179 行，179 唯一，重复 0，缺失 0；实际覆盖 9 个招生省。
@@ -123,7 +123,7 @@ https://api.zjzw.cn/web/api/?page=1&school_id=140&size=20&uri=apidata%2Fapi%2Fgk
 - 专业门类、专业类原值分别来自 `raw.level2_name`、`raw.level3_name`；双横线表示无有效标签，不猜测。
 - 分数/位次：`score_min`、`rank_min`、`score_average`、`score_max`、`score_filing`、`score_proscore` 均有 `_status`、`_display`；`diff` 同样。2022 北京专业 570 行的 `raw.min` 为横线，记 `not-applicable`，不能当 0 或缺失。
 - 去重：专业用原始 `id`；院校无 id，用完整行 canonical JSON 的 sha256。`business_key` 另存业务键，不用于丢弃来源行。
-- Schema：`schemas/gaokao-cn-score-v2.json`。旧 `v1` 把 `province_id` 当招生省，不能直接用于新全量口径。
+- Schema：`contracts/gaokao-cn-score-v2.json`。旧 `v1` 把 `province_id` 当招生省，不能直接用于新全量口径。
 - 来源性质：`source=gaokao.cn`（中国教育在线/掌上高考第三方聚合），**不是省级考试院官方投档线**，不与官方批次、线上排名混同。
 
 ## 落盘与断点语义

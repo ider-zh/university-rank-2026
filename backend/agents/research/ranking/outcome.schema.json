@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UniRank Research per-field outcome 2.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "taskId": {
+      "type": "string",
+      "pattern": "^task\\.[0-9a-f]{64}$"
+    },
+    "position": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "qid": {
+      "type": "string",
+      "pattern": "^Q[1-9][0-9]*$"
+    },
+    "metric": {
+      "enum": [
+        "students.headcount",
+        "students.undergraduate",
+        "students.masters",
+        "students.doctoral",
+        "students.postgraduate",
+        "students.international",
+        "students.fte",
+        "faculty.headcount",
+        "faculty.full_time",
+        "faculty.fte",
+        "staff.headcount",
+        "finance.endowment_balance",
+        "finance.budget_total",
+        "finance.budget_income",
+        "finance.budget_expenditure",
+        "finance.revenue",
+        "finance.public_grant",
+        "finance.donation_income",
+        "finance.expenditure",
+        "finance.research_expenditure"
+      ]
+    },
+    "definition": {
+      "const": "v1"
+    },
+    "scope": {
+      "enum": [
+        "institution",
+        "unit"
+      ]
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cutoff": {
+          "type": "string",
+          "format": "date"
+        },
+        "policy": {
+          "const": "latest-explicit-period"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "cutoff",
+        "policy"
+      ]
+    },
+    "state": {
+      "enum": [
+        "pending",
+        "running",
+        "blocked",
+        "retry",
+        "failed",
+        "submitted",
+        "no_data",
+        "execution_unknown"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^ob\\.[0-9a-f]{64}$"
+      }
+    },
+    "session": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^task\\.[0-9a-f]{64}$"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "leads": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^ob\\.[0-9a-f]{64}$"
+      }
+    },
+    "errors": {
+      "type": "array",
+      "minItems": 0,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^err\\.[0-9a-f]{64}$"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "schoolFound": {
+          "type": "boolean"
+        },
+        "schoolSearched": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "searches": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "noResults": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "documents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "subjectDocuments": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "windows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "selectedBlocks": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "complete",
+        "schoolFound",
+        "schoolSearched",
+        "required",
+        "searches",
+        "noResults",
+        "documents",
+        "subjectDocuments",
+        "windows",
+        "selectedBlocks"
+      ]
+    },
+    "model": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "runtime": {
+      "enum": [
+        "opencode",
+        "pydantic-ai",
+        "web-reader"
+      ]
+    },
+    "ended": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rankingAction": {
+      "const": "preserve_existing"
+    },
+    "adopted": {
+      "const": false
+    },
+    "route": {
+      "enum": [
+        "verified-table",
+        "opencode",
+        "pydantic-ai",
+        "web-reader"
+      ]
+    }
+  },
+  "required": [
+    "taskId",
+    "position",
+    "qid",
+    "metric",
+    "definition",
+    "scope",
+    "period",
+    "state",
+    "reason",
+    "attempt",
+    "observations",
+    "session",
+    "leads",
+    "errors",
+    "coverage",
+    "model",
+    "runtime",
+    "ended",
+    "rankingAction",
+    "adopted",
+    "route"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "submitted"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observations": {
+            "minItems": 1
+          },
+          "reason": {
+            "enum": [
+              "candidate",
+              "review_scope_or_precision",
+              "review_conflict",
+              "disclosed_missing"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "pending",
+              "running",
+              "retry",
+              "failed",
+              "blocked",
+              "no_data",
+              "execution_unknown"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "observations": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "no_data"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "enum": [
+              "school_not_found",
+              "metric_not_found",
+              "period_not_found",
+              "scope_not_found"
+            ]
+          },
+          "coverage": {
+            "properties": {
+              "complete": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "retry",
+              "failed",
+              "execution_unknown"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "errors": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "no_data"
+          },
+          "reason": {
+            "enum": [
+              "school_not_found"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "properties": {
+              "schoolSearched": {
+                "const": true
+              },
+              "schoolFound": {
+                "const": false
+              },
+              "subjectDocuments": {
+                "maxItems": 0
+              },
+              "documents": {
+                "const": 0
+              },
+              "searches": {
+                "minimum": 2
+              },
+              "noResults": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "no_data"
+          },
+          "reason": {
+            "enum": [
+              "period_not_found",
+              "metric_not_found",
+              "scope_not_found"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "properties": {
+              "schoolFound": {
+                "const": true
+              },
+              "schoolSearched": {
+                "const": false
+              },
+              "documents": {
+                "minimum": 1
+              },
+              "subjectDocuments": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-spec = importlib.util.spec_from_file_location("eligibility", Path(__file__).parents[1] / "scripts/institution_eligibility.py")
+spec = importlib.util.spec_from_file_location("eligibility", Path(__file__).parents[1] / "backend/ranking/institution_eligibility.py")
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 

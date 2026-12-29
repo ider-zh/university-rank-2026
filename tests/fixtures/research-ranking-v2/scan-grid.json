@@ -1,0 +1,429 @@
+{
+  "cells": {
+    "all": {
+      "reads": [
+        {
+          "pixels": "cf7d9e8a52a2b2efc2259382a3a1d410eb6b24677134dd13abf2e84af01cc66b",
+          "scale": 2,
+          "text": "22651"
+        },
+        {
+          "pixels": "e7404fb948c01903b5aea84941bd50ca594abcb8358bb1cce4283cbcd378996a",
+          "scale": 3,
+          "text": "22651"
+        }
+      ],
+      "region": [
+        22,
+        758,
+        1232,
+        76,
+        33
+      ]
+    },
+    "base": {
+      "reads": [
+        {
+          "pixels": "c907dc61bdfae1869d43cfb96f7952bea6ba827d7c149adcdeedb7f1537ca418",
+          "scale": 2,
+          "text": "21298"
+        },
+        {
+          "pixels": "b9287d3f511c9d194ae275bf59ed1b4837243d8861f8fd834d1f67065114a33c",
+          "scale": 3,
+          "text": "21298"
+        }
+      ],
+      "region": [
+        20,
+        825,
+        1186,
+        87,
+        29
+      ]
+    },
+    "chart": {
+      "reads": [
+        {
+          "pixels": "495c82adf95728f05dc59ffff2b3810c3bef01f46de3757f535488bdcb1216b5",
+          "scale": 2,
+          "text": "2025/2026"
+        },
+        {
+          "pixels": "395e27d70bc5b860201e91ddb29e3450902fe899fb07bd5135c36f3419aa86aa",
+          "scale": 3,
+          "text": "2025/2026"
+        }
+      ],
+      "region": [
+        23,
+        768,
+        636,
+        81,
+        24
+      ]
+    },
+    "col": {
+      "reads": [
+        {
+          "pixels": "e97e392ae9cc84dd400c8301865c1c9f864be4c33afb46bc3493a7e94ca0fabf",
+          "scale": 2,
+          "text": "2026/2025"
+        },
+        {
+          "pixels": "8d2e4d4b4e729e17ec9c68c91c412ad185e425a0a90c3ce5e94f0eac3c71bcb7",
+          "scale": 3,
+          "text": "2026/2025"
+        }
+      ],
+      "region": [
+        23,
+        913,
+        190,
+        116,
+        35
+      ]
+    },
+    "enrolled": {
+      "reads": [
+        {
+          "pixels": "bf01f161ae821ee11adbb831f3996a6f5198d2a3dcecaa6119a7e44f1a5b4486",
+          "scale": 2,
+          "text": "22651"
+        },
+        {
+          "pixels": "228031140b26fb3443f673850235c72c86dd33a0e7c8c2ac37b4c03a488095e2",
+          "scale": 3,
+          "text": "22651"
+        }
+      ],
+      "region": [
+        23,
+        927,
+        263,
+        85,
+        37
+      ]
+    },
+    "master": {
+      "reads": [
+        {
+          "pixels": "463b91e27058baa8ceae872d5846cff12663654cd159e58b5bcb53759c2e6cfc",
+          "scale": 2,
+          "text": "5597"
+        },
+        {
+          "pixels": "02c9f8366f9167ce67b840762a813bc9ddfccc22c2ef73495b26054653713331",
+          "scale": 3,
+          "text": "5597"
+        }
+      ],
+      "region": [
+        20,
+        608,
+        1186,
+        77,
+        29
+      ]
+    },
+    "med": {
+      "reads": [
+        {
+          "pixels": "32e1dea992438b71994fb284448f04b8fec2a50f0940239c1fd0b8dd77f08508",
+          "scale": 2,
+          "text": "692"
+        },
+        {
+          "pixels": "a45b9d2b87e718e0c2027e46b9f3f3a76f23be5b8b8d7b1ad7adf6853531131d",
+          "scale": 3,
+          "text": "692"
+        }
+      ],
+      "region": [
+        22,
+        766,
+        331,
+        69,
+        33
+      ]
+    },
+    "med1": {
+      "reads": [
+        {
+          "pixels": "718de571e2fe571e8bfd37114e04354574d5b9d3df290a0f7b84579be9bc63e2",
+          "scale": 2,
+          "text": "135"
+        },
+        {
+          "pixels": "95d31ce36b7bd290d0ca7fd248e5c15e23f5a00fb9e6b7907a1a7791af7f407c",
+          "scale": 3,
+          "text": "135"
+        }
+      ],
+      "region": [
+        22,
+        589,
+        331,
+        66,
+        34
+      ]
+    },
+    "med2": {
+      "reads": [
+        {
+          "pixels": "9c39e95754fa3c90395431bc67804e0e3dcabcfcd5048370a8adff64716f2724",
+          "scale": 2,
+          "text": "370"
+        },
+        {
+          "pixels": "ce853ee1c4ca79ff22be61ff463e6eaf258c2d312a48200e52a348732eef6831",
+          "scale": 3,
+          "text": "370"
+        }
+      ],
+      "region": [
+        22,
+        589,
+        380,
+        66,
+        34
+      ]
+    },
+    "med3": {
+      "reads": [
+        {
+          "pixels": "58f9fbbc2b5feb9e3981c7a4d8df87bc4f9da0eb05e404d0bc01a607d5b24d64",
+          "scale": 2,
+          "text": "183"
+        },
+        {
+          "pixels": "a94cce3f05a3b55291444335aacdc6f346af85b867ab61a699492d24476ce844",
+          "scale": 3,
+          "text": "183"
+        }
+      ],
+      "region": [
+        22,
+        589,
+        431,
+        66,
+        34
+      ]
+    },
+    "staff": {
+      "reads": [
+        {
+          "pixels": "d09549b9ccdaaec2c05bd5c5556ff03e3389857363d9fa27d8e1de1b59f7a668",
+          "scale": 2,
+          "text": "1006"
+        },
+        {
+          "pixels": "edccd8bf2ed49b52e93990620728baf524197e5b89ef841eb5b719172cabad09",
+          "scale": 3,
+          "text": "1006"
+        }
+      ],
+      "region": [
+        23,
+        981,
+        838,
+        65,
+        37
+      ]
+    },
+    "t0": {
+      "reads": [
+        {
+          "pixels": "62a9ed11ea92dbc4ec4929bde6517996e4ac46e0b1ba4052d0d5217d60699463",
+          "scale": 2,
+          "text": "1"
+        },
+        {
+          "pixels": "6b6561783ae65c97dd4de22d4714dab7a93a475393c8eb29b9b41cadbf902592",
+          "scale": 3,
+          "text": "1"
+        }
+      ],
+      "region": [
+        23,
+        158,
+        838,
+        65,
+        35
+      ]
+    },
+    "t1": {
+      "reads": [
+        {
+          "pixels": "5091bd7713f0de4ab9c5097796bdf1760520567d8818850b9afec2dfb0af1c4a",
+          "scale": 2,
+          "text": "39"
+        },
+        {
+          "pixels": "35d112064ca5d2a919795a00b6427db711331024075625930063f8127aa46a4e",
+          "scale": 3,
+          "text": "39"
+        }
+      ],
+      "region": [
+        23,
+        287,
+        838,
+        65,
+        35
+      ]
+    },
+    "t2": {
+      "reads": [
+        {
+          "pixels": "111cc0ef1bf5cb89a5f6e99d38504f2a899b8a918180c79d1e3a02bb87d9d445",
+          "scale": 2,
+          "text": "07"
+        },
+        {
+          "pixels": "7fce63c6551e780c9314372f60d8c28932691d659c6013522e8d2fce169bdea6",
+          "scale": 3,
+          "text": "07"
+        }
+      ],
+      "region": [
+        23,
+        407,
+        838,
+        65,
+        35
+      ]
+    },
+    "t3": {
+      "reads": [
+        {
+          "pixels": "a91693e1da95a4d9fe52d6d42baba8cde5b487b0bc7f1b7d57ae7bf71097ce2b",
+          "scale": 2,
+          "text": "130"
+        },
+        {
+          "pixels": "052fdb2447d2cb233cf63aebfd44023d416cad5520bbfee2fcedf90e87da2567",
+          "scale": 3,
+          "text": "130"
+        }
+      ],
+      "region": [
+        23,
+        532,
+        838,
+        65,
+        35
+      ]
+    },
+    "t4": {
+      "reads": [
+        {
+          "pixels": "35fc160b10603f2b24fbe2362ff7970dee3c123f65d26567e84fc11ca3bd42a5",
+          "scale": 2,
+          "text": "249"
+        },
+        {
+          "pixels": "813ea55257ceea97ad590006478b3f558aa5cd53119192ca03b8b043eb80762d",
+          "scale": 3,
+          "text": "249"
+        }
+      ],
+      "region": [
+        23,
+        644,
+        838,
+        65,
+        35
+      ]
+    },
+    "t5": {
+      "reads": [
+        {
+          "pixels": "b6ee8028d9c050a70af46db2e5fe451e2fc3023529d1b819b71cbd8a820e1304",
+          "scale": 2,
+          "text": "346"
+        },
+        {
+          "pixels": "4f1f657062927bf8ae026df9918f27ea8158e558f1cb0c4735be61f8336e1093",
+          "scale": 3,
+          "text": "346"
+        }
+      ],
+      "region": [
+        23,
+        754,
+        838,
+        65,
+        35
+      ]
+    },
+    "t6": {
+      "reads": [
+        {
+          "pixels": "ef7c61927b1ce8646fc1e84dd7a93f46bb9f20b7d144ee88b8a44db28919dbda",
+          "scale": 2,
+          "text": "234"
+        },
+        {
+          "pixels": "51968d5a24513b96ac43d4473695e830e514af91b51fb320e84cfdf9c04ee53f",
+          "scale": 3,
+          "text": "234"
+        }
+      ],
+      "region": [
+        23,
+        877,
+        838,
+        65,
+        35
+      ]
+    },
+    "teachers": {
+      "reads": [
+        {
+          "pixels": "01a7f1be1a53e995a3dba28f31851d98027f543053cf636d10d97747bf109f1d",
+          "scale": 2,
+          "text": "661"
+        },
+        {
+          "pixels": "32b8f72a2d77f26e3d35dcfd19159faec235d8245008f269642370c4e635d772",
+          "scale": 3,
+          "text": "661"
+        }
+      ],
+      "region": [
+        22,
+        765,
+        1161,
+        69,
+        34
+      ]
+    },
+    "undergrad": {
+      "reads": [
+        {
+          "pixels": "6d90ff762f141acb60368623f79825b3d043ccaf046b13b5a82f878120a22359",
+          "scale": 2,
+          "text": "15661"
+        },
+        {
+          "pixels": "7cb7ffcb2460a10dcc759379035dcf08cbd9927b8b3b672d5299b22facd2d343",
+          "scale": 3,
+          "text": "15661"
+        }
+      ],
+      "region": [
+        20,
+        486,
+        1186,
+        74,
+        29
+      ]
+    }
+  },
+  "coverage": "4e857a4463d633de6778f2bf70beb17459c0a45c3bfc46d68b72ac6d7c3a2b63",
+  "document": "d65f5cbf0d0450d07ebb010f3ecef1132faa671f5fd8833ef7bf6dfbf5c1788b",
+  "engine": "7a5ad85730e672a960cd227e3222a7750a76854d5d06eb7a2c07798654d58366",
+  "schema": "research.scan-grid/1",
+  "step": "0162cb19888df1c22555b9a0a1f42968628c5d82a836e5907b95c63e986652ad"
+}

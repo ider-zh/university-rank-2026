@@ -19,15 +19,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, quote, urlsplit
 
-from scripts.campus import storage_signer as s
-from scripts.campus import storage
+from backend.pipelines.campus.collection import storage_signer as s
+from backend.pipelines.campus.collection import storage
 from backend.status.campus import inventory
 from PIL import Image
 
 CREDS = s.Credentials("test-only", "synthetic-only-" * 3)
 BODY = b"RIFF\x00\x00\x00\x00WEBPVP8 fake-payload-for-tests"
 DIGEST = hashlib.sha256(BODY).hexdigest()
-FS = "192.168.1.227:8333"
+FS = "storage.invalid:8333"
 FIXED_NOW = lambda: datetime(2026, 1, 1, tzinfo=timezone.utc)  # noqa: E731
 
 
@@ -438,7 +438,7 @@ class PresignTests(unittest.TestCase):
                                   credentials=CREDS, now=FIXED_NOW())
         parts = urlsplit(url)
         query = dict(parse_qsl(parts.query))
-        self.assertTrue(url.startswith("http://192.168.1.227:8333/unirank-campus/Q123/"))
+        self.assertTrue(url.startswith("http://storage.invalid:8333/unirank-campus/Q123/"))
         self.assertTrue(parts.path.endswith(f"/{DIGEST}.webp"))
         self.assertEqual(query["X-Amz-Expires"], "60")
         self.assertEqual(query["X-Amz-Date"], "20260101T000000Z")

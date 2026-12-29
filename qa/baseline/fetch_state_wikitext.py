@@ -25,9 +25,13 @@ QIDS = ["Q13371", "Q49088", "Q34433", "Q16952", "Q16955", "Q11942",
 
 
 def main() -> int:
+    host = os.environ["UNIRANK_QA_SSH_HOST"]
+    cache = os.environ["UNIRANK_QA_STATE_CACHE"]
+    if not host or host.startswith("-") or not cache.startswith("/"):
+        raise ValueError("Expected a QA host and an absolute remote cache directory")
     remote = """import json,glob,hashlib,os
 qids=set(%r)
-root=os.path.expanduser('~/.local/share/unirank/school-profile-134/state/cache/wikipedia')
+root=%r
 for f in sorted(glob.glob(root+'/*/*.json')):
     x=json.load(open(f,encoding='utf-8'))
     if x.get('qid') not in qids:
@@ -41,16 +45,17 @@ for f in sorted(glob.glob(root+'/*/*.json')):
         'revision_timestamp':x.get('revision_timestamp'),
         'source':x.get('source'),'cache_path':os.path.relpath(f,root),'wikitext':wt,
     },ensure_ascii=False))
-""" % QIDS
+""" % (QIDS, cache)
     raw = subprocess.check_output(
-        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", "ider@192.168.1.227",
-         "cd ~ && python3 -B -"],
+        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20", host,
+         "python3 -B -"],
         input=remote.encode("utf-8"),
     )
     rows = [json.loads(ln) for ln in raw.decode("utf-8").splitlines() if ln.strip()]
     assert len(rows) == 20, f"expected 20 state files, got {len(rows)}"
     assert all(r["sha_ok"] for r in rows), "sha verification failed"
     assert {r["qid"] for r in rows} == set(QIDS)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")

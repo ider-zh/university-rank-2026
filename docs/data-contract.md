@@ -1,6 +1,6 @@
 # 静态数据契约 v1（样本阶段）
 
-机器可执行规范：`schemas/release.schema.json`。`scripts/validate-data.mjs` 在 JSON Schema 校验之外，执行文件哈希、跨文件引用、成绩一致性和雪碧图坐标检查。`npm run build` 必须先通过数据校验。
+机器可执行规范：`contracts/release.schema.json`。`backend/pipelines/publication/validate-data.mjs` 在 JSON Schema 校验之外，执行文件哈希、跨文件引用、成绩一致性和雪碧图坐标检查。`npm run build` 必须先通过数据校验。
 
 ## 产物与边界
 

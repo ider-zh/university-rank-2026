@@ -7,7 +7,7 @@
 | 组件 | 位置 | 作用 |
 | --- | --- | --- |
 | 签名服务 `sign_server.py` | 227 `~/.local/share/unirank-campus-sign/app/`，容器 `unirank-campus-sign`，监听 `127.0.0.1:8791` | 持有存储凭据，签发单对象 PUT 地址；拒绝其他一切动作 |
-| 上传器 `upload.py` | 仓库 `scripts/campus/upload.py`，227 `~/.local/share/unirank-campus-sign/upload.py` | 校验本地字节、取签名、PUT、CDN 回读核对 |
+| 上传器 `upload.py` | 仓库 `backend/pipelines/campus/collection/upload.py`，227 `~/.local/share/unirank-campus-sign/upload.py` | 校验本地字节、取签名、PUT、CDN 回读核对 |
 | 审核清单 | 227 `~/.local/share/unirank-campus-sign/catalogs/`，只读挂载 | `registry.json` + 每校 `Q<id>.json`（已审数组） |
 | 凭据 | Docker 卷 `unirank-campus-sign-secrets`（root 600），仅签名容器可读 | S3 accessKey/secretKey 与调用令牌 |
 | 调用令牌 | 227 `~/.config/unirank-campus/sign-token`（600） | 采集端调用签名服务的 Bearer 令牌，可随时轮换 |

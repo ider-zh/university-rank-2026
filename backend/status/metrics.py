@@ -53,25 +53,31 @@ def record(db, e, now=None):
                        json.dumps(e, separators=(",", ":")))).rowcount
 
 
+def verify(db, item):
+    row = db.execute("SELECT data FROM events WHERE module=? AND kind=? AND id=?",
+                     (item["module"], item["kind"], item["id"])).fetchone()
+    if not row or json.loads(row[0]) != item:
+        raise ValueError("Event mismatch")
+
+
 if __name__ == "__main__":
     os.umask(0o077)
     try:
         raw = sys.stdin.buffer.read(1025)
         if len(raw) > 1024:
             raise ValueError()
-        path = Path.home()/".local/share/unirank-status/events.db"
+        path = Path(os.environ.get("STATUS_DB", Path.home()/".local/share/unirank-status/events.db"))
         item = json.loads(raw)
         if sys.argv[1:] == ["--verify"]:
             validate(item, int(time.time()))
-            with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as conn:
-                row = conn.execute("SELECT data FROM events WHERE module=? AND kind=? AND id=?",
-                                   (item["module"], item["kind"], item["id"])).fetchone()
-                if not row or json.loads(row[0]) != item:
-                    raise ValueError()
+            with sqlite3.connect(path.resolve().as_uri()+"?mode=ro", uri=True) as conn:
+                verify(conn, item)
                 print("verified")
         elif len(sys.argv) == 1:
             with sqlite3.connect(path) as conn:
                 inserted = record(conn, item)
+                if not inserted:
+                    verify(conn, item)
             print("accepted" if inserted else "duplicate")
         else:
             raise ValueError()

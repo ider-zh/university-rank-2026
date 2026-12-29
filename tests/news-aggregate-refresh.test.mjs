@@ -4,9 +4,9 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { refresh } from '../backend/news/refresh.mjs';
-import { openStore } from '../backend/news/store.mjs';
-import { openAggregateStore } from '../scripts/news/aggregate-store.mjs';
+import { refresh } from '../backend/pipelines/news/refresh.mjs';
+import { openStore } from '../backend/api/news/store.mjs';
+import { openAggregateStore } from '../backend/pipelines/news/discovery/aggregate-store.mjs';
 
 const qid = 'Q13371';
 const t0 = Date.parse('2026-12-23T12:00:00Z');

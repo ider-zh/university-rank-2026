@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-CAMPUS_DIR = Path(__file__).resolve().parents[1] / 'scripts' / 'campus'
+CAMPUS_DIR = Path(__file__).resolve().parents[1] / 'backend/pipelines/campus/collection'
 sys.path.insert(0, str(CAMPUS_DIR))
 
 import reconcile  # noqa: E402

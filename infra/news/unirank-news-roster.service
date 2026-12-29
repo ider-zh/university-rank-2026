@@ -1,0 +1,10 @@
+[Unit]
+Description=Verify the active news roster against the approved publication
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/unirank/current
+EnvironmentFile=%h/.config/unirank-news/roster
+ExecStart=/usr/bin/python3 -B -m infra.news.verify_roster
+UMask=0077
+NoNewPrivileges=yes

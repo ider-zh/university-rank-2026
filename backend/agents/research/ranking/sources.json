@@ -1,0 +1,289 @@
+{
+  "version": "first20-web/2",
+  "selectionSha256": "4689b8a6be6fd644969994df47c6e53353bdba3c8ad4cfcf5d500521f8b6c0c2",
+  "entities": [
+    {
+      "qid": "Q3044628",
+      "scope": "institution",
+      "aliasQuery": "\"University of Liberia\" enrollment financial report",
+      "language": "en",
+      "sources": [
+        {
+          "url": "https://ul.edu.lr/new/student-affairs/",
+          "kind": "institution",
+          "group": "both"
+        },
+        {
+          "url": "https://ul.edu.lr/new/ul-announces-75th-anniversary/",
+          "kind": "institution",
+          "group": "both"
+        },
+        {
+          "url": "https://ul.edu.lr/new/inaugural-speech/",
+          "kind": "institution",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q141226768",
+      "scope": "institution",
+      "aliasQuery": "\"四川中医药职业学院\" 彭州 在校生 预算",
+      "language": "zh",
+      "sources": [
+        {
+          "url": "https://www.scvctcm.com/xxjj",
+          "kind": "institution",
+          "group": "people"
+        },
+        {
+          "url": "https://www.sc.gov.cn/10462/zfwjts/2026/4/1/f315c485d3744090995efd1956574758.shtml",
+          "kind": "authority",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q1541161",
+      "scope": "institution",
+      "aliasQuery": "\"Lingnan University\" Hong Kong enrolment finance",
+      "language": "en",
+      "sources": [
+        {
+          "url": "https://www.ln.edu.hk/about-lu/facts-and-figures/university-statistics-booklet",
+          "kind": "institution",
+          "group": "both"
+        },
+        {
+          "url": "https://www.ln.edu.hk/fo/f/page/43483/LU-Financial_Report_2024-25%28updated%29.pdf",
+          "kind": "institution",
+          "group": "finance"
+        },
+        {
+          "url": "https://www.ln.edu.hk/media/publications-and-multimedia/university-publications/annual-report",
+          "kind": "institution",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q8060057",
+      "scope": "institution",
+      "aliasQuery": "\"元智大學\" 在學人數 財務報表",
+      "language": "zh",
+      "sources": [
+        {
+          "url": "https://www.yzu.edu.tw/admin/aa/index.php/tw/tong-ji-zi-xun/219-2016-03-18-08-05-44",
+          "kind": "institution",
+          "group": "both"
+        },
+        {
+          "url": "https://www.yzu.edu.tw/admin/ho/index.php/tw/2016-03-18-03-46-27/2016-03-18-08-00-45",
+          "kind": "institution",
+          "group": "both"
+        },
+        {
+          "url": "https://esdg.yzu.edu.tw/media/attachments/2026/04/01/114--6-65.pdf",
+          "kind": "institution",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q6773599",
+      "scope": "unit",
+      "aliasQuery": "\"California School of Management and Leadership\" enrollment",
+      "language": "en",
+      "sources": [
+        {
+          "url": "https://www.alliant.edu/blog/former-harvard-administrator-appointed-new-dean-management-school",
+          "kind": "institution",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q3551737",
+      "scope": "institution",
+      "aliasQuery": "\"USTM\" Masuku effectifs budget",
+      "language": "fr",
+      "sources": [
+        {
+          "url": "https://univ-masuku.org/rectorat/article/concours-epm-et-insab",
+          "kind": "institution",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q7313291",
+      "scope": "unit",
+      "aliasQuery": "\"中国人民大学商学院\" 学院概况 在校学生",
+      "language": "zh",
+      "sources": []
+    },
+    {
+      "qid": "Q5758717",
+      "scope": "institution",
+      "aliasQuery": "\"Highland Community College\" Illinois enrollment financial statements",
+      "language": "en",
+      "sources": [
+        {
+          "url": "https://nces.ed.gov/ipeds/dfr/2024/ReportHTML.aspx?unitId=145521",
+          "kind": "authority",
+          "group": "both"
+        },
+        {
+          "url": "https://nces.ed.gov/ipeds/dfr/2025/ReportHTML.aspx?unitId=145521",
+          "kind": "authority",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q18639994",
+      "scope": "institution",
+      "aliasQuery": "\"Northeast Institute of Biblical and Theological Studies\" enrollment",
+      "language": "en",
+      "sources": []
+    },
+    {
+      "qid": "Q12523446",
+      "scope": "institution",
+      "aliasQuery": "\"UNRIKA\" mahasiswa aktif dosen keuangan",
+      "language": "id",
+      "sources": []
+    },
+    {
+      "qid": "Q482952",
+      "scope": "institution",
+      "aliasQuery": "\"Sunchon National University\" students budget",
+      "language": "en",
+      "sources": [
+        {
+          "url": "https://www.studyinkorea.go.kr/ko/search/universityInfo.do?courseCd=08001&majorCd=76362&tab=univ-departments&univCd=100264",
+          "kind": "authority",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q3064322",
+      "scope": "unit",
+      "aliasQuery": "\"Faculté des sciences d'Aix-Marseille\" chiffres budget",
+      "language": "fr",
+      "sources": [
+        {
+          "url": "https://sciences.univ-amu.fr/fr/faculte-bref",
+          "kind": "institution",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q139255162",
+      "scope": "institution",
+      "aliasQuery": "\"Școala de Ofițeri de Cavalerie\" Ferdinand I elevi buget",
+      "language": "ro",
+      "sources": []
+    },
+    {
+      "qid": "Q30294244",
+      "scope": "institution",
+      "aliasQuery": "\"University of Mascara\" students budget",
+      "language": "en",
+      "sources": [
+        {
+          "url": "https://www.univ-mascara.dz/wp-content/uploads/2026/03/%D9%85%D8%AD%D8%B6%D8%B1-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%B9%D9%84%D9%85%D9%8A-%D9%84%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%B1%D9%82%D9%85-003-%D9%85%D8%A4%D8%B1%D8%AE-%D9%81%D9%8A-15-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2025.pdf",
+          "kind": "institution",
+          "group": "both"
+        },
+        {
+          "url": "https://www.univ-mascara.dz/en/presentation/",
+          "kind": "institution",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q109912391",
+      "scope": "institution",
+      "aliasQuery": "\"STEI Hamfara\" mahasiswa dosen keuangan",
+      "language": "id",
+      "sources": []
+    },
+    {
+      "qid": "Q6121200",
+      "scope": "institution",
+      "aliasQuery": "\"Jadara University\" students faculty budget",
+      "language": "en",
+      "sources": [
+        {
+          "url": "https://www.jadara.edu.jo/images/gmetric/Sustainability%20Report%202024-2025.pdf",
+          "kind": "institution",
+          "group": "both"
+        },
+        {
+          "url": "https://www.jadara.edu.jo/images/gmetric/Sustainability%20Report%202023-2024%20Jadara%20University.pdf",
+          "kind": "institution",
+          "group": "both"
+        },
+        {
+          "url": "https://www.jadara.edu.jo/eng/",
+          "kind": "institution",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q97730681",
+      "scope": "institution",
+      "aliasQuery": "\"广东文艺职业学院\" 在校生 年度质量报告 部门预算",
+      "language": "zh",
+      "sources": [
+        {
+          "url": "https://www.gdla.edu.cn/549/list.htm",
+          "kind": "institution",
+          "group": "both"
+        },
+        {
+          "url": "https://www.gdla.edu.cn/cwk/",
+          "kind": "institution",
+          "group": "finance"
+        },
+        {
+          "url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/guangdong/guangdong%20%2837%29.pdf",
+          "kind": "repository",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q7122708",
+      "scope": "institution",
+      "aliasQuery": "\"Pacific States University\" enrollment financial statements",
+      "language": "en",
+      "sources": [
+        {
+          "url": "https://nces.ed.gov/ipeds/dfr/2025/ReportHTML.aspx?unitId=120838",
+          "kind": "authority",
+          "group": "both"
+        }
+      ]
+    },
+    {
+      "qid": "Q12523479",
+      "scope": "institution",
+      "aliasQuery": "\"Universitas Tulungagung\" dosen mahasiswa aktif",
+      "language": "id",
+      "sources": []
+    },
+    {
+      "qid": "Q1869074",
+      "scope": "institution",
+      "aliasQuery": "\"London School of Business and Finance\" students financial statements",
+      "language": "en",
+      "sources": []
+    }
+  ]
+}

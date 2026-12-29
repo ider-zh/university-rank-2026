@@ -7,10 +7,10 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from scripts.news import sync_live as sync
-from scripts.news.publish_roster import encode, install, receipt, read, publish
-from deploy.news.snapshot import snapshot
-from deploy.news.preflight import leases
+from backend.pipelines.news.discovery import sync_live as sync
+from backend.pipelines.news.discovery.publish_roster import encode, install, receipt, read, publish
+from infra.news.snapshot import snapshot
+from infra.news.preflight import leases
 
 
 class LiveRosterTest(unittest.TestCase):
@@ -64,7 +64,7 @@ class LiveRosterTest(unittest.TestCase):
             self.assertEqual(sync.reconcile(cache=self.cache)[0],"checked")
             self.assertFalse(self.cache.exists())
             self.transport.assert_not_called()
-            with patch("scripts.news.publish_roster.subprocess.run") as remote:
+            with patch("backend.pipelines.news.discovery.publish_roster.subprocess.run") as remote:
                 result = self.result("20251201")
                 manifest,ranking = sync.published(self.live)
                 roster = sync.assemble(self.live,manifest,ranking,dict(result["audit"],release=self.live),result["news"])

@@ -8,13 +8,15 @@ import json
 import math
 import sys
 import unittest
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / 'backend/pipelines/education'))
 import us_edu_update_lib as L
 
-BASE = ROOT / "data/updates/us-edu-20261102"
+DATA = Path(os.getenv("UNIRANK_DATA_ROOT", ROOT))
+BASE = DATA / "data/updates/us-edu-20261102"
 REPORTS = BASE / "reports"
 GENERATED = BASE / "generated"
 SAFETY_ZIP = BASE / "raw/OPE_CSS_Custom_Data_20261218.zip"

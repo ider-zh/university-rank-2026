@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.unirank.net/schemas/school-profile-v1.schema.json",
+  "title": "school-profile-v1",
+  "description": "University introduction and facts box in zh, en and ja. Served at /school-profiles/v1/<release>/<QID>.json. Runtime validation lives in src/lib/school-profile.mjs; this schema is the shared reference for the backend and QA.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "release", "qid", "locales"],
+  "properties": {
+    "schemaVersion": { "const": "school-profile-v1" },
+    "release": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" },
+    "qid": { "type": "string", "pattern": "^Q[1-9]\\d*$" },
+    "locales": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en", "ja"],
+      "properties": {
+        "zh": { "$ref": "#/$defs/locale" },
+        "en": { "$ref": "#/$defs/locale" },
+        "ja": { "$ref": "#/$defs/locale" }
+      }
+    }
+  },
+  "$defs": {
+    "locale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["descriptionMd", "infobox"],
+      "properties": {
+        "descriptionMd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "pattern": "^[^<>]*$",
+          "description": "Paragraphs separated by a blank line; single newline is a hard break; **bold** and *italic* only."
+        },
+        "infobox": {
+          "type": "array",
+          "maxItems": 48,
+          "items": { "$ref": "#/$defs/field" }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "label", "valueMd"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9_]{0,39}$",
+          "description": "Stable English key, lower snake_case. The same key order must be used in zh, en and ja."
+        },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "valueMd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200,
+          "pattern": "^[^<>]*$",
+          "description": "A field keyed `website` must be a bare http(s) URL."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+name: unirank-gateway
+
+services:
+  gateway:
+    image: node:24-bookworm-slim
+    container_name: unirank-api-gateway
+    command: ["node", "/gateway/path-gateway.mjs"]
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      HOST: 0.0.0.0
+      GATEWAY_TRUSTED_PROXIES: ${GATEWAY_TRUSTED_PROXIES:-}
+      NEWS_UPSTREAM: http://unirank-news-api:8787
+      PROFILE_UPSTREAM: http://unirank-profile-api:8788
+      STATUS_UPSTREAM: http://unirank-status-v1:8080
+    volumes:
+      - ../../backend/api/path-gateway.mjs:/gateway/path-gateway.mjs:ro
+      - ../../backend/api/province.mjs:/gateway/province.mjs:ro
+      - ${CAMPUS_UPDATES_DIR:?Set CAMPUS_UPDATES_DIR}:/campus:ro
+    networks: [tunnel]
+    ports: ["127.0.0.1:18789:8787"]
+
+networks:
+  tunnel:
+    external: true
+    name: ${TUNNEL_NETWORK:?Set TUNNEL_NETWORK}

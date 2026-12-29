@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
-import { validManifest, readManifest } from '../src/lib/campus.mjs';
+import { validManifest, readManifest } from '../contracts/campus.mjs';
 
 const RELEASE = 'catalog-test';
 const sha = (data) => createHash('sha256').update(data).digest('hex');
