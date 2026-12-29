@@ -8,6 +8,7 @@ import tempfile
 from dataclasses import asdict
 from pathlib import Path
 
+from backend.pipelines.publication import alumni
 from infra.exchange.bundle import (File, digest, directory, encode, freeze, path, publish,
                                    regular, require, sha)
 from infra.exchange.receiver import Receiver, Review, Stream
@@ -92,10 +93,14 @@ def prepare(source, data_root, approval, sequence=None, commit=None, created=Non
     source = source.resolve()
     with tempfile.TemporaryDirectory(dir=directory(data_root)) as tmp:
         stage = Path(tmp)
-        if "frozen" not in data:
-            subprocess.run(["node", ROOT / "validate-publication.mjs", source], cwd=ROOT, check=True)
-        subprocess.run(["node", Path(__file__).with_name("site-project.mjs"), stage.resolve()], cwd=source,
-                       input=encode(data), check=True)
+        if "alumni" in data:
+            require("frozen" not in data, "ambiguous site source")
+            alumni.stage_snapshot(source, stage, approval, data)
+        else:
+            if "frozen" not in data:
+                subprocess.run(["node", ROOT / "validate-publication.mjs", source], cwd=ROOT, check=True)
+            subprocess.run(["node", Path(__file__).with_name("site-project.mjs"), stage.resolve()], cwd=source,
+                           input=encode(data), check=True)
         names = sorted(p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file())
         files = [File.inspect(stage, name) for name in names]
         raw = manifest(data, files, inspect=inspect)
@@ -138,9 +143,22 @@ class SiteReceiver(Receiver):
         for key, name in (("catalog", "catalog"), ("sample", "release")):
             pointer = regular(path(folder, f"src/data/{name}.json"))
             require(json.loads(pointer.read_bytes()) == {"release": data[key]}, "wrong release pointer")
+        require(("alumni" in data) == any(item.name == alumni.INDEX for item in items),
+                "unexpected alumni partition")
+        if "alumni" in data:
+            require(regular(path(folder, alumni.INDEX)).read_bytes() == alumni.project(folder, data),
+                    "wrong alumni projection")
         return Review(len(items))
 
     def _install(self, db, packet, batch, name):
+        after, _ = decision(self.approval)
+        if "alumni" in after:
+            current = self._read_pointer()
+            require(current and current == after["alumni"]["baseVersion"], "stale alumni base")
+            active = self._stored(db, current)
+            alumni.check_base(path(self.releases, current), self.approval, after,
+                              [item for item in batch.files if item.name != "manifest.json"],
+                              upstream=active.upstream)
         previous = db.execute("SELECT name FROM inbox WHERE seq<? ORDER BY seq DESC LIMIT 1",
                               (batch.last,)).fetchone()
         if previous:
@@ -148,7 +166,6 @@ class SiteReceiver(Receiver):
             raw = regular(path(self.releases, old.version + "/manifest.json")).read_bytes()
             require(digest(raw) == old.version, "damaged withdrawal history")
             before = json.loads(raw)
-            after, _ = decision(self.approval)
             old_set, new_set = set(before["withdrawn"]), set(after["withdrawn"])
             changed = old_set != new_set or set(before.get("restricted", [])) != set(after["restricted"])
             require(before["scope"] == after["scope"] and old_set <= new_set and
