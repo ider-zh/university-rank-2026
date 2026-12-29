@@ -304,7 +304,7 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
       },
       {
         accessorKey: "score",
-        header: zh ? "综合分" : ja ? "総合得点" : "Score",
+        header: ui(locale, "score"),
         cell: ({ getValue }) => (
           <span className="font-semibold tabular-nums">
             {score(getValue<number>(),locale)}
@@ -735,11 +735,11 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
               <thead>
                 <tr>
                   <th className="p-3 text-left">
-                    {zh ? "维度 / 源指标" : ja ? "評価指標" : "Dimension / source metric"}
+                    {zh ? "维度" : ja ? "評価指標" : "Dimension"}
                   </th>
                   {compared.map((u) => (
                     <th key={u.id} className="min-w-40 p-3">
-                      <span>{localizedName(u.names, locale)}</span>
+                      <span lang={localizedText(u.names,locale)?.lang}>{localizedName(u.names, locale)}</span>
                       <button
                         className="ml-2"
                         aria-label={`${zh ? "移除" : ja ? "削除" : "Remove"} ${localizedName(u.names, locale)}`}
@@ -757,7 +757,7 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
                     <td className="p-3">{names[key]}</td>
                     {compared.map((u) => (
                       <td className="p-3 text-center tabular-nums" key={u.id}>
-                        {(u.metrics[key] * 100).toFixed(2)}
+                        {score(u.metrics[key] * 100,locale)}
                       </td>
                     ))}
                   </tr>

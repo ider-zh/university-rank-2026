@@ -19,7 +19,7 @@ test('all three old school routes share the query profile and retain all section
 test('both routes title a ja page with the profile name', () => {
   const component = read('src/components/UniversityDetail.tsx');
   assert.match(component, /profileDisplayName\(schoolProfile, language\b/);
-  assert.match(component, /document.title = .*profileDisplayName/);
+  assert.match(component, /document.title = heroName/);
   assert.match(component, /<SchoolHeader name=\{heroName\}/);
 });
 

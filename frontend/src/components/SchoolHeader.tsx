@@ -11,10 +11,10 @@ export interface Introduction {
   introductions: Partial<Record<Locale | "ja", { text:string }>>;
 }
 
-export default function SchoolHeader({ id, name, englishName, country, locale,
+export default function SchoolHeader({ id, name, nameLanguage, englishName, country, locale,
   website, media,
 }: {
-  id: string; name: string; englishName: string; country: string; locale: Locale | "ja";
+  id: string; name: string; nameLanguage: Locale | "ja"; englishName: string; country: string; locale: Locale | "ja";
   website: string | null;
   media?: UniversityMedia | null;
 }) {
@@ -37,8 +37,8 @@ export default function SchoolHeader({ id, name, englishName, country, locale,
         <div className="flex items-start justify-between gap-5">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs tracking-widest text-white/75">{country}</p>
-            <h1 className="display text-4xl leading-tight [overflow-wrap:anywhere] md:text-5xl">{name}</h1>
-            {zh && <p className="mt-3 text-base text-white/80 md:text-lg">{englishName}</p>}
+            <h1 lang={nameLanguage} className="display text-4xl leading-tight [overflow-wrap:anywhere] md:text-5xl">{name}</h1>
+            {zh && name !== englishName && <p lang="en" className="mt-3 text-base text-white/80 md:text-lg">{englishName}</p>}
           </div>
           <div className="hidden shrink-0 sm:block"><SchoolLogo url={media?.logo?.url} name={name} locale={locale} large /></div>
         </div>

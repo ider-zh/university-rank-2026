@@ -8,7 +8,7 @@ import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
 import Gaokao from './Gaokao';
 import SchoolProfileView from './SchoolProfile';
-import { profileDisplayName, validateRuntimeProfile } from '../lib/school-profile.mjs';
+import { profileDisplayName, profileApiUrl, validateRuntimeProfile } from '../lib/school-profile.mjs';
 import type { SchoolProfile } from '../lib/school-profile-types';
 import { type School, admissionSchools, profilePath } from '../lib/gaokao-schools';
 import { gaokaoAllowed } from '../lib/gaokao-gate.mjs';
@@ -23,7 +23,7 @@ import {
 } from "../lib/catalog-types";
 
 import SiteProvider, { Loading, Retry, useSite } from './Site';
-import { api, asset, optional, prefix, qid, read, validUniversity, type Site } from '../lib/site';
+import { api, asset, getJSON, optional, prefix, qid, read, validUniversity, type Site } from '../lib/site';
 import { score, ui } from '../lib/i18n.mjs';
 
 type Props = { locale:Language };
@@ -98,19 +98,18 @@ function Alumni({ id, language }: {id:string; language:Language}) {
   useEffect(() => {
     if (ref.current) return bindAlumni(ref.current, site, id);
   }, [id, site]);
-  const zh = language==='zh', ja = language==='ja';
   return <section className="border-t border-line py-9">
     <details ref={ref} open data-alumni
       data-locale={language}>
-      <summary className="cursor-pointer py-2 text-lg font-semibold">{zh?'校友与人物':ja?'卒業生と人物':'Alumni & people'}</summary>
+      <summary className="cursor-pointer py-2 text-lg font-semibold">{ui(language,'alumni')}</summary>
       <div data-status role="status" aria-live="polite" className="py-6 text-sm text-muted" />
-      <button data-retry type="button" hidden className="mb-6 rounded border border-line px-4 py-2 text-sm">{zh?'重新加载':ja?'再読み込み':'Try again'}</button>
+      <button data-retry type="button" hidden className="mb-6 rounded border border-line px-4 py-2 text-sm">{ui(language,'retry')}</button>
       <div data-people className="alumni-grid mt-4" />
     </details>
   </section>;
 }
 
-async function loadDetail(site:Site, id:string, locale:Language, signal:AbortSignal) {
+async function loadDetail(site:Site, id:string, signal:AbortSignal) {
   const path = 'universities/' + id;
   const detail = await read<CatalogDetail>(site, path, signal);
   if (detail.release !== site.release || detail.university?.id !== id || !validUniversity(detail.university) ||
@@ -118,7 +117,21 @@ async function loadDetail(site:Site, id:string, locale:Language, signal:AbortSig
         const p = detail.profiles?.[key as Locale];
         return typeof p?.name === 'string' && Array.isArray(p.infobox) && Array.isArray(p.externalRankings);
       })) throw Error('Invalid detail');
+  return detail;
+}
+
+async function liveProfile(id:string, release:string, signal:AbortSignal) {
+  const url = profileApiUrl(browserProfileApiBase(), id, release);
+  const raw = await getJSON<SchoolProfile>(url, signal);
+  const checked = validateRuntimeProfile(raw, {qid:id, release});
+  if (!checked.ok) throw Error('Invalid live profile');
+  return checked.profile;
+}
+
+async function loadSections(site:Site, detail:CatalogDetail, locale:Language, signal:AbortSignal) {
   const {release} = site;
+  const id = detail.university.id;
+  const path = 'universities/' + id;
   let failed = false;
   const section = async <T,>(name:string) => {
     try { return await optional<T>(site, path + '/' + name, signal); }
@@ -144,54 +157,79 @@ async function loadDetail(site:Site, id:string, locale:Language, signal:AbortSig
     const resolve = (img:UniversityMedia['hero']) => img && {...img,url:asset(site,img.url)};
     media = {logo:resolve(images.logo),hero:resolve(images.hero)};
   }
-  return {detail, schoolProfile, overview, introduction, media, school:links.find(s => s.qid === id),
+  return {schoolProfile, overview, introduction, media, school:links.find(s => s.qid === id),
     failed, status:schoolProfile ? 'ok' : raw ? 'invalid' : 'missing'};
 }
 
 function CatalogProfile({ id, locale:language }: Props & {id:string}) {
   const site = useSite();
   const { release } = site;
-  const locale: Locale = language === 'ja' ? 'en' : language;
   const zh = language === 'zh';
-  const [page,setPage] = useState<Awaited<ReturnType<typeof loadDetail>>>();
+  const [data,setData] = useState<CatalogDetail>();
+  const [page,setPage] = useState<Awaited<ReturnType<typeof loadSections>>>();
+  const [live,setLive] = useState<SchoolProfile | null>(null);
   const [error,setError] = useState('');
   const [attempt,retry] = useState(0);
   const reload = () => { setError(''); retry(n => n+1); };
   useEffect(() => {
     const controller = new AbortController();
+    const {signal} = controller;
     document.documentElement.dataset.profileLoad = 'loading';
-    loadDetail(site, id, language, controller.signal).then(value => {
-      if (controller.signal.aborted) return;
-      const {university:u, profiles} = value.detail;
-      document.title = (u.names[language] || profileDisplayName(value.schoolProfile,language,'',u.names.en) ||
-        profiles[locale].name) + ' · UniRank';
-      setPage(value);
-      document.documentElement.dataset.profileLoad = value.status;
-    }).catch(e => { if (!controller.signal.aborted) setError(e.message); });
+    let pending = false;
+    async function refresh() {
+      if (pending || signal.aborted) return;
+      pending = true;
+      try {
+        const profile = await liveProfile(id,release,signal);
+        if (!signal.aborted) setLive(profile);
+      } catch (e) {
+        if (!signal.aborted && e instanceof Error && ['404','410'].includes(e.message)) setLive(null);
+      } finally { pending = false; }
+    }
+    loadDetail(site, id, signal).then(async detail => {
+      if (signal.aborted) return;
+      setData(detail);
+      void refresh();
+      window.addEventListener('unirank:refresh', refresh, {signal});
+      const sections = await loadSections(site,detail,language,signal);
+      if (!signal.aborted) setPage(sections);
+    }).catch(e => { if (!signal.aborted) setError(e.message); });
     return () => controller.abort();
-  }, [site, id, language, attempt]);
+  }, [site, id, language, release, attempt]);
+  const schoolProfile = live ?? page?.schoolProfile ?? null;
+  const shown = data?.profiles[language] ?? data?.profiles.en;
+  const heroName = data && shown && (data.university.names[language] ||
+    (schoolProfile ? profileDisplayName(schoolProfile, language, '', data.university.names.en) : '') ||
+    shown.name);
+  useEffect(() => {
+    if (!heroName) return;
+    const previous = document.title;
+    document.title = heroName + ' · UniRank';
+    return () => {document.title = previous;};
+  }, [heroName]);
+  useEffect(() => {
+    document.documentElement.dataset.profileLoad = live ? 'ok' : page?.status ?? 'loading';
+  }, [live,page]);
   if (error === '404') return <Choose locale={language} />;
   if (error) return <Retry locale={language} retry={reload} />;
-  if (!page) return <Loading locale={language} />;
-  const {detail:data, schoolProfile, overview, media, school, introduction} = page;
+  if (!data || !shown || !heroName) return <Loading locale={language} />;
+  const {overview, media, school, introduction} = page ?? {};
   const u = data.university;
-  const shown = data.profiles[locale];
-  const heroName =
-    (u.names as Record<string, string | undefined>)[language] ||
-    (schoolProfile ? profileDisplayName(schoolProfile, language, '', u.names.en) : '') ||
-    shown.name;
+  const nameLanguage = u.names[language] || (heroName !== u.names.en &&
+    heroName !== data.profiles.en.name && heroName !== profileDisplayName(schoolProfile,'en','',u.names.en))
+    ? language : 'en';
   const country = u.countryCode
     ? new Intl.DisplayNames([language], { type: "region" }).of(u.countryCode)
     : "";
 
   return (
     <>
-      <SchoolHeader name={heroName} id={u.id} englishName={u.names.en} country={country || ""}
+      <SchoolHeader name={heroName} nameLanguage={nameLanguage} id={u.id} englishName={u.names.en} country={country || ""}
         locale={language}
         website={shown.website} media={media} />
       <SchoolProfileView profile={schoolProfile} locale={language}
-        catalog={shown} qid={id} overview={overview} introduction={introduction} />
-      {page.failed && <Retry locale={language} retry={reload} />}
+        catalog={shown} qid={id} overview={overview} introduction={introduction ?? null} />
+      {page?.failed && <Retry locale={language} retry={reload} />}
       {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
         <Gaokao
           school={school}
@@ -210,8 +248,8 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
             {zh ? "五维表现" : language === 'ja' ? "五つの指標" : "Academic profile"}
           </h2>
           <p className="text-xs text-muted">
-            {zh ? "本站名次" : language === 'ja' ? "サイト順位" : "Site rank"} {u.siteRank ?? u.sourceRank} ·{" "}
-            {zh ? "综合分" : language === 'ja' ? "総合スコア" : "Score"} {score(u.sourceScore * 100, language)}
+            {ui(language,'rank')} {u.siteRank ?? u.sourceRank} ·{" "}
+            {ui(language,'score')} {score(u.sourceScore * 100, language)}
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-5">

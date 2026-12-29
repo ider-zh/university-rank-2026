@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
     "check": "astro check",
+    "test:browser": "node tests/browser.mjs",
     "test": "node --test tests/*.test.mjs",
     "build": "astro build",
     "preview": "vite preview --host 0.0.0.0"

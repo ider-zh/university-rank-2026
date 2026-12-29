@@ -18,7 +18,7 @@ test('explicit build/runtime API base wins and trailing slashes are removed', ()
 });
 
 test('production website defaults to the dedicated API host', () => {
-  for (const hostname of ['unirank.net', 'www.unirank.net']) {
+  for (const hostname of ['unirank.net', 'www.unirank.net', 'university-rank-2026.pages.dev']) {
     assert.equal(
       resolveProfileApiBase({}, { hostname }),
       PRODUCTION_API_BASE,

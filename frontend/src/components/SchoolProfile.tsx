@@ -24,21 +24,26 @@ export default function SchoolProfileView({
   introduction: Introduction | null;
 }) {
   const copy = copyFor(locale);
-  const active = profile;
-  const entry = active?.locales[locale] ?? active?.locales.en;
-  const generated = entry?.infobox.length ? entry.infobox : profile?.locales[locale]?.infobox;
+  const entry = profile?.locales[locale];
+  const generated = entry?.infobox;
   const catalogFacts = !generated?.length;
   const fields = catalogFacts ? catalog.infobox.map(f => ({
     key:f.key, label:f.label, valueMd:f.value
   })) : generated;
-  // Show the complete overview once when a localized profile is unavailable.
-  const { paragraphs, language } = overviewText(overview, locale === 'ja' ? 'en' : locale);
-  const intro = introduction?.introductions[locale] || introduction?.introductions.en;
-  const prose = paragraphs.length ? paragraphs : [intro?.text || catalog.description];
-  const text = entry?.descriptionMd ?? prose.join('');
-  const proseLanguage = entry
-    ? locale !== 'en' && entry.descriptionMd === active?.locales.en.descriptionMd ? 'en' : locale
-    : paragraphs.length ? language : intro ? (intro === introduction?.introductions.en ? 'en' : locale) : catalog.descriptionLanguage;
+  const {paragraphs,language} = overviewText(overview, locale);
+  const translated = introduction?.introductions[locale]?.text;
+  const fallback = introduction?.introductions.en?.text;
+  const originalLanguage = catalog.descriptionLanguage || 'en';
+  const fromCatalog = originalLanguage === locale && catalog.description;
+  const [prose,proseLanguage]:[string[],ProfileLocale] = language === locale && paragraphs.length ? [paragraphs,language]
+    : translated ? [[translated],locale]
+    : fromCatalog ? [[fromCatalog],locale]
+    : paragraphs.length ? [paragraphs,language]
+    : fallback ? [[fallback],'en']
+    : [[catalog.description],originalLanguage];
+  const entryLanguage = entry && entry.descriptionMd === profile?.locales.en.descriptionMd ? 'en' : locale;
+  const useProfile = entry && (entryLanguage === locale || proseLanguage !== locale);
+  const text = useProfile ? entry.descriptionMd : prose.join('');
   // Short entries use the full width for facts instead of leaving an empty column.
   const sideBySide = fields.length > 0 && text.length >= (proseLanguage === 'en' ? 1000 : 480);
   const factsLayout = sideBySide ? '' : 'md:grid md:grid-cols-2 xl:grid-cols-3';
@@ -48,6 +53,8 @@ export default function SchoolProfileView({
     <div
       key={field.key}
       data-profile-field={field.key}
+      lang={catalogFacts ? catalog.infobox.find(f => f.key === field.key)?.language
+        : profile?.locales.en.infobox.some(f => f.key === field.key && f.label === field.label && f.valueMd === field.valueMd) ? 'en' : locale}
       className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 border-b border-line/60 px-4 py-3 text-sm leading-6 last:border-b-0"
     >
       <dt className="font-medium text-ink/80">{field.label}</dt>
@@ -70,7 +77,7 @@ export default function SchoolProfileView({
   return (
     <section
       data-school-profile={qid}
-      data-profile-schema={active?.schemaVersion ?? 'catalog'}
+      data-profile-schema={profile?.schemaVersion ?? 'catalog'}
       data-profile-locale={locale} data-facts={catalogFacts ? 'catalog' : 'workflow'}
       lang={locale}
       aria-labelledby="school-intro-heading"
@@ -81,13 +88,13 @@ export default function SchoolProfileView({
           <h2 id="school-intro-heading" className="mb-4 text-lg font-semibold">
             {copy.introHeading}
           </h2>
-          {entry ? <div lang={proseLanguage}><Markdown text={entry.descriptionMd}
+          {useProfile ? <div lang={entryLanguage}><Markdown text={entry.descriptionMd}
             className="max-w-4xl text-sm leading-8 text-ink/90 md:text-base md:leading-8" /></div>
             : <div lang={proseLanguage} className="max-w-4xl space-y-4 text-sm leading-8 text-ink/90 md:text-base md:leading-8">
                 {prose.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
               </div>}
         </div>
-        {fields.length > 0 && <aside className={sideBySide ? 'min-w-0 mt-8 lg:mt-0' : 'min-w-0 mt-8'} lang={catalogFacts && locale==='ja'?'en':locale}>
+        {fields.length > 0 && <aside className={sideBySide ? 'min-w-0 mt-8 lg:mt-0' : 'min-w-0 mt-8'} lang={catalogFacts ? catalog.descriptionLanguage : locale}>
           <div className="border border-line bg-white/70">
             <p className="border-b border-line bg-ink/[0.04] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
               {copy.infoboxHeading}

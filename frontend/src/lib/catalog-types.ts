@@ -21,7 +21,7 @@ export interface InfoboxField {
 export interface CatalogProfile {
   name: string;
   description: string;
-  descriptionLanguage: Locale;
+  descriptionLanguage: Locale | "ja";
   website: string | null;
   wikiUrl: string | null;
   infobox: InfoboxField[];
@@ -31,7 +31,7 @@ export interface CatalogDetail {
   schemaVersion: string;
   release: string;
   university: CatalogUniversity;
-  profiles: Record<Locale, CatalogProfile>;
+  profiles: Record<Locale, CatalogProfile> & {ja?: CatalogProfile};
 }
 export interface Subject {
   id: string;

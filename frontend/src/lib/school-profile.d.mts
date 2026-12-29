@@ -11,6 +11,7 @@ export function copyFor(locale: string): {
   infoboxHeading: string;
   more: string;
 };
+export function profileApiUrl(base:string, id:string, release:string):string;
 export function profileUrl(release: string, qid: string): string;
 export function isProfileLocale(value: string): boolean;
 export function profileDisplayName(

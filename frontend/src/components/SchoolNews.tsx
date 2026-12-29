@@ -271,12 +271,19 @@ function SchoolFeed({ id, locale, apiBase, imageBase }: NewsProps) {
   const [page, setPage] = useState<NewsPage | null>(null);
   useEffect(() => {
     const controller = new AbortController();
-    loadNews(id, apiBase, controller.signal).then(result => {
-      if (!controller.signal.aborted) setPage(result);
-    });
+    let pending = false;
+    async function refresh() {
+      if (pending) return;
+      pending = true;
+      const result = await loadNews(id, apiBase, controller.signal);
+      pending = false;
+      if (result && !controller.signal.aborted) setPage(result);
+    }
+    void refresh();
+    window.addEventListener('unirank:refresh',refresh,{signal:controller.signal});
     return () => controller.abort();
   }, [id, apiBase]);
-  return page && <NewsList {...page} locale={locale} imageBase={imageBase}
+  return page && <NewsList key={JSON.stringify(page)} {...page} locale={locale} imageBase={imageBase}
     loadPage={(cursor, signal) => loadNews(id, apiBase, signal, cursor)} />;
 }
 

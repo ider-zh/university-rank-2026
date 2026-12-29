@@ -1,3 +1,4 @@
+import {ui} from '../lib/i18n.mjs';
 import type { CatalogProfile, Locale } from "../lib/catalog-types";
 
 /**
@@ -78,7 +79,7 @@ export default function Infobox({
             id="rankings-heading"
             className={showFields ? "mb-3 text-sm font-semibold" : "mb-4 text-lg font-semibold"}
           >
-            {zh ? "其他排名" : locale === "ja" ? "その他のランキング" : "Other rankings"}
+            {ui(locale,'other')}
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {profile.externalRankings.map((row) => (

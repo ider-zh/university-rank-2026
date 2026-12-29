@@ -53,6 +53,8 @@ export default function SiteProvider({ locale, children }: { locale: Language; c
         if (current?.version !== next.version) {
           current = next;
           setSite(next);
+        } else {
+          window.dispatchEvent(new Event('unirank:refresh'));
         }
         failures = 0;
         setFailed(false);
