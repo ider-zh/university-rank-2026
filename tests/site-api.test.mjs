@@ -144,7 +144,7 @@ test('site gateway projects rankings, detail, all school sections, admissions an
   const { get, base, host } = await setup(t);
   const meta = await get();
   assert.deepEqual(meta.years, [2026, 2025]);
-  assert.deepEqual(meta.alumniIds, [id]);
+  assert.deepEqual(meta.alumniIds, []);
   assert.equal(meta.display[id][hash], 'clockwise');
   const ranking = await get('rankings');
   assert.deepEqual(ranking.universities[0].names, names);
@@ -163,10 +163,11 @@ test('site gateway projects rankings, detail, all school sections, admissions an
   const institution = (await get(school + '/us')).institutions[0];
   assert.deepEqual(institution.outcomes.median6, { value: 40000, unit: 'USD', reportingYear: '2024' });
   assert.equal(institution.safety[0].metrics[0].value, 0);
-  assert.equal((await get(school + '/alumni')).people[0].relationshipVerified, false);
+  assert.equal((await fetch(base + school + '/alumni')).status, 404);
   assert.equal((await get(school + '/media')).logo.artist, 'Example');
   assert.equal(host + (await get(school + '/campus')).photos[0].url, base + photo.slice(1));
   const credits = await get('credits');
+  assert.deepEqual(credits.alumni, []);
   assert.deepEqual(credits.campusIds, [id]);
   assert.equal(credits.news[0].credit, 'Example');
   assert.equal(credits.articles[id].en, 'https://example.org/en');
@@ -207,7 +208,8 @@ test('exact origins, preflight, HEAD, conditional GET, query and resource bounda
     'gaokao/2026/1-b.json', 'universities/Q0', 'universities/Q9', 'media/%2e%2e%2fprivate.json']) {
     assert.equal((await fetch(base + path)).status, 404, path);
   }
-  for (const url of [sprite, photo, logo, news]) {
+  assert.equal((await fetch(base + sprite.slice(1))).status, 404);
+  for (const url of [photo, logo, news]) {
     const response = await fetch(base + url.slice(1));
     assert.equal(response.status, 200);
     assert.match(response.headers.get('cache-control'), /no-store/);

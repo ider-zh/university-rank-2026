@@ -77,7 +77,7 @@ async function load(root, version, isolated, policy) {
   const json = async name => decode(await bytes(name));
   assert.equal((await json('src/data/catalog.json')).release, catalog);
   assert.equal((await json('src/data/release.json')).release, sample);
-  const data = await createCatalog({ version, release: catalog, sample, members, bytes, json, isolated });
+  const data = await createCatalog({ version, release: catalog, sample, members, bytes, json, isolated, denied });
   return { data, generation: permanent.size, withdrawalWatermark };
 }
 
