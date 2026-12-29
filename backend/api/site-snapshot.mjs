@@ -41,41 +41,48 @@ async function load(root, version, isolated, policy) {
   const raw = await read(root, dir + 'manifest.json', maxSize);
   assert(digest(raw) === version);
   const manifest = decode(raw);
-  const { schema, scope, catalog, sample, files, withdrawalWatermark, withdrawn } = manifest;
+  const { schema, scope, catalog, sample, files, withdrawalWatermark, withdrawn,
+    restricted = isolated ? [] : undefined } = manifest;
   assert(schema === 1 && scope === (isolated ? 'isolated' : 'public'));
   if (!isolated) assert(manifest.rights === 'approved' && manifest.review === 'approved');
   assert(typeof catalog === 'string' && /^catalog-\d{8}T\d{6}Z$/.test(catalog));
   assert(typeof sample === 'string' && /^sample-\d{8}T\d{6}Z$/.test(sample));
-  assert(Number.isSafeInteger(withdrawalWatermark) && withdrawalWatermark >= policy.watermark);
+  assert(Number.isSafeInteger(withdrawalWatermark) && withdrawalWatermark >= 0 && withdrawalWatermark >= policy.watermark);
   assert(Array.isArray(withdrawn) && withdrawn.every(hash));
-  // Retain withdrawals even when a release subsequently fails validation.
+  assert(Array.isArray(restricted) && restricted.every(hash));
+  const pending = new Set(restricted);
+  const permanent = new Set(withdrawn);
+  if (policy.watermark === withdrawalWatermark) assert.deepEqual(pending, policy.restricted);
+  for (const id of policy.withdrawn) assert(permanent.has(id));
+  // A later rights decision can clear a restriction but never a withdrawal.
   policy.watermark = withdrawalWatermark;
-  for (const id of withdrawn) policy.denied.add(id);
+  policy.restricted = pending;
+  policy.withdrawn = permanent;
+  const denied = id => policy.withdrawn.has(id) || policy.restricted.has(id);
 
   const members = new Map();
   assert(Array.isArray(files) && files.length);
   for (const item of files) {
     const { name, sha256, size } = item;
     assert(typeof name === 'string' && /^(?:public|src\/data)\/(?:[\w-]+\/)*[\w-][\w.-]*\.(?:json|png|webp)$/.test(name));
-    assert(!members.has(name) && hash(sha256) && !policy.denied.has(sha256));
+    assert(!members.has(name) && hash(sha256) && !denied(sha256));
     assert(Number.isSafeInteger(size) && size > 0 && size <= maxSize);
     members.set(name, item);
   }
   async function bytes(name) {
     const member = members.get(name);
-    assert(member && !policy.denied.has(member.sha256));
+    assert(member && !denied(member.sha256));
     return read(root, dir + name, member.size, member.sha256);
   }
   const json = async name => decode(await bytes(name));
   assert.equal((await json('src/data/catalog.json')).release, catalog);
   assert.equal((await json('src/data/release.json')).release, sample);
-  const generation = policy.denied.size;
   const data = await createCatalog({ version, release: catalog, sample, members, bytes, json, isolated });
-  return { data, generation, withdrawalWatermark };
+  return { data, generation: permanent.size, withdrawalWatermark };
 }
 
 export function siteSnapshots(root, isolated) {
-  const policy = { watermark: 0, denied: new Set() };
+  const policy = { watermark: -1, withdrawn: new Set(), restricted: new Set() };
   let cached;
   async function current() {
     const { version } = decode(await read(root, 'current.json', 256));
@@ -97,7 +104,7 @@ export function siteSnapshots(root, isolated) {
     const result = !version ? catalog.site : version === active ? await catalog.get(route) : undefined;
     // Never answer from the previous release after an asynchronous read.
     if (await current() !== active || entry !== cached || (version && version !== active)) return { status: 409 };
-    assert(generation === policy.denied.size && withdrawalWatermark === policy.watermark);
+    assert(generation === policy.withdrawn.size && withdrawalWatermark === policy.watermark);
     return result == null ? { status: 404 } : { status: 200, result };
   };
 }

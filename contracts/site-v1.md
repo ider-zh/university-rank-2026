@@ -12,9 +12,10 @@ The trusted publisher validates the complete batch before replacing `current.jso
 | rights, review | Both `approved` for public snapshots |
 | catalog, sample | Release labels matching `src/data/catalog.json` and `src/data/release.json` |
 | withdrawalWatermark, withdrawn | Nonnegative integer and cumulative list of withdrawn SHA-256 digests |
+| restricted | Current restricted SHA-256 digests, required in public snapshots. Only isolated fixtures may omit this array. Any change requires a higher withdrawalWatermark |
 | files | Array of unique `{name,size,sha256}` records relative to the release directory, under `src/data/` or `public/`. Regular files only, up to 64 MiB per file |
 
-The publisher must persist the latest withdrawal list and watermark across rollbacks and restarts. The server checks the pointer on each request, validates the inventory and core indexes at activation, and verifies other members on demand. Never edit a release in place. Reissue a rollback with current withdrawals applied.
+The publisher must persist the latest rights decisions and watermark across rollbacks and restarts. A match in either list blocks the entire snapshot, regardless of file name or media role. Only restrictions can be lifted. The server checks the pointer on each request, validates the inventory and core indexes at activation, and verifies other members on demand. Never edit a release in place. Reissue a rollback with current rights decisions applied.
 
 ## Requests
 

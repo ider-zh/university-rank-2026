@@ -151,11 +151,12 @@ export async function createCatalog({ version, release, sample, members, bytes, 
     const names = {}, articles = {};
     const ids = [...schools.keys()];
     for (let i = 0; i < ids.length; i += 16) {
-      await Promise.all(ids.slice(i, i + 16).map(async id => {
-        const row = await detail(id);
+      const rows = await Promise.all(ids.slice(i, i + 16).map(detail));
+      for (const row of rows) {
+        const id = row.university.id;
         names[id] = row.university.names;
         articles[id] = { en: row.profiles.en.wikiUrl, zh: row.profiles.zh.wikiUrl };
-      }));
+      }
     }
     return { names, articles, media: { release, universities: assets }, news,
       campusIds: ids.filter(id => members.has(campusFile(id))) };
