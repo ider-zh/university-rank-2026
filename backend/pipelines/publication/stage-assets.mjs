@@ -3,7 +3,7 @@ import { copyFileSync, cpSync, lstatSync, mkdirSync, readFileSync, renameSync, w
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { assetFolders, inventory, verifyAssets } from '../../../frontend/scripts/assets.mjs';
+import { assetFolders, inventory, verifyAssets } from './assets.mjs';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 
