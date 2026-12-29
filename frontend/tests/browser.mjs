@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { preview } from 'vite';
 import puppeteer from 'puppeteer-core';
+import { mediaFixture, checkMedia } from './media-browser.mjs';
 import { columns, encodeRow } from '../contracts/gaokao.mjs';
 
 // Intercept the browser's API requests only in this test. Exercise the same
@@ -24,7 +25,7 @@ const names = {zh:'示例学校',en:'Example',ja:'テスト大学'};
 const university = {id,names,countryCode:'CN',continent:'Asia',sourceRank:1,siteRank:1,sourceScore:0.79,
   metrics:{academic:0.79,faculty:0.79,financial:0.79,alumnus:0.79,reputation:0.79}};
 const profiles = Object.fromEntries(Object.entries(names).map(([locale,name]) => [locale,{
-  name,description:'Original text',descriptionLanguage:'en',website:null,wikiUrl:null,infobox:[],externalRankings:[],
+  name,description:'Original text',descriptionLanguage:'en',website:'https://example.org/',wikiUrl:null,infobox:[],externalRankings:[],
 }]));
 const live = {qid:id,release,schemaVersion:'school-profile-v1',locales:{
   en:{descriptionMd:'Live English text.',infobox:[{key:'name',label:'Name',valueMd:names.en}]},
@@ -63,6 +64,7 @@ try {
   browser = await puppeteer.launch({executablePath,headless:true,args:['--disable-background-networking']});
   const page = await browser.newPage();
   const calls = [], errors = [];
+  const media = mediaFixture(origin);
   page.on('pageerror',err=>errors.push(err.message));
   await page.setRequestInterception(true);
   let brokenStage = 0;
@@ -70,6 +72,7 @@ try {
   let withdrawn = false, badSchool = false, removeProfile = false;
   page.on('request',request=>{
     const url = new URL(request.url());
+    if (media.handle(request,url)) return;
     const path = url.pathname;
     if (!path.startsWith('/api/')) {
       if (url.origin !== origin || /^\/(media|news|data|content|school-profiles|us-data|overviews)\//.test(path)) {
@@ -117,6 +120,8 @@ try {
   await page.waitForSelector('#news img');
   assert.equal(await page.$eval('#news img',img=>new URL(img.src).pathname),base+newsImage.path);
   assert(!calls.some(p=>p.includes('/admissions/')||p.includes('/gaokao/')));
+  await checkMedia(page,go,media);
+  await page.setViewport({width:800,height:600});
   await go('/ja/image-credits/#Q1');
   await has('A. Example');
   await has(newsImage.credit);
@@ -128,9 +133,10 @@ try {
   university.countryCode = 'US';
   await go('/en/university/?id=Q1');
   await has('Live English text.');
-  await page.$eval('section[aria-label="US campus safety & student outcomes"]',section=>section.scrollIntoView());
+  await page.$eval('section[aria-label="US campus safety & student outcomes"]',section=>section.scrollIntoView({behavior:'instant'}));
   await page.waitForSelector('[data-campus-safety]');
-  await page.click('[data-campus-safety] summary');
+  await page.focus('[data-campus-safety] summary');
+  await page.keyboard.press('Enter');
   await has('Undisclosed');
   assert.deepEqual(await page.$$eval('[data-campus-safety] dd',nodes=>nodes.map(n=>n.textContent)),['0','Undisclosed']);
   assert(!(await body()).includes('Hidden sentence.'));

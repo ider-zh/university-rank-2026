@@ -3,6 +3,8 @@ import test from 'node:test';
 import { previewApi, readPreviewApi } from '../src/lib/dev-api.mjs';
 
 const news = '/api/v1/schools/Q13371/news';
+const media = '/api/v1/universities/Q13371/';
+const status = '/api/v1/status/social-media';
 const profile = '/api/v1/universities/Q13371/profile?release=catalog-20260913T072051Z';
 async function send(url, method = 'GET', headers = {}) {
   const res = {
@@ -18,6 +20,7 @@ test('preview relays only frontend reads and keeps the raw query and response bo
     headers: { 'Content-Type': 'application/json', 'Set-Cookie': 'test=1', 'Cache-Control': 'no-store' },
   }));
   for (const path of [news, news + '?cursor=a%2Fb%2B%3D', profile, '/api/v1/operations',
+    media+'social', media+'videos', media+'video-series/PL_example-42', status,
     '/api/campus/v1/updates/Q168756', '/api/v1/geo/province']) {
     const res = await send(path, 'GET', { cookie: 'test', authorization: 'test', host: 'test', 'x-forwarded-for': 'test' });
     const [target, options] = request.mock.calls.at(-1).arguments;
@@ -25,7 +28,7 @@ test('preview relays only frontend reads and keeps the raw query and response bo
     assert.equal(options.redirect, 'error');
     assert.deepEqual(options.headers, {});
     assert.deepEqual(res.fields, { 'content-type': 'application/json',
-      ...(path === '/api/v1/operations'
+      ...(path === '/api/v1/operations' || path === status
         ? { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' }
         : { 'cache-control': 'no-store' }) });
     assert.equal(res.body.toString(), '{"v":1}\n');
@@ -62,6 +65,7 @@ test('operations stays private even on upstream cache hits and failures', async 
 test('preview declines other API targets, unsupported queries and writes', async t => {
   const request = t.mock.method(globalThis, 'fetch', async () => assert.fail());
   for (const path of ['/api/other', news + '?url=https://example.org', news + '?cursor=x&extra=y',
+    media+'social?preview=1', media+'videos/extra', media+'video-series/%2e%2e', status+'?debug=1',
     profile + '&release=other', '/api/campus/v1/updates/Q0', '/api/v1/operations/extra']) {
     assert.equal((await send(path)).code, 404);
   }
@@ -107,5 +111,6 @@ test('the static operations panel uses the same origin only in the dev server', 
     end(body) { script = body; },
   }, assert.fail);
   assert.match(script, /fetch\(['"]\/api\/v1\/operations['"]/);
+  assert.match(script, /fetch\(['"]\/api\/v1\/status\/social-media['"]/);
   assert.doesNotMatch(script, /https:\/\/api\.unirank\.net\/api\/v1\/operations/);
 });

@@ -425,6 +425,33 @@ main.addEventListener('click',event=>{
   render();
 });
 
+let media;
+const mediaStates={...flowState,partial:'部分完成|Partial|一部完了',degraded:'运行受限|Degraded|一部制限',
+  error:'错误|Error|エラー',unavailable:states.missing};
+function mediaView(){
+  if(!media)return '';
+  const x=media;
+  const label='社交账号与视频|Social accounts & videos|SNSアカウントと動画';
+  const state=typeof x.state==='string'&&Object.hasOwn(mediaStates,x.state)?x.state:'missing';
+  const timestamp=(label,v)=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT/.test(v)?instant(label,Math.floor(Date.parse(v)/1000)):'';
+  const coverage=progressLine({completed:x.schools_verified,total:x.schools_total},'已核验高校|Verified universities|確認済み大学');
+  return '<section id="social-media"><h2>'+t(label)+'</h2><div class="grid"><div class="card">'+
+    row('<h3>'+t('账号核验|Account verification|アカウント確認')+'</h3>',badge({state},mediaStates[state]))+
+    coverage+readouts((coverage?'':known(x,'schools_verified','已核验高校|Verified universities|確認済み大学')+
+      known(x,'schools_total','高校总数|Universities|大学総数'))+
+      known(x,'accounts_pending','待核验账号|Pending accounts|確認待ち')+known(x,'conflicts','冲突|Conflicts|競合'))+
+    '</div><div class="card"><h3>'+t('视频同步|Video sync|動画同期')+'</h3>'+readouts(
+      known(x,'channels_due','待同步频道|Channels due|同期待ちチャンネル')+known(x,'channels_synced','已同步频道|Channels synced|同期済みチャンネル')+
+      known(x,'videos_new','新增视频|New videos|新着動画')+known(x,'videos_removed','移除视频|Removed videos|削除動画')+
+      known(x,'series_count','系列|Series|シリーズ')+known(x,'errors','错误|Errors|エラー'))+
+    timestamp('最近成功|Last success|最終成功',x.last_success_at)+
+    '</div><div class="card"><h3>'+t('用量与额度|Usage & quotas|利用量と上限')+'</h3>'+readouts(
+      known(x,'search_used','搜索用量|Search usage|検索使用量')+known(x,'search_limit','搜索额度|Search limit|検索上限')+
+      known(x,'read_used','读取用量|Read usage|読み取り使用量')+known(x,'read_limit','读取额度|Read limit|読み取り上限')+
+      known(x,'agent_calls','Agent 调用|Agent calls|エージェント呼び出し')+known(x,'proxy_fallbacks','代理回退|Proxy fallbacks|プロキシ切り替え'))+
+    timestamp('更新时间|Updated|更新日時',x.updated_at)+'</div></div></section>';
+}
+
 function render(){
   const opened=[...main.querySelectorAll('details[open]')].map(el=>el.dataset.list);
   const focusList=document.activeElement?.closest('details[data-list]')?.dataset.list;
@@ -446,7 +473,7 @@ function render(){
       t(loading?'正在读取工作流状态|Loading workflow status|ワークフロー状態を読み込み中':'状态暂不可用|Status unavailable|状態を取得できません')+
       '</h2><p>'+t(loading?'正在连接状态记录。|Connecting to current status records.|最新の状態を取得しています。':
         '状态记录未加载。请重新尝试。|Status records did not load. Retry to check again.|状態を読み込めませんでした。再試行してください。')+
-      '</p>'+(!loading?'<button type="button" class="retry" data-retry>'+t('重新读取|Retry|再読み込み')+'</button>':'')+'</section>';
+      '</p>'+(!loading?'<button type="button" class="retry" data-retry>'+t('重新读取|Retry|再読み込み')+'</button>':'')+'</section><div data-media>'+mediaView()+'</div>';
     return;
   }
   const get=k=>d[k]||{state:'missing'};
@@ -468,7 +495,7 @@ function render(){
       '<p>'+t('成功请求的输入与输出|Input and output of successful requests|成功したリクエストの入出力')+'</p>'):'')+
     '</section><section class="card">'+graph(model)+'</section></div>'+
     '<h2>'+t('内容与数据|Content & data|コンテンツとデータ')+'</h2><div class="grid">'+['news','photos','catalog'].map(k=>content(k,get(k))).join('')+'</div>'+
-    '<h2>'+t('服务与批处理|Services & batches|サービスとバッチ処理')+'</h2><div class="band">'+services.join('')+'</div>'+
+    '<div data-media>'+mediaView()+'</div><h2>'+t('服务与批处理|Services & batches|サービスとバッチ処理')+'</h2><div class="band">'+services.join('')+'</div>'+
     '<div class="grid batches"><section class="card">'+heading('模型调用|Model requests|モデル呼び出し',model)+
     (model.state==='ok'?'<div class="split">'+pair('今日请求|Today|本日',fmt(model.tasks))+pair(success,rate(model))+pair('失败|Failures|失敗',fmt(model.tasks-model.ok))+'</div>'+latest(model):'')+
     '</section><section class="card">'+heading(labels.discovery,disc)+
@@ -495,9 +522,20 @@ function render(){
   }
 }
 
+async function refreshMedia(){
+  try{
+    const res=await fetch('https://api.unirank.net/api/v1/status/social-media',
+      {cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(8000)});
+    const data=res.ok?await res.json():null;
+    media=typeof data?.state==='string'?data:null;
+  }catch{media=null}
+  const target=main.querySelector('[data-media]');
+  if(target)target.innerHTML=mediaView();
+}
 async function refresh(){
   if(isRefreshing)return;
   isRefreshing=true;
+  void refreshMedia();
   if(!snapshot){loadState='loading';render()}
   try{
     const res=await fetch('https://api.unirank.net/api/v1/operations',
