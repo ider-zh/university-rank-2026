@@ -1,7 +1,8 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
-import { reuseDevAssets } from './src/lib/dev-campus.mjs';
+import { readdirSync } from 'node:fs';
+import { previewApi } from './src/lib/dev-api.mjs';
 
 export default defineConfig({
   output: 'static',
@@ -9,10 +10,18 @@ export default defineConfig({
   integrations: [react(), {
     name: 'unirank-preview',
     hooks: {
-      'astro:config:setup': ({ command, config, updateConfig, logger }) => {
-        if (command === 'dev') updateConfig(reuseDevAssets(config.root, logger));
+      'astro:config:setup': ({ command, config, updateConfig }) => {
+        if (command === 'dev') updateConfig({ vite: { plugins: [previewApi(config.root)] } });
+        if (command === 'build') {
+          const files = readdirSync(config.publicDir, { recursive: true, withFileTypes: true });
+          for (const entry of files) {
+            if (entry.isDirectory() ? entry.name === 'system' :
+              entry.isFile() && ['_headers', '_redirects', 'favicon.svg', 'unirank.svg', 'panel.js', 'panel.css', 'status.html'].includes(entry.name)) continue;
+            throw Error('Unexpected public asset: ' + entry.name);
+          }
+        }
       },
     },
   }],
-  vite: { define: { __CAMPUS_QA__: 'false' }, plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss()] },
 });

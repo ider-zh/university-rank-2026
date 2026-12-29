@@ -57,7 +57,7 @@ export function rankUniversities(records, weights = null) {
 }
 
 /**
- * @template {{names:{en:string,zh:string},id:string,countryCode:string|null,continent:string|null}} T
+ * @template {{names:{en:string,zh:string,ja?:string},id:string,countryCode:string|null,continent:string|null}} T
  * @param {T[]} records
  * @param {{query?:string,country?:string,continent?:string}} filters
  * @returns {T[]}
@@ -72,7 +72,7 @@ export function filterUniversities(
       (!country || u.countryCode === country) &&
       (!continent || u.continent === continent) &&
       (!needle ||
-        `${u.names.en} ${u.names.zh} ${u.id}`
+        [u.names.en, u.names.zh, u.id, u.names.ja].join(" ")
           .normalize("NFKC")
           .toLocaleLowerCase()
           .includes(needle)),

@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
-import { browserProfileApiBase } from '../lib/runtime-config.mjs';
+import type { Introduction } from './SchoolHeader';
 import type { CatalogProfile } from '../lib/catalog-types';
-import { copyFor, requestSchoolProfile } from '../lib/school-profile.mjs';
+import { copyFor } from '../lib/school-profile.mjs';
 import type { ProfileLocale, SchoolProfile } from '../lib/school-profile-types';
 import { overviewText, type Overview } from './SchoolOverview';
 import Markdown, { MarkdownLines } from './Markdown';
@@ -15,29 +14,17 @@ const VISIBLE_FIELDS = 8;
 export default function SchoolProfileView({
   profile,
   locale,
-  catalog, qid, release, overview, refresh = false,
+  catalog, qid, overview, introduction,
 }: {
   profile: SchoolProfile | null;
   locale: ProfileLocale;
   catalog: CatalogProfile;
   qid: string;
-  release: string;
   overview: Overview | null | undefined;
-  refresh?: boolean;
+  introduction: Introduction | null;
 }) {
   const copy = copyFor(locale);
-  const [remote, setRemote] = useState<SchoolProfile | null>(null);
-  useEffect(() => {
-    if (!refresh) return;
-    const controller = new AbortController();
-    requestSchoolProfile(browserProfileApiBase(), qid, release, controller.signal, false).then(result => {
-      if (controller.signal.aborted || !result.profile) return;
-      setRemote(result.profile);
-      document.documentElement.dataset.profileLoad = 'ok';
-    });
-    return () => controller.abort();
-  }, [refresh, qid, release]);
-  const active = remote?.qid === qid && remote.release === release ? remote : profile;
+  const active = profile;
   const entry = active?.locales[locale] ?? active?.locales.en;
   const generated = entry?.infobox.length ? entry.infobox : profile?.locales[locale]?.infobox;
   const catalogFacts = !generated?.length;
@@ -46,9 +33,12 @@ export default function SchoolProfileView({
   })) : generated;
   // Show the complete overview once when a localized profile is unavailable.
   const { paragraphs, language } = overviewText(overview, locale === 'ja' ? 'en' : locale);
-  const prose = paragraphs.length ? paragraphs : [catalog.description];
+  const intro = introduction?.introductions[locale] || introduction?.introductions.en;
+  const prose = paragraphs.length ? paragraphs : [intro?.text || catalog.description];
   const text = entry?.descriptionMd ?? prose.join('');
-  const proseLanguage = entry ? locale : paragraphs.length ? language : catalog.descriptionLanguage;
+  const proseLanguage = entry
+    ? locale !== 'en' && entry.descriptionMd === active?.locales.en.descriptionMd ? 'en' : locale
+    : paragraphs.length ? language : intro ? (intro === introduction?.introductions.en ? 'en' : locale) : catalog.descriptionLanguage;
   // Short entries use the full width for facts instead of leaving an empty column.
   const sideBySide = fields.length > 0 && text.length >= (proseLanguage === 'en' ? 1000 : 480);
   const factsLayout = sideBySide ? '' : 'md:grid md:grid-cols-2 xl:grid-cols-3';
@@ -64,7 +54,7 @@ export default function SchoolProfileView({
       <dd className="min-w-0 wrap-anywhere text-muted">
         {catalogFacts ? <span className="whitespace-pre-line">{field.valueMd}</span> : field.key === 'website' ? (
           <a
-            href={field.valueMd}
+            href={/^https?:\/\//i.test(field.valueMd) ? field.valueMd : undefined}
             target="_blank"
             rel="noreferrer"
             className="break-all underline-offset-4 hover:underline"
@@ -91,8 +81,8 @@ export default function SchoolProfileView({
           <h2 id="school-intro-heading" className="mb-4 text-lg font-semibold">
             {copy.introHeading}
           </h2>
-          {entry ? <Markdown text={entry.descriptionMd}
-            className="max-w-4xl text-sm leading-8 text-ink/90 md:text-base md:leading-8" />
+          {entry ? <div lang={proseLanguage}><Markdown text={entry.descriptionMd}
+            className="max-w-4xl text-sm leading-8 text-ink/90 md:text-base md:leading-8" /></div>
             : <div lang={proseLanguage} className="max-w-4xl space-y-4 text-sm leading-8 text-ink/90 md:text-base md:leading-8">
                 {prose.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
               </div>}

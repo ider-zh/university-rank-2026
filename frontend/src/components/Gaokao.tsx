@@ -4,7 +4,6 @@ import { labels, provinceNames, type Language } from '../lib/gaokao-copy';
 import {
   loadProvince,
   schoolCatalog,
-  years,
   type Line,
   type Data,
   type Province,
@@ -22,7 +21,9 @@ import {
   validProvinceChoice,
 } from '../lib/gaokao-gate.mjs';
 import { browserProfileApiBase } from '../lib/runtime-config.mjs';
-import campusCodes from '../data/gaokao-campus-codes.json';
+import { useSite } from './Site';
+import { read } from '../lib/site';
+type CampusCode = {school_id:number; campus_id:number; note:Record<Language,string>};
 import '../styles/gaokao.css';
 
 type Props = {
@@ -46,6 +47,9 @@ export default function Gaokao(props: Props) {
 }
 
 function SchoolLines({ locale, school, profileApiBase }: Props) {
+  const site = useSite();
+  const years = site.years.map(String);
+  const [campusCodes, setCampusCodes] = useState<CampusCode[]>([]);
   const resolvedProfileApiBase = profileApiBase ?? browserProfileApiBase();
   const code = String(school.school_id);
   const t = labels(locale);
@@ -74,18 +78,19 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
     window.dispatchEvent(new Event('unirank:locationchange'));
   }, [query]);
   useEffect(() => {
-    let active = true;
-    schoolCatalog(code)
+    const controller = new AbortController();
+    read<CampusCode[]>(site, 'admissions/campus-codes', controller.signal)
+      .then(value => { if (Array.isArray(value) && !controller.signal.aborted) setCampusCodes(value); })
+      .catch(() => {});
+    schoolCatalog(site, code, controller.signal)
       .then((value) => {
-        if (active) setCatalog(value);
+        if (!controller.signal.aborted) setCatalog(value);
       })
       .catch(() => {
-        if (active) setFailed(true);
+        if (!controller.signal.aborted) setFailed(true);
       });
-    return () => {
-      active = false;
-    };
-  }, [code, attempt]);
+    return () => controller.abort();
+  }, [site, code, attempt]);
 
   const change: Change = (values, replace) => {
     const url = new URL(location.href);
@@ -140,6 +145,7 @@ function SchoolLines({ locale, school, profileApiBase }: Props) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query, catalog, year]);
+  if (catalog && !available.length) return null;
   return (
     <section id="gaokao" className="gaokao" aria-labelledby="g-heading" lang={locale}>
       <div className="g-top">
@@ -204,13 +210,14 @@ function ProvinceView({
   available,
 }: Props & Omit<View, 'province'> & { province?: Province; choices: Province[]; available: Year[] }) {
   const t = labels(locale);
+  const site = useSite();
   const [data, setData] = useState<Data>();
   const [failed, setFailed] = useState(false);
   const [attempt, retry] = useState(0);
   useEffect(() => {
     if (!province) return;
     const controller = new AbortController();
-    loadProvince(year, province, String(school.school_id), school.title, controller.signal)
+    loadProvince(site, year, province, String(school.school_id), school.title, controller.signal)
       .then((result) => {
         if (!controller.signal.aborted) setData(result);
       })
@@ -218,7 +225,7 @@ function ProvinceView({
         if (!controller.signal.aborted) setFailed(true);
       });
     return () => controller.abort();
-  }, [province, school.school_id, school.title, attempt, year]);
+  }, [site, province, school.school_id, school.title, attempt, year]);
 
   const options = useMemo(() => {
     const all = [...(data?.institutions || []), ...(data?.majors || [])];

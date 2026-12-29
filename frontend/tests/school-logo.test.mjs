@@ -24,7 +24,7 @@ test("list logos have responsive larger frames and fill them without cropping", 
 });
 
 test("list placeholders are accessible and header sizes remain unchanged", () => {
-  assert.match(render({ list: true }), /aria-label="Test University: logo unavailable"/);
+  assert.match(render({ list: true }), /aria-label="Test University logo"/);
   assert.match(render({}), /size-10 p-1\.5/);
   assert.match(render({ large: true }), /size-28 p-4 md:size-36 md:p-6/);
 });

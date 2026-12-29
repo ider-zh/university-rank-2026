@@ -1,26 +1,31 @@
+import { read, asset, qid, type Site } from '../lib/site';
+import { localizedText, ui } from '../lib/i18n.mjs';
+
 interface AlumniPayload {
   release: string;
+  universityId:string;
   sprite: { url: string; width: number; height: number } | null;
-  people: { id: string; names: { en: string; zh: string }; description: string; rect: { x: number; y: number; width: number; height: number } }[];
+  people: { id: string; names: { en: string; zh: string }; description?: string; descriptionLanguage?:string; relationshipVerified?:boolean; rect: { x: number; y: number; width: number; height: number } }[];
 }
 
-export function bindAlumni(details: HTMLDetailsElement) {
+export function bindAlumni(details: HTMLDetailsElement, site: Site, id:string) {
   const controller = new AbortController();
   const status = details.querySelector<HTMLElement>('[data-status]')!;
   const grid = details.querySelector<HTMLElement>('[data-people]')!;
   const retry = details.querySelector<HTMLButtonElement>('[data-retry]')!;
-  const zh = details.dataset.locale === 'zh';
+  const locale = details.dataset.locale;
   let state: 'idle' | 'loading' | 'loaded' = 'idle';
   async function load() {
     if (state !== 'idle') return;
     state = 'loading';
     retry.hidden = true;
-    status.textContent = zh ? '正在加载人物故事…' : 'Loading people…';
+    status.textContent = ui(locale,'loadingPeople');
     try {
-      const response = await fetch(details.dataset.url!, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data: AlumniPayload = await response.json();
-      if (data.release !== details.dataset.release || !Array.isArray(data.people)) throw new Error('Invalid alumni release');
+      const data = await read<AlumniPayload>(site, 'universities/' + id + '/alumni', controller.signal);
+      if (data.release !== site.sample || data.universityId !== id || !Array.isArray(data.people) ||
+          !data.people.every(person => qid.test(person.id))) throw Error('Invalid alumni');
+      if (!data.people.length) { details.hidden = true; return; }
+      if (data.sprite) data.sprite.url = asset(site, data.sprite.url);
       let imageAvailable = false;
       if (data.sprite) {
         const image = new Image();
@@ -30,7 +35,10 @@ export function bindAlumni(details: HTMLDetailsElement) {
           imageAvailable = true;
         } catch { /* Keep names and links usable when the image cannot load. */ }
       }
-      const cards = data.people.map(person => {
+      if (controller.signal.aborted) return;
+      const cards = data.people.flatMap(person => {
+        const label = localizedText(person.names, locale);
+        if (!label) return [];
         const card = document.createElement('article');
         card.className = 'alumni-card';
         const portrait = document.createElement('div');
@@ -41,25 +49,31 @@ export function bindAlumni(details: HTMLDetailsElement) {
           portrait.style.backgroundSize = `${data.sprite.width}px ${data.sprite.height}px`;
           portrait.style.backgroundPosition = `-${person.rect.x}px -${person.rect.y}px`;
         } else {
-          portrait.textContent = (zh ? person.names.zh : person.names.en).slice(0, 1);
+          portrait.textContent = label.text.slice(0, 1);
           portrait.style.display = 'grid';
           portrait.style.placeItems = 'center';
           portrait.style.fontSize = '32px';
         }
         const name = document.createElement('a');
         name.href = `https://www.wikidata.org/wiki/${encodeURIComponent(person.id)}`;
-        name.textContent = zh ? person.names.zh : person.names.en;
+        name.textContent = label.text;
+        name.lang = label.lang;
         name.target = '_blank';
         name.rel = 'noreferrer';
         card.append(portrait, name);
-        return card;
+        if (person.relationshipVerified && person.description && person.descriptionLanguage === locale) {
+          const summary = document.createElement('p');
+          summary.textContent = person.description;
+          card.append(summary);
+        }
+        return [card];
       });
       grid.replaceChildren(...cards);
-      status.textContent = data.people.length === 0 ? (zh ? '暂无可用人物样本。' : 'No people available yet.')
-        : imageAvailable ? '' : (zh ? '照片暂不可用，人物信息仍可查看。' : 'Photos are unavailable. You can still explore the people below.');
+      status.textContent = '';
       state = 'loaded';
     } catch {
-      status.textContent = zh ? '加载未完成，请重试。' : 'Unable to load. Please try again.';
+      if (controller.signal.aborted) return;
+      status.textContent = '';
       retry.hidden = false;
       state = 'idle';
     }

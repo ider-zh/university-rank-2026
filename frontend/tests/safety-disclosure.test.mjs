@@ -24,9 +24,17 @@ test('campus safety uses a native disclosure closed by default',()=>{
  assert.match(summary.getText(ast),/收起/);
 });
 
-test('filters, counts, definitions and sources fold together; earnings stay outside',()=>{
+test('filters, counts and reported years fold together; earnings stay outside',()=>{
  const text=panels[0].getText(ast);
- for(const marker of ['campusOptions.map','years.map','geographies','categories','rows.flatMap','历史报告数量','sources.safetyArchive'])assert.ok(text.includes(marker),marker);
+ for(const marker of ['campusOptions.map','years.map','geographies','categories','rows.flatMap',"t('reports')","t('year')"])assert.ok(text.includes(marker),marker);
  assert.ok(!text.includes('institution.outcomes'));
- assert.ok(source.includes('institution.outcomes'));
+ assert.ok(source.includes('institution?.outcomes'));
+});
+
+test('missing observations, explicit zero, units and private identifiers stay distinct', () => {
+  assert.match(source,/Number\.isFinite\(m.value\)/);
+  assert.match(source,/m.value===null\?t\('missing'\)/);
+  assert.match(source,/m.reportingYear/);
+  assert.match(source,/currency:'USD'/);
+  assert.doesNotMatch(source,/unitid|sourceFile|mappingVersion|safetyArchive|薪资保证|安全评分/i);
 });

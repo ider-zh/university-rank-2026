@@ -1,1 +1,7 @@
 /data/gaokao-trend/*  /zh/  302
+/zh/university/:id/  /zh/university/  200
+/zh/university/:id  /zh/university/  200
+/en/university/:id/  /en/university/  200
+/en/university/:id  /en/university/  200
+/ja/university/:id/  /ja/university/  200
+/ja/university/:id  /ja/university/  200

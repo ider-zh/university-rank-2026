@@ -1,4 +1,3 @@
-import { profileApiUrl, profileUrl, validateRuntimeProfile, validateSchoolProfile } from '../../contracts/school-profile.mjs';
 export * from '../../contracts/school-profile.mjs';
 
 export const profileCopy = {
@@ -42,24 +41,4 @@ export function profileDisplayName(profile, locale, catalogName, englishName) {
     if (letters(gloss[2]) && letters(gloss[2]) === letters(englishName)) return gloss[1].trim();
   }
   return name;
-}
-
-export async function requestSchoolProfile(apiBase, id, release, signal, staticFallback = true) {
-  let status = 'missing';
-  for (const viaApi of staticFallback ? [true, false] : [true]) {
-    if (signal.aborted) break;
-    try {
-      const url = viaApi ? profileApiUrl(apiBase, id, release) : profileUrl(release, id);
-      const response = await fetch(url, {signal: AbortSignal.any([signal, AbortSignal.timeout(8000)])});
-      if (!response.ok) continue;
-      const value = await response.json();
-      const result = viaApi ? validateRuntimeProfile(value, {qid:id, release})
-        : validateSchoolProfile(value, {qid:id, release}, {fallbackLocale:'en'});
-      if (result.ok) return {status:'ok', profile:result.profile};
-      status = 'invalid';
-    } catch {
-      if (signal.aborted) break;
-    }
-  }
-  return { status, profile:null };
 }

@@ -54,7 +54,7 @@ export async function loadNews(id: string, apiBase: string, signal: AbortSignal,
   try {
     const query = cursor ? '?' + new URLSearchParams({ cursor }) : '';
     const response = await fetch(base + '/api/v1/schools/' + id + '/news' + query, {
-      signal, mode: 'cors', cache: 'no-store', credentials: 'omit', redirect: 'error',
+      signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]), mode: 'cors', cache: 'no-store', credentials: 'omit', redirect: 'error',
     });
     if (!response.ok) return null;
     const data = await response.json();
@@ -141,8 +141,9 @@ function licensed(item: NewsItem) {
     && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s]+$/.test(image.source);
 }
 
-export function NewsList({ items, locale, nextCursor, loadPage }: NewsPage & {
+export function NewsList({ items, locale, nextCursor, loadPage, imageBase }: NewsPage & {
   locale: NewsLocale;
+  imageBase?: string;
   loadPage?: (cursor: string, signal: AbortSignal) => Promise<NewsPage | null>;
 }) {
   const now = useLocalDay();
@@ -176,7 +177,7 @@ export function NewsList({ items, locale, nextCursor, loadPage }: NewsPage & {
   // Keep the featured image and the #news scroll target tied to the first page.
   const candidate = items.find(licensed);
   const [loaded, setLoaded] = useState('');
-  const path = candidate?.image?.path;
+  const path = imageBase && candidate?.image ? imageBase + candidate.image.path.slice(1) : undefined;
   useEffect(() => {
     if (!path) return;
     const preview = new Image();
@@ -264,9 +265,9 @@ export function NewsList({ items, locale, nextCursor, loadPage }: NewsPage & {
   );
 }
 
-type NewsProps = { id: string; locale: NewsLocale; apiBase?: string };
+type NewsProps = { id: string; locale: NewsLocale; apiBase: string; imageBase:string };
 
-function SchoolFeed({ id, locale, apiBase = 'https://api.unirank.net' }: NewsProps) {
+function SchoolFeed({ id, locale, apiBase, imageBase }: NewsProps) {
   const [page, setPage] = useState<NewsPage | null>(null);
   useEffect(() => {
     const controller = new AbortController();
@@ -275,7 +276,7 @@ function SchoolFeed({ id, locale, apiBase = 'https://api.unirank.net' }: NewsPro
     });
     return () => controller.abort();
   }, [id, apiBase]);
-  return page && <NewsList {...page} locale={locale}
+  return page && <NewsList {...page} locale={locale} imageBase={imageBase}
     loadPage={(cursor, signal) => loadNews(id, apiBase, signal, cursor)} />;
 }
 

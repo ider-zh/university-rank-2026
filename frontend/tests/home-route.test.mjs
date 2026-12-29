@@ -16,6 +16,8 @@ test('localized routes serve all three languages using the shared homepage', () 
   assert.deepEqual([...SITE_LOCALES], ['zh', 'en', 'ja']);
   assert.match(route, /return SITE_LOCALES\.map\(locale => \(\{ params: \{ locale \} \}\)\)/);
   assert.match(route, /<HomePage locale=\{locale\}/);
-  assert.match(home, /<Rankings[\s]*locale=\{locale\}/);
+  assert.match(home, /<Home locale=\{locale\}/);
+  const collection = readFileSync(new URL('../src/components/Collection.tsx', import.meta.url), 'utf8');
+  assert.match(collection, /<Rankings locale=\{locale\}/);
   assert.match(home, /client:load/);
 });

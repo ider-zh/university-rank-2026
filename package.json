@@ -4,8 +4,6 @@
   "type": "module",
   "scripts": {
     "dev": "npm --prefix frontend run dev --",
-    "dev:sample": "npm --prefix frontend run dev:sample",
-    "test:sample": "npm run contracts:check && npm --prefix frontend run test:sample",
     "build": "npm --prefix frontend run build --",
     "preview": "npm --prefix frontend run preview --",
     "api:profile": "npm --prefix backend run api:profile",
@@ -27,7 +25,6 @@
     "test:backend": "npm run test:node && npm run test:python",
     "contracts:check": "node sync-contracts.mjs --check",
     "contracts:sync": "node sync-contracts.mjs",
-    "frontend:stage": "node stage-frontend.mjs",
     "test:node": "node --test \"tests/**/*.test.mjs\" \"backend/**/*.test.mjs\"",
     "test:python": "python -m pytest -o pythonpath=tests --import-mode=importlib tests backend baseline/tests qa/tests"
   },

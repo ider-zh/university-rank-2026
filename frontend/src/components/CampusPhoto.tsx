@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { campusDisplay } from '../lib/campus-display.mjs';
+import { useSite } from './Site';
 
 type Props = ComponentProps<'img'> & {
   school: string;
@@ -9,7 +9,7 @@ type Props = ComponentProps<'img'> & {
 
 // Swap the rendered axes, keeping the original WebP and its intrinsic dimensions.
 export default function CampusPhoto({ school, digest, frame, ...image }: Props) {
-  if (campusDisplay(school, digest) !== 'clockwise') return <img {...image} />;
+  if (useSite().display[school]?.[digest ?? ""] !== 'clockwise') return <img {...image} />;
   const cover = frame === 'cover';
   return <span className={image.className} style={{
     display: 'block', position: cover ? 'absolute' : 'relative', overflow: 'hidden',

@@ -11,7 +11,7 @@ export default function Infobox({
   mode = "full",
 }: {
   profile: CatalogProfile;
-  locale: Locale;
+  locale: Locale | "ja";
   mode?: "full" | "rankings-only";
 }) {
   const showFields = mode === "full" && profile.infobox.length > 0;
@@ -78,7 +78,7 @@ export default function Infobox({
             id="rankings-heading"
             className={showFields ? "mb-3 text-sm font-semibold" : "mb-4 text-lg font-semibold"}
           >
-            {zh ? "其他排名" : "Other rankings"}
+            {zh ? "其他排名" : locale === "ja" ? "その他のランキング" : "Other rankings"}
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {profile.externalRankings.map((row) => (

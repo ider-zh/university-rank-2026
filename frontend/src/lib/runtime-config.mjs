@@ -2,7 +2,7 @@
 // production hostname gets the dedicated API host; local previews stay
 // same-origin so they do not accidentally depend on or mutate production.
 export const PRODUCTION_API_BASE = 'https://api.unirank.net';
-const PRODUCTION_HOSTS = new Set(['unirank.net', 'www.unirank.net']);
+const PRODUCTION_HOSTS = new Set(['unirank.net', 'www.unirank.net', 'university-rank-2026.pages.dev']);
 
 function normalizeBase(value) {
   return typeof value === 'string' ? value.trim().replace(/\/+$/, '') : '';

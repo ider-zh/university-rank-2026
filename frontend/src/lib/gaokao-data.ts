@@ -1,3 +1,4 @@
+import { read, type Site } from './site';
 import { decodeRows } from '../../contracts/gaokao.mjs';
 
 export interface Province {
@@ -32,31 +33,10 @@ export interface Line {
   group_line?: number;
 }
 export type Data = { institutions: Line[]; majors: Line[] };
-export type Year = '2025' | '2026';
+export type Year = string;
 export type Catalog = Record<Year, Province[]>;
-const schoolProvinces = new Map<Year, Promise<Record<string, number[]>>>();
-
-// A school only has records in some provinces. Load the side file once so the
-// school entry can offer exactly the provinces that can return rows.
-export function loadSchoolProvinces(year: Year): Promise<Record<string, number[]>> {
-  let pending = schoolProvinces.get(year);
-  if (!pending) {
-    pending = fetch(`/data/gaokao-${year}/school-provinces.json`)
-      .then((response) => {
-        if (!response.ok) throw Error('HTTP ' + response.status);
-        return response.json();
-      })
-      .then((body) => body.schools as Record<string, number[]>)
-      .catch((error) => {
-        schoolProvinces.delete(year);
-        throw error;
-      });
-    schoolProvinces.set(year, pending);
-  }
-  return pending;
-}
-
 export async function loadProvince(
+  site: Site,
   year: Year,
   p: Province,
   school: string,
@@ -66,9 +46,7 @@ export async function loadProvince(
   const files = p.files.filter((f) => !f.schoolIds || f.schoolIds.includes(school));
   const parts = await Promise.all(
     files.map(async ({ file }) => {
-      const response = await fetch(`/data/gaokao-${year}/` + file, { signal });
-      if (!response.ok) throw Error('HTTP ' + response.status);
-      const shard = await response.json();
+      const shard = await read<{ id:number; schools:Record<string,string> }>(site, 'gaokao/' + year + '/' + file, signal);
       if (shard.id !== p.id || shard.schools[school] !== title) throw Error('School or province mismatch');
       return {
         institutions: decodeRows(shard, 'institutions', school) as Line[],
@@ -81,18 +59,15 @@ export async function loadProvince(
   return { institutions: sorted('institutions'), majors: sorted('majors') };
 }
 
-export const years: Year[] = ['2026', '2025'];
-export async function schoolCatalog(school: string): Promise<Catalog> {
-  const entries = await Promise.all(
-    years.map(async (year) => {
-      const available = (await loadSchoolProvinces(year))[school];
-      if (!available?.length) return [year, []];
-      const response = await fetch('/data/gaokao-' + year + '/index.json');
-      if (!response.ok) throw Error('HTTP ' + response.status);
-      const body = await response.json();
-      if (String(body.year) !== year) throw Error('Year mismatch');
-      return [year, body.provinces.filter((p: Province) => available.includes(p.id))];
-    })
-  );
-  return Object.fromEntries(entries) as Catalog;
+export async function schoolCatalog(site: Site, school: string, signal: AbortSignal): Promise<Catalog> {
+  const entries = await Promise.all(site.years.map(async year => {
+    const base = 'gaokao/' + year + '/';
+    const {schools} = await read<{schools:Record<string,number[]>}>(site, base + 'school-provinces.json', signal);
+    const available = schools[school];
+    if (!available?.length) return [year, []];
+    const body = await read<{year:number; provinces:Province[]}>(site, base + 'index.json', signal);
+    if (Number(body.year) !== year) throw Error('Year mismatch');
+    return [year, body.provinces.filter(p => available.includes(p.id))];
+  }));
+  return Object.fromEntries(entries);
 }

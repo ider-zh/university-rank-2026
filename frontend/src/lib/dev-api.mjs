@@ -6,6 +6,7 @@ const privateHeaders = { 'cache-control': 'private, no-store', 'x-robots-tag': '
 // Match the raw target before constructing an upstream URL. Only the two
 // query parameters used by the frontend are accepted, with encoding intact.
 const reads = [
+  /^\/api\/v1\/site(?:\/[a-f0-9]{64}\/(?!.*\.\.)[\w./-]+)?$/,
   /^\/api\/v1\/schools\/Q[1-9]\d{0,14}\/news(?:\?cursor=(?:[\w.+*-]|%[\da-fA-F]{2}){1,2048})?$/,
   /^\/api\/v1\/universities\/Q[1-9]\d{0,14}\/profile(?:\?release=[A-Za-z0-9][\w.-]{0,63})?$/,
   /^\/api\/campus\/v1\/updates\/Q[1-9]\d{0,14}$/,
@@ -17,7 +18,6 @@ const responseHeaders = ['content-type', 'cache-control', 'etag', 'last-modified
 export async function readPreviewApi(req, res, next) {
   if (!req.url.startsWith('/api/')) return next();
   const policy = req.url.split('?')[0] === operations ? privateHeaders : {};
-  if (process.env.UNIRANK_SAMPLE_DIR) return res.writeHead(404, { 'cache-control': 'no-store', ...policy }).end();
   if (req.url !== operations && !reads.some(route => route.test(req.url))) {
     return res.writeHead(404, { 'cache-control': 'no-store', ...policy }).end();
   }
@@ -48,6 +48,7 @@ export function previewApi(root) {
   return {
     name: 'unirank-preview-api',
     configureServer(server) {
+      server.middlewares.use(schoolRoute);
       server.middlewares.use(readPreviewApi);
       // Public files bypass Vite transforms. Keep the production panel intact
       // and mirror its extensionless URL on the development server.
@@ -70,4 +71,9 @@ export function previewApi(root) {
       });
     },
   };
+}
+
+export function schoolRoute(req, _res, next) {
+  req.url = req.url.replace(/^(\/(?:zh|ja|en)\/university\/)Q[1-9]\d*\/?(?=\?|$)/, '$1');
+  next();
 }

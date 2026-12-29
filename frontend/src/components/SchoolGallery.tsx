@@ -1,19 +1,10 @@
 import CampusPhoto from './CampusPhoto';
-import { campusDisplay } from '../lib/campus-display.mjs';
+import { useSite, Retry } from './Site';
+import { baseAlbum, liveAlbum, type Photo, type Album as Manifest } from '../lib/album';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { mergeCampusUpdates, readManifest, captionFor } from '../../contracts/campus.mjs';
+import { captionFor } from '../../contracts/campus.mjs';
 import { nearbyCredit } from '../lib/nearby-credits.mjs';
 import type { Locale } from '../lib/catalog-types';
-
-type Photo = {
-  streamed?: boolean;
-  hash: string;
-  width: number;
-  height: number;
-  url: string;
-  caption: (string | null)[];
-};
-type Manifest = { preview?: boolean; release: string; id: string; photos: Photo[] };
 
 const playback = {
   zh: {pause: '暂停轮播', play: '播放轮播'},
@@ -34,9 +25,11 @@ export default function SchoolGallery(props: GalleryProps) {
   return <Album key={props.id + ':' + props.release} {...props} />;
 }
 
-function Album({ id, locale, release }: GalleryProps) {
+function Album({ id, locale }: GalleryProps) {
+  const site = useSite();
+  const [attempt,retry] = useState(0);
+  const [error,setError] = useState(false);
   const [manifest, setManifest] = useState<Manifest | null>(null);
-  const [localOnly, setLocalOnly] = useState<Set<string>>(() => new Set());
   const storageKey = `unirank-gallery:index:${id}`;
   const [position, setIndex] = useState(() => {
     // The stored position may be in a later update, beyond the static album.
@@ -71,7 +64,6 @@ function Album({ id, locale, release }: GalleryProps) {
   const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const t = labels[locale];
   const captionIndex = locale === 'zh' ? 0 : locale === 'ja' ? 2 : 1;
-  const apiBase = import.meta.env.PUBLIC_CAMPUS_API_BASE ?? '';
 
   // Capture only for asynchronous replacement or removal, never for a
   // carousel advance. A school change unmounts this Album and its snapshot.
@@ -112,65 +104,47 @@ function Album({ id, locale, release }: GalleryProps) {
   useEffect(() => {
     if (!/^Q[1-9]\d*$/.test(id)) return;
     const controller = new AbortController();
-    let cancelled = false;
-    // API first; a 404 / SPA HTML fallback / non-JSON body on either source
-    // resolves to null, and the gallery simply stays hidden (no "no photos"
-    // placeholder for schools that have never been discovered).
-    // The shared gateway publishes updates alongside a static base album.
-    const sameOrigin = import.meta.env.DEV && apiBase === '/';
-    const sources = apiBase && !sameOrigin
-      ? [`${apiBase}/api/campus/v1/albums/${id}/manifest`, `/media/${release}/campus/${id}.json`]
-      : [`/media/${release}/campus/${id}.json`];
-    async function load() {
-      for (const url of sources) {
-        if (cancelled) return;
-        try {
-          const response = await fetch(url, { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]), credentials: 'omit' });
-          const value = await readManifest(response, id, release, import.meta.env.DEV);
-          if (cancelled) return;
-          if (value) {
-            base = value;
-            setManifest(value);
-            return;
-          }
-        } catch { /* fall through to the next source */ }
+    const {signal} = controller;
+    let base: Manifest | null | undefined;
+    let pending = false;
+    let failures = 0;
+    let timer: number;
+    async function refresh() {
+      clearTimeout(timer);
+      if (pending || signal.aborted || document.hidden) return;
+      pending = true;
+      try {
+        if (base === undefined) {
+          base = await baseAlbum(site, id, signal);
+          if (signal.aborted) return;
+          setManifest(base);
+          setError(false);
+        }
+        const {album} = await liveAlbum(site,id,base,signal);
+        if (!signal.aborted) {
+          rememberFocus();
+          setManifest(album);
+          failures = 0;
+        }
+      } catch {
+        if (!signal.aborted && base === undefined) setError(true);
+        failures++;
+      } finally {
+        pending = false;
+        if (!signal.aborted && !document.hidden && failures < 4)
+          timer = window.setTimeout(refresh, 60000 * 2 ** failures);
       }
     }
-    let base: Manifest | null = null;
-    let busy = false;
-    async function refresh() {
-      if (busy || cancelled || base?.preview || document.hidden) return;
-      busy = true;
-      try {
-        const origin = sameOrigin ? '' : apiBase || 'https://api.unirank.net';
-        const response = await fetch(origin+'/api/campus/v1/updates/'+id, {
-          credentials:'omit', cache:'no-store', signal:AbortSignal.any([controller.signal,AbortSignal.timeout(10000)])
-        });
-        if (response.status === 404 && !cancelled) {
-          rememberFocus();
-          setManifest(base);
-        }
-        if (!response.ok) return;
-        const delta = await response.json();
-        if (!cancelled) {
-          rememberFocus();
-          setManifest(mergeCampusUpdates(base,delta,id,release));
-        }
-      } catch { /* keep the last valid gallery */ }
-      finally { busy = false; }
-    }
-    void load().then(refresh);
-    const timer = window.setInterval(refresh, 60000);
+    void refresh();
     document.addEventListener('visibilitychange',refresh);
     return () => {
-      cancelled = true;
-      window.clearInterval(timer);
+      clearTimeout(timer);
       document.removeEventListener('visibilitychange',refresh);
       controller.abort();
     };
-  }, [id, release, apiBase]);
+  }, [id, site, attempt]);
 
-  const photos = manifest?.photos.filter(photo => !failed.has(photo.hash) && campusDisplay(id, photo.hash) !== 'omit') ?? [];
+  const photos = manifest?.photos.filter(photo => !failed.has(photo.hash) && site.display[id]?.[photo.hash] !== 'omit') ?? [];
 
   const count = photos.length;
   const index = Math.max(0, Math.min(position, count - 1));
@@ -274,9 +248,9 @@ function Album({ id, locale, release }: GalleryProps) {
     strip.scrollBy({ left: offset + (node.offsetWidth - strip.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
   }, [index, photos.length]);
 
-  if (!current) return null;
+  if (!current) return error ? <Retry locale={locale} retry={() => retry(n=>n+1)} /> : null;
   const overlayLayout = 'gap-x-6 gap-y-1 sm:flex sm:flex-wrap sm:items-baseline sm:justify-between sm:px-6 sm:pb-5 sm:pt-12';
-  const credits = photos.map(photo => nearbyCredit(id, photo.hash, locale));
+  const credits = photos.map(photo => nearbyCredit(site.nearby, id, photo.hash, locale));
   const credit = credits[index];
   // A single grid cell sizes to this album's longest credit at the current
   // width and language. Only the visible work gets links or accessible text.
@@ -297,15 +271,11 @@ function Album({ id, locale, release }: GalleryProps) {
   const go = (next: number) => setIndex((next + count) % count);
 
   function imageProps(photo: Photo) {
-    const cdn = photo.streamed || (id === 'Q13371' && !manifest?.preview && !localOnly.has(photo.url));
     return {
-      src: cdn ? `https://cdn.knogen.com:10444/buckets/unirank-campus/${id}/${photo.hash}.webp` : photo.url,
+      src:photo.url,
       onError: () => {
-        if (cdn && !photo.streamed) setLocalOnly(previous => new Set(previous).add(photo.url));
-        else {
-          rememberFocus();
-          setFailed(previous => new Set(previous).add(photo.hash));
-        }
+        rememberFocus();
+        setFailed(previous => new Set(previous).add(photo.hash));
       },
     };
   }

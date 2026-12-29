@@ -4,7 +4,7 @@ export type Metric =
 export type Weights = Record<Metric, number>;
 export interface CatalogUniversity {
   id: string;
-  names: Record<Locale, string>;
+  names: Record<Locale, string> & { ja?: string };
   countryCode: string | null;
   continent: string | null;
   sourceRank: number;
@@ -30,7 +30,6 @@ export interface CatalogProfile {
 export interface CatalogDetail {
   schemaVersion: string;
   release: string;
-  sourceSnapshot: string;
   university: CatalogUniversity;
   profiles: Record<Locale, CatalogProfile>;
 }

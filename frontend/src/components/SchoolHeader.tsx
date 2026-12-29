@@ -1,5 +1,5 @@
 import CampusPhoto from './CampusPhoto';
-import { campusDisplay } from '../lib/campus-display.mjs';
+import { useSite } from './Site';
 import { useState } from "react";
 import SchoolLogo from "./SchoolLogo";
 import { coverCredit } from "../lib/nearby-credits.mjs";
@@ -8,28 +8,22 @@ import type { Locale, UniversityMedia } from "../lib/catalog-types";
 export interface Introduction {
   release: string;
   id: string;
-  sourceSnapshot: string;
-  introductions: Record<Locale, { text: string; sources: string[] }>;
-  sourceUrls: string[];
+  introductions: Partial<Record<Locale | "ja", { text:string }>>;
 }
 
 export default function SchoolHeader({ id, name, englishName, country, locale,
-  description, descriptionLanguage, website, media, introduction, polishedSummary,
-  showSummary = true,
+  website, media,
 }: {
-  id: string; name: string; englishName: string; country: string; locale: Locale;
-  description: string; descriptionLanguage: Locale; website: string | null;
-  media?: UniversityMedia | null; introduction?: Introduction | null;
-  polishedSummary?: string;
-  /** Off when the school profile at the top of the page already carries the introduction. */
-  showSummary?: boolean;
+  id: string; name: string; englishName: string; country: string; locale: Locale | "ja";
+  website: string | null;
+  media?: UniversityMedia | null;
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const zh = locale === "zh";
+  const site = useSite();
   const photo = media?.hero;
-  const available = photo && failedUrl !== photo.url && campusDisplay(id, photo.sha256) !== 'omit';
-  const credit = available ? coverCredit(id, photo) : null;
-  const summary = polishedSummary || introduction?.introductions[locale]?.text;
+  const available = photo && failedUrl !== photo.url && site.display[id]?.[photo.sha256 ?? ''] !== 'omit';
+  const credit = available ? coverCredit(site.nearby, id, photo) : null;
   return (
     <section className="school-cover relative my-7 isolate overflow-hidden bg-ink text-white md:my-9" aria-label={zh ? "学校概览" : "University overview"}>
       {available && <CampusPhoto school={id} digest={photo.sha256} frame="cover" src={photo.url} width={photo.width} height={photo.height}
@@ -48,14 +42,9 @@ export default function SchoolHeader({ id, name, englishName, country, locale,
           </div>
           <div className="hidden shrink-0 sm:block"><SchoolLogo url={media?.logo?.url} name={name} locale={locale} large /></div>
         </div>
-        {showSummary && <div className="mt-6 max-w-2xl">
-          <p lang={summary ? locale : descriptionLanguage} className="text-sm leading-7 text-white/95 md:text-base md:leading-8">
-            {summary || description}
-          </p>
-        </div>}
         <div className="mt-7 flex flex-wrap items-center gap-5 text-sm">
           <div className="sm:hidden"><SchoolLogo url={media?.logo?.url} name={name} locale={locale} /></div>
-          {website && <a href={website} target="_blank" rel="noreferrer" className="border-b border-white/50 pb-1">{zh ? "学校官网" : "University website"} ↗</a>}
+          {website && /^https?:\/\//i.test(website) && <a href={website} target="_blank" rel="noreferrer" className="border-b border-white/50 pb-1">{zh ? "学校官网" : locale === "ja" ? "大学公式サイト" : "University website"} ↗</a>}
         </div>
       </div>
       {credit && <p data-photo-credit className="bg-ink px-6 py-2 text-sm leading-6 wrap-anywhere sm:px-10 md:px-12">

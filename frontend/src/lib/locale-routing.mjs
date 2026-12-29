@@ -30,6 +30,7 @@ export function installLocaleSwitchContext(doc = globalThis.document, win = glob
     if (!win?.location || anchor?.getAttribute?.('data-locale-switch') == null) return;
     try {
       const url = new URL(anchor.href, win.location.origin);
+      if (win.location.pathname) url.pathname = localePath(win.location.pathname, url.pathname.split('/')[1]);
       url.search = win.location.search;
       url.hash = win.location.hash;
       anchor.setAttribute('href', `${url.pathname}${url.search}${url.hash}`);
