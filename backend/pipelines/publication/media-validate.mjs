@@ -1,3 +1,4 @@
+import { verifyMediaLicense } from './media-license.mjs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -24,15 +25,10 @@ for (const [id, entry] of Object.entries(manifest.universities)) {
     assert.match(asset.url, new RegExp(`^/media/${release}/${kind}s/${id}\\.[a-f0-9]{16}\\.webp$`));
     if(kind==='logo')assert.equal(isStandaloneMotto(asset.commonsTitle || ''),false,`Standalone motto is not a logo: ${id}`);
     if(!isReviewedOfficialLogo(id,kind,asset)) {
-      assert.match(asset.sourcePage, /^https:\/\/commons\.wikimedia\.org\//);
-      assert.match(asset.license, /^(CC BY(?:-SA)? (?:[1-4]\.0|2\.5)|CC0|Public domain|Copyrighted free use)$/);
-    }
-    assert.ok(asset.artist && !/<[^>]+>/.test(asset.artist));
-    assert.match(asset.licenseUrl, /^https?:\/\//);
-    if (asset.license === 'Copyrighted free use') {
-      assert.equal(asset.licenseUrl,'https://commons.wikimedia.org/wiki/Template:Copyrighted_free_use');
-      assert.deepEqual(asset.permissionEvidence,{template:'Copyrighted free use',credit:'Own work',attributionRequired:false});
-      assert.ok(asset.categories.split('|').includes('Copyrighted free use'));
+      verifyMediaLicense(asset);
+    } else {
+      assert.ok(asset.artist && !/<[^>]+>/.test(asset.artist));
+      assert.match(asset.licenseUrl, /^https?:\/\//);
     }
     const data = await readFile(resolve(root, `public${asset.url}`));
     assert.equal(data.length, asset.bytes);

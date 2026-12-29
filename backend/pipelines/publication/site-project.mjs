@@ -1,9 +1,11 @@
+import { verifyMediaLicense } from './media-license.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { admissions, alumni, gaokao, hash, nearby, pick, profiles, supplement, university } from '../../api/site-fields.mjs';
 import { validateSchoolProfile } from '../../../contracts/school-profile.mjs';
+import { licensed, validManifest } from '../../../contracts/campus.mjs';
 import { verifyAssets } from './assets.mjs';
 import { scanSchools } from './schools.mjs';
 
@@ -31,7 +33,7 @@ function raw(root, name, expected) {
   assert(stat.isFile() && stat.nlink === 1 && stat.size <= 64 * 1024 ** 2, 'Invalid source');
   const bytes = readFileSync(path);
   const sha = digest(bytes);
-  assert(!denied.has(sha), 'Withdrawn input');
+  assert(!denied.has(sha), 'Withdrawn or restricted input');
   if (expected !== undefined) assert.equal(sha, expected, 'Source digest mismatch: ' + name);
   return bytes;
 }
@@ -55,12 +57,12 @@ function emit(name, item, root = 'public') {
 }
 
 const config = (name, value) => emit(name + '.json', value, 'src/data');
-const meta = name => JSON.parse(raw('.', 'src/data/' + name + '.json'));
+const meta = name => frozen ? decision.metadata[name] : JSON.parse(raw('.', 'src/data/' + name + '.json'));
 
 function load(key, dir, release) {
   const name = dir + '/manifest.json';
   if (frozen) {
-    assert(hash.test(frozen[key]), 'Missing frozen digest');
+    assert(typeof frozen[key] === 'string' && hash.test(frozen[key]), 'Missing frozen digest');
     files.set(name, frozen[key]);
   }
   const manifest = read(name, release);
@@ -85,6 +87,7 @@ function image(item, release, folder, id) {
   assert(typeof path === 'string' && path.startsWith('/media/' + release + '/' + folder + '/' + id + '.'));
   assert(/\.[a-f0-9]{16,64}\.webp$/.test(path));
   const content = bytes(path.slice(1));
+  if (item.bytes !== undefined) assert.equal(item.bytes, content.length);
   assert.equal(content.toString('ascii', 0, 4), 'RIFF');
   assert.equal(content.toString('ascii', 8, 12), 'WEBP');
   if (item.sha256 !== undefined) assert.equal(digest(content), item.sha256);
@@ -93,7 +96,13 @@ function image(item, release, folder, id) {
 }
 
 if (frozen) {
-  assert(Object.keys(frozen).every(key => ['catalog', 'sample', 'overviews', 'us-data'].includes(key)));
+  for (const [name, sha] of Object.entries(frozen.members ?? {})) {
+    assert(name.startsWith(media + '/') || name.startsWith('school-profiles/v1/' + catalog + '/') ||
+      /^data\/gaokao-202[56]\//.test(name) || name === 'news/bennu.png', 'Invalid frozen section');
+    assert(typeof sha === 'string' && hash.test(sha));
+    files.set(name, sha);
+  }
+  assert(Object.keys(frozen).every(key => ['catalog', 'sample', 'overviews', 'us-data', 'members', 'featured'].includes(key)));
 } else {
   verifyAssets('.', decision, isolated, files);
   for (const [key, release] of [['catalog', catalog], ['release', sample]]) assert.deepEqual(meta(key), { release });
@@ -131,7 +140,22 @@ const subjects = manifest.subjects.map(subject => {
 });
 emit(data + '/manifest.json', { ...pick(manifest, ['release', 'universityCount', 'excludedCount', 'status']), subjects });
 
-if (frozen && !Object.hasOwn(frozen, 'sample')) {
+if (frozen && Object.hasOwn(frozen, 'featured')) {
+  assert(!Object.hasOwn(frozen, 'sample') && hash.test(frozen.featured));
+  const manifestPath = featured + '/manifest.json';
+  files.set(manifestPath, frozen.featured);
+  const sampleIndex = read(manifestPath, sample);
+  const corePath = featured + '/ranking/core.json';
+  const items = sampleIndex.files.filter(item => item.path === '/' + corePath);
+  assert(items.length === 1 && hash.test(items[0].sha256));
+  files.set(corePath, items[0].sha256);
+  assert.equal(bytes(corePath).length, items[0].bytes);
+  const core = read(corePath, sample);
+  const ids = core.universities.map(row => row.id);
+  assert.deepEqual(ids, sampleIndex.universityIds);
+  assert(ids.length && ids.length === new Set(ids).size && ids.every(id => schools.has(id)));
+  emit(corePath, { release: sample, universities: ids.map(id => ({ id, logo: null })) });
+} else if (frozen && !Object.hasOwn(frozen, 'sample')) {
   emit(featured + '/ranking/core.json', { release: sample, universities: [] });
 } else {
   projectSample();
@@ -172,7 +196,7 @@ for (const kind of ['overviews', 'us-data']) {
 }
 
 const images = Object.fromEntries([...schools.keys()].map(id => [id, { logo: null, hero: null }]));
-if (frozen) {
+if (frozen && !frozen.members) {
   config('site', { coverId: null, display: {} });
   config('nearby-credits', []);
   config('gaokao-links', []);
@@ -185,10 +209,14 @@ emit(media + '/manifest.json', { release: catalog, universities: images });
 assert.deepEqual([...files.keys()].filter(path => !used.has(path)), [], 'Unexpected or unreferenced assets');
 
 async function extras() {
-  const { coverId, display, news = [] } = decision.site;
+  const { coverId, display, news = [] } = decision.site ?? { coverId: null, display: {} };
+  assert(display && typeof display === 'object' && !Array.isArray(display));
+  const placements = frozen && !decision.metadata ? [] : meta('nearby-credits').map(nearby);
+  const hashes = new Set();
   assert(coverId === null || schools.has(coverId));
   for (const [id, overrides] of Object.entries(display)) {
     assert(schools.has(id));
+    assert(overrides && typeof overrides === 'object' && !Array.isArray(overrides));
     for (const [key, action] of Object.entries(overrides)) {
       assert(hash.test(key) && ['omit', 'clockwise'].includes(action));
     }
@@ -201,15 +229,21 @@ async function extras() {
     emit(entry.path.slice(1), image);
     return pick(entry, ['path', 'credit', 'license', 'source']);
   });
-  config('site', { coverId, display, news: credits });
-  config('nearby-credits', meta('nearby-credits').map(nearby));
-  const source = read(media + '/manifest.json', catalog).universities;
+  const source = !frozen || files.has(media + '/manifest.json') ? read(media + '/manifest.json', catalog).universities : null;
+  if (source) assert.deepEqual(Object.keys(source).sort(), [...schools.keys()].sort());
   for (const id of schools.keys()) {
-    assert.deepEqual(read(media + '/universities/' + id + '.json', catalog), { id, release: catalog, ...source[id] });
+    const detail = media + '/universities/' + id + '.json';
+    if (!frozen || files.has(detail)) assert.deepEqual(read(detail, catalog), { id, release: catalog, ...source[id] });
     for (const kind of ['hero', 'logo']) {
-      const item = source[id][kind];
+      const item = source?.[id][kind];
       if (!item) continue;
-      if (!isolated) assert.notEqual(item.license, 'All rights reserved', 'Preview-only media');
+      if (frozen && denied.has(item.sha256)) {
+        assert(!files.has(item.url.slice(1)), 'Denied media still in inventory');
+        continue;
+      }
+      if (frozen || !isolated) verifyMediaLicense(item);
+      assert(hash.test(item.sha256));
+      hashes.add(id + '/' + item.sha256);
       images[id][kind] = {
         ...pick(item, ['sha256', 'width', 'height', 'sourceUrl', 'sourcePage', 'artist', 'license', 'licenseUrl', 'attribution']),
         url: image(item, catalog, kind + 's', id),
@@ -218,7 +252,10 @@ async function extras() {
     const path = media + '/campus/' + id + '.json';
     if (files.has(path)) {
       const album = read(path, catalog);
-      const photos = album.photos.map(item => {
+      assert(validManifest(album, id, catalog), 'Invalid album');
+      const photos = album.photos.filter(item => !frozen || !denied.has(item.hash)).map(item => {
+        if (frozen || !isolated) assert(item.rightsStatus === 'licensed' && item.credits.length && item.credits.every(licensed), 'Unlicensed campus photo');
+        hashes.add(id + '/' + item.hash);
         const content = bytes(item.url.slice(1));
         assert.equal(digest(content), item.hash);
         emit(item.url.slice(1), content);
@@ -235,6 +272,14 @@ async function extras() {
       emit(profile, result.profile);
     }
   }
+  if (frozen) {
+    for (const [id, entries] of Object.entries(display)) {
+      for (const key of Object.keys(entries)) if (images[id].hero?.sha256 !== key) delete entries[key];
+      if (!Object.keys(entries).length) delete display[id];
+    }
+  }
+  config('site', { coverId: frozen && !images[coverId]?.hero ? null : coverId, display, news: credits });
+  config('nearby-credits', placements.filter(row => !frozen || hashes.has(row.id + '/' + row.hash)));
   const content = 'content/' + catalog;
   if (files.has(content + '/manifest.json')) {
     const entries = read(content + '/manifest.json', catalog);
@@ -244,7 +289,17 @@ async function extras() {
       emit(path, supplement('content', read(path, catalog), id, catalog));
     }
   }
-  const { directory } = scanSchools();
+  if (frozen && !files.has('data/gaokao-2025/index.json') && !files.has('data/gaokao-2026/index.json')) {
+    config('gaokao-links', []);
+    config('gaokao-campus-codes', []);
+    emit('data/admissions-schools.json', {});
+    return;
+  }
+  const { directory } = scanSchools(path => {
+    if (path === 'src/data/catalog.json') return { release: catalog };
+    if (path === 'src/data/gaokao-links.json') return meta('gaokao-links');
+    return read(path.slice(7));
+  });
   emit('data/admissions-schools.json', directory);
   for (const key of ['links', 'campus-codes']) {
     config('gaokao-' + key, await admissions(key, () => meta('gaokao-' + key)));

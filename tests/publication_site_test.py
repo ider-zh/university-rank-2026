@@ -134,6 +134,42 @@ class SitePublication(TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             self.send(2, decision)
 
+    def test_pinned_school_selection_and_frozen_sections(self):
+        approval = self.source(1)
+        doc = json.loads(approval.read_bytes())
+        index = f"data/{self.sample}"
+        core = self.write(index + "/ranking/core.json", dict(release=self.sample, universities=[
+            dict(id="Q1", logo={"url": "/media/private.webp"})]))
+        header = self.write(index + "/manifest.json", dict(release=self.sample, files=[core], universityIds=["Q1"]))
+        doc["frozen"]["featured"] = header["sha256"]
+        held = digest(b"held")
+        media = f"media/{self.cat}/manifest.json"
+        hero = dict(sha256=held, url="/media/held.webp")
+        images = self.write(media, dict(release=self.cat, universities=dict(Q1=dict(logo=None, hero=hero))))
+        doc["restricted"] = [held]
+        doc["site"] = dict(coverId="Q1", display=dict(Q1={held: "clockwise"}))
+        doc["metadata"] = {"nearby-credits": [dict(id="Q1", hash=held, author="Example")]}
+        doc["frozen"]["members"] = {media: images["sha256"]}
+        approval.write_bytes(encode(doc))
+        batch = self.send(1, approval)
+        self.switch(batch, approval, None)
+        release = self.site / "releases" / batch.version
+        self.assertEqual(json.loads((release / "src/data/nearby-credits.json").read_bytes()), [])
+        self.assertEqual(json.loads((release / "src/data/site.json").read_bytes()),
+                         dict(coverId=None, display={}, news=[]))
+        self.assertEqual(json.loads((release / "public" / index / "ranking/core.json").read_bytes()),
+                         dict(release=self.sample, universities=[dict(id="Q1", logo=None)]))
+        self.assertFalse(list(release.rglob("*.webp")))
+        self.assertFalse(list(release.rglob("alumni.json")))
+        doc["frozen"]["members"]["content/private.json"] = digest(b"private")
+        approval.write_bytes(encode(doc))
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.send(2, approval)
+        doc["frozen"] = None
+        approval.write_bytes(encode(doc))
+        with self.assertRaisesRegex(ValueError, "missing frozen catalog"):
+            self.send(2, approval)
+
     def test_scope_and_manifest_tamper(self):
         approval = self.source(1)
         with mock.patch.dict(os.environ, {"UNIRANK_ISOLATED_TEST": "0", "UNIRANK_SITE_APPROVAL": ""}):
