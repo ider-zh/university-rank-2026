@@ -211,8 +211,12 @@ assert.deepEqual([...files.keys()].filter(path => !used.has(path)), [], 'Unexpec
 async function extras() {
   const { coverId, display, news = [] } = decision.site ?? { coverId: null, display: {} };
   assert(display && typeof display === 'object' && !Array.isArray(display));
+  const inline = new Set();
+  for (const row of decision.activeCredits ?? []) {
+    assert(schools.has(row.id) && hash.test(row.hash) && !denied.has(row.hash), 'Invalid live credit');
+    inline.add(row.id + '/' + row.hash);
+  }
   const placements = frozen && !decision.metadata ? [] : meta('nearby-credits').map(nearby);
-  const hashes = new Set();
   assert(coverId === null || schools.has(coverId));
   for (const [id, overrides] of Object.entries(display)) {
     assert(schools.has(id));
@@ -243,7 +247,6 @@ async function extras() {
       }
       if (frozen || !isolated) verifyMediaLicense(item);
       assert(hash.test(item.sha256));
-      hashes.add(id + '/' + item.sha256);
       images[id][kind] = {
         ...pick(item, ['sha256', 'width', 'height', 'sourceUrl', 'sourcePage', 'artist', 'license', 'licenseUrl', 'attribution']),
         url: image(item, catalog, kind + 's', id),
@@ -255,7 +258,7 @@ async function extras() {
       assert(validManifest(album, id, catalog), 'Invalid album');
       const photos = album.photos.filter(item => !frozen || !denied.has(item.hash)).map(item => {
         if (frozen || !isolated) assert(item.rightsStatus === 'licensed' && item.credits.length && item.credits.every(licensed), 'Unlicensed campus photo');
-        hashes.add(id + '/' + item.hash);
+        inline.add(id + '/' + item.hash);
         const content = bytes(item.url.slice(1));
         assert.equal(digest(content), item.hash);
         emit(item.url.slice(1), content);
@@ -279,7 +282,9 @@ async function extras() {
     }
   }
   config('site', { coverId: frozen && !images[coverId]?.hero ? null : coverId, display, news: credits });
-  config('nearby-credits', placements.filter(row => !frozen || hashes.has(row.id + '/' + row.hash)));
+  // Inline credits can apply to a separately delivered campus update.
+  config('nearby-credits', placements.filter(row => !denied.has(row.hash) &&
+    (row.cover ? images[row.id]?.hero?.sha256 === row.hash : inline.has(row.id + '/' + row.hash))));
   const content = 'content/' + catalog;
   if (files.has(content + '/manifest.json')) {
     const entries = read(content + '/manifest.json', catalog);

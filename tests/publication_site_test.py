@@ -148,13 +148,16 @@ class SitePublication(TestCase):
         images = self.write(media, dict(release=self.cat, universities=dict(Q1=dict(logo=None, hero=hero))))
         doc["restricted"] = [held]
         doc["site"] = dict(coverId="Q1", display=dict(Q1={held: "clockwise"}))
-        doc["metadata"] = {"nearby-credits": [dict(id="Q1", hash=held, author="Example")]}
+        live = dict(id="Q1", hash=digest(b"streamed"), author="Example")
+        doc["activeCredits"] = [dict(id="Q1", hash=live["hash"])]
+        doc["metadata"] = {"nearby-credits": [dict(live, hash=held), live, dict(live, cover=True),
+                                             dict(live, hash=digest(b"historical"))]}
         doc["frozen"]["members"] = {media: images["sha256"]}
         approval.write_bytes(encode(doc))
         batch = self.send(1, approval)
         self.switch(batch, approval, None)
         release = self.site / "releases" / batch.version
-        self.assertEqual(json.loads((release / "src/data/nearby-credits.json").read_bytes()), [])
+        self.assertEqual(json.loads((release / "src/data/nearby-credits.json").read_bytes()), [live])
         self.assertEqual(json.loads((release / "src/data/site.json").read_bytes()),
                          dict(coverId=None, display={}, news=[]))
         self.assertEqual(json.loads((release / "public" / index / "ranking/core.json").read_bytes()),
