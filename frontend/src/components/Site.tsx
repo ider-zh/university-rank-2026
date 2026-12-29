@@ -12,7 +12,10 @@ export function useSite() {
 
 export function Retry({ locale, retry }: { locale: Language; retry: () => void }) {
   return <div role="alert" className="py-6">
-    <button className="rounded border border-line px-4 py-2 underline" onClick={retry}>
+    <button className="rounded border border-line px-4 py-2 underline" onClick={() => {
+      window.dispatchEvent(new Event('unirank:retry'));
+      retry();
+    }}>
       {ui(locale,'retry')}
     </button>
   </div>;
@@ -97,6 +100,7 @@ export default function SiteProvider({ locale, children, intro }: { locale: Lang
       if (event.type === "visibilitychange" || Date.now() - lastCheck > 3000 || (event instanceof PageTransitionEvent && event.persisted)) void check();
       else schedule();
     }
+    window.addEventListener('unirank:retry', () => { recovered = false; }, {signal:controller.signal});
     void check();
     document.addEventListener('visibilitychange', resume);
     window.addEventListener('pageshow', resume);

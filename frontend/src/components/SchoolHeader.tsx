@@ -2,7 +2,7 @@ import CampusPhoto from './CampusPhoto';
 import { useSite } from './Site';
 import { useState } from "react";
 import SchoolLogo from "./SchoolLogo";
-import { coverCredit } from "../lib/nearby-credits.mjs";
+import { coverCredit, hasPlacement } from "../lib/nearby-credits.mjs";
 import type { Locale, UniversityMedia } from "../lib/catalog-types";
 
 export interface Introduction {
@@ -22,10 +22,11 @@ export default function SchoolHeader({ id, name, nameLanguage, englishName, coun
   const zh = locale === "zh";
   const site = useSite();
   const photo = media?.hero;
-  const available = photo && failedUrl !== photo.url && site.display[id]?.[photo.sha256 ?? ''] !== 'omit';
-  const credit = available ? coverCredit(site.nearby, id, photo) : null;
+  const eligible = photo && failedUrl !== photo.url && site.display[id]?.[photo.sha256 ?? ''] !== 'omit';
+  const credit = eligible ? coverCredit(site.nearby, id, photo) : null;
+  const available = eligible && (!hasPlacement(site.nearby,id,photo.sha256) || credit);
   return (
-    <section className="school-cover relative my-7 isolate overflow-hidden bg-ink text-white md:my-9" aria-label={zh ? "学校概览" : "University overview"}>
+    <section className="school-cover relative my-7 isolate overflow-hidden bg-ink text-white md:my-9" aria-label={zh ? "学校概览" : locale === "ja" ? "大学概要" : "University overview"}>
       {available && <CampusPhoto school={id} digest={photo.sha256} frame="cover" src={photo.url} width={photo.width} height={photo.height}
         alt="" aria-hidden="true" fetchPriority="high" decoding="async"
         className="absolute inset-0 -z-20 h-full w-full object-cover"

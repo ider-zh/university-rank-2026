@@ -55,7 +55,7 @@ export function validateSite(site: Site) {
     !Array.isArray(site.years) || !site.years.every(y => Number.isInteger(y) && y >= 1900 && y <= 9999) ||
     !Array.isArray(site.alumniIds) || !site.alumniIds.every(id => qid.test(id)) ||
     (site.coverId !== null && !qid.test(site.coverId)) || !site.display ||
-    !Array.isArray(site.nearby) || !site.nearby.every(c => https(c.source) && (!c.licenseUrl || https(c.licenseUrl))) ||
+    !Array.isArray(site.nearby) || !site.nearby.every(c => qid.test(c?.id) && /^[a-f0-9]{64}$/.test(c.hash)) ||
     !https(site.streamBase)) throw Error('Invalid site');
   return site;
 }

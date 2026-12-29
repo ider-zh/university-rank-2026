@@ -571,7 +571,10 @@ export default function Rankings({ locale, site, data, featured, logos }: Props)
       {subjectError && (
         <button
           className={control}
-          onClick={() => setSubjectAttempt((a) => a + 1)}
+          onClick={() => {
+            window.dispatchEvent(new Event('unirank:retry'));
+            setSubjectAttempt((a) => a + 1);
+          }}
         >
           {zh ? "重新加载学科榜" : ja ? "分野別ランキングを再読み込み" : "Retry subject"}
         </button>

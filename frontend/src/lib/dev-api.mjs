@@ -49,13 +49,12 @@ export function previewApi(root) {
     name: 'unirank-preview-api',
     configureServer(server) {
       server.middlewares.use(schoolRoute);
-      server.middlewares.use(statusRoute);
       server.middlewares.use(readPreviewApi);
       // Public files bypass Vite transforms. Keep the production panel intact
       // and mirror its extensionless URL on the development server.
       server.middlewares.use(async (req, res, next) => {
         const path = req.url.split('?')[0];
-        if (path !== '/system/panel.js' || !['GET', 'HEAD'].includes(req.method)) return next();
+        if (path !== '/system/panel.js' || !['GET', 'HEAD'].includes(req.method)) return statusRoute(req, res, next);
         try {
           const panel = await readFile(new URL('public/system/panel.js', root), 'utf8');
           res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' });

@@ -15,9 +15,11 @@ const id = 'Q1';
 const school = {school_id:7,title:'示例学校',qid:id};
 const credit = {author:'A. Example',title:'Library',source:'https://example.org/library',
   license:'CC0',licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/'};
+const newsImage = {path:'/news/observatory.png',source:'https://commons.wikimedia.org/wiki/File:Observatory.png',
+  credit:'Example Observatory',license:'Public domain'};
 const site = {version,release,sample,universityCount:1,excludedCount:0,coverId:id,subjects:[
   {id:'art',name:'Art',count:1,url:base+'/subjects/art'}],years:[2026,2025],alumniIds:[id],
-  nearby:[],display:{},streamBase:'https://example.org/photos'};
+  nearby:[{id,hash,author:{en:'Library Credit',zh:'图书馆署名',ja:'図書館の撮影者'},source:credit.source}],display:{},streamBase:'https://example.org/photos'};
 const names = {zh:'示例学校',en:'Example',ja:'テスト大学'};
 const university = {id,names,countryCode:'CN',continent:'Asia',sourceRank:1,siteRank:1,sourceScore:0.79,
   metrics:{academic:0.79,faculty:0.79,financial:0.79,alumnus:0.79,reputation:0.79}};
@@ -52,7 +54,7 @@ const directory = new Map(Object.entries({
   'gaokao/2025/school-provinces.json':{year:2025,schools:{}},
   'gaokao/2026/school-provinces.json':{year:2026,schools:{7:[11]}},
   'gaokao/2026/index.json':catalog, 'gaokao/2026/11.json':shard,
-  credits:{names:{Q1:names},articles:{},media:{release,universities:{Q1:{logo,hero:null}}},campusIds:[id],news:[]},
+  credits:{names:{Q1:names},articles:{},media:{release,universities:{Q1:{logo,hero:null}}},campusIds:[id],news:[newsImage]},
 }));
 const server = await preview({preview:{host:'127.0.0.1',port:0}});
 const origin = 'http://127.0.0.1:'+server.httpServer.address().port;
@@ -63,6 +65,8 @@ try {
   const calls = [], errors = [];
   page.on('pageerror',err=>errors.push(err.message));
   await page.setRequestInterception(true);
+  let brokenStage = 0;
+  const broken = 'c'.repeat(64);
   let withdrawn = false, badSchool = false, removeProfile = false;
   page.on('request',request=>{
     const url = new URL(request.url());
@@ -76,12 +80,23 @@ try {
     }
     calls.push(path);
     const headers = {'access-control-allow-origin':origin,'cache-control':'no-store'};
-    if (path.startsWith(base+'/media/')) return request.respond({headers,contentType:'image/png',
+    if (path.startsWith(base+'/media/') || path===base+newsImage.path) return request.respond({headers,contentType:'image/png',
       body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=','base64')});
+    if (brokenStage === 1 && path === base+'/universities/Q1/content') {
+      brokenStage++;
+      return request.respond({status:409,headers});
+    }
+    if (brokenStage >= 2 && path === '/api/v1/site') return request.respond({status:200,headers,
+      contentType:'application/json',body:JSON.stringify({...site,subjects:[],version:broken})});
+    if (path === '/api/v1/site/'+broken+'/universities/Q1') {
+      const status = brokenStage === 2 ? 503 : 409;
+      brokenStage = status === 503 ? 3 : 0;
+      return request.respond({status,headers});
+    }
     const data = path==='/api/v1/site' ? site
       : path==='/api/v1/universities/Q1/profile' ? (removeProfile ? null : badSchool ? {...live,qid:'Q2'} : live)
       : path==='/api/v1/schools/Q1/news' ? {schemaVersion:1,entityId:id,updatedAt:'2020-01-01T00:00:00Z',
-        items:[{title:'News headline',source:'Example',sourceType:'official',language:'en',
+        items:[{title:'News headline',image:newsImage,source:'Example',sourceType:'official',language:'en',
           publishedAt:'2020-01-01T00:00:00Z',url:'https://example.org/news'}]}
       : path.startsWith(base+'/') && !withdrawn ? directory.get(path.slice(base.length+1)) : null;
     return request.respond({status:data?200:404,headers,contentType:'application/json',body:JSON.stringify(data??{})});
@@ -98,9 +113,14 @@ try {
   await has('Example Person');
   await has('News headline');
   await page.waitForSelector('#gallery img');
+  await has('図書館の撮影者');
+  await page.waitForSelector('#news img');
+  assert.equal(await page.$eval('#news img',img=>new URL(img.src).pathname),base+newsImage.path);
   assert(!calls.some(p=>p.includes('/admissions/')||p.includes('/gaokao/')));
   await go('/ja/image-credits/#Q1');
   await has('A. Example');
+  await has(newsImage.credit);
+  assert.equal(await page.$eval('a[href*="Observatory.png"]',a=>a.href),newsImage.source);
   await go('/zh/gaokao/school/?school=7&province=11&year=2026');
   await has('623');
   await has('动态简介。');
@@ -145,6 +165,13 @@ try {
   assert.equal(await page.$('[data-alumni],#gallery,[role=alert]'),null);
   await go('/en/university/Q1/');
   await has('Live English text.');
+  brokenStage=1;
+  const before = calls.filter(p=>p==='/api/v1/site').length;
+  await page.reload();
+  await has('Try again');
+  await page.click('[role=alert] button');
+  await has('Live English text.');
+  assert.equal(calls.filter(p=>p==='/api/v1/site').length-before,3);
   withdrawn=true;
   await page.reload();
   await has('Choose a university');

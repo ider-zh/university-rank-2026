@@ -80,6 +80,9 @@ export function bindAlumni(details: HTMLDetailsElement, site: Site, id:string) {
   }
   if (details.open) void load();
   details.addEventListener('toggle', () => { if (details.open) void load(); }, {signal:controller.signal});
-  retry.addEventListener('click', () => void load(), {signal:controller.signal});
+  retry.addEventListener('click', () => {
+    window.dispatchEvent(new Event('unirank:retry'));
+    void load();
+  }, {signal:controller.signal});
   return () => controller.abort();
 }

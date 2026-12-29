@@ -3,7 +3,7 @@ import { useSite, Retry } from './Site';
 import { baseAlbum, liveAlbum, type Photo, type Album as Manifest } from '../lib/album';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { captionFor } from '../../contracts/campus.mjs';
-import { nearbyCredit } from '../lib/nearby-credits.mjs';
+import { hasPlacement, nearbyCredit } from '../lib/nearby-credits.mjs';
 import type { Locale } from '../lib/catalog-types';
 
 const playback = {
@@ -144,7 +144,8 @@ function Album({ id, locale }: GalleryProps) {
     };
   }, [id, site, attempt]);
 
-  const photos = manifest?.photos.filter(photo => !failed.has(photo.hash) && site.display[id]?.[photo.hash] !== 'omit') ?? [];
+  const photos = manifest?.photos.filter(photo => !failed.has(photo.hash) && site.display[id]?.[photo.hash] !== 'omit' &&
+    (!hasPlacement(site.nearby,id,photo.hash) || nearbyCredit(site.nearby,id,photo.hash,locale))) ?? [];
 
   const count = photos.length;
   const index = Math.max(0, Math.min(position, count - 1));

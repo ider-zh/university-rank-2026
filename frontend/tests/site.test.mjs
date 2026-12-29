@@ -45,6 +45,8 @@ for (const locale of SITE_LOCALES) {
 
 test('API credits require exact school, digest, language and cover license', () => {
   const id = 'Q1', hash = 'a'.repeat(64);
+  assert.equal(nearbyCredit([{id,hash,author:{},source:'https://example.org'}],id,hash,'ja'),null);
+  assert.equal(nearbyCredit([{id,hash,author:'Name',source:'javascript:alert(1)'}],id,hash,'en'),null);
   const row = {id, hash, cover:true, author:'Example', source:'https://example.org/art',license:'CC0', licenseUrl:'https://example.org/license'};
   const items = [row];
   assert.equal(nearbyCredit(items,'Q2',hash,'ja'),null);
