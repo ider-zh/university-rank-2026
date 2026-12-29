@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { linkSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { gateway } from '../backend/api/path-gateway.mjs';
 import { createApiServer } from '../backend/api/server.mjs';
+import { createCatalog } from '../backend/api/site-catalog.mjs';
 import { columns } from '../contracts/gaokao.mjs';
 import { validateRuntimeProfile } from '../contracts/school-profile.mjs';
 import { listen } from './api-listen.mjs';
@@ -277,4 +280,85 @@ test('concurrent reads never mix versions and withdrawals override stale tags an
   assert.equal((await fetch(site)).status, 200);
   assert.equal((await fetch(base + photo.slice(1), { headers })).status, 409);
   assert.equal((await fetch(site + '/' + active + photo, { headers })).status, 404);
+});
+
+test('pending rights block every alias before any response and can change only at a newer watermark', async t => {
+  const { root, site, base } = await setup(t);
+  const etag = (await fetch(base + 'rankings')).headers.get('etag');
+  const headers = { 'if-none-match': etag };
+  const invalid = publish(root, fixture(), { restricted: [hash], withdrawalWatermark: 2 });
+  for (const path of ['', '/' + invalid + '/rankings', '/' + invalid + '/credits', '/' + invalid + '/' + school + '/campus',
+    '/' + invalid + '/' + school + '/media', '/' + invalid + logo, '/' + invalid + photo, '/' + invalid + sprite]) {
+    const response = await fetch(site + path, { headers });
+    assert.equal(response.status, 503, path);
+    assert.match(response.headers.get('cache-control'), /no-store/);
+    assert.deepEqual(await response.json(), { error: 'unavailable' });
+  }
+  publish(root, fixture(), { restricted: [], withdrawalWatermark: 2 });
+  assert.equal((await fetch(site)).status, 503);
+  const allowed = publish(root, fixture(), { restricted: [], withdrawalWatermark: 3 });
+  assert.equal((await fetch(site + '/' + allowed + logo)).status, 200);
+  publish(root, fixture(), { restricted: ['invalid'], withdrawalWatermark: 4 });
+  assert.equal((await fetch(site)).status, 503);
+  activate(root, allowed);
+  assert.equal((await fetch(site)).status, 200);
+});
+
+function twoSchools() {
+  const files = fixture();
+  const second = 'Q990000002';
+  const row = { ...files[detail].university, id: second };
+  files[catalog + '/ranking.json'].universities.push(row);
+  files[catalog + '/manifest.json'].universityCount++;
+  files[detail.replace(id, second)] = { ...files[detail], university: row };
+  files['public/media/' + release + '/manifest.json'].universities[second] = { logo: null, hero: null };
+  return files;
+}
+
+test('credit ordering follows the ranking even if the second detail finishes first', async () => {
+  const files = twoSchools();
+  const { promise, resolve } = Promise.withResolvers();
+  const catalogView = await createCatalog({
+    version: '0'.repeat(64), release, sample,
+    members: new Map(Object.keys(files).map(name => [name, { sha256: hash }])),
+    async json(name) {
+      if (name === detail) await promise;
+      if (name.endsWith('/Q990000002.json')) resolve();
+      return files[name];
+    },
+  });
+  const result = await catalogView.get('credits');
+  for (const group of [result.names, result.articles]) assert.deepEqual(Object.keys(group), [id, 'Q990000002']);
+});
+
+test('same credits revalidate across processes and changed credits replace the entity', async t => {
+  const { root } = await setup(t);
+  const files = twoSchools();
+  const version = publish(root, files);
+  async function request(v, tag) {
+    const code = [
+      "import { createApiServer } from './backend/api/server.mjs'",
+      "import { listen } from './tests/api-listen.mjs'",
+      "console.log(await listen(createApiServer({ siteRoot: process.argv[1], isolated: true, profiles: {} })))",
+    ].join('\n');
+    const child = spawn(process.execPath, ['--input-type=module', '-e', code, root], { windowsHide: true });
+    try {
+      const [address] = await once(child.stdout, 'data');
+      const response = await fetch(address.toString().trim() + '/api/v1/site/' + v + '/credits',
+        { headers: tag ? { 'if-none-match': tag } : {} });
+      return { status: response.status, tag: response.headers.get('etag'), body: await response.text() };
+    } finally {
+      const closed = once(child, 'exit');
+      child.kill();
+      await closed;
+    }
+  }
+  const first = await request(version);
+  assert.equal(first.status, 200);
+  assert.deepEqual(await request(version, first.tag), { status: 304, tag: first.tag, body: '' });
+  files[detail].profiles.en.wikiUrl = 'https://example.org/revised';
+  const changed = await request(publish(root, files), first.tag);
+  assert.equal(changed.status, 200);
+  assert.notEqual(changed.tag, first.tag);
+  assert.notEqual(changed.body, first.body);
 });
