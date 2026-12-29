@@ -6,6 +6,7 @@ import { localizedText, ui } from '../lib/i18n.mjs';
 import type { Language } from '../lib/gaokao-copy';
 import type { MediaManifest } from '../lib/catalog-types';
 import { asset, qid, read } from '../lib/site';
+import { alumniCredits, type AlumniCredit } from '../lib/alumni';
 import SiteProvider, { useSite, Loading, Retry } from './Site';
 
 type Credits = {
@@ -13,6 +14,7 @@ type Credits = {
   media:MediaManifest;
   news:{source:string; credit:string; license:string}[];
   campusIds:string[];
+  alumni?:AlumniCredit[];
   articles:Record<string,{en:string|null;zh:string|null}>;
 };
 type Props = {locale:Language};
@@ -111,6 +113,8 @@ function List({locale}:Props) {
   const albums = new Set(data.campusIds);
   if (selected && Object.hasOwn(data.names, selected)) albums.add(selected);
   const creditText = (text:string) => text.replace(/\bfile\s*:\s*/gi,'');
+  const alumni = alumniCredits(data.alumni ?? [],site.alumniIds);
+  const school = anchor.match(/^alumni-(Q[1-9]\d*)$/)?.[1];
   return <>
     <p className="mb-6 text-sm text-muted">{ui(locale,'photos',{count:entries.length.toLocaleString(locale)})}</p>
     {data.news.length > 0 && <section className="mb-6 text-sm leading-7">
@@ -127,6 +131,28 @@ function List({locale}:Props) {
         <AlbumCredits key={selected} {...{id:selected,locale,anchor}} />
       </div>}
     </section>
+    {alumni.size > 0 && <section className="mb-8">
+      <h2 className="text-lg font-semibold">{ui(locale,'alumniCredits')}</h2>
+      <ul className="my-4 grid gap-2 sm:grid-cols-3">
+        {[...alumni.keys()].map(id => <li key={id}><a className="underline" href={'#alumni-'+id}>{name(id)}</a></li>)}
+      </ul>
+      {school && alumni.has(school) && <div id={anchor} className="scroll-mt-6">
+        <h3 className="font-medium">{name(school)}</h3>
+        <ol className="mt-3 divide-y divide-line border-y border-line">
+          {alumni.get(school)?.map(row => {
+            const person = localizedText(row.names,locale)!;
+            return <li key={row.creditId} className="grid gap-2 py-5 text-sm leading-7 wrap-anywhere md:grid-cols-[1fr_2fr]">
+              <span lang={person.lang}>{person.text}</span>
+              <div>
+                <a className="underline" href={row.sourceUrl}>{cleanTitle(row.title)}</a> · {row.author} ·{' '}
+                <a className="underline" href={row.licenseUrl}>{row.license}</a>
+                <p>{ui(locale,'alumniEdits')}</p>
+              </div>
+            </li>;
+          })}
+        </ol>
+      </div>}
+    </section>}
     <div className="divide-y divide-line border-y border-line">
       {entries.map(({id,kind,item}) => <section key={id+kind} id={id+'-'+kind}
         className="grid scroll-mt-6 gap-4 py-6 md:grid-cols-[1fr_2fr]">
