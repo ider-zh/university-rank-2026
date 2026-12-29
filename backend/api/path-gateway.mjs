@@ -21,6 +21,7 @@ const HOP_BY_HOP = new Set([
 ]);
 
 const routes = [
+  [/^\/api\/v1\/site(?:\/[\w.-]+)*$/, 'site'],
   [/^\/api\/v1\/universities\/Q[1-9]\d*\/profile$/, 'profile'],
   [/^\/api\/v1\/geo\/province$/, 'profile'],
   [/^\/api\/v1\/schools\/Q[1-9]\d*\/news$/, 'news'],
@@ -43,7 +44,7 @@ export function gateway({
   campus = process.env.CAMPUS_UPDATES_DIR || '/campus',
   trustedPeers = (process.env.GATEWAY_TRUSTED_PROXIES || '').split(',').map(s => s.trim()).filter(Boolean),
 } = {}) {
-  const upstreams = { news, profile, status };
+  const upstreams = { news, profile, status, site: profile };
   return http.createServer((req, res) => {
     const pathname = req.url.split('?')[0];
     const route = routes.find(([pattern]) => pattern.test(pathname))?.[1];
@@ -60,8 +61,13 @@ export function gateway({
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Cache-Control', 'no-store');
     }
-    if (!['GET','HEAD'].includes(req.method) && !(route === 'profile' && req.method === 'OPTIONS')) {
-      res.setHeader('Allow', route === 'profile' ? 'GET, HEAD, OPTIONS' : 'GET, HEAD');
+    if (route === 'site') {
+      res.setHeader('Cache-Control', 'private, no-store');
+      if (pathname.split('/').some(part => part === '.' || part === '..')) return sendJson(res, 404, { error: 'not_found' });
+    }
+    const preflight = route === 'profile' || route === 'site';
+    if (!['GET','HEAD'].includes(req.method) && !(preflight && req.method === 'OPTIONS')) {
+      res.setHeader('Allow', preflight ? 'GET, HEAD, OPTIONS' : 'GET, HEAD');
       return sendJson(res, 405, { error: album ? 'method' : 'method_not_allowed' });
     }
     if (album) {
