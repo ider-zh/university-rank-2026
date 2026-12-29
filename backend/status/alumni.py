@@ -14,7 +14,7 @@ STAGES = {
     "publish": ("publish", "withdraw"),
 }
 COUNTS = {
-    "data": "shards shardsTotal relations matched single bilingual unranked pools candidates unique",
+    "data": "official shards shardsTotal relations matched single bilingual unranked pools candidates unique",
     "agent": ("claimed checked reused pending retry personPassed personPending photoPassed photoPending "
               "textPassed textPending requests receipts tokens costMicros budgetMicros backoff"),
     "media": "sprites verified",
@@ -55,7 +55,7 @@ def validate_progress(item):
                        ("checked", "claimed"), ("verified", "sprites"), ("receipts", "requests")):
         if limit in counts and counts.get(key, 0) > counts[limit]:
             raise ValueError("Inconsistent alumni coverage")
-    if (any(counts.get(k, 0) > p["target"] for k in ("pools", "sprites", "verified", "withdrawn", "rebuild"))
+    if (any(counts.get(k, 0) > p["target"] for k in ("official", "pools", "sprites", "verified", "withdrawn", "rebuild"))
             or counts.get("candidates", 0) > p["target"] * 100):
         raise ValueError("Invalid alumni denominator")
     if {"school", "result", "people", "change"} & p.keys():
@@ -126,13 +126,14 @@ def ingest(path, db=None, *, enqueue=None, preview=False):
     return count
 
 
-def sample(db, now):
+def sample(db, now, *, offline=False):
     history = db.execute("""
         SELECT max(json_extract(data,'$.progress.start')),
                max(at) FILTER (WHERE json_extract(data,'$.progress.result')='published'),
                max(at) FILTER (WHERE json_extract(data,'$.progress.state')='done'
                                AND json_extract(data,'$.progress.source')='publish')
-        FROM events WHERE module='alumni' AND kind='progress' AND at<=?""", (now,)).fetchone()
+        FROM events WHERE module='alumni' AND kind='progress' AND at<=?
+          AND (json_extract(data,'$.progress.source')='data')=?""", (now, offline)).fetchone()
     start, last_publish, last_done = history
     if not start:
         return {"state": "unconnected"}
@@ -142,7 +143,7 @@ def sample(db, now):
                               AND at BETWEEN ? AND ?""", (start, now)):
         item = json.loads(raw)
         p = item["progress"]
-        if p["start"] != start:
+        if p["start"] != start or (p["source"] == "data") != offline:
             continue
         current = p["run"], p["target"]
         if batch and batch != current:
@@ -173,6 +174,10 @@ def sample(db, now):
             view.update(p["counts"])
             if "version" in p:
                 view["version"] = p["version"][:8]
+    if offline:
+        if "pools" in view:
+            view["completed"] = view["pools"]
+        return view
     if last_publish:
         view["lastPublish"] = last_publish
     if last_done:
@@ -198,10 +203,20 @@ def sample(db, now):
     return view
 
 
+def workflow(db, now):
+    scan = sample(db, now, offline=True)
+    batch = sample(db, now)
+    if batch["state"] == "unconnected":
+        return scan
+    if scan["state"] != "unconnected":
+        batch["offline"] = scan
+    return batch
+
+
 def attach(result, now, path, readonly):
     try:
         with readonly(path.resolve()) as db:
-            flow = sample(db, now)
+            flow = workflow(db, now)
     except (OSError, sqlite3.Error, KeyError, TypeError, ValueError):
         flow = {"state": "missing"}
     result["workflows"]["alumni"] = flow
@@ -227,5 +242,5 @@ if __name__ == "__main__":
         with closing(sqlite3.connect(target, uri=True)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             count = ingest(args.file, db, preview=preview)
-            view = sample(db, int(time.time()))
+            view = workflow(db, int(time.time()))
         print(json.dumps(dict(simulation=preview, events=count, summary=view)))

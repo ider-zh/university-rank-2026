@@ -49,7 +49,7 @@ class Alumni(unittest.TestCase):
         flow = before["workflows"]["alumni"]
         self.assertEqual([flow[k] for k in ("completed","published","empty","deferred","failed","people")],
                          [4,2,1,0,1,17])
-        self.assertEqual((flow["full"],flow["partial"],flow["unique"],flow["checked"]), (1,1,23,15))
+        self.assertEqual((flow["full"],flow["partial"],flow["offline"]["unique"],flow["checked"]), (1,1,23,15))
         self.assertEqual(before["data"]["alumni"]["tasks"], 3)
         self.assertEqual(before["data"]["alumni"]["added"], 1)
         self.assertEqual(before["data"]["alumni"]["updated"], 1)
@@ -70,6 +70,21 @@ class Alumni(unittest.TestCase):
         self.assertEqual(self.project(58122)["workflows"]["alumni"]["state"], "interrupted")
         self.write(run="next", start=58000, at=58123, target=2, seq=2, state="waiting", reason="budget")
         self.assertEqual(self.project(58500)["workflows"]["alumni"]["state"], "waiting")
+
+    def test_offline_roster_and_live_review_have_distinct_denominators(self):
+        self.write(source="data", stage="rank", target=30, counts=dict(pools=24, official=12))
+        scan = self.project(57599)["workflows"]["alumni"]
+        self.assertEqual((scan["completed"],scan["total"],scan["official"]), (24,30,12))
+        self.assertNotIn("published",scan)
+        self.write(source="agent",stage="review",run="pilot",start=57600,at=57601,
+                   counts=dict(claimed=11,checked=8,pending=3))
+        view = self.project(57601)["workflows"]["alumni"]
+        self.assertEqual((view["completed"],view["total"],view["pending"]), (0,4,3))
+        self.assertEqual(view["offline"]["total"],30)
+        self.assertNotIn("official",view)
+        for active, state in [(0,"down"), (1,"ok")]:
+            row = dict(at=57601,heartbeat=57601,active=active)
+            self.assertEqual(serve.project("alumni-storage",row,57601)["state"],state)
 
     def test_rejections_and_isolated_preview(self):
         for changes in [dict(detail="private"), dict(at=10**11), dict(counts={"pools":1}),
