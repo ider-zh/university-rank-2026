@@ -28,6 +28,7 @@ services:
       API_ORIGINS: ${API_ORIGINS:-}
     volumes:
       - ./server.mjs:/app/backend/api/server.mjs:ro
+      - ./social.mjs:/app/backend/api/social.mjs:ro
       - ./site.mjs:/app/backend/api/site.mjs:ro
       - ./site-snapshot.mjs:/app/backend/api/site-snapshot.mjs:ro
       - ./site-catalog.mjs:/app/backend/api/site-catalog.mjs:ro

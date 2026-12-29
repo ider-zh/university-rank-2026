@@ -23,6 +23,8 @@ const HOP_BY_HOP = new Set([
 const routes = [
   [/^\/api\/v1\/site(?:\/[\w.-]+)*$/, 'site'],
   [/^\/api\/v1\/universities\/Q[1-9]\d*\/profile$/, 'profile'],
+  [/^\/api\/v1\/universities\/Q[1-9]\d{0,14}\/(?:social|videos|video-series\/[\w:-]{1,128})$/, 'social'],
+  [/^\/api\/v1\/status\/social-media$/, 'social'],
   [/^\/api\/v1\/geo\/province$/, 'profile'],
   [/^\/api\/v1\/schools\/Q[1-9]\d*\/news$/, 'news'],
   [/^\/api\/v1\/operations$/, 'status'],
@@ -44,11 +46,12 @@ export function gateway({
   campus = process.env.CAMPUS_UPDATES_DIR || '/campus',
   trustedPeers = (process.env.GATEWAY_TRUSTED_PROXIES || '').split(',').map(s => s.trim()).filter(Boolean),
 } = {}) {
-  const upstreams = { news, profile, status, site: profile };
+  const upstreams = { news, profile, status, site: profile, social: profile };
   return http.createServer((req, res) => {
     const pathname = req.url.split('?')[0];
     const route = routes.find(([pattern]) => pattern.test(pathname))?.[1];
-    if (route === 'status') {
+    const restricted = route === 'status' || route === 'social';
+    if (restricted) {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       res.setHeader('Cache-Control', 'private, no-store');
     }
@@ -65,6 +68,7 @@ export function gateway({
       res.setHeader('Cache-Control', 'private, no-store');
       if (pathname.split('/').some(part => part === '.' || part === '..')) return sendJson(res, 404, { error: 'not_found' });
     }
+    if (route === 'social' && pathname !== req.url) return sendJson(res, 400, { error: 'invalid_request' });
     const preflight = route === 'profile' || route === 'site';
     if (!['GET','HEAD'].includes(req.method) && !(preflight && req.method === 'OPTIONS')) {
       res.setHeader('Allow', preflight ? 'GET, HEAD, OPTIONS' : 'GET, HEAD');
@@ -93,7 +97,7 @@ export function gateway({
       for (const [key, value] of Object.entries(response.headers)) {
         if (HOP_BY_HOP.has(key)) continue;
         // Node normalizes upstream names to lowercase. Keep the gateway's status policy at every cache.
-        if (route === 'status' && (res.hasHeader(key) || key.endsWith('-cache-control')
+        if (restricted && (res.hasHeader(key) || key.endsWith('-cache-control')
             || key === 'surrogate-control' || key === 'expires')) continue;
         outgoing[key] = value;
       }

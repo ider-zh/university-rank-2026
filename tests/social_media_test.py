@@ -1,0 +1,201 @@
+import json
+import os
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from backend.social_media.project import project
+from backend.social_media.release import SocialReceiver, emit, monitor, prepare, seal
+from backend.status.metrics import record, validate
+from infra.exchange.bundle import digest, encode
+from infra.exchange.receiver import acknowledge
+
+CHANNEL = "UC" + "a" * 22
+ACCOUNT = dict(qid="Q1", platform="youtube", account_id=CHANNEL, status="verified", is_primary=True,
+               scope="institution", expires_at="2099-12-31T00:00:00Z",
+               verified_at="2025-01-01T00:00:00Z", review_refs=["1" * 64], required_reviews=1,
+               url="https://www.youtube.com/channel/" + CHANNEL, name="大学", evidence_refs=["sensitive"])
+VIDEO = dict(platform="youtube", id="aaaaaaaaaaa", title="Lecture", url="https://www.youtube.com/watch?v=aaaaaaaaaaa",
+             public=True, authorized=True, published_at="2025-01-03T00:00:00Z", expires_at="2099-01-01T00:00:00Z",
+             kind="single", account_id=CHANNEL, duration_seconds=101, embeddable=True,
+             thumbnail_url="https://example.org/private", trace="sensitive")
+CREATED = "2025-02-01T00:00:00Z"
+
+
+def video(letter, day, **fields):
+    key = letter * 11
+    return dict(VIDEO, id=key, url="https://www.youtube.com/watch?v=" + key,
+                published_at=f"2025-01-0{day}T00:00:00Z", **fields)
+
+
+class Social(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        env = patch.dict(os.environ, UNIRANK_ISOLATED_TEST="1", STATUS_ENABLED="0",
+                         UNIRANK_DATA_ROOT=str(self.root), PROFILE_RELEASE="catalog-20260913T072051Z")
+        env.start()
+        self.addCleanup(env.stop)
+        self.sender = self.root / "sender"
+        self.receiver = SocialReceiver(self.root / "receiver", self.root / "api")
+        self.receiver.initialize("social-media")
+        self.accounts = [ACCOUNT, dict(ACCOUNT, qid="Q2", platform="x", account_id="example", url="https://x.com/example")]
+        self.group = dict(VIDEO, kind="series", id="PL_example", title="日本語")
+        self.episodes = [VIDEO, video("b", 1, embeddable=False), video("c", 4, public=False),
+                         video("d", 5, account_id="another"), video("e", 6, qid="Q2"),
+                         video("f", 7, expires_at="2025-01-09T00:00:00Z")]
+        self.items = [self.group, video("g", 2), video("g", 2)]
+
+    def packet(self, previous=None):
+        seq = previous.last + 1 if previous else 1
+        created = f"2025-02-0{seq}T00:00:00Z"
+        for file, records in (
+            ("accounts/accounts.jsonl", self.accounts),
+            ("video/videos.jsonl", [dict(qid="Q1", updated_at=created, items=self.items)]),
+            ("video/series.jsonl", [dict(self.group, qid="Q1", episodes=self.episodes)]),
+        ):
+            target = self.root / file
+            target.parent.mkdir(exist_ok=True)
+            target.write_bytes(b"".join(encode(r) + b"\n" for r in records))
+        (self.root / "video/status.json").write_bytes(encode(dict(search_used=0, secrets="sensitive")))
+        batch = prepare(self.sender, self.root, created, "a" * 40, previous.id if previous else None)
+        packet = self.sender / "exchange/outgoing" / batch.id
+        destination = self.receiver.data / "exchange/incoming" / batch.id
+        shutil.copytree(packet, destination, dirs_exist_ok=True)
+        return batch
+
+    def test_gateway_and_live_withdrawal(self):
+        first = self.packet()
+        self.receiver.switch(first.id, None, 1)
+        self.accounts[0] = dict(ACCOUNT, status="rejected")
+        second = self.packet(first)
+        self.assertEqual(second.rows, 0)
+        self.assertNotIn(b"sensitive", (self.receiver.releases / first.id / "delta.json").read_bytes())
+        subprocess.run(["node", "tests/social-http.mjs", self.receiver.data, self.receiver.root, first.id, second.id],
+                       check=True, timeout=180, env=dict(os.environ, SOCIAL_TEST_PYTHON=sys.executable))
+        self.assertEqual(self.receiver.state().current, second.id)
+        with self.assertRaisesRegex(ValueError, "withdrawn"):
+            self.receiver.switch(first.id, second.id, 1, rollback=True)
+
+    def test_increment_replay_damage_stale_writer_and_independent_rollback(self):
+        first = self.packet()
+        state, changes = self.receiver.switch(first.id, None, 1)
+        self.assertEqual(changes, {"added": 2})
+        self.assertEqual(self.receiver.switch(first.id, None, 1), (state, {}))
+        self.accounts[0] = dict(ACCOUNT, name="Updated")
+        second = self.packet(first)
+        self.assertEqual(second.rows, 1)
+        with self.assertRaises(ValueError):
+            self.receiver.switch(second.id, None, 1)
+        with self.assertRaises(ValueError):
+            self.receiver.switch(second.id, first.id, 2)
+        changed = self.receiver.data / "exchange/incoming" / second.id / "payload/delta.json"
+        changed.write_bytes(b"{}")
+        with self.assertRaises(ValueError):
+            self.receiver.switch(second.id, first.id, 1)
+        self.assertEqual(self.receiver.state(), state)
+        self.assertEqual(self.packet(first).id, second.id)
+        self.assertEqual(self.receiver.switch(second.id, first.id, 1)[1], {"updated": 1})
+        self.assertEqual(self.receiver.switch(first.id, second.id, 1, rollback=True)[0].current, first.id)
+        self.assertEqual(self.receiver.switch(second.id, first.id, 1)[0].current, second.id)
+        third = self.packet(second)
+        self.assertEqual(third.rows, 0)
+        self.assertFalse(self.receiver.switch(third.id, second.id, 1)[1])
+
+    def test_unapproved_inventory_and_mixed_scopes(self):
+        first = self.packet()
+        with patch.dict(os.environ, UNIRANK_ISOLATED_TEST="0", UNIRANK_SOCIAL_APPROVAL="0" * 64):
+            with self.assertRaisesRegex(ValueError, "unapproved"):
+                self.packet()
+            receiver = SocialReceiver(self.receiver.data, self.root / "production")
+            receiver.initialize("social-media")
+            with self.assertRaisesRegex(ValueError, "wrong stream"):
+                receiver.switch(first.id, None, 1)
+            os.environ["UNIRANK_SOCIAL_APPROVAL"] = digest((self.root / "accounts/accounts.jsonl").read_bytes())
+            public = self.packet()
+            receiver.switch(public.id, None, 1)
+
+    def test_seal_and_acknowledge_inventory(self):
+        self.accounts.append(dict(ACCOUNT, qid="Q3", status="candidate", account_id="x", is_primary=False))
+        self.accounts.append(dict(ACCOUNT, qid="Q4", status="conflict", account_id="y", is_primary=False))
+        self.packet()
+        inventory = self.root / "accounts/accounts.jsonl"
+        summary = self.root / "accounts/summary.json"
+        summary.write_bytes(encode(dict(schools_total=4, files={"accounts.jsonl": digest(inventory.read_bytes())})))
+        batch = self.packet()
+        data = self.root / "sealed"
+        receiver = SocialReceiver(data, self.root / "archive")
+        receiver.initialize("social-media")
+        for _ in range(2):
+            seal(data, self.receiver.data, batch.id)
+            receiver.switch(batch.id, None, 1)
+            ack = (data / "exchange/ack" / (batch.id + ".json")).read_bytes()
+            acknowledge(self.sender, batch.id, ack)
+        status = receiver.index(batch)["status"]
+        self.assertEqual((status["schools_total"], status["accounts_pending"], status["conflicts"]), (4, 2, 1))
+        with self.assertRaises(ValueError):
+            acknowledge(self.sender, batch.id, b"{}")
+        self.accounts.pop()
+        with self.assertRaisesRegex(ValueError, "summary mismatch"):
+            self.packet()
+
+    def test_six_exact_platforms_and_account_conflicts(self):
+        for platform, key, prefix in (
+            ("youtube", CHANNEL, "https://www.youtube.com/channel/"),
+            ("x", "example", "https://x.com/"),
+            ("facebook", "example", "https://www.facebook.com/"),
+            ("instagram", "example", "https://www.instagram.com/"),
+            ("bilibili", "123", "https://space.bilibili.com/"),
+            ("weibo", "123", "https://weibo.com/u/"),
+        ):
+            a = dict(ACCOUNT, platform=platform, account_id=key, url=prefix + key)
+            self.assertIn("Q1", project([a], [], [], {}, CREATED)[0])
+            for invalid in (dict(a, scope="faculty"), dict(a, is_primary=False), dict(a, signed_off=False),
+                            dict(a, scope=None), dict(a, expires_at=None), dict(a, status="candidate"),
+                            dict(a, review_refs=[]), dict(a, required_reviews=2, review_refs=["1" * 64] * 2),
+                            dict(a, evidence_refs=[]), dict(a, status="conflict"),
+                            dict(a, status="inactive"), dict(a, url=a["url"] + "?next=bad"),
+                            dict(a, url=prefix + "other"), dict(a, expires_at=CREATED)):
+                self.assertFalse(project([invalid], [], [], {}, CREATED)[0])
+            for other in (dict(a, qid="Q2"), dict(a, account_id="other"), dict(a, status="conflict", is_primary=False)):
+                self.assertFalse(project([a, other], [], [], {}, CREATED)[0])
+
+    def test_videos_and_bilibili_parts(self):
+        for v in (dict(VIDEO, authorized=False), dict(VIDEO, public=False), dict(VIDEO, visibility="private"),
+                  dict(VIDEO, url="javascript:alert(1)"), dict(VIDEO, deleted=True), dict(VIDEO, expires_at=None),
+                  dict(VIDEO, account_id="other"), dict(VIDEO, url=VIDEO["url"] + "&key=private")):
+            self.assertFalse(project([ACCOUNT], [dict(v, qid="Q1")], [], {}, CREATED)[0]["Q1"]["videos"])
+        self.assertFalse(project([ACCOUNT], [dict(VIDEO, qid=q) for q in ("Q1", "Q2")],
+                                 [], {}, CREATED)[0]["Q1"]["videos"])
+        a = dict(ACCOUNT, platform="bilibili", account_id="123", url="https://space.bilibili.com/123")
+        group = dict(VIDEO, qid="Q1", id="course", account_id="123", platform="bilibili")
+        parts = [dict(group, id="BV1234567890", url=f"https://www.bilibili.com/video/BV1234567890?p={n}",
+                      series_id="course", part=n, cid=100+n) for n in (1, 2)]
+        school = project([a], parts, [group], {}, CREATED)[0]["Q1"]
+        self.assertEqual(len(school["series"]), 1)
+        self.assertEqual({v["cid"] for v in school["videos"]}, {101, 102})
+
+    def test_event_replay_privacy_and_degraded_outbox(self):
+        with patch.dict(os.environ, STATUS_ENABLED="1", STATUS_OUTBOX=str(self.root / "events")):
+            for _ in range(2):
+                with monitor("sensitive"):
+                    emit("output", "sensitive", action="added", count=2)
+            events = [json.loads(f.read_bytes()) for f in (self.root / "events/pending").glob("*.json")]
+            self.assertEqual(sum(e["kind"] == "task" for e in events), 1)
+            self.assertEqual({e["kind"] for e in events}, {"task", "heartbeat", "output"})
+            self.assertNotIn("sensitive", json.dumps(events))
+            db = sqlite3.connect(":memory:")
+            self.addCleanup(db.close)
+            for e in events:
+                validate(e, e["at"])
+                self.assertEqual(record(db, e, e["at"]), 1)
+                self.assertEqual(record(db, e, e["at"] + 86400), 0)
+            os.environ["STATUS_OUTBOX"] = str(self.receiver.ledger)
+            with monitor("unavailable"):
+                self.packet()

@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { ProfileStore, normalizeIfNoneMatch } from './profiles/store.mjs';
 import { provinceResponse } from './province.mjs';
 import { siteHandler } from './site.mjs';
+import { socialHandler } from './social.mjs';
 
 const DEFAULT_ORIGINS = new Set([
   'https://www.unirank.net',
@@ -20,6 +21,7 @@ export function createApiServer(options = {}) {
   const profiles = options.profiles || new ProfileStore(options.profile || {});
   const geo = options.geo || {};
   const site = siteHandler(options.siteRoot ?? process.env.UNIRANK_SITE_ROOT, options.isolated);
+  const social = socialHandler(options.socialRoot ?? process.env.UNIRANK_SOCIAL_ROOT, options.isolated);
   const configuredOrigins = new Set(
     (options.origins || process.env.API_ORIGINS || '').split(',').map((value) => value.trim()).filter(Boolean),
   );
@@ -39,6 +41,10 @@ export function createApiServer(options = {}) {
       });
       if (req.method !== 'HEAD') res.end(JSON.stringify(body));
       else res.end();
+    }
+
+    if (/^\/api\/v1\/(?:status\/social-media|universities\/[^/]+\/(?:social|videos|video-series))(?:[/?]|$)/.test(req.url)) {
+      return social(req, res, sendJson);
     }
 
     if (req.method === 'OPTIONS') {

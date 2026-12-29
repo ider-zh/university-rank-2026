@@ -1,0 +1,6 @@
+services:
+  api:
+    environment:
+      UNIRANK_SOCIAL_ROOT: /social
+    volumes:
+      - ${UNIRANK_SOCIAL_ROOT:?Set UNIRANK_SOCIAL_ROOT}:/social:ro

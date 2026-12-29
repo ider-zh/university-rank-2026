@@ -1,4 +1,5 @@
 {
+  "social-media": {"path":"backend/social_media","mode":"events","label":"院校社交媒体发布"},
   "news-aggregate": {"path":"backend/pipelines/news/aggregate","mode":"events","label":"五校新闻候选"},
   "news": {"path":"backend/pipelines/news","mode":"snapshot","aliases":["backend/api/news","backend/agents/news"]},
   "discovery": {"path":"backend/pipelines/news/discovery","mode":"snapshot"},

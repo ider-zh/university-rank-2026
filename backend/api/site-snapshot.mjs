@@ -13,7 +13,7 @@ const decode = bytes => JSON.parse(decoder.decode(bytes));
 
 // Only publisher-owned immutable directories are mounted here. Check every
 // component, including the pointer, before trusting any manifest member.
-async function read(root, name, limit, expected) {
+export async function read(root, name, limit, expected) {
   const parts = name.split('/');
   const leaf = parts.pop();
   let dir = root;
