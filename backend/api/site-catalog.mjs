@@ -35,8 +35,9 @@ export async function createCatalog({ version, release, sample, members, bytes, 
     return match ? [Number(match[1])] : [];
   }).sort((a, b) => b - a);
   const { display, coverId } = config;
+  assert(display && typeof display === 'object' && !Array.isArray(display));
   for (const [id, entries] of Object.entries(display)) {
-    assert(qid.test(id));
+    assert(qid.test(id) && entries && typeof entries === 'object' && !Array.isArray(entries));
     for (const [digest, mode] of Object.entries(entries)) assert(hash.test(digest) && ['omit', 'clockwise'].includes(mode));
   }
   assert(coverId === null || (typeof coverId === 'string' && schools.has(coverId)));
@@ -51,7 +52,7 @@ export async function createCatalog({ version, release, sample, members, bytes, 
     const member = members.get('public' + path);
     assert(member && path.startsWith('/media/' + edition + '/' + folder + '/' + id + '.') && path.endsWith('.webp'));
     if (asset.sha256 !== undefined) assert.equal(member.sha256, asset.sha256);
-    allowed.add(path);
+    if (folder !== 'alumni') allowed.add(path);
     return base + path;
   }
   const news = (config.news ?? []).map(entry => {

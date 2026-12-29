@@ -24,7 +24,9 @@ export function siteHandler(root, isolated = process.env.UNIRANK_ISOLATED_TEST =
       const { status, result } = await query(version, route);
       if (status !== 200) return fail(status);
       const image = Buffer.isBuffer(result);
-      const body = image ? result : Buffer.from(JSON.stringify(result));
+      const locale = search?.slice('locale='.length);
+      const value = locale ? { ...result, locales: { [locale]: result.locales[locale] } } : result;
+      const body = image ? result : Buffer.from(JSON.stringify(value));
       const etag = '"' + digest(body) + '"';
       if (!image) res.setHeader('Cache-Control', 'private, no-cache, must-revalidate');
       res.setHeader('ETag', etag);

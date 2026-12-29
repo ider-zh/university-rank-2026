@@ -44,7 +44,8 @@ async function load(root, version, isolated, policy) {
   const { schema, scope, catalog, sample, files, withdrawalWatermark, withdrawn } = manifest;
   assert(schema === 1 && scope === (isolated ? 'isolated' : 'public'));
   if (!isolated) assert(manifest.rights === 'approved' && manifest.review === 'approved');
-  assert(/^catalog-\d{8}T\d{6}Z$/.test(catalog) && /^sample-\d{8}T\d{6}Z$/.test(sample));
+  assert(typeof catalog === 'string' && /^catalog-\d{8}T\d{6}Z$/.test(catalog));
+  assert(typeof sample === 'string' && /^sample-\d{8}T\d{6}Z$/.test(sample));
   assert(Number.isSafeInteger(withdrawalWatermark) && withdrawalWatermark >= policy.watermark);
   assert(Array.isArray(withdrawn) && withdrawn.every(hash));
   // Retain withdrawals even when a release subsequently fails validation.
@@ -68,7 +69,9 @@ async function load(root, version, isolated, policy) {
   const json = async name => decode(await bytes(name));
   assert.equal((await json('src/data/catalog.json')).release, catalog);
   assert.equal((await json('src/data/release.json')).release, sample);
-  return createCatalog({ version, release: catalog, sample, members, bytes, json, isolated });
+  const generation = policy.denied.size;
+  const data = await createCatalog({ version, release: catalog, sample, members, bytes, json, isolated });
+  return { data, generation, withdrawalWatermark };
 }
 
 export function siteSnapshots(root, isolated) {
@@ -81,15 +84,20 @@ export function siteSnapshots(root, isolated) {
   }
   return async function query(version, route) {
     const active = await current();
-    if (!cached || cached.version !== active) {
+    const stat = await lstat(join(root, 'releases', active, 'manifest.json'), { bigint: true });
+    assert(stat.isFile() && stat.nlink === 1n);
+    const stamp = [active, stat.ino, stat.size, stat.ctimeNs, stat.mtimeNs].join(':');
+    if (cached?.stamp !== stamp) {
       const pending = load(root, active, isolated, policy);
-      cached = { version: active, pending };
+      cached = { stamp, pending };
       pending.catch(() => { if (cached?.pending === pending) cached = undefined; });
     }
-    const catalog = await cached.pending;
+    const entry = cached;
+    const { data: catalog, generation, withdrawalWatermark } = await entry.pending;
     const result = !version ? catalog.site : version === active ? await catalog.get(route) : undefined;
     // Never answer from the previous release after an asynchronous read.
-    if (await current() !== active || (version && version !== active)) return { status: 409 };
+    if (await current() !== active || entry !== cached || (version && version !== active)) return { status: 409 };
+    assert(generation === policy.denied.size && withdrawalWatermark === policy.watermark);
     return result == null ? { status: 404 } : { status: 200, result };
   };
 }

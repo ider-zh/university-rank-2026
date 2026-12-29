@@ -1,0 +1,35 @@
+# Site API v1
+
+The existing profile server and path gateway serve GET, HEAD and OPTIONS under `/api/v1/site`. Set `UNIRANK_SITE_ROOT` on the profile server to the **read-only parent directory** of the published snapshots. Keep its existing `UNIRANK_DATA_ROOT` mount for legacy routes. For Compose, add `backend/api/compose.site.yaml` to the profile service configuration.
+
+## Snapshot
+
+The trusted publisher validates the complete batch before replacing `current.json` atomically with `{"version":"<digest>"}`. The digest is the lowercase SHA-256 of the exact bytes of `releases/<digest>/manifest.json`. All files in this directory are immutable. Each manifest contains these fields.
+
+| Field | Constraint |
+| --- | --- |
+| schema, scope | 1, `public` in production. `UNIRANK_ISOLATED_TEST=1` accepts only `isolated` |
+| rights, review | Both `approved` for public snapshots |
+| catalog, sample | Release labels matching `src/data/catalog.json` and `src/data/release.json` |
+| withdrawalWatermark, withdrawn | Nonnegative integer and cumulative list of withdrawn SHA-256 digests |
+| files | Array of unique `{name,size,sha256}` records relative to the release directory, under `src/data/` or `public/`. Regular files only, up to 64 MiB per file |
+
+The publisher must persist the latest withdrawal list and watermark across rollbacks and restarts. The server checks the pointer on each request, validates the inventory and core indexes at activation, and verifies other members on demand. Never edit a release in place. Reissue a rollback with current withdrawals applied.
+
+## Requests
+
+Start with `GET /api/v1/site`. The response has `version`, `release` (catalog), `sample`, `universityCount`, `excludedCount`, `subjects` (id, name, count, url), `years`, `coverId`, `alumniIds`, `display` (school → photo hash → mode), `nearby` and `streamBase` for existing campus updates. Resolve relative subject and media URLs against the API origin. Use the same version for all sections of a page.
+
+| Path relative to `/api/v1/site/{version}/` | Response |
+| --- | --- |
+| `rankings` | `{release,universities,logos,featured}`. Rows include id, names, countryCode, continent, sourceRank, siteRank when present, sourceScore and five metrics. Search, filters, custom weights and comparison use this same population |
+| `subjects/{id}` | `{release,source,rows:[{id,rank,score}]}` for a listed subject |
+| `universities/{Qid}` | `{release,university,profiles}` with language keys as published |
+| `universities/{Qid}/profile` | Validated school-profile-v1. Optional `?locale=zh`, `en` or `ja` selects one key within locales. All other query parameters and duplicates are invalid |
+| `universities/{Qid}/{section}` | `media` for logo and hero, `campus` for photos with credits, `overview` for paragraphs, `content` for introductions, `us` for institution outcomes and safety records, `alumni` for people and sprite from the sample release |
+| `admissions/{schools,links,campus-codes}` | School directory, catalog links or campus codes |
+| `gaokao/{year}/{file}` | index.json, school-provinces.json or an indexed province shard using the columns in gaokao.mjs |
+| `credits` | `{names,articles,media,campusIds,news}`. Fetch each campus album separately |
+| Media URL supplied by the API or approved news image path | WebP or PNG checked against the corresponding metadata and inventory |
+
+JSON uses `private, no-cache, must-revalidate`. Send `If-None-Match` with the ETag for the same URL to receive 304 when unchanged. Media and errors use `private, no-store`. The profile API origin allowlist applies, including `API_ORIGINS`. Missing resources return 404, invalid queries 400, unsupported methods 405. A 409 requires reading the site version again and refreshing the page data as a unit. Invalid or unavailable snapshots return 503. The gateway may return 502 or 504 if it cannot reach the server.
