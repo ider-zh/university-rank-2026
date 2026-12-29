@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { preview } from 'vite';
 import puppeteer from 'puppeteer-core';
+import { checkAlumni } from './alumni-browser.mjs';
 import { columns, encodeRow } from '../contracts/gaokao.mjs';
 
 // Intercept the browser's API requests only in this test. Exercise the same
@@ -110,11 +111,11 @@ try {
   await go('/ja/university/Q1/');
   await has('Live English text.');
   assert.equal(await page.$eval('[data-school-profile] p',p=>p.closest('[lang]').lang),'en');
-  await has('Example Person');
   await has('News headline');
   await page.waitForSelector('#gallery img');
   await has('図書館の撮影者');
   await page.waitForSelector('#news img');
+  assert.equal(await page.$('[data-alumni]'),null);
   assert.equal(await page.$eval('#news img',img=>new URL(img.src).pathname),base+newsImage.path);
   assert(!calls.some(p=>p.includes('/admissions/')||p.includes('/gaokao/')));
   await go('/ja/image-credits/#Q1');
@@ -139,7 +140,6 @@ try {
     en:{...live.locales.en,descriptionMd:'Older approved text.'}}});
   await page.reload();
   await has('Live English text.');
-  await has('Example Person');
   removeProfile=true;
   await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
   await has('Original text');
@@ -150,7 +150,6 @@ try {
   badSchool=true;
   await go('/en/university/Q1');
   await has('Original text');
-  await has('Example Person');
   assert(!(await body()).includes('Live English text.'));
   site.alumniIds=[];
   site.coverId=null;
@@ -177,6 +176,7 @@ try {
   await has('Choose a university');
   assert.equal(await page.$('h1'),null);
   assert.deepEqual(errors,[]);
+  await checkAlumni(browser,origin,{site,university,profiles});
   console.log('Passed subject units, logos, live-only profile, fallback language, gallery, attribution, alumni, news, admissions, zero and missing safety reports, invalid profile and withdrawal');
 } finally {
   await browser?.close();
