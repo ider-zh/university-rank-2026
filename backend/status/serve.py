@@ -472,6 +472,38 @@ def details_response(key, item, now, labels, project_flow):
     return public
 
 
+def alumni_response(item, now):
+    if not isinstance(item, dict) or item.get("state") == "unconnected":
+        return {"state":"unconnected"}
+    required = ("start", "at", "heartbeat", "total", "completed", "published", "empty",
+                "deferred", "failed", "full", "partial", "people")
+    if (item.get("state") not in ("running", "waiting", "done", "failed")
+            or item.get("stage") not in ("scan","match","rank","review","vision","translate",
+                                         "fetch","compose","upload","publish","withdraw")
+            or not all(valid(item.get(k)) for k in required)
+            or not 0 < item["start"] <= item["heartbeat"] <= item["at"] <= now+5
+            or not item["total"] or item["completed"] > item["total"]
+            or item["completed"] != sum(item[k] for k in ("published","empty","deferred","failed"))
+            or item["published"] != item["full"] + item["partial"]
+            or not item["partial"] <= item["people"]-16*item["full"] <= 15*item["partial"]):
+        return {"state":"missing"}
+    keys = ("active backlog lastDone lastPublish shards shardsTotal relations matched single bilingual "
+            "unranked pools candidates unique claimed checked reused pending retry personPassed personPending "
+            "photoPassed photoPending textPassed textPending requests receipts tokens costMicros budgetMicros "
+            "tokens24h quota24h backoff sprites verified withdrawn rebuild")
+    public = {k:item[k] for k in (*required, *keys.split()) if valid(item.get(k))}
+    public.update(state=item["state"], stage=item["stage"])
+    if item.get("reason") in ("budget","receipt","input","rate","network","review","storage","validation"):
+        public["reason"] = item["reason"]
+    if isinstance(item.get("version"), str) and re.fullmatch("[a-f0-9]{8}", item["version"]):
+        public["version"] = item["version"]
+    if public["state"] == "running" and now-public["heartbeat"] > 120:
+        public["state"] = "interrupted"
+        public.pop("active", None)
+        public.pop("backlog", None)
+    return public
+
+
 def response(path,now):
     try:
         raw=json.loads(path.read_bytes())
@@ -487,12 +519,21 @@ def response(path,now):
     flows = raw.get("workflows")
     if not isinstance(flows,dict):
         flows={}
+    alumni = alumni_response(flows.get("alumni"), now)
+    data = {k:project(k,raw.get(k),now) for k in ALLOWED}
+    if "alumni" in data and "heartbeat" in alumni:
+        daily = data["alumni"]
+        daily.pop("active", None)
+        daily.pop("backlog", None)
+        daily.update({k:alumni[k] for k in ("active","backlog","heartbeat") if k in alumni})
+        daily["state"] = {"interrupted":"stale","failed":"down"}.get(alumni["state"], "ok")
     return {"v":1,"time":now,"workflowVersion":1,
             "window":{"start":now//3600*3600-23*3600,"secondsPerBin":3600,
                       "order":"oldest_first","lastBin":"partial","timestamps":"unix_seconds",
                       "hours":"finished_jobs","tokens":"recorded_input_plus_output_in_window",
                       "missingUsage":None,"modelHours":"h0_current_h1_previous"},
-            "scope":{"ranking":"university_seeds" if isinstance(flows.get("ranking"),dict) and flows["ranking"].get("cohort")=="university_seeds" else "global_20261207_r1_main_and_medical","research":"university_seeds","refresh":"approved_seed_intersection","profile":"ranked_university_union","website":"not_connected",
+            "scope":{"alumni":"frozen_school_roster",
+                     "ranking":"university_seeds" if isinstance(flows.get("ranking"),dict) and flows["ranking"].get("cohort")=="university_seeds" else "global_20261207_r1_main_and_medical","research":"university_seeds","refresh":"approved_seed_intersection","profile":"ranked_university_union","website":"not_connected",
                      "translation":"ranked_university_union",
                      "discovery":"ranked_university_union",
                      "campus":"ranked_university_union" if isinstance(flows.get("campus"),dict) and flows["campus"].get("cohort")=="ranked_university_union" else "fill10_candidates_current_inferred_from_batch"},
@@ -500,9 +541,9 @@ def response(path,now):
             "workflows":{k:ranked(flows.get(k),now,labels) if k=="ranking" else
                          ledger_response(k,flows.get(k),now,labels,workflow) if k in ("research","refresh") else
                          details_response(k,flows.get(k),now,news_labels if k in ("discovery","translation") else labels,workflow)
-                         for k in WORKFLOWS},
+                         for k in WORKFLOWS} | {"alumni":alumni},
             "collections":public_collections(raw.get("collections"),now,news_labels | collection_labels),
-            "data":{k:project(k,raw.get(k),now) for k in ALLOWED}}
+            "data":data}
 
 
 class ReadOnly(BaseHTTPRequestHandler):

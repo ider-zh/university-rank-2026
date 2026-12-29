@@ -12,7 +12,7 @@ from .receipts import checked_meter, decode, digest, encode, now, require
 
 USAGE_MODULES = {
     "wiki-global": "wiki", "wiki-refresh": "wiki", "profiles": "profiles", "research": "research",
-    "publication": "publication",
+    "publication": "publication", "alumni": "alumni",
 }
 
 
@@ -225,7 +225,8 @@ class Claim:
                     details.update(started=req["startedAt"], response=response)
                 db.execute("UPDATE requests SET details=? WHERE id=?", (encode(details), identifier))
                 module = USAGE_MODULES.get(self.domain)
-                if row["origin"] == "live" and module and bill["input"] + bill["output"]:
+                if row["origin"] == "live" and module and (
+                        bill["input"] + bill["output"] or module == "alumni" and bill["quota"]):
                     queue_usage(db, module, identifier, details)
             require(db.execute("SELECT count(*) FROM requests WHERE business=?", (self.business,)).fetchone()[0]
                     == len(ids), "unmatched requests")
@@ -240,7 +241,8 @@ def queue_usage(db, domain, identifier, details):
 
     at = int(datetime.fromisoformat(details["finished"]).timestamp())
     bill = details["bill"]
-    item = event(domain, "usage", identifier, at=at, tokens=bill["input"] + bill["output"])
+    cost = {"quota": bill["quota"]} if domain == "alumni" else {}
+    item = event(domain, "usage", identifier, at=at, tokens=bill["input"] + bill["output"], **cost)
     validate(item, int(time.time()))
     db.execute("INSERT INTO outbox(id,payload) VALUES(?,?)", (item["id"], encode(item)))
 
