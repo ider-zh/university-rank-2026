@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { validManifest } from '../../contracts/campus.mjs';
 import { validateSchoolProfile } from '../../contracts/school-profile.mjs';
-import { admissions, alumni, gaokao, hash, nearby, pick, profiles, qid, supplement, university } from './site-fields.mjs';
+import { alumniCatalog } from './alumni.mjs';
+import { admissions, gaokao, hash, nearby, pick, profiles, qid, supplement, university } from './site-fields.mjs';
 
 const section = /^universities\/(Q[1-9]\d{0,14})(?:\/(media|campus|profile|overview|content|us|alumni))?$/;
 const subject = /^subjects\/([\w-]+)$/;
 const streamBase = 'https://cdn.knogen.com:10444/buckets/unirank-campus';
 
-export async function createCatalog({ version, release, sample, members, bytes, json, isolated }) {
+export async function createCatalog({ version, release, sample, members, bytes, json, isolated, denied }) {
   const base = '/api/v1/site/' + version;
   const data = 'public/data/' + release;
   const featuredDir = 'public/data/' + sample;
@@ -22,7 +23,7 @@ export async function createCatalog({ version, release, sample, members, bytes, 
   assert(schools.size && schools.size === universities.length && schools.size === manifest.universityCount);
   const detailFile = id => data + '/universities/' + id + '.json';
   const campusFile = id => media + '/campus/' + id + '.json';
-  const alumniFile = id => featuredDir + '/universities/' + id + '/alumni.json';
+  const alumni = await alumniCatalog({ members, json, schools, release, base, denied });
   const subjects = manifest.subjects.map(item => {
     assert(typeof item.id === 'string' && /^[\w-]+$/.test(item.id));
     const path = 'subjects/' + item.id;
@@ -43,7 +44,7 @@ export async function createCatalog({ version, release, sample, members, bytes, 
   assert(coverId === null || (typeof coverId === 'string' && schools.has(coverId)));
   const site = {
     version, release, sample, ...pick(manifest, ['universityCount', 'excludedCount']), subjects, years, coverId,
-    alumniIds: [...schools.keys()].filter(id => members.has(alumniFile(id))), nearby: credits.map(nearby), display, streamBase,
+    alumniIds: alumni.ids, nearby: credits.map(nearby), display, streamBase,
   };
 
   const allowed = new Set();
@@ -52,7 +53,7 @@ export async function createCatalog({ version, release, sample, members, bytes, 
     const member = members.get('public' + path);
     assert(member && path.startsWith('/media/' + edition + '/' + folder + '/' + id + '.') && path.endsWith('.webp'));
     if (asset.sha256 !== undefined) assert.equal(member.sha256, asset.sha256);
-    if (folder !== 'alumni') allowed.add(path);
+    allowed.add(path);
     return base + path;
   }
   const news = (config.news ?? []).map(entry => {
@@ -109,9 +110,9 @@ export async function createCatalog({ version, release, sample, members, bytes, 
     if (!kind) return detail(id);
     if (kind === 'media') return { release, id, ...assets[id] };
     if (kind === 'campus') return album(id);
+    if (kind === 'alumni') return alumni.school(id);
     const file = {
       profile: 'public/school-profiles/v1/' + release + '/' + id + '.json',
-      alumni: alumniFile(id),
       overview: 'public/overviews/' + release + '/' + id + '.json',
       content: 'public/content/' + release + '/' + id + '.json',
       us: 'public/us-data/' + release + '/' + id + '.json',
@@ -123,7 +124,6 @@ export async function createCatalog({ version, release, sample, members, bytes, 
       assert(result.ok);
       return result.profile;
     }
-    if (kind === 'alumni') return alumni(value, id, sample, image);
     return supplement(kind, value, id, release);
   }
 
@@ -131,14 +131,9 @@ export async function createCatalog({ version, release, sample, members, bytes, 
     if (!members.has('public' + path)) return;
     if (!allowed.has(path)) {
       const campus = /^\/media\/[^/]+\/campus\/(Q\d+)\/[a-f0-9]{64}\.webp$/.exec(path);
-      const sprite = /^\/media\/[^/]+\/alumni\/(Q\d+)\.[\w.-]+$/.exec(path);
-      if (campus) {
-        const value = await school(campus[1], 'campus');
-        if (!value?.photos.some(photo => photo.url === base + path)) return;
-      } else if (sprite) {
-        const value = await school(sprite[1], 'alumni');
-        if (value?.sprite?.url !== base + path) return;
-      } else return;
+      if (!campus) return;
+      const value = await school(campus[1], 'campus');
+      if (!value?.photos.some(photo => photo.url === base + path)) return;
     }
     const body = await bytes('public' + path);
     if (path.endsWith('.png')) assert(body.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')));
@@ -158,7 +153,7 @@ export async function createCatalog({ version, release, sample, members, bytes, 
         articles[id] = { en: row.profiles.en.wikiUrl, zh: row.profiles.zh.wikiUrl };
       }
     }
-    return { names, articles, media: { release, universities: assets }, news,
+    return { names, articles, media: { release, universities: assets }, news, alumni: alumni.credits,
       campusIds: ids.filter(id => members.has(campusFile(id))) };
   }
   async function get(route) {
@@ -185,6 +180,7 @@ export async function createCatalog({ version, release, sample, members, bytes, 
     if (directory) return admissions(directory[1], json);
     const line = /^gaokao\/(20\d\d)\/((?:index|school-provinces|\d+(?:-[a-f0-9]+)?)\.json)$/.exec(route);
     if (line && years.includes(Number(line[1]))) return gaokao(Number(line[1]), line[2], json);
+    if (route.startsWith('media/alumni/')) return alumni.binary(route);
     if (/^(?:media|news)\//.test(route)) return binary('/' + route);
   }
   return { site, get };
