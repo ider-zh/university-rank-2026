@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { stage } from '../backend/pipelines/publication/stage-assets.mjs';
-import { assetFolders, inventory, verifyAssets } from '../frontend/scripts/assets.mjs';
+import { assetFolders, inventory, verifyAssets } from '../backend/pipelines/publication/assets.mjs';
 
 test('stage only the frozen inventory and keep isolated releases distinct', t => {
   const root = mkdtempSync(join(tmpdir(), 'asset-test-'));

@@ -58,10 +58,14 @@ class Receiver:
         self.ledger = path(root, "exchange.sqlite")
         self.releases = directory(path(root, "releases"))
 
+    @property
+    def pointer(self):
+        return self.root / "current"
+
     def initialize(self, writer, *, through=0, withdrawal=0):
         require(all(type(n) is int and 0 <= n < 2**63 for n in (through, withdrawal)),
                 "invalid checkpoint")
-        require(not self.ledger.exists() and not os.path.lexists(self.root / "current")
+        require(not self.ledger.exists() and not os.path.lexists(self.pointer)
                 and not any(self.releases.iterdir()), "expected empty installation")
         with closing(sqlite3.connect(self.ledger)) as db, db:
             db.executescript("""
@@ -89,24 +93,32 @@ class Receiver:
             yield db, State(epoch, writer, seq, floor, rev, current)
 
     def _reconcile(self, db, rev, previous, current, done):
-        pointer = self.root / "current"
-        actual = os.readlink(pointer) if os.path.lexists(pointer) else None
-        wanted = "releases/" + current if current else None
-        if actual != wanted:
-            require(not done and actual == ("releases/" + previous if previous else None),
+        actual = self._read_pointer()
+        if actual != current:
+            require(not done and actual == previous,
                     "unexpected current release")
             if current:
                 batch = self._stored(db, current)
                 batch.check(path(self.releases, current))
-                with tempfile.TemporaryDirectory(dir=self.root) as tmp:
-                    link = Path(tmp) / "current"
-                    link.symlink_to(wanted, target_is_directory=True)
-                    os.replace(link, pointer)
+                self._write_pointer(current)
             else:
-                os.replace(pointer, self.root / f"retired-{rev}")
+                os.replace(self.pointer, self.root / f"retired-{rev}")
         if not done:
             sync(self.root)
             db.execute("UPDATE switches SET done=1 WHERE rev=?", (rev,))
+
+    def _read_pointer(self):
+        if not os.path.lexists(self.pointer):
+            return None
+        target = os.readlink(self.pointer)
+        require(target.startswith("releases/"), "unexpected current release")
+        return sha(target[9:])
+
+    def _write_pointer(self, current):
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            link = Path(tmp) / "current"
+            link.symlink_to("releases/" + current, target_is_directory=True)
+            os.replace(link, self.pointer)
 
     def state(self):
         with self.transaction() as (_, state):
@@ -172,7 +184,7 @@ class Receiver:
                         "wrong stream")
                 require(batch.first == state.sequence + 1 and batch.withdrawal >= state.withdrawal,
                         "gap, replay or stale withdrawal")
-                name = sha(batch.version) if batch.contract == "unirank-rosters-v1" else expected
+                name = sha(batch.version) if batch.contract in {"unirank-rosters-v1", "unirank-site-v1"} else expected
                 db.execute("INSERT INTO inbox VALUES (?,?,?,?,?,?)",
                            (expected, batch.version, name, batch.last, batch.withdrawal, batch.raw))
                 self._install(db, packet, batch, name)

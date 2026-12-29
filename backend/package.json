@@ -16,6 +16,7 @@
     "opencc-js": "1.4.2",
     "sax": "1.6.1",
     "sharp": "0.35.4",
+    "tar-stream": "3.3.0",
     "ultrahtml": "1.7.0"
   }
 }
