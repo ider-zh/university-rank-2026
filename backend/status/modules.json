@@ -1,5 +1,6 @@
 {
   "alumni": {"path":"backend/pipelines/alumni","aliases":["backend/agents/alumni"],"mode":"events","label":"校友展示"},
+  "alumni-storage": {"path":"backend/pipelines/alumni/storage_gateway.py","mode":"events","label":"校友图片存储"},
   "news-aggregate": {"path":"backend/pipelines/news/aggregate","mode":"events","label":"五校新闻候选"},
   "news": {"path":"backend/pipelines/news","mode":"snapshot","aliases":["backend/api/news","backend/agents/news"]},
   "discovery": {"path":"backend/pipelines/news/discovery","mode":"snapshot"},

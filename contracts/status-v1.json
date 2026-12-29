@@ -50,7 +50,7 @@
             "counts":{
               "type":"object",
               "propertyNames":{"enum":[
-                "shards","shardsTotal","relations","matched","single","bilingual","unranked","pools","candidates","unique",
+                "official","shards","shardsTotal","relations","matched","single","bilingual","unranked","pools","candidates","unique",
                 "claimed","checked","reused","pending","retry","personPassed","personPending","photoPassed","photoPending",
                 "textPassed","textPending","requests","receipts","tokens","costMicros","budgetMicros","backoff",
                 "sprites","verified","withdrawn","rebuild"

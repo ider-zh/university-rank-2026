@@ -48,6 +48,8 @@ def project(key, item, now):
             row.pop("backlog",None)
     if row.get("running")==0:
         state="down"
+    if key == "alumni-storage" and state == "ok" and not row.get("active"):
+        state = "down"
     return dict(state=state,at=at,**row)
 
 
@@ -472,26 +474,37 @@ def details_response(key, item, now, labels, project_flow):
     return public
 
 
-def alumni_response(item, now):
+def alumni_response(item, now, *, offline=False):
     if not isinstance(item, dict) or item.get("state") == "unconnected":
         return {"state":"unconnected"}
-    required = ("start", "at", "heartbeat", "total", "completed", "published", "empty",
-                "deferred", "failed", "full", "partial", "people")
+    scan = item.get("stage") in ("scan","match","rank")
+    required = ("start", "at", "heartbeat", "total")
+    if not scan:
+        required += ("completed", "published", "empty", "deferred", "failed", "full", "partial", "people")
     if (item.get("state") not in ("running", "waiting", "done", "failed")
             or item.get("stage") not in ("scan","match","rank","review","vision","translate",
                                          "fetch","compose","upload","publish","withdraw")
             or not all(valid(item.get(k)) for k in required)
             or not 0 < item["start"] <= item["heartbeat"] <= item["at"] <= now+5
-            or not item["total"] or item["completed"] > item["total"]
+            or not item["total"] or offline and not scan):
+        return {"state":"missing"}
+    if scan:
+        if any(not valid(item.get(k,0)) or item.get(k,0)>item["total"] for k in ("official","pools")):
+            return {"state":"missing"}
+    elif (item["completed"] > item["total"]
             or item["completed"] != sum(item[k] for k in ("published","empty","deferred","failed"))
             or item["published"] != item["full"] + item["partial"]
             or not item["partial"] <= item["people"]-16*item["full"] <= 15*item["partial"]):
         return {"state":"missing"}
-    keys = ("active backlog lastDone lastPublish shards shardsTotal relations matched single bilingual "
-            "unranked pools candidates unique claimed checked reused pending retry personPassed personPending "
+    keys = ("official shards shardsTotal relations matched single bilingual unranked pools candidates unique"
+            if scan else "lastDone lastPublish claimed checked reused pending retry personPassed personPending "
             "photoPassed photoPending textPassed textPending requests receipts tokens costMicros budgetMicros "
             "tokens24h quota24h backoff sprites verified withdrawn rebuild")
-    public = {k:item[k] for k in (*required, *keys.split()) if valid(item.get(k))}
+    public = {k:item[k] for k in (*required, "active", "backlog", *keys.split()) if valid(item.get(k))}
+    if scan and "pools" in public:
+        public["completed"] = public["pools"]
+    if not scan and "offline" in item:
+        public["offline"] = alumni_response(item["offline"], now, offline=True)
     public.update(state=item["state"], stage=item["stage"])
     if item.get("reason") in ("budget","receipt","input","rate","network","review","storage","validation"):
         public["reason"] = item["reason"]

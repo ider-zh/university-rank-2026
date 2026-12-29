@@ -22,6 +22,7 @@ const foot = s => '<div class="foot">'+s+'</div>';
 const rate = x => x.tasks>0 && number(x.ok) ? (100*x.ok/x.tasks).toFixed(1)+'%' : t('暂无任务|No tasks|タスクなし');
 const labels = {
   alumni:'校友展示|Alumni showcase|卒業生紹介',
+  'alumni-storage':'校友图片存储|Alumni image storage|卒業生の画像保存',
   'news-aggregate':'在榜高校新闻候选|News candidates from ranked universities|掲載大学のニュース候補',
   news:'已审核新闻|Approved news|承認済みニュース',photos:'校园图片评审|Campus photo reviews|キャンパス画像審査',
   catalog:'院校数据批次|University dataset|大学データ',model:'共享网关 · Qwen4 35B|Shared gateway · Qwen4 35B|共有ゲートウェイ · Qwen4 35B',
@@ -218,6 +219,20 @@ function researchDetail(f){
     row('<small>'+t('近 24 小时请求|Calls in 24 h|24時間の呼び出し')+'</small>','<b>'+value(f.calls)+'</b>')+
     instant('最近结算|Last result|直近の終了',f.progressAt)+taskLists(f);
 }
+function alumniCoverage(f){
+  if(!number(f?.total))return '';
+  return heading4('离线候选范围|Offline candidate pool|候補抽出の対象')+
+    instant('扫描启动|Scan started|走査開始',f.start)+
+    readouts(known(f,'total','全部学校|All schools|全大学')+known(f,'official','正式榜单学校|Ranked schools|本ランキング掲載校')+
+      (number(f.official)&&f.official<=f.total?pair('扩展学校|Additional schools|追加対象校',fmt(f.total-f.official)):'')+
+      (number(f.pools)&&f.pools<=f.total?pair('待处理学校|Schools remaining|未処理の大学',fmt(f.total-f.pools)):''))+
+    progressLine({completed:f.pools,total:f.total},'已处理学校|Schools processed|処理済みの大学')+
+    progressLine({completed:f.shards,total:f.shardsTotal},'已扫描分片|Shards scanned|処理済みの分割データ')+
+    readouts(known(f,'relations','就读关系|Education links|在籍関係')+known(f,'matched','图谱匹配|Graph matches|グラフ照合済み')+
+      known(f,'single','单语覆盖|One language|1言語')+known(f,'bilingual','双语覆盖|Both languages|2言語')+
+      known(f,'unranked','无法排序|Unranked|順位未確定')+known(f,'candidates','候选席位|Candidate entries|候補延べ人数')+
+      known(f,'unique','唯一人物|Distinct people|実人数'));
+}
 function alumniDetail(f){
   const stage={
     scan:'扫描分片|Scanning shards|分割データの処理',match:'匹配条目|Matching articles|記事の照合',
@@ -241,16 +256,12 @@ function alumniDetail(f){
     (typeof f.version==='string'&&/^[a-f0-9]{8}$/.test(f.version)?pair('数据版本|Data version|データ版',f.version):'')+
     instant('本批启动|Batch started|開始時刻',f.start)+instant('最近心跳|Last heartbeat|最終心拍',f.heartbeat)+
     instant('上次完成|Last completion|前回の完了',f.lastDone)+instant('上次发布|Last publication|前回の公開',f.lastPublish)+
-    progressLine(f,'已处理学校|Schools processed|処理済みの大学')+
+    (number(f.published)?progressLine(f,'本批已处理学校|Batch schools processed|今回の処理済み大学'):'')+
     progressLine({completed:f.published,total:f.total},'已发布学校|Schools published|公開済みの大学')+
     (number(f.published)&&number(f.total)&&f.total?readouts(pair('发布率|Publication rate|公開率',(100*f.published/f.total).toFixed(1)+'%')):'')+
     counts({full:'满 16 人|16 alumni|16人',partial:'1 至 15 人|1–15 alumni|1～15人',people:'已发布人次|Published entries|掲載延べ人数',
       empty:'无人合格|No eligible alumni|該当者なし',deferred:'暂缓学校|Deferred schools|保留校',failed:'失败学校|Failed schools|失敗校',
       withdrawn:'已撤回学校|Withdrawn schools|取り消し校',rebuild:'待重制学校|Awaiting rebuild|再作成待ちの大学'})+
-    progressLine({completed:f.shards,total:f.shardsTotal},'已扫描分片|Shards scanned|処理済みの分割データ')+
-    counts({relations:'就读关系|Education links|在籍関係',matched:'图谱匹配|Graph matches|グラフ照合済み',
-      single:'单语覆盖|One language|1言語',bilingual:'双语覆盖|Both languages|2言語',unranked:'无法排序|Unranked|順位未確定',
-      pools:'候选池学校|Schools with pools|候補抽出済みの大学',candidates:'候选席位|Candidate entries|候補延べ人数',unique:'唯一人物|Distinct people|実人数'})+
     progressLine({completed:f.checked,total:f.claimed},'已核验 / 已领取人次|Checked / claimed entries|確認済み / 着手済み延べ人数')+
     counts({reused:'复用|Reused|再利用',pending:'待复核|Review queue|再確認待ち',retry:'待重试|Retries due|再試行待ち',
       personPassed:'人物通过|People approved|人物承認済み',personPending:'人物待办|People pending|人物確認待ち',
@@ -261,7 +272,8 @@ function alumniDetail(f){
       tokens:'本批已核账 Token|Settled batch tokens|今回の確定トークン',backoff:'退避秒数|Retry delay (s)|再試行までの秒数',
       quota24h:'近 24 小时已扣额度|Quota charged · 24 h|過去24時間の消費枠'})+
     readouts(money('costMicros','已核账费用（美元）|Settled cost (USD)|確定費用（米ドル）')+
-      money('budgetMicros','剩余预算（美元）|Remaining budget (USD)|残り予算（米ドル）'));
+      money('budgetMicros','剩余预算（美元）|Remaining budget (USD)|残り予算（米ドル）'))+
+    alumniCoverage(number(f.published)?f.offline:f);
 }
 function flowDetail(key,f={state:'missing'}){
   const r=key==='research'?currentResearch(f):null;
@@ -500,7 +512,7 @@ function render(){
   const get=k=>d[k]||{state:'missing'};
   const model=get('model'),disc=get('discovery'),tr=get('translation');
   const dispatch=number(snapshot.workflows?.discovery?.coverageAt);
-  const services=['api','collector','translator','slots'].map(k=>{
+  const services=['api','collector','translator','slots','alumni-storage'].map(k=>{
     const x=get(k);
     return '<div><small>'+t(labels[k])+'</small>'+(k==='slots'&&x.state==='ok'?'<b>'+fmt(x.active)+' '+t('执行中|running|実行中')+'</b>':
       badge(x,x.state==='ok'?'运行中|Running|稼働中':null))+'</div>';

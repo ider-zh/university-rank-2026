@@ -31,7 +31,9 @@ def check(browser,width):
             path = Path(tmp)/"snapshot.json"
             flow = dict(at=now,start=now-300,heartbeat=now,total=6,completed=3,published=2,
                         empty=1,deferred=0,failed=0,full=1,partial=1,people=18,
-                        stage="vision",state="running",claimed=28,checked=21,costMicros=125000)
+                        stage="vision",state="running",claimed=28,checked=21,costMicros=125000,
+                        offline=dict(at=now,start=now-400,heartbeat=now-350,state="done",
+                                     stage="rank",total=28,official=18,pools=27))
             path.write_text(json.dumps({"workflows":{"alumni":flow}}))
             payload = project(path, now)
 
@@ -63,7 +65,7 @@ def check(browser,width):
         if not LIVE:
             details = page.locator("#detail").inner_text()
             assert ("校友展示", "Alumni showcase", "卒業生紹介")[int(lang)] in details
-            assert "33.3%" in details and "$0.125000" in details
+            assert "33.3%" in details and "$0.125000" in details and "27 / 28" in details
         assert "undefined" not in page.locator("body").inner_text()
     assert "候选产出" in page.locator("body").inner_text()
     if LIVE and width>600:
