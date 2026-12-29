@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { ProfileStore, normalizeIfNoneMatch } from './profiles/store.mjs';
 import { provinceResponse } from './province.mjs';
+import { siteHandler } from './site.mjs';
 
 const DEFAULT_ORIGINS = new Set([
   'https://www.unirank.net',
@@ -18,6 +19,7 @@ function allowedOrigin(origin, configured) {
 export function createApiServer(options = {}) {
   const profiles = options.profiles || new ProfileStore(options.profile || {});
   const geo = options.geo || {};
+  const site = siteHandler(options.siteRoot ?? process.env.UNIRANK_SITE_ROOT, options.isolated);
   const configuredOrigins = new Set(
     (options.origins || process.env.API_ORIGINS || '').split(',').map((value) => value.trim()).filter(Boolean),
   );
@@ -45,6 +47,8 @@ export function createApiServer(options = {}) {
       res.setHeader('Access-Control-Max-Age', '600');
       return sendJson(204, {});
     }
+
+    if (/^\/api\/v1\/site(?:[/?]|$)/.test(req.url)) return site(req, res, sendJson);
 
     let url;
     try {

@@ -1,0 +1,6 @@
+services:
+  api:
+    environment:
+      UNIRANK_SITE_ROOT: /site
+    volumes:
+      - ${UNIRANK_SITE_ROOT:?Set UNIRANK_SITE_ROOT}:/site:ro
