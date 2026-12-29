@@ -8,6 +8,20 @@ const json = path => JSON.parse(readFileSync(path));
 const modules = json('backend/status/modules.json');
 const check = new Ajv().compile(json('contracts/status-v1.json'));
 
+test('alumni checkpoints and charges stay in the alumni module', () => {
+  const base = {v:1,at:100,module:'alumni',id:'a'.repeat(64)};
+  const progress = {run:'b'.repeat(64),start:99,seq:1,target:6,source:'publish',
+    stage:'publish',state:'running',counts:{},school:'c'.repeat(64),result:'published',people:16};
+  for (const e of [{kind:'progress',progress},{kind:'usage',tokens:20,quota:3}]) {
+    assert(check({...base,...e}));
+    assert(!check({...base,...e,module:'wiki'}));
+  }
+  for (const invalid of [{people:17},{school:'Q1'},{result:'pending'},{counts:{name:1}},{seq:0}])
+    assert(!check({...base,kind:'progress',progress:{...progress,...invalid}}));
+  assert.equal(modules.alumni.mode, 'events');
+  assert(modules.alumni.aliases.includes('backend/agents/alumni'));
+});
+
 test('v1 typed event, rejects extra fields and mixed kinds', () => {
   const base = {v:1,at:100,module:'wiki',id:'a'.repeat(64)};
   for (const e of [{kind:'heartbeat',active:1,backlog:2},{kind:'task',ok:false},

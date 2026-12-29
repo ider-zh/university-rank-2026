@@ -1,5 +1,6 @@
 """Run from the repo root with Playwright Chromium. --live verifies Pages."""
 from pathlib import Path
+import json
 import sys
 import os
 import time
@@ -26,7 +27,13 @@ def check(browser,width):
         else:
             from serve import response as project
         with tempfile.TemporaryDirectory() as tmp:
-            payload = project(Path(tmp)/"empty.json", int(time.time()))
+            now = int(time.time())
+            path = Path(tmp)/"snapshot.json"
+            flow = dict(at=now,start=now-300,heartbeat=now,total=6,completed=3,published=2,
+                        empty=1,deferred=0,failed=0,full=1,partial=1,people=18,
+                        stage="vision",state="running",claimed=28,checked=21,costMicros=125000)
+            path.write_text(json.dumps({"workflows":{"alumni":flow}}))
+            payload = project(path, now)
 
         def offline(route):
             url = urlsplit(route.request.url)
@@ -45,12 +52,18 @@ def check(browser,width):
         assert response.headers["x-robots-tag"]=="noindex, nofollow"
     assert page.locator('meta[name=robots]').get_attribute('content')=='noindex, nofollow'
     page.wait_for_selector(".agent")
+    if not LIVE:
+        page.locator('[data-flow="alumni"]').click()
     page.screenshot(path=Path(tempfile.gettempdir())/f"status107-{width}.png",full_page=True)
     for lang in ("1","2","0"):
         page.select_option("select",lang)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert page.locator("a").evaluate_all("(links,api)=>links.every(a=>a.href===api)", API)
-        assert page.locator(".agent").count()==3
+        assert page.locator(".agent").count()==4
+        if not LIVE:
+            details = page.locator("#detail").inner_text()
+            assert ("校友展示", "Alumni showcase", "卒業生紹介")[int(lang)] in details
+            assert "33.3%" in details and "$0.125000" in details
         assert "undefined" not in page.locator("body").inner_text()
     assert "候选产出" in page.locator("body").inner_text()
     if LIVE and width>600:

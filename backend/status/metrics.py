@@ -19,6 +19,15 @@ def validate(e, now):
     fields = {"heartbeat": {"backlog", "active"}, "task": {"ok"},
               "usage": {"tokens"}, "output": {"action"}}
     kind = e["kind"]
+    if kind == "usage" and e["module"] == "alumni" and "quota" in e:
+        fields[kind].add("quota")
+    if kind == "progress" and e["module"] == "alumni":
+        if __package__:
+            from .alumni import validate_progress
+        else:
+            from alumni import validate_progress
+        validate_progress(e)
+        fields[kind] = {"progress"}
     if kind == "output" and "count" in e:
         fields[kind].add("count")
         if type(e["count"]) is not int or not 1 <= e["count"] <= 1000000:
@@ -32,13 +41,15 @@ def validate(e, now):
         raise ValueError()
     for k in fields[kind]:
         x = e[k]
+        if k == "progress":
+            continue
         if k == "ok":
             if type(x) is not bool:
                 raise ValueError()
         elif k == "action":
             if x not in ("added", "updated"):
                 raise ValueError()
-        elif type(x) is not int or not 0 <= x <= 10**9:
+        elif type(x) is not int or not 0 <= x <= (10**12-1 if k == "quota" else 10**9):
             raise ValueError()
 
 
