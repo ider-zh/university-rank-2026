@@ -42,11 +42,14 @@ function sendJson(res, status, body) {
 export function gateway({
   news = NEWS_UPSTREAM,
   profile = PROFILE_UPSTREAM,
+  social,
+  origins = process.env.API_ORIGINS || '',
   status = process.env.STATUS_UPSTREAM || 'http://unirank-status-v1:8080',
   campus = process.env.CAMPUS_UPDATES_DIR || '/campus',
   trustedPeers = (process.env.GATEWAY_TRUSTED_PROXIES || '').split(',').map(s => s.trim()).filter(Boolean),
 } = {}) {
   const upstreams = { news, profile, status, site: profile, social: profile };
+  const allowed = new Set(origins.split(',').map(value => value.trim()).filter(Boolean));
   return http.createServer((req, res) => {
     const pathname = req.url.split('?')[0];
     const route = routes.find(([pattern]) => pattern.test(pathname))?.[1];
@@ -73,6 +76,13 @@ export function gateway({
     if (!['GET','HEAD'].includes(req.method) && !(preflight && req.method === 'OPTIONS')) {
       res.setHeader('Allow', preflight ? 'GET, HEAD, OPTIONS' : 'GET, HEAD');
       return sendJson(res, 405, { error: album ? 'method' : 'method_not_allowed' });
+    }
+    if (route === 'social' && social) {
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Referrer-Policy', 'no-referrer');
+      if (allowed.has(req.headers.origin)) res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
+      return social(req, res, (status, body) => sendJson(res, status, body));
     }
     if (album) {
       return readFile(join(campus, album[1] + '.json'), 'utf8', (err, data) => {
@@ -116,5 +126,7 @@ export function gateway({
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  gateway().listen(PORT, HOST);
+  const root = process.env.UNIRANK_SOCIAL_ROOT;
+  const social = root ? (await import('./social.mjs')).socialHandler(root) : undefined;
+  gateway({ social }).listen(PORT, HOST);
 }

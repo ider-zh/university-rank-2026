@@ -5,6 +5,7 @@ import { once } from 'node:events';
 import { join } from 'node:path';
 import { createApiServer } from '../backend/api/server.mjs';
 import { gateway } from '../backend/api/path-gateway.mjs';
+import { socialHandler } from '../backend/api/social.mjs';
 import { videos, accounts as parseAccounts } from '../frontend/src/lib/school-media.ts';
 import { readPreviewApi } from '../frontend/src/lib/dev-api.mjs';
 
@@ -24,6 +25,7 @@ try {
   const profile = await serve(createApiServer({ socialRoot, isolated: true }));
   const production = await serve(createApiServer({ socialRoot, isolated: false }));
   const base = await serve(gateway({ profile }));
+  const direct = await serve(gateway({ profile, social: socialHandler(socialRoot, true), origins: origin }));
   const get = async (path, expected = 200, method = 'GET', url = base) => {
     const response = await fetch(url + path, { method, headers: { origin } });
     assert.equal(response.status, expected, path);
@@ -39,6 +41,10 @@ try {
   };
   await get(status, 503, 'GET', production);
   const summary = await get(status);
+  assert.deepEqual(await get(status, 200, 'GET', direct), summary);
+  assert.equal((await fetch(direct + status, { headers: { origin: origin + '.invalid' } }))
+    .headers.get('access-control-allow-origin'), null);
+  assert.equal((await get(school + 'social', 200, 'GET', direct)).expires_at, '2099-12-31T00:00:00Z');
   assert.equal(summary.schools_verified, 2);
   assert.equal(summary.search_used, 0);
   assert.equal(summary.search_limit, null);
