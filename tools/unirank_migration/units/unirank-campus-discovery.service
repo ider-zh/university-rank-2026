@@ -1,0 +1,10 @@
+[Unit]
+Description=UniRank campus-discovery
+After=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+WorkingDirectory=%h/.local/share/unirank/agent-250/campus
+Environment=CAMPUS_PROXY_HOST=192.168.1.220
+ExecStart=%h/.local/share/unirank/agent-250/venv/bin/python -B -u -m infra.harness.service run campus

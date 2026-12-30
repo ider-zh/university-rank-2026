@@ -1,0 +1,15 @@
+[Unit]
+Description=UniRank wiki-refresh
+After=network-online.target
+ConditionPathExists=%h/.local/share/unirank/agent-250/runtime/wiki-refresh.enabled
+
+[Service]
+Type=simple
+UMask=0077
+Restart=on-failure
+RestartSec=60
+TimeoutStopSec=300
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

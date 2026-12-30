@@ -1,0 +1,9 @@
+[Unit]
+Description=UniRank research-pool
+After=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+WorkingDirectory=/data/unirank/tools
+ExecStart=%h/.local/share/unirank/agent-250/venv/bin/python -B -m tools.unirank_migration.research_pool_runner --pool-ref-src %h/.local/share/unirank/agent-250/releases/wiki-global-229 --model-runtime %h/.local/share/unirank/agent-250/runtime --bundle /data/unirank/releases/university-seeds --queue-db %h/.local/share/unirank/wiki-extract/rank-full-20261207-r1/queue.db --state-root /data/unirank/state/research --completed-from /data/unirank/history/first20-20261228 --max-chunks 1 --dry-run

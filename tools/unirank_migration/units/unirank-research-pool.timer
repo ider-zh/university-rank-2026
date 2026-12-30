@@ -1,0 +1,9 @@
+[Unit]
+Description=Schedule UniRank research-pool
+
+[Timer]
+OnActiveSec=5min
+OnUnitInactiveSec=1h
+
+[Install]
+WantedBy=timers.target
