@@ -16,7 +16,7 @@ from infra.exchange.bundle import (Batch, Peer, digest, directory, encode, freez
                                    publish, regular, require, sha, sync, transfer)
 from infra.exchange.receiver import Receiver, Review, Stream, acknowledge
 
-from .project import project, unpack, utc, validate
+from .project import project, public_identity, unpack, utc, validate
 
 
 def stream():
@@ -36,21 +36,48 @@ def checked(file, expected):
     return value
 
 
+def inventory(source):
+    root = path(source, "accounts")
+    values = json.loads(regular(path(root, "summary.json")).read_bytes())
+
+    def load(name):
+        raw = regular(path(root, name)).read_bytes()
+        require(digest(raw) == sha(values["files"][name]), "account summary mismatch")
+        return rows(raw)
+
+    accounts, public = load("accounts.jsonl"), load("public.jsonl")
+    require(values["accounts"] == len(accounts) and values["public"] == len(public), "incorrect inventory size")
+    permitted = {encode(row) for row in public}
+    require(len(permitted) == len(public) and permitted <= {encode(public_identity(r)) for r in accounts},
+            "unknown or duplicate public account")
+    return values, accounts, permitted
+
+
+def compare(source):
+    require(stream().partition == "isolated", "isolated comparison only")
+    values, accounts, permitted = inventory(source)
+    raw = regular(path(source, "accounts/corroborated.jsonl")).read_bytes()
+    require(digest(raw) == sha(values["files"]["corroborated.jsonl"]), "unmatched comparison input")
+    candidates = [r for r in accounts if r["status"] == "candidate" and not r["is_primary"]
+                  and r["required_reviews"] == 1 and not r["reasons"]
+                  and {"official", "wikidata"} <= set(r["sources"])]
+    require(sorted(map(encode, candidates)) == sorted(map(encode, rows(raw))), "comparison mismatch")
+    return dict(verification_source=["official", "wikidata"], policy_version="corroboration-v1",
+                schools=len({r["qid"] for r in candidates}), candidates=len(candidates),
+                platforms=Counter(r["platform"] for r in candidates), public_inventory=len(permitted))
+
+
 def prepare(data, source, created, commit, previous=None):
-    inputs = regular(path(source, "accounts/accounts.jsonl")).read_bytes()
-    approval = digest(inputs)
+    values, accounts, permitted = inventory(source)
+    approval = values["files"]["accounts.jsonl"]
     if stream().partition == "public":
         require(approval == sha(os.getenv("UNIRANK_SOCIAL_APPROVAL")), "unapproved account inventory")
     stats = path(source, "video/status.json")
     metrics = json.loads(regular(stats).read_bytes()) if stats.exists() else {}
-    account_stats = path(source, "accounts/summary.json")
-    if account_stats.exists():
-        values = json.loads(regular(account_stats).read_bytes())
-        require(values["files"]["accounts.jsonl"] == approval, "account summary mismatch")
-        metrics["schools_total"] = values["schools_total"]
+    metrics["schools_total"] = values["schools_total"]
     videos, series = unpack(rows(regular(path(source, "video/videos.jsonl")).read_bytes()),
                             rows(regular(path(source, "video/series.jsonl")).read_bytes()), created)
-    schools, summary = project(rows(inputs), videos, series, metrics, created)
+    schools, summary = project(accounts, videos, series, metrics, created, permitted=permitted)
     old, sequence = {}, 1
     if previous:
         packet = path(data, "exchange/outgoing/" + sha(previous))
@@ -225,6 +252,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("exchange", type=Path)
     commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("compare").add_argument("source", type=Path)
     build = commands.add_parser("prepare")
     build.add_argument("source", type=Path)
     build.add_argument("created")
@@ -242,6 +270,9 @@ def main():
             sub.add_argument("expected")
             sub.add_argument("--epoch", type=int, default=1)
     args = parser.parse_args()
+    if args.action == "compare":
+        print(json.dumps(compare(args.source)))
+        return
     if args.action == "init":
         SocialReceiver(args.exchange, args.root).initialize("social-media")
         return

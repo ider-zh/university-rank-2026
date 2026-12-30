@@ -9,8 +9,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from backend.social_media.project import project
-from backend.social_media.release import SocialReceiver, emit, monitor, prepare, seal
+from backend.social_media.project import project, public_identity
+from backend.social_media.release import SocialReceiver, compare, emit, monitor, prepare, seal
 from backend.status.metrics import record, validate
 from infra.exchange.bundle import digest, encode
 from infra.exchange.receiver import acknowledge
@@ -52,17 +52,27 @@ class Social(unittest.TestCase):
                          video("f", 7, expires_at="2025-01-09T00:00:00Z")]
         self.items = [self.group, video("g", 2), video("g", 2)]
 
-    def packet(self, previous=None):
+    def packet(self, previous=None, public=None):
         seq = previous.last + 1 if previous else 1
         created = f"2025-02-0{seq}T00:00:00Z"
+        if public is None:
+            public = [public_identity(a) for a in self.accounts if a["status"] == "verified"]
+        strong = [r for r in self.accounts if r.get("sources") and r["status"] == "candidate"]
+        files = {}
         for file, records in (
             ("accounts/accounts.jsonl", self.accounts),
+            ("accounts/public.jsonl", public),
+            ("accounts/corroborated.jsonl", strong),
             ("video/videos.jsonl", [dict(qid="Q1", updated_at=created, items=self.items)]),
             ("video/series.jsonl", [dict(self.group, qid="Q1", episodes=self.episodes)]),
         ):
             target = self.root / file
             target.parent.mkdir(exist_ok=True)
             target.write_bytes(b"".join(encode(r) + b"\n" for r in records))
+            if file.startswith("accounts/"):
+                files[target.name] = digest(target.read_bytes())
+        summary = dict(accounts=len(self.accounts), schools_total=4, public=len(public), files=files)
+        (self.root / "accounts/summary.json").write_bytes(encode(summary))
         (self.root / "video/status.json").write_bytes(encode(dict(search_used=0, secrets="sensitive")))
         batch = prepare(self.sender, self.root, created, "a" * 40, previous.id if previous else None)
         packet = self.sender / "exchange/outgoing" / batch.id
@@ -124,10 +134,6 @@ class Social(unittest.TestCase):
     def test_seal_and_acknowledge_inventory(self):
         self.accounts.append(dict(ACCOUNT, qid="Q3", status="candidate", account_id="x", is_primary=False))
         self.accounts.append(dict(ACCOUNT, qid="Q4", status="conflict", account_id="y", is_primary=False))
-        self.packet()
-        inventory = self.root / "accounts/accounts.jsonl"
-        summary = self.root / "accounts/summary.json"
-        summary.write_bytes(encode(dict(schools_total=4, files={"accounts.jsonl": digest(inventory.read_bytes())})))
         batch = self.packet()
         data = self.root / "sealed"
         receiver = SocialReceiver(data, self.root / "archive")
@@ -141,9 +147,27 @@ class Social(unittest.TestCase):
         self.assertEqual((status["schools_total"], status["accounts_pending"], status["conflicts"]), (4, 2, 1))
         with self.assertRaises(ValueError):
             acknowledge(self.sender, batch.id, b"{}")
-        self.accounts.pop()
+        (self.root / "accounts/public.jsonl").write_bytes(b"")
         with self.assertRaisesRegex(ValueError, "summary mismatch"):
-            self.packet()
+            prepare(self.sender, self.root, CREATED, "a" * 40)
+
+    def test_public_inventory_withdrawal_and_separate_comparison(self):
+        first = self.packet()
+        self.receiver.switch(first.id, None, 1)
+        second = self.packet(first, public=[])
+        self.receiver.switch(second.id, first.id, 1)
+        self.assertEqual(self.receiver.index(second)["schools"], {})
+        with self.assertRaisesRegex(ValueError, "withdrawn"):
+            self.receiver.switch(first.id, second.id, 1, rollback=True)
+        self.accounts = [dict(ACCOUNT, status="candidate", is_primary=False, scope="unknown",
+                              sources=["official", "wikidata"], reasons=[])]
+        third = self.packet(second, public=[public_identity(ACCOUNT)])
+        self.receiver.switch(third.id, second.id, 1)
+        self.assertEqual(self.receiver.index(third)["schools"], {})
+        self.assertEqual(compare(self.root)["candidates"], 1)
+        with patch.dict(os.environ, UNIRANK_ISOLATED_TEST="0"):
+            with self.assertRaisesRegex(ValueError, "isolated comparison"):
+                compare(self.root)
 
     def test_six_exact_platforms_and_account_conflicts(self):
         for platform, key, prefix in (

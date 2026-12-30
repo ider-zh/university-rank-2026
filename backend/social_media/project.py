@@ -46,6 +46,10 @@ def owner(row):
     return row["qid"], row["platform"], row["account_id"]
 
 
+def public_identity(row):
+    return {key: row[key] for key in ("qid", "platform", "account_id", "name", "url")}
+
+
 def identity(row):
     platform, value = row["platform"], row["account_id"]
     if platform in ("facebook", "instagram", "x"):
@@ -166,7 +170,7 @@ def status(values, updated_at, schools):
     return dict(counts, updated_at=updated_at, state=state, last_success_at=success)
 
 
-def project(accounts, videos, series, metrics, created):
+def project(accounts, videos, series, metrics, created, *, permitted=None):
     now = utc(created)
     for row in (*accounts, *videos, *series):
         qid, platform, key = owner(row)
@@ -189,6 +193,7 @@ def project(accounts, videos, series, metrics, created):
     for row in accounts:
         qid, p, key = owner(row)
         if (row["status"] != "verified" or not row["is_primary"] or not reviewed(row, now)
+                or permitted is not None and encode(public_identity(row)) not in permitted
                 or len(claims[identity(row)]) != 1 or duplicated[qid, identity(row)] != 1
                 or primaries[qid, p] != 1 or (qid, p) in conflicts):
             continue
