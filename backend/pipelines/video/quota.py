@@ -5,10 +5,13 @@ import os
 import re
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 import httpx
 from pydantic import BaseModel, ConfigDict, NonNegativeInt
+
+from .targets import RouteError, youtube_proxy
 
 PT = ZoneInfo("America/Los_Angeles")
 ENDPOINT = "https://youtube.googleapis.com/youtube/v3/"
@@ -192,17 +195,21 @@ class Ledger:
         if not self.pilot and not self.valid():
             raise Deferred("quota")
         request = fingerprint([method, params])
-        use_proxy = os.getenv("VIDEO_220_PROXY") == "1"
-        key = None if self.transport else credential()
+        if self.transport:
+            proxy_url = None
+            use_proxy = os.getenv("VIDEO_220_PROXY") == "1"
+            key = None
+        else:
+            try:
+                proxy_url = youtube_proxy(urlsplit(ENDPOINT).hostname)
+            except RouteError:
+                raise Deferred("proxy") from None
+            use_proxy = proxy_url is not None
+            if use_proxy and self.pilot:
+                raise Deferred("proxy")
+            key = credential()
         for fallback in range(2 if use_proxy and not self.pilot else 1):
-            proxy = None
-            if fallback and not self.transport:
-                from backend.agents.research.remote_web import proxy_environment
-                if os.getenv("RESEARCH_PROXY_HOST") != "192.168.1.220":
-                    raise Deferred("proxy")
-                proxy = proxy_environment("youtube.googleapis.com").get("https_proxy")
-                if not proxy:
-                    raise Deferred("proxy")
+            proxy = proxy_url if fallback else None
             cached = self.reserve(request, method, fallback)
             if cached is not None:
                 return cached

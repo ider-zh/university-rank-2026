@@ -6,6 +6,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
+from .targets import RouteError, require_gateway
 from .workflow import run
 
 
@@ -24,8 +25,11 @@ def main():
     root = Path(os.environ.get("UNIRANK_DATA_ROOT", ""))
     if not root.is_absolute() or args.agent_limit < 0:
         parser.error("absolute UNIRANK_DATA_ROOT and nonnegative agent limit required")
-    if args.live and os.environ.get("HARNESS_GATEWAY_HOST") != "192.168.1.220":
-        parser.error("project model gateway required")
+    if args.live:
+        try:
+            require_gateway()
+        except RouteError:
+            parser.error("project model gateway required")
     if os.name == "posix":
         os.umask(0o077)
     try:

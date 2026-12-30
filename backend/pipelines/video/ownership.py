@@ -130,6 +130,9 @@ def assess(root, account, *, mock=None, live=False):
     if receipt is None:
         if not live and mock is None:
             return {"decision": "pending", "calls": 0}
+        if live:
+            from .targets import require_gateway
+            require_gateway()
         receipt = run_model(root, spec, live=live, mock=mock)
     calls = 0 if receipt["reused"] else receipt.get("requestsStarted", 0)
     if not receipt["settled"]:
