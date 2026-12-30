@@ -1,5 +1,7 @@
 # 离线高校候选与排名复算
 
+单独构建 Wikipedia 采集名单见[从 Wikidata 生成 university_seeds](wikidata-seeds.md)。
+
 使用仓库的 Python 管道环境和可读取快照的 DuckDB CLI。在私有目录设置 `SPACE`（完整审计库）、`REVIEW`（同版类别审核目录）、`CLI`、`SHA`（已核准的 manifest.json SHA-256）、`DAY`（北京时间 YYYY-MM-DD）、`RUN`（本次批次号）、`OUT`（新目录的绝对路径）与 `UNIRANK_DIST`（冻结评分目录）。隔离验证设 `STATUS_ENABLED=0`。
 
 ```sh
