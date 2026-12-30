@@ -57,12 +57,16 @@ def build(args):
     summary.update(audit)
     history = decisions(args.reviews, os.getenv("UNIRANK_SOCIAL_REVIEW_SHA256"))
     rows = adjudicate(accounts, now, args.batch, history)
+    records = []
     if args.agent_reviews:
         pin = os.getenv("UNIRANK_SOCIAL_AGENT_SHA256")
         records = decisions(args.agent_reviews, pin)
         apply_reviews(rows, accounts, history, records, now)
         summary.update(agent_review_sha256=pin, agent_decisions=len(records),
                        agent_verified=sum(r.get("verification_method") == "agent" for r in rows))
+    if args.renew_cache:
+        from .renew import prepare
+        summary["renewal"] = prepare(args, accounts, rows, history, records, now, write)
     public = list(projection(rows))
     pending = [r for r in rows if r["status"] in ("candidate", "conflict")]
     strong = [r for r in pending if r["required_reviews"] == 1 and not r["reasons"]]
@@ -137,4 +141,9 @@ if __name__ == "__main__":
     parser.add_argument("--as-of", required=True)
     parser.add_argument("--reviews", type=Path)
     parser.add_argument("--agent-reviews", type=Path)
+    parser.add_argument("--renew-cache", type=Path)
+    parser.add_argument("--read-limit", type=int, default=0)
+    parser.add_argument("--renew-within-days", type=int, choices=range(1, 8), default=3)
+    parser.add_argument("--directory-map", type=Path)
+    parser.add_argument("--video-checks", type=Path)
     print(pack(run(parser.parse_args())).decode())

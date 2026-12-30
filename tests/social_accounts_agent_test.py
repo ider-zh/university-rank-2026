@@ -20,7 +20,7 @@ class AgentReview(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
-        self.args = argparse.Namespace(site=root, archive=root, batch="v1", reviews=None,
+        self.args = argparse.Namespace(site=root, archive=root, batch="v1", reviews=None, renew_cache=None,
                                        agent_reviews=None, output=root, private=root / "private", as_of=AT)
         self.enterContext(patch.dict(os.environ, {}, clear=True))
         self.accounts = {}
