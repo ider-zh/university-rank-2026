@@ -1,10 +1,17 @@
 [Unit]
 Description=UniRank campus-discovery
 After=network-online.target
+Wants=network-online.target
+ConditionPathExists=%h/.local/share/unirank/agent-250/runtime/campus.enabled
 
 [Service]
 Type=oneshot
+Nice=10
+NoNewPrivileges=yes
+TimeoutStopSec=12min
 UMask=0077
 WorkingDirectory=%h/.local/share/unirank/agent-250/campus
 Environment=CAMPUS_PROXY_HOST=192.168.1.220
+UnsetEnvironment=HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy WIKI_HTTPS_PROXY WIKI_HTTP_PROXY CAMPUS_RW_PASSWORD CAMPUS_RO_PASSWORD PYTHONPATH
 ExecStart=%h/.local/share/unirank/agent-250/venv/bin/python -B -u -m infra.harness.service run campus
+ExecStopPost=/usr/bin/env --chdir=/data/unirank/tools %h/.local/share/unirank/agent-250/venv/bin/python -B -m infra.unirank_migration.news_campus_wave2 stage-back --apply

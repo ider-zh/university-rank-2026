@@ -1,0 +1,31 @@
+[Unit]
+Description=UniRank published catalog news dispatcher
+ConditionPathExists=%h/.local/share/unirank-news-aggregate/enabled
+StartLimitIntervalSec=60
+StartLimitBurst=4
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/share/unirank-news-aggregate
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+InaccessiblePaths=-%h/.local/share/unirank-oc -%h/project/unirank-news/backend/news/.env
+RestrictSUIDSGID=yes
+LimitCORE=0
+CPUQuota=50%
+TasksMax=24
+MemoryMax=512M
+TimeoutStartSec=30s
+KillMode=control-group
+EnvironmentFile=%h/.config/unirank/wiki-proxy.env
+Environment=NEWS_ROSTER=%h/.local/share/unirank-news-aggregate/published.json
+Environment=LIVE_NEWS_DB=%h/project/unirank-news/backend/news/data/news.sqlite
+Environment=TMPDIR=%h/.local/share/unirank-news-aggregate/tmp
+UnsetEnvironment=NODE_OPTIONS NODE_PATH NEWS_DB NEWS_AGGREGATE_ENABLED NEWS_AGGREGATE_SCOPE NEWS_HTTPS_PROXY NEWS_HTTP_PROXY
+ReadWritePaths=%h/.local/share/unirank-news-aggregate/state %h/.local/share/unirank-news-aggregate/tmp
+ExecStart=/usr/bin/flock -w 3 -F state/pilot.lock %h/.local/share/unirank-news-host/bin/node --max-old-space-size=256 scripts/news-aggregate/pilot.mjs
+Restart=on-failure
+RestartSec=120s
