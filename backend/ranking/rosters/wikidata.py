@@ -2,6 +2,7 @@
 import argparse
 import gzip
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -49,6 +50,7 @@ def seed_rows(space, cli, work, schools):
     COPY (WITH codes AS (
         SELECT entity_id, json_extract_string(datavalue_json,'$.value') AS iso FROM wd.statements
         WHERE property_id='P297' AND rank IN ('normal','preferred') AND snaktype='value'
+        QUALIFY rank='preferred' OR NOT bool_or(rank='preferred') OVER (PARTITION BY entity_id)
     ) SELECT qid, min(iso) FROM locations LEFT JOIN codes ON target_entity_id=entity_id
       GROUP BY qid HAVING count(DISTINCT target_entity_id)=1 AND count(DISTINCT iso)=1
         AND regexp_full_match(min(iso),'[A-Z]{{2}}')) TO {literal(countries)};
@@ -102,11 +104,33 @@ def write_release(root, schools, rows, pins):
     return version
 
 
-def verify(release: Path):
+@contextmanager
+def linked_root(release: Path):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "releases").symlink_to(release.parent.resolve(), target_is_directory=True)
         (root / "current").symlink_to(release.resolve(), target_is_directory=True)
+        yield root
+
+
+def retain_names(release: Path, day: date, rows, pins):
+    with linked_root(release) as root:
+        bundle = client.read_bundle(root, day.isoformat())
+        names = client.seed_catalog(bundle)
+        file = bundle[2]["file"]
+        raw = client.verified(bundle, file)
+        pins["names"] = dict(release=bundle[0].name, file=file, sha256=digest(raw))
+        for line in gzip.decompress(raw).splitlines():
+            item = decode(line)
+            q = item["qid"]
+            if q in rows:
+                title = item["title"].strip()
+                require(title and title in names[q], "invalid prior title")
+                rows[q].update(title=title, aliases=sorted(names[q].union(rows[q]["aliases"])))
+
+
+def verify(release: Path):
+    with linked_root(release) as root:
         doc = decode((release / "manifest.json").read_bytes())
         initial = client.read_bundle(root, doc["pins"]["day"])
         client.verified(initial, "lifecycle.json")
@@ -121,7 +145,8 @@ def verify(release: Path):
                     == doc["university_universe"]["count"], "seed count mismatch")
 
 
-def build(space: Path, manifest_sha256: str, classes: Path, output: Path, cli: Path, day: date, taxonomy: Path):
+def build(space: Path, manifest_sha256: str, classes: Path, output: Path, cli: Path, day: date, taxonomy: Path,
+          names_from: Path | None = None):
     with offline.stage(output) as root:
         work = root.parent
         source = work / "pool"
@@ -131,6 +156,8 @@ def build(space: Path, manifest_sha256: str, classes: Path, output: Path, cli: P
         pins["rules"]["wikidata.py"] = file_sha(__file__)
         pins["wikipediaSites"] = digest(pack(sorted(WIKIPEDIA)))
         rows = seed_rows(space.resolve(), cli.resolve(), work, schools)
+        if names_from:
+            retain_names(names_from, day, rows, pins)
         require(file_sha(space / "manifest.json") == manifest_sha256
                 and file_sha(space / "query.duckdb") == pins["database"], "changed source")
         version = write_release(root, schools, rows, pins)
@@ -152,5 +179,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--cli", type=Path, required=True)
     parser.add_argument("--taxonomy", type=Path, required=True)
+    parser.add_argument("--names-from", type=Path, help="Verified roster release for title and alias retention")
     parser.add_argument("--as-of", dest="day", type=beijing_day, required=True)
     print(build(**vars(parser.parse_args())))
