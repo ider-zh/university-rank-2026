@@ -84,6 +84,15 @@ def files(roots):
     return sorted(names)
 
 
+def db_digest(path):
+    # Hash a fresh SQLite .backup image so WAL checkpoints or sidecar cleanup do not look like writer drift.
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=str(Path.home())) as tmp:
+        target = Path(tmp) / "snapshot.db"
+        copy_db(checked(path), target)
+        return digest(target)
+
+
 def fingerprints(roots):
     # Only state owned exclusively by migrated wiki workers gates cutover/rollback drift checks.
     result = {IDENTITY: digest(resolve_file(roots, IDENTITY))}
@@ -91,11 +100,7 @@ def fingerprints(roots):
         if not migrated_key(name):
             continue
         path = resolve_file(roots, name)
-        result[name] = digest(path)
-        for suffix in ("-wal", "-journal"):
-            sidecar = Path(str(path) + suffix)
-            if sidecar.exists() and sidecar.stat().st_size:
-                result[name + suffix] = digest(sidecar)
+        result[name] = db_digest(path)
     return result
 
 

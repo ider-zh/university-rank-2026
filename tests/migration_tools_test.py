@@ -209,6 +209,29 @@ def test_global_scope_and_projection(tmp_path):
         assert serve.ranked(rank, 100, {})["completed"] == 41486
 
 
+def test_fingerprints_ignore_wal_checkpoint_layout(tmp_path):
+    roots = {k: tmp_path / k for k in snap.ROOTS}
+    for key in snap.FILES:
+        p = snap.resolve_file(roots, key)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(p)) as db, db:
+            db.executescript("PRAGMA journal_mode=WAL; CREATE TABLE jobs(state); CREATE TABLE inputs(qid); "
+                             "INSERT INTO jobs VALUES('value');")
+    snap.resolve_file(roots, snap.IDENTITY).write_text("a" * 32)
+    keep = sqlite3.connect(str(snap.resolve_file(roots, "wiki-global/queue.db")), isolation_level=None)
+    keep.execute("BEGIN IMMEDIATE")
+    keep.execute("INSERT INTO jobs VALUES('queued')")
+    keep.execute("COMMIT")
+    keep.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    fp1 = snap.fingerprints(roots)
+    keep.close()
+    with closing(sqlite3.connect(snap.resolve_file(roots, "wiki-global/queue.db"), isolation_level=None)) as c2:
+        c2.execute("PRAGMA journal_mode=WAL")
+        c2.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    fp2 = snap.fingerprints(roots)
+    assert fp1 == fp2
+
+
 def test_backfill_merge_preserves_remote_news(tmp_path):
     roots = {k: tmp_path / k for k in snap.ROOTS}
     for key in snap.FILES:
