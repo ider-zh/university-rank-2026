@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { preview } from 'vite';
 import puppeteer from 'puppeteer-core';
-import { mediaFixture, checkMedia } from './media-browser.mjs';
+import { mediaFixture, checkMedia, checkArticles } from './media-browser.mjs';
 import { columns, encodeRow } from '../contracts/gaokao.mjs';
 
 // Intercept the browser's API requests only in this test. Exercise the same
@@ -121,6 +121,7 @@ try {
   assert.equal(await page.$eval('#news img',img=>new URL(img.src).pathname),base+newsImage.path);
   assert(!calls.some(p=>p.includes('/admissions/')||p.includes('/gaokao/')));
   await checkMedia(page,go,media);
+  await checkArticles(page,go,media,directory,university,profiles,release);
   await page.setViewport({width:800,height:600});
   await go('/ja/image-credits/#Q1');
   await has('A. Example');

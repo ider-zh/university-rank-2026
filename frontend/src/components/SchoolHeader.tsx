@@ -3,6 +3,7 @@ import { useSite } from './Site';
 import { useState } from "react";
 import SchoolLogo from "./SchoolLogo";
 import { SocialAccounts } from './SchoolMedia';
+import type { Account } from '../lib/school-media';
 import { coverCredit, hasPlacement } from "../lib/nearby-credits.mjs";
 import type { Locale, UniversityMedia } from "../lib/catalog-types";
 
@@ -13,10 +14,11 @@ export interface Introduction {
 }
 
 export default function SchoolHeader({ id, name, nameLanguage, englishName, country, locale,
-  website, media,
+  website, media, owners,
 }: {
   id: string; name: string; nameLanguage: Locale | "ja"; englishName: string; country: string; locale: Locale | "ja";
   website: string | null;
+  owners: Account[];
   media?: UniversityMedia | null;
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
@@ -48,7 +50,7 @@ export default function SchoolHeader({ id, name, nameLanguage, englishName, coun
           <div className="sm:hidden"><SchoolLogo url={media?.logo?.url} name={name} locale={locale} /></div>
           {website && /^https?:\/\//i.test(website) && <a href={website} target="_blank" rel="noreferrer" className="border-b border-white/50 pb-1">{zh ? "学校官网" : locale === "ja" ? "大学公式サイト" : "University website"} ↗</a>}
         </div>
-        <SocialAccounts id={id} locale={locale} />
+        <SocialAccounts list={owners} locale={locale} />
       </div>
       {credit && <p data-photo-credit className="bg-ink px-6 py-2 text-sm leading-6 wrap-anywhere sm:px-10 md:px-12">
         <a href={credit.source} target="_blank" rel="noreferrer" className="underline underline-offset-4">{credit.author}</a>

@@ -8,7 +8,7 @@ const privateHeaders = { 'cache-control': 'private, no-store', 'x-robots-tag': '
 // Match the raw target before constructing an upstream URL. Only the two
 // query parameters used by the frontend are accepted, with encoding intact.
 const reads = [
-  /^\/api\/v1\/universities\/Q[1-9]\d{0,14}\/(?:social|videos|video-series\/[\w-]{1,128})$/,
+  /^\/api\/v1\/universities\/Q[1-9]\d{0,14}\/(?:social|videos|video-series\/[\w:-]{1,128})$/,
   /^\/api\/v1\/site(?:\/[a-f0-9]{64}\/(?!.*\.\.)[\w./-]+)?$/,
   /^\/api\/v1\/schools\/Q[1-9]\d{0,14}\/news(?:\?cursor=(?:[\w.+*-]|%[\da-fA-F]{2}){1,2048})?$/,
   /^\/api\/v1\/universities\/Q[1-9]\d{0,14}\/profile(?:\?release=[A-Za-z0-9][\w.-]{0,63})?$/,

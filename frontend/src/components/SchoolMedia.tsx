@@ -2,9 +2,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, ListVideo, Play, X } from 'lucide-react';
 import { api } from '../lib/site';
 import type { Language } from '../lib/gaokao-copy';
-import { accounts, videos, duration, type Platform, type Video } from '../lib/school-media';
+import { accounts, videos, duration, nextExpiry, ownedBy, universityArticles, selectedPosts,
+  type Account, type Article, type PickLink, type Platform, type Video } from '../lib/school-media';
 
-type Props = { id: string; locale: Language };
+type Props = { id: string; locale: Language; owners: Account[] };
+const articleLabels = {
+  zh: ['校方文章','查看校方原文','校方推荐 4 期'],
+  en: ['University article','Read original post','4 university picks'],
+  ja: ['大学公式記事','公式記事を読む','大学推薦の4本'],
+};
 const labels = {
   zh: { social: '学校官方账号', videos: '学校视频', series: '系列', episodes: '选集', close: '关闭', open: '前往', loading: '正在载入选集' },
   en: { social: 'Official accounts', videos: 'University videos', series: 'Series', episodes: 'Episodes', close: 'Close', open: 'Open on', loading: 'Loading episodes' },
@@ -26,10 +32,12 @@ function Icon({platform}: {platform: Platform}) {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">{shapes[platform]}</svg>;
 }
 
-function useMedia(id: string, path: string) {
-  const [data, setData] = useState<unknown>();
+type MediaState = {data:unknown;articles:Article[];picks:PickLink[]};
+function useMedia(id: string, path: string, locale?: Language, series?:Article) {
+  const [state, setState] = useState<MediaState>({data:undefined,articles:[],picks:[]});
   useEffect(() => {
     let request: AbortController;
+    let expiry: number | undefined;
     async function refresh() {
       request?.abort();
       request = new AbortController();
@@ -39,23 +47,36 @@ function useMedia(id: string, path: string) {
           signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]), credentials:'omit', redirect:'error', cache:'no-store',
         });
         const result = response.ok ? await response.json() : null;
-        if (!signal.aborted) setData(result);
+        const articles = locale && !series ? await universityArticles(result,id,locale).catch(()=>[]) : [];
+        const picks = locale && series ? await selectedPosts(result,id,series,locale) : [];
+        if (signal.aborted) return;
+        setState({data:result,articles,picks});
+        window.clearTimeout(expiry);
+        const delay = nextExpiry(result);
+        if (delay!==undefined) expiry=window.setTimeout(()=>{
+          setState({data:null,articles:[],picks:[]});
+          void refresh();
+        },Math.min(delay,2147483647));
       } catch {
-        if (!signal.aborted) setData(null);
+        if (!signal.aborted) setState({data:null,articles:[],picks:[]});
       }
     }
     void refresh();
     window.addEventListener('unirank:refresh', refresh);
     return () => {
       request.abort();
+      window.clearTimeout(expiry);
       window.removeEventListener('unirank:refresh', refresh);
     };
-  }, [id,path]);
-  return data;
+  }, [id,path,locale,series]);
+  return state;
 }
 
-export function SocialAccounts({id,locale}: Props) {
-  const list = accounts(useMedia(id,'social'),id);
+export function useAccounts(id: string) {
+  return accounts(useMedia(id,'social').data,id);
+}
+
+export function SocialAccounts({list,locale}: {list:Account[];locale:Language}) {
   const [active,setActive] = useState<Platform>();
   const [hover,setHover] = useState<Platform>();
   const shown = active ?? hover;
@@ -87,7 +108,7 @@ export function SocialAccounts({id,locale}: Props) {
   </nav>;
 }
 
-function Title({video,locale}: {video:Video;locale:Language}) {
+function Title({video,locale}: {video:PickLink;locale:Language}) {
   return <span className="block wrap-anywhere">
     {video.translation && <span className="block" lang={locale}>{video.translation}</span>}
     <span dir="auto" lang={video.language} className={video.translation?'block text-sm font-normal text-muted':''}>{video.title}</span>
@@ -100,7 +121,7 @@ function Cover({video,locale}: {video:Video;locale:Language}) {
     {video.image && failed !== video.image && <img src={video.image} alt="" loading="lazy" referrerPolicy="no-referrer"
       className="absolute inset-0 h-full w-full object-cover" onError={()=>setFailed(video.image)}/>}
     <span className="relative rounded-full bg-black/70 p-3 group-hover:bg-accent">
-      {video.kind==='series'?<ListVideo aria-hidden="true"/>:<Play fill="currentColor" aria-hidden="true"/>}
+      {video.externalOnly?<ArrowUpRight aria-hidden="true"/>:video.kind==='series'?<ListVideo aria-hidden="true"/>:<Play fill="currentColor" aria-hidden="true"/>}
     </span>
     {video.kind==='series' && <span className="absolute top-2 left-2 bg-ink/90 px-2 py-1 text-xs font-semibold">
       {labels[locale].series}{video.count && ' · '+video.count}
@@ -137,9 +158,9 @@ function Player({video, locale}: {video:Video;locale:Language}) {
   </>;
 }
 
-function Series({id,locale,video}: Props & {video:Video}) {
-  const data = useMedia(id,'video-series/'+video.id);
-  const episodes = videos(data,id,locale,api,video);
+function Series({id,locale,video,owners}: Props & {video:Video}) {
+  const {data} = useMedia(id,'video-series/'+video.id);
+  const episodes = videos(data,id,locale,api,owners,video);
   const [choice,setChoice] = useState('');
   const key = (v:Video)=>[v.id,v.part,v.cid].join('/');
   const current = episodes.find(v=>key(v)===choice) ?? episodes[0];
@@ -162,7 +183,7 @@ function Series({id,locale,video}: Props & {video:Video}) {
   </>;
 }
 
-function Viewer({video,id,locale,close}: Props & {video: Video;close:()=>void}) {
+function Viewer({video,id,locale,close,owners}: Props & {video: Video;close:()=>void}) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(()=>{
     const dialog = ref.current!;
@@ -176,22 +197,50 @@ function Viewer({video,id,locale,close}: Props & {video: Video;close:()=>void}) 
       <button type="button" aria-label={labels[locale].close} className="grid size-11 shrink-0 place-items-center hover:bg-black/5"
         onClick={()=>ref.current?.close()}><X aria-hidden="true"/></button>
     </div>
-    {video.kind==='series'?<Series id={id} locale={locale} video={video}/>:<Player video={video} locale={locale}/>}
+    {video.kind==='series'?<Series id={id} locale={locale} video={video} owners={owners}/>:<Player video={video} locale={locale}/>}
   </dialog>;
 }
 
-export function SchoolVideos({id,locale}: Props) {
-  const list = videos(useMedia(id,'videos'),id,locale,api);
+function UniversityPicks({id,locale,article}: {id:string;locale:Language;article:Article}) {
+  const {picks}=useMedia(id,'video-series/'+article.id,locale,article);
+  if (!picks.length) return null;
+  return <details className="mt-1" onKeyDown={event=>{
+    if (event.key==='Escape' && event.currentTarget.open) {
+      event.currentTarget.open=false;
+      event.currentTarget.querySelector('summary')?.focus();
+    }
+  }}>
+    <summary className="w-fit py-3 font-semibold">{articleLabels[locale][2]}</summary>
+    <ol className="divide-y divide-line border-y border-line">
+      {picks.map(p=><li key={p.id}>
+        <a className="flex min-h-12 items-center justify-between gap-4 py-3 hover:text-accent hover:underline"
+          href={p.url} target="_blank" rel="noopener noreferrer">
+          <Title video={p} locale={locale}/><ArrowUpRight className="shrink-0" size={18} aria-hidden="true"/>
+        </a>
+      </li>)}
+    </ol>
+  </details>;
+}
+
+export function SchoolVideos({id,locale,owners}: Props) {
+  const {data,articles} = useMedia(id,'videos',locale);
+  const all = videos(data,id,locale,api,owners);
+  const list = all.slice(0,4);
+  const posts = articles.filter(a=>ownedBy(owners,a.platform,a.accountId) &&
+    !all.some(v=>v.platform===a.platform && v.kind===a.kind && v.id===a.id));
+  const [heading,read] = articleLabels[locale];
   const [selected,select] = useState('');
   const key = (v:Video)=>[v.platform,v.kind,v.id,v.part,v.cid].join('/');
-  const active = list.find(v=>key(v)===selected);
-  if (!list.length) return null;
+  const active = list.find(v=>!v.externalOnly && key(v)===selected);
+  useEffect(()=>{if (!active) select('');},[active]);
+  if (!list.length && !posts.length) return null;
   const dates = new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC'});
-  return <section id="videos" aria-labelledby="videos-title" className="border-t border-line py-9">
+  return <>
+  {!!list.length && <section id="videos" aria-labelledby="videos-title" className="border-t border-line py-9">
     <h2 id="videos-title" className="mb-5 border-b-2 border-ink pb-4 text-lg font-semibold">{labels[locale].videos}</h2>
     <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-      {list.map(v=><li key={key(v)} className="min-w-0">
-        <button type="button" className="group w-full text-left" aria-haspopup="dialog" onClick={()=>select(key(v))}>
+      {list.map(v=>{
+        const card = <>
           <Cover video={v} locale={locale}/>
           <span className="mb-2 flex flex-wrap items-center justify-between gap-1 text-xs text-muted">
             <span className="flex items-center gap-1 font-semibold text-accent"><Icon platform={v.platform}/>{brand(v.platform,locale)}</span>
@@ -200,9 +249,33 @@ export function SchoolVideos({id,locale}: Props) {
           <span className="display block text-lg leading-snug font-semibold group-hover:text-accent">
             <Title video={v} locale={locale}/>
           </span>
-        </button>
-      </li>)}
+        </>;
+        return <li key={key(v)} className="min-w-0">
+          {v.externalOnly ?
+            <a className="group block" href={v.url} target="_blank" rel="noopener noreferrer">{card}</a> :
+            <button type="button" className="group w-full text-left" aria-haspopup="dialog" onClick={()=>select(key(v))}>{card}</button>}
+        </li>;
+      })}
     </ul>
-    {active && <Viewer key={selected} id={id} locale={locale} video={active} close={()=>select('')}/>}
-  </section>;
+    {active && <Viewer key={selected} id={id} locale={locale} video={active} owners={owners} close={()=>select('')}/>}
+  </section>}
+  {!!posts.length && <section id="university-articles" aria-labelledby="article-heading" className="border-t border-line py-9">
+    <h2 id="article-heading" className="mb-4 border-b-2 border-ink pb-4 text-lg font-semibold">{heading}</h2>
+    {posts.map(post=><article key={post.url} className="border-line py-2 not-first:border-t">
+    <a href={post.url} target="_blank" rel="noopener noreferrer"
+      className="group grid items-center gap-3 py-2 sm:grid-cols-[1fr_auto] sm:gap-8">
+      <span className="min-w-0">
+        <time dateTime={post.date} className="text-sm text-muted tabular-nums">{dates.format(new Date(post.date))}</time>
+        <span className="display mt-1 block text-xl leading-snug font-semibold group-hover:text-accent">
+          <Title video={post} locale={locale}/>
+        </span>
+      </span>
+      <span className="inline-flex min-h-11 items-center gap-2 font-semibold text-accent group-hover:underline">
+        {read}<ArrowUpRight size={18} aria-hidden="true"/>
+      </span>
+    </a>
+    {post.kind==='series' && <UniversityPicks id={id} locale={locale} article={post}/>}
+    </article>)}
+  </section>}
+  </>;
 }

@@ -4,7 +4,7 @@ import Infobox from "./Infobox";
 import SchoolHeader, { type Introduction } from "./SchoolHeader";
 import type { Overview } from './SchoolOverview';
 import SchoolNews from './SchoolNews';
-import { SchoolVideos } from './SchoolMedia';
+import { SchoolVideos, useAccounts } from './SchoolMedia';
 import SchoolGallery from './SchoolGallery';
 import UsSupplement from './UsSupplement';
 import Gaokao from './Gaokao';
@@ -163,6 +163,7 @@ async function loadSections(site:Site, detail:CatalogDetail, locale:Language, si
 }
 
 function CatalogProfile({ id, locale:language }: Props & {id:string}) {
+  const owners = useAccounts(id);
   const site = useSite();
   const { release } = site;
   const zh = language === 'zh';
@@ -236,7 +237,7 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
     <>
       <SchoolHeader name={heroName} nameLanguage={nameLanguage} id={u.id} englishName={u.names.en} country={country || ""}
         locale={language}
-        website={shown.website} media={media} />
+        website={shown.website} media={media} owners={owners} />
       <SchoolProfileView profile={schoolProfile} locale={language}
         catalog={shown} qid={id} overview={withdrawn ? null : overview} introduction={withdrawn ? null : introduction ?? null} />
       {page?.failed && <Retry locale={language} retry={reload} />}
@@ -252,7 +253,7 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
       <Infobox profile={shown} locale={language} mode="rankings-only" />
       <SchoolGallery id={u.id} locale={language} release={release} />
       <SchoolNews id={u.id} locale={language} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE ?? api} imageBase={prefix(site)} />
-      <SchoolVideos id={u.id} locale={language} />
+      <SchoolVideos id={u.id} locale={language} owners={owners} />
       <section className="border-t border-line py-9">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">

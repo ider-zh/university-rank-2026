@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 
 const accounts = Object.entries({
-  youtube:'www.youtube.com/@example',bilibili:'space.bilibili.com/12345',facebook:'www.facebook.com/example',
+  youtube:'www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa',bilibili:'space.bilibili.com/12345',facebook:'www.facebook.com/example',
   instagram:'www.instagram.com/example',x:'x.com/example',weibo:'weibo.com/u/12345',
-}).map(([platform,path])=>({platform,account_id:'fixture-account',name:'Example University',url:'https://'+path}));
-const sample = {kind:'single',platform:'youtube',title:'Campus tour',language:'en',account_id:'fixture-account',
+}).map(([platform,path])=>({platform,account_id:path.split('/').at(-1),name:'Example University',url:'https://'+path}));
+const sample = {kind:'single',platform:'youtube',title:'Campus tour',language:'en',account_id:accounts[0].account_id,
   id:'aaaaaaaaaaa',url:'https://www.youtube.com/watch?v=aaaaaaaaaaa',duration_seconds:125,embeddable:true};
-const part = {...sample,platform:'bilibili',id:'BV1234567890',url:'https://www.bilibili.com/video/BV1234567890',language:'zh'};
+const part = {...sample,platform:'bilibili',account_id:'12345',id:'BV1234567890',url:'https://www.bilibili.com/video/BV1234567890',language:'zh'};
 const series = {...part,kind:'series',id:'course_1',episode_count:2,title:'建筑与城市'};
 const episodes = [1,2].map(n=>({...part,part:n,cid:String(101+n),title:n===1?'图书馆':'音乐厅'}));
 const items = [sample,series,{...sample,title:'Commencement',id:'bbbbbbbbbbb',url:'https://www.youtube.com/watch?v=bbbbbbbbbbb',embeddable:false},
@@ -30,6 +31,13 @@ export function mediaFixture(origin) {
       if (this.mode==='off') return;
       const headers = {'access-control-allow-origin':origin,'cache-control':'no-store'};
       const reply = (data,code=200)=>request.respond({status:code,headers,contentType:'application/json',body:JSON.stringify(data)});
+      if (this.school) {
+        const {qid,accounts,items,selection}=this.school;
+        if (selection && path==='/api/v1/universities/'+qid+'/video-series/'+selection.id)
+          return this.mode==='selection-offline'?reply({},403):reply(selection);
+        if (path==='/api/v1/universities/'+qid+'/social') return this.mode==='offline'?reply({},503):reply({qid,accounts});
+        if (path==='/api/v1/universities/'+qid+'/videos') return reply({qid,items});
+      }
       if (path==='/api/v1/operations') return reply({v:1,time:1798484400,data:{}});
       if (path==='/api/v1/status/social-media') return reply(status);
       if (path.startsWith('/api/thumbnails/')) {
@@ -157,5 +165,187 @@ export async function checkMedia(page,go,media) {
       await page.waitForSelector(trigger);
     }
   }
+  media.mode='off';
+}
+
+async function articleSample() {
+  const root = process.env.UNIRANK_APPROVED_MEDIA_ROOT;
+  if (root) {
+    const rows = async file=>(await readFile(join(root,file),'utf8')).trim().split(/\r?\n/).map(s=>JSON.parse(s));
+    const digest=createHash('sha256').update(await readFile(join(root,'accounts/agent-255/accounts/accounts.jsonl'))).digest('hex');
+    assert.equal(digest,'3dd7fd2ff0b2411b120ef268dd77d6d899c378c71742c6f38584a8e5b7a6cdc3');
+    const approved = await rows('accounts/agent-255/accounts/public.jsonl');
+    const school = (await rows('video/final/videos.jsonl')).find(a=>a.qid==='Q39913');
+    const post = school.items.find(v=>v.id==='LcZMk_73fzA');
+    assert.equal(approved.length,16);
+    assert.equal(new Set(approved.map(a=>a.qid)).size,12);
+    assert(approved.some(a=>a.qid===school.qid && a.account_id===post.account_id && a.platform===post.platform));
+    assert.deepEqual([post.source_kind,post.kind,post.embeddable,post.published_date,post.published_at],
+      ['university_article','single',false,'2024-03-06',null]);
+    const [selection] = await rows('video/final/series.jsonl');
+    assert.equal(selection.qid,school.qid);
+    const feature=school.items.find(i=>i.kind==='series');
+    for(const item of [post,feature,selection,...selection.episodes]) {
+      assert(item.public && item.authorized && Date.parse(item.expires_at)>Date.now());
+      assert.equal(item.account_id,post.account_id);
+    }
+    assert.equal(feature.id,selection.id);
+    assert.equal(selection.episodes.length,4);
+    return {approved,post,feature,selection};
+  }
+  const account_id='UCJ_3L5ElVq7fI0AAB91tfng';
+  return {approved:[{qid:'Q39913',platform:'youtube',account_id,name:'Example',url:'https://www.youtube.com/channel/'+account_id}],
+    post:{platform:'youtube',account_id,id:'LcZMk_73fzA',source_kind:'university_article',title:'Example post',
+      url:'https://www.snu.ac.kr/snunow/press?bbsidx=146226&md=v',published_date:'2024-03-06'}};
+}
+
+export async function checkArticles(page,go,media,directory,university,profiles,release) {
+  const {approved,post,feature,selection} = await articleSample();
+  const article = {kind:'single',published_at:null,duration_seconds:null,thumbnail_url:null,embeddable:false,...post};
+  const schools = {
+    Q39913:['KR','首尔大学','Seoul National University','ソウル大学校'],
+    Q13371:['US','哈佛大学','Harvard University','ハーバード大学'],
+    Q581046:['JP','福冈大学','Fukuoka University','福岡大学'],
+  };
+  const out = process.env.UNIRANK_MEDIA_SCREENSHOTS;
+  const selector = '#university-articles';
+  const count = media.players.length;
+  const refresh = ()=>page.evaluate(()=>window.dispatchEvent(new Event('unirank:refresh')));
+  const checkLink = async (selector,url)=>{
+    await page.focus(selector);
+    await page.$eval(selector,a=>a.addEventListener('click',event=>{
+      event.preventDefault();
+      a.dataset.visited=a.href;
+    },{once:true}));
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await page.$eval(selector,a=>[a.dataset.visited,a.target,a.rel]),[url,'_blank','noopener noreferrer']);
+  };
+  media.mode='ready';
+  for (const qid of new Set(approved.map(a=>a.qid))) {
+    const owners=approved.filter(a=>a.qid===qid);
+    const [account]=owners;
+    const [countryCode,zh,en,ja]=schools[qid] ?? [null,account.name,account.name,account.name];
+    const names={zh,en,ja};
+    const local=Object.fromEntries(Object.entries(names).map(([lang,name])=>[lang,{...profiles[lang],name,website:null}]));
+    directory.set('universities/'+qid,{release,profiles:local,university:{...university,id:qid,countryCode,names}});
+    media.school={qid,accounts:owners,items:qid==='Q39913'?[article,feature].filter(Boolean):[],selection:qid==='Q39913'?selection:null};
+    for (const [lang,heading,read,date] of [['zh','校方文章','查看校方原文','2024年3月6日'],
+      ['en','University article','Read original post','Mar 6, 2024'],['ja','大学公式記事','公式記事を読む','2024/03/06']]) {
+      for (const width of [1320,390]) {
+        if (!schools[qid] && (lang!=='en' || width!==390)) continue;
+        const mobile=width===390;
+        await page.emulateTimezone(mobile?'Pacific/Kiritimati':'America/Los_Angeles');
+        await page.setViewport({width,height:900,isMobile:mobile,hasTouch:mobile});
+        const ready=page.waitForResponse(r=>r.url().endsWith('/'+qid+'/videos'));
+        await go('/'+lang+'/university/'+qid+'/');
+        await ready;
+        await page.waitForSelector('[data-social] button');
+        assert.equal(await page.$$eval('[data-social] button',els=>els.length),owners.length);
+        for (const [i,a] of owners.entries()) {
+          const tag='[data-social] > div:nth-child('+(i+1)+') button';
+          assert.equal(await page.$eval(tag,el=>el.textContent),{youtube:'YouTube',instagram:'Instagram',x:'X'}[a.platform]);
+          if (mobile) await page.tap(tag);
+          else {await page.focus(tag);await page.keyboard.press('Enter');}
+          await page.waitForSelector(tag+' + a');
+          await checkLink(tag+' + a',a.url);
+        }
+        const shot = async (target,suffix)=>{
+          if (!out) return;
+          const el=await page.waitForSelector(target);
+          await el.evaluate(e=>e.scrollIntoView({behavior:'instant',block:'center'}));
+          await el.screenshot({path:join(out,[qid,lang,width,suffix].join('-')+'.png')});
+        };
+        await shot('.school-cover','tag');
+        if (qid==='Q39913') {
+          await page.waitForSelector(selector);
+          assert.equal(await page.$eval(selector+' h2',el=>el.textContent),heading);
+          assert.deepEqual(await page.$eval(selector+' time',el=>[el.dateTime,el.textContent]),['2024-03-06',date]);
+          const text=await page.$eval(selector,el=>el.innerText);
+          assert(text.includes(read) && text.includes(article.title));
+          assert.equal(await page.$(selector+' :is(img,iframe,button,video)'),null);
+          await checkLink(selector+' a',article.url);
+          if (selection) {
+            const picks=selector+' details';
+            const summary=picks+' summary';
+            await page.waitForSelector(summary);
+            assert.equal(await page.$$eval(selector+' article',els=>els.length),2);
+            assert.equal(await page.$eval(summary,el=>el.textContent),{zh:'校方推荐 4 期',en:'4 university picks',ja:'大学推薦の4本'}[lang]);
+            assert.equal(await page.$eval(selector+' article:last-child time',el=>el.dateTime),'2022-11-07');
+            await checkLink(selector+' article:last-child > a',feature.url);
+            await page.$eval(summary,el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+            if (mobile) await page.tap(summary);
+            else {
+              await page.focus(summary);
+              await page.keyboard.press('Enter');
+            }
+            await page.waitForSelector(picks+'[open]');
+            assert.deepEqual(await page.$$eval(picks+' li a',els=>els.map(el=>[el.textContent,el.href])),
+              selection.episodes.map(v=>[v.title,v.url]));
+            assert.equal(await page.$(picks+' :is(time,button,iframe,img,video)'),null);
+            await shot(selector,'selection');
+            for (let i=1;i<=4;i++) await checkLink(picks+' li:nth-child('+i+') a',selection.episodes[i-1].url);
+            await page.keyboard.press('Escape');
+            assert(await page.$eval(summary,el=>el===document.activeElement && !el.parentElement.open));
+          }
+          await shot(selector,'article');
+        } else assert.equal(await page.$(selector),null);
+        assert.equal(await page.$('#videos'),null);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      }
+    }
+    console.log('Account and article layout passed',qid,owners.map(a=>a.platform).join(','));
+    if (qid!=='Q39913') continue;
+    const school=media.school;
+    if (selection) {
+      for (const mode of ['selection-offline','withdrawn-episode','wrong-url']) {
+        media.mode=mode;
+        school.selection=structuredClone(selection);
+        if (mode==='withdrawn-episode') school.selection.episodes[1].withdrawn=true;
+        if (mode==='wrong-url') school.selection.episodes[0].url+='&redirect=other';
+        await refresh();
+        await page.waitForSelector(selector+' summary',{hidden:true});
+        assert.equal(await page.$$eval(selector+' article',items=>items.length),2);
+        media.mode='ready';
+        school.selection=selection;
+        await refresh();
+        await page.waitForSelector(selector+' summary');
+      }
+    }
+    for (const mode of ['withdrawn','offline','malicious','empty']) {
+      media.mode=mode;
+      school.accounts=mode==='withdrawn'?[]:[account];
+      school.items=mode==='empty'?[]:[mode==='malicious'?{...article,url:article.url+'&next=evil'}:article];
+      await refresh();
+      await page.waitForSelector(selector,{hidden:true});
+      assert(await page.$('h1'));
+      media.mode='ready';
+      school.accounts=[account];
+      school.items=[{...article,title:'長'.repeat(300)+'A'.repeat(400)}];
+      await refresh();
+      await page.waitForSelector(selector);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    const latest = Array.from({length:4},(_,n)=>{
+      const id=String(n).repeat(11);
+      return {...sample,id,account_id:account.account_id,url:'https://www.youtube.com/watch?v='+id,published_at:'2026-12-2'+n+'T00:00:00Z'};
+    });
+    school.items=[article,...latest];
+    await refresh();
+    await page.waitForSelector('#videos li:nth-child(4)');
+    assert(await page.$(selector));
+    const atom={...article,source_kind:'youtube_atom',url:'https://www.youtube.com/watch?v='+article.id,published_at:'2024-03-07T04:00:00Z'};
+    school.items=[article,...latest,atom];
+    await refresh();
+    await page.waitForSelector(selector,{hidden:true});
+    assert.equal(await page.$$eval('#videos li',els=>els.length),4);
+    school.items=[article,atom];
+    await refresh();
+    await page.waitForSelector('#videos li a');
+    assert.equal(await page.$('#videos button, #videos iframe, #university-articles'),null);
+    await checkLink('#videos li a',atom.url);
+    assert.equal(media.players.length,count);
+  }
+  await page.emulateTimezone('UTC');
+  media.school=null;
   media.mode='off';
 }
