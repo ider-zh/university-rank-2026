@@ -1,8 +1,12 @@
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
 from unittest.mock import Mock, call, patch
 
-from backend.pipelines.wiki.global_rank import worker
-from backend.ranking.rosters import bind
-from seed_pool_test import PoolFixture
+from backend.pipelines.wiki.global_rank import engine, lifecycle, seed, worker
+from backend.ranking.rosters import bind, roster_client as rc
+from seed_pool_test import PoolFixture, release
 
 
 class WorkerTests(PoolFixture):
@@ -28,3 +32,52 @@ class WorkerTests(PoolFixture):
         self.assertEqual(worker.state(c, "mode"), "complete")
         events.beat.assert_called_with(0, 0)
         self.assertEqual(bind.pool_progress(c, self.bundle, "2027-03-01")["outside_queued"], 3)
+
+
+class CachedQueueTests(unittest.TestCase):
+    def test_full_size_synthetic_queue_replays_cached_evidence_after_rollover(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        ids = [f"Q{i}" for i in range(1, 41487)]
+        release(root, ids, {"2026-12-31": ids[:26285], "2027-03-01": ids[:26284]})
+        c = sqlite3.connect(root / "queue.db")
+        self.addCleanup(c.close)
+        seed.create_schema(c)
+        lifecycle.make_schema(c)
+        c.execute("INSERT INTO life133_meta VALUES('frozen', " + lifecycle.TODAY + ")")
+        c.executemany("INSERT INTO jobs(qid,seq,pool,site,state) VALUES(?,?,'main',?,?)",
+                      ((q, i, int(i <= 26285), "value" if i <= 15378 else "queued")
+                       for i, q in enumerate(ids, 1)))
+        q = ids[0]
+        work = root / "work" / q
+        cache = work / "cache/wikipedia/en"
+        cache.mkdir(parents=True)
+        fp = seed.fingerprint(q, {"en": 1}, "en", seed.EXT)
+        dest = work / fp
+        (dest / "candidates").mkdir(parents=True)
+        doc = dict(qid=q, versions=seed.EXT, fingerprint=fp, revisions={"en": 1}, primary_language="en",
+                   status="complete", validation={"ok": True}, resolved=True, tags=3)
+        (work / "binding.json").write_text(seed.enc(doc))
+        (dest / "run-meta.json").write_text(seed.enc(doc))
+        page = dict(qid=q, language="en", revision_id=1, page_id=2, title="One", wikitext="One",
+                    source="http-220-content-v2", body_sha256=seed.sha(b"One"))
+        (cache / (seed.cache_key("en", "One", 1) + ".json")).write_text(seed.enc(page))
+        evidence = dict(kind="Evidence", origin="wiki", language="en", revision_id=1, page_id=2,
+                        locator="wikipedia/en/One/oldid/1", excerpt="One", sha256=page["body_sha256"])
+        records = (seed.enc(evidence) + '\n{"kind":"Observation","value":1}\n').encode()
+        (dest / "records.jsonl").write_bytes(records)
+        (dest / "manifest.json").write_text(seed.enc(dict(records_sha256=seed.sha(records))))
+        (dest / "candidates" / (q + ".json")).write_text('{"candidate_count":0}')
+        (dest / "tag-records.jsonl").write_text((seed.enc(dict(qid=q)) + "\n") * 3)
+        c.execute("INSERT INTO calls(qid,fp,kind,status,answer) VALUES(?,?,'facts','verified','{}')", (q, fp))
+        bundle = rc.read_bundle(root, "2026-12-31")
+        self.assertEqual(bind.install_pool_schema(c, bundle), 26285)
+        self.assertEqual(bind.sync_pool(c, bundle, "2027-03-01"), 26284)
+        progress = bind.pool_progress(c, bundle, "2027-03-01")
+        self.assertEqual((progress["completed"], progress["outside_queued"]), (15378, 15202))
+        lifecycle.audit(c, "frozen")
+        with patch.object(engine, "Http220Adapter", side_effect=AssertionError("network")), \
+             patch.object(engine.model, "local_call", side_effect=AssertionError("model")):
+            self.assertEqual(engine.extract(c, {"qid": q}, root), 1)
+        self.assertEqual(c.execute("SELECT count(*) FROM calls").fetchone(), (1,))
