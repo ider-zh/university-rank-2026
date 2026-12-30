@@ -13,20 +13,36 @@ async function checked(root, folder, hash) {
 }
 
 function single({ platform, id, title, url, thumbnail_url, published_at, duration_seconds,
-                  embeddable, account_id, part, cid }) {
+                  embeddable, account_id, part, cid, source_kind, published_date }) {
   return { kind: 'single', platform, id, title, url, thumbnail_url, published_at,
-    duration_seconds, embeddable, episode_count: 1, account_id, part, cid };
+    duration_seconds, embeddable, episode_count: 1, account_id, part, cid, source_kind, published_date };
 }
 
 function newest(a, b) {
+  if (a.published_date || b.published_date) {
+    if (!a.published_date) return -1;
+    if (!b.published_date) return 1;
+    return b.published_date.localeCompare(a.published_date) || a.id.localeCompare(b.id);
+  }
   return Date.parse(b.published_at) - Date.parse(a.published_at) || a.id.localeCompare(b.id);
+}
+
+function selection({ id, platform, title, account_id, source_kind, url, published_date, episodes }) {
+  return { kind: 'series', id, platform, title, account_id, source_kind, url, published_date,
+    published_at: null, duration_seconds: null, thumbnail_url: null, embeddable: false,
+    selected_count: episodes.length, episode_count: null };
 }
 
 function project(school, updated_at, route, requested, now) {
   const { qid } = school;
   const accounts = school.accounts.filter(a => Date.parse(a.expires_at) > now);
+  let expires_at;
+  function deadline(row) {
+    if (!expires_at || Date.parse(row.expires_at) < Date.parse(expires_at)) expires_at = row.expires_at;
+  }
+  accounts.forEach(deadline);
   if (route === 'social') {
-    return { qid, updated_at, accounts: accounts.map(({ platform, account_id, name, url }) =>
+    return { qid, updated_at, expires_at, accounts: accounts.map(({ platform, account_id, name, url }) =>
       ({ platform, account_id, name, url })) };
   }
   const visible = row => Date.parse(row.expires_at) > now &&
@@ -34,10 +50,11 @@ function project(school, updated_at, route, requested, now) {
   const groups = new Map(school.series.filter(visible).map(s => [s.id, { ...s, episodes: [] }]));
   const items = [];
   for (const video of school.videos.filter(visible)) {
+    deadline(video);
     const group = groups.get(video.series_id);
     if (group && group.platform === video.platform && group.account_id === video.account_id) {
       group.episodes.push(video);
-    } else {
+    } else if (!video.series_id) {
       items.push(single(video));
     }
   }
@@ -46,16 +63,24 @@ function project(school, updated_at, route, requested, now) {
     if (!group?.episodes.length) return null;
     const { id, title, platform, episodes } = group;
     episodes.sort((a, b) => a.position - b.position || newest(a, b));
-    return { qid, id, title, platform, episodes: episodes.map(single) };
+    if (group.source_kind === 'university_article') {
+      return { qid, expires_at, ...selection(group), episodes: episodes.map(single) };
+    }
+    return { qid, id, title, platform, expires_at, episodes: episodes.map(single) };
   }
-  for (const { id, title, episodes } of groups.values()) {
+  for (const group of groups.values()) {
+    const { id, title, episodes } = group;
     if (!episodes.length) continue;
+    if (group.source_kind === 'university_article') {
+      items.push(selection(group));
+      continue;
+    }
     const latest = episodes.sort(newest)[0];
     const { platform, url, thumbnail_url, published_at, duration_seconds, embeddable, account_id } = latest;
     items.push({ kind: 'series', platform, id, title, url, thumbnail_url, published_at,
       duration_seconds, embeddable, episode_count: episodes.length, account_id });
   }
-  return { qid, updated_at, items: items.sort(newest) };
+  return { qid, updated_at, expires_at, items: items.sort(newest) };
 }
 
 export function socialHandler(root, isolated = process.env.UNIRANK_ISOLATED_TEST === '1') {

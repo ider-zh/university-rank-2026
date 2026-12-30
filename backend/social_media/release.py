@@ -8,15 +8,17 @@ import time
 from collections import Counter
 from contextlib import contextmanager
 from dataclasses import asdict
+from datetime import timedelta
 from pathlib import Path
 
 from backend.pipelines import outbox
+from backend.ranking.rosters.build import pack
 from backend.status.metrics import event
 from infra.exchange.bundle import (Batch, Peer, digest, directory, encode, freeze, path,
                                    publish, regular, require, sha, sync, transfer)
 from infra.exchange.receiver import Receiver, Review, Stream, acknowledge
 
-from .project import project, public_identity, unpack, utc, validate
+from .project import PICKS, SELECTION, SNU, owner, project, public_identity, unpack, utc, validate
 
 
 def stream():
@@ -46,6 +48,11 @@ def inventory(source):
         return rows(raw)
 
     accounts, public = load("accounts.jsonl"), load("public.jsonl")
+    for row in accounts:
+        if row["status"] == "verified" and row.get("verification_method") == "agent":
+            key = row["qid"], row["platform"], row["url"]
+            require(digest(pack([values["batch"], key, row["name"], row["evidence_refs"], row["reasons"]]))
+                    == row["review_digest"], "stale account decision")
     require(values["accounts"] == len(accounts) and values["public"] == len(public), "incorrect inventory size")
     permitted = {encode(row) for row in public}
     require(len(permitted) == len(public) and permitted <= {encode(public_identity(r)) for r in accounts},
@@ -67,16 +74,69 @@ def compare(source):
                 platforms=Counter(r["platform"] for r in candidates), public_inventory=len(permitted))
 
 
+def check_articles(files, accounts, feeds, created):
+    now = utc(created)
+    reviews = {owner(a): a for a in accounts if a["status"] == "verified" and a["is_primary"]}
+    articles = rows(files.get("article-evidence.jsonl", b""))
+    for feed in feeds:
+        for card in feed["items"]:
+            if card.get("source_kind") != "university_article":
+                continue
+            key = feed["qid"], card["platform"], card["account_id"]
+            account = reviews.get(key)
+            if not account:
+                card["public"] = False
+                continue
+            if card["kind"] == "series":
+                proof = json.loads(files["mapping.json"])
+                require(card["id"] == SELECTION and proof["original_url"] == "https://people.snu.ac.kr/69/10"
+                        and proof["links"] == ["https://youtu.be/" + v for v, _ in PICKS]
+                        and sha(proof["original_sha256"]), "invalid selection evidence")
+            else:
+                matches = [a for a in articles if owner(a) == key and a["id"] == card["id"]]
+                require(len(matches) == 1, "missing or conflicting article evidence")
+                proof = matches[0]
+                require(proof["title"] == card["title"] and proof["hostname"] == "www.snu.ac.kr"
+                        and proof["channel_directory"] == "https://www.snu.ac.kr/snunow/snu_media/social_media"
+                        and proof["linked_url"] == "https://youtu.be/" + card["id"]
+                        and proof["source_kind"] == "university_article" and sha(proof["directory_digest"]),
+                        "invalid article evidence")
+            start, end = utc(proof["observed_at"]), utc(proof["expires_at"])
+            require(owner(proof) == key == SNU and sha(proof["review_digest"]) == account["review_digest"]
+                    and all(proof[k] == card[k] for k in ("id", "url", "published_date"))
+                    and sha(proof["sha256"]) and start <= now and start < end <= start + timedelta(days=7)
+                    and utc(card["expires_at"]) <= min(end, utc(account["expires_at"])), "unbound article")
+
+
+def media_inventory(source, approval, accounts, created):
+    root = path(source, "video")
+    summary = json.loads(regular(path(root, "summary.json")).read_bytes())
+    names = {"videos.jsonl", "series.jsonl", "status.json", "sources.json"}
+    require(summary["accounts_sha256"] == approval
+            and names <= summary["files"].keys() <= names | {"mapping.json", "article-evidence.jsonl"},
+            "mixed account and video releases")
+    files = {}
+    for name, expected in summary["files"].items():
+        raw = regular(path(root, name)).read_bytes()
+        require(digest(raw) == sha(expected), "video summary mismatch")
+        files[name] = raw
+    report, metrics = json.loads(files["sources.json"]), json.loads(files["status.json"])
+    feeds = rows(files["videos.jsonl"])
+    require(report["accounts_sha256"] == approval and summary["updated_at"] == metrics["updated_at"]
+            and utc(metrics["updated_at"]) <= utc(created), "mixed video snapshots")
+    if report.get("youtube_data_api") == "API_KEY_INVALID":
+        metrics["youtube_api_state"] = "restricted"
+    check_articles(files, accounts, feeds, created)
+    return *unpack(feeds, rows(files["series.jsonl"]), created), metrics
+
+
 def prepare(data, source, created, commit, previous=None):
     values, accounts, permitted = inventory(source)
     approval = values["files"]["accounts.jsonl"]
     if stream().partition == "public":
         require(approval == sha(os.getenv("UNIRANK_SOCIAL_APPROVAL")), "unapproved account inventory")
-    stats = path(source, "video/status.json")
-    metrics = json.loads(regular(stats).read_bytes()) if stats.exists() else {}
+    videos, series, metrics = media_inventory(source, approval, accounts, created)
     metrics["schools_total"] = values["schools_total"]
-    videos, series = unpack(rows(regular(path(source, "video/videos.jsonl")).read_bytes()),
-                            rows(regular(path(source, "video/series.jsonl")).read_bytes()), created)
     schools, summary = project(accounts, videos, series, metrics, created, permitted=permitted)
     old, sequence = {}, 1
     if previous:
@@ -120,7 +180,7 @@ def permissions(schools):
         for kind in ("accounts", "series", "videos"):
             for item in school[kind]:
                 key = (qid, kind, item["platform"], item["account_id"], item.get("id"), item.get("part"),
-                       item.get("cid"), item.get("embeddable"), item.get("thumbnail_url"))
+                       item.get("cid"), item.get("embeddable"), item.get("thumbnail_url"), item.get("source_kind"))
                 yield key, utc(item["expires_at"]).timestamp()
 
 

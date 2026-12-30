@@ -37,7 +37,7 @@ test('monitoring paths are unique and cover every module', () => {
 function checkModules(root, paths) {
   const shared = new Set(['backend/status', 'backend/skills', 'backend/harness']);
   for (const parent of ['backend', 'backend/pipelines', 'backend/agents', 'backend/api',
-    'backend/pipelines/news', 'backend/pipelines/campus', 'scripts']) {
+    'backend/pipelines/news', 'backend/pipelines/campus', 'backend/social', 'scripts']) {
     const folder = join(root, parent);
     if (!existsSync(folder)) continue;
     for (const entry of readdirSync(folder, {withFileTypes:true})) {
@@ -103,7 +103,7 @@ test('model adapters belong to sampled pipelines and new jobs still need registr
 
 test('online and batch producers accept typed events', () => {
   for (const name of ['wiki','pipeline','gaokao','research','ranking','wikidata','graph',
-    'publication','website-collection','profiles','news-aggregate']) {
+    'publication','website-collection','profiles','news-aggregate','social-accounts','social-media','video']) {
     assert.equal(modules[name]?.mode, 'events', name);
   }
 });

@@ -5,6 +5,8 @@ import { once } from 'node:events';
 import { join } from 'node:path';
 import { createApiServer } from '../backend/api/server.mjs';
 import { gateway } from '../backend/api/path-gateway.mjs';
+import { videos, accounts as parseAccounts } from '../frontend/src/lib/school-media.ts';
+import { readPreviewApi } from '../frontend/src/lib/dev-api.mjs';
 
 const [, , exchange, root, first, second] = process.argv;
 const servers = [];
@@ -31,7 +33,7 @@ try {
     }
     if (expected === 200) assert.equal(response.headers.get('access-control-allow-origin'), origin);
     const body = await response.text();
-    assert.doesNotMatch(body, /sensitive|evidence|private|authorized|expires_at|position|approval|trace|objects/);
+    assert.doesNotMatch(body, /sensitive|evidence|private|authorized|position|approval|trace|objects/);
     if (method === 'HEAD') assert.equal(body, '');
     return body && JSON.parse(body);
   };
@@ -54,10 +56,34 @@ try {
   assert.equal(items[0].episode_count, 2);
   assert.equal(items[0].published_at, '2025-01-03T00:00:00Z');
   assert.equal(items[0].thumbnail_url, null);
-  const detail = school + 'video-series/PL_example';
+  const detail = school + 'video-series/yt:PL_example';
   const { episodes } = await get(detail);
   assert.deepEqual(episodes.map(i => i.id), ['aaaaaaaaaaa', 'bbbbbbbbbbb']);
   assert.equal(episodes[1].embeddable, false);
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = (url, init) => {
+      assert.equal(url, 'https://api.unirank.net' + detail);
+      return originalFetch(base + detail, init);
+    };
+    let response;
+    await readPreviewApi({ url: detail, method: 'GET', headers: {} }, {
+      writeHead(code) {
+        assert.equal(code, 200);
+        return { end(body) { response = JSON.parse(body); } };
+      },
+    }, assert.fail);
+    for (const locale of ['zh', 'en', 'ja']) {
+      assert.equal(parseAccounts({ qid: 'Q1', accounts }, 'Q1').length, 1);
+      const [group] = videos({ qid: 'Q1', items }, 'Q1', locale, base, accounts);
+      const list = videos(response, 'Q1', locale, base, accounts, group);
+      assert.equal(group.count, 2);
+      assert.deepEqual(list.map(v => v.id), episodes.map(v => v.id));
+      assert.equal(list[1].player, undefined);
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
   await get(detail.replace('Q1', 'Q2'), 404);
   const clock = Date.now;
   Date.now = () => Date.parse('2099-06-01T00:00:00Z');

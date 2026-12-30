@@ -9,7 +9,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from backend.social_media.project import project, public_identity
+from backend.ranking.rosters.build import pack
+from backend.social_media.project import ARTICLES, PICKS, SELECTION, SNU, project, public_identity
 from backend.social_media.release import SocialReceiver, compare, emit, monitor, prepare, seal
 from backend.status.metrics import record, validate
 from infra.exchange.bundle import digest, encode
@@ -46,13 +47,13 @@ class Social(unittest.TestCase):
         self.receiver = SocialReceiver(self.root / "receiver", self.root / "api")
         self.receiver.initialize("social-media")
         self.accounts = [ACCOUNT, dict(ACCOUNT, qid="Q2", platform="x", account_id="example", url="https://x.com/example")]
-        self.group = dict(VIDEO, kind="series", id="PL_example", title="日本語")
+        self.group = dict(VIDEO, kind="series", id="yt:PL_example", title="日本語")
         self.episodes = [VIDEO, video("b", 1, embeddable=False), video("c", 4, public=False),
                          video("d", 5, account_id="another"), video("e", 6, qid="Q2"),
                          video("f", 7, expires_at="2025-01-09T00:00:00Z")]
         self.items = [self.group, video("g", 2), video("g", 2)]
 
-    def packet(self, previous=None, public=None):
+    def packet(self, previous=None, public=None, *, feeds=None, metrics=None, evidence=None):
         seq = previous.last + 1 if previous else 1
         created = f"2025-02-0{seq}T00:00:00Z"
         if public is None:
@@ -63,17 +64,25 @@ class Social(unittest.TestCase):
             ("accounts/accounts.jsonl", self.accounts),
             ("accounts/public.jsonl", public),
             ("accounts/corroborated.jsonl", strong),
-            ("video/videos.jsonl", [dict(qid="Q1", updated_at=created, items=self.items)]),
-            ("video/series.jsonl", [dict(self.group, qid="Q1", episodes=self.episodes)]),
+            ("video/videos.jsonl", feeds if feeds is not None else [dict(qid="Q1", updated_at=created, items=self.items)]),
+            ("video/series.jsonl", [dict(self.group, qid=self.group.get("qid", "Q1"), episodes=self.episodes)]),
         ):
             target = self.root / file
             target.parent.mkdir(exist_ok=True)
             target.write_bytes(b"".join(encode(r) + b"\n" for r in records))
             if file.startswith("accounts/"):
                 files[target.name] = digest(target.read_bytes())
-        summary = dict(accounts=len(self.accounts), schools_total=4, public=len(public), files=files)
+        summary = dict(accounts=len(self.accounts), schools_total=4, public=len(public), files=files, batch="b" * 64)
         (self.root / "accounts/summary.json").write_bytes(encode(summary))
-        (self.root / "video/status.json").write_bytes(encode(dict(search_used=0, secrets="sensitive")))
+        root = self.root / "video"
+        stats = dict(updated_at=created, search_used=0, secrets="sensitive", **(metrics or {}))
+        (root / "status.json").write_bytes(encode(stats))
+        binding = dict(accounts_sha256=files["accounts.jsonl"])
+        (root / "sources.json").write_bytes(encode(binding))
+        for key, record in (evidence or {}).items():
+            (root / key).write_bytes(encode(record))
+        files = {f.name: digest(f.read_bytes()) for f in root.iterdir() if f.name != "summary.json"}
+        (root / "summary.json").write_bytes(encode(dict(binding, updated_at=created, files=files)))
         batch = prepare(self.sender, self.root, created, "a" * 40, previous.id if previous else None)
         packet = self.sender / "exchange/outgoing" / batch.id
         destination = self.receiver.data / "exchange/incoming" / batch.id
@@ -190,6 +199,105 @@ class Social(unittest.TestCase):
             for other in (dict(a, qid="Q2"), dict(a, account_id="other"), dict(a, status="conflict", is_primary=False)):
                 self.assertFalse(project([a, other], [], [], {}, CREATED)[0])
 
+    def test_agent_ownership_requires_independent_current_evidence(self):
+        agent = dict(ACCOUNT, verification_method="agent", verification_policy="institution-255-v1",
+                     verification_actor="social-accounts-agent", reasons=[], sources=["official", "wikidata"],
+                     evidence_refs=["a" * 64, "b" * 64], review_digest="c" * 64,
+                     evidence_at="2024-12-28T00:00:00Z")
+        result = project([agent], [dict(VIDEO, qid="Q1")], [], {}, CREATED)[0]
+        self.assertEqual(len(result["Q1"]["videos"]), 1)
+        self.assertNotIn(b"social-accounts-agent", encode(result))
+        for invalid in (dict(sources=["official"]), dict(verification_method="machine"),
+                        dict(evidence_at="2025-01-03T00:00:00Z"), dict(review_digest=""),
+                        dict(review_refs=["a" * 64]), dict(verification_actor=""), dict(verification_policy=""),
+                        dict(status="conflict"), dict(status="rejected"), dict(withdrawn=True),
+                        dict(expires_at=CREATED), dict(reasons=["multiple"]), dict(required_reviews=2)):
+            self.assertFalse(project([dict(agent, **invalid)], [], [], {}, CREATED)[0])
+
+    def test_article_and_atom_have_distinct_rights_and_counts(self):
+        (qid, platform, channel, key), (url, day, title) = next(iter(ARTICLES.items()))
+        a = dict(ACCOUNT, qid=qid, platform=platform, account_id=channel,
+                 url="https://www.youtube.com/channel/" + channel, verification_method="agent",
+                 verification_policy="institution-255-v1", verification_actor="social-accounts-agent",
+                 evidence_refs=["a" * 64, "b" * 64], review_digest="c" * 64, evidence_at="2024-12-29T00:00:00Z",
+                 sources=["official", "wikidata"], reasons=[])
+        a["review_digest"] = digest(pack(["b" * 64, (qid, platform, a["url"]), a["name"], a["evidence_refs"], []]))
+        article = dict(VIDEO, qid=qid, platform=platform, account_id=channel, id=key, url=url, title=title,
+                       expires_at="2025-02-06T00:00:00Z",
+                       source_kind="university_article", published_date=day, published_at=None, embeddable=False)
+        atom = dict(VIDEO, qid=qid, account_id=channel, channel_id=channel, source_kind="youtube_atom")
+        for change in (dict(id="bbbbbbbbbbb"), dict(published_date="2024-03-07"), dict(embeddable=True),
+                       dict(published_at=CREATED), dict(title="unbound"), dict(authorized=False),
+                       dict(url=url + "&next=redirect"), dict(url=url.replace(".kr/", ".kr.evil/")),
+                       dict(url=url.replace(".kr/", ".kr:443/")), dict(url=url.replace("www.", "x@www."))):
+            self.assertFalse(project([a], [dict(article, **change)], [], {}, CREATED)[0][qid]["videos"])
+        self.assertFalse(project([dict(a, qid="Q9")], [dict(article, qid="Q9")], [], {}, CREATED)[0]["Q9"]["videos"])
+        self.assertFalse(project([a], [dict(atom, channel_id=CHANNEL)], [], {}, CREATED)[0][qid]["videos"])
+        self.accounts = [a]
+        feeds = [dict(qid=qid, updated_at=CREATED, items=[article, atom])]
+        proof = dict(article, review_digest=a["review_digest"], sha256="f" * 64, directory_digest="e" * 64,
+                     observed_at=CREATED, linked_url="https://youtu.be/" + key, hostname="www.snu.ac.kr",
+                     channel_directory="https://www.snu.ac.kr/snunow/snu_media/social_media")
+        first = self.packet(feeds=feeds, metrics=dict(channels_synced=0, youtube_api_error="API_KEY_INVALID"),
+                            evidence={"article-evidence.jsonl": proof})
+        self.receiver.switch(first.id, None, 1)
+        index = self.receiver.index(first)
+        status = index["status"]
+        self.assertEqual((status["platform_videos"], status["university_articles"], status["youtube_atom_items"]),
+                         (0, 1, 1))
+        self.assertEqual((status["state"], status["youtube_api_state"], status["channels_synced"],
+                          status["last_success_at"]), ("degraded", "restricted", 0, None))
+        videos = self.receiver.objects(index)[qid]["videos"]
+        self.assertTrue(all(not item["embeddable"] and item["thumbnail_url"] is None for item in videos))
+        self.assertIsNone(next(item for item in videos if item["id"] == key)["published_at"])
+        self.accounts = [dict(a, status="inactive", is_primary=False)]
+        second = self.packet(first, feeds=feeds)
+        self.receiver.switch(second.id, first.id, 1)
+        self.assertEqual(self.receiver.index(second)["schools"], {})
+        with self.assertRaisesRegex(ValueError, "withdrawn"):
+            self.receiver.switch(first.id, second.id, 1, rollback=True)
+
+    def test_editorial_selection_does_not_publish_private_inputs_or_guess_dates(self):
+        qid, p, channel = SNU
+        url, day, title = ARTICLES[(*SNU, SELECTION)]
+        self.accounts = [dict(ACCOUNT, qid=qid, account_id=channel, review_digest="a" * 64,
+                              url="https://www.youtube.com/channel/" + channel)]
+        card = dict(qid=qid, platform=p, account_id=channel, id=SELECTION, kind="series", title=title,
+                    source_kind="university_article", url=url, published_date=day, selected_count=4,
+                    episode_count=None, embeddable=False, published_at=None, public=True, authorized=True,
+                    expires_at="2025-02-06T00:00:00Z")
+        self.group = card
+        self.episodes = [dict(card, kind="single", id=key, title=name, url="https://www.youtube.com/watch?v=" + key,
+                              published_date=None) for key, name in PICKS]
+        mapping = dict(card, original_url="https://people.snu.ac.kr/69/10", sha256="f" * 64,
+                       original_sha256="e" * 64, review_digest="a" * 64, observed_at=CREATED,
+                       links=["https://youtu.be/" + key for key, _ in PICKS])
+        feeds = [dict(qid=qid, updated_at=CREATED, items=[card])]
+        for change in (dict(review_digest="b" * 64), dict(links=mapping["links"][::-1]),
+                       dict(original_url=mapping["original_url"] + "?redirect=1")):
+            with self.assertRaises(ValueError):
+                self.packet(feeds=feeds, evidence={"mapping.json": dict(mapping, **change)})
+        first = self.packet(feeds=feeds, evidence={"mapping.json": mapping})
+        self.receiver.switch(first.id, None, 1)
+        index = self.receiver.index(first)
+        self.assertEqual(index["status"]["university_articles"], 1)
+        self.assertEqual(index["status"]["platform_videos"], 0)
+        videos = sorted(self.receiver.objects(index)[qid]["videos"], key=lambda v: v["position"])
+        self.assertEqual([(v["id"], v["title"]) for v in videos], list(PICKS))
+        self.assertTrue(all(not v["embeddable"] and v["published_at"] is None for v in videos))
+        self.episodes[0]["authorized"] = False
+        self.episodes[1]["public"] = False
+        self.episodes[2]["url"] += "&redirect=1"
+        self.episodes[3]["title"] = "unbound"
+        second = self.packet(first, feeds=feeds)
+        self.receiver.switch(second.id, first.id, 1)
+        self.assertFalse(self.receiver.objects(self.receiver.index(second))[qid]["videos"])
+        with self.assertRaisesRegex(ValueError, "withdrawn"):
+            self.receiver.switch(first.id, second.id, 1, rollback=True)
+        (self.root / "video/videos.jsonl").write_bytes(b"")
+        with self.assertRaisesRegex(ValueError, "video summary"):
+            prepare(self.sender, self.root, CREATED, "a" * 40)
+
     def test_videos_and_bilibili_parts(self):
         for v in (dict(VIDEO, authorized=False), dict(VIDEO, public=False), dict(VIDEO, visibility="private"),
                   dict(VIDEO, url="javascript:alert(1)"), dict(VIDEO, deleted=True), dict(VIDEO, expires_at=None),
@@ -203,7 +311,10 @@ class Social(unittest.TestCase):
                       series_id="course", part=n, cid=100+n) for n in (1, 2)]
         school = project([a], parts, [group], {}, CREATED)[0]["Q1"]
         self.assertEqual(len(school["series"]), 1)
-        self.assertEqual({v["cid"] for v in school["videos"]}, {101, 102})
+        self.assertEqual({v["cid"] for v in school["videos"]}, {"101", "102"})
+        parts[0]["cid"] = "9007199254740993"
+        school = project([a], parts, [group], {}, CREATED)[0]["Q1"]
+        self.assertIn("9007199254740993", {v["cid"] for v in school["videos"]})
 
     def test_event_replay_privacy_and_degraded_outbox(self):
         with patch.dict(os.environ, STATUS_ENABLED="1", STATUS_OUTBOX=str(self.root / "events")):
