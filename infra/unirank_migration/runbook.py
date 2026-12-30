@@ -418,7 +418,7 @@ def main(argv=None):
         print(json.dumps(verify(load(window.source)["counts"]), indent=2))
         return 0
     reverse = args.action == "rollback"
-    recovery = shlex.join([sys.executable, "-B", "-m", "tools.unirank_migration.runbook", "rollback",
+    recovery = shlex.join([sys.executable, "-B", "-m", "infra.unirank_migration.runbook", "rollback",
                            "--presync", str(args.presync.absolute()), *(["--campus"] if args.campus else []),
                            "--apply", "--yes-i-am-ava"])
     try:

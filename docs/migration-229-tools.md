@@ -1,6 +1,6 @@
 # 229 迁移工具与 Ava 操作顺序
 
-在 229 的工具根目录运行 Python 3.13，使用 `python -B -m tools.unirank_migration.<模块>`。默认仅检查或打印 JSON。构建、固定 Research 批次和状态发布分别需要 `--apply`。割接与回滚同时需要 `--apply --yes-i-am-ava`。离线验收使用临时 HOME、TMPDIR、UNIRANK_DATA_ROOT、UNIRANK_ROSTER_ROOT 和 `STATUS_ENABLED=0`。unit 文件仅供审核，所有 timer 初装保持 disabled。
+在 229 的工具根目录运行 Python 3.13，使用 `python -B -m infra.unirank_migration.<模块>`。默认仅检查或打印 JSON。构建、固定 Research 批次和状态发布分别需要 `--apply`。割接与回滚同时需要 `--apply --yes-i-am-ava`。离线验收使用临时 HOME、TMPDIR、UNIRANK_DATA_ROOT、UNIRANK_ROSTER_ROOT 和 `STATUS_ENABLED=0`。unit 文件仅供审核，所有 timer 初装保持 disabled。
 
 ## 1　审查并构建两份副本
 
@@ -15,7 +15,7 @@ W=$HOME/.local/share/unirank/wiki-extract
 SEED=/data/unirank/releases/university-seeds
 Q=$W/rank-full-20261207-r1/queue.db
 A=151f22a6a4b6f69fe93481aa3bfb6a41fc508b56
-B=tools.unirank_migration.build_releases
+B=infra.unirank_migration.build_releases
 python -B -m "$B" --diff-check "$STAGE/4dd01ad8" "$STAGE/18511171" --report "$STAGE/domain-diff.json" --apply
 python -B -m "$B" --source "$STAGE/4dd01ad8" --output "$H/releases" --release-id wiki-global-229 --pool-git-dir "$GIT_DIR_POOL" --pool-ref "$A"
 python -B -m "$B" --source "$STAGE/18511171" --output "$H/releases" --release-id wiki-refresh-229 --pool-git-dir "$GIT_DIR_POOL" --pool-ref "$A"
@@ -31,7 +31,7 @@ python -m pytest -q tests/seed_pool_test.py tests/seed_pool_worker_test.py tests
 
 ## 2　路径、账本与状态入口
 
-工具根为 `/data/unirank/tools`，其下包含 `tools/unirank_migration` 包。229 的 `/data/unirank` 使用 /mnt/nvme2 卷，物理目录及挂载点均须预建。各 bind 用同一目录 inode 校验。首次准备时 cutover-plan 允许空挂载点，实际 mount 需要相应的 sudo -n 权限。重启前先核实挂载持久化。保留源端绝对路径，按预同步清单另行挂载队列引用的历史目录。
+工具根为 `/data/unirank/tools`，其下包含 `infra/unirank_migration` 包（从仓库 `infra/unirank_migration` 原样复制）。229 的 `/data/unirank` 使用 /mnt/nvme2 卷，物理目录及挂载点均须预建。各 bind 用同一目录 inode 校验。首次准备时 cutover-plan 允许空挂载点，实际 mount 需要相应的 sudo -n 权限。重启前先核实挂载持久化。保留源端绝对路径，按预同步清单另行挂载队列引用的历史目录。
 
 | /data/unirank/state 下目录 | /home/ider/.local/share 下 bind 目标 |
 |---|---|
@@ -47,11 +47,11 @@ python -m pytest -q tests/seed_pool_test.py tests/seed_pool_worker_test.py tests
 
 227 的 unirank-collect.service 实际执行 `/usr/bin/python3 /home/ider/project/unirank-status/collect.py`。collect.module 从 events.db 聚合北京时间当日任务、用量、产出和最近心跳，workflows 单独读取队列。检查的两个 infra/harness/cutover.py 相同，未发现改写 collect.py 或 41486 常量。限制位于 serve.ranked。种子分支仅接收 (39117,37509,1608) 或 (39118,37510,1608)，全局分支接收 41486。桥从 jobs 全表实算全局口径，保留实际失败、积压、小时用量。wiki 心跳的积压使用 worker 上报值。新种子池的独立进度见 pool.json 和 verify-after-cutover。refresh 按共享包批准交集读取 live/state/queue/queue.db、baseline/tag-records.jsonl、live/scan.json。
 
-采用单一发布者，避免两个 timer 互相覆盖。经另行部署授权后，227 将同包放在 `~/project/unirank-migration/tools/unirank_migration`，仅采集服务使用模板 `unirank-collect.service.d/95-bridge.conf`。保留原 unit 的环境、路径和采集周期。229 使用其余模板，先确认 wiki-global 副本包含 backend.status.collect、workflows、research_monitor，必要时将桥的 PYTHONPATH 指向经核对的完整 A 归档。229 每 15 秒以只读连接采样，通过严格主机校验的 SSH 将 wiki、ranking、refresh 送至 227 的 --receive，校验后原子更新私有 wiki-229.json。227 --collector 调用原 collect.snapshot 和 save_snapshot，在同文件系统暂存，自检后最后替换 public/snapshot.json。动态标签以哈希配对，失败还原旧标签，固定 workflow-labels.json 沿用原件。容器一直读原挂载点。缺少 inbox 时走原采集，推送中断时保留采样时间，由 serve 判过期。回滚归档 inbox。保留只读、无入链、noindex 和 no-store。
+采用单一发布者，避免两个 timer 互相覆盖。经另行部署授权后，227 将同包放在 `~/project/unirank-migration/infra/unirank_migration`，仅采集服务使用模板 `unirank-collect.service.d/95-bridge.conf`。保留原 unit 的环境、路径和采集周期。229 使用其余模板，先确认 wiki-global 副本包含 backend.status.collect、workflows、research_monitor，必要时将桥的 PYTHONPATH 指向经核对的完整 A 归档。229 每 15 秒以只读连接采样，通过严格主机校验的 SSH 将 wiki、ranking、refresh 送至 227 的 --receive，校验后原子更新私有 wiki-229.json。227 --collector 调用原 collect.snapshot 和 save_snapshot，在同文件系统暂存，自检后最后替换 public/snapshot.json。动态标签以哈希配对，失败还原旧标签，固定 workflow-labels.json 沿用原件。容器一直读原挂载点。缺少 inbox 时走原采集，推送中断时保留采样时间，由 serve 判过期。回滚归档 inbox。保留只读、无入链、noindex 和 no-store。
 
 ```bash
-python -B -m tools.unirank_migration.status_bridge --source-public "$STAGE/public"
-python -B -m tools.unirank_migration.status_bridge --queue-db "$Q" --refresh "$W/thousand-a0e30d"
+python -B -m infra.unirank_migration.status_bridge --source-public "$STAGE/public"
+python -B -m infra.unirank_migration.status_bridge --queue-db "$Q" --refresh "$W/thousand-a0e30d"
 ```
 
 先用快照副本校验、再用本地队列预览。检查 227 采集器正常、229 独立采样成功和 SSH 入口就绪后再标记 bridgeReady。割接仅启动桥，长期 enable 由 Ava 决定。上线前按 docs/status-module.md 由集成负责人完成监控登记和漏接检查。当前仓库顶层目录契约会报 `Register tools`，注册表与既有测试在本分支范围之外。迁移工具复用原 wiki 事件和原采集器，禁止重复入账。
@@ -65,7 +65,7 @@ python -B -m tools.unirank_migration.status_bridge --queue-db "$Q" --refresh "$W
 ```
 
 ```bash
-R=tools.unirank_migration.runbook
+R=infra.unirank_migration.runbook
 P=/data/unirank/config/presync.json
 python -B -m "$R" precheck-229 --presync "$P"
 python -B -m "$R" cutover-plan --presync "$P"
@@ -81,7 +81,7 @@ python -B -m "$R" rollback --presync "$P"
 ## 4　Research
 
 ```bash
-python -B -m tools.unirank_migration.research_pool_runner \
+python -B -m infra.unirank_migration.research_pool_runner \
   --pool-ref-src "$H/releases/wiki-global-229" --model-runtime "$H/runtime" \
   --bundle "$SEED" --queue-db "$Q" --state-root /data/unirank/state/research \
   --completed-from /data/unirank/history/first20-20261228 --chunk-size 20 --max-chunks 1
@@ -92,3 +92,4 @@ python -B -m tools.unirank_migration.research_pool_runner \
 经预算和每批来源审核后，真实入口为 `python -m backend.agents.research.ranking ACTION [QID] --root BATCH`。设置 RESEARCH_QUEUE、UNIRANK_SEED_BUNDLE、原配套 UNIRANK_MODEL_INDEX 和 UNIRANK_MODEL_INDEX_ID。prepare 首次可传 --offset、--size，已有 pin 直接校验。initial → follow → supplement（固定 source-plan.json）→ 按需 recover → seal。sources.json 的 selectionSha256 与 entities 顺序必须对应本批。逐校 probe → infer QID --live → 有请求时 settle QID --receipts 后接经核实的脱敏凭据行 → prefix 检查已结算前缀。异常先对账，replay 仅回放。export 还需要 baseline.json，按需读取 corrections.json，产物在 exports/<摘要>。
 
 engines.json 配置搜索引擎。推理由 inference 的 endpoint("RESEARCH") 和 agent.run 进入共享网关。A 仓库版本使用 RESEARCH_GATEWAY_URL、RESEARCH_GATEWAY_HOST、RESEARCH_GATEWAY_KEY；227 harness 源码限定 `http://192.168.1.220:13499/v1`，另支持独占 RESEARCH_GATEWAY_CONFIG 指向本人所有的 0600 NewAPI 配置。凭据由授权人员通过私有环境提供，避免混用或打印。8899 是 Wiki 服务口。历史批次实际注入方式未经确认。现有 sources.json 只覆盖对应旧批次，扩大推理前逐批准备审核产物。Research timer 保持 dry-run。
+

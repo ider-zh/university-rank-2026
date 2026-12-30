@@ -14,11 +14,11 @@ import pytest
 
 pytest.importorskip("fcntl")
 
-from tools.unirank_migration import build_releases as build
-from tools.unirank_migration import research_pool_runner as runner
-from tools.unirank_migration import runbook as rb
-from tools.unirank_migration import snapshots as snap
-from tools.unirank_migration import status_bridge as bridge
+from infra.unirank_migration import build_releases as build
+from infra.unirank_migration import research_pool_runner as runner
+from infra.unirank_migration import runbook as rb
+from infra.unirank_migration import snapshots as snap
+from infra.unirank_migration import status_bridge as bridge
 
 SERVICE = b'''def configure(domain, live):
     require(Path(sys.executable) == PYTHON, "runtime mismatch")

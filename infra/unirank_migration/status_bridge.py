@@ -220,7 +220,7 @@ def main(argv=None):
         if args.apply:
             subprocess.run(["ssh", "-oBatchMode=yes", "-oStrictHostKeyChecking=yes", "ider@192.168.1.227",
                             "cd ~/project/unirank-migration && python3 -B -m "
-                            "tools.unirank_migration.status_bridge --receive --apply"],
+                            "infra.unirank_migration.status_bridge --receive --apply"],
                            input=json.dumps(data, allow_nan=False).encode(), timeout=12, check=True)
         print(json.dumps({k: v["at"] for k, v in data.items()}))
 
