@@ -1,9 +1,20 @@
 [Unit]
-Description=UniRank research-pool
+Description=UniRank Research live inference
 After=network-online.target
 
 [Service]
 Type=oneshot
 UMask=0077
 WorkingDirectory=/data/unirank/tools
-ExecStart=%h/.local/share/unirank/agent-250/venv/bin/python -B -m infra.unirank_migration.research_pool_runner --pool-ref-src %h/.local/share/unirank/agent-250/releases/wiki-global-229 --model-runtime %h/.local/share/unirank/agent-250/runtime --bundle /data/unirank/releases/university-seeds --queue-db %h/.local/share/unirank/wiki-extract/rank-full-20261207-r1/queue.db --state-root /data/unirank/state/research --completed-from /data/unirank/history/first20-20261228 --max-chunks 1 --dry-run
+Environment=PYTHONPATH=/data/unirank/code/integration-src:/data/unirank/runtime/agent-250/releases/wiki-global-229
+Environment=RESEARCH_MOLI=/home/ider/.local/bin/moli
+Environment=PYTHONNOUSERSITE=1
+ExecStartPre=/usr/bin/test -x /home/ider/.local/bin/moli
+ExecStart=/home/ider/.local/share/unirank/agent-250/venv/bin/python -B -m infra.unirank_migration.research_live_runner --apply \
+    --model-runtime /data/unirank/runtime/agent-250/runtime \
+    --bundle /data/unirank/releases/university-seeds --queue-db /data/unirank/state/wiki-global/queue.db \
+    --state-root /data/unirank/state/research-pool --max-chunks 1 --chunk-size 20 --concurrency 1 \
+    --completed-history /data/unirank/state/research/ranking-v2/first20-20261228 \
+    /data/unirank/state/research/ranking-v2/pai-live-86e92ea-20261228
+TimeoutStartSec=2h
+Nice=10
