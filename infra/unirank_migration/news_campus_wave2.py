@@ -186,6 +186,21 @@ def install(tmp, target):
         tmp.unlink(missing_ok=True)
 
 
+def install_in_place(tmp, target):
+    # News API holds one readOnly DatabaseSync handle for process lifetime; update the
+    # existing inode via SQLite online backup instead of os.replace.
+    try:
+        verify(tmp)
+        direct(target)
+        with readonly(tmp) as src, closing(sqlite3.connect(direct(target), timeout=15)) as dst:
+            src.backup(dst, pages=1024, sleep=0.02)
+        with readonly(target) as check:
+            require(check.execute("PRAGMA quick_check").fetchall() == [("ok",)], "target quick_check failed")
+        target.chmod(0o600)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def source_db(name):
     return (REMOTE_AGG if name == "pilot.sqlite" else REMOTE_NEWS) / name
 
@@ -237,7 +252,8 @@ def push_db(source, target, root):
         backup(source, tmp)
         try:
             rsync(tmp, f"{HOST}:{folder}/", "--copy-dest=..", "--ignore-times", apply=True)
-            remote(f"w.inactive(w.NEWS_UNITS); w.install(w.Path('{folder / target.name}'), "
+            installer = "w.install_in_place" if target.name == "news.sqlite" else "w.install"
+            remote(f"w.inactive(w.NEWS_UNITS); {installer}(w.Path('{folder / target.name}'), "
                    f"w.Path('{target}')); w.Path('{folder}').rmdir()")
         except BaseException:
             remote(f"import shutil; shutil.rmtree('{folder}', ignore_errors=True)")

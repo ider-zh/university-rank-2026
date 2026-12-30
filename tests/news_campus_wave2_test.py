@@ -39,6 +39,26 @@ def test_atomic_wal_roundtrip(tmp_path):
     assert not tmp.exists() and old.stat().st_mode & 0o777 == 0o600
 
 
+def test_install_in_place_keeps_inode_and_wal(tmp_path):
+    target, tmp = tmp_path / "target.sqlite", tmp_path / "tmp.sqlite"
+    make_db(target, 1)
+    with closing(sqlite3.connect(target)) as writer:
+        assert writer.execute("PRAGMA journal_mode=WAL").fetchone() == ("wal",)
+    make_db(tmp, 2)
+    ino = target.stat().st_ino
+    wave.install_in_place(tmp, target)
+    assert target.stat().st_ino == ino and not tmp.exists()
+    assert target.stat().st_mode & 0o777 == 0o600
+    with wave.readonly(target) as db:
+        assert db.execute("SELECT n FROM t").fetchall() == [(2,)]
+        assert db.execute("PRAGMA journal_mode").fetchone() == ("wal",)
+    tmp.write_bytes(b"broken")
+    before = target.read_bytes()
+    with pytest.raises((OSError, ValueError, sqlite3.DatabaseError)):
+        wave.install_in_place(tmp, target)
+    assert target.read_bytes() == before
+
+
 @pytest.mark.parametrize("failure", ["empty", "corrupt", "journal", "replace"])
 def test_rollback(tmp_path, monkeypatch, failure):
     target, tmp = tmp_path / "target", tmp_path / "tmp"
