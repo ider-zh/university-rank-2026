@@ -6,5 +6,5 @@ After=network-online.target
 Type=oneshot
 UMask=0077
 WorkingDirectory=/data/unirank/tools
-Environment=PYTHONPATH=%h/.local/share/unirank/agent-250/wiki-global
+Environment=PYTHONPATH=/data/unirank/code/integration-src
 ExecStart=%h/.local/share/unirank/agent-250/venv/bin/python -B -m infra.unirank_migration.status_bridge --queue-db %h/.local/share/unirank/wiki-extract/rank-full-20261207-r1/queue.db --refresh %h/.local/share/unirank/wiki-extract/thousand-a0e30d --apply

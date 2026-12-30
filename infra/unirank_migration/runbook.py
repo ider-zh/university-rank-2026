@@ -302,7 +302,7 @@ class Window:
         inactive(False, self.new, self.args.campus)
         inactive(True, self.old, self.args.campus)
         require(remote_snapshot("fingerprints(ROOTS)") == info["original"], "227 changed before restore")
-        remote_snapshot("restore(Path(sys.argv[1]), ROOTS, json.loads(sys.argv[2]))",
+        remote_snapshot("restore(Path(sys.argv[1]), ROOTS, json.loads(sys.argv[2]), True)",
                         self.remote / "return", json.dumps(backup["hashes"]))
         require(live_counts() == backup["counts"], "backfill mismatch")
         return "restored"

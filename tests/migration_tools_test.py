@@ -209,6 +209,75 @@ def test_global_scope_and_projection(tmp_path):
         assert serve.ranked(rank, 100, {})["completed"] == 41486
 
 
+def test_backfill_merge_preserves_remote_news(tmp_path):
+    roots = {k: tmp_path / k for k in snap.ROOTS}
+    for key in snap.FILES:
+        p = snap.resolve_file(roots, key)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(p)) as db, db:
+            if key == "wiki-global/queue.db":
+                db.executescript("CREATE TABLE jobs(state); CREATE TABLE inputs(qid); INSERT INTO jobs VALUES('value');")
+            else:
+                db.execute("CREATE TABLE t(x INTEGER)")
+    mi = snap.resolve_file(roots, snap.MODEL_INDEX)
+    with closing(sqlite3.connect(mi)) as db, db:
+        db.executescript("""CREATE TABLE executions(business TEXT PRIMARY KEY, owner TEXT, domain TEXT,
+            origin TEXT, started TEXT, outcome TEXT, proof TEXT);
+            CREATE TABLE requests(id TEXT PRIMARY KEY, business TEXT, seq INTEGER, details TEXT);
+            CREATE TABLE conflicts(business TEXT, evidence TEXT, seen TEXT);
+            CREATE TABLE outbox(id TEXT PRIMARY KEY, payload TEXT, delivered INTEGER DEFAULT 0);
+            CREATE TABLE index_identity(id TEXT PRIMARY KEY);
+            CREATE TABLE outbox_retry(id TEXT PRIMARY KEY, turn INTEGER);""")
+        db.executemany("INSERT INTO index_identity VALUES(?)", [("idx1",)])
+        db.executemany("INSERT INTO executions VALUES(?,?,?,?,?,?,?)", [
+            ("w1", "o", "wiki-global", "x", "t1", None, None),
+            ("n1", "o", "news", "x", "t1", "ok", "p1")])
+        db.execute("INSERT INTO outbox VALUES('o1','{}',0)")
+    snap.resolve_file(roots, snap.IDENTITY).write_text("a" * 32)
+    before = snap.fingerprints(roots)
+    # 227 news writes during 229 run: index and news turns change, wiki fingerprints stay stable
+    with closing(sqlite3.connect(mi)) as db, db:
+        db.execute("INSERT INTO executions VALUES('n2','o','news','x','t2','ok','p2')")
+        db.execute("UPDATE executions SET outcome='late-ok' WHERE business='w1'")
+        db.execute("UPDATE outbox SET delivered=1 WHERE id='o1'")
+    with closing(sqlite3.connect(snap.resolve_file(roots, "runtime/harness/news/turns.sqlite"))) as db, db:
+        db.execute("INSERT INTO t VALUES(99)")
+    assert snap.fingerprints(roots) == before
+    # 229 snapshot has wiki progress (w1 outcome, w2 new row) and news2 stale copy
+    with closing(sqlite3.connect(mi)) as db, db:
+        db.execute("UPDATE executions SET outcome='wiki-done' WHERE business='w1'")
+        db.execute("INSERT INTO executions VALUES('w2','o','wiki-global','x','t3','ok','pw')")
+        db.execute("INSERT INTO outbox VALUES('o2','{}',1)")
+    with closing(sqlite3.connect(snap.resolve_file(roots, "wiki-global/queue.db"))) as db, db:
+        db.execute("INSERT INTO jobs VALUES('value')")
+    assert snap.fingerprints(roots) != before
+    stage = tmp_path / "stage"
+    info = snap.backup(roots, stage)  # 229 snapshot has w2/o2 but lacks n3/o3 and has old o1
+    dest = {k: tmp_path / "restored" / k for k in roots}
+    # Live 227 at rollback time: keep current index/news turns untouched by 229 stage copy
+    for key in snap.FILES:
+        snap.copy_db(snap.resolve_file(roots, key), snap.resolve_file(dest, key))
+    snap.resolve_file(dest, snap.IDENTITY).write_text("a" * 32)
+    # Remove 229-only wiki rows from 227 live copy and add 227-only n3/o3 rows
+    with closing(sqlite3.connect(snap.resolve_file(dest, snap.MODEL_INDEX))) as db, db:
+        db.execute("DELETE FROM executions WHERE business IN ('w1','w2')")
+        db.execute("INSERT INTO executions VALUES('w1','o','wiki-global','x','t1','ok','old')")
+        db.execute("INSERT INTO executions VALUES('n3','o','news','x','t4','ok','pn3')")
+        db.execute("INSERT INTO outbox VALUES('o3','{}',0)")
+    with closing(sqlite3.connect(snap.resolve_file(dest, "runtime/harness/news/turns.sqlite"))) as db, db:
+        db.execute("INSERT INTO t VALUES(99)")
+    snap.restore(stage, dest, info["hashes"], True)
+    with snap.readonly(snap.resolve_file(dest, snap.MODEL_INDEX)) as db:
+        rows = {r[0]: r for r in db.execute("SELECT business, outcome FROM executions")}
+        assert rows["w1"] == ("w1", "wiki-done")
+        assert rows["w2"] == ("w2", "ok")
+        assert "n1" in rows and "n2" in rows and "n3" in rows
+        ob = dict(db.execute("SELECT id, delivered FROM outbox"))
+        assert ob == {"o1": 1, "o2": 1, "o3": 0}
+    with snap.readonly(snap.resolve_file(dest, "runtime/harness/news/turns.sqlite")) as db:
+        assert db.execute("SELECT count(*) FROM t WHERE x=99").fetchone()[0] == 2
+
+
 def test_backup_roundtrip_and_corruption(tmp_path):
     roots = {k: tmp_path / k for k in snap.ROOTS}
     for key in snap.FILES:
