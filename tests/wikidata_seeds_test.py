@@ -18,11 +18,11 @@ class WikidataSeedsTest(PoolFixture):
         self.output = self.root / "seeds"
         self.day = date(2026, 12, 30)
 
-    def generate(self):
+    def generate(self, names_from=None):
         with patch("backend.pipelines.graph.project.sql", local_sql), \
              patch("backend.pipelines.graph.evidence.sql", local_sql), patch.object(wikidata, "sql", local_sql):
             return wikidata.build(self.space, file_sha(self.manifest), self.classes, self.output,
-                                  Path(__file__), self.day, self.classes)
+                                  Path(__file__), self.day, self.classes, names_from)
 
     def test_project_membership_and_effective_periods(self):
         other = """commonswiki specieswiki wikidatawiki metawiki mediawikiwiki incubatorwiki foundationwiki
@@ -45,6 +45,9 @@ class WikidataSeedsTest(PoolFixture):
             claim("Q13", "P7888", qid(2))
             claim("Q1", "P17", qid(30))
             claim("Q30", "P297", dict(value="US"))
+            db.execute("UPDATE statements SET rank='preferred' WHERE property_id='P297'")
+            db.execute("""INSERT INTO statements VALUES
+                ('Q30','P297','Q30$old',NULL,'normal','value','{"value":"XX"}',0)""")
             claim("Q2", "P361", qid(1))
             db.execute(f"COPY statements TO {literal(self.shard / 'statements/part-000000.parquet')}")
             db.execute("""INSERT INTO sitelinks VALUES
@@ -89,6 +92,27 @@ class WikidataSeedsTest(PoolFixture):
         bundle = client.read_bundle(self.output, self.day.isoformat())
         self.assertEqual(bundle[2]["withoutWikipedia"], 5)
         self.assertEqual(client.seed_catalog(bundle), {})
+
+    def test_prior_names_cannot_admit_or_remove_qids(self):
+        with duckdb.connect(str(self.space / "query.duckdb")) as db:
+            db.execute("INSERT INTO sitelinks VALUES ('Q1','enwiki','One'), ('Q6','zhwiki','六')")
+        prior = self.output / "releases" / self.generate()
+        with duckdb.connect(str(self.space / "query.duckdb")) as db:
+            db.execute("DELETE FROM sitelinks")
+            db.execute("INSERT INTO sitelinks VALUES ('Q1','zhwiki','一'), ('Q2','enwiki','Two')")
+        self.output = self.root / "rebuilt"
+        release = self.output / "releases" / self.generate(prior)
+        with wikidata.linked_root(release) as root:
+            bundle = client.read_bundle(root, self.day.isoformat())
+            self.assertEqual(client.seed_catalog(bundle), {"Q1": {"One", "一"}, "Q2": {"Two"}})
+            pin = bundle[1]["pins"]["names"]
+            self.assertEqual(pin["release"], prior.name)
+            self.assertEqual(pin["sha256"], file_sha(prior / pin["file"]))
+            raw = client.verified(bundle, bundle[2]["file"])
+            self.assertEqual(client.decode(gzip.decompress(raw).splitlines()[0])["title"], "One")
+        (prior / pin["file"]).write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "changed input"):
+            wikidata.retain_names(prior, self.day, {}, {})
 
     def test_failed_verification_leaves_no_output(self):
         with patch.object(client, "seed_catalog", side_effect=ValueError("changed seeds")):
