@@ -20,7 +20,7 @@ def local_sql(cli, database, script, directory):
         db.execute(script)
 
 
-class PoolTest(unittest.TestCase):
+class PoolFixture(unittest.TestCase):
     def setUp(self):
         work = tempfile.TemporaryDirectory()
         self.addCleanup(work.cleanup)
@@ -77,6 +77,8 @@ class PoolTest(unittest.TestCase):
             db.execute("INSERT INTO entities VALUES ('Q5',?,?)", [raw.decode(), "bad" if corrupt else digest(raw)])
             db.execute(f"COPY entities TO {literal(self.shard / 'entities/part-000000.parquet')}")
 
+
+class PoolTest(PoolFixture):
     def build(self, output, day):
         with patch("backend.pipelines.graph.project.sql", local_sql), patch("backend.pipelines.graph.evidence.sql", local_sql):
             pool.build(self.space, file_sha(self.manifest), self.classes, output,
