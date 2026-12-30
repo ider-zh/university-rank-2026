@@ -9,6 +9,10 @@ python -B -m backend.pipelines.video --accounts "$batch/accounts/accounts.jsonl"
 
 单独验证校方推荐时用 --selection "$private/series-article/mapping.json" 替换 --articles 参数，并使用另一个隔离数据根。正式合并时在同一次调用并列传入两个参数。推荐项按照学校原文的顺序排列，selected_count 表示选集数量，episode_count 为空，分集链接只对应映射表中已核对的作品。撤下映射、校方文章或账号到期后，重新运行并撤回详情与列表中的同一条记录。更新日期前，复查校方原文和频道绑定。
 
+冻结批次用 python -m backend.pipelines.video.release 离线复验。传入 --accounts 账号目录、--digest 预先冻结的账号摘要、--articles 与 --selection 两份核实映射、--observed 观察时刻、--output 未使用的目录。可选 --usage 接收该 PT 日的脱敏试点账单。summary.json 逐项记录摘要。按完整账号名单列出全站核准校数、待审和冲突，按视频范围另列 sources.json。导入时只消费公开投影，映射和账单留在内部。
+
+检测到 API_KEY_INVALID 或 API_KEY_EXPIRED 后账本跨日暂停。项目方修复原授权入口并确认恢复后，须在项目配额文件提供晚于故障、且不在未来的 credential_restored_at 时间。仍适用当日停用和单请求去重，禁止删除故障记录或切换项目。正式恢复前核对历史试点账本和项目共享余额。不可用期间省略 --grant、--discover 与 --live，校方文章可独立运行。
+
 退出 0 为完成，1 为降级或失败，检查状态后用原目录续跑。独占锁随进程释放。账本逐次提交，保留当日成功页供续跑。超时、限流、未知结果及拒绝暂停，按原项目对账处理，不重投。按 PT 日期更换配额分区，日批清掉上日响应。旧有效条目可沿用至 expires_at，失效和撤回优先。每天必须检查日批和过期回收，作业长期停用时同步清除过期缓存、快照、候选和交换副本。只在进程结束后消费完整的 school-video/video，禁止合并半批或将 changes.jsonl、withheld.jsonl、账本交给公开服务。发布沿 API 组签核和增量交换流程，到期二次过滤。回滚先停止本作业派发，恢复前一有效快照和代码，保留配额与模型账本及最新撤回清单。
 
 - 仅账号组已核准且未过期的唯一主号进入采集。--articles 读取经审核的校方原文映射，要求官网、频道、作品、文章路径、日期及复核摘要同时匹配。原文入口按文章日期展示，只作外链，单列在 sources.json，单独使用时不会派发平台请求。失效或撤下映射后重跑即撤回。运行后检查 video/status.json、sources.json 与 withheld.jsonl，状态降级仍须传递已经验证的撤回。

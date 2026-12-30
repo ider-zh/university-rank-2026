@@ -21,6 +21,7 @@ class Account(BaseModel):
     sources: list[str] = Field(default_factory=list)
     scope: str = "unknown"
     signed_off: bool = True
+    active: bool | None = None
     expires_at: str | None = None
     verified_at: str | None = None
     required_reviews: int = Field(default=1, ge=1)
@@ -33,7 +34,8 @@ class Account(BaseModel):
 
     @property
     def approved(self):
-        return (self.status == "verified" and self.is_primary and self.signed_off and self.scope == "institution"
+        return (self.status == "verified" and self.active is not False and self.is_primary
+                and self.signed_off and self.scope == "institution"
                 and any(s.strip() for s in self.evidence_refs)
                 and len({s.strip() for s in self.review_refs if s.strip()}) >= self.required_reviews)
 

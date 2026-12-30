@@ -76,6 +76,7 @@ class Grant(BaseModel):
     project: str
     day_pt: str
     expires_at: datetime
+    credential_restored_at: datetime | None = None
     search: Bucket
     read: Bucket
 
@@ -158,10 +159,15 @@ class Ledger:
                 return json.loads(prev[1])
             if prev and not (fallback and prev[0] == "connect"):
                 raise Deferred(prev[0])
-            if db.execute("""SELECT 1 FROM failures
-                              WHERE diagnosis LIKE '%"API_KEY_INVALID"%'
-                              OR diagnosis LIKE '%"API_KEY_EXPIRED"%' LIMIT 1""").fetchone():
-                raise Deferred("credential_paused")
+            incident = db.execute("""SELECT MAX(started) FROM failures JOIN attempts
+                                  USING(day,request,fallback)
+                                  WHERE diagnosis LIKE '%"API_KEY_INVALID"%'
+                                  OR diagnosis LIKE '%"API_KEY_EXPIRED"%'""").fetchone()[0]
+            if incident:
+                restored = self.grant and self.grant.credential_restored_at
+                if not (restored and restored.tzinfo
+                        and datetime.fromisoformat(incident) < restored <= self.clock()):
+                    raise Deferred("credential_paused")
             if db.execute("""SELECT 1 FROM attempts a WHERE day=? AND
                           (outcome IN ('denied','rate','timeout','unknown','unavailable','proxy_error','network_error','tls','protocol')
                           OR (outcome IN ('invalid','bad_request') AND NOT EXISTS

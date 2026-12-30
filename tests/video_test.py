@@ -121,6 +121,7 @@ class Video(unittest.TestCase):
         self.execute([dict(ACCOUNT, status="candidate"), dict(ACCOUNT, qid="Q2")])
         self.execute([dict(ACCOUNT, is_primary=False)])
         self.execute([dict(ACCOUNT, signed_off=False)])
+        self.execute([dict(ACCOUNT, active=False)])
         self.execute([dict(ACCOUNT, scope="department")])
         self.execute([dict(ACCOUNT, required_reviews=2, review_refs=["one", "one"])])
         self.execute([dict(ACCOUNT, expires_at="2026-07-16T06:59:59Z")])
@@ -187,6 +188,43 @@ class Video(unittest.TestCase):
         with self.assertRaises(Deferred):
             ledger.get("channels", part="snippet", id=CHANNEL)
         self.assertEqual(ledger.metrics()["read_used"], 1)
+        tomorrow = ledger.clock() + timedelta(days=1)
+        cap = Bucket(limit=5, other_used=0, allocation=1)
+        from backend.pipelines.video.quota import PT
+        grant = Grant(project="test", day_pt=tomorrow.astimezone(PT).date().isoformat(),
+                      expires_at=tomorrow+timedelta(hours=1), read=cap, search=cap)
+        resumed = Ledger(self.db, grant, clock=lambda: tomorrow, transport=self.youtube)
+        with self.assertRaisesRegex(Deferred, "credential_paused"):
+            resumed.get("channels", part="snippet", id=CHANNEL)
+        self.assertEqual(resumed.metrics()["read_used"], 0)
+        grant.credential_restored_at = tomorrow
+        resumed.get("channels", part="snippet", id=CHANNEL)
+        self.assertEqual(resumed.metrics()["read_used"], 1)
+
+    def test_offline_release_checks_input_and_emits_deterministic_hashes(self):
+        from backend.pipelines.video.release import assemble, checksum
+        from backend.pipelines.video.articles import PICKS
+        for file in ("accounts.jsonl", "public.jsonl", "ranked.jsonl", "articles.jsonl"):
+            (self.root / file).touch()
+        files = {p.name:checksum(p) for p in self.root.glob("*.jsonl")}
+        summary = dict(files=files, public=0, schools_verified=0, schools_total=0,
+                       accounts_pending=0, conflicts=0)
+        (self.root / "summary.json").write_text(json.dumps(summary), encoding="utf8")
+        mapping = self.root / "mapping.json"
+        mapping.write_text(json.dumps(dict(qid="Q39913", platform="youtube",
+             account_id="UCJ_3L5ElVq7fI0AAB91tfng", id="PLXY68w-grSxuuZTVuHufEYzLlV0pHzDDc",
+             url="https://en.snu.ac.kr/snunow/snu_media/news?bbsidx=138633&md=v",
+             original_url="https://people.snu.ac.kr/69/10", published_date="2022-11-07",
+             links=["https://youtu.be/"+v for v, _ in PICKS], sha256="a"*64,
+             original_sha256="b"*64, review_digest="d"*64, observed_at="2026-07-16T06:00:00Z",
+             expires_at="2026-07-16T08:00:00Z")), encoding="utf8")
+        def package(folder):
+            return assemble(self.root, files["accounts.jsonl"], self.root / "articles.jsonl",
+                            mapping, self.root / folder, observed="2020-01-01T01:02:03Z")
+        self.assertEqual(package("a"), package("b"))
+        self.source.write_text("changed", encoding="utf8")
+        with self.assertRaises(ValueError):
+            package("c")
 
     def test_handle_and_channel_search(self):
         calls = []
