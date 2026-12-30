@@ -2,19 +2,27 @@ import { languages, type Language } from './gaokao-copy';
 import { asset, https, optional, qid, type Site } from './site';
 import { localizedText, ui } from './i18n.mjs';
 
-type Person = {
+type Alumnus = {
   id:string;
   names:Partial<Record<Language,string>>;
+  relationshipVerified:true;
+};
+type Person = Alumnus & {
   descriptions:Record<Language,string>;
   rect:{x:number;y:number;width:number;height:number};
-  relationshipVerified:true;
   creditId:string;
 };
-export type Roster = {
+export type PhotoRoster = {
   release:string;
   universityId:string;
   sprite:{url:string;width:number;height:number};
   people:Person[];
+};
+export type Roster = PhotoRoster | {
+  release:string;
+  universityId:string;
+  sprite:null;
+  people:Alumnus[];
 };
 export type AlumniCredit = Pick<Person,'names'|'creditId'> & {
   universityId:string; personId:string; title:string; sourceUrl:string;
@@ -46,18 +54,22 @@ export function alumniCredits(rows:AlumniCredit[], ids:string[]) {
   return groups;
 }
 
-export async function loadAlumni(site:Site,id:string,signal:AbortSignal) {
+export async function loadAlumni(site:Site,id:string,signal:AbortSignal):Promise<Roster | undefined> {
   const data = await optional<Roster>(site,'universities/'+id+'/alumni',signal);
   if (!data || data.release !== site.release || data.universityId !== id) return;
   const {people,sprite} = data;
   if (!Array.isArray(people) || !people.length || people.length > 16 ||
-      sprite?.width !== 480 || sprite.height !== 150*Math.ceil(people.length/4) ||
+      !people.every(p => p?.relationshipVerified === true && typeof p.id === 'string' && qid.test(p.id) &&
+        localizedText(p.names,'en')) || new Set(people.map(p => p.id)).size !== people.length) return;
+  if (data.sprite === null) {
+    if (people.every(p => Object.keys(p).length === 3)) return data;
+    return;
+  }
+  if (sprite?.width !== 480 || sprite.height !== 150*Math.ceil(people.length/4) ||
       !new RegExp('^/api/v1/site/'+site.version+'/media/alumni/'+id+'/[0-9a-f]{64}\\.webp$').test(sprite.url)) return;
-  if (!people.every((p,i) => p?.relationshipVerified === true && typeof p.id === 'string' && qid.test(p.id) && creditId(p.creditId) &&
-      localizedText(p.names,'en') && languages.every(lang => text(p.descriptions?.[lang])) &&
+  if (!data.people.every((p,i) => creditId(p.creditId) && languages.every(lang => text(p.descriptions?.[lang])) &&
       p.rect?.width === 120 && p.rect.height === 150 && p.rect.x === i%4*120 && p.rect.y === Math.floor(i/4)*150) ||
-      new Set(people.map(p => p.id)).size !== people.length ||
-      new Set(people.map(p => p.creditId)).size !== people.length) return;
+      new Set(data.people.map(p => p.creditId)).size !== people.length) return;
   return {...data,sprite:{...sprite,url:asset(site,sprite.url)}};
 }
 
@@ -103,7 +115,7 @@ async function transferredImage(url:string) {
   } catch { /* Discard an invalid handoff and fetch the authorized sprite. */ }
 }
 
-export async function loadSprite({url,width,height}:Roster['sprite'],signal:AbortSignal) {
+export async function loadSprite({url,width,height}:PhotoRoster['sprite'],signal:AbortSignal) {
   const timeout = AbortSignal.any([signal,AbortSignal.timeout(15000)]);
   try {
     const transferred = await transferredImage(url);

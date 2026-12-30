@@ -179,6 +179,21 @@ export async function checkAlumni(browser,origin,{site,university,profiles}) {
   await refresh();
   await page.waitForSelector('#alumni-Q1',{hidden:true});
   await page.setViewport({width:375,height:812,isMobile:true,hasTouch:true});
+  for (const locale of ['zh','en','ja']) {
+    await setup(0);
+    await go(locale);
+    await page.waitForSelector('[data-alumni-pending]');
+    assert.equal(await page.$eval('[data-alumni-pending] p',el=>el.textContent),ui(locale,'alumniPending'));
+    assert.equal(calls.some(p => p.endsWith('/alumni')),false);
+    await setup(1);
+    const {id,names,relationshipVerified} = people[0];
+    roster = {release,universityId:'Q1',sprite:null,people:[{id,names,relationshipVerified}]};
+    await go(locale);
+    await page.waitForSelector(grid+' li');
+    assert.equal(await page.$eval(grid+' li',el=>el.textContent),names[locale]);
+    assert.equal(await page.$(grid+' :is(img,button,a[href*="image-credits"]),[data-alumni-pending]'),null);
+    assert.equal(reads(),0);
+  }
   for (const size of [0,1,4,5,15,16]) {
     await setup(size);
     await go('zh');
@@ -229,6 +244,7 @@ export async function checkAlumni(browser,origin,{site,university,profiles}) {
   });
   await page.waitForSelector(grid,{hidden:true});
   for (const invalidate of [
+    r => r.sprite = null,
     r => r.people = people,
     r => r.people[0].relationshipVerified = false,
     r => r.people[0].descriptions.ja = '',

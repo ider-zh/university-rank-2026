@@ -262,6 +262,10 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
         </div>
       </section>
       {site.alumniIds.includes(id) && <Alumni id={id} locale={language} />}
+      {!site.alumniIds.includes(id) && <section data-alumni-pending className="border-t border-line py-9">
+        <h2 className="py-2 text-lg font-semibold">{ui(language,'alumni')}</h2>
+        <p className="mt-3 text-sm">{ui(language,'alumniPending')}</p>
+      </section>}
     </>
   );
 }

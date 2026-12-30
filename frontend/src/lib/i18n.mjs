@@ -20,6 +20,7 @@ export const messages = {
   customRank: ['自定义名次', 'Custom rank', 'カスタム順位'],
   score: ['综合分', 'Score', '総合スコア'],
   alumni: ['校友', 'Alumni', '出身者'],
+  alumniPending: ['待更新', 'Updates pending', '更新予定'],
   alumniAll: ['展开全部 {count} 人', 'Show all {count} alumni', '{count}人全員を表示'],
   alumniLess: ['收起', 'Show fewer', '折りたたむ'],
   alumniCredits: ['校友照片署名', 'Alumni photo credits', '出身者の写真のクレジット'],

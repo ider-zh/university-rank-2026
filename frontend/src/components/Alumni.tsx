@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Info } from 'lucide-react';
 import type { Language } from '../lib/gaokao-copy';
 import { localizedText, ui } from '../lib/i18n.mjs';
-import { loadAlumni, loadSprite, shareOnLocaleChange, type Roster } from '../lib/alumni';
+import { loadAlumni, loadSprite, shareOnLocaleChange, type PhotoRoster, type Roster } from '../lib/alumni';
 import { Retry, useSite } from './Site';
 
 type Props = { id:string; locale:Language };
@@ -22,7 +22,7 @@ export default function Alumni({ id, locale }:Props) {
       const data = await loadAlumni(site,id,signal);
       if (signal.aborted) return;
       setRoster(data);
-      if (!data) return;
+      if (!data?.sprite) return;
       const image = await loadSprite(data.sprite,signal);
       if (!signal.aborted) {
         if (image === null) setRoster(undefined);
@@ -35,15 +35,24 @@ export default function Alumni({ id, locale }:Props) {
     return () => controller.abort();
   }, [site,id,attempt]);
   useEffect(() => {
-    if (roster && src) return shareOnLocaleChange(roster.sprite.url,src);
+    if (roster?.sprite && src) return shareOnLocaleChange(roster.sprite.url,src);
   }, [roster,src]);
+  if (roster?.sprite === null) return <details open data-alumni className="border-t border-line py-9">
+    <summary className="cursor-pointer py-2 text-lg font-semibold">{ui(locale,'alumni')}</summary>
+    <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+      {roster.people.map(person => {
+        const label = localizedText(person.names,locale)!;
+        return <li key={person.id} lang={label.lang} className="break-words">{label.text}</li>;
+      })}
+    </ul>
+  </details>;
   return <>
     {roster && <People {...{roster,src,id,locale}} />}
     {(failed || src === null) && <Retry locale={locale} retry={() => retry(n => n+1)} />}
   </>;
 }
 
-function People({roster,src,id,locale}:Props & {roster:Roster; src?:string | null}) {
+function People({roster,src,id,locale}:Props & {roster:PhotoRoster; src?:string | null}) {
   const [expanded,setExpanded] = useState(false);
   const [active,setActive] = useState<{id:string; pinned:boolean}>();
   const current = useRef<HTMLElement>(null);
