@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 from collections import Counter
 
+from .bind import check_pool_views
 from .roster_client import read_bundle, verified, decode, require, membership
 
 
@@ -40,8 +41,11 @@ def ranking(now, readonly, root, unit, task, history):
     b = live(root)
     cutoff = (now//3600-23)*3600
     with readonly(Path(os.environ["STATUS_RANKING_QUEUE"])) as db:
-        require(db.execute("select value from control where key='input'").fetchone() ==
-                (b[1]["pins"]["input"],), "foreign ranking input")
+        if b[1].get("scope") == "university_seeds":
+            check_pool_views(db, b)
+        else:
+            require(db.execute("select value from control where key='input'").fetchone() ==
+                    (b[1]["pins"]["input"],), "foreign ranking input")
         rows, counts = rank_scope(db,b)
         mode = db.execute("select value from control where key='mode'").fetchone()
         calls = metered = 0
@@ -93,7 +97,7 @@ def ranking(now, readonly, root, unit, task, history):
                 current=take(current),recent=take(done),queued=take(queued),
                 hours=history((r[5] for r in done if r[5]),now),tokenHours=bins,
                 tokens=sum(bins),calls=calls,meteredCalls=metered,progressAt=done[0][5] if done else None,
-                mainPool=b[2]["pools"]["main"],medicalPool=b[2]["pools"]["medical"],medicalCompleted=med_done,
+                mainPool=b[2]["pools"].get("main",0),medicalPool=b[2]["pools"].get("medical",0),medicalCompleted=med_done,
                 noSite=missing,structured=counts["structure"],withValues=counts["value"],empty=counts["empty"],
                 held=counts["held"],noPage=counts["no_page"],reused=reused,newOutputs=new,
                 allCalls=allcalls,allMeteredCalls=known,allTokens=spent,rankingNames=names)

@@ -62,6 +62,9 @@ class WikidataSeedsTest(PoolFixture):
         with self.assertRaisesRegex(ValueError, "no effective"):
             client.read_bundle(self.output, "2026-12-29")
         first = client.read_bundle(self.output, "2026-12-30")
+        self.assertEqual(first[1]["scope"], "university_seeds")
+        with patch.object(client, "day_now", return_value="2026-12-30"):
+            self.assertEqual(client.research_catalog(self.output), client.seed_catalog(first))
         self.assertEqual(client.seed_catalog(first), {"Q1": {"One", "一"}, "Q2": {"二"}, "Q4": {"Four"},
                                                      "Q6": {"六"}, "Q7": {"Seven"}})
         self.assertEqual(first[1]["university_universe"]["count"], 10 + len(other))

@@ -52,11 +52,14 @@ def read_bundle(root=ROOT, day=None):
     require(base.name == digest(raw), "manifest digest")
     doc = decode(raw)
     require(doc["schema"] == "unirank-rosters-v1", "unsupported format")
+    return base, doc, effective_period(doc, day if day is not None else day_now())
+
+
+def effective_period(doc, day):
     periods = doc["university_seeds"]
-    date = day if day is not None else day_now()
-    available = [stamp for stamp in periods if stamp <= date]
+    available = [stamp for stamp in periods if stamp <= day]
     require(available, "no effective revision")
-    return base, doc, periods[max(available)]
+    return periods[max(available)]
 
 
 def verified(bundle, name):
@@ -68,7 +71,7 @@ def verified(bundle, name):
     return raw
 
 
-def seed_catalog(bundle):
+def seed_records(bundle):
     period = bundle[2]
     selected = {}
     for line in gzip.decompress(verified(bundle, period["file"])).splitlines():
@@ -77,9 +80,13 @@ def seed_catalog(bundle):
         require(QID.fullmatch(q) and q not in selected, "duplicate or invalid QID")
         names = row["aliases"]
         require(names and all(isinstance(t, str) and t.strip() == t and t for t in names), "bad aliases")
-        selected[q] = set(names)
+        selected[q] = row
     require(len(selected) == period["count"] and membership(selected) == period["qidDigest"], "seed set")
     return selected
+
+
+def seed_catalog(bundle):
+    return {q: set(row["aliases"]) for q, row in seed_records(bundle).items()}
 
 
 def research_catalog(root=ROOT):

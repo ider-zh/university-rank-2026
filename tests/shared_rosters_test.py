@@ -247,6 +247,7 @@ class QueueTests(unittest.TestCase):
         before = self.db.total_changes
         self.assertTrue(bind.bind(self.db,self.b))
         self.assertFalse(bind.bind(self.db,self.b))
+        self.assertEqual(bind.check_views(self.db,self.b),2)
         self.assertEqual(self.db.total_changes,before)
         for q in ("Q2","Q3"):
             with self.assertRaises(sqlite3.IntegrityError):
