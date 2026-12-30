@@ -121,6 +121,34 @@ async function setup(t) {
   return { root, store, host, site, requests, publish: (...args) => site + '/' + publish(root, ...args) };
 }
 
+test('text alumni expose only verified names and disappear on withdrawal without storage reads', async t => {
+  const { site, requests, publish } = await setup(t);
+  const person = { id: 'Q100', names, relationshipVerified: true };
+  const school = { universityId: 'Q1', people: [person], reviewedThrough: 2, sprite: null, credits: [] };
+  for (const change of [
+    r => delete r.reviewedThrough, r => r.reviewedThrough = 0, r => r.reviewedThrough = 1.5,
+    r => r.people.push(r.people[0]), r => r.people[0].relationshipVerified = 'true',
+    r => r.people[0].names.zh = ' ', r => r.people[0].evidence = 'private',
+    r => r.people[0].descriptions = descriptions, r => r.credits.push({}), r => delete r.sprite,
+  ]) {
+    const invalid = structuredClone(school);
+    change(invalid);
+    assert.equal(validAlumniSchool(invalid, 'Q1'), false, String(change));
+  }
+  const other = { ...school, universityId: 'Q2', people: [{ ...person, relationshipVerified: false }] };
+  const base = publish({ Q1: school, Q2: other });
+  assert.deepEqual((await (await fetch(site)).json()).alumniIds, ['Q1']);
+  assert.deepEqual(await (await fetch(base + route)).json(),
+    { release, universityId: 'Q1', people: [person], sprite: null });
+  assert.deepEqual((await (await fetch(base + '/credits')).json()).alumni, []);
+  assert.equal((await fetch(base + route.replace('Q1', 'Q2'))).status, 404);
+  assert.equal((await fetch(base + '/media/alumni/Q1/' + digest(bytes) + '.webp')).status, 404);
+  const next = publish({ Q2: row(1, 'Q2') });
+  assert.equal((await fetch(base + route)).status, 409);
+  assert.equal((await fetch(next + route)).status, 404);
+  assert.deepEqual(requests, []);
+});
+
 test('gateway serves only the active roster, attributions and exact private sprite', async t => {
   const { host, site, requests, publish, store } = await setup(t);
   const school = row(2), other = row(1, 'Q2');

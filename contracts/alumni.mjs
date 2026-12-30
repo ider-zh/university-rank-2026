@@ -27,11 +27,18 @@ function validCredit(credit, id) {
 }
 
 export function validAlumniSchool(value, universityId) {
-  if (!qid(universityId) || !fields(value, ['universityId', 'sprite', 'people', 'credits']) ||
-      value.universityId !== universityId) return false;
+  if (!qid(universityId) || value?.universityId !== universityId) return false;
   const { sprite, people, credits } = value;
-  if (!Array.isArray(people) || !people.length || people.length > 16 ||
-      !Array.isArray(credits) || credits.length !== people.length ||
+  const keys = ['universityId', 'sprite', 'people', 'credits'];
+  if (!Array.isArray(people) || !people.length || people.length > 16 || !Array.isArray(credits)) return false;
+  if (sprite === null) {
+    return fields(value, [...keys, 'reviewedThrough']) && Number.isSafeInteger(value.reviewedThrough) &&
+      value.reviewedThrough >= people.length && credits.length === 0 &&
+      people.every(p => fields(p, ['id', 'names', 'relationshipVerified']) &&
+        qid(p.id) && p.id !== universityId && localized(p.names, 1) && p.relationshipVerified === true) &&
+      new Set(people.map(p => p.id)).size === people.length;
+  }
+  if (!fields(value, keys) || credits.length !== people.length ||
       !fields(sprite, ['key', 'sha256', 'bytes', 'width', 'height']) || !hash(sprite.sha256) ||
       sprite.key !== 'alumni/v1/' + universityId + '/' + sprite.sha256 + '.webp' ||
       !Number.isSafeInteger(sprite.bytes) || sprite.bytes < 1 || sprite.bytes > 2 * 1024 * 1024 ||

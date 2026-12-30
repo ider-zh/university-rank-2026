@@ -11,8 +11,9 @@ export async function alumniCatalog({ members, json, schools, release, base, den
   if (value && !broken) {
     for (const id of schools.keys()) {
       const row = value.schools[id];
-      if (!validAlumniSchool(row, id) || denied(row.sprite.sha256)) continue;
+      if (!validAlumniSchool(row, id) || (row.sprite && denied(row.sprite.sha256))) continue;
       rows.set(id, row);
+      if (!row.sprite) continue;
       row.people.forEach(({ id: personId, names }, i) => {
         credits.push({ universityId: id, personId, names, ...row.credits[i] });
       });
@@ -23,6 +24,7 @@ export async function alumniCatalog({ members, json, schools, release, base, den
     if (broken) throw new Error('Invalid alumni index');
     const row = rows.get(id);
     if (!row) return;
+    if (!row.sprite) return { release, universityId: id, sprite: null, people: row.people };
     const { width, height, sha256 } = row.sprite;
     const url = base + '/media/alumni/' + id + '/' + sha256 + '.webp';
     return { release, universityId: id, sprite: { url, width, height }, people: row.people };
