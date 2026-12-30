@@ -93,7 +93,7 @@ button, summary { cursor: pointer; }
 .portrait { position: relative; display: block; margin: auto; }
 .alumni-crop { position: relative; width: 120px; height: 150px; display: grid; place-items: center; overflow: hidden; border-radius: 7px; background: #e8ece5; }
 .alumni-crop img { position: absolute; max-width: none; }
-.alumni-bio { position: absolute; z-index: 1; bottom: 0; inset-inline: -7px; padding: 10px; background: var(--color-ink); color: white; border-radius: 6px; line-height: 1.5; }
+.alumni-bio { position: absolute; z-index: 1; bottom: 0; inset-inline: -7px; max-height: 100%; overflow: auto; padding: 10px; background: var(--color-ink); color: white; border-radius: 6px; line-height: 1.5; }
 @media (max-width: 767px) {
   .alumni-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .alumni-grid[data-expanded="false"] .alumni-card:nth-child(n+5) { display: none; }

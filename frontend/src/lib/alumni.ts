@@ -63,38 +63,43 @@ export async function loadAlumni(site:Site,id:string,signal:AbortSignal) {
 
 // Locale links navigate to a new document. Pass one image to that tab only.
 const transferKey = 'unirank:alumni-locale';
+const transferLifetime = 60000;
 export function shareOnLocaleChange(url:string,src:string) {
   const send = (event:MouseEvent) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey ||
-        !(event.target instanceof Element) || !event.target.closest('a[data-locale-switch]')) return;
+    const link = event.target instanceof Element && event.target.closest('a[data-locale-switch]');
+    if (!(link instanceof HTMLAnchorElement) || link.origin !== location.origin || event.defaultPrevented ||
+        event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     try {
-      sessionStorage.setItem(transferKey,JSON.stringify({url,src,expires:Date.now()+15000}));
-      window.setTimeout(() => sessionStorage.removeItem(transferKey),15000);
+      sessionStorage.setItem(transferKey,JSON.stringify({url,src,destination:link.href,expires:Date.now()+transferLifetime}));
+      window.setTimeout(() => sessionStorage.removeItem(transferKey),transferLifetime);
     } catch { /* Navigation can also continue without storage. */ }
   };
   window.addEventListener('click',send);
   return () => window.removeEventListener('click',send);
 }
 
-function takeTransfer() {
+function takeTransfer():{url:string;src:string} | undefined {
   try {
     const entry = sessionStorage.getItem(transferKey);
     sessionStorage.removeItem(transferKey);
-    if (entry) return JSON.parse(entry);
+    if (!entry) return;
+    const item = JSON.parse(entry);
+    if (item?.destination === location.href && item.expires > Date.now() && typeof item.url === 'string' &&
+        typeof item.src === 'string' && item.src.startsWith('data:image/webp;base64,')) return item;
   } catch { /* Storage may be disabled. */ }
 }
 let transfer = takeTransfer();
+if (transfer) window.setTimeout(() => { transfer = undefined; },transferLifetime);
 
 async function transferredImage(url:string) {
   const item = transfer;
   transfer = undefined;
-  if (item?.url !== url || !(item.expires > Date.now()) || !crypto.subtle ||
-      typeof item.src !== 'string' || !item.src.startsWith('data:image/webp;base64,')) return;
+  if (item?.url !== url || !crypto.subtle) return;
   try {
     const bytes = Uint8Array.from(atob(item.src.split(',')[1]),c => c.charCodeAt(0));
     const digest = await crypto.subtle.digest('SHA-256',bytes);
     const hash = Array.from(new Uint8Array(digest),n => n.toString(16).padStart(2,'0')).join('');
-    if (url.endsWith('/'+hash+'.webp')) return String(item.src);
+    if (url.endsWith('/'+hash+'.webp')) return item.src;
   } catch { /* Discard an invalid handoff and fetch the authorized sprite. */ }
 }
 

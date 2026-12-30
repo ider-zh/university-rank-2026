@@ -4,8 +4,12 @@ import { ui } from '../src/lib/i18n.mjs';
 import { join } from 'node:path';
 
 const people = Array.from({length:17},(_,i) => ({
-  id:'Q'+(i+10), names:i === 15 ? {en:'Person 15'} : {zh:'示例校友 '+(i+1),en:'Person '+i,ja:'出身者'+i},
-  descriptions:{zh:'研究海洋生态与珊瑚保护的生物学家',en:'Marine biologist studying coral conservation',ja:'サンゴの保全を研究する海洋生物学者'},
+  id:'Q'+(i+10), names:i === 15 ? {en:'Person 16'} : {zh:'示例校友 '+(i+1),en:'Person '+(i+1),ja:'出身者'+(i+1)},
+  descriptions:i === 15 ? {
+    zh:'研究海洋温度变化对珊瑚礁生态系统影响的生物学家',
+    en:'Marine biologist studying how rising ocean temperatures affect coral reef ecosystems and coastal biodiversity',
+    ja:'海水温の変化がサンゴ礁の生態系や沿岸の生物多様性に与える影響を調べる海洋生物学者',
+  } : {zh:'研究海洋生态与珊瑚保护的生物学家',en:'Marine biologist studying coral conservation',ja:'サンゴの保全を研究する海洋生物学者'},
   relationshipVerified:true,creditId:createHash('sha256').update('credit-'+i).digest('hex'),
   rect:{x:i%4*120,y:Math.floor(i/4)*150,width:120,height:150},
 }));
@@ -131,6 +135,17 @@ export async function checkAlumni(browser,origin,{site,university,profiles}) {
     await page.click(portrait);
     await page.mouse.move(0,0);
     await open();
+    if (locale !== 'zh') {
+      await page.$eval(grid,el => el.style.zoom = 2);
+      await page.hover('.alumni-card:last-child button');
+      await open();
+      const last = await page.$eval('.alumni-card:last-child .alumni-bio',el => {
+        const box = el.getBoundingClientRect();
+        return [el.textContent,box.top >= el.parentElement.getBoundingClientRect().top,el.scrollWidth <= el.clientWidth];
+      });
+      assert.deepEqual(last,[people[15].descriptions[locale],true,true]);
+      await page.$eval(grid,el => el.style.zoom = 1);
+    }
     await page.click(grid+' > a');
     await page.waitForSelector('#alumni-Q1 li');
     assert.equal(new URL(page.url()).pathname,'/'+locale+'/image-credits/');
@@ -204,7 +219,7 @@ export async function checkAlumni(browser,origin,{site,university,profiles}) {
   assert.equal(await page.$(photo),null);
   await page.tap(portrait);
   await open();
-  assert.equal(await page.$eval('.alumni-card a',a=>a.textContent),'Person 0');
+  assert.equal(await page.$eval('.alumni-card a',a=>a.textContent),'Person 1');
   await setup(5);
   await page.tap('[data-alumni] + [role=alert] button');
   await page.waitForSelector(photo);
