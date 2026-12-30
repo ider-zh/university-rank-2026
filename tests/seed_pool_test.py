@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from backend.pipelines.wiki.global_rank import lifecycle
+from backend.pipelines.wiki.global_rank.pool_dispatch import claim_pool_job, next_pool_job, pool_backlog
 from backend.ranking.rosters import bind, monitor, roster_client as rc
 
 
@@ -143,3 +144,45 @@ class SeedPoolTests(PoolFixture):
         self.assertEqual(bind.requeue_pool(c, include_failed=True, retryable_reasons={"timeout"}), 1)
         self.assertEqual(c.execute("SELECT qid FROM jobs WHERE reason='retry'").fetchall(), [("Q6",)])
         self.assertEqual(bind.pool_progress(c, self.bundle)["completed"], 2)
+
+
+class PoolDispatchTests(PoolFixture):
+    def setUp(self):
+        super().setUp()
+        bind.install_pool_schema(self.db, self.bundle)
+
+    def test_due_order_blocks_and_stale_claims(self):
+        c = self.db
+        c.execute("UPDATE jobs SET next=100 WHERE qid='Q9'")
+        self.assertEqual(next_pool_job(c, 99), ("Q10", 0))
+        c.execute("INSERT INTO life133_plan VALUES('Q10','2000-01-01','exclude','blocked')")
+        self.assertIsNone(claim_pool_job(c, "Q10", 99))
+        self.assertIsNone(claim_pool_job(c, "Q9", 99))
+        self.assertIsNone(claim_pool_job(c, "Q2", 99))
+        self.assertEqual(next_pool_job(c, 99), ("Q11", 0))
+        self.assertEqual(pool_backlog(c), 3)
+        self.assertEqual(next_pool_job(c, 100), ("Q9", 0))
+        self.assertEqual(claim_pool_job(c, "Q9", 100)["qid"], "Q9")
+        self.assertIsNone(claim_pool_job(c, "Q9", 100))
+        self.assertEqual(c.execute("SELECT state,attempts,at FROM jobs WHERE qid='Q9'").fetchone(),
+                         ("running", 1, 100))
+        bind.sync_pool(c, self.bundle, "2027-03-01")
+        self.assertIsNone(claim_pool_job(c, "Q12", 100))
+        self.assertEqual(pool_backlog(c), 1)
+
+    def test_bad_inputs_and_trigger_do_not_stall(self):
+        c = self.db
+        c.execute("UPDATE inputs SET body=? WHERE qid='Q9'", (json.dumps(dict(qid="Q9", links={}, prior=False)),))
+        c.execute("UPDATE inputs SET body=? WHERE qid='Q10'", (json.dumps(dict(qid="Q10", links={"en":"x"}, prior=True)),))
+        c.execute("""CREATE TRIGGER reject BEFORE UPDATE ON jobs WHEN new.qid='Q11' AND new.state='running'
+                     BEGIN SELECT RAISE(ABORT,'refused'); END""")
+        for q in ("Q9", "Q10", "Q11"):
+            self.assertEqual(next_pool_job(c, 0), (q, 0))
+            self.assertIsNone(claim_pool_job(c, q, 0))
+        self.assertEqual(c.execute("SELECT qid,reason FROM jobs WHERE state='held' AND seq>=9 ORDER BY seq").fetchall(),
+                         [("Q9", "seed_pool_scope_hold"), ("Q10", "seed_pool_scope_hold"),
+                          ("Q11", "seed_pool_claim_hold")])
+        self.assertEqual(claim_pool_job(c, "Q12", 0)["qid"], "Q12")
+        self.assertIsNone(next_pool_job(c, 0))
+        self.assertEqual(pool_backlog(c), 0)
+        lifecycle.audit(c, "frozen")

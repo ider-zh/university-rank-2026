@@ -1,6 +1,5 @@
 """One writer, bounded batches, durable per-school checkpoints. No old queue writes."""
 
-import json
 import os
 import sqlite3
 import sys
@@ -20,6 +19,7 @@ from .engine import (
     now,
     set_pause,
 )
+from .pool_dispatch import claim_pool_job, next_pool_job, pool_backlog
 from .seed import batch_root, check, load
 
 
@@ -82,27 +82,22 @@ def consume(c, ROOT, canary, events):
                 put(c, "mode", "backoff")
             time.sleep(20)
             continue
-        job = c.execute(
-            "select qid,attempts from jobs where qid in (select qid from life133_ready where next<=? order by seq limit 1)",
-            (t,),
-        ).fetchone()
+        job = next_pool_job(c, t)
         if job is None:
-            if not c.execute("select 1 from jobs where state='queued' limit 1").fetchone():
+            if not pool_backlog(c):
                 with c:
                     put(c, "mode", "complete")
+                events.beat(0, 0)
                 return
             time.sleep(20)
             continue
         q, tries = job
-        events.beat(1, c.execute("select count(*) from life133_ready").fetchone()[0] - 1)
-        a = json.loads(c.execute("select body from inputs where qid=?", (q,)).fetchone()[0])
-        check(a["qid"] == q and a["links"] and not a["prior"], "scope")
         with c:
-            c.execute(
-                "update jobs set state='running',origin='full',at=?,reason='',attempts=attempts+1 where qid=?",
-                (t, q),
-            )
+            a = claim_pool_job(c, q, t)
+            if a is None:
+                continue
             put(c, "mode", "running")
+        events.beat(1, pool_backlog(c))
         n = delay = 0
         reason = ""
         try:
@@ -123,7 +118,7 @@ def consume(c, ROOT, canary, events):
                     "update jobs set state='queued',reason='awaiting_settlement',attempts=?,next=? where qid=?",
                     (tries, now() + 60, q),
                 )
-            events.beat(0, c.execute("select count(*) from life133_ready").fetchone()[0])
+            events.beat(0, pool_backlog(c))
             if canary:
                 return
             continue
@@ -164,7 +159,7 @@ def consume(c, ROOT, canary, events):
             events.emit("task", f"{q}:{tries}", ok=status in ("value", "empty"))
             if n:
                 events.emit("output", q, action="added", count=n)
-        events.beat(0, c.execute("select count(*) from life133_ready").fetchone()[0])
+        events.beat(0, pool_backlog(c))
         print(q, status, n, reason, flush=True)
         if canary:
             return
