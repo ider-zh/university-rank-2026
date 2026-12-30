@@ -1,5 +1,6 @@
 """Exercise Wave 2 without production paths, systemd or network access."""
 from contextlib import closing
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -213,3 +214,48 @@ def test_catalog_and_slots(tmp_path, monkeypatch, news):
     assert data["news_slots"] == collect.slots(200) == {"active": 2}
     assert data["translation_slots"] == ["title"]
     assert data["aggregate_active"] == 1
+
+
+def test_egress_generation(tmp_path, monkeypatch):
+    host = tmp_path / "news-host"
+    network = host / "runtime/scripts/news/network.mjs"
+    pilot = tmp_path / "news-aggregate/scripts/news-aggregate/pilot.mjs"
+    for path in (network, pilot):
+        path.parent.mkdir(parents=True)
+    network.write_text("async function request(url) {\n  const body = Buffer.concat(chunks).toString();\n"
+                       "  return body;\n}")
+    pilot.write_text("if (proxy.hostname!=='192.168.1.220' || proxy.port!=='7890') throw Error();\n"
+                     "const env = {https_proxy:proxy.href};")
+    monkeypatch.setattr(wave, "STATE", tmp_path)
+    monkeypatch.setattr(wave, "NETWORK_SHA", hashlib.sha256(network.read_bytes()).hexdigest())
+    monkeypatch.setattr(wave, "PILOT_SHA", hashlib.sha256(pilot.read_bytes()).hexdigest())
+    monkeypatch.setattr(subprocess, "run", Mock())
+    dest = host / "runtime-229/scripts/news/network.mjs"
+    entry = pilot.with_name("pilot-229.mjs")
+    wave.main(["prepare-egress"])
+    assert not dest.exists() and not entry.exists()
+    wave.main(["prepare-egress", "--apply"])
+    wave.main(["prepare-egress", "--apply"])
+    assert "directBody(url)" in dest.read_text() and "tunnelFeeds.has(url.href)" in dest.read_text()
+    assert "--location" not in dest.read_text() and "127.0.0.1:17890" in dest.read_text()
+    assert "127.0.0.1" in entry.read_text() and "NO_PROXY" in entry.read_text()
+    assert "192.168.1.220" in pilot.read_text() and "directBody" not in network.read_text()
+    entry.write_text("operator edit")
+    with pytest.raises(ValueError, match="existing file differs"):
+        wave.main(["prepare-egress", "--apply"])
+    assert entry.read_text() == "operator edit"
+    network.write_text("different release")
+    with pytest.raises(ValueError, match="unexpected source"):
+        wave.main(["prepare-egress", "--apply"])
+
+
+def test_tunnel_units():
+    units = Path(wave.__file__).parent / "units"
+    for role, marker in (("news-collector", "runtime-229"), ("news-aggregate", "pilot-229.mjs"),
+                         ("campus-discovery", "CAMPUS_PROXY_HOST=127.0.0.1")):
+        unit = (units / f"unirank-{role}.service").read_text()
+        assert "unirank-wiki-proxy-tunnel.service" in unit and marker in unit
+        if role.startswith("news-"):
+            assert "EnvironmentFile=%h/.config/unirank/wiki-proxy.env" in unit
+        else:
+            assert "192.168.0.0/16" in unit

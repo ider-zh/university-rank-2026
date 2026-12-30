@@ -5,29 +5,37 @@
 ## 放行条件
 
 1. **先解决 227 News API 旧连接。** 容器目录挂载只读，进程为 1000:1000。实际挂载发行版 `d8e1f3cf…` 的 `backend/api/news/server.mjs` 启动时调用一次 `openStore`，`store.mjs` 持有一个 `DatabaseSync` 到进程退出。rename 后，新连接能看见新文件，已有连接仍在旧 inode。Ava 需先安排 API 在文件更换时重新打开只读连接，在隔离实例连续替换两次并对同一学校请求验证均读到新值，同时验证无 503。单次重启只解决当次替换。API 改造不在本分支范围内。
-2. **220 代理放行。** 229 至模型网关 192.168.1.220:13499 的 TCP 握手成功，未调用模型。229 从私有 env 分别读取 HTTPS_PROXY 和 WIKI_HTTPS_PROXY，二者均指向 192.168.1.220:7890。对 Google News、GDELT、Commons 执行 HTTPS HEAD 都在 CONNECT 前失败，curl 56、CONNECT 000。相同配置在 227 均为 CONNECT 200，Google News HTTP 302、Commons 301、GDELT 12 秒超时。229 直连三站均超时，直连 MIT RSS 返回 200。请协调 220 检查 229 源地址及代理策略，并按下方命令复测。要看到 CONNECT 200 和可用的上游响应，GDELT 按 pilot 的 40 秒超时复测。未恢复前保持整组在 227。
+2. **复核 Ava 部署的隧道。** 229 的 unirank-wiki-proxy-tunnel.service 已启用且运行中。代理经 127.0.0.1:17890 从 227 转发，WikiGate 用 127.0.0.1:18899。保留 229 自己的 ~/.config/unirank/wiki-proxy.env 和备份，严禁从 227 覆盖。保留 Wiki 的 96-egress-tunnel.conf 及两个 wiki-*-229 release。HTTPS_PROXY、WIKI_HTTPS_PROXY 均已指向本地代理，NO_PROXY 和 no_proxy 含 192.168.0.0/16。内网模型网关 192.168.1.220:13499 TCP 握手成功。实测隧道 CONNECT 200，Google News 地区版 RSS 和 Commons API 均为 HTTP 200。GDELT 返回 HTTP 429，按来源限流策略退避，窗口内复核配额和上游可用性。
 3. 确认两端时钟、名册、账本和程序版本一致。窗口前核对状态采集和聚合程序，割接期间冻结人工审核、发布入库和名册变更。若需要合并新的模型账目，先由 Ava 完成分域对账。不要用 227 的整份索引覆盖 229 正在更新的 Wiki 索引。
 
 在 229 运行以下复测，只输出站点、返回码和 HTTP 状态。
 
 ```bash
+systemctl --user is-active unirank-wiki-proxy-tunnel.service
 python3 -B - <<'PY'
 from pathlib import Path
 import shlex, socket, subprocess
+from urllib.parse import urlsplit
 with socket.create_connection(('192.168.1.220',13499),timeout=5):
     print('gateway TCP ok')
+env = {}
 for line in (Path.home()/'.config/unirank/wiki-proxy.env').read_text().splitlines():
     name, _, raw = line.partition('=')
-    if name not in ('HTTPS_PROXY','WIKI_HTTPS_PROXY'):
-        continue
-    value, = shlex.split(raw, comments=True)
-    sites = ['https://commons.wikimedia.org/'] if name.startswith('WIKI') else [
-        'https://news.google.com/rss/search?q=MIT',
+    if name in ('HTTPS_PROXY','WIKI_HTTPS_PROXY','NO_PROXY','no_proxy'):
+        env[name], = shlex.split(raw, comments=True)
+for key in ('NO_PROXY','no_proxy'):
+    assert '192.168.0.0/16' in env[key].split(',')
+for name in ('HTTPS_PROXY','WIKI_HTTPS_PROXY'):
+    value = env[name]
+    proxy = urlsplit(value)
+    assert (proxy.scheme,proxy.hostname,proxy.port) == ('http','127.0.0.1',17890)
+    sites = ['https://commons.wikimedia.org/w/api.php?action=query&format=json&meta=siteinfo'] if name.startswith('WIKI') else [
+        'https://news.google.com/rss/search?q=Harvard%20University%20when%3A30d&hl=en-US&gl=US&ceid=US%3Aen',
         'https://api.gdeltproject.org/api/v2/doc/doc?query=Harvard&mode=artlist&format=json']
     for url in sites:
-        r = subprocess.run(['curl','-qsI','--max-time','40','--connect-timeout','6',
+        r = subprocess.run(['curl','-qs','--max-time','40','--connect-timeout','6',
             '-o','/dev/null','-w','%{http_code} CONNECT=%{http_connect}',url],
-            env={'HTTPS_PROXY':value,'PATH':'/usr/bin:/bin'},capture_output=True)
+            env={'HTTPS_PROXY':value,'NO_PROXY':env['NO_PROXY'],'PATH':'/usr/bin:/bin'},capture_output=True)
         print(url,r.returncode,r.stdout.decode())
 PY
 curl -qsI --noproxy '*' --max-time 15 -o /dev/null -w '%{http_code}\n' https://news.mit.edu/rss/feed
@@ -49,7 +57,9 @@ curl -qsI --noproxy '*' --max-time 15 -o /dev/null -w '%{http_code}\n' https://n
 - host 仅取 bin、runtime、check.py、snapshot.py、yaml、installed.sha256。locks 和 tmp 为 0700，预检会创建两个空锁文件。runtime 中软链接为 0。Node v24.24.0 和 opencode 2.6.7 的 SHA-256 均通过 check.py。newapi.json、campus.json 和 ~/.config/unirank/wiki-proxy.env 为 ider 所有、0600，代理目录 0700。
 - 聚合目录排除备份、开关、临时锁和 pid。名册链接已解析，两端 published.json 摘要一致。229 系统 Python 3.10 不提供 hashlib.file_digest，check.py 使用 agent-250/venv 的 3.14.2。复制的 gnews-venv 原指向 /usr/bin/python3，229 已将其中 bin/python3 指向本机 uv 的 3.14.2 基础解释器。`gnews-venv/bin/python -IB scripts/news-aggregate/gnews_adapter.py` 用无条目的离线 RSS 返回 0 和 0.8.6。后续重同步须保留该解释器链接。
 - 229 之前已有 Campus 树。合并顶层 JSON、JSONL 和 discovery-20261221-blind 下除 stream、rollback、锁以外的内容。stage 占 6883423985 字节，双向 dry-run 覆盖 46003 个普通文件，传输 0。原有 stream 和 rollback 留在原位，永远不回写。release 下 ranking.json 可读，排名与 baseline 摘要匹配 stage/coverage.json。旧 release/scripts/campus 链接指向 229 未安装的 ~/project/unirank-campus/scripts/campus，当前固定版从自身 backend 包加载 cycle 和 worker，读取 release/public/data 下的排名，未使用旧脚本链接。
-- collector 的 refresh.mjs 经 collect.mjs 调 network.mjs，以 node:https 和 IPv4 校验直连。translator 通过 harness 使用 news 锁、共享槽位和账本。pilot.mjs 以只读连接读取 LIVE_NEWS_DB 和 discovery 缓存，按 rolling 模式经 HTTPS_PROXY 和 curl 搜索 Google News RSS 与 GDELT，写入 state/pilot.sqlite。它不写 PG。227 的 aggregate-status 每 30 秒读 pilot 的 dispatcher、队列、任务和候选记录，写 state/sources.json 和状态 events.db，按业务 ID 去重。它只看本机 pilot.lock，迁移后内部 sources.json.running 不能表示远端运行状态。公开快照用 229 的服务状态与 dispatcher.busy 校正 active，collections 从镜像 pilot 和已发布 news 读取。
+- collector 的 refresh.mjs 经 collect.mjs 调 network.mjs。229 用 Node v24.24.0 加载原版 downloader，以内存缓存替身逐个请求 sources 的 33 个首选 feed 或列表。31 个直连成功，伯克利两次超时，多伦多返回 403。原版 node:https 指定 agent: false，给 Node 传 --use-env-proxy 和不可达的测试代理仍可直连 MIT。单独添加环境变量无法改变此路径。
+- 229 专用副本仅对 https://news.berkeley.edu/feed/ 和 https://www.utoronto.ca/news 两个精确 URL 通过 curl 走隧道，禁止自动重定向，保留 8 秒、3 MiB 和正文检查。其余来源及动态发现保留原有直连、IPv4 校验、robots 与请求预算。在隔离副本用原解析器读取伯克利 10 条、多伦多 21 条、MIT 50 条。这是单轮入口测试，未遍历动态发现的全部页面。translator 经 harness 使用 news 锁、共享槽位和账本。Campus 的 commons_proxy() 从文件直接读取 WIKI_HTTPS_PROXY，设置 CAMPUS_PROXY_HOST=127.0.0.1 后验证通过。
+- 原 pilot.mjs 只接受 220 的地址。pilot-229.mjs 将主机及端口校验固定为本地隧道，并向 curl 传递 NO_PROXY。其余行为保留，以只读连接读取 LIVE_NEWS_DB 和 discovery 缓存，按 rolling 模式搜索 Google News RSS 与 GDELT，写入 state/pilot.sqlite。它不写 PG。227 的 aggregate-status 每 30 秒读 pilot 的 dispatcher、队列、任务和候选记录，写 state/sources.json 和状态 events.db，按业务 ID 去重。它只看本机 pilot.lock，迁移后内部 sources.json.running 不能表示远端运行状态。公开快照用 229 的服务状态与 dispatcher.busy 校正 active，collections 从镜像 pilot 和已发布 news 读取。
 - Campus cycle 在 stage 中维护队列、批次、已验收结果、图片及游标。gallery.jsonl 的写入者是独立的 collection/vision.py 的 persist_jsonl，cycle 不运行它。顶层 JSONL 无需回传。227 campus-stream 继续读取 stage 并发布到 PG/S3 和 stream/public，网关、API 均留在 227。
 
 ## 预检与验收记录
@@ -69,7 +79,7 @@ h=$HOME/.local/share/unirank-news-host
 ```
 
 - `$a/news` 指向 releases/b5cfedbc，`$a/campus` 指向 releases/df8cb8f9。各自 WorkingDirectory 加载该版 infra.harness.service，ExecStart 为 `$p -B -u -m infra.harness.service run news` 和 `$p -B -u -m infra.harness.service run campus`。live 校验 HOME/domain 和 SOURCE 相等，chdir 到该 release 后执行 translate.mjs 或 cycle --limit 31。wiki-global-229 仅用于对照 check。
-- 229 隔离目录 `/data/unirank/code/wave2-news-campus`，STATUS_ENABLED=0，PYTHONPATH 为当前目录与 /data/unirank/code/integration-src。基线 27 项通过。`.venv/bin/python -m pytest -q migration_tools_test.py news_campus_wave2_test.py` 返回 0，共 55 项。模板目录执行 `systemd-analyze --user verify ./unirank-news-* ./unirank-campus-*` 返回 0。工作树 `npm run contracts:check`、`node --test tests/status-contract.test.mjs tests/status-campus-contract.test.mjs`、`python -B -m unittest discover -s tests -p "status*_test.py"` 通过 5 份契约、8 项 Node 和 77 项 Python 测试。
+- 229 隔离目录 `/data/unirank/code/wave2-news-campus`，STATUS_ENABLED=0，PYTHONPATH 为当前目录与 /data/unirank/code/integration-src。基线 27 项通过。`.venv/bin/python -m pytest -q migration_tools_test.py news_campus_wave2_test.py` 返回 0，共 57 项。模板目录执行 `systemd-analyze --user verify ./unirank-news-* ./unirank-campus-*` 返回 0。工作树 `npm run contracts:check`、`node --test tests/status-contract.test.mjs tests/status-campus-contract.test.mjs`、`python -B -m unittest discover -s tests -p "status*_test.py"` 通过 5 份契约、8 项 Node 和 77 项 Python 测试。
 - 227 使用 /tmp/w2news.XXXXXXXX 的 collector 副本，STATE、events.db、history.db、两个 public 输出与收件箱全部隔离，禁用线上硬编码的 alumni 上报子进程。加载 ~/.config/unirank-status/catalog 和 NEWS_AGGREGATE_PUBLICATION_DB。分别在无 News 文件、229 实际采样经 `--receive-news --inbox "$tmp/news-229.json" --apply` 写入后，运行 `python3 -B -m infra.unirank_migration.status_bridge --collector "$tmp/collector" --inbox "$tmp/wiki-229.json" --target-public "$tmp/public" --apply`，两次 rc 0 且 validate_public 通过，Wiki 结果一致。临时目录已清理。
 - 两端临时目录使用真实 SSH、rsync 和合成数据库，以停机断言替身验证 final_import、连续两次 push_db，损坏第三次文件时 quick_check 拒绝，旧库保留且临时文件清除。真实 pilot 的隔离副本试传用时 1.7 秒，约 1.35 MB 上行。生产写入、业务执行、定时调度及整站构建均未执行。
 
@@ -112,13 +122,18 @@ wave() { "$p" -B -m infra.unirank_migration.news_campus_wave2 "$@"; }
 for d in "$g" "$h" "$HOME/.local/share/unirank-campus" "$HOME/.local/share/unirank-oc" "$HOME/project/unirank-news/backend/news/data"; do
     findmnt -M "$d"
 done
+systemctl --user is-active unirank-wiki-proxy-tunnel.service
+wave prepare-egress --dry-run
+wave prepare-egress --apply
+test -s "$h/runtime-229/backend/news/refresh.mjs"
+test -s "$g/scripts/news-aggregate/pilot-229.mjs"
 wave sample-news --dry-run
 wave final-import --dry-run
 wave sync-back --dry-run
 wave stage-back --dry-run
 ```
 
-上述四条 wave 命令预演返回 0。对照 227 的 CATALOG 行，变更时同步调整 sync-back unit。确认两个 release 的 readlink -f 与预检记录一致。检查 229 的用户级 systemd 能运行带 ProtectSystem 和 ProtectHome 的服务。check 命令验证程序条件，未启动实际沙箱。
+prepare-egress 校验两个源文件的 SHA-256 并执行 Node 语法检查。Ava 须在停止 227 写入前执行 --apply，生成单独的 runtime-229 和 pilot-229.mjs。原 runtime、pilot.mjs 和 env 均保留。已在隔离目录验证生成和重复执行，实际挂载点只执行了 dry-run。源文件版本变化或副本内容冲突时先审查差异，保留原文件及旧副本。后续如更新原 runtime 的其他依赖，也需先归档旧副本并重新生成。对照 227 的 CATALOG 行，变更时同步调整 sync-back unit。确认两个 release 的 readlink -f 与预检记录一致。检查 229 的用户级 systemd 能运行带 ProtectSystem 和 ProtectHome 的服务。check 命令验证程序条件，未启动实际沙箱。
 
 ### 3. 隔离 227 写入者
 

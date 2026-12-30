@@ -2,10 +2,12 @@
 import argparse
 from contextlib import closing, contextmanager
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import sqlite3
 import subprocess
 import tempfile
@@ -31,6 +33,85 @@ REMOTE = "cd ~/project/unirank-migration && export XDG_RUNTIME_DIR=/run/user/100
 NEWS_UNITS = ("news-collector.service", "news-translator.service", "news-aggregate.timer", "news-aggregate.service")
 CAMPUS_UNITS = ("campus-discovery.timer", "campus-discovery.service")
 SYNC_UNITS = ("news-sync-back.timer", "news-sync-back.service")
+NETWORK_SHA = "ca064bd62c7c5b1838ec5227713ca0072ada7221db11a8c3106800cac622c631"
+PILOT_SHA = "aa740efc3a88b6a1e47a2fc683c7bbba0bfd2da13fbdbb62fd222c87e94b5ba9"
+
+# Only these fixed profile URLs use the tunnel. Discovered URLs retain the
+# original DNS pinning, robots policy and redirect checks.
+TUNNEL_FETCH = """
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const tunnelFeeds = new Set(['https://news.berkeley.edu/feed/', 'https://www.utoronto.ca/news']);
+async function tunnelBody(url) {
+  const value = process.env.HTTPS_PROXY;
+  if (!URL.canParse(value) || new URL(value).origin !== 'http://127.0.0.1:17890') throw Error('Invalid proxy');
+  const max = 3 * 1024 ** 2;
+  const env = {HTTPS_PROXY:value, NO_PROXY:process.env.NO_PROXY};
+  let output;
+  try {
+    const result = await promisify(execFile)('/usr/bin/curl', [
+      '--disable', '--silent', '--proto', '=https', '--max-time', '8',
+      '--max-filesize', String(max), '--write-out', '%{http_code}',
+      '-A', 'UniversityRankNews/1.0', '-H', 'Accept-Encoding: identity', url.href,
+    ], {env, timeout:9000, encoding:'buffer', maxBuffer:max+3});
+    output = result.stdout;
+  } catch (err) {
+    if (err.code === 63 || err.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER')
+      throw Error('News response too large');
+    throw Object.assign(Error('Feed request failed'), {code:err.code === 28 || err.killed ? 'ETIMEDOUT' : 'EIO'});
+  }
+  const status = Number(output.subarray(-3).toString());
+  if (status !== 200) throw Object.assign(Error('HTTP ' + status), {status});
+  return output.subarray(0,-3).toString();
+}
+"""
+
+
+def prepare_egress(root, apply=False):
+    host = direct(root / "news-host")
+    runtime = host / "runtime"
+    network = Path("scripts/news/network.mjs")
+    pilot = direct(root / "news-aggregate/scripts/news-aggregate/pilot.mjs")
+    node = host / "bin/node"
+
+    def pinned(path, digest):
+        raw = direct(path).read_bytes()
+        require(hashlib.sha256(raw).hexdigest() == digest, f"unexpected source: {path.name}")
+        return raw.decode()
+
+    code = pinned(runtime / network, NETWORK_SHA)
+    code = TUNNEL_FETCH + code.replace("async function request(url) {", "async function directBody(url) {")
+    code = code.replace("  const body = Buffer.concat(chunks).toString();", """  return Buffer.concat(chunks).toString();
+}
+
+async function request(url) {
+  const body = await (tunnelFeeds.has(url.href) ? tunnelBody(url) : directBody(url));""")
+    dispatcher = pinned(pilot, PILOT_SHA)
+    dispatcher = dispatcher.replace("proxy.hostname!=='192.168.1.220' || proxy.port!=='7890'",
+                                    "proxy.hostname!=='127.0.0.1' || proxy.port!=='17890'")
+    dispatcher = dispatcher.replace("https_proxy:proxy.href}", "https_proxy:proxy.href,NO_PROXY:process.env.NO_PROXY}")
+    require("tunnelFeeds.has(url.href)" in code and "proxy.port!=='17890'" in dispatcher, "tunnel adaptation")
+    target = direct(host / "runtime-229")
+    entry = direct(pilot.with_name("pilot-229.mjs"))
+    require(not target.exists() or (target / network).is_file(), "incomplete runtime-229")
+    require(not any(p.is_symlink() for p in runtime.rglob("*")), "unexpected runtime link")
+    for path, body in ((target / network, code), (entry, dispatcher)):
+        subprocess.run([node, "--input-type=module", "--check"], input=body.encode(), check=True, timeout=10)
+        if path.exists():
+            require(direct(path).read_bytes() == body.encode(), f"existing file differs: {path}")
+        print(path)
+    if apply and not target.exists():
+        with tempfile.TemporaryDirectory(dir=host) as tmp:
+            copy = Path(tmp) / "runtime"
+            shutil.copytree(runtime, copy)
+            (copy / network).write_text(code)
+            copy.rename(target)
+    if apply and not entry.exists():
+        with tempfile.TemporaryDirectory(dir=entry.parent) as tmp:
+            path = Path(tmp) / entry.name
+            path.write_text(dispatcher)
+            path.rename(entry)
 
 
 def inactive(units):
@@ -200,10 +281,13 @@ def sync_back(apply=False):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     mode(parser)
-    parser.add_argument("action", choices=["final-import", "sync-back", "stage-back", "sample-news"])
+    parser.add_argument("action", choices=["final-import", "sync-back", "stage-back", "sample-news",
+                                           "prepare-egress"])
     args = parser.parse_args(argv)
     os.umask(0o077)
-    if args.action == "stage-back":
+    if args.action == "prepare-egress":
+        prepare_egress(STATE, args.apply)
+    elif args.action == "stage-back":
         if args.apply:
             remote("w.inactive(w.CAMPUS_UNITS)")
         stage_sync(LOCAL_STAGE, f"{HOST}:{REMOTE_STAGE}", args.apply)
