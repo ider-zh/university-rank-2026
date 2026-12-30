@@ -18,6 +18,13 @@ class BatchTest(TestCase):
         self.assertEqual(self.invoke("project", 1)[1], [])
         self.assertEqual(self.invoke("scores", 0)[1], [])
 
+    def test_offline_pool_and_rerank_report_one_completed_artifact(self):
+        for job, module in (("pool", "graph"), ("rerank", "ranking")):
+            task, output = self.invoke(job, 0)
+            self.assertEqual(task["module"], module)
+            self.assertEqual([e["count"] for e in output], [1])
+            self.assertEqual(self.invoke(job, 1)[1], [])
+
     def test_restarted_partition_reuses_the_task_and_output_keys(self):
         task, output = self.invoke("project", 0)
         again, replay = self.invoke("project", 0)

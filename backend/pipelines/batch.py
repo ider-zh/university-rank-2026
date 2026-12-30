@@ -15,6 +15,8 @@ JOBS = {
     "names": ("graph", "backend.pipelines.graph.prepare_seed_names"),
     "master": ("graph", "backend.pipelines.graph.master"),
     "project": ("graph", "backend.pipelines.graph.project"),
+    "pool": ("graph", "backend.pipelines.graph.pool"),
+    "rerank": ("ranking", "backend.ranking.rerank"),
     "universe": ("graph", "backend.pipelines.graph.universe"),
     "scores": ("ranking", "backend.ranking.scoring"),
     "replay": ("ranking", "backend.ranking.rosters.replay"),
@@ -50,7 +52,7 @@ def run(job, batch, args):
     try:
         code = subprocess.call(command + args)
         ok = code == 0
-        if ok and job in {"project", "universe", "rosters", "catalog", "assets", "site"}:
+        if ok and job in {"project", "pool", "rerank", "universe", "rosters", "catalog", "assets", "site"}:
             enqueue(event(module, "output", key, action="added", count=1))
         return code
     finally:

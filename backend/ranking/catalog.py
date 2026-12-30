@@ -9,6 +9,7 @@ import math
 import sys
 import re
 import zipfile
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from urllib.parse import quote, urlsplit
 import polars as pl
@@ -36,6 +37,57 @@ def web_url(value):
     return None
 
 
+def read_sources(dist, snapshot):
+    scores = pl.read_parquet(dist / f"university_final_scores_{snapshot}.parquet")
+    oa = {r["entity_id"]: r for r in pl.read_parquet(dist / f"university_link_openalex_{snapshot}.parquet").to_dicts()}
+    candidates = {r["entity_id"]: r for r in pl.read_parquet(dist / f"university_candidate_data_union_{snapshot}.parquet",
+        columns=["entity_id", "en_label", "zh_label", "en_wiki_title", "zh_wiki_title", "en_description", "zh_description", "en_infoboxes", "zh_infoboxes"]).to_dicts()}
+    groups = {}
+    for row in scores.to_dicts():
+        groups.setdefault(row["entity_id"], []).append(row)
+    return scores.height, groups, oa, candidates
+
+
+@dataclass
+class Admission:
+    excluded: list[dict]
+    collapsed: list[dict]
+    eligible: list[dict]
+    decisions: list[dict]
+    failures: list[dict]
+    eligibility: dict[str, dict]
+
+
+def profile(qid, oa, candidates):
+    return {**oa.get(qid, {}), **{k:v for k,v in candidates.get(qid, {}).items() if v is not None}}
+
+
+def admit(groups, oa, candidates):
+    excluded, collapsed, eligible = [], [], []
+    admission_decisions, quality_failures = [], []
+    eligibility_by_id = {}
+    for qid, rows in groups.items():
+        signatures = {tuple(r[m + "_score"] for m in METRICS) + (r["total_score"],) for r in rows}
+        if len(signatures) != 1 or any(v is None or not math.isfinite(v) or not 0 <= v <= 1 for v in next(iter(signatures))):
+            excluded.append({"id": qid, "reason": "conflicting-or-invalid-scores", "rows": rows})
+            continue
+        chosen = min(rows, key=lambda r:r["rank"])
+        if len(rows) > 1:
+            collapsed.append({"id":qid, "sourceRanks":[r["rank"] for r in rows], "retainedSourceRank":chosen["rank"]})
+        source = profile(qid, oa, candidates)
+        decision = institution_eligibility(source)
+        admission_decisions.append({"id":qid,"name":source.get("en_label"),"sourceRank":chosen["rank"],**decision})
+        if decision["status"] != "eligible":
+            continue
+        quality = institution_quality(source)
+        if not all(quality.values()):
+            quality_failures.append({"id":qid,"sourceRank":chosen["rank"],"reason":"minimum-profile-quality","quality":quality})
+            continue
+        eligibility_by_id[qid] = {**decision,"quality":quality}
+        eligible.append(chosen)
+    return Admission(excluded, collapsed, eligible, admission_decisions, quality_failures, eligibility_by_id)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -47,35 +99,11 @@ def main():
         parser.error("Expected an eight-digit snapshot")
     dist = Path(os.environ["UNIRANK_DIST"])
     print("Reading full ranking universe and infobox snapshots…", file=sys.stderr, flush=True)
-    scores = pl.read_parquet(dist / f"university_final_scores_{snapshot}.parquet")
-    oa = {r["entity_id"]: r for r in pl.read_parquet(dist / f"university_link_openalex_{snapshot}.parquet").to_dicts()}
-    candidates = {r["entity_id"]: r for r in pl.read_parquet(dist / f"university_candidate_data_union_{snapshot}.parquet",
-        columns=["entity_id", "en_label", "zh_label", "en_wiki_title", "zh_wiki_title", "en_description", "zh_description", "en_infoboxes", "zh_infoboxes"]).to_dicts()}
-    groups = {}
-    for row in scores.to_dicts():
-        groups.setdefault(row["entity_id"], []).append(row)
-    excluded, collapsed, eligible = [], [], []
-    admission_decisions, quality_failures = [], []
-    eligibility_by_id = {}
-    for qid, rows in groups.items():
-        signatures = {tuple(r[m + "_score"] for m in METRICS) + (r["total_score"],) for r in rows}
-        if len(signatures) != 1 or any(not math.isfinite(v) or not 0 <= v <= 1 for v in next(iter(signatures))):
-            excluded.append({"id": qid, "reason": "conflicting-or-invalid-scores", "rows": rows})
-            continue
-        chosen = min(rows, key=lambda r:r["rank"])
-        if len(rows) > 1:
-            collapsed.append({"id":qid, "sourceRanks":[r["rank"] for r in rows], "retainedSourceRank":chosen["rank"]})
-        source = {**oa.get(qid, {}), **{k:v for k,v in candidates.get(qid, {}).items() if v is not None}}
-        decision = institution_eligibility(source)
-        admission_decisions.append({"id":qid,"name":source.get("en_label"),"sourceRank":chosen["rank"],**decision})
-        if decision["status"] != "eligible":
-            continue
-        quality = institution_quality(source)
-        if not all(quality.values()):
-            quality_failures.append({"id":qid,"sourceRank":chosen["rank"],"reason":"minimum-profile-quality","quality":quality})
-            continue
-        eligibility_by_id[qid] = {**decision,"quality":quality}
-        eligible.append(chosen)
+    height, groups, oa, candidates = read_sources(dist, snapshot)
+    admission = admit(groups, oa, candidates)
+    eligible, admission_decisions = admission.eligible, admission.decisions
+    excluded, collapsed = admission.excluded, admission.collapsed
+    eligibility_by_id, quality_failures = admission.eligibility, admission.failures
     # The private news export uses this exact admission pass before the site cutoff.
     if args.news_only or args.with_news:
         roster = []
@@ -151,7 +179,7 @@ def main():
             subject_manifest.append({"id": slug, "name": board["name"], "count": len(board["rows"]),
                                      "url": "/" + path.removeprefix("public/")})
         write(f"{prefix}/ranking.json",{"schemaVersion":"1.0.0","release":RELEASE,"universities":universities})
-        audit = {"release":RELEASE,"sourceSnapshot":snapshot,"sourceRows":scores.height,
+        audit = {"release":RELEASE,"sourceSnapshot":snapshot,"sourceRows":height,
             "sourceUniversities":len(groups),"includedUniversities":len(universities),"excluded":excluded,"collapsedDuplicates":collapsed,
             "selection":selection,"admissionDecisions":admission_decisions,"qualityFailures":quality_failures,
             "selectedIds":[u["id"] for u in universities],
