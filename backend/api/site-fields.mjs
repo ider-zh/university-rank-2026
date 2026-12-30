@@ -51,19 +51,6 @@ export function nearby(item) {
     author: typeof item.author === 'string' ? item.author : pick(item.author, locales) };
 }
 
-export function alumni(value, id, sample, image) {
-  assert(value.universityId === id && value.release === sample);
-  const sprite = value.sprite;
-  return {
-    release: sample, universityId: id,
-    sprite: sprite ? { ...pick(sprite, ['width', 'height']), url: image(sprite, sample, 'alumni', id) } : null,
-    people: value.people.map(person => ({
-      ...pick(person, ['id', 'description', 'descriptionLanguage', 'imageSourceUrl', 'relationshipVerified']),
-      names: pick(person.names, locales), rect: pick(person.rect, ['x', 'y', 'width', 'height']),
-    })),
-  };
-}
-
 export function supplement(kind, value, id, release) {
   assert(value.id === id && value.release === release);
   if (kind === 'content') {

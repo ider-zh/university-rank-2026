@@ -86,11 +86,18 @@ button, summary { cursor: pointer; }
   .cover-story figcaption { flex-wrap: wrap; }
   .cover-story small { text-align: left; }
 }
-.alumni-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 24px 12px; }
-.portrait { width: 120px; height: 150px; margin: 0 auto 12px; border-radius: 7px; background-color: #e8ece5; }
-.alumni-card { text-align: center; font-size: 13px; }
-.alumni-card a { text-decoration: none; }
-.alumni-card a:hover { text-decoration: underline; }
+.alumni-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 24px 16px; }
+.alumni-card { text-align: center; overflow-wrap: anywhere; font-size: 14px; }
+.alumni-card a { display: inline-block; padding-top: 10px; font-weight: 600; text-underline-offset: 4px; }
+.alumni-card a:hover { color: var(--color-accent); text-decoration: underline; }
+.portrait { position: relative; display: block; margin: auto; }
+.alumni-crop { position: relative; width: 120px; height: 150px; display: grid; place-items: center; overflow: hidden; border-radius: 7px; background: #e8ece5; }
+.alumni-crop img { position: absolute; max-width: none; }
+.alumni-bio { position: absolute; z-index: 1; bottom: 0; inset-inline: -7px; max-height: 100%; overflow: auto; padding: 10px; background: var(--color-ink); color: white; border-radius: 6px; line-height: 1.5; }
+@media (max-width: 767px) {
+  .alumni-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alumni-grid[data-expanded="false"] .alumni-card:nth-child(n+5) { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   #gallery button, #gallery img { transition: none !important; }

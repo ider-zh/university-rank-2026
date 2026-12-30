@@ -10,7 +10,7 @@ import subprocess
 import time
 
 from .sources import STATE, checked, save
-from . import collection_stats
+from . import alumni, collection_stats
 
 HOME = Path.home()
 NEWS = Path(os.environ.get("NEWS_DATA_DIR", HOME/".local/share/unirank-news"))
@@ -180,6 +180,7 @@ def snapshot(now, labels=None):
             result[name] = {"state":"missing"}
     from .workflows import sample
     result["workflows"] = sample(now, readonly, NEWS, result, labels)
+    alumni.attach(result, now, Path(os.environ.get("STATUS_DB", STATE/"events.db")), readonly)
     flow = result["workflows"]["discovery"]
     if "coverageAt" in flow:
         result["discovery"] = dict(at=now,tasks=flow["completed"],ok=flow["sources"],

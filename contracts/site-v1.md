@@ -27,10 +27,18 @@ Start with `GET /api/v1/site`. The response has `version`, `release` (catalog), 
 | `subjects/{id}` | `{release,source,rows:[{id,rank,score}]}` for a listed subject |
 | `universities/{Qid}` | `{release,university,profiles}` with language keys as published |
 | `universities/{Qid}/profile` | Validated school-profile-v1. Optional `?locale=zh`, `en` or `ja` selects one key within locales. All other query parameters and duplicates are invalid |
-| `universities/{Qid}/{section}` | `media` for logo and hero, `campus` for photos with credits, `overview` for paragraphs, `content` for introductions, `us` for institution outcomes and safety records, `alumni` for people and sprite from the sample release |
+| `universities/{Qid}/{section}` | `media` for logo and hero, `campus` for photos with credits, `overview` for paragraphs, `content` for introductions, `us` for institution outcomes and safety records, `alumni` for approved people and a versioned sprite |
 | `admissions/{schools,links,campus-codes}` | School directory, catalog links or campus codes |
 | `gaokao/{year}/{file}` | index.json, school-provinces.json or an indexed province shard using the columns in gaokao.mjs |
-| `credits` | `{names,articles,media,campusIds,news}`. Fetch each campus album separately |
+| `credits` | `{names,articles,media,campusIds,news,alumni}`. Fetch each campus album separately |
 | Media URL supplied by the API or approved news image path | WebP or PNG checked against the corresponding metadata and inventory |
 
 JSON uses `private, no-cache, must-revalidate`. Send `If-None-Match` with the ETag for the same URL to receive 304 when unchanged. Media and errors use `private, no-store`. The profile API origin allowlist applies, including `API_ORIGINS`. Missing resources return 404, invalid queries 400, unsupported methods 405. A 409 requires reading the site version again and refreshing the page data as a unit. Invalid or unavailable snapshots return 503. The gateway may return 502 or 504 if it cannot reach the server.
+
+## Alumni
+
+The optional manifest member `src/data/alumni.json` contains `{schema:1,release,schools}`. The release is the catalog label. Each school key is a ranked university QID. See `alumni.mjs` for the exact school, credit and tile checks. The publisher verifies approval, licensing, order and decoded WebP before activation. It maps every withdrawal or restriction to all affected sprite digests and applies the current rights policy to every rollback.
+
+Use `alumniIds` to select schools. Missing partitions and legacy samples contribute no entries. A valid school returns `{release,universityId,sprite:{url,width,height},people}`. Each of 1–16 people has `id`, localized `names`, `descriptions` in zh/en/ja, `rect` in pixels, `relationshipVerified:true` and `creditId`. The flat `credits.alumni` list includes `universityId,personId,names,creditId,title,sourceUrl,author,license,licenseUrl,modifications` in ranking and roster order. Join by school and credit ID.
+
+Resolve the supplied `media/alumni/{Qid}/{sha256}.webp` path under the same site version. Mount the private reader's socket directory read-only at `/run/unirank-alumni`. The API sends only GET `/alumni/v1/{Qid}/{sha256}.webp` over `s3.sock` (override path with `UNIRANK_ALUMNI_SOCKET`). The reader owns S3 authorization. Missing objects return 404. Reader failures and invalid bytes return 503 for that image. An unreadable partition suppresses alumni IDs and credits while other site sections stay available.

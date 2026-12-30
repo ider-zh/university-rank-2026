@@ -33,6 +33,8 @@ services:
       - ./site-snapshot.mjs:/app/backend/api/site-snapshot.mjs:ro
       - ./site-catalog.mjs:/app/backend/api/site-catalog.mjs:ro
       - ./site-fields.mjs:/app/backend/api/site-fields.mjs:ro
+      - ./alumni.mjs:/app/backend/api/alumni.mjs:ro
+      - ./alumni-s3.mjs:/app/backend/api/alumni-s3.mjs:ro
       - ./province.mjs:/app/backend/api/province.mjs:ro
       - ./profiles:/app/backend/api/profiles:ro
       - ../../contracts:/app/contracts:ro

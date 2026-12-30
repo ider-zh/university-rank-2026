@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { admissions, alumni, gaokao, hash, nearby, pick, profiles, supplement, university } from '../../api/site-fields.mjs';
+import { admissions, gaokao, hash, nearby, pick, profiles, supplement, university } from '../../api/site-fields.mjs';
 import { validateSchoolProfile } from '../../../contracts/school-profile.mjs';
 import { licensed, validManifest } from '../../../contracts/campus.mjs';
 import { verifyAssets } from './assets.mjs';
@@ -77,7 +77,9 @@ function load(key, dir, release) {
     if (frozen) files.set(path, item.sha256);
     assert.equal(files.get(path), item.sha256);
     assert.equal(bytes(path).length, item.bytes);
-    used.delete(path);
+    const legacy = key === 'sample' && (path.startsWith('media/' + sample + '/alumni/') ||
+      path.startsWith(featured + '/universities/') && path.endsWith('/alumni.json'));
+    if (!legacy) used.delete(path);
   }
   return manifest;
 }
@@ -172,8 +174,6 @@ function projectSample() {
       const profile = read(dir + '/profile.' + locale + '.json', sample);
       assert(profile.id === id && profile.locale === locale && profile.sourceSnapshot === sampleManifest.sourceSnapshot);
     }
-    const path = dir + '/alumni.json';
-    emit(path, alumni(read(path, sample), id, sample, image));
     return { id, logo: logo ? { url: image(logo, sample, 'logos', id) } : null };
   });
   read(featured + '/quality-summary.json', sample);

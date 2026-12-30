@@ -1,4 +1,4 @@
-import { bindAlumni } from "../scripts/alumni";
+import Alumni from './Alumni';
 import { useEffect, useRef, useState } from "react";
 import Infobox from "./Infobox";
 import SchoolHeader, { type Introduction } from "./SchoolHeader";
@@ -91,23 +91,6 @@ function AdmissionProfile({ code, locale }: Props & {code:string}) {
     </header>
     <Gaokao school={{school_id:Number(code),title}} locale={locale} />
   </>;
-}
-
-function Alumni({ id, language }: {id:string; language:Language}) {
-  const site = useSite();
-  const ref = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    if (ref.current) return bindAlumni(ref.current, site, id);
-  }, [id, site]);
-  return <section className="border-t border-line py-9">
-    <details ref={ref} open data-alumni
-      data-locale={language}>
-      <summary className="cursor-pointer py-2 text-lg font-semibold">{ui(language,'alumni')}</summary>
-      <div data-status role="status" aria-live="polite" className="py-6 text-sm text-muted" />
-      <button data-retry type="button" hidden className="mb-6 rounded border border-line px-4 py-2 text-sm">{ui(language,'retry')}</button>
-      <div data-people className="alumni-grid mt-4" />
-    </details>
-  </section>;
 }
 
 async function loadDetail(site:Site, id:string, signal:AbortSignal) {
@@ -278,7 +261,7 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
           ))}
         </div>
       </section>
-      {site.alumniIds.includes(id) && <Alumni id={id} language={language} />}
+      {site.alumniIds.includes(id) && <Alumni id={id} locale={language} />}
     </>
   );
 }

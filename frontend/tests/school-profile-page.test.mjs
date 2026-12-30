@@ -53,8 +53,7 @@ test('both routes send the full fallback to the introduction and avoid duplicate
   assert.match(read('src/components/SchoolProfile.tsx'), /prose\.map/);
   assert.match(page, /<SchoolProfileView profile=\{schoolProfile\}/);
   assert.match(page, /useSite\(\)/);
-  assert.match(page, /<details [^>]*open data-alumni/);
-  assert.match(read('src/scripts/alumni.ts'), /if \(details.open\) void load\(\)/);
+  assert.match(page, /site\.alumniIds\.includes\(id\) && <Alumni/);
 });
 
 import { validateRuntimeProfile } from '../src/lib/school-profile.mjs';

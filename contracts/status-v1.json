@@ -29,6 +29,54 @@
   "oneOf": [
     {
       "properties": {
+        "module": {"const":"alumni"},
+        "kind": {"const":"progress"},
+        "progress": {
+          "type":"object",
+          "additionalProperties":false,
+          "required":["run","start","source","seq","stage","state","target","counts"],
+          "properties":{
+            "run":{"$ref":"#/properties/id"},
+            "start":{"$ref":"#/properties/at"},
+            "seq":{"$ref":"#/properties/at"},
+            "target":{"$ref":"#/properties/at"},
+            "state":{"enum":["running","waiting","done","failed"]},
+            "source":{"enum":["data","agent","media","publish"]},
+            "stage":{"enum":["scan","match","rank","review","vision","translate","fetch","compose","upload","publish","withdraw"]},
+            "reason":{"enum":["budget","receipt","input","rate","network","review","storage","validation"]},
+            "version":{"type":"string","pattern":"^[a-f0-9]{8,64}$"},
+            "active":{"type":"integer","minimum":0,"maximum":1000000000},
+            "backlog":{"type":"integer","minimum":0,"maximum":1000000000},
+            "counts":{
+              "type":"object",
+              "propertyNames":{"enum":[
+                "official","shards","shardsTotal","relations","matched","single","bilingual","unranked","pools","candidates","unique",
+                "claimed","checked","reused","pending","retry","personPassed","personPending","photoPassed","photoPending",
+                "textPassed","textPending","requests","receipts","tokens","costMicros","budgetMicros","backoff",
+                "sprites","verified","withdrawn","rebuild"
+              ]},
+              "additionalProperties":{"type":"integer","minimum":0,"maximum":9007199254740991}
+            },
+            "school":{"$ref":"#/properties/id"},
+            "result":{"enum":["published","empty","deferred","failed","pending","withdrawn"]},
+            "people":{"type":"integer","minimum":1,"maximum":16},
+            "change":{"enum":["added","updated"]}
+          },
+          "dependencies":{
+            "school":{"required":["result"],"properties":{"source":{"const":"publish"}}},
+            "result":["school"],
+            "people":{"required":["result"],"properties":{"result":{"const":"published"}}},
+            "change":["people"]
+          },
+          "if":{"required":["result"],"properties":{"result":{"const":"published"}}},
+          "then":{"required":["people"]}
+        }
+      },
+      "required":["progress"],
+      "maxProperties":6
+    },
+    {
+      "properties": {
         "kind": {
           "const": "heartbeat"
         },
@@ -62,6 +110,16 @@
         "ok"
       ],
       "maxProperties": 6
+    },
+    {
+      "properties":{
+        "kind":{"const":"usage"},
+        "module":{"const":"alumni"},
+        "tokens":{"type":"integer","minimum":0,"maximum":1000000000},
+        "quota":{"type":"integer","minimum":0,"maximum":999999999999}
+      },
+      "required":["tokens","quota"],
+      "maxProperties":7
     },
     {
       "properties": {
