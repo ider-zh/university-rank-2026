@@ -1,0 +1,15 @@
+[Unit]
+Description=Publish UniRank News snapshots to 227
+After=network-online.target
+ConditionPathExists=%h/.local/share/unirank/agent-250/runtime/news.enabled
+
+[Service]
+Type=oneshot
+WorkingDirectory=/data/unirank/tools
+Environment=PYTHONPATH=/data/unirank/code/integration-src
+Environment=NEWS_DATA_DIR=/data/unirank/state/news-data
+Environment=CATALOG=catalog-20260913T072051Z
+UMask=0077
+NoNewPrivileges=yes
+TimeoutStartSec=3min
+ExecStart=%h/.local/share/unirank/agent-250/venv/bin/python -B -m infra.unirank_migration.news_campus_wave2 sync-back --apply

@@ -1,0 +1,40 @@
+[Unit]
+Description=UniRank news translator
+After=network-online.target
+StartLimitIntervalSec=0
+ConditionPathExists=%h/.local/share/unirank-news-host/translator.enabled
+ConditionPathExists=%h/.local/share/unirank/agent-250/runtime/news.enabled
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/share/unirank/agent-250/news
+Environment=NEWS_DB=%h/project/unirank-news/backend/news/data/news.sqlite
+Environment=NEWS_STATE_DB=%h/project/unirank-news/backend/news/data/discovery.sqlite
+Environment=NEWS_ROSTER=%h/.local/share/unirank/rosters/current/inputs/published.json
+Environment=NEWS_HOST=1
+UnsetEnvironment=NODE_OPTIONS NODE_PATH NEWS_AGGREGATE_ENABLED
+Environment=NEWS_DISCOVERY_CONCURRENCY=12 NEWS_DISCOVERY_INTERVAL_MS=1000
+Environment=TMPDIR=%h/.local/share/unirank-news-host/tmp
+ReadWritePaths=%h/.local/share/unirank-news-host/tmp %h/.local/share/unirank/agent-250/runtime/index %h/.local/share/unirank/agent-250/runtime/harness/news
+ExecStopPost=%h/.local/share/unirank/agent-250/venv/bin/python -B %h/.local/share/unirank-news-host/check.py cleanup
+ExecStartPre=%h/.local/share/unirank/agent-250/venv/bin/python -B %h/.local/share/unirank-news-host/check.py translator
+ExecStart=%h/.local/share/unirank/agent-250/venv/bin/python -B -u -m infra.harness.service run news
+Restart=on-failure
+RestartSec=20
+KillMode=mixed
+TimeoutStopSec=20min
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ReadWritePaths=%h/project/unirank-news/backend/news/data %h/.local/share/unirank-news-host/locks
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LimitCORE=0
+MemoryHigh=4G
+MemoryMax=5G
+TasksMax=1024
+
+[Install]
+WantedBy=default.target

@@ -4,7 +4,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -100,6 +102,91 @@ def validate_delta(data):
     require(len({v["at"] for v in data.values()}) == 1, "mixed snapshots")
 
 
+def validate_news(data):
+    required = {"at", "news_discovery"}
+    optional = {"news_slots", "workflow", "workers", "translation_slots", "aggregate_active"}
+    require(isinstance(data, dict) and required <= data.keys() <= required | optional, "news keys")
+
+    def number(n):
+        return type(n) is int and 0 <= n < 2**53
+
+    def counters(row, fields, nullable=()):
+        require(isinstance(row, dict) and set(row) == set(fields.split()) and
+                all(number(n) or (n is None and k in nullable) for k, n in row.items()), "news counters")
+
+    require(number(data["at"]), "news timestamp")
+    counters(data["news_discovery"], "tasks backlog ok anomalies heartbeat last", {"heartbeat", "last"})
+    if "news_slots" in data:
+        counters(data["news_slots"], "active")
+    if "workers" in data:
+        counters(data["workers"], "collector translator")
+        require(max(data["workers"].values()) <= 1, "worker state")
+    if "aggregate_active" in data:
+        require(number(data["aggregate_active"]) and data["aggregate_active"] <= 1, "aggregate state")
+    if "translation_slots" in data:
+        slots = data["translation_slots"]
+        require("workers" in data and "news_slots" in data and isinstance(slots, list)
+                and len(slots) <= min(128, data["news_slots"]["active"])
+                and all(k in ("title", "summary") for k in slots), "translation slots")
+    if "workflow" not in data:
+        return
+    flow = data["workflow"]
+    fields = "total completed sources failed coverageAt backlog retries active calls meteredCalls tokens"
+    groups = {"current": ("running",), "queued": ("queued",),
+              "recent": ("done", "failed", "quarantined", "deferred", "interrupted")}
+    require(isinstance(flow, dict) and set(flow) == set(fields.split()) | groups.keys() |
+            {"state", "hours", "tokenHours"} and
+            flow["state"] in ("running", "stopped", "queued", "backoff", "idle"), "discovery workflow")
+    counters({k: flow[k] for k in fields.split()}, fields, {"tokens"})
+    for key in ("hours", "tokenHours"):
+        bins = flow[key]
+        require(isinstance(bins, list) and len(bins) == 24 and
+                all(number(v) or (key == "tokenHours" and v is None) for v in bins), "hour bins")
+    for name, results in groups.items():
+        rows = flow[name]
+        live = name == "current"
+        require(isinstance(rows, list) and len(rows) <= (128 if live else 3), "task count")
+        for row in rows:
+            require(isinstance(row, dict) and set(row) == ({"school", "at", "result", "until"} if live
+                    else {"school", "at", "result"}) and isinstance(row["school"], str)
+                    and re.fullmatch(r"Q[1-9]\d{0,15}", row["school"], re.ASCII)
+                    and row["result"] in results and (row["at"] is None if name == "queued" else number(row["at"]))
+                    and (not live or number(row["until"])), "discovery task")
+    require(flow["active"] == len(flow["current"]) and flow["meteredCalls"] <= flow["calls"]
+            and max(flow["completed"], flow["sources"]) <= flow["total"], "discovery totals")
+
+
+def merge_news(doc, labels, data, collect):
+    at = data["at"]
+    doc["discovery"] = dict(data["news_discovery"], at=at)
+    if "news_slots" in data:
+        doc["slots"] = dict(data["news_slots"], at=at)
+    for name, running in data.get("workers", {}).items():
+        doc[name] = dict(at=at, running=running)
+    if "aggregate_active" in data and "heartbeat" in doc["news-aggregate"]:
+        aggregate = doc["news-aggregate"]
+        aggregate["active"] = data["aggregate_active"]
+        aggregate["heartbeat"] = min(aggregate["heartbeat"], at)
+    if "workflow" in data:
+        flow = doc["workflows"]["discovery"] = dict(data["workflow"], at=at)
+        try:
+            with collect.readonly(collect.NEWS / "discovery.sqlite") as db:
+                for item in flow["current"] + flow["queued"] + flow["recent"]:
+                    qid = item["school"]
+                    row = db.execute("SELECT zh,en FROM discovery_roster WHERE qid=?", (qid,)).fetchone()
+                    if row:
+                        labels[qid] = list(row)
+        except sqlite3.Error:
+            print("news labels unavailable", file=sys.stderr)
+    tr = doc["workflows"]["translation"]
+    if "translation_slots" in data and "enqueued" in tr:
+        current = [dict(kind=k, result="running") for k in data["translation_slots"]]
+        tr.update(current=current, active=len(current), at=at,
+                  state="stopped" if not doc["translator"]["running"] else "running" if current else
+                  "queued" if tr["enqueued"] else "backoff" if tr["retries"] else
+                  "attention" if tr["failed"] or tr["reviewTotal"] else "idle")
+
+
 def validate_public(folder):
     snapshot = json.loads(direct(folder / "snapshot.json").read_bytes())
     require(all(isinstance(snapshot.get(k), dict) for k in REQUIRED), "public fields")
@@ -155,21 +242,35 @@ def collect_227(inbox, public, now):
         doc["wiki"] = delta["wiki"]
         for key in ("ranking", "refresh"):
             doc["workflows"][key] = delta[key]
+    news = inbox.with_name("news-229.json")
+    if news.exists():
+        try:
+            data = json.loads(direct(news).read_bytes())
+            validate_news(data)
+        except (ValueError, OSError):
+            print("invalid news inbox", file=sys.stderr)
+        else:
+            merge_news(doc, labels, data, collect)
     with tempfile.TemporaryDirectory(dir=public.parent) as tmp:
         stage = Path(tmp)
         collect.save_snapshot(stage / "snapshot.json", doc, labels)
         publish(stage, public)
 
 
-def receive(data, inbox):
-    validate_delta(data)
-    require(-5 <= time.time() - data["wiki"]["at"] <= 120, "stale transfer")
+def receive(data, inbox, news=False):
+    validate = validate_news if news else validate_delta
+
+    def stamp(item):
+        return item["at"] if news else item["wiki"]["at"]
+
+    validate(data)
+    require(-5 <= time.time() - stamp(data) <= 120, "stale transfer")
     if inbox.exists():
-        require(json.loads(inbox.read_bytes())["wiki"]["at"] <= data["wiki"]["at"], "old transfer")
+        require(stamp(json.loads(inbox.read_bytes())) <= stamp(data), "old transfer")
     with tempfile.TemporaryDirectory(dir=inbox.parent) as tmp:
         stage = Path(tmp) / "snapshot.json"
         stage.write_text(json.dumps(data, allow_nan=False))
-        validate_delta(json.loads(stage.read_bytes()))
+        validate(json.loads(stage.read_bytes()))
         stage.replace(inbox)
 
 
@@ -178,6 +279,7 @@ def main(argv=None):
     mode(p)
     action = p.add_mutually_exclusive_group()
     action.add_argument("--receive", action="store_true")
+    action.add_argument("--receive-news", action="store_true")
     action.add_argument("--collector", type=Path)
     action.add_argument("--source-public", type=Path)
     p.add_argument("--target-public", type=Path, default=STATE / "public")
@@ -195,6 +297,9 @@ def main(argv=None):
             collect_227(args.inbox, direct(args.target_public), now)
         else:
             validate_delta(json.loads(args.inbox.read_bytes()))
+            news = args.inbox.with_name("news-229.json")
+            if news.exists():
+                validate_news(json.loads(direct(news).read_bytes()))
             validate_public(args.target_public)
     elif args.source_public:
         src = direct(args.source_public)
@@ -208,11 +313,20 @@ def main(argv=None):
                         shutil.copyfile(direct(src / name), stage / name)
                 publish(stage, dst)
         print(json.dumps(sorted(doc)))
-    elif args.receive:
-        data = json.loads(sys.stdin.buffer.read(65537))
-        validate_delta(data)
+    elif args.receive or args.receive_news:
+        raw = sys.stdin.buffer.read(65537)
+        require(len(raw) <= 65536, "oversized transfer")
+        data = json.loads(raw)
+        if args.receive_news:
+            validate_news(data)
+            if args.inbox == INBOX:
+                args.inbox = INBOX.with_name("news-229.json")
+            require(args.inbox.name == "news-229.json", "news inbox")
+        else:
+            validate_delta(data)
+            require(args.inbox.name != "news-229.json", "wiki inbox")
         if args.apply:
-            receive(data, direct(args.inbox))
+            receive(data, direct(args.inbox), args.receive_news)
     else:
         require(args.queue_db and args.refresh, "missing queue or refresh")
         data = sample(args.events, args.queue_db, args.refresh, args.rosters, now)

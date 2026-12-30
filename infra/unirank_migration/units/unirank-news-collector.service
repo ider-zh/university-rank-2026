@@ -1,0 +1,39 @@
+[Unit]
+Description=UniRank news collector
+After=network-online.target unirank-wiki-proxy-tunnel.service
+Wants=unirank-wiki-proxy-tunnel.service
+StartLimitIntervalSec=0
+ConditionPathExists=%h/.local/share/unirank-news-host/collector.enabled
+
+[Service]
+Type=exec
+WorkingDirectory=%h/.local/share/unirank-news-host/runtime-229
+EnvironmentFile=%h/.config/unirank/wiki-proxy.env
+Environment=NEWS_DB=%h/project/unirank-news/backend/news/data/news.sqlite
+Environment=NEWS_STATE_DB=%h/project/unirank-news/backend/news/data/discovery.sqlite
+Environment=NEWS_ROSTER=%h/.local/share/unirank/rosters/current/inputs/published.json
+Environment=NEWS_HOST=1
+UnsetEnvironment=NODE_OPTIONS NODE_PATH NEWS_AGGREGATE_ENABLED
+Environment=NEWS_REVIEW=approved
+InaccessiblePaths=%h/.local/share/unirank-oc
+ExecStartPre=%h/.local/share/unirank/agent-250/venv/bin/python -B %h/.local/share/unirank-news-host/check.py collector
+ExecStart=/usr/bin/flock -n -F %h/.local/share/unirank-news-host/locks/collector %h/.local/share/unirank-news-host/bin/node --max-old-space-size=512 backend/news/refresh.mjs loop
+Restart=on-failure
+RestartSec=20
+KillMode=mixed
+TimeoutStopSec=5min
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+ReadWritePaths=%h/project/unirank-news/backend/news/data %h/.local/share/unirank-news-host/locks
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LimitCORE=0
+MemoryHigh=1G
+MemoryMax=1536M
+TasksMax=128
+
+[Install]
+WantedBy=default.target
