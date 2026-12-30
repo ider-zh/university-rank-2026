@@ -1,4 +1,4 @@
-"""A separate, pinned first-20 experiment. Never mutates public scores or older batches."""
+"""Run one pinned Research batch. Never mutates public scores or older batches."""
 
 import argparse
 import os
@@ -39,7 +39,11 @@ def main():
     ap.add_argument("--promote-counts", help="only publish the checked digest from export")
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--root", type=Path, required=True)
+    ap.add_argument("--offset", type=int)
+    ap.add_argument("--size", type=int)
     args = ap.parse_args()
+    if args.action != "prepare" and (args.offset is not None or args.size is not None):
+        ap.error("--offset and --size apply only to prepare")
     root = args.root.resolve(strict=True)
     require(root == args.root.absolute() and root.is_dir(), "indirect batch")
     if args.action == "index":
@@ -50,7 +54,8 @@ def main():
     if args.action == "prefix":
         from .inference import settled_prefix
 
-        print(encode(settled_prefix(root, int(args.qid or 20))))
+        through = int(args.qid) if args.qid else len(pin(root)["schools"])
+        print(encode(settled_prefix(root, through)))
         return
     if args.action == "export":
         return execute(root, args)
@@ -90,7 +95,7 @@ def execute(root, args):
         print(encode(export(root, args.promote_counts)))
         return
     if args.action == "prepare":
-        cohort = pin(root, verify=True)
+        cohort = pin(root, verify=True, offset=args.offset, size=args.size)
         print(encode({k: cohort[k] for k in ("selectionSha256", "orderSha256")}))
         return
 

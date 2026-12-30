@@ -1,13 +1,12 @@
 """Read the signed-off seed order. No sorting, popularity filters or replacement schools."""
 
-import gzip
 import os
 import re
 import sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from backend.ranking.rosters.roster_client import decode, read_bundle, require, seed_catalog, verified
+from backend.ranking.rosters.roster_client import decode, read_bundle, require, seed_records
 from ..store import digest, encode
 from ..tools import Fault
 from ..web import safe
@@ -69,16 +68,46 @@ def named(row, item):
     }
 
 
-def make_plan(rosters=None, queue=None):
+def remaining_pool_chunks(bundle, completed_qids, size=FIRST) -> list[tuple[int, int]]:
+    """Return contiguous slices of the original file, splitting at every completed QID."""
+    require(type(size) is int and size > 0, "chunk size")
+    completed = set(completed_qids)
+    chunks = []
+    records = seed_records(bundle)
+    start = 0
+    for i, q in enumerate(records):
+        if q in completed:
+            if i > start:
+                chunks.append((start, i - start))
+            start = i + 1
+        elif i + 1 - start == size:
+            chunks.append((start, size))
+            start = i + 1
+    if start < len(records):
+        chunks.append((start, len(records) - start))
+    return chunks
+
+
+def pool_chunks(bundle, size=FIRST) -> list[tuple[int, int]]:
+    return remaining_pool_chunks(bundle, (), size)
+
+
+def _chunk_length(total, offset, size):
+    require(type(total) is int and type(offset) is int and 0 <= offset < total, "chunk offset")
+    require(type(size) is int and size > 0, "chunk size")
+    length = min(size, total - offset)
+    if (offset, size) == (0, FIRST):
+        require(length == FIRST, "wrong prefix")
+    return length
+
+
+def make_plan(rosters=None, queue=None, *, offset=0, size=FIRST):
     bundle = read_bundle(Path(rosters or os.environ["UNIRANK_ROSTER_ROOT"]))
     queue = queue or os.environ["RESEARCH_QUEUE"]
     release, manifest, period = bundle
-    # seed_catalog validates the whole file, every distinct QID and the membership digest.
-    catalog = seed_catalog(bundle)
-    raw = verified(bundle, period["file"])
-    rows = [decode(line) for line in gzip.decompress(raw).splitlines()[:FIRST]]
-    ids = [row["qid"] for row in rows]
-    require(len(ids) == FIRST and ids == list(catalog)[:FIRST], "wrong prefix")
+    catalog = seed_records(bundle)
+    length = _chunk_length(period["count"], offset, size)
+    ids = list(catalog)[offset:offset + length]
     db = sqlite3.connect(Path(queue).resolve(strict=True).as_uri() + "?mode=ro", uri=True)
     try:
         db.execute("PRAGMA query_only=1")
@@ -86,8 +115,8 @@ def make_plan(rosters=None, queue=None):
         require(db.execute("PRAGMA query_only").fetchone() == (1,), "read only")
         actual = [
             db.execute(
-                """SELECT body FROM inputs WHERE qid=? AND qid IN
-                                (SELECT qid FROM university_seeds)""",
+                """SELECT body FROM inputs WHERE qid=? AND EXISTS
+                   (SELECT 1 FROM university_seeds s WHERE s.qid=inputs.qid)""",
                 (qid,),
             ).fetchone()
             for qid in ids
@@ -96,7 +125,8 @@ def make_plan(rosters=None, queue=None):
     finally:
         db.close()
     schools = [
-        dict(named(r, decode(value[0])), position=i) for i, (r, value) in enumerate(zip(rows, actual), 1)
+        dict(named(catalog[q], decode(value[0])), position=i)
+        for i, (q, value) in enumerate(zip(ids, actual, strict=True), 1)
     ]
     plan = {
         "schema": VERSION,
@@ -109,6 +139,8 @@ def make_plan(rosters=None, queue=None):
         "orderSha256": digest(ids),
         "schools": schools,
     }
+    if (offset, size) != (0, FIRST):
+        plan.update(offset=offset, size=size)
     return dict(plan, selectionSha256=digest(plan))
 
 
@@ -116,28 +148,35 @@ def validate(plan):
     require(plan.get("schema") == VERSION and plan.get("source") == "university_seeds", "source")
     base = {key: v for key, v in plan.items() if key != "selectionSha256"}
     require(plan.get("selectionSha256") == digest(base), "selection digest")
+    require(("offset" in plan) == ("size" in plan), "chunk fields")
+    length = _chunk_length(plan["count"], plan.get("offset", 0), plan.get("size", FIRST))
     rows = plan["schools"]
-    require([r["position"] for r in rows] == list(range(1, FIRST + 1)), "order")
+    require(len(rows) == length and all(type(r["position"]) is int and r["position"] == i
+                                        for i, r in enumerate(rows, 1)), "order")
     ids = [r["qid"] for r in rows]
     require(
-        len(set(ids)) == FIRST
-        and all(re.fullmatch(r"Q[1-9][0-9]*", q) for q in ids)
+        all(isinstance(q, str) and re.fullmatch(r"Q[1-9][0-9]*", q) for q in ids)
+        and len(set(ids)) == length
         and digest(ids) == plan["orderSha256"],
         "selected identifiers",
     )
     return plan
 
 
-def pin(root, *, verify=False, rosters=None, queue=None):
+def pin(root, *, verify=False, rosters=None, queue=None, offset=None, size=None):
     file = Path(root) / "selection.json"
     if not file.exists():
         require(verify, "input not pinned")
-        plan = validate(make_plan(rosters, queue))
+        plan = validate(make_plan(rosters, queue, offset=0 if offset is None else offset,
+                                  size=FIRST if size is None else size))
         file.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
         with file.open("xb") as target:
             target.write((encode(plan) + "\n").encode())
         return plan
     plan = validate(decode(file.read_bytes()))
+    start, limit = plan.get("offset", 0), plan.get("size", FIRST)
+    require((offset is None or offset == start) and (size is None or size == limit),
+            "chunk changed, preserve previous batch")
     if verify:
-        require(plan == make_plan(rosters, queue), "seed changed, preserve previous batch")
+        require(plan == make_plan(rosters, queue, offset=start, size=limit), "seed changed, preserve previous batch")
     return plan
