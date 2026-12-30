@@ -36,7 +36,7 @@ def project_evidence(space, projection, classes, output, cli):
     COPY (SELECT s.statement_id, s.rank FROM wd.statements s SEMI JOIN med m
         ON s.statement_id=m.statement_id AND s.entity_id=m.qid AND s.property_id=m.property_id
            AND s.datavalue_json=m.datavalue_json
-        WHERE s.property_id IN ('P31','P17','P749','P361','P1366','P576','P571','P856')
+        WHERE s.property_id IN ('P31','P17','P749','P361','P1366','P576','P7888','P582','P571','P856')
           AND s.rank IN ('normal','preferred') AND s.snaktype='value' ORDER BY s.statement_id)
         TO {path('medical-ranks.parquet')};
     COPY (SELECT entity_id AS qid, language, text FROM wd.terms SEMI JOIN ids ON entity_id=qid

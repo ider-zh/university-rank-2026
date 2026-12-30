@@ -65,8 +65,9 @@ def assemble(db, projection, extra, output, inputs, day, scope, taxonomy):
 
     medical_ranks = dict(rows(extra, "medical-ranks"))
     claims = evidence.lifecycle_claims(db, extra)
-    active = {sid for sid, r in claims.items() if r["prop"] in ("P576", "P1366", "P31")
-              and r["rank"] in lifecycle.ACTIVE and r["snak"] == "value"}
+    audited = lifecycle.END | {"P582"}
+    active = {sid for sid, r in claims.items() if r["prop"] in audited or r["prop"] == "P31"
+              if r["rank"] in lifecycle.ACTIVE and r["snak"] == "value"}
     by_qid, births = defaultdict(list), defaultdict(list)
 
     def birth(q, data):
@@ -98,9 +99,10 @@ def assemble(db, projection, extra, output, inputs, day, scope, taxonomy):
                 parents[q].add(target)
             elif prop == "P571":
                 birth(q, json.loads(value))
-            if prop in ("P576", "P1366") or (prop == "P31" and target in lifecycle.DEFUNCT):
+            if prop in audited or (prop == "P31" and target in lifecycle.DEFUNCT):
+                require(sid in active, "unmatched lifecycle statement")
                 row = claims[sid]
-                require(sid in active and (row["q"], row["prop"], row["rank"], row["data"])
+                require((row["q"], row["prop"], row["rank"], row["data"])
                         == (q, prop, rank, json.loads(value)), "changed lifecycle statement")
                 active.remove(sid)
     require(schools and not active and not medical_ranks and by_qid.keys() <= schools.keys(),

@@ -58,6 +58,7 @@ class PoolTest(unittest.TestCase):
         raw = pack(dict(id="Q5", claims={"P1366": [dict(id=sid, rank="normal",
             mainsnak=dict(datavalue=qid(2)), qualifiers=qual("P518", qid(7)))]}))
         claim("Q6", "P31", qid(494230), "preferred")
+        claim("Q6", "P582", time("+2027-01-01"))
         claim("Q7", "P5242", dict(value="id"))
         claim("Q8", "P31", qid(3918), "deprecated")
         claim("Q9", "P279", qid(3918))
@@ -114,6 +115,18 @@ class PoolTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "corrupt raw entity"):
             self.build(self.root / "pool", date(2026, 12, 30))
         self.assertFalse((self.root / "pool").exists())
+
+    def test_missing_lifecycle_facts_in_either_pool(self):
+        self.fixture()
+        for prop in ("P7888", "P582"):
+            with self.subTest(prop=prop):
+                with duckdb.connect(str(self.space / "query.duckdb")) as db:
+                    db.execute("UPDATE statements SET rank='deprecated' WHERE property_id=?", [prop])
+                with self.assertRaisesRegex(ValueError, "incomplete lifecycle projection"):
+                    self.build(self.root / prop, date(2026, 12, 30))
+                self.assertFalse((self.root / prop).exists())
+                with duckdb.connect(str(self.space / "query.duckdb")) as db:
+                    db.execute("UPDATE statements SET rank='normal' WHERE property_id=?", [prop])
 
     def test_unit_and_independent_campus(self):
         profile = dict(instance_of=["Q3918"], en_description="campus of a public university")
