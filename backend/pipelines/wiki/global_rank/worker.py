@@ -6,6 +6,8 @@ import sys
 import time
 import traceback
 
+from backend.ranking.rosters import bind, roster_client
+
 from ..adapters import MissingPage, RateLimited, SettlementPending
 from ..status_events import BatchEvents
 from . import lifecycle
@@ -29,6 +31,14 @@ def state(c, k, default="0"):
 
 def put(c, k, v):
     c.execute("insert or replace into control values(?,?)", (k, str(v)))
+
+
+def initialize_pool(c):
+    check(not c.in_transaction, "pool initialization requires an idle connection")
+    bundle = roster_client.read_seed_bundle()
+    with c:
+        c.execute("BEGIN IMMEDIATE")
+        bind.bind(c, bundle)
 
 
 def start():
@@ -58,6 +68,7 @@ def start():
     lifecycle.audit(c, (ROOT / "life133/accepted.sha256").read_text().strip())
     if not canary:
         check((ROOT / "accepted").read_text().strip() == state(c, "input"), "canary gate")
+    initialize_pool(c)
     with c:
         # flock guarantees any previous queue owner has exited.
         c.execute("update jobs set state='queued',reason='resume',next=0 where state='running'")

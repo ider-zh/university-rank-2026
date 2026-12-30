@@ -99,6 +99,21 @@ class ReaderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"unapproved"):
             rc.eligible_refresh(self.items,self.ranking,self.path)
 
+    def test_shared_refresh_and_seed_pool_coexist(self):
+        from seed_pool_test import release
+
+        seeds = self.path / "seeds"
+        release(seeds, self.ids, {"2000-01-01": ["Q10"]})
+        with patch.dict(os.environ, UNIRANK_ROSTER_ROOT=str(self.path), UNIRANK_SEED_BUNDLE=str(seeds)):
+            self.assertEqual(monitor.live(self.path)[0], self.folder)
+            self.assertEqual(rc.eligible_refresh(self.items, self.ranking, self.path),
+                             [self.items[0], self.items[2]])
+            self.assertEqual(rc.research_catalog(), {"Q10": {"Q10"}})
+            self.assertEqual(rc.research_catalog(self.path), {"Q2": {"Two"}, "Q7": {"Seven"}})
+        with patch.dict(os.environ, UNIRANK_SEED_BUNDLE=str(self.path)):
+            with self.assertRaisesRegex(ValueError, "seed-only"):
+                rc.read_seed_bundle()
+
     def test_refresh_checks_only_the_effective_seed_file(self):
         periods = self.doc["university_seeds"] = {}
         for day, ids in (("2026-12-20", ["Q7", "Q2"]), ("2026-12-21", ["Q2"]), ("2026-12-22", ["Q10", "Q7"])):

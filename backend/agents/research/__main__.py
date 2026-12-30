@@ -56,7 +56,7 @@ def main():
         parser.error("--root is required for workspace operations")
     if args.command == "pending":
         return dict(state="inspected", pending=inspect(args.root))
-    schools = research_catalog(Path(os.environ["UNIRANK_ROSTER_ROOT"])) if args.command in {"receive", "resolve", "project"} else {}
+    schools = research_catalog() if args.command in {"receive", "resolve", "project"} else {}
     store = Store(args.root, schools)
     try:
         if args.command == "reconcile":

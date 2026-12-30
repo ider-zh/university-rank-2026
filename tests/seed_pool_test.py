@@ -2,12 +2,14 @@ import gzip
 import json
 import os
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from backend.pipelines.wiki.global_rank import lifecycle
+from backend.pipelines.wiki.global_rank import lifecycle, pool_dispatch
 from backend.pipelines.wiki.global_rank.pool_dispatch import claim_pool_job, next_pool_job, pool_backlog
 from backend.ranking.rosters import bind, monitor, roster_client as rc
 
@@ -131,7 +133,8 @@ class SeedPoolTests(PoolFixture):
             count=10, completed=2, queued=4, outside_queued=2,
             by_state_reason={("value", ""): 1, ("empty", ""): 1, ("held", ""): 1, ("no_page", ""): 1,
                              ("failed", "timeout"): 1, ("failed", ""): 1, ("queued", ""): 4}))
-        with patch.dict(os.environ, UNIRANK_ROSTER_ROOT=str(self.root), STATUS_RANKING_QUEUE="queue.db"), \
+        with patch.dict(os.environ, UNIRANK_ROSTER_ROOT=str(self.root / "shared"),
+                        UNIRANK_SEED_BUNDLE=str(self.bundle[0]), STATUS_RANKING_QUEUE="queue.db"), \
              patch.object(rc, "day_now", return_value="2026-12-31"):
             status = monitor.ranking(10, lambda path: c, self.root, "active", lambda *a, **kw: {}, lambda *a: [])
         self.assertEqual((status["total"], status["backlog"], status["allTokens"]), (10, 4, 7))
@@ -150,6 +153,9 @@ class PoolDispatchTests(PoolFixture):
     def setUp(self):
         super().setUp()
         bind.install_pool_schema(self.db, self.bundle)
+
+    def test_standalone_dispatch_needs_only_stdlib(self):
+        subprocess.run([sys.executable, "-I", "-S", pool_dispatch.__file__], cwd=self.root, check=True)
 
     def test_due_order_blocks_and_stale_claims(self):
         c = self.db

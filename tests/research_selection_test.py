@@ -39,6 +39,29 @@ class SelectionTests(unittest.TestCase):
         env.start()
         self.addCleanup(env.stop)
 
+    def test_dedicated_root_release_and_explicit_override(self):
+        release_path = self.bundle[0]
+        root = release_path.parent.parent
+        expected = selection.make_plan()
+        for path in (root, release_path):
+            with patch.dict(os.environ, UNIRANK_ROSTER_ROOT=str(self.batch), UNIRANK_SEED_BUNDLE=str(path)):
+                self.assertEqual(selection.make_plan(), expected)
+                self.assertEqual(selection.pool_chunks(), [(0, 20), (20, 20), (40, 5)])
+                self.assertEqual(list(rc.research_catalog()), self.ids)
+            with patch.dict(os.environ, UNIRANK_SEED_BUNDLE=""):
+                with self.assertRaisesRegex(ValueError, "empty seed bundle"):
+                    selection.make_plan()
+                self.assertEqual(selection.make_plan(rosters=path), expected)
+                self.assertEqual(selection.pool_chunks(rosters=path)[-1], (40, 5))
+                self.assertEqual(selection.remaining_pool_chunks(rosters=path, completed_qids=self.ids[:40]),
+                                 [(40, 5)])
+        with patch.dict(os.environ, UNIRANK_SEED_BUNDLE=str(self.batch)):
+            with self.assertRaises(FileNotFoundError):
+                selection.make_plan()
+        (release_path / "manifest.json").write_bytes(b"{}")
+        with self.assertRaisesRegex(ValueError, "manifest digest"):
+            selection.make_plan(rosters=release_path)
+
     def test_original_selection_bytes_and_verified_pin(self):
         path, doc, period = self.bundle
         ids = self.ids[:20]

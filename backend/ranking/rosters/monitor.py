@@ -6,7 +6,7 @@ import re
 from collections import Counter
 
 from .bind import check_pool_views
-from .roster_client import read_bundle, verified, decode, require, membership
+from .roster_client import read_bundle, read_seed_bundle, verified, decode, require, membership
 
 
 def live(root):
@@ -38,7 +38,7 @@ def rank_scope(connection, bundle):
 
 
 def ranking(now, readonly, root, unit, task, history):
-    b = live(root)
+    b = read_seed_bundle() if "UNIRANK_SEED_BUNDLE" in os.environ else live(root)
     cutoff = (now//3600-23)*3600
     with readonly(Path(os.environ["STATUS_RANKING_QUEUE"])) as db:
         if b[1].get("scope") == "university_seeds":

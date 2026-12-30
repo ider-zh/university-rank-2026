@@ -6,7 +6,7 @@ import sqlite3
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from backend.ranking.rosters.roster_client import decode, read_bundle, require, seed_records
+from backend.ranking.rosters.roster_client import decode, read_seed_bundle, require, seed_records
 from ..store import digest, encode
 from ..tools import Fault
 from ..web import safe
@@ -68,9 +68,12 @@ def named(row, item):
     }
 
 
-def remaining_pool_chunks(bundle, completed_qids, size=FIRST) -> list[tuple[int, int]]:
+def remaining_pool_chunks(bundle=None, completed_qids=(), size=FIRST, *, rosters=None) -> list[tuple[int, int]]:
     """Return contiguous slices of the original file, splitting at every completed QID."""
     require(type(size) is int and size > 0, "chunk size")
+    require(bundle is None or rosters is None, "multiple seed sources")
+    if bundle is None:
+        bundle = read_seed_bundle(rosters)
     completed = set(completed_qids)
     chunks = []
     records = seed_records(bundle)
@@ -88,8 +91,8 @@ def remaining_pool_chunks(bundle, completed_qids, size=FIRST) -> list[tuple[int,
     return chunks
 
 
-def pool_chunks(bundle, size=FIRST) -> list[tuple[int, int]]:
-    return remaining_pool_chunks(bundle, (), size)
+def pool_chunks(bundle=None, size=FIRST, *, rosters=None) -> list[tuple[int, int]]:
+    return remaining_pool_chunks(bundle, (), size, rosters=rosters)
 
 
 def _chunk_length(total, offset, size):
@@ -102,7 +105,7 @@ def _chunk_length(total, offset, size):
 
 
 def make_plan(rosters=None, queue=None, *, offset=0, size=FIRST):
-    bundle = read_bundle(Path(rosters or os.environ["UNIRANK_ROSTER_ROOT"]))
+    bundle = read_seed_bundle(rosters)
     queue = queue or os.environ["RESEARCH_QUEUE"]
     release, manifest, period = bundle
     catalog = seed_records(bundle)

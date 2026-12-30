@@ -1,3 +1,4 @@
+import os
 import sqlite3
 import tempfile
 import unittest
@@ -10,6 +11,33 @@ from seed_pool_test import PoolFixture, release
 
 
 class WorkerTests(PoolFixture):
+    def test_startup_installs_and_syncs_only_the_dedicated_pool(self):
+        c = self.db
+        with self.assertRaisesRegex(ValueError, "idle connection"):
+            worker.initialize_pool(c)
+        self.assertTrue(c.in_transaction)
+        c.commit()
+        before = self.snapshot()
+        for source, day, count in ((self.root, "2026-12-31", 10), (self.bundle[0], "2027-03-01", 9)):
+            with patch.dict(os.environ, UNIRANK_SEED_BUNDLE=str(source),
+                            UNIRANK_ROSTER_ROOT=str(self.root / "shared")), patch.object(rc, "day_now", return_value=day):
+                worker.initialize_pool(c)
+                self.assertFalse(c.in_transaction)
+                self.assertEqual(bind.check_views(c, rc.read_seed_bundle()), count)
+                self.assertEqual(self.snapshot(), before)
+        with patch.dict(os.environ, UNIRANK_ROSTER_ROOT=str(self.root)), \
+             patch.object(rc, "day_now", return_value="2026-12-31"):
+            os.environ.pop("UNIRANK_SEED_BUNDLE", None)
+            worker.initialize_pool(c)
+            self.assertEqual(bind.check_views(c, self.bundle), 10)
+        with c:
+            c.execute("UPDATE jobs SET site=0 WHERE qid='Q3'")
+        with patch.dict(os.environ, UNIRANK_SEED_BUNDLE=str(self.root)), \
+             patch.object(rc, "day_now", return_value="2027-03-01"), self.assertRaisesRegex(ValueError, "membership"):
+            worker.initialize_pool(c)
+        self.assertFalse(c.in_transaction)
+        self.assertEqual(c.execute("SELECT count(*) FROM unirank_seed_pool").fetchone(), (10,))
+
     def test_consume_skips_bad_inputs_and_finishes_with_outside_queue(self):
         c = self.db
         bind.install_pool_schema(c, self.bundle)

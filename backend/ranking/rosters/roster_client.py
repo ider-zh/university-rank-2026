@@ -48,11 +48,33 @@ def read_bundle(root=ROOT, day=None):
     parent = (root / "releases").resolve(strict=True)
     base = (root / "current").resolve(strict=True)
     require(base.parent == parent, "foreign release")
+    return _read_release(base, day)
+
+
+def _read_release(base, day):
     raw = (base / "manifest.json").read_bytes()
     require(base.name == digest(raw), "manifest digest")
     doc = decode(raw)
     require(doc["schema"] == "unirank-rosters-v1", "unsupported format")
     return base, doc, effective_period(doc, day if day is not None else day_now())
+
+
+def read_seed_bundle(rosters=None, day=None):
+    """Only pool consumers opt into the dedicated release or roster root."""
+    dedicated = rosters is None and "UNIRANK_SEED_BUNDLE" in os.environ
+    if dedicated:
+        rosters = os.environ["UNIRANK_SEED_BUNDLE"]
+    elif rosters is None:
+        rosters = os.environ.get("UNIRANK_ROSTER_ROOT", ROOT)
+    require(rosters, "empty seed bundle path")
+    path = Path(rosters).expanduser()
+    if (path / "manifest.json").is_file():
+        bundle = _read_release(path.resolve(strict=True), day)
+    else:
+        bundle = read_bundle(path, day)
+    if dedicated:
+        require(bundle[1].get("scope") == "university_seeds", "seed-only release required")
+    return bundle
 
 
 def effective_period(doc, day):
@@ -89,8 +111,8 @@ def seed_catalog(bundle):
     return {q: set(row["aliases"]) for q, row in seed_records(bundle).items()}
 
 
-def research_catalog(root=ROOT):
-    return seed_catalog(read_bundle(root))
+def research_catalog(root=None):
+    return seed_catalog(read_seed_bundle(root))
 
 
 def eligible_refresh(items, ranking, root=ROOT):
