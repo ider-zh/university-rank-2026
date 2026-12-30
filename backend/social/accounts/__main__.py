@@ -1,4 +1,4 @@
-"""Offline runner. Only the separately pinned review ledger can authorize publication."""
+"""Offline runner with separate human and Agent review ledgers."""
 import argparse
 import os
 import time
@@ -12,6 +12,7 @@ from backend.ranking.rosters.build import pack
 from backend.ranking.rosters.roster_client import decode, digest, require
 from backend.status.metrics import event
 
+from .agent import apply_reviews
 from .review import RULES, VIDEO, adjudicate, projection, stamp
 from .sources import import_evidence, roster
 
@@ -56,6 +57,12 @@ def build(args):
     summary.update(audit)
     history = decisions(args.reviews, os.getenv("UNIRANK_SOCIAL_REVIEW_SHA256"))
     rows = adjudicate(accounts, now, args.batch, history)
+    if args.agent_reviews:
+        pin = os.getenv("UNIRANK_SOCIAL_AGENT_SHA256")
+        records = decisions(args.agent_reviews, pin)
+        apply_reviews(rows, accounts, history, records, now)
+        summary.update(agent_review_sha256=pin, agent_decisions=len(records),
+                       agent_verified=sum(r.get("verification_method") == "agent" for r in rows))
     public = list(projection(rows))
     pending = [r for r in rows if r["status"] in ("candidate", "conflict")]
     strong = [r for r in pending if r["required_reviews"] == 1 and not r["reasons"]]
@@ -129,4 +136,5 @@ if __name__ == "__main__":
     parser.add_argument("--batch", required=True)
     parser.add_argument("--as-of", required=True)
     parser.add_argument("--reviews", type=Path)
+    parser.add_argument("--agent-reviews", type=Path)
     print(pack(run(parser.parse_args())).decode())
