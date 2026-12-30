@@ -90,7 +90,7 @@ export async function checkMedia(page,go,media) {
       await page.waitForSelector('#videos li:nth-child(4)');
       await page.waitForSelector('[data-social] button');
       await page.waitForSelector('#news');
-      await page.waitForSelector('[data-alumni]');
+      assert.equal(await page.$('[data-alumni]'),null);
       assert.equal(await page.$eval('#videos-title',el=>el.textContent),title);
       assert.equal(await page.$$eval('[data-social] button',els=>els.length),6);
       assert.equal(await page.$$eval('#videos li',els=>els.length),4);
@@ -158,7 +158,7 @@ export async function checkMedia(page,go,media) {
     await page.waitForSelector('#videos',{hidden:true});
     await page.waitForSelector('[data-social]',{hidden:true});
     assert(await page.$('#news'));
-    assert(await page.$('[data-alumni]'));
+    assert.equal(await page.$('[data-alumni]'),null);
     if (mode!=='timeout') {
       media.mode='ready';
       await page.evaluate(()=>window.dispatchEvent(new Event('unirank:refresh')));
@@ -175,14 +175,14 @@ async function articleSample() {
     const digest=createHash('sha256').update(await readFile(join(root,'accounts/agent-255/accounts/accounts.jsonl'))).digest('hex');
     assert.equal(digest,'3dd7fd2ff0b2411b120ef268dd77d6d899c378c71742c6f38584a8e5b7a6cdc3');
     const approved = await rows('accounts/agent-255/accounts/public.jsonl');
-    const school = (await rows('video/final/videos.jsonl')).find(a=>a.qid==='Q39913');
+    const school = (await rows('video/release-12/videos.jsonl')).find(a=>a.qid==='Q39913');
     const post = school.items.find(v=>v.id==='LcZMk_73fzA');
     assert.equal(approved.length,16);
     assert.equal(new Set(approved.map(a=>a.qid)).size,12);
     assert(approved.some(a=>a.qid===school.qid && a.account_id===post.account_id && a.platform===post.platform));
     assert.deepEqual([post.source_kind,post.kind,post.embeddable,post.published_date,post.published_at],
       ['university_article','single',false,'2024-03-06',null]);
-    const [selection] = await rows('video/final/series.jsonl');
+    const [selection] = await rows('video/release-12/series.jsonl');
     assert.equal(selection.qid,school.qid);
     const feature=school.items.find(i=>i.kind==='series');
     for(const item of [post,feature,selection,...selection.episodes]) {
