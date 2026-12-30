@@ -252,8 +252,7 @@ def push_db(source, target, root):
         backup(source, tmp)
         try:
             rsync(tmp, f"{HOST}:{folder}/", "--copy-dest=..", "--ignore-times", apply=True)
-            installer = "w.install_in_place" if target.name == "news.sqlite" else "w.install"
-            remote(f"w.inactive(w.NEWS_UNITS); {installer}(w.Path('{folder / target.name}'), "
+            remote(f"w.inactive(w.NEWS_UNITS); w.install_in_place(w.Path('{folder / target.name}'), "
                    f"w.Path('{target}')); w.Path('{folder}').rmdir()")
         except BaseException:
             remote(f"import shutil; shutil.rmtree('{folder}', ignore_errors=True)")
