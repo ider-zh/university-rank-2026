@@ -61,7 +61,8 @@ try {
   assert.deepEqual(items.map(i => i.kind), ['series', 'single']);
   assert.equal(items[0].episode_count, 2);
   assert.equal(items[0].published_at, '2025-01-03T00:00:00Z');
-  assert.equal(items[0].thumbnail_url, null);
+  assert.equal(items[0].thumbnail_url, 'https://wsrv.nl/?url=https://i.ytimg.com/vi/aaaaaaaaaaa/hqdefault.jpg');
+  assert.equal(items[1].thumbnail_url, 'https://wsrv.nl/?url=https://i.ytimg.com/vi/ggggggggggg/hqdefault.jpg');
   const detail = school + 'video-series/yt:PL_example';
   const { episodes } = await get(detail);
   assert.deepEqual(episodes.map(i => i.id), ['aaaaaaaaaaa', 'bbbbbbbbbbb']);
