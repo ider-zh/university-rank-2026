@@ -3,11 +3,15 @@
 Seed = official ranked university union (1000 QIDs, verified equal to site ranking.json).
 Incremental contract:
   - Key = (schoolQid, dataVersion), stored as "<QID>:<sha256>" in a persistent ledger on 229.
-  - A school is processed at most once per dataVersion. Subsequent runs process only:
+  - A school is processed at most once per (dataVersion, reviewPolicy). Subsequent runs process only:
       * new_school: schools newly added to the union seed (never completed before)
-      * data_update: schools whose input dataVersion changed
-      * retry: transient failures from earlier runs
-  - Terminal states per (school, dataVersion): prepared / published / no_people / blocked.
+      * data_update: schools whose input dataVersion or reviewPolicy changed
+      * retry: transient failures from earlier runs under the same reviewPolicy
+  - Terminal states per (school, dataVersion, reviewPolicy): prepared / published / no_people / blocked.
+  - Selection policy: agent portrait verification on final crop + person screen excluding
+    negative/controversial people and Chinese politicians / China-politics figures; candidates
+    ordered by Wikipedia in-degree (enDegree) descending in photo batches of 50 per school,
+    advancing to the next batch sequentially until target people are filled or pool exhausted.
 """
 from __future__ import annotations
 
@@ -39,27 +43,35 @@ VENV_PYTHON = "/data/unirank/venvs/alumni-photo/bin/python"
 STABLE_NODE_BIN = "/home/ider/.local/share/fnm/node-versions/v25.5.0/installation/bin/node"
 
 TERMINAL_STATES = ("prepared", "published", "no_people", "blocked")
+REVIEW_POLICY = "agent-portrait-zhpolitics-v1"
+PHOTO_BATCH_SIZE = 50
 
 
 # ---------------------------------------------------------------------------
 # Pure functions (unit tested locally; plan_incremental injected into 229 runner)
 # ---------------------------------------------------------------------------
 
-def plan_incremental(school_qids, ledger, data_version):
+def plan_incremental(school_qids, ledger, data_version, review_policy=None):
     ledger = ledger or {}
     out = []
     for q in sorted(set(school_qids)):
         key = q + ":" + data_version
         entry = ledger.get(key)
-        if isinstance(entry, dict) and entry.get("state") in TERMINAL_STATES:
+        policy_match = (entry.get("reviewPolicy") == review_policy
+                        if review_policy is not None and isinstance(entry, dict)
+                        else True)
+        if isinstance(entry, dict) and entry.get("state") in TERMINAL_STATES and policy_match:
             continue
-        if isinstance(entry, dict) and entry.get("state") == "failed":
+        if (isinstance(entry, dict) and entry.get("state") == "failed"
+                and (review_policy is None or entry.get("reviewPolicy") == review_policy)):
             out.append({"schoolQid": q, "action": "retry"})
             continue
         prefix = q + ":"
         had_prior = any(k != key and k.startswith(prefix)
                         and isinstance(v, dict) and v.get("state") in TERMINAL_STATES
                         for k, v in ledger.items())
+        if isinstance(entry, dict) and entry.get("state") in TERMINAL_STATES:
+            had_prior = True
         out.append({"schoolQid": q, "action": "data_update" if had_prior else "new_school"})
     return out
 
@@ -68,13 +80,15 @@ def merge_ledger_entry(ledger, school_qid, data_version, state, updated_at, extr
     out = dict(ledger or {})
     key = school_qid + ":" + data_version
     prev = out.get(key) if isinstance(out.get(key), dict) else {}
-    # Never downgrade an already published version to prepared/failed
-    if prev.get("state") == "published" and state in ("prepared", "failed"):
+    extra = dict(extra or {})
+    prev_pol = prev.get("reviewPolicy")
+    new_pol = extra.get("reviewPolicy", prev_pol)
+    # Protect published only within the same reviewPolicy; a new policy re-run may replace it
+    if prev.get("state") == "published" and prev_pol == new_pol and state in ("prepared", "failed"):
         state = "published"
     merged_extra = {k: v for k, v in prev.items()
                     if k not in ("state", "updatedAt", "schoolQid", "dataVersion")}
-    if extra:
-        merged_extra.update(extra)
+    merged_extra.update(extra)
     merged_extra.update(schoolQid=school_qid, dataVersion=data_version,
                         state=state, updatedAt=updated_at)
     out[key] = merged_extra
@@ -133,14 +147,15 @@ PURE_FOR_RUNNER = (
 )
 
 
-def build_prepare_runner_script(workers=12, pool_size=60, opencc_dir=DEFAULT_OPENCC_DIR,
-                                node_bin=STABLE_NODE_BIN, attempts=2):
+def build_prepare_runner_script(workers=8, pool_size=PHOTO_BATCH_SIZE, opencc_dir=DEFAULT_OPENCC_DIR,
+                                node_bin=STABLE_NODE_BIN, attempts=3, review_policy=REVIEW_POLICY):
     import inspect
     pure_block = "\n\n\n".join(inspect.getsource(fn) for fn in PURE_FOR_RUNNER)
     template = r'''import concurrent.futures, fcntl, hashlib, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 TERMINAL_STATES = ("prepared", "published", "no_people", "blocked")
+REVIEW_POLICY = __REVIEW_POLICY_REPR__
 __PURE_BLOCK__
 
 UNION_ROSTER = Path("''' + UNION_ROSTER_PATH + r'''")
@@ -154,6 +169,7 @@ RUNNER_DIR = Path("''' + RUNNER_DIR + r'''")
 VENV_PYTHON = "''' + VENV_PYTHON + r'''"
 WORKERS = ''' + str(int(workers)) + r'''
 POOL_SIZE = ''' + str(int(pool_size)) + r'''
+ONLY_QIDS_PATH = RUNNER_DIR / "only-qids.json"
 OPENCC_DIR = ''' + repr(opencc_dir) + r'''
 NODE_BIN = ''' + repr(node_bin) + r'''
 ATTEMPTS = ''' + str(int(attempts)) + r'''
@@ -222,6 +238,8 @@ def adopt_existing_prepared(q):
         data = json.loads(jf.read_text(encoding="utf-8"))
         if data.get("dataVersion") != data_version or data.get("schoolQid") != q or not data.get("agentPeople"):
             return None
+        if data.get("reviewPolicy") != REVIEW_POLICY:
+            return None
         return dict(peopleCount=len(data["agentPeople"]),
                     spriteSha256=data["media"]["sprite"]["sha256"])
     except Exception:
@@ -247,8 +265,14 @@ if adopted is not None:
     update_ledger_mutate(_adopt_mut)
 
 ledger0 = read_ledger()
-plan = plan_incremental(seed_qids, ledger0, data_version)
+plan = plan_incremental(seed_qids, ledger0, data_version, review_policy=REVIEW_POLICY)
 pending_qids = [p["schoolQid"] for p in plan]
+if ONLY_QIDS_PATH.is_file():
+    try:
+        only_set = {str(x) for x in json.loads(ONLY_QIDS_PATH.read_text(encoding="utf-8"))}
+        pending_qids = [q for q in pending_qids if q in only_set]
+    except Exception as exc:
+        raise SystemExit("invalid only-qids.json: " + str(exc)[:200])
 actions = {}
 for p in plan:
     actions[p["schoolQid"]] = p["action"]
@@ -258,7 +282,8 @@ print(f"START dataVersion={data_version} wikidata={wikidata_version} planned={le
 
 base_params = dict(
     source_root=str(FULL_ROOT), data_version=data_version, limit=16,
-    pool_size=POOL_SIZE, out_dir=str(OUT_DIR), opencc_dir=OPENCC_DIR,
+    pool_size=POOL_SIZE, photo_batch_size=POOL_SIZE, review_policy=REVIEW_POLICY,
+    out_dir=str(OUT_DIR), opencc_dir=OPENCC_DIR,
     manifest_path=str(MANIFEST), manifest_sha256=manifest_sha256,
     require_sources_attendance=False, node_bin=NODE_BIN,
 )
@@ -281,7 +306,7 @@ def process_one(q):
     for attempt in range(1, ATTEMPTS + 1):
         try:
             proc = subprocess.run([VENV_PYTHON, "-I", "-B", str(script_path)],
-                                  env=env, capture_output=True, timeout=900)
+                                  env=env, capture_output=True, timeout=2400)
         except Exception as exc:
             last_err = f"{type(exc).__name__}: {exc}"[:600]
             time.sleep(4)
@@ -297,17 +322,19 @@ def process_one(q):
             if ppl:
                 return ("prepared", dict(peopleCount=len(ppl), candidateSha256=cand_sha,
                                         spriteSha256=summary["sprite"]["sha256"],
+                                        reviewPolicy=REVIEW_POLICY,
+                                        batchStats=summary.get("batchStats"),
                                         elapsedSec=round(time.time() - t0, 1)), time.time() - t0)
             last_err = "empty summary people"
         stderr_txt = proc.stderr.decode("utf-8", "replace")
         if "no eligible face-cropped people found" in stderr_txt:
             return ("no_people", dict(reason="no_eligible_face_cropped_people",
-                                     candidateSha256=cand_sha,
+                                     candidateSha256=cand_sha, reviewPolicy=REVIEW_POLICY,
                                      elapsedSec=round(time.time() - t0, 1)), time.time() - t0)
         last_err = stderr_txt.strip().splitlines()[-1] if stderr_txt.strip() else f"rc={proc.returncode}"
         last_err = last_err[-600:]
         time.sleep(4)
-    return ("failed", dict(error=last_err, candidateSha256=cand_sha,
+    return ("failed", dict(error=last_err, candidateSha256=cand_sha, reviewPolicy=REVIEW_POLICY,
                           elapsedSec=round(time.time() - t0, 1)), time.time() - t0)
 
 
@@ -345,11 +372,11 @@ final_status = write_status("done", plannedThisRun=len(pending_qids), completedT
                             durationSec=round(time.time() - t_start, 1))
 print("RUNNER_DONE " + json.dumps(final_status, ensure_ascii=False), flush=True)
 '''
-    return template.replace("__PURE_BLOCK__", pure_block)
+    return template.replace("__PURE_BLOCK__", pure_block).replace("__REVIEW_POLICY_REPR__", repr(review_policy))
 
 
-def deploy_prepare_runner(host="229", workers=16):
-    script = build_prepare_runner_script(workers=workers)
+def deploy_prepare_runner(host="229", workers=8, pool_size=PHOTO_BATCH_SIZE):
+    script = build_prepare_runner_script(workers=workers, pool_size=pool_size)
     remote = (
         "import os, pathlib, base64\n"
         f"d = pathlib.Path({RUNNER_DIR!r})\n"
@@ -491,7 +518,8 @@ def _filter_publishable(rows, data_version):
         return left_ok + right_ok, bad
 
 
-def publish_next_wave(batch_size=80, data_version=None, upload_workers=3, upload_chunk=25):
+def publish_next_wave(batch_size=50, data_version=None, upload_workers=3, upload_chunk=25,
+                      only_qids=None, review_policy=REVIEW_POLICY):
     ledger = read_union_ledger()
     if data_version is None:
         dv_counts = {}
@@ -502,10 +530,13 @@ def publish_next_wave(batch_size=80, data_version=None, upload_workers=3, upload
         if not dv_counts:
             return {"published": 0, "preparedRemaining": 0, "message": "no prepared rows waiting"}
         data_version = max(dv_counts.items(), key=lambda kv: kv[1])[0]
+    only_set = set(only_qids) if only_qids is not None else None
     prepared_qs = sorted({
         v["schoolQid"] for v in ledger.values()
         if isinstance(v, dict) and v.get("state") == "prepared"
         and v.get("dataVersion") == data_version and v.get("schoolQid")
+        and (review_policy is None or v.get("reviewPolicy") == review_policy)
+        and (only_set is None or v["schoolQid"] in only_set)
     })[:batch_size]
     if not prepared_qs:
         return {"published": 0, "attempted": 0, "preparedRemaining": 0, "dataVersion": data_version}
@@ -552,15 +583,17 @@ def publish_next_wave(batch_size=80, data_version=None, upload_workers=3, upload
             q = r["agent"]["schoolQid"]
             ledger_updates[q] = (data_version, "published",
                                  dict(siteVersion=res["version"], commit=res.get("commit"),
+                                      reviewPolicy=review_policy,
                                       alreadyLive=bool(res.get("noChange"))))
     for q, err in blocked.items():
-        ledger_updates[q] = (data_version, "blocked", dict(reason=err[-700:]))
+        ledger_updates[q] = (data_version, "blocked", dict(reason=err[-700:], reviewPolicy=review_policy))
     if ledger_updates:
         update_union_ledger(ledger_updates)
 
     after_ledger = read_union_ledger()
     rem = sum(1 for v in after_ledger.values()
-              if isinstance(v, dict) and v.get("dataVersion") == data_version and v.get("state") == "prepared")
+              if isinstance(v, dict) and v.get("dataVersion") == data_version and v.get("state") == "prepared"
+              and (review_policy is None or v.get("reviewPolicy") == review_policy))
     return {
         "dataVersion": data_version, "attempted": len(valid_qs),
         "published": len(clean) if res else 0, "blocked": len(blocked),

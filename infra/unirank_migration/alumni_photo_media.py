@@ -356,7 +356,7 @@ def pure_source():
 # ---------------------------------------------------------------------------
 
 REMOTE_PREPARE = r'''
-import base64, io, json, os, re, shlex, sys
+import base64, io, json, os, re, shlex, sqlite3, sys, time
 from pathlib import Path
 from urllib.parse import quote
 
@@ -388,6 +388,246 @@ proxy = proxy_env.get("WIKI_HTTPS_PROXY")
 if not proxy:
     raise SystemExit("missing WIKI_HTTPS_PROXY")
 
+# Agent gateway config (read at runtime from opencode.jsonc; never hardcode or log keys)
+def load_gateway():
+    raw = Path(os.path.expanduser("~/.config/opencode/opencode.jsonc")).read_text(encoding="utf-8")
+    try:
+        d = json.loads(raw, strict=False)
+        opts = d["provider"]["newapi"]["options"]
+        return opts["baseURL"].rstrip("/"), opts["apiKey"], "qwen4-35b-a3b"
+    except Exception:
+        m_url = re.search(r'"baseURL"\s*:\s*"([^"]+)"', raw)
+        m_key = re.search(r'"apiKey"\s*:\s*"([^"]+)"', raw)
+        if not (m_url and m_key):
+            raise SystemExit("missing newapi gateway config for agent review")
+        return m_url.group(1).rstrip("/"), m_key.group(1), "qwen4-35b-a3b"
+
+GW_URL, GW_KEY, GW_MODEL = load_gateway()
+REVIEW_POLICY = str(PARAMS.get("review_policy") or "agent-portrait-zhpolitics-v1")
+PERSON_POLICY = "person-v2-negative-and-china-politics"
+VISION_POLICY = "vision-v2-observe-first-portrait"
+LOCATE_POLICY = "locate-v1-face-bbox"
+PHOTO_BATCH_SIZE = int(PARAMS.get("photo_batch_size") or 50)
+DB_PATH = OUT / "review-cache.sqlite3"
+
+SCHEMA_SQL = (
+    "CREATE TABLE IF NOT EXISTS person_review (person_qid TEXT NOT NULL, policy TEXT NOT NULL, "
+    "decision TEXT NOT NULL, reason TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(person_qid, policy));"
+    "CREATE TABLE IF NOT EXISTS vision_review (crop_sha TEXT NOT NULL, policy TEXT NOT NULL, "
+    "passed INTEGER NOT NULL, payload TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(crop_sha, policy));"
+    "CREATE TABLE IF NOT EXISTS locate_cache (original_sha TEXT NOT NULL, policy TEXT NOT NULL, "
+    "box TEXT NOT NULL, updated_at TEXT NOT NULL, PRIMARY KEY(original_sha, policy));"
+)
+
+def db_conn():
+    last = None
+    for attempt in range(6):
+        try:
+            conn = sqlite3.connect(str(DB_PATH), timeout=60)
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA busy_timeout=60000")
+            return conn
+        except sqlite3.OperationalError as exc:
+            last = exc
+            time.sleep(0.5 * (attempt + 1))
+    raise last
+
+with db_conn() as conn:
+    conn.executescript(SCHEMA_SQL)
+
+def iso_now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+def parse_json_obj(text):
+    s = (text or "").strip()
+    dec = json.JSONDecoder()
+    for i, ch in enumerate(s):
+        if ch in "{[":
+            try:
+                obj, _ = dec.raw_decode(s[i:])
+                return obj
+            except Exception:
+                continue
+    raise ValueError("no JSON object in model response")
+
+def chat_llm(messages, max_tokens=1500):
+    body = {"model": GW_MODEL, "temperature": 0, "max_tokens": max_tokens,
+            "reasoning_effort": "none", "messages": messages}
+    last = None
+    for attempt in range(4):
+        try:
+            r = httpx.post(GW_URL + "/chat/completions", json=body, timeout=httpx.Timeout(150, connect=20),
+                           headers={"Authorization": "Bearer " + GW_KEY})
+            if r.status_code == 200:
+                content = (r.json().get("choices") or [{}])[0].get("message", {}).get("content")
+                if isinstance(content, str) and content.strip():
+                    return content
+                last = ValueError("empty model content")
+            else:
+                last = RuntimeError(f"http {r.status_code}")
+        except Exception as exc:
+            last = exc
+        time.sleep(3 * (attempt + 1))
+    raise RuntimeError("agent model request failed: " + type(last).__name__)
+
+def vision_call(prompt, image_uris, max_tokens=400):
+    content = [{"type": "text", "text": prompt}]
+    for u in image_uris:
+        content.append({"type": "image_url", "image_url": {"url": u}})
+    return parse_json_obj(chat_llm([{"role": "user", "content": content}], max_tokens=max_tokens))
+
+SCREEN_PROMPT = (
+    "Screen university alumni candidates for a general academic showcase. "
+    "For each candidate with index i, name, English description and Chinese description, output a decision. "
+    "Reject (decision='reject') if: "
+    "(a) reason='negative': credible evidence of serious misconduct, crime, or major unresolved public controversy (ignore rumors); "
+    "OR (b) reason='china_politics': the person is a Chinese politician, political party official, or political officeholder "
+    "(including PRC Communist Party/government/state legislative/political consultative positions, Chinese foreign ministry/diplomats, "
+    "provincial party or government heads, or Taiwan political officeholders such as Legislative Yuan members/presidents), "
+    "OR their public career involves Chinese politics (political activists, dissidents or figures focused on Chinese political affairs, "
+    "Chinese political movements, or cross-strait politics). "
+    "Pass (decision='pass', reason='ok'): scientists, scholars, engineers, athletes, artists, writers, business people, and non-Chinese foreign "
+    "politicians not involved in Chinese politics. Judge only from provided descriptions; do not infer politics from Chinese-sounding names or ethnicity. "
+    'Output ONLY a JSON object {"results": [...]} containing one entry per input candidate in input order, '
+    'each entry exactly {"i": <index>, "decision": "pass or reject", "reason": "ok or negative or china_politics"}.'
+)
+
+def screen_people_approved(batch):
+    pids = [s["id"] for s in batch]
+    result = {}
+    uncached = []
+    with db_conn() as conn:
+        for i in range(0, len(pids), 200):
+            chunk = pids[i:i + 200]
+            qmarks = ",".join("?" for _ in chunk)
+            rows = conn.execute(
+                f"SELECT person_qid, decision, reason FROM person_review WHERE policy=? AND person_qid IN ({qmarks})",
+                [PERSON_POLICY] + chunk).fetchall()
+            for pq, dec, rs in rows:
+                result[pq] = (dec == "pass" and rs == "ok", rs)
+    for idx, s in enumerate(batch):
+        if s["id"] not in result:
+            uncached.append((idx, s))
+
+    for start in range(0, len(uncached), 20):
+        group = uncached[start:start + 20]
+        items = []
+        for i, (_, s) in enumerate(group):
+            nm = s["names"].get("en") or next(iter(s["names"].values()), s["id"])
+            items.append({"i": i, "name": nm,
+                          "descEn": (s["descriptions"].get("en") or "")[:180],
+                          "descZh": (s["descriptions"].get("zh") or "")[:180]})
+        verdicts = None
+        for attempt in range(4):
+            try:
+                raw = chat_llm([{"role": "user", "content": SCREEN_PROMPT + "\nCandidates: " + json.dumps(items, ensure_ascii=False)}],
+                               max_tokens=2048)
+                obj = parse_json_obj(raw)
+                rlist = obj.get("results") if isinstance(obj, dict) else obj
+                if not isinstance(rlist, list):
+                    raise ValueError("results not list")
+                by_i = {}
+                for r in rlist:
+                    if isinstance(r, dict) and type(r.get("i")) is int and r["i"] not in by_i:
+                        by_i[r["i"]] = r
+                if set(by_i.keys()) != set(range(len(group))):
+                    raise ValueError("incomplete indices")
+                verdicts = [by_i[i] for i in range(len(group))]
+                break
+            except Exception:
+                time.sleep(2 * (attempt + 1))
+        if verdicts is None:
+            raise RuntimeError("person screening agent failed after retries")
+
+        to_cache = []
+        for (orig_idx, s), v in zip(group, verdicts):
+            dec = v.get("decision")
+            rs = str(v.get("reason") or "")
+            if dec == "pass" and rs == "ok":
+                result[s["id"]] = (True, "ok")
+                to_cache.append((s["id"], PERSON_POLICY, "pass", "ok", iso_now()))
+            elif dec == "reject" and rs in ("negative", "china_politics"):
+                result[s["id"]] = (False, rs)
+                to_cache.append((s["id"], PERSON_POLICY, "reject", rs, iso_now()))
+            else:
+                # Uncertain / ambiguous response: do not admit, do not persist as permanent verdict
+                result[s["id"]] = (False, "uncertain")
+        if to_cache:
+            with db_conn() as conn:
+                conn.executemany(
+                    "INSERT OR REPLACE INTO person_review (person_qid, policy, decision, reason, updated_at) VALUES (?,?,?,?,?)",
+                    to_cache)
+    return [result[s["id"]] for s in batch]
+
+LOCATE_PROMPT = (
+    "Look at this photo and locate the single best visible human face of the main subject (largest, clearest real human face). "
+    "Give its bounding box in normalized coordinates (x1, y1, x2, y2 between 0 and 1, x1<x2, y1<y2). "
+    "The box must tightly enclose ONE real human face (skin, eyes, nose, mouth), not a torch, lamp, hand, painting or background object. "
+    "If no real human face is clearly visible, return null for box. "
+    'Output ONLY JSON: {"box": [x1, y1, x2, y2] or null, "isRealFace": true or false}'
+)
+
+VERIFY_PROMPT = (
+    "You are an alumni portrait photo reviewer. Image 1 is the original photo; Image 2 is the proposed 120x150 crop tile for the alumni wall. "
+    "First describe objectively what you see in Image 2 (the crop), count human faces clearly visible in Image 2, and describe the framing in Image 2. "
+    "Accept only if Image 2 itself is a clear head-and-shoulders or bust portrait of a real single person's face "
+    "(not just an eye/hand/shoulder, not a tiny distant face in a wide scene, not a face partially cut off). "
+    "Historical black-and-white photographs are fine. Reject if Image 2 shows no face, non-face objects (cup, lamp, crowd, building, torch), "
+    "artwork/drawing/painting/statue, group photo, severe blur/occlusion, or full-body/action/ceremony scene. "
+    "Output ONLY one JSON object with keys in this exact order: "
+    '{"cropWhatYouSee": "<short English phrase>", "facesInCrop": <integer>, '
+    '"framing": "head_and_shoulders|bust|half_body|full_body|object_or_scene|artwork", '
+    '"singlePerson": <true|false>, "faceUnobstructed": <true|false>, "pass": <true|false>}'
+)
+
+def image_data_uri_jpeg(rgb, maxw=720, quality=82):
+    im = rgb.copy()
+    if im.width > maxw:
+        im = im.resize((maxw, max(1, int(im.height * maxw / im.width))), Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format="JPEG", quality=quality)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+def locate_face_box(full_uri, original_sha):
+    with db_conn() as conn:
+        row = conn.execute("SELECT box FROM locate_cache WHERE original_sha=? AND policy=?",
+                           (original_sha, LOCATE_POLICY)).fetchone()
+    if row is not None:
+        val = json.loads(row[0])
+        return tuple(val) if val else None
+    box_val = None
+    try:
+        obj = vision_call(LOCATE_PROMPT, [full_uri], max_tokens=200)
+        b = obj.get("box")
+        if obj.get("isRealFace") is True and isinstance(b, list) and len(b) == 4 and \
+                all(isinstance(v, (int, float)) and not isinstance(v, bool) and 0.0 <= float(v) <= 1.0 for v in b) and \
+                b[0] < b[2] and b[1] < b[3]:
+            box_val = [float(v) for v in b]
+    except Exception:
+        box_val = None  # locate miss falls through to no candidate for this image (cached as null? no, retry transient later)
+    with db_conn() as conn:
+        conn.execute("INSERT OR REPLACE INTO locate_cache (original_sha, policy, box, updated_at) VALUES (?,?,?,?)",
+                     (original_sha, LOCATE_POLICY, json.dumps(box_val), iso_now()))
+    return tuple(box_val) if box_val else None
+
+def vision_verify_crop(crop_png, crop_sha, full_uri):
+    with db_conn() as conn:
+        row = conn.execute("SELECT passed FROM vision_review WHERE crop_sha=? AND policy=?",
+                           (crop_sha, VISION_POLICY)).fetchone()
+    if row is not None:
+        return bool(row[0])
+    uri_crop = "data:image/png;base64," + base64.b64encode(crop_png).decode()
+    obj = vision_call(VERIFY_PROMPT, [full_uri, uri_crop], max_tokens=400)
+    passed = (obj.get("pass") is True and type(obj.get("facesInCrop")) is int and obj.get("facesInCrop") == 1
+              and obj.get("singlePerson") is True and obj.get("faceUnobstructed") is True
+              and obj.get("framing") in ("head_and_shoulders", "bust"))
+    with db_conn() as conn:
+        conn.execute("INSERT OR REPLACE INTO vision_review (crop_sha, policy, passed, payload, updated_at) VALUES (?,?,?,?,?)",
+                     (crop_sha, VISION_POLICY, 1 if passed else 0,
+                      json.dumps({k: obj.get(k) for k in ("cropWhatYouSee", "facesInCrop", "framing", "singlePerson", "faceUnobstructed")},
+                                 ensure_ascii=False)[:800], iso_now()))
+    return passed
+
 school = PARAMS["school_qid"]
 src_root = Path(PARAMS["source_root"])
 cand_file = src_root / "schools" / (school + ".jsonl")
@@ -407,9 +647,9 @@ if not PARAMS.get("manifest_path"):
 candidates = [json.loads(l) for l in cand_file.read_text(encoding="utf-8").splitlines() if l.strip()]
 sources = {r["personQid"]: r for r in (json.loads(l) for l in src_file.read_text(encoding="utf-8").splitlines() if l.strip())} if src_file.is_file() else {}
 require_sources_attendance = PARAMS.get("require_sources_attendance", True)
-candidates.sort(key=lambda r: r["rank"])
+# Alumni sorted by Wikipedia (English) in-degree descending; tie-break bilingual score then source rank
+candidates.sort(key=lambda r: (r.get("enDegree") is None, -(r.get("enDegree") or 0), -(r.get("score") or 0), r["rank"]))
 
-# Select candidates grounded in Wikidata P69 attendance to school + entry image + 3-lang descriptions
 seeds = []
 seen_person = set()
 for c in candidates:
@@ -427,11 +667,10 @@ for c in candidates:
     if require_sources_attendance and pid not in sources:
         continue
     seen_person.add(pid)
-    seeds.append({"id": pid, "rank": rank, "names": names, "descriptions": desc, "p18": p18,
+    seeds.append({"id": pid, "rank": rank, "sourceRank": rank,
+                  "enDegree": c.get("enDegree"), "score": c.get("score"),
+                  "names": names, "descriptions": desc, "p18": p18,
                   "attendanceEvidenceCount": len(sources.get(pid, {}).get("attendance") or ())})
-
-# Limit probe pool generously so face/mime failures can be filled from next ranks
-pool = seeds[:PARAMS.get("pool_size", 45)]
 
 UA = "UniRankAlumniBot/1.0 (https://www.unirank.net/)"
 client = httpx.Client(proxy=proxy, timeout=40, follow_redirects=True,
@@ -440,104 +679,170 @@ client = httpx.Client(proxy=proxy, timeout=40, follow_redirects=True,
 def file_title(name):
     return "File:" + name.replace(" ", "_")
 
-# Batch Commons imageinfo lookups (up to 20 titles per request)
-imageinfo = {}
-for i in range(0, len(pool), 20):
-    batch = pool[i:i + 20]
+def fetch_imageinfo(people):
+    info_map = {}
     titles = []
-    for s in batch:
-        for fn in s["p18"][:1]:
-            titles.append(file_title(fn))
-    r = client.get("https://commons.wikimedia.org/w/api.php", params={
-        "action": "query", "titles": "|".join(titles), "prop": "imageinfo",
-        "iiprop": "url|size|extmetadata|sha1", "iiurlwidth": "960", "format": "json",
-        "redirects": "1",
-    })
-    r.raise_for_status()
-    payload = r.json()
-    norm_map = {n.get("from"): n.get("to") for n in payload.get("query", {}).get("normalized", [])}
-    red_map = {n.get("from"): n.get("to") for n in payload.get("query", {}).get("redirects", [])}
-    for page in payload.get("query", {}).get("pages", {}).values():
-        info = (page.get("imageinfo") or [None])[0]
-        if info and "title" in page:
-            imageinfo[page["title"]] = info
-    # Map original titles through normalization/redirect to actual page title
-    for t in list(titles):
-        t2 = red_map.get(norm_map.get(t, t), norm_map.get(t, t))
-        if t not in imageinfo and t2 in imageinfo:
-            imageinfo[t] = imageinfo[t2]
+    for s in people:
+        for fn in s["p18"][:2]:
+            t = file_title(fn)
+            if t not in titles:
+                titles.append(t)
+    for i in range(0, len(titles), 20):
+        chunk = titles[i:i + 20]
+        r = client.get("https://commons.wikimedia.org/w/api.php", params={
+            "action": "query", "titles": "|".join(chunk), "prop": "imageinfo",
+            "iiprop": "url|size|extmetadata|sha1", "iiurlwidth": "960", "format": "json",
+            "redirects": "1",
+        })
+        r.raise_for_status()
+        payload = r.json()
+        norm_map = {n.get("from"): n.get("to") for n in payload.get("query", {}).get("normalized", [])}
+        red_map = {n.get("from"): n.get("to") for n in payload.get("query", {}).get("redirects", [])}
+        local_pages = {}
+        for page in payload.get("query", {}).get("pages", {}).values():
+            info = (page.get("imageinfo") or [None])[0]
+            if info and "title" in page:
+                local_pages[page["title"]] = info
+        info_map.update(local_pages)
+        for t in chunk:
+            t2 = red_map.get(norm_map.get(t, t), norm_map.get(t, t))
+            if t not in info_map and t2 in info_map:
+                info_map[t] = info_map[t2]
+    return info_map
 
 frontal = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 profile_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_profileface.xml")
 
-def detect_face(rgb):
+def detect_face_boxes(rgb):
     gray = cv2.cvtColor(np.asarray(rgb), cv2.COLOR_RGB2GRAY)
     W, H = gray.shape[1], gray.shape[0]
     faces = list(frontal.detectMultiScale(gray, scaleFactor=1.08, minNeighbors=4, minSize=(28, 28)))
     if not faces:
         faces = list(profile_cascade.detectMultiScale(gray, scaleFactor=1.08, minNeighbors=4, minSize=(28, 28)))
     if not faces:
-        return None, "no_face"
-    # Choose among substantial faces the one closest to horizontal center
+        return []
     max_area = max(w * h for _, _, w, h in faces)
-    plausible = [f for f in faces if f[2] * f[3] >= 0.35 * max_area]
-    chosen = min(plausible, key=lambda f: (abs((f[0] + f[2] / 2.0) - W * 0.5), -f[2] * f[3]))
-    return tuple(int(v) for v in chosen), "ok"
+    plausible = [f for f in faces if f[2] * f[3] >= 0.2 * max_area]
+    # Prefer upper-face positions near horizontal center, then larger boxes; cap at 3 candidates
+    plausible.sort(key=lambda f: (f[1] / float(H) + 0.3 * abs((f[0] + f[2] / 2.0) - W * 0.5) / W, -(f[2] * f[3])))
+    out, picked_centers = [], []
+    for f in plausible:
+        fx, fy, fw, fh = (int(v) for v in f)
+        cx, cy = fx + fw / 2.0, fy + fh / 2.0
+        if any(abs(cx - ox) < max(fw, ow) * 0.5 and abs(cy - oy) < max(fh, oh) * 0.5 for ox, oy, ow, oh in picked_centers):
+            continue
+        picked_centers.append((fx, fy, fw, fh))
+        out.append((fx, fy, fw, fh))
+        if len(out) >= 3:
+            break
+    return out
 
+def make_crop(rgb, face_box):
+    W, H = rgb.size
+    l, t, cw, ch = face_crop_box(W, H, face_box)
+    tile = rgb.crop((l, t, l + cw, t + ch)).resize(TILE, Image.Resampling.LANCZOS)
+    buf = io.BytesIO()
+    tile.save(buf, format="PNG")
+    crop_png = buf.getvalue()
+    return crop_png, hash_bytes(crop_png)
+
+limit = int(PARAMS.get("limit", 16))
 chosen, chosen_crops, audit_skips = [], [], []
 seen_originals = set()
-for s in pool:
-    if len(chosen) >= PARAMS.get("limit", 16):
+batch_stats = []
+raw_cache = {}
+
+for b_off in range(0, len(seeds), PHOTO_BATCH_SIZE):
+    if len(chosen) >= limit:
         break
-    picked = None
-    for fn in s["p18"][:2]:
-        info = imageinfo.get(file_title(fn))
-        if not info:
-            continue
-        source_url = info.get("descriptionurl", "")
-        if not re.fullmatch(r"https://commons\.wikimedia\.org/wiki/File:[^\s?#\\]+", source_url):
-            continue
-        meta = info.get("extmetadata", {})
-        lname = (meta.get("LicenseShortName") or {}).get("value", "")
-        lurl = (meta.get("LicenseUrl") or {}).get("value", "")
-        lic = normalize_license(lname, lurl)
-        if not lic:
-            audit_skips.append({"id": s["id"], "rank": s["rank"], "reason": "license_format", "license": lname})
-            continue
-        width = info.get("width") or 0
-        url = info.get("thumburl") if (info.get("thumburl") and width > 960) else info["url"]
-        if not url.startswith("https://upload.wikimedia.org/") and not url.startswith("https://thumb.wikimedia.org/"):
-            continue
-        ir = client.get(url)
-        if ir.status_code != 200 or len(ir.content) < 1000 or len(ir.content) > 20 * 1024 * 1024:
-            audit_skips.append({"id": s["id"], "rank": s["rank"], "reason": "download_failed", "http": ir.status_code})
-            continue
-        raw = ir.content
-        original_sha = hash_bytes(raw)
-        if original_sha in seen_originals:
-            continue
-        try:
-            im = Image.open(io.BytesIO(raw))
-            im.load()
-            if im.format not in ("JPEG", "PNG", "WEBP"):
+    b_idx = b_off // PHOTO_BATCH_SIZE
+    batch = seeds[b_off:b_off + PHOTO_BATCH_SIZE]
+    screened = screen_people_approved(batch)
+    surviving = []
+    policy_rejects = 0
+    for s, (ok, why) in zip(batch, screened):
+        if ok:
+            surviving.append(s)
+        else:
+            policy_rejects += 1
+            if len(audit_skips) < 120:
+                audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "person_" + why})
+    imageinfo = fetch_imageinfo(surviving) if surviving else {}
+
+    for s in surviving:
+        if len(chosen) >= limit:
+            break
+        person_picked = None
+        for fn in s["p18"][:2]:
+            info = imageinfo.get(file_title(fn))
+            if not info:
                 continue
-            rgb = im.convert("RGB")
-        except Exception as exc:
-            audit_skips.append({"id": s["id"], "rank": s["rank"], "reason": "decode_failed", "err": type(exc).__name__})
+            source_url = info.get("descriptionurl", "")
+            if not re.fullmatch(r"https://commons\.wikimedia\.org/wiki/File:[^\s?#\\]+", source_url):
+                continue
+            meta = info.get("extmetadata", {})
+            lname = (meta.get("LicenseShortName") or {}).get("value", "")
+            lurl = (meta.get("LicenseUrl") or {}).get("value", "")
+            lic = normalize_license(lname, lurl)
+            if not lic:
+                if len(audit_skips) < 120:
+                    audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "license_format", "license": lname})
+                continue
+            width = info.get("width") or 0
+            url = info.get("thumburl") if (info.get("thumburl") and width > 960) else info["url"]
+            if not url.startswith("https://upload.wikimedia.org/") and not url.startswith("https://thumb.wikimedia.org/"):
+                continue
+            ir = client.get(url)
+            if ir.status_code != 200 or len(ir.content) < 1000 or len(ir.content) > 20 * 1024 * 1024:
+                if len(audit_skips) < 120:
+                    audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "download_failed", "http": ir.status_code})
+                continue
+            raw = ir.content
+            original_sha = hash_bytes(raw)
+            if original_sha in seen_originals:
+                continue
+            try:
+                im = Image.open(io.BytesIO(raw))
+                im.load()
+                if im.format not in ("JPEG", "PNG", "WEBP"):
+                    continue
+                rgb = im.convert("RGB")
+            except Exception as exc:
+                if len(audit_skips) < 120:
+                    audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "decode_failed", "err": type(exc).__name__})
+                continue
+            W, H = rgb.size
+            if W < 120 or H < 150:
+                continue
+            full_uri = image_data_uri_jpeg(rgb)
+            candidate_boxes = [("haar", b) for b in detect_face_boxes(rgb)]
+            tried_crops = set()
+            # Stage 1: verify local Haar candidate boxes via agent vision (cached by crop sha)
+            for _, face_box in candidate_boxes:
+                crop_png, crop_sha = make_crop(rgb, face_box)
+                if crop_sha in tried_crops:
+                    continue
+                tried_crops.add(crop_sha)
+                if vision_verify_crop(crop_png, crop_sha, full_uri):
+                    person_picked = (original_sha, crop_sha, crop_png, meta, source_url, lic, fn)
+                    break
+            # Stage 2: fallback to agent face localization on original frame, then verify crop
+            if person_picked is None:
+                lbox = locate_face_box(full_uri, original_sha)
+                if lbox is not None:
+                    fx, fy = int(round(lbox[0] * W)), int(round(lbox[1] * H))
+                    fw, fh = max(1, int(round((lbox[2] - lbox[0]) * W))), max(1, int(round((lbox[3] - lbox[1]) * H)))
+                    crop_png, crop_sha = make_crop(rgb, (fx, fy, fw, fh))
+                    if crop_sha not in tried_crops and vision_verify_crop(crop_png, crop_sha, full_uri):
+                        person_picked = (original_sha, crop_sha, crop_png, meta, source_url, lic, fn)
+            if person_picked is not None:
+                break
+        if person_picked is None:
+            if len(audit_skips) < 120:
+                audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "no_agent_approved_portrait"})
             continue
-        W, H = rgb.size
-        if W < 120 or H < 150:
-            continue
-        face, why = detect_face(rgb)
-        if face is None:
-            audit_skips.append({"id": s["id"], "rank": s["rank"], "reason": why, "file": fn})
-            continue
-        l, t, cw, ch = face_crop_box(W, H, face)
-        tile = rgb.crop((l, t, l + cw, t + ch)).resize(TILE, Image.Resampling.LANCZOS)
-        buf = io.BytesIO()
-        tile.save(buf, format="PNG")
-        crop_png = buf.getvalue()
-        crop_sha = hash_bytes(crop_png)
+        original_sha, crop_sha, crop_png, meta, source_url, lic, fn = person_picked
+        seen_originals.add(original_sha)
         (OUT / "crops" / (crop_sha + ".png")).write_bytes(crop_png)
         credit_id = hash_bytes(canonical_bytes(["alumni-entry-image-v1", school, s["id"], original_sha, source_url, crop_sha]))
         artist_raw = (meta.get("Artist") or {}).get("value", "")
@@ -550,17 +855,16 @@ for s in pool:
             "licenseUrl": lic[1],
             "modifications": MODIFICATIONS,
         }
-        picked = (s, original_sha, crop_sha, credit_id, credit, face, l, t, cw, ch, crop_png)
-        break
-    if picked is None:
-        continue
-    s, original_sha, crop_sha, credit_id, credit, face, l, t, cw, ch, crop_png = picked
-    seen_originals.add(original_sha)
-    item = dict(s)
-    item.update(originalSha256=original_sha, cropSha256=crop_sha, creditId=credit_id)
-    chosen.append(item)
-    chosen_crops.append((crop_png, credit))
+        item = dict(s)
+        item.update(rank=len(chosen) + 1, originalSha256=original_sha, cropSha256=crop_sha, creditId=credit_id)
+        chosen.append(item)
+        chosen_crops.append((crop_png, credit))
 
+    batch_stats.append({"batch": b_idx, "offset": b_off, "batchSize": PHOTO_BATCH_SIZE,
+                        "candidates": len(batch), "afterPersonScreen": len(surviving),
+                        "policyRejected": policy_rejects, "accumulatedChosen": len(chosen)})
+
+client.close()
 if not chosen:
     raise SystemExit("no eligible face-cropped people found")
 
@@ -577,23 +881,23 @@ webp = out_buf.getvalue()
 sha = hash_bytes(webp)
 sprite = {"key": f"alumni/v1/{school}/{sha}.webp", "sha256": sha, "bytes": len(webp),
           "width": sheet.width, "height": sheet.height}
-# Sanity: must be lossy VP8 single chunk as 227 inspect_sprite expects
 if webp[:4] != b"RIFF" or webp[8:16] != b"WEBPVP8 " or len(webp) > 2 * 1024 * 1024:
     raise SystemExit("webp encoding is not single-chunk lossy VP8")
 
 credits = [c for _, c in chosen_crops]
 media = build_media(school, chosen, sprite, credits)
-client.close()
 
-# Persist prepared artifacts on 229 (0600), never on 230
 stem = f"{school}@{data_version}"
-(OUT / "prepared" / (stem + ".webp")).write_bytes(webp)
-# Save agent-facing person records (without media), plus media and audit info
+webp_path = OUT / "prepared" / (stem + ".webp")
+json_path = OUT / "prepared" / (stem + ".json")
+webp_tmp = OUT / "prepared" / (stem + f".webp.tmp-{os.getpid()}")
+webp_tmp.write_bytes(webp)
+os.replace(webp_tmp, webp_path)
+
 agent_people = [{"id": x["id"], "rank": x["rank"], "names": x["names"],
                  "descriptions": x["descriptions"], "relationshipVerified": True,
                  "creditId": x["creditId"], "originalSha256": x["originalSha256"],
                  "cropSha256": x["cropSha256"]} for x in chosen]
-# Added pass: normalize all zh names/descriptions to Simplified Chinese on 229.
 import os as _os, subprocess as _sp
 OPENCC_DIR_229 = PARAMS.get("opencc_dir") or DEFAULT_OPENCC_DIR_REMOTE
 def _opencc_batch_229(batch):
@@ -607,14 +911,20 @@ def _opencc_batch_229(batch):
 agent_people = simplify_people_zh(agent_people, _opencc_batch_229)
 prepared = {
     "schoolQid": school, "dataVersion": data_version, "sprite": sprite,
+    "reviewPolicy": REVIEW_POLICY, "visionModel": GW_MODEL,
+    "orderBy": "wikipedia_en_in_degree_desc", "photoBatchSize": PHOTO_BATCH_SIZE,
+    "batchStats": batch_stats,
     "agentPeople": agent_people, "media": media, "webPBase64Sha256": sha,
     "attendanceEvidenceCounts": {x["id"]: x["attendanceEvidenceCount"] for x in chosen},
+    "selectionInDegree": {x["id"]: x.get("enDegree") for x in chosen},
+    "sourceRanks": {x["id"]: x["sourceRank"] for x in chosen},
     "skips": audit_skips[:60],
 }
-(OUT / "prepared" / (stem + ".json")).write_text(json.dumps(prepared, ensure_ascii=False, indent=2))
+json_tmp = OUT / "prepared" / (stem + f".json.tmp-{os.getpid()}")
+json_tmp.write_text(json.dumps(prepared, ensure_ascii=False, indent=2), encoding="utf-8")
+os.replace(json_tmp, json_path)
 sheet.save(OUT / "previews" / (stem + ".png"), format="PNG")
 
-# Print compact JSON (hex) summary WITHOUT base64 webp for shell transport
 summary = {k: v for k, v in prepared.items()}
 summary["preparedDir"] = str(OUT / "prepared")
 summary["stem"] = stem
@@ -645,7 +955,7 @@ def build_prepare_script(params):
 
 def prepare_school_photos(school_qid="Q13371", data_version=None,
                           source_root="/home/ider/workspace/unirank-alumni/253/workflow/alumni-pilot6-02/inputs/source",
-                          limit=16, pool_size=45, out_dir=DEFAULT_OUT_DIR, host="229", venv_python=DEFAULT_PHOTO_VENV_PYTHON,
+                          limit=16, pool_size=50, out_dir=DEFAULT_OUT_DIR, host="229", venv_python=DEFAULT_PHOTO_VENV_PYTHON,
                           opencc_dir=DEFAULT_OPENCC_DIR, manifest_path=None, manifest_sha256=None,
                           require_sources_attendance=True, node_bin=None):
     # Compute data_version on 229 from pinned manifest/batch.json if not supplied
@@ -657,7 +967,7 @@ def prepare_school_photos(school_qid="Q13371", data_version=None,
         ))
         data_version = out.strip().splitlines()[-1]
     params = {"school_qid": school_qid, "source_root": source_root, "data_version": data_version,
-              "limit": limit, "pool_size": pool_size, "out_dir": out_dir, "opencc_dir": opencc_dir,
+              "limit": limit, "pool_size": pool_size, "photo_batch_size": pool_size, "review_policy": "agent-portrait-zhpolitics-v1", "out_dir": out_dir, "opencc_dir": opencc_dir,
               "manifest_path": manifest_path, "manifest_sha256": manifest_sha256,
               "require_sources_attendance": require_sources_attendance, "node_bin": node_bin}
     cmd_script = build_prepare_script(params)

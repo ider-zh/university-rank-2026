@@ -3,6 +3,7 @@ import json
 import unittest
 
 from infra.unirank_migration.alumni_photo_driver import compute_data_version, driver_summary
+from infra.unirank_migration.alumni_photo_union import REVIEW_POLICY
 
 
 class DriverSummaryTest(unittest.TestCase):
@@ -11,8 +12,8 @@ class DriverSummaryTest(unittest.TestCase):
         dv = hashlib.sha256(mbytes).hexdigest()
         roster = {"universities": [{"qid": "Q1"}, {"qid": "Q2"}]}
         ledger = {
-            "Q1:" + dv: {"state": "published", "dataVersion": dv, "schoolQid": "Q1"},
-            "Q2:" + dv: {"state": "no_people", "dataVersion": dv, "schoolQid": "Q2"},
+            "Q1:" + dv: {"state": "published", "dataVersion": dv, "schoolQid": "Q1", "reviewPolicy": REVIEW_POLICY},
+            "Q2:" + dv: {"state": "no_people", "dataVersion": dv, "schoolQid": "Q2", "reviewPolicy": REVIEW_POLICY},
         }
         s = driver_summary(mbytes, roster, ledger)
         self.assertEqual(s["dataVersion"], dv)
@@ -26,7 +27,7 @@ class DriverSummaryTest(unittest.TestCase):
         dv = compute_data_version(mbytes)
         roster = {"universities": [{"qid": "Q1"}, {"qid": "Q2"}, {"qid": "Q3"}]}
         ledger = {
-            "Q1:" + dv: {"state": "prepared", "dataVersion": dv, "schoolQid": "Q1"},
+            "Q1:" + dv: {"state": "prepared", "dataVersion": dv, "schoolQid": "Q1", "reviewPolicy": REVIEW_POLICY},
         }
         s = driver_summary(mbytes, roster, ledger)
         self.assertEqual(s["preparedPending"], 1)

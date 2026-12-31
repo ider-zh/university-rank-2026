@@ -1,7 +1,7 @@
 import unittest
 
 from infra.unirank_migration.alumni_photo_union import (
-    TERMINAL_STATES, plan_incremental, merge_ledger_entry, ledger_state_counts,
+    TERMINAL_STATES, REVIEW_POLICY, PHOTO_BATCH_SIZE, plan_incremental, merge_ledger_entry, ledger_state_counts,
     build_prepare_runner_script, build_prepare_one_script, sanitize_row_text,
 )
 
@@ -98,6 +98,35 @@ class UnionRunnerScriptTest(unittest.TestCase):
             self.assertTrue(all(ok(v) for v in c.values()))
         # Original row untouched (pure)
         self.assertIn("<b>PhD</b>", row["agent"]["people"][0]["descriptions"]["en"])
+class PolicyUpgradeTest(unittest.TestCase):
+    def test_old_policy_published_can_be_reprepared_under_new_policy(self):
+        l = merge_ledger_entry({}, "Q16952", DV1, "published", "t1", {"siteVersion": "sv"})
+        plan = plan_incremental(["Q16952"], l, DV1, review_policy=REVIEW_POLICY)
+        self.assertEqual(plan, [{"schoolQid": "Q16952", "action": "data_update"}])
+        # Downgrade protection does not block cross-policy replacement
+        l2 = merge_ledger_entry(l, "Q16952", DV1, "prepared", "t2", {"reviewPolicy": REVIEW_POLICY, "peopleCount": 12})
+        self.assertEqual(l2["Q16952:" + DV1]["state"], "prepared")
+        # Once prepared -> published under current policy, terminal is skipped and downgrade protected
+        l3 = merge_ledger_entry(l2, "Q16952", DV1, "published", "t3", {"reviewPolicy": REVIEW_POLICY})
+        self.assertEqual(plan_incremental(["Q16952"], l3, DV1, review_policy=REVIEW_POLICY), [])
+        l4 = merge_ledger_entry(l3, "Q16952", DV1, "prepared", "t4", {"reviewPolicy": REVIEW_POLICY})
+        self.assertEqual(l4["Q16952:" + DV1]["state"], "published")
+
+    def test_default_pool_size_and_photo_batch_size_are_50(self):
+        self.assertEqual(PHOTO_BATCH_SIZE, 50)
+        script = build_prepare_runner_script()
+        self.assertIn("POOL_SIZE = 50", script)
+        self.assertIn("photo_batch_size=POOL_SIZE", script)
+        self.assertIn("only-qids.json", script)
+
+    def test_prepare_one_agent_review_embedded(self):
+        s = build_prepare_one_script()
+        compile(s, "prepare_one.py", "exec")
+        for token in ("china_politics", "screen_people_approved", "vision_verify_crop",
+                      "locate_face_box", "PHOTO_BATCH_SIZE", "review-cache.sqlite3",
+                      "wikipedia_en_in_degree_desc"):
+            self.assertIn(token, s)
+
 
 class NoChangeBatchTest(unittest.TestCase):
     def test_no_change_skips_issue(self):
