@@ -124,5 +124,63 @@ class RelaxCreditRuleTest(unittest.TestCase):
         self.assertEqual(out["sourceUrl"], value["sourceUrl"])
 
 
+class AlumniSimplifiedZhTest(unittest.TestCase):
+    def _convert(self, batch):
+        table = {
+            "約翰·亞當斯": "约翰·亚当斯",
+            "第2任美國總統": "第2任美国总统",
+            "甘迺迪": "肯尼迪",
+        }
+        return [table.get(x, x) for x in batch]
+
+    def test_simplify_people_zh_only_touches_zh(self):
+        people = media.build_photo_row("Q13371", sample_chosen(2), sample_media(sample_chosen(2)), sample_media(sample_chosen(2))["sprite"])["agent"]["people"]
+        people[0]["names"]["zh"] = "約翰·亞當斯"
+        people[0]["descriptions"]["zh"] = "第2任美國總統"
+        orig = json.loads(json.dumps(people))
+        out = media.simplify_people_zh(people, self._convert)
+        self.assertEqual(people, orig)  # input not mutated
+        self.assertEqual(out[0]["names"]["zh"], "约翰·亚当斯")
+        self.assertEqual(out[0]["descriptions"]["zh"], "第2任美国总统")
+        self.assertEqual(out[0]["names"]["en"], orig[0]["names"]["en"])
+        self.assertEqual(out[0]["names"]["ja"], orig[0]["names"]["ja"])
+        self.assertEqual(out[0]["creditId"], orig[0]["creditId"])
+
+    def test_simplify_row_zh_keeps_media_and_sprite(self):
+        m = sample_media(sample_chosen(2))
+        row = media.build_photo_row("Q13371", sample_chosen(2), m, m["sprite"])
+        out = media.simplify_row_zh(row, self._convert)
+        self.assertEqual(out["media"], row["media"])
+        self.assertEqual(out["readback"], row["readback"])
+        self.assertEqual(media.simplify_row_zh(out, self._convert), out)
+
+    def test_non_converging_converter_rejected(self):
+        calls = []
+
+        def bad(batch):
+            calls.append(len(batch))
+            return [x + "x" if len(calls) > 1 else x for x in batch]
+
+        with self.assertRaises(ValueError):
+            media.simplify_people_zh(sample_chosen(1), bad)
+
+    def test_opencc_real_converter(self):
+        from pathlib import Path
+        for cand in (r"G:\Users\ider\UniRank-253\tools\opencc", "/data/unirank/tools/opencc"):
+            if Path(cand).is_dir():
+                out = media.opencc_batch_convert(
+                    ["約翰·亞當斯", "羅伯特·弗朗西斯·甘迺迪", "第44任美國總統"], cand)
+                self.assertEqual(out, ["约翰·亚当斯", "罗伯特·弗朗西斯·肯尼迪", "第44任美国总统"])
+                m = sample_media(sample_chosen(2))
+                row = media.build_photo_row("Q13371", sample_chosen(2), m, m["sprite"])
+                row["agent"]["people"][0]["names"]["zh"] = "羅伯特·弗朗西斯·甘迺迪"
+                row["agent"]["people"][0]["descriptions"]["zh"] = "第44任美國總統"
+                srow = media.simplify_row_with_opencc(row, cand)
+                self.assertEqual(srow["agent"]["people"][0]["names"]["zh"], "罗伯特·弗朗西斯·肯尼迪")
+                self.assertEqual(srow["agent"]["people"][0]["descriptions"]["zh"], "第44任美国总统")
+                return
+        self.skipTest("opencc-js dir not available")
+
+
 if __name__ == "__main__":
     unittest.main()

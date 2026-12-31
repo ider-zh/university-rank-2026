@@ -29,6 +29,7 @@ COLS = 4
 MAX_PEOPLE = 16
 DEFAULT_PHOTO_VENV_PYTHON = "/data/unirank/venvs/alumni-photo/bin/python"
 DEFAULT_OUT_DIR = "/data/unirank/alumni-photo"
+DEFAULT_OPENCC_DIR = "/data/unirank/tools/opencc"
 SSH = r"C:\Windows\System32\OpenSSH\ssh.exe"
 
 
@@ -258,12 +259,88 @@ def merge_photo_school_rows(prior_rows, new_rows, replace_qids):
     return [merged[q] for q in sorted(merged)], changed
 
 
+def simplify_people_zh(people, convert_many):
+    """Convert names.zh and descriptions.zh to Simplified Chinese via batch converter.
+
+    Leaves id/en/ja/hashes/creditId untouched. Runs a second pass on the outputs
+    and requires exact idempotence so no half-converted Traditional text remains.
+    """
+    copied = json.loads(json.dumps(people, ensure_ascii=False))
+    slots = []
+    texts = []
+    for i, person in enumerate(copied):
+        for field in ("names", "descriptions"):
+            box = person.get(field)
+            if isinstance(box, dict) and isinstance(box.get("zh"), str) and box["zh"]:
+                slots.append((i, field))
+                texts.append(box["zh"])
+    if texts:
+        first = convert_many(texts)
+        if not isinstance(first, list) or len(first) != len(texts) or not all(isinstance(x, str) and x for x in first):
+            raise ValueError("invalid Simplified Chinese batch conversion output")
+        again = convert_many(first)
+        if again != first:
+            raise ValueError("Simplified Chinese conversion did not reach fixed point")
+        for (i, field), value in zip(slots, first):
+            copied[i][field]["zh"] = value
+    return copied
+
+
+def simplify_row_zh(row, convert_many):
+    """Return publish row copy with all people zh fields normalized to Simplified."""
+    copied = json.loads(canonical_bytes(row).decode("utf-8"))
+    copied["agent"]["people"] = simplify_people_zh(copied["agent"]["people"], convert_many)
+    return copied
+
+
 PURE_FUNCS = (
     canonical_bytes, hash_bytes, is_qid, is_sha256, ranked_union_qids,
     school_once_key, already_processed, local_names, full_descriptions,
     face_crop_box, normalize_license, clean_credit_text, p69_school_ids,
     rect_for, build_media, build_photo_row, merge_photo_school_rows,
+    simplify_people_zh, simplify_row_zh,
 )
+
+
+# Matches project simplify-zh.mjs OpenCC config (from:'t', to:'cn') with the same
+# 5-pass convergence loop; plus explicit proper-name variant supplements for
+# characters OpenCC deliberately preserves in names (甘迺迪 / 迺).
+OPENCC_NODE_SCRIPT = r"""
+import { Converter } from 'opencc-js';
+const convert = Converter({ from: 't', to: 'cn' });
+function simplifyOne(value) {
+  value = value.split('甘迺迪').join('肯尼迪').split('迺').join('乃');
+  for (let pass = 0; pass < 5; pass++) {
+    const next = convert(value);
+    if (next === value) return value;
+    value = next;
+  }
+  throw new Error('Simplified Chinese conversion did not converge in 5 passes');
+}
+const input = JSON.parse(process.env.OPENCC_INPUT_JSON || '[]');
+const output = input.map(simplifyOne);
+process.stdout.write(JSON.stringify(output));
+"""
+
+
+def opencc_batch_convert(texts, opencc_dir, node_bin="node"):
+    """Run batch Simplified Chinese conversion through opencc-js in opencc_dir."""
+    import subprocess as sp
+    import os
+    env = dict(os.environ)
+    env["OPENCC_INPUT_JSON"] = json.dumps(list(texts), ensure_ascii=False)
+    proc = sp.run([node_bin, "--input-type=module", "-e", OPENCC_NODE_SCRIPT],
+                  cwd=str(opencc_dir), env=env, capture_output=True, timeout=120)
+    if proc.returncode != 0:
+        raise RuntimeError("opencc-js failed: " + proc.stderr.decode("utf-8", "replace")[-1000:])
+    out = json.loads(proc.stdout.decode("utf-8"))
+    if not isinstance(out, list) or len(out) != len(texts):
+        raise ValueError("opencc-js batch size mismatch")
+    return out
+
+
+def simplify_row_with_opencc(row, opencc_dir, node_bin="node"):
+    return simplify_row_zh(row, lambda batch: opencc_batch_convert(batch, opencc_dir, node_bin=node_bin))
 
 
 def pure_source():
@@ -507,6 +584,18 @@ agent_people = [{"id": x["id"], "rank": x["rank"], "names": x["names"],
                  "descriptions": x["descriptions"], "relationshipVerified": True,
                  "creditId": x["creditId"], "originalSha256": x["originalSha256"],
                  "cropSha256": x["cropSha256"]} for x in chosen]
+# Added pass: normalize all zh names/descriptions to Simplified Chinese on 229.
+import os as _os, subprocess as _sp
+OPENCC_DIR_229 = PARAMS.get("opencc_dir") or DEFAULT_OPENCC_DIR_REMOTE
+def _opencc_batch_229(batch):
+    _env = dict(_os.environ)
+    _env["OPENCC_INPUT_JSON"] = json.dumps(list(batch), ensure_ascii=False)
+    _r = _sp.run(["node", "--input-type=module", "-e", __OPENCC_SCRIPT__],
+                 cwd=OPENCC_DIR_229, env=_env, capture_output=True, timeout=120)
+    if _r.returncode != 0:
+        raise RuntimeError("229 opencc-js failed: " + _r.stderr.decode("utf-8", "replace")[-800:])
+    return json.loads(_r.stdout.decode("utf-8"))
+agent_people = simplify_people_zh(agent_people, _opencc_batch_229)
 prepared = {
     "schoolQid": school, "dataVersion": data_version, "sprite": sprite,
     "agentPeople": agent_people, "media": media, "webPBase64Sha256": sha,
@@ -540,9 +629,12 @@ def run_remote_python(host, python_bin, script, argv=(), timeout=600, extra_args
 
 def prepare_school_photos(school_qid="Q13371", data_version=DEFAULT_DATA_VERSION if False else None,
                           source_root="/home/ider/workspace/unirank-alumni/253/workflow/alumni-pilot6-02/inputs/source",
-                          limit=16, pool_size=45, out_dir=DEFAULT_OUT_DIR, host="229", venv_python=DEFAULT_PHOTO_VENV_PYTHON):
+                          limit=16, pool_size=45, out_dir=DEFAULT_OUT_DIR, host="229", venv_python=DEFAULT_PHOTO_VENV_PYTHON,
+                          opencc_dir=DEFAULT_OPENCC_DIR):
     # Compute data_version on 229 from pinned batch.json if not supplied
-    script = REMOTE_PREPARE.replace("__PURE_SOURCE__", pure_source())
+    script = (REMOTE_PREPARE.replace("__PURE_SOURCE__", pure_source())
+              .replace("__OPENCC_SCRIPT__", repr(OPENCC_NODE_SCRIPT))
+              .replace("DEFAULT_OPENCC_DIR_REMOTE", repr(DEFAULT_OPENCC_DIR)))
     # Compute data_version locally from known constant if None via remote python call
     if data_version is None:
         out = run_remote_python(host, "python3", (
@@ -551,7 +643,7 @@ def prepare_school_photos(school_qid="Q13371", data_version=DEFAULT_DATA_VERSION
         ))
         data_version = out.strip().splitlines()[-1]
     params = {"school_qid": school_qid, "source_root": source_root, "data_version": data_version,
-              "limit": limit, "pool_size": pool_size, "out_dir": out_dir}
+              "limit": limit, "pool_size": pool_size, "out_dir": out_dir, "opencc_dir": opencc_dir}
     cmd_script = f"import sys\nsys.argv = ['prepare', {json.dumps(json.dumps(params, ensure_ascii=False))}]\n" + script
     raw = run_remote_python(host, venv_python, cmd_script, timeout=600)
     return json.loads(raw.strip().splitlines()[-1])
