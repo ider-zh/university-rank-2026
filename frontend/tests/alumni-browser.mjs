@@ -146,7 +146,8 @@ export async function checkAlumni(browser,origin,{site,university,profiles}) {
       assert.deepEqual(last,[people[15].descriptions[locale],true,true]);
       await page.$eval(grid,el => el.style.zoom = 1);
     }
-    await page.click(grid+' > a');
+    assert.equal(await page.$(grid+' a[href*="image-credits"]'),null);
+    await page.goto(origin+'/'+locale+'/image-credits/#alumni-Q1');
     await page.waitForSelector('#alumni-Q1 li');
     assert.equal(new URL(page.url()).pathname,'/'+locale+'/image-credits/');
     assert.equal(await page.$$eval('#alumni-Q1 li',rows => rows.length),16);
@@ -172,7 +173,8 @@ export async function checkAlumni(browser,origin,{site,university,profiles}) {
   await page.waitForSelector(photo);
   assert.equal(reads(),2);
   assert.equal(calls.filter(path => path === '/api/v1/site').length,2);
-  await page.click(grid+' > a');
+  assert.equal(await page.$(grid+' a[href*="image-credits"]'),null);
+  await page.goto(origin+'/zh/image-credits/#alumni-Q1');
   await page.waitForSelector('#alumni-Q1 li');
   await setup(0);
   version = 'd'.repeat(64);

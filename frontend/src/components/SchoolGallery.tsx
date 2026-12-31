@@ -39,7 +39,6 @@ function Album({ id, locale }: GalleryProps) {
     } catch { return 0; }
   });
   const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(true);
   const [lightOpen, setLightOpen] = useState(false);
   const [loaded, setLoaded] = useState('');
   const [failed, setFailed] = useState<Set<string>>(() => new Set());
@@ -150,21 +149,14 @@ function Album({ id, locale }: GalleryProps) {
   const count = photos.length;
   const index = Math.max(0, Math.min(position, count - 1));
   const current = photos[index];
-  const stopped = paused || reduced || keyboardFocus;
+  const stopped = paused || keyboardFocus;
   const rotating = count > 1 && loaded === current.hash && !stopped && !lightOpen && !touching && !hidden && inView;
 
   useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const motionChanged = () => setReduced(preference.matches);
     const visibilityChanged = () => setHidden(document.hidden);
-    motionChanged();
     visibilityChanged();
-    preference.addEventListener('change', motionChanged);
     document.addEventListener('visibilitychange', visibilityChanged);
-    return () => {
-      preference.removeEventListener('change', motionChanged);
-      document.removeEventListener('visibilitychange', visibilityChanged);
-    };
+    return () => document.removeEventListener('visibilitychange', visibilityChanged);
   }, []);
 
   useLayoutEffect(() => {
@@ -328,7 +320,7 @@ function Album({ id, locale }: GalleryProps) {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold">{t.heading}</h2>
         {multiple && (
-          <button type="button" onClick={() => { setPaused(!stopped); setReduced(false); setKeyboardFocus(false); }}
+          <button type="button" onClick={() => { setPaused(!stopped); setKeyboardFocus(false); }}
             className="ml-auto inline-grid min-h-10 grid-cols-[1em_auto] items-center gap-2 rounded-full border border-line px-3 text-xs font-medium hover:bg-white">
             <span aria-hidden="true">{stopped ? '▶' : 'Ⅱ'}</span>
             <span className={locale === 'ja' ? 'min-w-[12em]' : locale === 'en' ? 'min-w-[8em]' : 'min-w-[4em]'}>

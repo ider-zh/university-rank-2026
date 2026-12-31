@@ -47,12 +47,12 @@ export default function Alumni({ id, locale }:Props) {
     </ul>
   </details>;
   return <>
-    {roster && <People {...{roster,src,id,locale}} />}
+    {roster && <People {...{roster,src,locale}} />}
     {(failed || src === null) && <Retry locale={locale} retry={() => retry(n => n+1)} />}
   </>;
 }
 
-function People({roster,src,id,locale}:Props & {roster:PhotoRoster; src?:string | null}) {
+function People({roster,src,locale}:Omit<Props,'id'> & {roster:PhotoRoster; src?:string | null}) {
   const [expanded,setExpanded] = useState(false);
   const [active,setActive] = useState<{id:string; pinned:boolean}>();
   const current = useRef<HTMLElement>(null);
@@ -110,6 +110,5 @@ function People({roster,src,id,locale}:Props & {roster:PhotoRoster; src?:string 
       aria-controls="alumni-grid" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
       {expanded ? ui(locale,'alumniLess') : ui(locale,'alumniAll',{count})}
     </button>}
-    <a className="text-xs underline underline-offset-4" href={'/'+locale+'/image-credits/#alumni-'+id}>{ui(locale,'credits')}</a>
   </details>;
 }
