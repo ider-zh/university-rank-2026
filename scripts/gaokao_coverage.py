@@ -29,13 +29,12 @@ OFFICIAL_2026_LINE = {
     "黑龙江": "https://www.hljea.org.cn/info/1018/13739.htm",
     "浙江": "https://www.zjzs.net/art/2026/7/21/art_155_12551.html",
     "山东": "https://www.sdzk.cn/NewsInfo.aspx?NewsID=7312&BCID=1149&CID=1120",
-    "天津": "http://www.zhaokao.net/gkck/system/2026/07/18/030009976.shtml",
     "河北": "https://file.hebeea.edu.cn/upload/resources/file/2026/07/22/27220.xlsx",
     "山西": "http://www.sxkszx.cn/files/content2026/2026年普通高考院校专业组投档最低分_普通本科批_物理类.pdf",
-    "内蒙古": "https://www.nm.zsks.cn/26gktdlq/zdxlqzgzdf_bkp_2/tj/lqzgzdf.html",
+    "内蒙古": "https://www.nm.zsks.cn/26gktdlq/zdxtdzgdf_bkp_1/data/td.json",
     "辽宁": "https://www.lnzsks.com/lnzkbfiles/2026/2026gklubkfsz0721l.xlsx",
     "安徽": "https://www.ahzsks.cn//ggl/9112.htm",
-    "江西": "http://www.jxeea.cn/jxsjyksy/gsgg91/2079987024445218816/2yPx5DPG.xls",
+    "江西": "http://www.jxeea.cn/jxsjyksy/gsgg91/2079987024445218816/v2nYNnic.xls",
     "湖北": "https://jyt.hubei.gov.cn/bmdt/ztzl/gxzs/zszy/zsfw/202607/P020260727344124945247.pdf",
     "广西": "https://www.gxeea.cn/view/content_624_33107.htm",
     "海南": "https://ea.hainan.gov.cn/ywdt/ptgkyjszsb/202607/P020260723552145578469.xls",
@@ -113,7 +112,19 @@ def build_rows(records, by_version):
             status = "已导入2026"
             latest = 2026
             gap = "" if len(catalog_qids) == len(cn) else "官方文件未覆盖全部25所目录内地高校（该校当年无该批次投档或未公布组）"
-        elif p in OFFICIAL_2026_LINE:
+            if p == "江西":
+                gap = (gap + "；" if gap else "") + "官方公开可得的投档表为本科缺额院校首次投档（batch=本科缺额批（首次投档），609条历史/物理），非全量普通本科批；未检索到全量普通本科批公开投档表"
+            if p == "内蒙古":
+                gap = (gap + "；" if gap else "") + "仅导入官方本科批第一次投档td.json（5233条），未合并第二次投档" if gap else "仅导入官方本科批第一次投档td.json（5233条），未合并第二次投档"
+        elif p == "天津":
+            status = "官方不公开投档线表（仅登录系统查询）"
+            latest = 2026
+            official = "https://jy.tj.gov.cn/SY3372/zmljl/index_19943.html?id=4745225"
+            gap = "原记录的030009976.shtml仅为录取结果可查新闻稿无附件；天津市教委2026-08-04公开答复明确各批次院校最低分在需登录的天津市新高考志愿辅助系统内公布、官网不公开发布；未登录抓取，未用第三方转载冒充官方"
+        elif p == "安徽" and p in OFFICIAL_2026_LINE:
+            status = "2026投档线官方仅图片发布未OCR导入"
+            latest = 2026
+            gap = "安徽普通本科批投档最低分官方在正文发布17张JPG图片（9112.htm物理，9111.htm历史），无PDF/XLS结构化文件；未将未经人工逐张核验的OCR数值入库"
             status = "2026投档线已核验未导入"
             latest = 2026
             gap = "官方2026投档/录取线文件已确认存在，按省分批尚未解析导入"

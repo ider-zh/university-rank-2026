@@ -687,6 +687,16 @@ def write_version(version, records, conflicts, sources, fetch_evidence, qmap):
             "山东『前50名』按 rank_status=suppressed 存储，原文字留在 raw_row，不折算为 50",
             "高考网 229 数据库分省分数（第三方、止于 2025）与高绩捐赠收入均未作为官方数据导入",
         ]
+    elif version == "v1-2026-batch4":
+        limitations = [
+            "本批补齐山西、内蒙古(本科批第一次投档)、湖北、广西、贵州(专业级投档)、新疆(本科一批/二批)、江西(本科缺额院校首次投档)7省2026官方投档线",
+            "天津官方未在公开网页发布投档线文件（市教委答复指引在登录式志愿辅助系统内查询），未导入；安徽普通本科批投档最低分官方仅以JPG图片发布，未OCR入库；江西仅公开本科缺额首次投档表，batch已如实标注本科缺额批（首次投档）而非全量普通本科批",
+            "山西官方最低分为总分加同分排序小项（如590.225113117），score_min取整数总分，完整小数原文保留在raw_row",
+            "内蒙古仅导入本科批第一次投档官方JSON（未合并第二次投档）；物理类/历史类（专项类）以subject_requirement=专项类与普通类区分",
+            "湖北PDF含非黑色印章水印字符，解析时仅保留黑色字符提取表格；广西官方空白投档分按score_status=blank保留",
+            "所有记录line_type均为投档线；贵州为院校+专业级投档记录（含major_code/major_name），位次未公布省份rank_status=blank",
+            "新疆同一高校有普通与特殊计划等不同院校代号行，special_group记录其官方4位院校代号以区分；0投档人数且无最低分行按score_status=blank存储（49条）",
+        ]
     else:
         limitations = [
             "本导入器按版本逐批导入官方公开文件；未导入省份不代表未发布，见 coverage 表",
@@ -836,6 +846,15 @@ def main():
     if "gd-2026-province-control-line" in by_id:
         records += parse_gd_control(by_id["gd-2026-province-control-line"],
                                     raw / "gd-2026-province-control-line.html")
+    b4_prefixes = ("sx4-", "hb4-", "gz4-", "gx4-", "xj4-", "nm4-", "jx4-")
+    b4_sources = [s for s in sources if s["source_id"].startswith(b4_prefixes)]
+    if b4_sources:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import gaokao_batch4_parsers as b4
+        helpers = {"num": num, "base_record": base_record,
+                   "split_name_suffix": split_name_suffix, "resolve_qid": resolve_qid}
+        for s in b4_sources:
+            records += b4.parse_batch4_source(helpers, s, raw, qmap)
     records, conflicts = dedup(records)
     dest, written, conflicts, q = write_version(version, records, conflicts, sources, fetch_evidence, qmap)
     print("version:", dest.relative_to(ROOT).as_posix())
