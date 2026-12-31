@@ -13,7 +13,7 @@ from backend.ranking.rosters.roster_client import decode, digest, require
 from backend.status.metrics import event
 
 from .agent import apply_reviews
-from .review import RULES, VIDEO, adjudicate, projection, stamp
+from .review import RULES, VIDEO, adjudicate, configure_youtube_aliases, projection, stamp
 from .sources import import_evidence, roster
 
 
@@ -53,7 +53,21 @@ def build(args):
     now = stamp(args.as_of)
     require(now.timestamp() <= time.time(), "future review time")
     schools, names, summary = roster(args.site, args.batch)
-    accounts, audit, aliases = import_evidence(args.archive, schools, names, now)
+    extra_official = []
+    if getattr(args, "channel_resolution", None):
+        pin = os.getenv("UNIRANK_SOCIAL_CHANNEL_RESOLUTION_SHA256")
+        resolution = decisions(args.channel_resolution, pin)
+        alias_map = {}
+        for entry in resolution:
+            require(set(entry) == {"vanity", "channel_id", "proof_sha256", "official"},
+                    "channel resolution shape")
+            alias_map[entry["vanity"]] = entry["channel_id"]
+            extra_official.append(entry["official"])
+        configure_youtube_aliases(alias_map)
+        summary["channel_resolution_sha256"] = pin
+        summary["channel_resolutions"] = len(resolution)
+    accounts, audit, aliases = import_evidence(args.archive, schools, names, now,
+                                               extra_official=extra_official)
     summary.update(audit)
     history = decisions(args.reviews, os.getenv("UNIRANK_SOCIAL_REVIEW_SHA256"))
     rows = adjudicate(accounts, now, args.batch, history)
@@ -138,6 +152,7 @@ if __name__ == "__main__":
     for flag in ("site", "archive", "private", "output"):
         parser.add_argument("--" + flag, type=Path, required=True)
     parser.add_argument("--batch", required=True)
+    parser.add_argument("--channel-resolution", type=Path)
     parser.add_argument("--as-of", required=True)
     parser.add_argument("--reviews", type=Path)
     parser.add_argument("--agent-reviews", type=Path)

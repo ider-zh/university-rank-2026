@@ -2,6 +2,7 @@
 import csv
 import re
 from collections import defaultdict
+from itertools import chain
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -88,7 +89,7 @@ def alias_clues(root, pages, wanted):
     return aliases
 
 
-def import_evidence(root, schools, names, now):
+def import_evidence(root, schools, names, now, extra_official=()):
     wanted = {r["qid"] for r in schools}
     names_by_school = defaultdict(set)
     for item in table(root, "schools"):
@@ -155,7 +156,7 @@ def import_evidence(root, schools, names, now):
 
     pages = {(r["qid"], r["page"], r["sha256"], r["captured_at"]): r
              for r in table(root, "pages") if r["status"] == "ok"}
-    for item in table(root, "official"):
+    for item in chain(table(root, "official"), extra_official):
         q, url = item["qid"], item["canonical_url"]
         if q not in wanted:
             continue
