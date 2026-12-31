@@ -1,4 +1,4 @@
-"""Quarantine uncached legacy Campus plan history while discovery is idle."""
+"""Quarantine failed, uncached legacy Campus plans while discovery is idle."""
 import argparse
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
@@ -98,7 +98,7 @@ def cached(path, qid, tag):
 
 
 def tombstone(row, receipt, task, reference):
-    return (row["bill"] is None and row.get("spec") is None and row["request_id"] is None and row["previous"] is None
+    return (row["bill"] is None and row["spec"] is None and row["request_id"] is None and row["previous"] is None
             and row["scope"] == task.scope
             and receipt == dict(key=task.key, reference=reference, reason="legacy.pending",
                                 state="execution_unknown", requestIds=[], requests=[], simulated=False))
@@ -114,7 +114,7 @@ def reservations(db, business):
 
 def scan(original, plans):
     lines = original.splitlines(keepends=True)
-    candidates, failures = {}, set()
+    candidates = {}
     cached_count = legacy_count = 0
     for line in lines:
         record = decode(line)
@@ -125,21 +125,18 @@ def scan(original, plans):
         require(isinstance(qid, str) and re.fullmatch(r"Q[1-9][0-9]*", qid)
                 and isinstance(prompt, str) and prompt.strip() and digest(prompt.encode()) == tag,
                 "invalid legacy plan identity")
-        # text_history also fences successful rows when there is no reusable cache.
-        if cached(plans / f"{qid}-{tag}.json", qid, tag):
-            cached_count += 1
-            continue
-        ref = digest(line)
-        candidates[ref] = task_for(qid, prompt, "plan")
-        if record.get("error"):
-            failures.add(ref)
+        path = plans / f"{qid}-{tag}.json"
+        if os.path.lexists(path):
+            cached_count += cached(path, qid, tag)
+        elif record.get("error") and record.get("result") is None:
+            candidates[digest(line)] = task_for(qid, prompt, "plan")
 
-    return lines, candidates, failures, cached_count, legacy_count
+    return lines, candidates, cached_count, legacy_count
 
 
 def plan(db, files, original, owner_root, scan_result):
-    lines, candidates, failures, cached_count, legacy_count = scan_result
-    require({"bill", "request_id", "previous"} <= {r[1] for r in db.execute("PRAGMA main.table_info(turns)")},
+    lines, candidates, cached_count, legacy_count = scan_result
+    require({"bill", "spec", "request_id", "previous"} <= {r[1] for r in db.execute("PRAGMA main.table_info(turns)")},
             "incomplete turns schema")
     turns = {row["key"]: dict(row) for row in db.execute("SELECT * FROM turns ORDER BY key")}
     targets, claims = {}, []
@@ -183,7 +180,7 @@ def plan(db, files, original, owner_root, scan_result):
                 claims=db.execute("SELECT count(*) FROM claims.executions").fetchone()[0] - len(claims))
     remaining = pending - len(targets)
     report = dict(removed=removed, kept=kept, remainingPending=remaining,
-                  failedQuarantined=sum(h in failures and h in remove for h in hashes),
+                  failedQuarantined=removed["calls"],
                   removedTurns=[dict(key=k, reference=ref, qid=remove[ref].subject, promptHash=remove[ref].evidence)
                                 for k, ref in targets.items()],
                   affectedQids=sorted({t.subject for t in remove.values()}),
