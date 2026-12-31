@@ -93,6 +93,9 @@ class AlumniTextHarvestTest(unittest.TestCase):
         raw, _ = m.rolling_source()
         script = m.build_remote_script(raw, {"op": "check", "params": {}, "anchor": {}})
         compile(script, "<remote>", "exec")
+        body = (m.REMOTE_TEMPLATE.replace("__PURE_SOURCE__", m.pure_source())
+                .replace("__HARVEST_LOGIC__", "").replace("ROUTES_PIN", repr(m.ROUTES_SHA256)))
+        compile(body, "<remote-body>", "exec")
 
 
 if __name__ == "__main__":

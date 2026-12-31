@@ -297,6 +297,16 @@ def build_decision(prior, folder, files, proposal, base_approval, changed, atten
     up = digest(encode(data))
     return data, version, up, projected, acc_raw, attendance_raw
 
+def read_ack_with_retry(path, tries=15, delay=1.0):
+    for i in range(tries):
+        try:
+            return read(path)
+        except ValueError:
+            if i == tries - 1:
+                raise
+            time.sleep(delay)
+
+
 def expected_map(rows):
     return {r["agent"]["schoolQid"]: alumni.school_record(r) for r in rows}
 
@@ -332,13 +342,17 @@ if op == "harvest":
     raise SystemExit
 
 anchor = CTX["anchor"]
-prior, folder, files = inspect_base(anchor, policy_pin)
-proposal = dict(baseVersion=prior["siteVersion"], schools=CTX["mergedSchools"])
-data, version, up, projected, acc_raw, attendance_raw = build_decision(
-    prior, folder, files, proposal, anchor["approval"], CTX["changed"], CTX["attendanceRecord"])
-os.environ["UNIRANK_SITE_APPROVAL"] = up
+policy_pin_local = policy_pin
+
+def build_for_anchor(prior, folder, files):
+    proposal = dict(baseVersion=prior["siteVersion"], schools=CTX["mergedSchools"])
+    return proposal, build_decision(prior, folder, files, proposal, anchor["approval"],
+                                   CTX["changed"], CTX["attendanceRecord"])
 
 if op == "check":
+    prior, folder, files = inspect_base(anchor, policy_pin)
+    proposal, (data, version, up, projected, acc_raw, attendance_raw) = build_for_anchor(prior, folder, files)
+    os.environ["UNIRANK_SITE_APPROVAL"] = up
     expected = expected_map(proposal["schools"])
     print(encode(dict(version=version, approval=up, changed=CTX["changed"],
                       projectionSha256=projected,
@@ -346,7 +360,11 @@ if op == "check":
     raise SystemExit
 
 if op == "issue":
-    assert not receiving and CTX["version"] == version and CTX["approval"] == up
+    assert not receiving
+    prior, folder, files = inspect_base(anchor, policy_pin)
+    proposal, (data, version, up, projected, acc_raw, attendance_raw) = build_for_anchor(prior, folder, files)
+    os.environ["UNIRANK_SITE_APPROVAL"] = up
+    assert CTX["version"] == version and CTX["approval"] == up
     save(P / "acceptance", acc_raw)
     save(P / "attendance", attendance_raw)
     for r in proposal["schools"]:
@@ -373,10 +391,11 @@ if op == "issue":
 ctx = CTX["issued"]
 version, up, bid = sha(ctx["version"]), sha(ctx["approval"]), sha(ctx["batch"])
 seq = ctx["sequence"]
-assert (data["version"], data["siteVersion"]) == (1, version) and digest(encode(data)) == up
 
 if op == "ship":
     assert not receiving
+    proposal = dict(baseVersion=anchor["siteVersion"] if "siteVersion" in anchor else anchor["version"],
+                    schools=CTX["mergedSchools"])
     batch = lib.Batch.read(srcroot / "exchange/outgoing" / bid, bid)
     assert (batch.version, batch.upstream, batch.commit, batch.first, batch.last) == (version, up, CODE, seq, seq)
     lib.transfer(srcroot, lib.Peer(ex / "ssh_config"), bid)
@@ -385,9 +404,12 @@ if op == "ship":
 
 if op == "install":
     assert receiving
-    assert data == ctx["decision"] and version == ctx["version"] and up == ctx["approval"]
-    save(P / "approvals", encode(data), version)
-    for r in proposal["schools"]:
+    os.environ["UNIRANK_SITE_APPROVAL"] = up
+    approval_file = P / "approvals" / (version + ".json")
+    if not approval_file.is_file():
+        save(P / "approvals", encode(ctx["decision"]), version)
+    assert read(approval_file, up) == encode(ctx["decision"])
+    for r in ctx["decision"]["alumni"]["schools"]:
         if r["agent"]["schoolQid"] in CTX["changed"]:
             save(P / "packs", encode(r))
     packet = ex / "exchange/incoming" / bid
@@ -395,11 +417,11 @@ if op == "install":
     assert (batch.version, batch.upstream, batch.commit, batch.first, batch.last, batch.withdrawal) == \
            (version, up, CODE, seq, seq, anchor["floor"])
     batch.check(packet / "payload")
-    assert active() == anchor, "concurrent site change before switch"
-    receiver = site.SiteReceiver(ex, srcroot, P / "approvals" / (version + ".json"))
+    receiver = site.SiteReceiver(ex, srcroot, approval_file)
     assert receiver.verify(packet / "payload", batch).rows == batch.rows
-    assert active() == anchor
-    receiver.switch(bid, anchor["epoch"], anchor["version"])
+    if active()["version"] != version:
+        assert active() == anchor, "concurrent site change before switch"
+        receiver.switch(bid, anchor["epoch"], anchor["version"])
     after = active()
     assert after["version"] == version and after["batch"] == bid and after["approval"] == up and after["floor"] == anchor["floor"]
     lib.Peer(ex / "ssh_config").send_ack(ex, bid)
@@ -407,52 +429,57 @@ if op == "install":
     raise SystemExit
 
 after = CTX["after"]
-assert after["version"] == version and after["batch"] == bid
-base_version = anchor["version"]
-all_rows = expected_map(proposal["schools"])
-schools_changed = sorted(CTX["changed"])
-result = dict(schema=1, schools=schools_changed, siteVersion=version, baseVersion=base_version,
-              siteBatch=bid, approvalSha256=up, projectionSha256=CTX["projectionSha256"],
-              webpSha256=None, floor=after["floor"], sequence=after["seq"], revision=after["revision"],
-              people={q: len(all_rows[q]["people"]) for q in schools_changed},
-              reviewedThrough={q: [r for r in proposal["schools"] if r["agent"]["schoolQid"] == q][0]["agent"]["reviewedThrough"] for q in schools_changed})
+assert after["version"] == version and after["batch"] == bid and after["approval"] == up
 
-if op == "finish":
-    assert not receiving
-    batch = lib.Batch.read(srcroot / "exchange/outgoing" / bid, bid)
-    ack = read(ex / "exchange/incoming" / bid)
-    assert ack == receipt(batch)
-    from infra.exchange.receiver import acknowledge
-    acknowledge(srcroot, bid, ack)
-    tool = next(p for p in (P / "tools").glob("*/routes.py") if digest(p.read_bytes()) == ROUTES_PIN)
-    request = runpy.run_path(str(tool))["request"]
-    info = request("")
-    assert info["version"] == version and set(info["alumniIds"]) == set(all_rows) and info["universityCount"] == 1000
-    for q, rec in all_rows.items():
-        tail = "/universities/" + q + "/alumni"
-        live = request("/" + version + tail)
-        assert live == dict(release=prior["catalog"], universityId=q, sprite=None, people=rec["people"]), (q, live)
-        request("/" + base_version + tail, 409)
-    result["ackSha256"] = digest(ack)
-    print(encode(dict(result=result, commit=digest(encode(result)))).hex())
-    raise SystemExit
-
-if op == "publish":
-    assert receiving
-    assert active() == after
-    result = CTX["result"]
-    assert digest(encode(result)) == CTX["commit"]
-    with closing(ledger(srcroot)) as db:
-        batch = site.SiteReceiver._stored(db, version)
-    ack = read(ex / "exchange/ack" / (bid + ".json"))
-    assert ack == receipt(batch) and result["ackSha256"] == digest(ack)
+if op in ("finish", "publish"):
+    if op == "finish":
+        assert not receiving
+        batch = lib.Batch.read(srcroot / "exchange/outgoing" / bid, bid)
+        ack = read_ack_with_retry(ex / "exchange/incoming" / (bid + ".json"))
+        assert ack == receipt(batch)
+        from infra.exchange.receiver import acknowledge
+        if not (srcroot / "exchange/outgoing" / (bid + ".ack.json")).is_file():
+            acknowledge(srcroot, bid, ack)
+    else:
+        assert receiving and active() == after
+        with closing(ledger(srcroot)) as db:
+            batch = site.SiteReceiver._stored(db, version)
+        ack = read_ack_with_retry(ex / "exchange/ack" / (bid + ".json"))
+        assert ack == receipt(batch)
+    os.environ["UNIRANK_SITE_APPROVAL"] = up
+    prior_now, folder_now, files_now = inspect_base(after, policy_pin)
+    all_rows = expected_map(prior_now["alumni"]["schools"])
+    schools_changed = sorted(CTX["changed"])
+    assert all(q in all_rows for q in schools_changed)
+    proj_sha = digest(alumni.project(folder_now, prior_now))
+    assert proj_sha == prior_now["verification"]["projectionSha256"]
+    if op == "finish":
+        tool = next(p for p in (P / "tools").glob("*/routes.py") if digest(p.read_bytes()) == ROUTES_PIN)
+        request = runpy.run_path(str(tool))["request"]
+        info = request("")
+        assert info["version"] == version and set(info["alumniIds"]) == set(all_rows) and info["universityCount"] == 1000
+        for q, rec in all_rows.items():
+            tail = "/universities/" + q + "/alumni"
+            live = request("/" + version + tail)
+            assert live == dict(release=prior_now["catalog"], universityId=q, sprite=None, people=rec["people"]), (q, live)
+            request("/" + prior_now["alumni"]["baseVersion"] + tail, 409)
+    result = dict(schema=1, schools=schools_changed, siteVersion=version,
+                  baseVersion=prior_now["alumni"]["baseVersion"], siteBatch=bid, approvalSha256=up,
+                  ackSha256=digest(ack), projectionSha256=proj_sha, webpSha256=None,
+                  floor=after["floor"], sequence=after["seq"], revision=after["revision"],
+                  people={q: len(all_rows[q]["people"]) for q in schools_changed},
+                  reviewedThrough={q: [r for r in prior_now["alumni"]["schools"] if r["agent"]["schoolQid"] == q][0]["agent"]["reviewedThrough"] for q in schools_changed})
+    if op == "finish":
+        print(encode(dict(result=result, commit=digest(encode(result)))).hex())
+        raise SystemExit
+    assert result == CTX["result"] and digest(encode(result)) == CTX["commit"]
     save(P / "commits", encode(result), version)
     for q in schools_changed:
         url = f"http://127.0.0.1:18788/api/v1/site/{version}/universities/{q}/alumni"
         with urllib.request.urlopen(url, timeout=15) as resp:
             assert resp.status == 200
             live = json.loads(resp.read())
-        assert live == dict(release=prior["catalog"], universityId=q, sprite=None,
+        assert live == dict(release=prior_now["catalog"], universityId=q, sprite=None,
                             people=all_rows[q]["people"]), (q, live)
     import fcntl
     import tempfile as _tf
@@ -463,9 +490,8 @@ if op == "publish":
         assert not raw or raw.endswith(b"\n")
         events = [json.loads(line) for line in raw.splitlines()]
         if not events or events[-1]["version"] != version:
-            current = dict(prior, alumni=dict(schools=proposal["schools"]))
-            line = alumni.progress(current, version, run=RUN, start=1798600077, at=int(time.time()),
-                                   target=max(6, len(proposal["schools"])),
+            line = alumni.progress(prior_now, version, run=RUN, start=1798600077, at=int(time.time()),
+                                   target=max(6, len(prior_now["alumni"]["schools"])),
                                    first=events[-1]["seq"] + 1 if events else 1)
             with _tf.TemporaryDirectory(dir=W) as tmp:
                 f = Path(tmp) / "event"
