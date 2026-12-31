@@ -15,7 +15,7 @@ test('campus image CSP allows local and Harvard CDN images on both university ro
   for (const lang of ['zh', 'en', 'ja']) {
     const i = headers.indexOf('/' + lang + '/university/*');
     assert(i >= 0);
-    assert.match(headers[i+1], /Content-Security-Policy: img-src 'self' data: https:\/\/cdn\.knogen\.com:10444 https:\/\/api\.unirank\.net\s*$/);
+    assert.match(headers[i+1], /Content-Security-Policy: img-src 'self' data: https:\/\/cdn\.knogen\.com:10444 https:\/\/api\.unirank\.net https:\/\/wsrv\.nl\s*$/);
   }
 });
 

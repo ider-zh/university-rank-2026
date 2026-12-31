@@ -1,11 +1,11 @@
 /zh/university/*
-  Content-Security-Policy: img-src 'self' data: https://cdn.knogen.com:10444 https://api.unirank.net
+  Content-Security-Policy: img-src 'self' data: https://cdn.knogen.com:10444 https://api.unirank.net https://wsrv.nl
 
 /en/university/*
-  Content-Security-Policy: img-src 'self' data: https://cdn.knogen.com:10444 https://api.unirank.net
+  Content-Security-Policy: img-src 'self' data: https://cdn.knogen.com:10444 https://api.unirank.net https://wsrv.nl
 
 /ja/university/*
-  Content-Security-Policy: img-src 'self' data: https://cdn.knogen.com:10444 https://api.unirank.net
+  Content-Security-Policy: img-src 'self' data: https://cdn.knogen.com:10444 https://api.unirank.net https://wsrv.nl
 
 /system/status*
   X-Robots-Tag: noindex, nofollow

@@ -73,7 +73,8 @@ def episode(item, owner, now):
     identifier = item["id"]
     return dict(kind="single", platform="youtube", id=identifier, account_id=owner,
                 title=snippet["title"], url="https://www.youtube.com/watch?v=" + identifier,
-                thumbnail_url=None, published_at=iso(datetime.fromisoformat(snippet["publishedAt"])),
+                thumbnail_url=f"https://wsrv.nl/?url=https://i.ytimg.com/vi/{identifier}/hqdefault.jpg",
+                published_at=iso(datetime.fromisoformat(snippet["publishedAt"])),
                 duration_seconds=seconds(item["contentDetails"]["duration"]),
                 embeddable=status.get("embeddable") is True, episode_count=1,
                 public=True, authorized=True, expires_at=iso(now + timedelta(days=28)))

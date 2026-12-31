@@ -144,7 +144,7 @@ function thumbnail(value: unknown, api: string) {
   const path = text(value);
   if (/^\/api\/[\w./-]+$/.test(path) && !path.includes('..')) return api + path;
   const url = URL.parse(path);
-  if (url && !url.username && !url.password && ['https://api.unirank.net', 'https://cdn.knogen.com:10444'].includes(url.origin))
+  if (url && !url.username && !url.password && ['https://api.unirank.net', 'https://cdn.knogen.com:10444', 'https://wsrv.nl'].includes(url.origin))
     return url.href;
 }
 

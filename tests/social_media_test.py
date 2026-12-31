@@ -89,6 +89,17 @@ class Social(unittest.TestCase):
         shutil.copytree(packet, destination, dirs_exist_ok=True)
         return batch
 
+    def test_youtube_thumbnail_uses_wsrv_proxy(self):
+        from backend.social_media.project import media_record
+        row = dict(VIDEO, thumbnail_url=None)
+        item = media_record(row, CREATED, qid="Q1")
+        expected = "https://wsrv.nl/?url=https://i.ytimg.com/vi/aaaaaaaaaaa/hqdefault.jpg"
+        self.assertEqual(item["thumbnail_url"], expected)
+        self.assertEqual(media_record(item, CREATED, qid="Q1"), item)
+        custom = media_record(dict(VIDEO, thumbnail_url="https://i.ytimg.com/vi/aaaaaaaaaaa/hqdefault.jpg"),
+                              CREATED, qid="Q1")
+        self.assertEqual(custom["thumbnail_url"], expected)
+
     def test_gateway_and_live_withdrawal(self):
         first = self.packet()
         self.receiver.switch(first.id, None, 1)

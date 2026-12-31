@@ -209,10 +209,13 @@ def media_record(row, now, *, qid, series=False):
             or (duration is not None and (type(duration) is not int or not 0 <= duration < 2**53))
             or type(position) is not int or not 0 <= position < 2**53):
         return None
-    thumbnail = row.get("thumbnail_url")
-    if not isinstance(thumbnail, str) or not re.fullmatch(
-            r"https://(?:api\.unirank\.net|cdn\.knogen\.com:10444)/[A-Za-z0-9_/-]+\.(?:jpg|png|webp)", thumbnail):
-        thumbnail = None
+    if p == "youtube":
+        thumbnail = f"https://wsrv.nl/?url=https://i.ytimg.com/vi/{key}/hqdefault.jpg"
+    else:
+        thumbnail = row.get("thumbnail_url")
+        if not isinstance(thumbnail, str) or not re.fullmatch(
+                r"https://(?:api\.unirank\.net|cdn\.knogen\.com:10444)/[A-Za-z0-9_/-]+\.(?:jpg|png|webp)", thumbnail):
+            thumbnail = None
     atom = source == "youtube_atom"
     return dict(item, url=url, thumbnail_url=None if atom else thumbnail, published_at=row["published_at"],
                 duration_seconds=None if atom else duration, embeddable=not atom and row["embeddable"],

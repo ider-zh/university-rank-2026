@@ -32,6 +32,11 @@ test('only valid published dates, durations and approved image hosts reach the c
   assert.equal(v.duration,undefined);
   assert.equal(v.translation,'中文标题');
   assert.equal(v.title,'Original');
+  const cover = 'https://wsrv.nl/?url=https://i.ytimg.com/vi/aaaaaaaaaaa/hqdefault.jpg';
+  assert.equal(feed([{...single,thumbnail_url:cover}])[0].image,cover);
+  assert.equal(feed([{...single,thumbnail_url:'https://wsrv.nl.evil.example/?url=https://i.ytimg.com/vi/aaaaaaaaaaa/hqdefault.jpg'}])[0].image,undefined);
+  assert.equal(feed([{...single,thumbnail_url:'http://wsrv.nl/?url=https://i.ytimg.com/vi/aaaaaaaaaaa/hqdefault.jpg'}])[0].image,undefined);
+  assert.equal(feed([{...single,thumbnail_url:'https://user:pw@wsrv.nl/?url=https://i.ytimg.com/vi/aaaaaaaaaaa/hqdefault.jpg'}])[0].image,undefined);
   assert.equal(v.language,'en');
   assert.equal(duration(65),'1:05');
   assert.equal(duration(3602),'1:00:02');
