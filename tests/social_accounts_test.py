@@ -12,6 +12,7 @@ from backend.social.accounts.__main__ import decisions, run, sample
 from backend.social.accounts.review import Account, adjudicate, identity, projection, stamp
 from backend.social.accounts.sources import roster
 from backend.social.accounts.verify import direct, verify_page
+from backend.social_media.project import reviewed
 
 NOW = stamp("2026-12-29T11:52:00Z")
 AT = "2026-12-28T11:52:00Z"
@@ -105,12 +106,17 @@ class SocialAccounts(unittest.TestCase):
                     identity(p, "https://" + url)
 
     def test_no_automatic_verification(self):
-        for kinds in (("official", "wikidata"), ("legacy", "wikidata"), ("legacy",)):
+        for kinds in (("official", "wikidata"), ("legacy",)):
             a = example(kinds=kinds)
             self.assertEqual(list(projection(review([a]))), [])
             if "official" not in kinds:
                 d = decision(a)
                 self.assertEqual(list(projection(review([a], d, dict(d, reviewer="bob")))), [])
+        fallback = example(kinds=("legacy", "wikidata"))
+        row, = review([fallback])
+        self.assertEqual(list(projection([row])), [
+            dict(qid="Q1", platform="x", account_id="example",
+                 name="Example University", url=fallback.url)])
 
     def test_bound_approval_and_projection(self):
         a = example()
@@ -173,6 +179,89 @@ class SocialAccounts(unittest.TestCase):
         rows = review([a])
         self.assertFalse(sample(rows))
         self.assertFalse(list(projection(rows)))
+
+    def test_wikidata_fallback_selects_main_channel_over_legacy_conflict(self):
+        wd_id = "UC-EnprmCZ3OXyAoG7vjVNCA"
+        legacy_id = "UCklcXGbIGt_LSXMQaL3PzAg"
+        wd = Account("Q41506", "youtube", "https://www.youtube.com/channel/" + wd_id, "Stanford University")
+        wd.add("wikidata", dict(captured_at=AT, state="active", rank="normal", pid="P2397"))
+        wd.flags.add("source_disagreement")
+        legacy = Account("Q41506", "youtube", "https://www.youtube.com/channel/" + legacy_id, "Stanford University")
+        legacy.add("legacy", dict(captured_at=AT))
+        legacy.flags.add("source_disagreement")
+        rows = review([wd, legacy])
+        by_id = {r["account_id"]: r for r in rows}
+        main, sub = by_id[wd_id], by_id[legacy_id]
+        self.assertEqual((main["status"], main["is_primary"], main["verification_method"]),
+                         ("verified", True, "policy"))
+        self.assertEqual((sub["status"], sub["is_primary"]), ("candidate", False))
+        self.assertTrue(reviewed(main, NOW))
+        self.assertEqual(list(projection(rows)),
+                         [dict(qid="Q41506", platform="youtube", account_id=wd_id,
+                               name="Stanford University", url=main["url"])])
+        # Multiple wikidata candidates pick one deterministic winner without conflict veto.
+        second = Account("Q41506", "youtube", "https://www.youtube.com/channel/UC" + "B" * 22,
+                         "Stanford University")
+        second.add("wikidata", dict(captured_at=AT, state="active", rank="preferred", pid="P2397"))
+        rows2 = review([wd, second])
+        verified2 = [r for r in rows2 if r["status"] == "verified"]
+        self.assertEqual(len(verified2), 1)
+        self.assertTrue(verified2[0]["is_primary"])
+        self.assertEqual(verified2[0]["account_id"], second.url.rsplit("/", 1)[-1])
+
+    def test_wikidata_fallback_respects_official_path_and_blocks(self):
+        # Official-link rows keep the normal review path (no policy auto-verification).
+        official = example(kinds=("official", "wikidata"))
+        official_row, = review([official])
+        self.assertEqual(official_row["status"], "candidate")
+        self.assertTrue(reviewed(
+            review([official], decision(official))[0], NOW))
+        # Hard identity/scope flags, @handle, inactive and explicit reject are never auto-verified.
+        from backend.social.accounts.review import FALLBACK_BLOCK
+        for idx, flag in enumerate(sorted(FALLBACK_BLOCK)):
+            handle_name = f"cleanacct{idx}"
+            a = Account("Q1", "x", "https://x.com/" + handle_name, "Example University")
+            a.add("wikidata", dict(captured_at=AT, state="active", rank="normal", pid="P2002"))
+            a.flags.add(flag)
+            rows = adjudicate({a.key: a}, NOW, "v1", [])
+            self.assertFalse(list(projection(rows)), flag)
+            self.assertFalse(reviewed(rows[0], NOW), flag)
+        handle = Account("Q1", "youtube", "https://www.youtube.com/@stanford", "Example")
+        handle.add("wikidata", dict(captured_at=AT, pid="P2397"))
+        self.assertFalse(list(projection(review([handle]))))
+        ina = example(kinds=("wikidata", "inactive"))
+        self.assertFalse(list(projection(review([ina]))))
+        rej = example(kinds=("wikidata", "legacy"))
+        reject_ev = dict(qid=rej.qid, platform=rej.platform, url=rej.url, reviewer="alice", at=AT,
+                         action="reject")
+        self.assertEqual(review([rej], reject_ev)[0]["status"], "rejected")
+
+    def test_wikidata_fallback_keeps_existing_verified_primary_and_reviewed_guards(self):
+        wd = Account("Q41506", "youtube",
+                     "https://www.youtube.com/channel/UC-EnprmCZ3OXyAoG7vjVNCA", "Stanford University")
+        wd.add("wikidata", dict(captured_at=AT, state="active", rank="normal", pid="P2397"))
+        clean_row, = review([wd])
+        self.assertTrue(reviewed(clean_row, NOW))
+        self.assertFalse(reviewed(dict(clean_row, verification_policy="wrong"), NOW))
+        self.assertFalse(reviewed(dict(clean_row, verification_actor="someone-else"), NOW))
+        self.assertFalse(reviewed(dict(clean_row, review_refs=[]), NOW))
+        self.assertFalse(reviewed(dict(clean_row, reasons=["outside_owner"]), NOW))
+
+        official = example(kinds=("official", "wikidata"))
+        other = example(handle="otherwd", kinds=("wikidata",))
+        base_rows = review([official, other])
+        official_row = next(r for r in base_rows if r["url"] == official.url)
+        decisions = [dict(qid=official.qid, platform=official.platform, url=official.url, action="approve",
+                          reviewer=actor, at=AT, checked_at=AT, platform_url=official.url,
+                          resolved=official_row["reasons"], reason="School and profile match",
+                          review_digest=official_row["review_digest"], is_primary=True,
+                          expires_at="2027-01-01T00:00:00Z", scope="institution")
+                     for actor in ("alice", "bob")]
+        rows = review([official, other], *decisions)
+        winner = next(r for r in rows if r["url"] == official.url)
+        self.assertEqual(winner["status"], "verified")
+        sibling = next(r for r in rows if r["url"] == other.url)
+        self.assertNotEqual(sibling.get("verification_method"), "policy")
 
     def test_ledger_pin(self):
         with tempfile.TemporaryDirectory() as tmp:

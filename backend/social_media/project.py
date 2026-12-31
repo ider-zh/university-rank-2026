@@ -3,7 +3,8 @@ import re
 from collections import Counter, defaultdict
 from datetime import datetime
 
-from backend.social.accounts.review import RULES, identity as canonical_identity
+from backend.social.accounts.review import (FALLBACK_ACTOR, FALLBACK_BLOCK, FALLBACK_POLICY, RULES,
+                                            identity as canonical_identity)
 from infra.exchange.bundle import encode, require
 
 COUNTS = ("schools_total schools_verified accounts_pending conflicts channels_due channels_synced "
@@ -143,6 +144,13 @@ def reviewed(row, now):
                 and len(set(evidence)) >= 2 and all(re.fullmatch("[0-9a-f]{64}", ref) for ref in evidence)
                 and set(refs).isdisjoint(evidence) and re.fullmatch("[0-9a-f]{64}", row.get("review_digest", ""))
                 and row.get("evidence_at") and utc(row["evidence_at"]) <= utc(row["verified_at"]))
+    if source == "policy":
+        return (row.get("verification_policy") == FALLBACK_POLICY
+                and row.get("verification_actor") == FALLBACK_ACTOR
+                and minimum == 1 and len(set(refs)) == 1
+                and "wikidata" in row.get("sources", ()) and "official" not in row.get("sources", ())
+                and set(refs).isdisjoint(row["evidence_refs"])
+                and not FALLBACK_BLOCK & set(row.get("reasons", ())))
     return source == "human" and row.get("verification_actor") != "social-accounts-agent"
 
 

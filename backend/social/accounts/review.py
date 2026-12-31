@@ -1,8 +1,8 @@
 """Account identity, evidence adjudication and allowlisted public projection."""
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 from backend.ranking.rosters.build import pack
@@ -30,6 +30,10 @@ AFFILIATE = re.compile(
     "campuslife|career|fundraising|podcast|president|chancellor|professor", re.I
 )
 VIDEO = {"youtube", "bilibili"}
+FALLBACK_POLICY = "wikidata-fallback-v1"
+FALLBACK_ACTOR = "wikidata-fallback-policy"
+FALLBACK_BLOCK = {"outside_owner", "shared", "entity_review", "scope_review",
+                  "link_review", "domain_review", "inactive_claim", "uncertain_claim"}
 
 _YOUTUBE_ALIASES = {}
 _YOUTUBE_PATH_ALIASES = {}
@@ -239,7 +243,76 @@ def adjudicate(accounts, now, version, history):
                                reasons=sorted(set(row["reasons"]) | {reason}))
                     for key in ("verified_at", "expires_at", "review_refs"):
                         row.pop(key, None)
+    apply_wikidata_fallback(rows, accounts, owners, now)
     return list(rows.values())
+
+
+def _public_key(row):
+    value = row["account_id"]
+    if row["platform"] in ("facebook", "instagram", "x"):
+        value = value.lower()
+    if row["platform"] == "facebook":
+        value = value.replace(".", "")
+    return row["platform"], value
+
+
+def apply_wikidata_fallback(rows, accounts, owners, now):
+    """Use verified active Wikidata claims as fallback when official direct-link evidence is absent.
+
+    Source disagreement and multiple candidates select one deterministic primary account instead of
+    vetoing the whole (school, platform) group. Existing verified primary accounts and explicit
+    reject/withdraw decisions are never overridden.
+    """
+    all_rows = list(rows.values())
+    url_qids = defaultdict(set)
+    claims = defaultdict(set)
+    for row in all_rows:
+        url_qids[row["url"]].add(row["qid"])
+        if row["status"] not in ("inactive", "rejected"):
+            claims[_public_key(row)].add(row["qid"])
+    grouped = defaultdict(list)
+    for row in all_rows:
+        grouped[row["qid"], row["platform"]].append(row)
+
+    verified_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    expires_at = (now + timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for group in grouped.values():
+        if any(r["status"] == "verified" and r["is_primary"] and r["scope"] == "institution"
+               for r in group):
+            continue
+        ids = Counter(r["account_id"] for r in group)
+        eligible = []
+        for r in group:
+            if (r["status"] in ("inactive", "rejected") or "wikidata" not in r["sources"]
+                    or "official" in r["sources"] or r["account_id"].startswith("@")
+                    or FALLBACK_BLOCK & set(r["reasons"])
+                    or len(url_qids[r["url"]]) != 1 or ids[r["account_id"]] != 1
+                    or len(claims[_public_key(r)]) != 1):
+                continue
+            account = accounts[r["qid"], r["platform"], r["url"]]
+            preferred = any(e["kind"] == "wikidata" and e.get("rank") == "preferred"
+                            for e in account.evidence.values())
+            score = ("legacy" not in r["sources"], not preferred, len(r["reasons"]), r["url"])
+            eligible.append((score, r))
+        if not eligible:
+            continue
+        winner = min(eligible, key=lambda item: item[0])[1]
+        record = dict(policy=FALLBACK_POLICY, actor=FALLBACK_ACTOR, qid=winner["qid"],
+                      platform=winner["platform"], url=winner["url"],
+                      account_id=winner["account_id"], scope="institution", is_primary=True,
+                      evidence_refs=winner["evidence_refs"], verified_at=verified_at,
+                      expires_at=expires_at)
+        for row in group:
+            if row is winner:
+                continue
+            if row["status"] not in ("inactive", "rejected"):
+                row.update(status="candidate", is_primary=False)
+                for key in ("verified_at", "expires_at", "review_refs"):
+                    row.pop(key, None)
+        winner.update(status="verified", scope="institution", is_primary=True,
+                      required_reviews=1, verified_at=verified_at, expires_at=expires_at,
+                      review_refs=[digest(pack(record))], verification_method="policy",
+                      verification_policy=FALLBACK_POLICY, verification_actor=FALLBACK_ACTOR)
 
 
 def projection(rows):
