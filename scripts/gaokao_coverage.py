@@ -125,6 +125,7 @@ def build_rows(records, by_version):
             status = "2026投档线官方仅图片发布未OCR导入"
             latest = 2026
             gap = "安徽普通本科批投档最低分官方在正文发布17张JPG图片（9112.htm物理，9111.htm历史），无PDF/XLS结构化文件；未将未经人工逐张核验的OCR数值入库"
+        elif p in OFFICIAL_2026_LINE:
             status = "2026投档线已核验未导入"
             latest = 2026
             gap = "官方2026投档/录取线文件已确认存在，按省分批尚未解析导入"
