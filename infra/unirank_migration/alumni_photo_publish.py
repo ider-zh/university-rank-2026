@@ -373,19 +373,26 @@ if op in ("finish", "publish"):
         def _verify_target(q):
             rec = all_rows[q]
             exp_live = expected_live(rec, version)
-            live = request(f"/{version}/universities/{q}/alumni")
-            assert live == dict(release=prior_now["catalog"], universityId=q, **exp_live), (q, live)
             tail_bin = f"/media/alumni/{q}/{rec['sprite']['sha256']}.webp"
-            assert request(f"/{version}{tail_bin}", binary=True) == (rec["sprite"]["sha256"], rec["sprite"]["bytes"])
-            request(f"/{base_v}{tail_bin}", 409)
             proj_row = proj_all[q]
-            found = credits_by_q.get(q, [])
-            assert found == [dict(universityId=q, personId=p["id"], names=p["names"], **c)
-                             for p, c in zip(proj_row["people"], proj_row["credits"], strict=True)]
-            return True
+            exp_credits = [dict(universityId=q, personId=p["id"], names=p["names"], **c)
+                           for p, c in zip(proj_row["people"], proj_row["credits"], strict=True)]
+            last_exc = None
+            for attempt in range(4):
+                try:
+                    live = request(f"/{version}/universities/{q}/alumni")
+                    assert live == dict(release=prior_now["catalog"], universityId=q, **exp_live), (q, live)
+                    assert request(f"/{version}{tail_bin}", binary=True) == (rec["sprite"]["sha256"], rec["sprite"]["bytes"])
+                    request(f"/{base_v}{tail_bin}", 409)
+                    assert credits_by_q.get(q, []) == exp_credits
+                    return True
+                except Exception as exc:
+                    last_exc = exc
+                    time.sleep(2 + attempt * 2)
+            raise last_exc
 
         import concurrent.futures as _cf
-        with _cf.ThreadPoolExecutor(max_workers=12) as _ex:
+        with _cf.ThreadPoolExecutor(max_workers=4) as _ex:
             assert all(list(_ex.map(_verify_target, targets)))
     else:
         conn = http.client.HTTPConnection("127.0.0.1", 18788, timeout=20)
@@ -500,6 +507,21 @@ def publish_photo_school(school, row, data_version, apply=False, hosts=("229", "
     return out
 
 
+def pub_verified_step(op, host, params, **extra):
+    """Retry post-activation verification steps on transient network errors."""
+    last = None
+    for attempt in range(3):
+        try:
+            return call_op(op, host, params, **extra)
+        except RemoteError as exc:
+            last = exc
+            msg = str(exc)
+            if not any(k in msg for k in ("Timeout", "timeout", "ssl", "SSL", "EOF", "reset", "Broken pipe", "timed out")):
+                raise
+            time.sleep(5 * (attempt + 1))
+    raise last
+
+
 def publish_photo_batch(rows, data_version, apply=False, hosts=("229", "227")):
     """Dry-run or publish a batch of photo rows together (single site version switch)."""
     if not rows:
@@ -521,9 +543,9 @@ def publish_photo_batch(rows, data_version, apply=False, hosts=("229", "227")):
     issued = call_op("issue", hosts[0], params, version=ch229["version"], approval=ch229["approval"])
     call_op("ship", hosts[0], params, issued=issued)
     after = call_op("install", hosts[1], params, anchor=params["anchor"], issued=issued, changed=ch229["changed"])
-    fin = call_op("finish", hosts[0], params, issued=issued, after=after, changed=ch229["changed"])
-    pub = call_op("publish", hosts[1], params, issued=issued, after=after, changed=ch229["changed"],
-                  result=fin["result"], commit=fin["commit"])
+    fin = pub_verified_step("finish", hosts[0], params, issued=issued, after=after, changed=ch229["changed"])
+    pub = pub_verified_step("publish", hosts[1], params, issued=issued, after=after, changed=ch229["changed"],
+                            result=fin["result"], commit=fin["commit"])
     return {"applied": True, "version": issued["version"], "approval": issued["approval"],
             "batch": issued["batch"], "commit": fin["commit"], "result": fin["result"], "publish": pub}
 
