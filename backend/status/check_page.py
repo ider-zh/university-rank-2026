@@ -54,18 +54,21 @@ def check(browser,width):
         assert response.headers["x-robots-tag"]=="noindex, nofollow"
     assert page.locator('meta[name=robots]').get_attribute('content')=='noindex, nofollow'
     page.wait_for_selector(".agent")
+    assert page.locator('[data-flow="alumni"]').count()==0
+    assert page.locator('[data-flow="website"]').count()==0
     if not LIVE:
-        page.locator('[data-flow="alumni"]').click()
+        page.locator('[data-flow="ranking"]').click()
     page.screenshot(path=Path(tempfile.gettempdir())/f"status107-{width}.png",full_page=True)
     for lang in ("1","2","0"):
         page.select_option("select",lang)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert page.locator("a").evaluate_all("(links,api)=>links.every(a=>a.href===api)", API)
-        assert page.locator(".agent").count()==4
+        assert page.locator(".agent").count()==3
         if not LIVE:
+            body_text = page.locator("body").inner_text()
+            assert "官网与多源采集" not in body_text
             details = page.locator("#detail").inner_text()
-            assert ("校友展示", "Alumni showcase", "卒業生紹介")[int(lang)] in details
-            assert "33.3%" in details and "$0.125000" in details and "27 / 28" in details
+            assert ("Wikipedia 排名参数", "Wikipedia ranking data", "Wikipedia ランキング指標")[int(lang)] in details
         assert "undefined" not in page.locator("body").inner_text()
     assert "候选产出" in page.locator("body").inner_text()
     if LIVE and width>600:

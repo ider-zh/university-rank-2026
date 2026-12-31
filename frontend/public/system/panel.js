@@ -35,7 +35,7 @@ const labels = {
 const title = '系统状态|System status|システム状況';
 const added='今日新增|Added today|本日追加', updated='今日更新|Updated today|本日更新';
 const pending='积压|Queued|待機中', success='成功率|Success rate|成功率';
-const agentKeys=['wiki','pipeline','gaokao','alumni'];
+const agentKeys=['wiki','pipeline','gaokao'];
 let snapshot,loadedAt=0,loadState='loading',refreshFailed=false,isRefreshing=false;
 
 function graph(x) {
@@ -352,7 +352,7 @@ function flowDetail(key,f={state:'missing'}){
 }
 const compact=matchMedia('(max-width: 960px)');
 function workflowView(s){
- const m=s.data.model||{},keys=Object.keys(flowNames);
+ const m=s.data.model||{},keys=['ranking','research','refresh','profile','campus','discovery','translation'];
  const w=Object.fromEntries(keys.map(k=>[k,s.workflows?.[k]||{state:'missing'}]));
  const rank=currentResearch(w.research);
  w.research=rank||{state:'missing'};
@@ -560,7 +560,7 @@ function render(){
     return '<div><small>'+t(labels[k])+'</small>'+(k==='slots'&&x.state==='ok'?'<b>'+fmt(x.active)+' '+t('执行中|running|実行中')+'</b>':
       badge(x,x.state==='ok'?'运行中|Running|稼働中':null))+'</div>';
   });
-  const activity=Object.keys(labels).filter(k=>number(get(k).last)).sort((a,b)=>get(b).last-get(a).last)
+  const activity=Object.keys(labels).filter(k=>k!=='alumni'&&number(get(k).last)).sort((a,b)=>get(b).last-get(a).last)
     .map(k=>'<div><time>'+date(get(k).last)+'</time><b>'+t(labels[k])+'</b>'+badge(get(k))+'</div>');
   main.innerHTML=intro+(refreshFailed?'<div class="notice" role="status"><span>'+
     t('状态更新暂不可用，继续显示最近读取的记录。|Status refresh is unavailable. Showing the last loaded records.|状態を更新できないため、最後に読み込んだ記録を表示しています。')+
