@@ -12,7 +12,7 @@ from backend.status.metrics import event
 from . import bilibili, ownership, youtube
 from .articles import Article, Selection
 from .quota import Deferred, Grant, Ledger, fingerprint, utc
-from .youtube import iso
+from .youtube import iso, RECOMMENDED_LIMIT
 
 
 def emit(kind, key, **values):
@@ -122,12 +122,12 @@ def project(singles, groups, cutoff, revoked):
     return cards, series
 
 
-def write_snapshot(output, current, stamp):
+def write_snapshot(output, current, stamp, limit=RECOMMENDED_LIMIT):
     videos, series, records = [], [], {}
     articles = selections = 0
     for qid, (cards, groups) in sorted(current.items()):
         items = sorted(cards, key=lambda i: (i["published_at"] or i["published_date"],
-                                             i["platform"], i["id"]), reverse=True)[:20]
+                                             i["platform"], i["id"]), reverse=True)[:limit]
         if not items:
             continue
         videos.append(dict(qid=qid, updated_at=stamp, items=items))

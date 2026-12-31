@@ -7,6 +7,7 @@ CHANNEL = re.compile(r"UC[A-Za-z0-9_-]{22}")
 VIDEO = re.compile(r"[A-Za-z0-9_-]{11}")
 PLAYLIST = re.compile(r"[A-Za-z0-9_-]{10,128}")
 COURSE = re.compile(r"\b(courses?|lectures?|seminars?|classes|lessons?|tutorials?)\b|课程|課程|讲座|講座|授業|講義", re.I)
+RECOMMENDED_LIMIT = 12
 
 
 def iso(value):
@@ -110,7 +111,7 @@ def collect(ledger, channel, now, revoked):
                 return available[:limit]
         return [known[k] for k in ids if k not in revoked]
 
-    singles = playlist(uploads, 20)
+    singles = playlist(uploads, RECOMMENDED_LIMIT)
     series = []
     seen = {uploads}
     for page in pages(ledger, "playlists", channelId=owner, part="snippet,status,contentDetails"):
