@@ -224,20 +224,7 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
       <SchoolProfileView profile={schoolProfile} locale={language}
         catalog={shown} qid={id} overview={withdrawn ? null : overview} introduction={withdrawn ? null : introduction ?? null} />
       {page?.failed && <Retry locale={language} retry={reload} />}
-      {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
-        <Gaokao
-          school={school}
-          locale={language}
-          countryCode={u.countryCode ?? ''}
-          profileApiBase={browserProfileApiBase()}
-        />
-      )}
-      {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={language} />}
-      <Infobox profile={shown} locale={language} mode="rankings-only" />
-      <SchoolGallery id={u.id} locale={language} release={release} />
-      <SchoolNews id={u.id} locale={language} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE ?? api} imageBase={prefix(site)} />
-      <SchoolVideos id={u.id} locale={language} owners={owners} />
-      <section className="border-t border-line py-9">
+      <section data-five-dimensions className="border-t border-line py-9">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">
             {zh ? "五维表现" : language === 'ja' ? "五つの指標" : "Academic profile"}
@@ -261,11 +248,24 @@ function CatalogProfile({ id, locale:language }: Props & {id:string}) {
           ))}
         </div>
       </section>
+      {school && gaokaoAllowed({ locale: language, countryCode: u.countryCode }) && (
+        <Gaokao
+          school={school}
+          locale={language}
+          countryCode={u.countryCode ?? ''}
+          profileApiBase={browserProfileApiBase()}
+        />
+      )}
+      {['US','PR','GU','VI','AS','MP'].includes(u.countryCode||'')&&<UsSupplement id={u.id} release={release} locale={language} />}
+      <Infobox profile={shown} locale={language} mode="rankings-only" />
+      <SchoolGallery id={u.id} locale={language} release={release} />
+      <SchoolNews id={u.id} locale={language} apiBase={import.meta.env.PUBLIC_NEWS_API_BASE ?? api} imageBase={prefix(site)} />
       {site.alumniIds.includes(id) && <Alumni id={id} locale={language} />}
       {!site.alumniIds.includes(id) && <section data-alumni-pending className="border-t border-line py-9">
         <h2 className="py-2 text-lg font-semibold">{ui(language,'alumni')}</h2>
         <p className="mt-3 text-sm">{ui(language,'alumniPending')}</p>
       </section>}
+      <SchoolVideos id={u.id} locale={language} owners={owners} />
     </>
   );
 }

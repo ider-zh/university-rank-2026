@@ -97,7 +97,7 @@ function People({roster,src,id,locale}:Props & {roster:PhotoRoster; src?:string 
               {src ? <img src={src} alt={bio} width={roster.sprite.width} height={roster.sprite.height}
                 style={{left:-person.rect.x,top:-person.rect.y}} /> :
                 <span aria-hidden="true" className="display text-4xl">{Array.from(label.text)[0]}</span>}
-              <Info aria-hidden="true" size={20} className="absolute bottom-2 right-2 rounded-full bg-ink text-white" />
+              <Info aria-hidden="true" size={12} strokeWidth={2} className="absolute bottom-1 right-1 rounded-full bg-ink/40 text-white/90" />
             </span>
             <span id={bioId} hidden={!open} className="alumni-bio">{bio}</span>
           </button>
