@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 import time
-from urllib.parse import parse_qs, quote, urljoin, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urljoin, urlsplit
 
 from . import remote_web
 from .tools import Fault, MAX_BYTES, Registry
@@ -18,13 +18,27 @@ REVERSE = json.loads(Path(__file__).with_name("reverse.json").read_bytes())
 SELECTORS = {
     "baidu": "#content_left h3 a, .result h3 a, .c-container h3 a",
     "bing": "li.b_algo h2 a", "360": "li.res-list h3 a, .res-title a",
-    "brave": "a.result-header, .snippet a[href].heading, .snippet a[href].l1",
+    "brave": "a.result-header, .snippet a[href].heading, .snippet a[href].l1, a.heading-serp, .snippet a.heading",
     "duckduckgo-html": "a.result__a", "duckduckgo-lite": "a.result-link",
     "sogou-weixin": ".news-box h3 a, .txt-box h3 a", "sogou": ".vrwrap h3 a, .rb h3 a",
     "naver": "a.link_tit, a.title_link, a.api_txt_lines", "google": "a:has(h3)",
     "searx": "article.result h3 a", "wiby": "a.tlink", "toutiao": "a[href]:has(h3), .result-content a",
 }
 GENERIC = "h3 a, h2 a, a:has(h3), .result a.title, a.result-title, a.title_link, .snippet a"
+AUTO_CHAIN = ("yahoo-us", "bing-intl", "yahoo-uk")
+AUTO_ROUTES = frozenset(ENGINES) | {"bing-intl", "searx"}
+STOPWORDS = frozenset({
+    "university", "universite", "universitat", "universidad", "universita", "college", "school",
+    "institute", "institut", "institution", "faculty", "students", "student", "facts", "figures",
+    "annual", "report", "reports", "financial", "budget", "revenue", "endowment", "enrolment",
+    "enrollment", "undergraduate", "undergraduates", "graduate", "chiffres", "effectifs", "etudiants",
+    "studierende", "lehrende", "profil", "jumlah", "alunos", "docentes", "professores", "numero",
+})
+PROXY_MODES = ("auto", "preferred", "off")
+
+
+def local_read(_host, spec):
+    return remote_web.execute(spec)
 
 
 def safe(url):
@@ -38,6 +52,54 @@ def safe(url):
 def clean(value):
     value = remote_web.SENSITIVE.sub("[redacted]", value)
     return re.sub(r"\S*%\S*", lambda m: "[redacted]" if remote_web.sensitive(m[0]) else m[0], value)
+
+
+def unwrap_search_url(url):
+    u = urlsplit(url)
+    host = (u.hostname or "").lower()
+    if (host == "bing.com" or host.endswith(".bing.com")) and u.path.startswith("/ck/a"):
+        raw = parse_qs(u.query).get("u", [""])[0]
+        if raw.startswith("a1"):
+            b64 = raw[2:]
+            b64 += "=" * (-len(b64) % 4)
+            try:
+                decoded = base64.urlsafe_b64decode(b64.encode()).decode("utf-8")
+            except (ValueError, UnicodeDecodeError):
+                decoded = ""
+            if decoded.startswith("https://"):
+                return decoded
+        elif raw.startswith("http"):
+            return unquote(raw)
+    if host == "r.search.yahoo.com" or host.startswith("r.search.yahoo."):
+        m = re.search(r"(?:^|/)RU=([^/]+)", u.path)
+        if m:
+            return unquote(m.group(1))
+    if (host == "google.com" or host.endswith(".google.com")) and u.path == "/url":
+        qs = parse_qs(u.query)
+        target = (qs.get("q") or qs.get("url") or [""])[0]
+        if target.startswith("https://"):
+            return target
+    return url
+
+
+def search_relevant(query, page, domain=None):
+    host = (urlsplit(page.get("url") or "").hostname or "").lower()
+    if domain and (host == domain or host.endswith("." + domain)):
+        return True
+    results = page.get("results") or []
+    if domain:
+        for h in results[:10]:
+            hhost = (urlsplit(h["url"]).hostname or "").lower()
+            if hhost == domain or hhost.endswith("." + domain):
+                return True
+    terms = [t for t in re.findall(r"[a-z0-9][a-z0-9'-]{3,}", query.lower())
+             if t not in STOPWORDS and not t.isdigit()]
+    terms += [t for t in re.findall(r"[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]{3,}", query)]
+    if not terms:
+        return True
+    blob = " ".join((h.get("title", "") + " " + h["url"] + " " + h.get("snippet", "")).lower()
+                    for h in results[:10])
+    return any(t in blob for t in terms)
 
 
 def search_url(query, site, language="zh", domain=None):
@@ -58,6 +120,10 @@ def search_url(query, site, language="zh", domain=None):
         if not origin or urlsplit(origin).path or "?" in origin:
             raise Fault("searx-config")
         template, wait = safe(origin) + "/search?q={query}&language=" + language, "done"
+    elif key == "bing-intl":
+        market = {"zh": "zh-CN", "ja": "ja-JP", "ko": "ko-KR"}.get(language, "en-US")
+        template = "https://www.bing.com/search?q={query}&cc=us&mkt=" + market
+        key, wait = "bing", "domcontentloaded"
     elif key in ENGINES:
         template, wait = ENGINES[key]
     else:
@@ -169,12 +235,14 @@ def parse_html(raw, final, engine=None, *, status=200, row=None):
                     if not parent or "/baidu.php" in dest:
                         continue
                     dest = parent["mu"].split("#", 1)[0]
+                else:
+                    dest = unwrap_search_url(dest)
                 if engine.startswith("duckduckgo-"):
                     dest = parse_qs(urlsplit(dest).query).get("uddg", [dest])[0]
                 safe(dest)
                 if (not label or dest in seen or dest == final or
                         urlsplit(dest).hostname == urlsplit(final).hostname and
-                        urlsplit(dest).path in ("/", "/search", "/s", "/web")):
+                        (urlsplit(dest).path in ("/", "/search", "/s", "/web") or engine == "google")):
                     continue
             except (Fault, ValueError):
                 continue
@@ -213,13 +281,54 @@ def parse_html(raw, final, engine=None, *, status=200, row=None):
 class Web:
     def __init__(self, host, store=None, *, transport=None):
         self.host, self.store = host, store
-        self.transport = transport or remote
+        self.transport = transport or (local_read if host in ("", "local") else remote)
 
-    def search(self, query, site="baidu", language="zh", domain=None):
-        engine, url, wait = search_url(query, site, language, domain)
-        page = self.fetch(url, language=language, wait=wait, engine=engine)
-        page["evidence"].update(query=query, domain=domain)
-        return page
+    def search(self, query, site="auto", language="zh", domain=None, engines=None, proxy=None):
+        if site != "auto" and engines is None:
+            engine, url, wait = search_url(query, site, language, domain)
+            extra = {"proxy": proxy} if proxy is not None else {}
+            page = self.fetch(url, language=language, wait=wait, engine=engine, **extra)
+            page["evidence"].update(query=query, domain=domain)
+            page["site"] = site
+            return page
+        if engines is not None:
+            chain = ([site] if site != "auto" else []) + [e for e in engines if e != site]
+        else:
+            chain = list(AUTO_CHAIN)
+        ordered = []
+        for key in chain:
+            if key not in AUTO_ROUTES:
+                raise Fault("unknown-engine")
+            if key not in ordered:
+                ordered.append(key)
+        chain = ordered[:5]
+        if not chain:
+            raise Fault("unknown-engine")
+        search_url(query, chain[0], language, domain)
+        proxy_mode = proxy or "preferred"
+        tried, last = [], dict(state="empty", evidence={})
+        for key in chain:
+            engine, url, wait = search_url(query, key, language, domain)
+            try:
+                page = self.fetch(url, language=language, wait="domcontentloaded",
+                                  engine=engine, proxy=proxy_mode)
+            except Fault as error:
+                page = dict(state=str(error), evidence={})
+            state = page["state"]
+            if state == "ok":
+                final_host = (urlsplit(page.get("url") or page.get("evidence", {}).get("url", "")).hostname or "").lower()
+                if (key == "bing-intl" and final_host != "www.bing.com") or not search_relevant(query, page, domain):
+                    state = page["state"] = "unrelated"
+            entry = {"site": key, "state": state}
+            if state == "ok":
+                entry["hits"] = len(page.get("results", []))
+            tried.append(entry)
+            last = page
+            if state in ("ok", "no-results"):
+                last["site"] = key
+                break
+        last.setdefault("evidence", {}).update(query=query, domain=domain, search_sites=tried)
+        return last
 
     def reverse(self, image_url, site, language="en"):
         if site not in REVERSE:
@@ -230,11 +339,16 @@ class Web:
         result["evidence"].update(engine=site, image_match="unverified")
         return result
 
-    def fetch(self, url, *, language="zh", wait="done", engine=None, mode="browser", referrer=None, row=None):
+    def fetch(self, url, *, language="zh", wait="done", engine=None, mode="browser", referrer=None, row=None,
+              proxy="auto", delay_ms=None):
         if row is not None and (not 1 <= len(row) <= 120 or remote_web.sensitive(row)):
             raise Fault("invalid-row")
         if mode not in ("browser", "document", "http"):
             raise Fault("invalid-mode")
+        if proxy not in PROXY_MODES:
+            raise Fault("invalid-proxy")
+        if delay_ms is not None and (type(delay_ms) is not int or not 0 <= delay_ms <= 3000):
+            raise Fault("invalid-delay")
         if not remote_web.LANGUAGE.fullmatch(language):
             raise Fault("invalid-language")
         if wait not in remote_web.WAITS or (mode == "http" and wait != "done"):
@@ -242,6 +356,10 @@ class Web:
         if engine is not None and engine != "searx" and engine not in ENGINES:
             raise Fault("unknown-engine")
         spec = dict(url=safe(url), language=language, wait=wait, mode=mode)
+        if proxy != "auto":
+            spec["proxy"] = proxy
+        if delay_ms:
+            spec["delay_ms"] = delay_ms
         if referrer:
             if urlsplit(safe(referrer)).hostname != urlsplit(url).hostname:
                 raise Fault("referrer-denied")
@@ -339,7 +457,10 @@ def read_task(store, host, action, value, options, batch, *, transport=None):
 
 def web_command(args, store):
     if args.action == "search":
-        options = dict(site=args.site or "baidu", language=args.language, domain=args.domain)
+        options = dict(site=args.site or "auto", language=args.language, domain=args.domain)
+        raw = getattr(args, "engines", None)
+        if raw:
+            options["engines"] = [x.strip() for x in raw.split(",") if x.strip()]
     elif args.action == "reverse":
         if not args.site:
             raise Fault("image-engine-required")

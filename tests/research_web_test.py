@@ -7,6 +7,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from unittest.mock import MagicMock, patch
 from urllib.parse import unquote
@@ -320,3 +321,201 @@ class Reader(unittest.TestCase):
                 self.assertNotIn("data", pdf)
             finally:
                 store.db.close()
+
+
+def mk_response(data, url, status=200):
+    return dict(state="ok", status=status, url=url, hops=0, attempts=[
+        dict(route="proxy", status=status, state="ok", ms=20)],
+        data=base64.b64encode(data).decode())
+
+
+def ck_link(target):
+    token = base64.urlsafe_b64encode(target.encode()).decode().rstrip("=")
+    return "https://www.bing.com/ck/a?&u=a1" + token
+
+
+class UnifiedSearch(unittest.TestCase):
+    def test_unwrap_bing_yahoo_and_google(self):
+        bing_html = ('<li class="b_algo"><h2><a href="' + ck_link("https://dhu.edu.in/faculty/") +
+                     '">Faculty</a></h2></li>').encode()
+        hits = parse_html(bing_html, "https://www.bing.com/search?q=x", "bing")["results"]
+        self.assertEqual(hits[0]["url"], "https://dhu.edu.in/faculty/")
+        yh = (b'<h3><a href="https://r.search.yahoo.com/_ylt=a1/RV=2/'
+              b'RU=https%3A%2F%2Fdhu.edu.in%2Fabout%2F/RK=2/RS=xyz">About</a></h3>')
+        hits = parse_html(yh, "https://search.yahoo.com/search?p=x", "yahoo-us")["results"]
+        self.assertEqual(hits[0]["url"], "https://dhu.edu.in/about/")
+        gh = (b'<a href="/url?q=https%3A%2F%2Fwarwick.ac.uk%2Fabout&amp;sa=U"><h3>Warwick</h3></a>'
+              b'<a href="/search?q=other"><h3>Internal</h3></a>')
+        page = parse_html(gh, "https://www.google.com/search?q=x", "google")
+        self.assertEqual([h["url"] for h in page["results"]], ["https://warwick.ac.uk/about"])
+
+    def test_default_search_falls_back_with_proxy_and_decodes(self):
+        specs = []
+        bing_html = ('<li class="b_algo"><h2><a href="' + ck_link("https://dhu.edu.in/faculty/") +
+                     '">Darjeeling Hills University Faculty</a></h2></li>').encode()
+
+        def transport(_, spec):
+            specs.append(spec)
+            if "bing.com" in spec["url"]:
+                return mk_response(bing_html, spec["url"])
+            return {"state": "rate-limit", "attempts": []}
+
+        page = Web("local", transport=transport).search("Darjeeling Hills University", language="en")
+        self.assertEqual(page["state"], "ok")
+        self.assertEqual(page["site"], "bing-intl")
+        self.assertEqual(len(specs), 2)
+        self.assertEqual(specs[0]["proxy"], "preferred")
+        self.assertEqual(specs[0]["wait"], "domcontentloaded")
+        self.assertIn("search.yahoo.com", specs[0]["url"])
+        self.assertIn("www.bing.com/search", specs[1]["url"])
+        self.assertIn("cc=us", specs[1]["url"])
+        self.assertEqual([s["site"] for s in page["evidence"]["search_sites"]], ["yahoo-us", "bing-intl"])
+        self.assertEqual(page["evidence"]["search_sites"][0]["state"], "rate-limit")
+        self.assertEqual(page["results"][0]["url"], "https://dhu.edu.in/faculty/")
+
+        with tempfile.TemporaryDirectory() as root:
+            store = Store(root, {})
+            try:
+                rec = read_task(store, "local", "search", "Darjeeling Hills University",
+                                {"site": "auto", "language": "en"}, "v1", transport=transport)
+            finally:
+                store.db.close()
+        self.assertEqual(rec["state"], "ok")
+        self.assertNotIn("links", rec)
+        self.assertEqual(rec["results"][0]["url"], "https://dhu.edu.in/faculty/")
+
+    def test_poisoned_or_cn_redirect_bing_rejected_before_fallback(self):
+        poison = b'<li class="b_algo"><h2><a href="https://unrelated.example/">Bokep Indo Viral</a></h2></li>'
+
+        for final in ("https://www.bing.com/search?q=x", "https://cn.bing.com/search?q=x"):
+            def transport(_, spec, final=final):
+                if "bing.com" in spec["url"]:
+                    return mk_response(poison if final.startswith("https://www.bing") else b'<li class="b_algo"><h2><a href="https://other.example/">Darjeeling</a></h2></li>', final)
+                return mk_response(b'<h3><a href="https://dhu.edu.in/">Darjeeling Hills University</a></h3>',
+                                   "https://search.yahoo.com/search?p=x")
+
+            page = Web("local", transport=transport).search(
+                "Darjeeling Hills University", site="auto", language="en", engines=["bing-intl", "yahoo-us"])
+            self.assertEqual(page["site"], "yahoo-us")
+            self.assertEqual(page["evidence"]["search_sites"][0],
+                             {"site": "bing-intl", "state": "unrelated"})
+
+    def test_bing_ck_results_and_explicit_engine_semantics(self):
+        html = ('<li class="b_algo"><h2><a href="' + ck_link("https://dhu.edu.in/faculty/") +
+                '">Darjeeling Hills Faculty</a></h2></li>').encode()
+        specs = []
+
+        def transport(_, spec):
+            specs.append(spec)
+            return mk_response(html, spec["url"])
+
+        page = Web("local", transport=transport).search("Darjeeling Hills University", site="auto",
+                                                         language="en", engines=["bing-intl"])
+        self.assertEqual(page["site"], "bing-intl")
+        self.assertEqual(page["results"][0]["url"], "https://dhu.edu.in/faculty/")
+        self.assertEqual(len(specs), 1)
+        specs.clear()
+        page = Web("local", transport=transport).search("dhu faculty", site="bing", language="en")
+        self.assertEqual(len(specs), 1)
+        self.assertNotIn("cc=us", specs[0]["url"])
+        self.assertNotIn("proxy", specs[0])
+
+        calls = []
+
+        def limited(_, spec):
+            calls.append(spec["url"])
+            return {"state": "rate-limit", "attempts": []}
+
+        failed = Web("local", transport=limited).search("q", site="auto")
+        self.assertEqual(failed["state"], "rate-limit")
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(failed["evidence"]["search_sites"]), 3)
+
+        calls.clear()
+
+        def no_results(_, spec):
+            calls.append(spec["url"])
+            return mk_response(b"<p>No results found</p>", spec["url"])
+
+        nr = Web("local", transport=no_results).search("q", site="auto")
+        self.assertEqual(nr["state"], "no-results")
+        self.assertEqual(len(calls), 1)
+
+    def test_local_default_transport_when_host_empty(self):
+        with patch("backend.agents.research.web.remote_web.execute",
+                   return_value=mk_response(b"<p>ok</p>", URL)) as ex:
+            Web("", None).fetch(URL)
+        ex.assert_called_once()
+
+    def test_acquire_uses_fallback_without_changing_step_id_or_locking(self):
+        from backend.agents.research.ranking import acquire as acq
+        plan = {"selectionSha256": "a" * 64}
+        row = {"qid": "Q123", "language": "en", "websites": ["https://warwick.ac.uk"], "aliases": [], "title": "University of Warwick"}
+        opts = {"language": "en", "site": "bing"}
+        label, group, action, value = "search-people", "people", "search", "University of Warwick students"
+
+        def transport(spec):
+            if "bing.com" in spec["url"]:
+                return {"state": "rate-limit", "attempts": []}
+            return mk_response(b'<h3><a href="https://warwick.ac.uk/about">About Warwick</a></h3>', spec["url"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with acq.web_store(root, row) as db:
+                route = (label, group, action, value, opts)
+                report = acq.acquire(root, plan, db, row, route, transport)
+            self.assertEqual(report["resolution"], "ok")
+            self.assertEqual(report["record"]["results"][0]["url"], "https://warwick.ac.uk/about")
+            self.assertEqual(report["stepId"], digest([plan["selectionSha256"], "Q123", label, group, action, value, opts]))
+            rdir = root / "restrictions"
+            self.assertFalse(rdir.exists() and list(rdir.glob("*.json")))
+
+            stop = root / "restrictions" / "sample.json"
+            acq.save_json(stop, {"state": "rate-limit"})
+            self.assertTrue(acq.restriction_active(stop))
+            old = time.time() - 3600
+            os.utime(stop, (old, old))
+            self.assertFalse(acq.restriction_active(stop))
+            with patch.dict(os.environ, {"RESEARCH_RESTRICTION_TTL": "7200"}):
+                self.assertTrue(acq.restriction_active(stop))
+
+
+class ProxyModes(unittest.TestCase):
+    def setUp(self):
+        self.dns = patch("backend.agents.research.remote_web.socket.getaddrinfo", return_value=PUBLIC).start()
+        self.addCleanup(patch.stopall)
+        self.profile = patch("backend.agents.research.remote_web.proxy_environment",
+                             return_value={"https_proxy": "mock"}).start()
+
+    def test_preferred_skips_poisoned_local_dns_and_falls_back_to_direct(self):
+        with patch("backend.agents.research.remote_web.request", return_value={"state": "ok"}) as request:
+            self.dns.return_value = [(None, None, None, None, ("127.0.0.1", 443))]
+            result = reader.execute(dict(SPEC, proxy="preferred"))
+            self.assertEqual(result["state"], "ok")
+            self.assertEqual([a["route"] for a in result["attempts"]], ["proxy"])
+            self.assertEqual(request.call_args.args[1]["https_proxy"], "mock")
+
+            request.reset_mock()
+            request.side_effect = [{"state": "connect-timeout"}, {"state": "ok"}]
+            self.dns.return_value = PUBLIC
+            result = reader.execute(dict(SPEC, proxy="preferred"))
+            self.assertEqual(result["state"], "ok")
+            self.assertEqual([a["route"] for a in result["attempts"]], ["proxy", "direct"])
+            self.assertNotIn("https_proxy", request.call_args_list[1].args[1])
+
+    def test_off_never_proxies_and_delay_flag_is_not_secret(self):
+        with patch("backend.agents.research.remote_web.request", return_value={"state": "connect-timeout"}):
+            result = reader.execute(dict(SPEC, proxy="off"))
+        self.assertEqual(result["state"], "connect-timeout")
+        self.assertEqual(len(result["attempts"]), 1)
+        self.profile.assert_not_called()
+
+        with patch.object(subprocess, "run") as run:
+            run.return_value = subprocess.CompletedProcess([], 0, json.dumps(
+                {"status": 200, "final_url": URL, "html": "<p>x</p>"}).encode(), b"")
+            env = {"HOME": ".", "https_proxy": "sentinel"}
+            self.assertEqual(reader.request(dict(SPEC, delay_ms=1500), env, "")["state"], "ok")
+            argv = run.call_args.args[0]
+            self.assertIn("--delay-ms", argv)
+            self.assertEqual(argv[argv.index("--delay-ms") + 1], "1500")
+            self.assertNotIn("sentinel", repr(argv))

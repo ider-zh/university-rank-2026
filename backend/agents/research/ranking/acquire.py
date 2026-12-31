@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import time
@@ -89,6 +90,19 @@ def scrub_url(url):
 
 def restrict(state):
     return state in HARD or bool(re.search(r"(?:^|[-_])(401|403|407|429|451)$", state))
+
+
+def restriction_active(stop):
+    if not stop.exists():
+        return False
+    try:
+        ttl = max(int(os.getenv("RESEARCH_RESTRICTION_TTL", "900")), 1)
+    except ValueError:
+        ttl = 900
+    try:
+        return time.time() - stop.stat().st_mtime < ttl
+    except OSError:
+        return False
 
 
 def error_stage(action, reason):
@@ -301,11 +315,14 @@ def acquire(root, plan, db, row, route, transport=remote_web.execute):
         return res
 
     try:
-        if stop.exists():
+        if restriction_active(stop):
             rec = {"state": "error", "reason": "prior-restriction"}
             report["attempt"] = 0
         else:
-            rec = read_task(db, "local", action, value, opts, plan["selectionSha256"], transport=read)
+            call_opts = (dict(opts, site="auto")
+                         if action == "search" and os.getenv("RESEARCH_SEARCH_FALLBACK", "1") != "0"
+                         else opts)
+            rec = read_task(db, "local", action, value, call_opts, plan["selectionSha256"], transport=read)
             if rec.get("reused") and rec.get("evidence", {}).get("sha256"):
                 report["responseDigest"] = rec["evidence"]["sha256"]
             if action == "download" and rec["state"] == "ok":

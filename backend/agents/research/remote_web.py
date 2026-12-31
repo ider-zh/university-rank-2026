@@ -18,6 +18,7 @@ PRIVATE = ("localhost", ".local", ".internal", ".lan", ".home.arpa", ".localhost
 BYPASS = "localhost,.localhost,.local,.internal,.lan,.home.arpa,127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16,::1,fc00::/7,fe80::/10"
 TRANSPORT = {"connect-timeout", "network-unreachable", "connect-failed"}
 WAITS = {"done", "domcontentloaded", "domstable", "networkidle"}
+PROXY_MODES = {"auto", "preferred", "off"}
 LANGUAGE = re.compile("[a-z]{2}(-[A-Z]{2})?")
 SECRET = re.compile(r"(?i)token|password|api.?key|credential|signature|authorization|secret|cookie|session|^key$|^sig$|^auth$")
 SENSITIVE = re.compile(
@@ -130,6 +131,8 @@ def request(spec, env, address):
                "--timeout-ms", str(wait + 500), "--http-timeout", str(wait),
                "--http-max-response-size", str(LIMIT), "--wait", spec["wait"],
                "--accept-lang", spec["language"]]
+        if type(spec.get("delay_ms")) is int and 0 < spec["delay_ms"] <= 3000:
+            cmd.extend(["--delay-ms", str(spec["delay_ms"])])
         if spec.get("referrer"):
             if public_host(spec["referrer"]) != host:
                 raise ValueError()
@@ -178,37 +181,54 @@ def execute(spec):
     if (spec["mode"] not in {"http", "browser", "document"}
             or spec["wait"] not in WAITS or not LANGUAGE.fullmatch(spec["language"])):
         raise ValueError()
+    proxy_mode = spec.get("proxy", "auto")
+    if proxy_mode not in PROXY_MODES:
+        raise ValueError()
     trace = []
     with tempfile.TemporaryDirectory(prefix="ur-read-") as cwd:
         base = {"HOME": cwd, "PATH": "/usr/bin:/bin", "TMPDIR": cwd, "LC_ALL": "C.UTF-8"}
-        via = False
+        initial_host = urlsplit(spec["url"]).hostname or ""
+        via = proxy_mode == "preferred" and bool(proxy_environment(initial_host))
+        used_routes = set()
         for _ in range(5):
             try:
                 host = public_host(spec["url"])
             except ValueError:
                 return dict(state="url-denied", attempts=trace)
-            try:
-                addresses = [ipaddress.ip_address(a[-1][0]) for a in socket.getaddrinfo(
-                    host, 443, type=socket.SOCK_STREAM)]
-            except socket.gaierror:
-                return dict(state="dns-error", attempts=trace)
-            if not addresses or any(not x.is_global or x.is_multicast for x in addresses):
-                return dict(state="private-denied", attempts=trace)
-            ip = next((str(x) for x in addresses if x.version == 4), f"[{addresses[0]}]")
+            proxy = {}
             if via:
                 proxy = proxy_environment(host)
                 if not proxy:
-                    return dict(state="proxy-unavailable", attempts=trace)
+                    if proxy_mode != "preferred":
+                        return dict(state="proxy-unavailable", attempts=trace)
+                    via = False
+                    used_routes.add("proxy")
+                    continue
+                # The HTTP proxy resolves target hostnames remotely; poisoned local DNS must not block it.
+                ip = ""
+            else:
+                try:
+                    addresses = [ipaddress.ip_address(a[-1][0]) for a in socket.getaddrinfo(
+                        host, 443, type=socket.SOCK_STREAM)]
+                except socket.gaierror:
+                    return dict(state="dns-error", attempts=trace)
+                if not addresses or any(not x.is_global or x.is_multicast for x in addresses):
+                    return dict(state="private-denied", attempts=trace)
+                ip = next((str(x) for x in addresses if x.version == 4), f"[{addresses[0]}]")
             start = time.monotonic()
             try:
                 result = request(spec, base | proxy if via else base, ip)
             except (KeyError, ValueError, TypeError, AttributeError):
                 result = {"state": "invalid-response"}
             state = result["state"]
+            used_routes.add("proxy" if via else "direct")
             trace.append(dict(route="proxy" if via else "direct", state=state, status=result.get("status"),
                               ms=round((time.monotonic()-start)*1000)))
-            if not via and state in TRANSPORT:
+            if not via and proxy_mode != "off" and "proxy" not in used_routes and state in TRANSPORT:
                 via = True
+                continue
+            if via and proxy_mode == "preferred" and "direct" not in used_routes and state in TRANSPORT:
+                via = False
                 continue
             if state == "redirect" and not via:
                 # Each redirected public origin gets its own DNS check and a direct first attempt.

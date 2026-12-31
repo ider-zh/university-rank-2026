@@ -55,7 +55,7 @@ class Moli:
             raise Fault("unexpected-page")
         return page
 
-    def search(self, query, site="baidu", language="zh", domain=None):
+    def search(self, query, site="auto", language="zh", domain=None):
         return self._checked(self.client.search(query, site, language, domain))
 
 

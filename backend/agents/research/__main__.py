@@ -21,6 +21,7 @@ def main():
     web.add_argument("action", choices=["search", "fetch", "download", "reverse"])
     web.add_argument("value")
     web.add_argument("--site")
+    web.add_argument("--engines", help="search: comma-separated engine fallback chain when --site is auto or omitted")
     web.add_argument("--language", default="zh")
     web.add_argument("--domain")
     web.add_argument("--row", help="fetch: exact cell value to locate in HTML tables")
