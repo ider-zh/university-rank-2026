@@ -366,7 +366,11 @@ if op in ("finish", "publish"):
         assert info["version"] == version and set(info["alumniIds"]) == set(all_rows) and info["universityCount"] == 1000
         proj_all = json.loads(proj_bytes)["schools"]
         credits_alumni = request(f"/{version}/credits")["alumni"]
-        for q in targets:
+        credits_by_q = {}
+        for item in credits_alumni:
+            credits_by_q.setdefault(item["universityId"], []).append(item)
+
+        def _verify_target(q):
             rec = all_rows[q]
             exp_live = expected_live(rec, version)
             live = request(f"/{version}/universities/{q}/alumni")
@@ -375,9 +379,14 @@ if op in ("finish", "publish"):
             assert request(f"/{version}{tail_bin}", binary=True) == (rec["sprite"]["sha256"], rec["sprite"]["bytes"])
             request(f"/{base_v}{tail_bin}", 409)
             proj_row = proj_all[q]
-            found = [i for i in credits_alumni if i["universityId"] == q]
+            found = credits_by_q.get(q, [])
             assert found == [dict(universityId=q, personId=p["id"], names=p["names"], **c)
                              for p, c in zip(proj_row["people"], proj_row["credits"], strict=True)]
+            return True
+
+        import concurrent.futures as _cf
+        with _cf.ThreadPoolExecutor(max_workers=12) as _ex:
+            assert all(list(_ex.map(_verify_target, targets)))
     else:
         conn = http.client.HTTPConnection("127.0.0.1", 18788, timeout=20)
         try:
