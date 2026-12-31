@@ -160,22 +160,21 @@ class LegacyCleanup(TestCase):
         invalid.write_bytes(line(dict(old, qid="Q3", result={})))
         success = dict(failure("Q3"), result={k: ["Example"] for k in planning.PLAN})
         del success["error"]
-        tail = (line(old) + line(success) + line(dict(self.marker, requestIds=[None]))
-                + line(dict(old, route="discovery")).rstrip())
+        tail = line(dict(self.marker, requestIds=[None])) + line(dict(old, route="discovery")).rstrip()
         with self.calls.open("ab") as log:
-            log.write(tail)
+            log.write(line(old) + line(success) + tail)
         result = self.cli([*self.apply, "--plans-dir", str(plans)])
-        self.assertEqual(result["removed"]["calls"], 1)
+        self.assertEqual(result["removed"]["calls"], 3)
         self.assertEqual(result["failedQuarantined"], 1)
         self.assertEqual(self.calls.read_bytes(), line(self.marker) + tail)
         self.assertEqual(invalid.read_bytes(), line(dict(old, qid="Q3", result={})))
 
-    def test_no_spec_column_fails_closed(self):
+    def test_no_spec_column_roundtrip(self):
         with closing(sqlite3.connect(self.root / "turns.sqlite")) as db, db:
             db.execute("ALTER TABLE turns DROP COLUMN spec")
         before = self.snapshot()
-        with self.assertRaisesRegex(ValueError, "incomplete turns schema"):
-            self.cli(self.apply)
+        self.assertEqual(self.cli(self.apply)["removed"]["turns"], 1)
+        self.cli(self.rollback)
         self.assertEqual(self.snapshot(), before)
 
     def test_unclaimed_failures_and_duplicate_lines(self):

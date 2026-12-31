@@ -5,8 +5,8 @@
 The tested module on 229 is ready to preview in Bash. Verify its digest against the reviewed script. Keep the tool outside release `df8cb8f9`.
 
 ```bash
-cd /data/unirank/state/legacy-cleanup-verify/jack-13410f9c || exit 1
-echo '462db239bf3da0bdaae9765bcbd0d4679eeceaaccd875d7cd683ef5074378fb8  infra/unirank_migration/campus_legacy_cleanup.py' | sha256sum -c - || exit 1
+cd /data/unirank/state/legacy-cleanup-verify/ava-jack-e391/tools || exit 1
+echo '14498cb459dc932fcc517aef8ebfdc08e2929008eafd28731fc3678fbd0316c5  infra/unirank_migration/campus_legacy_cleanup.py' | sha256sum -c - || exit 1
 A="$HOME/.local/share/unirank/agent-250"
 PYTHONPATH="$A/campus" STATUS_ENABLED=0 "$A/venv/bin/python" -B -m infra.unirank_migration.campus_legacy_cleanup \
   --calls-jsonl "$HOME/.local/share/unirank-campus/discovery-20261221-blind/stage/plans/calls.jsonl" \
@@ -87,9 +87,9 @@ The same rollback command applies on 227 with its own backup.
 
 ## Isolated verification
 
-The final rehearsal under `/data/unirank/state/legacy-cleanup-verify/jack-13410f9c` on 229 used online SQLite backups of both databases and copies of the log and 945 plans. The copy used `--claim-owner-root /home/ider/.local/share/unirank/agent-250/runtime/harness/campus` solely to verify the original owners. Omit this flag on production. `Claim.reserve("history")` reserves both the task key and the original line hash. A pre-cleanup live reservation on a disposable index raised an accounting conflict. All 29,181 unrelated executions survived the rehearsal.
+The rehearsal under `/data/unirank/state/legacy-cleanup-verify/ava-jack-e391` on 229 used an online SQLite backup of the Campus ledger, the log, 945 plans and an isolated index containing only the 84 matching reservations. Original owners were verified and rebound to the scratch ledger path. Omit `--claim-owner-root` on production. `Claim.reserve("history")` reserves both the task key and the original line hash. A pre-cleanup live reservation on a disposable index raised an accounting conflict.
 
-The tool preserves successful calls even when their cache is missing. It requires a failed legacy attempt with a verified prompt hash, no result and no cache file. It rejects a ledger missing the `spec` column and requires both original Campus reservations to have matching owners and no requests, conflicts, proofs or outcomes.
+The tool quarantines legacy rows without a valid cached plan even if they originally succeeded. It preserves cached successes and failures. A matching Campus history claim must have the correct owner and no requests, conflicts, proof or outcome. The tool checks for a null spec when that column exists.
 
 After cleanup, release `lookup` returned no receipt for all 42 keys. All 42 prompts reproduced their hashes and task keys. Release `text_history` returned `(None, None)` for all 53 quarantined prompts including the 31 failed QIDs. The 42 empty-ID pending markers did not trigger the missing-ID check. All 945 caches replayed through `invoke`. Their sorted SHA-256 listing, with two spaces before each basename and LF line endings, hashed to `2bffbfd030715084aa18fa970a4a340039c5a3ee54e79b2353f23bd21fbfe813` before and after.
 
