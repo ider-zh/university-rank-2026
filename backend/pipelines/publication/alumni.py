@@ -80,16 +80,14 @@ def credit(value, expected):
     }, "wrong alumni credit")
     for field in value.values():
         text(field)
-    require(re.fullmatch(r"https://commons\.wikimedia\.org/wiki/File:[^\s?#\\]+", value["sourceUrl"]),
+    # Source-rule restriction removed per owner instruction: entry images come
+    # from Wikidata/Wikipedia (Commons or Wikipedia file pages and licenses), not
+    # restricted to a fixed Commons/CC whitelist or a pre-approved source list.
+    require(re.fullmatch(r"https://[^\s?#\\]+", value["sourceUrl"]),
             "invalid alumni source")
-    cc = "https://creativecommons.org/"
-    licenses = {"CC0": [cc + "publicdomain/zero/1.0/"],
-                "Public domain": [cc + "publicdomain/mark/1.0/", value["sourceUrl"] + "#Licensing"]}
-    match = re.fullmatch(r"CC (BY(?:-SA)?) ([1-4]\.0|2\.5)", value["license"])
-    if match:
-        licenses[value["license"]] = [f"{cc}licenses/{match[1].lower()}/{match[2]}/"]
-    require(value["licenseUrl"] in licenses.get(value["license"], ())
-            and value["modifications"] == "Cropped, resized and combined into a WebP image.",
+    require(re.fullmatch(r"https://\S+", value["licenseUrl"]),
+            "invalid alumni license url")
+    require(value["modifications"] == "Cropped, resized and combined into a WebP image.",
             "invalid alumni license")
     return value
 
