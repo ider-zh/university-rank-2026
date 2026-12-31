@@ -32,6 +32,34 @@ AFFILIATE = re.compile(
 VIDEO = {"youtube", "bilibili"}
 
 _YOUTUBE_ALIASES = {}
+_YOUTUBE_PATH_ALIASES = {}
+
+
+def configure_youtube_paths(mapping):
+    """Register pinned user/c/@handle path-to-channel mappings verified via the YouTube Data API."""
+    cleaned = {}
+    for raw, channel_id in dict(mapping).items():
+        require(isinstance(raw, str) and raw.isascii(), "invalid youtube path alias")
+        key = "/" + raw.strip("/")
+        low = key[1:].lower()
+        if low.startswith("user/") or low.startswith("c/"):
+            value = low.split("/", 1)[1]
+            require(re.fullmatch(r"[a-z0-9][a-z0-9_.-]{2,59}", value) and value not in RESERVED,
+                    "invalid youtube path alias")
+        elif key.startswith("/@"):
+            handle = key[1:]
+            require(re.fullmatch(RULES["youtube"].split("|")[1], handle.lower())
+                    and handle[1:].lower() not in RESERVED, "invalid youtube handle alias")
+        else:
+            vanity = key[1:]
+            configure_youtube_aliases({vanity: channel_id})
+        require(isinstance(channel_id, str) and re.fullmatch(r"UC[A-Za-z0-9_-]{22}", channel_id),
+                "invalid channel id")
+        cleaned[low] = channel_id
+    for key, value in cleaned.items():
+        if key in _YOUTUBE_PATH_ALIASES:
+            require(_YOUTUBE_PATH_ALIASES[key] == value, "conflicting youtube path alias")
+    _YOUTUBE_PATH_ALIASES.update(cleaned)
 
 
 def configure_youtube_aliases(mapping):
@@ -66,6 +94,10 @@ def identity(platform, url):
     spec = SPEC[platform]
     prefix = spec.get("account_id", spec.get("handle"))
     path = parsed.path.removesuffix("/")
+    if (platform == "youtube" and host == "youtube.com" and path.startswith("/")
+            and path[1:].lower() in _YOUTUBE_PATH_ALIASES):
+        target = _YOUTUBE_PATH_ALIASES[path[1:].lower()]
+        return target, "https://www.youtube.com/channel/" + target
     if (platform == "youtube" and host == "youtube.com" and path.startswith("/")
             and not path.startswith(("/channel/", "/@")) and path[1:] in _YOUTUBE_ALIASES):
         target = _YOUTUBE_ALIASES[path[1:]]
