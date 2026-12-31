@@ -369,7 +369,7 @@ import numpy as np
 from PIL import Image
 
 OUT = Path(PARAMS["out_dir"])
-for sub in ("prepared", "crops", "previews"):
+for sub in ("prepared", "crops", "previews", "image-cache"):
     (OUT / sub).mkdir(mode=0o700, parents=True, exist_ok=True)
 
 # Load approved wiki proxy (never print credentials)
@@ -454,9 +454,9 @@ def chat_llm(messages, max_tokens=1500):
     body = {"model": GW_MODEL, "temperature": 0, "max_tokens": max_tokens,
             "reasoning_effort": "none", "messages": messages}
     last = None
-    for attempt in range(4):
+    for attempt in range(3):
         try:
-            r = httpx.post(GW_URL + "/chat/completions", json=body, timeout=httpx.Timeout(150, connect=20),
+            r = httpx.post(GW_URL + "/chat/completions", json=body, timeout=httpx.Timeout(90, connect=10),
                            headers={"Authorization": "Bearer " + GW_KEY})
             if r.status_code == 200:
                 content = (r.json().get("choices") or [{}])[0].get("message", {}).get("content")
@@ -467,7 +467,7 @@ def chat_llm(messages, max_tokens=1500):
                 last = RuntimeError(f"http {r.status_code}")
         except Exception as exc:
             last = exc
-        time.sleep(3 * (attempt + 1))
+        time.sleep(2 * (attempt + 1))
     raise RuntimeError("agent model request failed: " + type(last).__name__)
 
 def vision_call(prompt, image_uris, max_tokens=400):
@@ -518,7 +518,7 @@ def screen_people_approved(batch):
                           "descEn": (s["descriptions"].get("en") or "")[:180],
                           "descZh": (s["descriptions"].get("zh") or "")[:180]})
         verdicts = None
-        for attempt in range(4):
+        for attempt in range(2):
             try:
                 raw = chat_llm([{"role": "user", "content": SCREEN_PROMPT + "\nCandidates: " + json.dumps(items, ensure_ascii=False)}],
                                max_tokens=2048)
@@ -604,7 +604,7 @@ def locate_face_box(full_uri, original_sha):
                 b[0] < b[2] and b[1] < b[3]:
             box_val = [float(v) for v in b]
     except Exception:
-        box_val = None  # locate miss falls through to no candidate for this image (cached as null? no, retry transient later)
+        return None  # transient model error: do not persist null into locate_cache
     with db_conn() as conn:
         conn.execute("INSERT OR REPLACE INTO locate_cache (original_sha, policy, box, updated_at) VALUES (?,?,?,?)",
                      (original_sha, LOCATE_POLICY, json.dumps(box_val), iso_now()))
@@ -673,7 +673,11 @@ for c in candidates:
                   "attendanceEvidenceCount": len(sources.get(pid, {}).get("attendance") or ())})
 
 UA = "UniRankAlumniBot/1.0 (https://www.unirank.net/)"
-client = httpx.Client(proxy=proxy, timeout=40, follow_redirects=True,
+IMAGE_CACHE = OUT / "image-cache"
+LEGACY_MEDIA = Path("/home/ider/workspace/unirank-alumni/253/media")
+# Disable keep-alive: stale proxy half-closed sockets caused multi-minute stalls
+client = httpx.Client(proxy=proxy, timeout=httpx.Timeout(25, connect=8), follow_redirects=True,
+                      limits=httpx.Limits(max_keepalive_connections=0, max_connections=8),
                       headers={"User-Agent": UA, "Accept-Encoding": "identity"})
 
 def file_title(name):
@@ -689,13 +693,21 @@ def fetch_imageinfo(people):
                 titles.append(t)
     for i in range(0, len(titles), 20):
         chunk = titles[i:i + 20]
-        r = client.get("https://commons.wikimedia.org/w/api.php", params={
-            "action": "query", "titles": "|".join(chunk), "prop": "imageinfo",
-            "iiprop": "url|size|extmetadata|sha1", "iiurlwidth": "960", "format": "json",
-            "redirects": "1",
-        })
-        r.raise_for_status()
-        payload = r.json()
+        payload = None
+        for attempt in range(3):
+            try:
+                r = client.get("https://commons.wikimedia.org/w/api.php", params={
+                    "action": "query", "titles": "|".join(chunk), "prop": "imageinfo",
+                    "iiprop": "url|size|extmetadata|sha1", "iiurlwidth": "960", "format": "json",
+                    "redirects": "1",
+                })
+                r.raise_for_status()
+                payload = r.json()
+                break
+            except Exception:
+                time.sleep(2 * (attempt + 1))
+        if payload is None:
+            continue
         norm_map = {n.get("from"): n.get("to") for n in payload.get("query", {}).get("normalized", [])}
         red_map = {n.get("from"): n.get("to") for n in payload.get("query", {}).get("redirects", [])}
         local_pages = {}
@@ -749,8 +761,114 @@ def make_crop(rgb, face_box):
 limit = int(PARAMS.get("limit", 16))
 chosen, chosen_crops, audit_skips = [], [], []
 seen_originals = set()
+seen_crops = set()
 batch_stats = []
 raw_cache = {}
+cache_stats = {"legacyCropReviewed": 0, "legacyCropPicked": 0, "rawImageCacheHits": 0,
+               "originalStoreHits": 0, "networkDownloads": 0}
+
+# Reuse already-downloaded crops from prior prepared runs for THIS school (zero network for image bytes)
+_legacy_school_crops = None
+def local_legacy_crops(pid):
+    global _legacy_school_crops
+    if _legacy_school_crops is None:
+        _legacy_school_crops = {}
+        for f in sorted((OUT / "prepared").glob(school + "@*.json")):
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+                credits_by_id = {c["creditId"]: c for c in d.get("media", {}).get("credits", []) if isinstance(c, dict)}
+                for mp in d.get("media", {}).get("people", []):
+                    pid_m, cs, os_sha = mp.get("id"), mp.get("cropSha256"), mp.get("originalSha256")
+                    credit = credits_by_id.get(mp.get("creditId"))
+                    if not (pid_m and cs and os_sha and isinstance(credit, dict)):
+                        continue
+                    calc = hash_bytes(canonical_bytes(["alumni-entry-image-v1", school, pid_m, os_sha, credit.get("sourceUrl", ""), cs]))
+                    if calc != mp.get("creditId"):
+                        continue
+                    cp = OUT / "crops" / (cs + ".png")
+                    if not cp.is_file():
+                        continue
+                    lst = _legacy_school_crops.setdefault(pid_m, [])
+                    if not any(x[1] == cs for x in lst):
+                        lst.append((os_sha, cs, dict(credit), cp))
+            except Exception:
+                continue
+    return _legacy_school_crops.get(pid, [])
+
+_sha1_orig_map = None
+def original_by_commons_sha1(sha1_hex):
+    global _sha1_orig_map
+    if not sha1_hex:
+        return None
+    if _sha1_orig_map is None:
+        _sha1_orig_map = {}
+        sdir = LEGACY_MEDIA / "sha1"
+        odir = LEGACY_MEDIA / "originals"
+        if sdir.is_dir() and odir.is_dir():
+            try:
+                for f in sdir.iterdir():
+                    if not f.is_file():
+                        continue
+                    val = f.read_text().strip()
+                    op = odir / val
+                    if len(val) == 64 and op.is_file():
+                        _sha1_orig_map[f.name] = (val, op)
+            except Exception:
+                pass
+    hit = _sha1_orig_map.get(sha1_hex)
+    if not hit:
+        return None
+    exp_sha, op = hit
+    try:
+        raw = op.read_bytes()
+        if 1000 <= len(raw) <= 20 * 1024 * 1024 and hash_bytes(raw) == exp_sha:
+            im = Image.open(io.BytesIO(raw))
+            im.load()
+            if im.format in ("JPEG", "PNG", "WEBP"):
+                return raw
+    except Exception:
+        return None
+    return None
+
+def download_original_cached(url, sha1_hex=None):
+    if url in raw_cache:
+        return raw_cache[url]
+    raw = original_by_commons_sha1(sha1_hex)
+    if raw is not None:
+        cache_stats["originalStoreHits"] += 1
+        raw_cache[url] = raw
+        return raw
+    cache_path = IMAGE_CACHE / (hash_bytes(url.encode("utf-8")) + ".img")
+    if cache_path.is_file():
+        try:
+            raw = cache_path.read_bytes()
+            if 1000 <= len(raw) <= 20 * 1024 * 1024:
+                im = Image.open(io.BytesIO(raw))
+                im.load()
+                if im.format in ("JPEG", "PNG", "WEBP"):
+                    cache_stats["rawImageCacheHits"] += 1
+                    raw_cache[url] = raw
+                    return raw
+        except Exception:
+            pass
+    for attempt in range(3):
+        try:
+            ir = client.get(url)
+            if ir.status_code == 200 and 1000 <= len(ir.content) <= 20 * 1024 * 1024:
+                raw = ir.content
+                try:
+                    tmp = cache_path.with_name(cache_path.name + f".tmp-{os.getpid()}")
+                    tmp.write_bytes(raw)
+                    os.replace(tmp, cache_path)
+                except Exception:
+                    pass
+                cache_stats["networkDownloads"] += 1
+                raw_cache[url] = raw
+                return raw
+        except Exception:
+            pass
+        time.sleep(1.5 * (attempt + 1))
+    return None
 
 for b_off in range(0, len(seeds), PHOTO_BATCH_SIZE):
     if len(chosen) >= limit:
@@ -767,10 +885,45 @@ for b_off in range(0, len(seeds), PHOTO_BATCH_SIZE):
             policy_rejects += 1
             if len(audit_skips) < 120:
                 audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "person_" + why})
-    imageinfo = fetch_imageinfo(surviving) if surviving else {}
 
+    # Every chosen person is both person-agent approved (surviving) AND vision-agent verified below.
+    picks = {}
+    picks_crops, picks_origs = set(), set()
+
+    # Phase A: reuse local already-downloaded crop PNGs (agent vision review cached by crop_sha)
     for s in surviving:
-        if len(chosen) >= limit:
+        if len(picks) >= limit:
+            break
+        for orig_sha, crop_sha, credit, cp in local_legacy_crops(s["id"])[:3]:
+            if crop_sha in seen_crops or crop_sha in picks_crops or orig_sha in seen_originals or orig_sha in picks_origs:
+                continue
+            try:
+                png = cp.read_bytes()
+            except Exception:
+                continue
+            if hash_bytes(png) != crop_sha:
+                continue
+            cache_stats["legacyCropReviewed"] += 1
+            try:
+                tile_rgb = Image.open(io.BytesIO(png)).convert("RGB")
+                ok_v = vision_verify_crop(png, crop_sha, image_data_uri_jpeg(tile_rgb))
+            except Exception:
+                ok_v = False
+            if ok_v:
+                picks[s["id"]] = (orig_sha, crop_sha, png, credit)
+                picks_crops.add(crop_sha)
+                picks_origs.add(orig_sha)
+                cache_stats["legacyCropPicked"] += 1
+                break
+
+    # Phase B: for remaining slots, download via local image-cache (or Commons if never cached) + portrait review
+    need_people = [s for s in surviving if s["id"] not in picks][: max((limit - len(picks)) * 4, 8)] if len(picks) < limit else []
+    try:
+        imageinfo = fetch_imageinfo(need_people) if need_people else {}
+    except Exception:
+        imageinfo = {}
+    for s in need_people:
+        if len(picks) >= limit:
             break
         person_picked = None
         for fn in s["p18"][:2]:
@@ -785,21 +938,18 @@ for b_off in range(0, len(seeds), PHOTO_BATCH_SIZE):
             lurl = (meta.get("LicenseUrl") or {}).get("value", "")
             lic = normalize_license(lname, lurl)
             if not lic:
-                if len(audit_skips) < 120:
-                    audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "license_format", "license": lname})
                 continue
             width = info.get("width") or 0
             url = info.get("thumburl") if (info.get("thumburl") and width > 960) else info["url"]
             if not url.startswith("https://upload.wikimedia.org/") and not url.startswith("https://thumb.wikimedia.org/"):
                 continue
-            ir = client.get(url)
-            if ir.status_code != 200 or len(ir.content) < 1000 or len(ir.content) > 20 * 1024 * 1024:
+            raw = download_original_cached(url, info.get("sha1"))
+            if raw is None:
                 if len(audit_skips) < 120:
-                    audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "download_failed", "http": ir.status_code})
+                    audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "download_failed"})
                 continue
-            raw = ir.content
             original_sha = hash_bytes(raw)
-            if original_sha in seen_originals:
+            if original_sha in seen_originals or original_sha in picks_origs:
                 continue
             try:
                 im = Image.open(io.BytesIO(raw))
@@ -807,9 +957,7 @@ for b_off in range(0, len(seeds), PHOTO_BATCH_SIZE):
                 if im.format not in ("JPEG", "PNG", "WEBP"):
                     continue
                 rgb = im.convert("RGB")
-            except Exception as exc:
-                if len(audit_skips) < 120:
-                    audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "decode_failed", "err": type(exc).__name__})
+            except Exception:
                 continue
             W, H = rgb.size
             if W < 120 or H < 150:
@@ -817,48 +965,71 @@ for b_off in range(0, len(seeds), PHOTO_BATCH_SIZE):
             full_uri = image_data_uri_jpeg(rgb)
             candidate_boxes = [("haar", b) for b in detect_face_boxes(rgb)]
             tried_crops = set()
-            # Stage 1: verify local Haar candidate boxes via agent vision (cached by crop sha)
             for _, face_box in candidate_boxes:
                 crop_png, crop_sha = make_crop(rgb, face_box)
                 if crop_sha in tried_crops:
                     continue
                 tried_crops.add(crop_sha)
-                if vision_verify_crop(crop_png, crop_sha, full_uri):
+                try:
+                    ok_c = vision_verify_crop(crop_png, crop_sha, full_uri)
+                except Exception:
+                    ok_c = False
+                if ok_c:
                     person_picked = (original_sha, crop_sha, crop_png, meta, source_url, lic, fn)
                     break
-            # Stage 2: fallback to agent face localization on original frame, then verify crop
             if person_picked is None:
                 lbox = locate_face_box(full_uri, original_sha)
                 if lbox is not None:
                     fx, fy = int(round(lbox[0] * W)), int(round(lbox[1] * H))
                     fw, fh = max(1, int(round((lbox[2] - lbox[0]) * W))), max(1, int(round((lbox[3] - lbox[1]) * H)))
                     crop_png, crop_sha = make_crop(rgb, (fx, fy, fw, fh))
-                    if crop_sha not in tried_crops and vision_verify_crop(crop_png, crop_sha, full_uri):
-                        person_picked = (original_sha, crop_sha, crop_png, meta, source_url, lic, fn)
+                    if crop_sha not in tried_crops:
+                        try:
+                            ok_c = vision_verify_crop(crop_png, crop_sha, full_uri)
+                        except Exception:
+                            ok_c = False
+                        if ok_c:
+                            person_picked = (original_sha, crop_sha, crop_png, meta, source_url, lic, fn)
             if person_picked is not None:
                 break
-        if person_picked is None:
+        if person_picked is not None:
+            original_sha, crop_sha, crop_png, meta, source_url, lic, fn = person_picked
+            credit_id = hash_bytes(canonical_bytes(["alumni-entry-image-v1", school, s["id"], original_sha, source_url, crop_sha]))
+            credit = {
+                "creditId": credit_id,
+                "title": clean_credit_text("File:" + fn, "Wikimedia Commons image"),
+                "sourceUrl": source_url,
+                "author": clean_credit_text((meta.get("Artist") or {}).get("value", ""), "Wikimedia Commons contributor", limit=300),
+                "license": lic[0],
+                "licenseUrl": lic[1],
+                "modifications": MODIFICATIONS,
+            }
+            picks[s["id"]] = (original_sha, crop_sha, crop_png, credit)
+            picks_crops.add(crop_sha)
+            picks_origs.add(original_sha)
+
+    for s in surviving:
+        if len(chosen) >= limit:
+            break
+        if s["id"] not in picks:
             if len(audit_skips) < 120:
                 audit_skips.append({"id": s["id"], "sourceRank": s["sourceRank"], "reason": "no_agent_approved_portrait"})
             continue
-        original_sha, crop_sha, crop_png, meta, source_url, lic, fn = person_picked
+        original_sha, crop_sha, crop_png, credit = picks[s["id"]]
         seen_originals.add(original_sha)
-        (OUT / "crops" / (crop_sha + ".png")).write_bytes(crop_png)
-        credit_id = hash_bytes(canonical_bytes(["alumni-entry-image-v1", school, s["id"], original_sha, source_url, crop_sha]))
-        artist_raw = (meta.get("Artist") or {}).get("value", "")
-        credit = {
-            "creditId": credit_id,
-            "title": clean_credit_text("File:" + fn, "Wikimedia Commons image"),
-            "sourceUrl": source_url,
-            "author": clean_credit_text(artist_raw, "Wikimedia Commons contributor", limit=300),
-            "license": lic[0],
-            "licenseUrl": lic[1],
-            "modifications": MODIFICATIONS,
-        }
+        seen_crops.add(crop_sha)
+        cp_final = OUT / "crops" / (crop_sha + ".png")
+        tmp_cp = cp_final.with_name(cp_final.name + f".tmp-{os.getpid()}")
+        tmp_cp.write_bytes(crop_png)
+        os.replace(tmp_cp, cp_final)
         item = dict(s)
-        item.update(rank=len(chosen) + 1, originalSha256=original_sha, cropSha256=crop_sha, creditId=credit_id)
+        item.update(rank=len(chosen) + 1, originalSha256=original_sha, cropSha256=crop_sha, creditId=credit["creditId"])
         chosen.append(item)
         chosen_crops.append((crop_png, credit))
+
+    batch_stats.append({"batch": b_idx, "offset": b_off, "batchSize": PHOTO_BATCH_SIZE,
+                        "candidates": len(batch), "afterPersonScreen": len(surviving),
+                        "policyRejected": policy_rejects, "accumulatedChosen": len(chosen)})
 
     batch_stats.append({"batch": b_idx, "offset": b_off, "batchSize": PHOTO_BATCH_SIZE,
                         "candidates": len(batch), "afterPersonScreen": len(surviving),
@@ -911,7 +1082,7 @@ def _opencc_batch_229(batch):
 agent_people = simplify_people_zh(agent_people, _opencc_batch_229)
 prepared = {
     "schoolQid": school, "dataVersion": data_version, "sprite": sprite,
-    "reviewPolicy": REVIEW_POLICY, "visionModel": GW_MODEL,
+    "reviewPolicy": REVIEW_POLICY, "visionModel": GW_MODEL, "imageCacheStats": cache_stats,
     "orderBy": "wikipedia_en_in_degree_desc", "photoBatchSize": PHOTO_BATCH_SIZE,
     "batchStats": batch_stats,
     "agentPeople": agent_people, "media": media, "webPBase64Sha256": sha,
