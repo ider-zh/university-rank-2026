@@ -1,0 +1,86 @@
+{
+  "checked_at_utc": "2026-12-18T10:58:49.947951+00:00",
+  "method": "curl GET /robots.txt and homepage; low volume; no login; no bypass",
+  "sites": {
+    "北京教育考试院": {
+      "base": "https://www.bjeea.cn",
+      "robots_probe": "404|https://www.bjeea.cn/robots.txt|0.426171",
+      "homepage_probe": "200|https://www.bjeea.cn/|0.167578"
+    },
+    "上海市教育考试院": {
+      "base": "https://www.shmeea.edu.cn",
+      "robots_probe": "200|https://www.shmeea.edu.cn/robots.txt|1.044948",
+      "homepage_probe": "200|https://www.shmeea.edu.cn/|1.371098"
+    },
+    "广东省教育考试院": {
+      "base": "https://eea.gd.gov.cn",
+      "robots_probe": "404|https://eea.gd.gov.cn/robots.txt|0.829641",
+      "homepage_probe": "200|https://eea.gd.gov.cn/|0.292628"
+    },
+    "浙江省教育考试院": {
+      "base": "https://www.zjzs.net",
+      "robots_probe": "404|https://www.zjzs.net/robots.txt|0.309512",
+      "homepage_probe": "200|https://www.zjzs.net/|0.100287"
+    },
+    "江苏省教育考试院": {
+      "base": "https://www.jseea.cn",
+      "robots_probe": "404|https://www.jseea.cn/robots.txt|0.379571",
+      "homepage_probe": "200|https://www.jseea.cn/|0.467104"
+    },
+    "山东省教育招生考试院": {
+      "base": "https://www.sdzk.cn",
+      "robots_probe": "404|https://www.sdzk.cn/robots.txt|11.403561",
+      "homepage_probe": "200|https://www.sdzk.cn/|0.201105"
+    },
+    "河南省教育考试院": {
+      "base": "https://www.haeea.cn",
+      "robots_probe": "200|https://www.haeea.cn/robots.txt|0.348739",
+      "homepage_probe": "412|https://www.haeea.cn/|0.206472"
+    },
+    "四川省教育考试院": {
+      "base": "https://www.sceea.cn",
+      "robots_probe": "200|https://www.sceea.cn/robots.txt|0.413736",
+      "homepage_probe": "200|https://www.sceea.cn/|0.285148"
+    },
+    "河北省教育考试院": {
+      "base": "https://www.hebeea.edu.cn",
+      "robots_probe": "404|https://www.hebeea.edu.cn/robots.txt|2.980927",
+      "homepage_probe": "200|https://www.hebeea.edu.cn/|0.174716"
+    },
+    "安徽省教育招生考试院": {
+      "base": "https://www.ahzsks.cn",
+      "robots_probe": "404|https://www.ahzsks.cn/robots.txt|0.219679",
+      "homepage_probe": "200|https://www.ahzsks.cn/index.htm|0.205253"
+    },
+    "福建省教育考试院": {
+      "base": "https://www.eeafj.cn",
+      "robots_probe": "404|https://www.eeafj.cn/robots.txt|0.824037",
+      "homepage_probe": "200|https://www.eeafj.cn/|0.122382"
+    },
+    "重庆市教育考试院": {
+      "base": "https://www.cqksy.cn",
+      "robots_probe": "200|https://www.cqksy.cn/index.html|0.271592",
+      "homepage_probe": "200|https://www.cqksy.cn/|0.164136"
+    },
+    "陕西省教育考试院": {
+      "base": "http://www.sneea.cn",
+      "robots_probe": "404|https://www.sneea.cn:443/robots.txt|0.330048",
+      "homepage_probe": "200|https://www.sneea.cn:443/|0.254465"
+    },
+    "湖北省教育考试院": {
+      "base": "https://www.hbea.edu.cn",
+      "robots_probe": "200|https://www.hbea.edu.cn/robots.txt|0.592882",
+      "homepage_probe": "200|https://www.hbea.edu.cn/|0.128930"
+    },
+    "湖南省教育考试院": {
+      "base": "https://jyt.hunan.gov.cn/sjyt/hnsjyksy/",
+      "robots_probe": "404|https://jyt.hunan.gov.cn/sjyt/hnsjyksy/robots.txt|0.628478",
+      "homepage_probe": "000|https://jyt.hunan.gov.cn/sjyt/hnsjyksy/|12.001537"
+    },
+    "江西省教育考试院": {
+      "base": "http://www.jxeea.cn",
+      "robots_probe": "404|http://www.jxeea.cn/robots.txt|0.057562",
+      "homepage_probe": "200|http://www.jxeea.cn/|0.186634"
+    }
+  }
+}

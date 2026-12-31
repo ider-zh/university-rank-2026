@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
-const years = [2025, 2026];
+const defaultYears = [2025, 2026];
 
 // Derive the directory from accepted rows, including schools with only major lines.
 // A name match is useful for review, never sufficient to create a QID link.
-export function scanSchools(read = json) {
+export function scanSchools(read = json, years = defaultYears) {
   const directory = {};
   const stats = {};
   for (const year of years) {

@@ -1,0 +1,31 @@
+{
+  "version": "v1-2026-batch2",
+  "checked_at_utc": "2026-12-19T08:55:03.129408+00:00",
+  "record_count": 42394,
+  "errors": [],
+  "warnings": [
+    "conflicting duplicate groups present; see quality.json"
+  ],
+  "distribution": {
+    "by_province": {
+      "山东": 23853,
+      "浙江": 18541
+    },
+    "by_line_type": {
+      "投档线": 42394
+    },
+    "by_score_status": {
+      "blank": 23853,
+      "numeric": 18541
+    },
+    "by_rank_status": {
+      "numeric": 41253,
+      "suppressed": 1,
+      "blank": 1140
+    },
+    "by_qid_status": {
+      "exact-name": 38404,
+      "unresolved": 3990
+    }
+  }
+}

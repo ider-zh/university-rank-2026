@@ -100,7 +100,7 @@ function image(item, release, folder, id) {
 if (frozen) {
   for (const [name, sha] of Object.entries(frozen.members ?? {})) {
     assert(name.startsWith(media + '/') || name.startsWith('school-profiles/v1/' + catalog + '/') ||
-      /^data\/gaokao-202[56]\//.test(name) || name === 'news/bennu.png', 'Invalid frozen section');
+      /^data\/gaokao-20\d{2}\//.test(name) || name === 'news/bennu.png', 'Invalid frozen section');
     assert(typeof sha === 'string' && hash.test(sha));
     files.set(name, sha);
   }
@@ -294,7 +294,10 @@ async function extras() {
       emit(path, supplement('content', read(path, catalog), id, catalog));
     }
   }
-  if (frozen && !files.has('data/gaokao-2025/index.json') && !files.has('data/gaokao-2026/index.json')) {
+  const gaokaoYears = [...new Set([...files.keys()]
+    .map(name => /^data\/gaokao-(20\d{2})\/index\.json$/.exec(name))
+    .filter(Boolean).map(m => Number(m[1])))].sort((a, b) => a - b);
+  if (frozen && gaokaoYears.length === 0) {
     config('gaokao-links', []);
     config('gaokao-campus-codes', []);
     emit('data/admissions-schools.json', {});
@@ -304,12 +307,12 @@ async function extras() {
     if (path === 'src/data/catalog.json') return { release: catalog };
     if (path === 'src/data/gaokao-links.json') return meta('gaokao-links');
     return read(path.slice(7));
-  });
+  }, gaokaoYears.length ? gaokaoYears : [2025, 2026]);
   emit('data/admissions-schools.json', directory);
   for (const key of ['links', 'campus-codes']) {
     config('gaokao-' + key, await admissions(key, () => meta('gaokao-' + key)));
   }
-  for (const year of [2025, 2026]) {
+  for (const year of (gaokaoYears.length ? gaokaoYears : [2025, 2026])) {
     const dir = 'data/gaokao-' + year + '/';
     const json = path => read(path.slice(7));
     const index = await gaokao(year, 'index.json', json);
