@@ -31,6 +31,25 @@ AFFILIATE = re.compile(
 )
 VIDEO = {"youtube", "bilibili"}
 
+_YOUTUBE_ALIASES = {}
+
+
+def configure_youtube_aliases(mapping):
+    """Register pinned vanity-to-channel mappings verified via the YouTube Data API."""
+    cleaned = {}
+    for vanity, channel_id in dict(mapping).items():
+        require(isinstance(vanity, str) and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{2,79}", vanity)
+                and vanity.lower() not in RESERVED and not vanity.startswith(("@", "UC"))
+                and not vanity.endswith((".", "-", ".php", ".html")) and ".." not in vanity,
+                "invalid vanity alias")
+        require(isinstance(channel_id, str) and re.fullmatch(r"UC[A-Za-z0-9_-]{22}", channel_id),
+                "invalid channel id")
+        cleaned[vanity] = channel_id
+    for key, value in cleaned.items():
+        if key in _YOUTUBE_ALIASES:
+            require(_YOUTUBE_ALIASES[key] == value, "conflicting vanity alias")
+    _YOUTUBE_ALIASES.update(cleaned)
+
 
 def stamp(value):
     require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", value),
@@ -47,6 +66,10 @@ def identity(platform, url):
     spec = SPEC[platform]
     prefix = spec.get("account_id", spec.get("handle"))
     path = parsed.path.removesuffix("/")
+    if (platform == "youtube" and host == "youtube.com" and path.startswith("/")
+            and not path.startswith(("/channel/", "/@")) and path[1:] in _YOUTUBE_ALIASES):
+        target = _YOUTUBE_ALIASES[path[1:]]
+        return target, "https://www.youtube.com/channel/" + target
     if platform == "x" and host == "twitter.com":
         host = "x.com"
     if platform == "youtube" and path.startswith("/@"):
