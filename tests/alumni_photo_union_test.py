@@ -99,6 +99,23 @@ class UnionRunnerScriptTest(unittest.TestCase):
         # Original row untouched (pure)
         self.assertIn("<b>PhD</b>", row["agent"]["people"][0]["descriptions"]["en"])
 
+class NoChangeBatchTest(unittest.TestCase):
+    def test_no_change_skips_issue(self):
+        from unittest.mock import patch
+        from infra.unirank_migration.alumni_photo_publish import publish_photo_batch
+        row = {"agent": {"schoolQid": "Q13371"}}
+        calls = []
+        def fake_call(op, host, params, **extra):
+            calls.append(op)
+            if op == "snapshot":
+                return {"anchor": {"seq": 5}, "baseSchools": ["Q13371"]}
+            if op == "check":
+                return {"version": "v" * 64, "approval": "a" * 64, "changed": []}
+            raise AssertionError("unexpected op " + op)
+        with patch("infra.unirank_migration.alumni_photo_publish.call_op", side_effect=fake_call):
+            r = publish_photo_batch([row], "d" * 64, apply=True)
+        self.assertTrue(r["noChange"])
+        self.assertNotIn("issue", calls)
 
 
 if __name__ == "__main__":

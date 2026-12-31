@@ -538,7 +538,12 @@ def publish_photo_batch(rows, data_version, apply=False, hosts=("229", "227")):
     ch227 = call_op("check", hosts[1], params)
     assert ch229 == ch227, ("cross-host decision mismatch", ch229, ch227)
     if not apply:
-        return {"applied": False, "check": ch229, "priorSchools": snap["baseSchools"]}
+        return {"applied": False, "check": ch229, "priorSchools": snap["baseSchools"],
+                "noChange": not bool(ch229["changed"])}
+    if not ch229["changed"]:
+        # Projection already equals active site rows; do not re-issue same version seal.
+        return {"applied": True, "noChange": True, "version": ch229["version"],
+                "approval": ch229["approval"], "batch": None, "commit": None, "result": None}
 
     issued = call_op("issue", hosts[0], params, version=ch229["version"], approval=ch229["approval"])
     call_op("ship", hosts[0], params, issued=issued)

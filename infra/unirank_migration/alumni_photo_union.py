@@ -551,8 +551,8 @@ def publish_next_wave(batch_size=80, data_version=None, upload_workers=3, upload
         for r in clean:
             q = r["agent"]["schoolQid"]
             ledger_updates[q] = (data_version, "published",
-                                 dict(siteVersion=res["version"], commit=res["commit"],
-                                      publishedBatch=res["batch"]))
+                                 dict(siteVersion=res["version"], commit=res.get("commit"),
+                                      alreadyLive=bool(res.get("noChange"))))
     for q, err in blocked.items():
         ledger_updates[q] = (data_version, "blocked", dict(reason=err[-700:]))
     if ledger_updates:
@@ -566,5 +566,5 @@ def publish_next_wave(batch_size=80, data_version=None, upload_workers=3, upload
         "published": len(clean) if res else 0, "blocked": len(blocked),
         "deferredUploadErrors": upload_errors, "blockedSchools": blocked,
         "siteVersion": res["version"] if res else None,
-        "commit": res["commit"] if res else None, "preparedRemaining": rem,
+        "commit": res.get("commit") if res else None, "preparedRemaining": rem,
     }
