@@ -274,8 +274,8 @@ if op == "issue":
     approval = save(P / "approvals", encode(data), version)
     assert site.prepare(folder, P / "staging", approval) == version
     seq = anchor["seq"] + 1
-    timing = P / "timing" / (version + ".json")
-    if timing.exists():
+    timing = P / "timing" / (sha(version) + ".json")
+    if timing.is_file():
         stored = json.loads(read(timing))
         assert isinstance(stored.get("created"), str) and stored["approval"] == up and stored["anchor"] == anchor
         created = stored["created"]
