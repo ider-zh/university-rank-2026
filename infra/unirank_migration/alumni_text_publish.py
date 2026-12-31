@@ -510,8 +510,16 @@ raise SystemExit("unknown op: " + op)
 
 
 def rolling_source():
-    raw = LOCAL_ROLLING.read_bytes()
-    return raw, hashlib.sha256(raw).hexdigest()
+    if LOCAL_ROLLING.is_file():
+        raw = LOCAL_ROLLING.read_bytes()
+        return raw, hashlib.sha256(raw).hexdigest()
+    for sub in ("workspace", "project"):
+        candidate = (Path.home() / sub / "unirank-alumni/253/publish/tools"
+                     / TOOL_DIR_NAME / "rolling.py")
+        if candidate.is_file():
+            raw = candidate.read_bytes()
+            return raw, hashlib.sha256(raw).hexdigest()
+    raise FileNotFoundError("pinned rolling.py not found on this host")
 
 
 def build_remote_script(rolling_raw, body_params):

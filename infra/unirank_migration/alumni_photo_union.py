@@ -405,7 +405,7 @@ def runner_progress(host="229", tail_lines=6):
 
 
 # ---------------------------------------------------------------------------
-# Publisher on 230
+# Publisher orchestration (runs on 229, or from an operator host via SSH)
 # ---------------------------------------------------------------------------
 
 def _ssh_python(host, script, timeout=180):
