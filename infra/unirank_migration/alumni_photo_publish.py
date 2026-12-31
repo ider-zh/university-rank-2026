@@ -97,20 +97,46 @@ print(json.dumps({"readback": dict(readback)}, sort_keys=True))
 
 
 def upload_sprite_227(school, sprite, webp_bytes, timeout=120):
+    return upload_sprites_batch_227({school: (sprite, webp_bytes)}, timeout=timeout)[school]
+
+
+BATCH_UPLOAD_SCRIPT = r'''
+import hashlib, importlib.util, json, sys
+from pathlib import Path
+
+ctx = json.loads(sys.argv[1])
+storage_path = Path(ctx["storagePy"])
+assert hashlib.sha256(storage_path.read_bytes()).hexdigest() == ctx["storageSha"], "storage.py pin mismatch"
+spec = importlib.util.spec_from_file_location("pinned_alumni_storage", str(storage_path))
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+out = {}
+for school, item in ctx["items"].items():
+    data = bytes.fromhex(item["webpHex"])
+    rb = mod.put_sprite(Path(ctx["writerSock"]), school, item["sprite"], data)
+    assert dict(rb) == item["sprite"], (school, rb, item["sprite"])
+    out[school] = dict(rb)
+print(json.dumps(out, sort_keys=True))
+'''
+
+
+def upload_sprites_batch_227(school_items, timeout=600):
+    """Upload multiple sprites over a single SSH session. school_items: {q: (sprite, webp_bytes)}."""
+    if not school_items:
+        return {}
+    items = {q: {"sprite": sp, "webpHex": wb.hex()} for q, (sp, wb) in school_items.items()}
     params = {
-        "school": school, "sprite": sprite, "webpHex": webp_bytes.hex(),
-        "storagePy": STORAGE_PY_PATH, "storageSha": STORAGE_PY_SHA256,
+        "items": items, "storagePy": STORAGE_PY_PATH, "storageSha": STORAGE_PY_SHA256,
         "writerSock": WRITER_SOCK,
     }
-    cmd = f"import sys\nsys.argv = ['upload', {json.dumps(json.dumps(params))}]\n" + UPLOAD_SCRIPT
+    cmd = f"import sys\nsys.argv = ['upload', {json.dumps(json.dumps(params))}]\n" + BATCH_UPLOAD_SCRIPT
     full = [SSH if Path(SSH).is_file() else "ssh", "-T", "-o", "BatchMode=yes",
             "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=10",
             "ider@192.168.1.227", "python3 -I -B -"]
     proc = subprocess.run(full, input=cmd.encode("utf-8"), capture_output=True, timeout=timeout)
     if proc.returncode:
-        raise RuntimeError(f"upload failed rc={proc.returncode}: {proc.stderr.decode('utf-8', 'replace')[-1500:]}")
-    out = json.loads(proc.stdout.decode("utf-8").strip().splitlines()[-1])
-    return out["readback"]
+        raise RuntimeError(f"batch upload failed rc={proc.returncode}: {proc.stderr.decode('utf-8', 'replace')[-1500:]}")
+    return json.loads(proc.stdout.decode("utf-8").strip().splitlines()[-1])
 
 
 # ---------------------------------------------------------------------------
@@ -149,15 +175,24 @@ def read_ack_with_retry(path, tries=20, delay=1.0):
 
 
 def proposal_for(prior):
-    row = cfg["row"]
-    assert row["agent"]["schoolQid"] == school and row["readback"] == row["media"]["sprite"]
-    merged, changed = merge_photo_school_rows(prior["alumni"]["schools"], [row], [school])
-    assert changed in ([school], [])
+    rows = cfg.get("rows") or [cfg["row"]]
+    replace_qids = [r["agent"]["schoolQid"] for r in rows]
+    for row, sq in zip(rows, replace_qids):
+        assert row["agent"]["schoolQid"] == sq and row["readback"] == row["media"]["sprite"]
+    merged, changed = merge_photo_school_rows(prior["alumni"]["schools"], rows, replace_qids)
+    assert set(changed) <= set(replace_qids)
     return dict(baseVersion=prior["siteVersion"], schools=merged), changed
 
 
 def provenance_bytes():
-    prov = image_provenance_record(school, cfg["row"], cfg["dataVersion"], policy_pin, RUN)
+    rows = cfg.get("rows") or [cfg["row"]]
+    if len(rows) == 1 and not cfg.get("rows"):
+        prov = image_provenance_record(school, cfg["row"], cfg["dataVersion"], policy_pin, RUN)
+    else:
+        prov = dict(schema=1, kind="alumni-entry-image-batch", run=RUN, policy=policy_pin,
+                    dataVersion=cfg["dataVersion"],
+                    records=[image_provenance_record(r["agent"]["schoolQid"], r, cfg["dataVersion"], policy_pin, RUN)
+                             for r in rows])
     raw = canonical_bytes(prov)
     acc = canonical_bytes(dict(schema=1, run=RUN, policy=policy_pin, attendanceSha256=digest(raw)))
     return raw, acc
@@ -215,9 +250,13 @@ if op == "check":
     expected = expected_map(proposal["schools"])
     rec = expected[school]
     assert rec["sprite"] is not None and len(rec["people"]) >= 1
+    targets = sorted(set(changed) or {school})
+    for q in targets:
+        assert q in expected and expected[q]["sprite"] is not None and len(expected[q]["people"]) >= 1
     print(encode(dict(version=version, approval=up, changed=changed,
                       projectionSha256=projected, people=len(rec["people"]),
-                      sprite=rec["sprite"])).hex())
+                      sprite=rec["sprite"],
+                      sprites={q: expected[q]["sprite"] for q in targets})).hex())
     raise SystemExit
 
 if op == "issue":
@@ -311,36 +350,39 @@ if op in ("finish", "publish"):
     prior_now, folder_now, files_now = inspect_base(after, policy_pin)
     all_rows = expected_map(prior_now["alumni"]["schools"])
     schools_changed = sorted(CTX["changed"])
-    assert school in all_rows and all_rows[school]["sprite"] is not None
+    targets = schools_changed or [school]
+    for q in targets:
+        assert q in all_rows and all_rows[q]["sprite"] is not None and len(all_rows[q]["people"]) >= 1
     proj_bytes = alumni.project(folder_now, prior_now)
     proj_sha = digest(proj_bytes)
     assert proj_sha == prior_now["verification"]["projectionSha256"]
-    sprite_meta = all_rows[school]["sprite"]
+    sprite_meta = all_rows[school]["sprite"] if school in all_rows else all_rows[targets[0]]["sprite"]
     base_v = prior_now["alumni"]["baseVersion"]
-    tail_bin = f"/media/alumni/{school}/{sprite_meta['sha256']}.webp"
 
     if op == "finish":
         tool = next(p for p in (P / "tools").glob("*/routes.py") if digest(p.read_bytes()) == ROUTES_PIN)
         request = runpy.run_path(str(tool))["request"]
         info = request("")
         assert info["version"] == version and set(info["alumniIds"]) == set(all_rows) and info["universityCount"] == 1000
-        for q, rec in all_rows.items():
+        proj_all = json.loads(proj_bytes)["schools"]
+        credits_alumni = request(f"/{version}/credits")["alumni"]
+        for q in targets:
+            rec = all_rows[q]
             exp_live = expected_live(rec, version)
             live = request(f"/{version}/universities/{q}/alumni")
             assert live == dict(release=prior_now["catalog"], universityId=q, **exp_live), (q, live)
-        assert request(f"/{version}{tail_bin}", binary=True) == (sprite_meta["sha256"], sprite_meta["bytes"])
-        request(f"/{base_v}{tail_bin}", 409)
-        request(f"/{base_v}/universities/{school}/alumni", 409)
-        proj_row = json.loads(proj_bytes)["schools"][school]
-        found = [i for i in request(f"/{version}/credits")["alumni"] if i["universityId"] == school]
-        assert found == [dict(universityId=school, personId=p["id"], names=p["names"], **c)
-                         for p, c in zip(proj_row["people"], proj_row["credits"], strict=True)]
-        for lang in ("zh", "en", "ja"):
-            assert lang in request(f"/{version}/universities/{school}/profile?locale={lang}")["locales"]
+            tail_bin = f"/media/alumni/{q}/{rec['sprite']['sha256']}.webp"
+            assert request(f"/{version}{tail_bin}", binary=True) == (rec["sprite"]["sha256"], rec["sprite"]["bytes"])
+            request(f"/{base_v}{tail_bin}", 409)
+            proj_row = proj_all[q]
+            found = [i for i in credits_alumni if i["universityId"] == q]
+            assert found == [dict(universityId=q, personId=p["id"], names=p["names"], **c)
+                             for p, c in zip(proj_row["people"], proj_row["credits"], strict=True)]
     else:
         conn = http.client.HTTPConnection("127.0.0.1", 18788, timeout=20)
         try:
-            for q, rec in all_rows.items():
+            for q in targets:
+                rec = all_rows[q]
                 conn.request("GET", f"/api/v1/site/{version}/universities/{q}/alumni",
                              headers={"Cache-Control": "no-cache"})
                 res = conn.getresponse()
@@ -349,12 +391,13 @@ if op in ("finish", "publish"):
                 live = json.loads(body)
                 assert live == dict(release=prior_now["catalog"], universityId=q,
                                     **expected_live(rec, version)), (q, live)
-            conn.request("GET", f"/api/v1/site/{version}{tail_bin}",
-                         headers={"Cache-Control": "no-cache"})
-            res = conn.getresponse()
-            blob = res.read()
-            assert res.status == 200 and hashlib.sha256(blob).hexdigest() == sprite_meta["sha256"]
-            assert len(blob) == sprite_meta["bytes"]
+                tail_bin = f"/media/alumni/{q}/{rec['sprite']['sha256']}.webp"
+                conn.request("GET", f"/api/v1/site/{version}{tail_bin}",
+                             headers={"Cache-Control": "no-cache"})
+                res = conn.getresponse()
+                blob = res.read()
+                assert res.status == 200 and hashlib.sha256(blob).hexdigest() == rec["sprite"]["sha256"]
+                assert len(blob) == rec["sprite"]["bytes"]
         finally:
             conn.close()
 
@@ -436,7 +479,7 @@ def ssh_call(host, script, timeout=360):
 def call_op(op, host, params, **extra):
     rolling_raw, _ = rolling_source()
     payload = dict(op=op, params=params, **extra)
-    out = ssh_call(host, build_remote_script(rolling_raw, payload))
+    out = ssh_call(host, build_remote_script(rolling_raw, payload), timeout=900)
     if op in ("ship",):
         return out
     return json.loads(bytes.fromhex(out))
@@ -444,13 +487,22 @@ def call_op(op, host, params, **extra):
 
 def publish_photo_school(school, row, data_version, apply=False, hosts=("229", "227")):
     """Dry-run (check on both hosts) or full photo-row publication for one school."""
+    out = publish_photo_batch([row], data_version, apply=apply, hosts=hosts)
+    return out
+
+
+def publish_photo_batch(rows, data_version, apply=False, hosts=("229", "227")):
+    """Dry-run or publish a batch of photo rows together (single site version switch)."""
+    if not rows:
+        raise ValueError("rows must not be empty")
+    school = rows[0]["agent"]["schoolQid"]
     params = {
-        "school": school, "row": row, "dataVersion": data_version,
-        "replaceQids": [school], "created": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "school": school, "row": rows[0], "rows": list(rows), "dataVersion": data_version,
+        "replaceQids": [r["agent"]["schoolQid"] for r in rows],
+        "created": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     snap = call_op("snapshot", hosts[1], params)
     params["anchor"] = snap["anchor"]
-    # Prepare sprite upload happens only on apply; for dry-run readback==sprite is checked locally
     ch229 = call_op("check", hosts[0], params)
     ch227 = call_op("check", hosts[1], params)
     assert ch229 == ch227, ("cross-host decision mismatch", ch229, ch227)

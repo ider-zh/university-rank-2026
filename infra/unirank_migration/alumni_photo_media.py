@@ -391,13 +391,22 @@ if not proxy:
 school = PARAMS["school_qid"]
 src_root = Path(PARAMS["source_root"])
 cand_file = src_root / "schools" / (school + ".jsonl")
+if not cand_file.is_file():
+    raise SystemExit("no eligible face-cropped people found")
 src_file = src_root / "sources" / (school + ".jsonl")
-data_version = hash_bytes((src_root / "batch.json").read_bytes())
-if data_version != PARAMS["data_version"]:
-    raise SystemExit("data version mismatch")
+if PARAMS.get("manifest_path"):
+    manifest_bytes = Path(PARAMS["manifest_path"]).read_bytes()
+    if hash_bytes(manifest_bytes) != PARAMS["manifest_sha256"]:
+        raise SystemExit("manifest sha256 mismatch")
+data_version = PARAMS["data_version"]
+if not PARAMS.get("manifest_path"):
+    legacy_dv = hash_bytes((src_root / "batch.json").read_bytes())
+    if legacy_dv != data_version:
+        raise SystemExit("data version mismatch")
 
 candidates = [json.loads(l) for l in cand_file.read_text(encoding="utf-8").splitlines() if l.strip()]
-sources = {r["personQid"]: r for r in (json.loads(l) for l in src_file.read_text(encoding="utf-8").splitlines() if l.strip())}
+sources = {r["personQid"]: r for r in (json.loads(l) for l in src_file.read_text(encoding="utf-8").splitlines() if l.strip())} if src_file.is_file() else {}
+require_sources_attendance = PARAMS.get("require_sources_attendance", True)
 candidates.sort(key=lambda r: r["rank"])
 
 # Select candidates grounded in Wikidata P69 attendance to school + entry image + 3-lang descriptions
@@ -415,11 +424,11 @@ for c in candidates:
         continue
     if school not in p69_school_ids(c.get("statements")):
         continue
-    if pid not in sources:
+    if require_sources_attendance and pid not in sources:
         continue
     seen_person.add(pid)
     seeds.append({"id": pid, "rank": rank, "names": names, "descriptions": desc, "p18": p18,
-                  "attendanceEvidenceCount": len(sources[pid].get("attendance") or ())})
+                  "attendanceEvidenceCount": len(sources.get(pid, {}).get("attendance") or ())})
 
 # Limit probe pool generously so face/mime failures can be filled from next ranks
 pool = seeds[:PARAMS.get("pool_size", 45)]
@@ -590,7 +599,7 @@ OPENCC_DIR_229 = PARAMS.get("opencc_dir") or DEFAULT_OPENCC_DIR_REMOTE
 def _opencc_batch_229(batch):
     _env = dict(_os.environ)
     _env["OPENCC_INPUT_JSON"] = json.dumps(list(batch), ensure_ascii=False)
-    _r = _sp.run(["node", "--input-type=module", "-e", __OPENCC_SCRIPT__],
+    _r = _sp.run([PARAMS.get("node_bin") or "node", "--input-type=module", "-e", __OPENCC_SCRIPT__],
                  cwd=OPENCC_DIR_229, env=_env, capture_output=True, timeout=120)
     if _r.returncode != 0:
         raise RuntimeError("229 opencc-js failed: " + _r.stderr.decode("utf-8", "replace")[-800:])
@@ -610,7 +619,7 @@ summary = {k: v for k, v in prepared.items()}
 summary["preparedDir"] = str(OUT / "prepared")
 summary["stem"] = stem
 summary["people"] = [{"id": x["id"], "rank": x["rank"], "en": x["names"].get("en"),
-                      "zh": x["names"].get("zh")} for x in chosen]
+                      "zh": x["names"].get("zh")} for x in agent_people]
 print(json.dumps(summary, ensure_ascii=False))
 '''
 
@@ -627,23 +636,30 @@ def run_remote_python(host, python_bin, script, argv=(), timeout=600, extra_args
     return proc.stdout.decode("utf-8", "replace")
 
 
-def prepare_school_photos(school_qid="Q13371", data_version=DEFAULT_DATA_VERSION if False else None,
-                          source_root="/home/ider/workspace/unirank-alumni/253/workflow/alumni-pilot6-02/inputs/source",
-                          limit=16, pool_size=45, out_dir=DEFAULT_OUT_DIR, host="229", venv_python=DEFAULT_PHOTO_VENV_PYTHON,
-                          opencc_dir=DEFAULT_OPENCC_DIR):
-    # Compute data_version on 229 from pinned batch.json if not supplied
+def build_prepare_script(params):
     script = (REMOTE_PREPARE.replace("__PURE_SOURCE__", pure_source())
               .replace("__OPENCC_SCRIPT__", repr(OPENCC_NODE_SCRIPT))
               .replace("DEFAULT_OPENCC_DIR_REMOTE", repr(DEFAULT_OPENCC_DIR)))
-    # Compute data_version locally from known constant if None via remote python call
+    return f"import sys\nsys.argv = ['prepare', {json.dumps(json.dumps(params, ensure_ascii=False))}]\n" + script
+
+
+def prepare_school_photos(school_qid="Q13371", data_version=None,
+                          source_root="/home/ider/workspace/unirank-alumni/253/workflow/alumni-pilot6-02/inputs/source",
+                          limit=16, pool_size=45, out_dir=DEFAULT_OUT_DIR, host="229", venv_python=DEFAULT_PHOTO_VENV_PYTHON,
+                          opencc_dir=DEFAULT_OPENCC_DIR, manifest_path=None, manifest_sha256=None,
+                          require_sources_attendance=True, node_bin=None):
+    # Compute data_version on 229 from pinned manifest/batch.json if not supplied
     if data_version is None:
+        pin_file = manifest_path or f"{source_root}/batch.json"
         out = run_remote_python(host, "python3", (
             "import hashlib,sys; from pathlib import Path; "
-            f"print(hashlib.sha256(Path({source_root!r}).joinpath('batch.json').read_bytes()).hexdigest())"
+            f"print(hashlib.sha256(Path({pin_file!r}).read_bytes()).hexdigest())"
         ))
         data_version = out.strip().splitlines()[-1]
     params = {"school_qid": school_qid, "source_root": source_root, "data_version": data_version,
-              "limit": limit, "pool_size": pool_size, "out_dir": out_dir, "opencc_dir": opencc_dir}
-    cmd_script = f"import sys\nsys.argv = ['prepare', {json.dumps(json.dumps(params, ensure_ascii=False))}]\n" + script
+              "limit": limit, "pool_size": pool_size, "out_dir": out_dir, "opencc_dir": opencc_dir,
+              "manifest_path": manifest_path, "manifest_sha256": manifest_sha256,
+              "require_sources_attendance": require_sources_attendance, "node_bin": node_bin}
+    cmd_script = build_prepare_script(params)
     raw = run_remote_python(host, venv_python, cmd_script, timeout=600)
     return json.loads(raw.strip().splitlines()[-1])
