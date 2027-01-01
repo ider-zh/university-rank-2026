@@ -149,9 +149,39 @@ def host(url):
     return h.removeprefix("www.")
 
 
+NON_INSTITUTIONAL = (
+    "facebook.com", "youtube.com", "instagram.com", "twitter.com", "x.com", "linkedin.com",
+    "wikipedia.org", "wikimedia.org", "bing.com", "yahoo.com", "t.me", "vk.com", "weibo.com",
+)
+
+
+def non_institutional(domain):
+    return (domain.startswith("google.") or domain.startswith("youtube.")
+            or any(domain == d or domain.endswith("." + d) for d in NON_INSTITUTIONAL))
+
+
 def official(row, url):
     domain = host(url)
     return any(domain == host(v) or domain.endswith("." + host(v)) for v in row["websites"])
+
+
+def trusted_url(row, url, migrated):
+    domain = host(url)
+    return official(row, url) or any(domain == m or domain.endswith("." + m) for m in migrated)
+
+
+def migrated_domains(root, row):
+    found = set()
+    for label in ("home",):
+        path = root / "web" / row["qid"] / (label + ".json")
+        if path.exists():
+            try:
+                md = decode(path.read_bytes()).get("record", {}).get("evidence", {}).get("migratedDomain")
+            except Exception:
+                md = None
+            if isinstance(md, str) and md and not non_institutional(md):
+                found.add(md)
+    return found
 
 
 def query(row, group):
@@ -197,13 +227,15 @@ def website_plan(row):
 def link_plan(row, receipts, limit=4):
     chosen = {}
     seen = {a for a in row["websites"]}
+    migrated = {p.get("record", {}).get("evidence", {}).get("migratedDomain") for p in receipts} - {None}
+    migrated = {m for m in migrated if isinstance(m, str) and m and not non_institutional(m)}
     for p in receipts:
         data = p.get("record", {})
         if data.get("state") != "ok":
             continue
         seen.add(data.get("url"))
         for label, url in data.get("links", []) + [[x["title"], x["url"]] for x in data.get("results", [])]:
-            if url in seen or not official(row, url) or EXCLUDE.search(label + " " + url):
+            if url in seen or not trusted_url(row, url, migrated) or EXCLUDE.search(label + " " + url):
                 continue
             try:
                 safe(url)
@@ -319,19 +351,31 @@ def acquire(root, plan, db, row, route, transport=remote_web.execute):
             rec = {"state": "error", "reason": "prior-restriction"}
             report["attempt"] = 0
         else:
-            call_opts = (dict(opts, site="auto")
-                         if action == "search" and os.getenv("RESEARCH_SEARCH_FALLBACK", "1") != "0"
-                         else opts)
+            if action == "search":
+                call_opts = (dict(opts, site="auto")
+                             if os.getenv("RESEARCH_SEARCH_FALLBACK", "1") != "0"
+                             else opts)
+            elif os.getenv("RESEARCH_FETCH_PROXY", "1") != "0" and os.getenv("RESEARCH_PROXY_PROFILE"):
+                call_opts = dict(opts, proxy="preferred")
+            else:
+                call_opts = opts
             rec = read_task(db, "local", action, value, call_opts, plan["selectionSha256"], transport=read)
             if rec.get("reused") and rec.get("evidence", {}).get("sha256"):
                 report["responseDigest"] = rec["evidence"]["sha256"]
             if action == "download" and rec["state"] == "ok":
                 rec = pdf_text(root, db, rec)
             if rec["state"] == "ok" and action != "search":
-                if not official(row, rec["url"]) and host(rec["url"]) != host(value):
-                    rec = dict(rec, state="error", reason="identity-redirect")
-                elif not rec["evidence"].get("text_sha256"):
-                    rec = dict(rec, state="error", reason="empty")
+                final_host = host(rec["url"])
+                if (not official(row, rec["url"]) and final_host != host(value)
+                        and final_host not in migrated_domains(root, row)):
+                    if label == "home" and official(row, value) and not non_institutional(final_host):
+                        rec = dict(rec, evidence=dict(rec["evidence"], migratedDomain=final_host))
+                    else:
+                        rec = dict(rec, state="error", reason="identity-redirect")
+                elif label == "home" and final_host != host(value) and not non_institutional(final_host):
+                    rec = dict(rec, evidence=dict(rec["evidence"], migratedDomain=final_host))
+            if rec["state"] == "ok" and action != "search" and not rec["evidence"].get("text_sha256"):
+                rec = dict(rec, state="error", reason="empty")
             if restrict(rec.get("reason", "")):
                 save_json(stop, {"stepId": key, "state": rec["reason"]})
     except Exception as exc:

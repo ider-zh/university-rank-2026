@@ -121,7 +121,7 @@ def request(spec, env, address):
         cmd = ["curl", "-q", "--globoff", "--silent", "--show-error", "--proto", "=https",
                "--header", "Accept-Language: " + spec["language"], "--max-filesize",
                str(LIMIT), "--connect-timeout", "4", "--max-time", "10", "--write-out",
-               "\n%{response_code} %{proxy_used} %{http_connect} %{redirect_url}"]
+               "\n%{response_code} %{http_connect} %{redirect_url}"]
         if not via:
             cmd.extend(["--resolve", f"{host}:443:{address}"])
         cmd.append(url)
@@ -149,11 +149,10 @@ def request(spec, env, address):
         return {"state": failure(r.returncode, r.stderr, mode)}
     if mode == "http":
         raw, trailer = r.stdout.rsplit(b"\n", 1)
-        status, proxy_used, connect, redirect = trailer.decode().split(" ", 3)
-        if via != (proxy_used == "1"):
+        status, connect, redirect = trailer.decode().split(" ", 2)
+        # curl < 7.83 lacks %{proxy_used}; an HTTPS CONNECT tunnel with http_connect=200 is proxy-only.
+        if via != (connect == "200"):
             return {"state": "route-mismatch"}
-        if via and connect != "200":
-            return {"state": "proxy-error"}
         status = int(status)
         if 300 <= status < 400:
             return dict(state="redirect", status=status, location=urljoin(url, redirect))
@@ -230,8 +229,7 @@ def execute(spec):
             if via and proxy_mode == "preferred" and "direct" not in used_routes and state in TRANSPORT:
                 via = False
                 continue
-            if state == "redirect" and not via:
-                # Each redirected public origin gets its own DNS check and a direct first attempt.
+            if state == "redirect" and (not via or spec["mode"] == "http"):
                 spec = dict(spec, url=result["location"])
                 continue
             if state == "redirect":

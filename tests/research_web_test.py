@@ -88,6 +88,16 @@ class Routes(unittest.TestCase):
         self.assertEqual(self.request.call_count, 1)
         self.profile.assert_not_called()
 
+    def test_http_proxy_redirect_followed_over_proxy(self):
+        self.request.side_effect = [
+            dict(state="redirect", location="https://other.example.org/about"),
+            dict(state="ok", status=200, url="https://other.example.org/about", hops=1),
+        ]
+        result = reader.execute(dict(SPEC, mode="http", proxy="preferred"))
+        self.assertEqual(result["state"], "ok")
+        self.assertEqual([a["route"] for a in result["attempts"]], ["proxy", "proxy"])
+        self.assertEqual(self.request.call_args_list[1].args[0]["url"], "https://other.example.org/about")
+
 
 class Reader(unittest.TestCase):
     @patch("backend.agents.research.web.time.sleep")
@@ -155,11 +165,14 @@ class Reader(unittest.TestCase):
     @patch.object(subprocess, "run")
     def test_commands_do_not_contain_proxy_config_or_stderr(self, run):
         env = {"HOME": ".", "https_proxy": "sentinel"}
-        run.return_value = subprocess.CompletedProcess([], 0, b"test\n200 0 000 ", b"sentinel")
+        run.return_value = subprocess.CompletedProcess([], 0, b"test\n200 000 ", b"sentinel")
         self.assertEqual(reader.request(dict(SPEC, mode="http"), env, "")["state"], "route-mismatch")
-        run.return_value = subprocess.CompletedProcess([], 0, b"test\n200 1 200 ", b"sentinel")
+        run.return_value = subprocess.CompletedProcess([], 0, b"test\n200 200 ", b"sentinel")
         self.assertEqual(reader.request(dict(SPEC, mode="http"), env, "")["state"], "ok")
         self.assertIn("--globoff", run.call_args.args[0])
+        cmd = run.call_args.args[0]
+        self.assertFalse(any("proxy_used" in part for part in cmd))
+        self.assertTrue(any("%{http_connect}" in part for part in cmd))
         self.assertNotIn("sentinel", repr(run.call_args.args))
         run.return_value = subprocess.CompletedProcess([], 1, b"", b"sentinel")
         self.assertEqual(reader.request(SPEC, env, ""), {"state": "browser-error"})
@@ -446,6 +459,84 @@ class UnifiedSearch(unittest.TestCase):
                    return_value=mk_response(b"<p>ok</p>", URL)) as ex:
             Web("", None).fetch(URL)
         ex.assert_called_once()
+
+
+class MigratedDomainAcquire(unittest.TestCase):
+    def test_official_seed_redirect_domain_and_details_accepted(self):
+        from backend.agents.research.ranking import acquire as acq
+        row = {"qid": "Q777", "language": "en", "websites": ["https://old-seed.example/"],
+               "aliases": ["Borromaeum Seminary"], "title": "Borromaeum Seminary"}
+        plan = {"selectionSha256": "e" * 64}
+
+        def transport(spec):
+            url = spec["url"]
+            if url.startswith("https://old-seed.example"):
+                html = (b'<html><title>Borromaeum Seminary</title><body><a href="https://new-seminary.example/annual-report">'
+                        b'Annual report</a></body></html>')
+                return mk_response(html, "https://new-seminary.example/")
+            if url == "https://new-seminary.example/annual-report":
+                return mk_response(b"<p>Borromaeum Seminary has 450 students and 40 faculty.</p>", url)
+            return {"state": "forbidden", "attempts": []}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with acq.web_store(root, row) as db:
+                home = acq.acquire(root, plan, db, row, next(acq.website_plan(row)), transport)
+                self.assertEqual(home["resolution"], "ok")
+                self.assertEqual(home["record"]["evidence"].get("migratedDomain"), "new-seminary.example")
+                details = list(acq.link_plan(row, [home]))
+                self.assertTrue(any("new-seminary.example/annual-report" in d[3] for d in details))
+                got = [acq.acquire(root, plan, db, row, d, transport) for d in details]
+                self.assertTrue(any(p["resolution"] == "ok" for p in got))
+            self.assertEqual(home["stepId"],
+                             digest([plan["selectionSha256"], row["qid"], "home", "both", "fetch",
+                                     "https://old-seed.example/", {"language": "en", "mode": "http"}]))
+
+    def test_redirect_to_social_or_unofficial_start_still_rejected(self):
+        from backend.agents.research.ranking import acquire as acq
+        row = {"qid": "Q778", "language": "en", "websites": ["https://old-college.example/"],
+               "aliases": [], "title": "Old College"}
+        plan = {"selectionSha256": "f" * 64}
+
+        def transport(spec):
+            if "facebook.com" in spec["url"] or "old-college" in spec["url"]:
+                return mk_response(b"<p>Old College official group page with links</p>",
+                                   "https://facebook.com/oldcollege")
+            return mk_response(b"<p>Unrelated numbers 1234 students faculty</p>",
+                               "https://unrelated.example/about")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with acq.web_store(root, row) as db:
+                home = acq.acquire(root, plan, db, row, next(acq.website_plan(row)), transport)
+                self.assertNotEqual(home["resolution"], "ok")
+                self.assertEqual(home["record"].get("reason"), "identity-redirect")
+                chosen = list(acq.link_plan(row, [home]))
+                self.assertFalse(any("unrelated.example" in d[3] or "facebook.com" in d[3] for d in chosen))
+
+    def test_fetch_proxy_preferred_only_when_profile_enabled(self):
+        from backend.agents.research.ranking import acquire as acq
+        row = {"qid": "Q779", "language": "en", "websites": ["https://college.example/"],
+               "aliases": [], "title": "College"}
+        plan = {"selectionSha256": "a" * 64}
+        seen = []
+
+        def transport(spec):
+            seen.append(spec)
+            return mk_response(b"<p>College with 1200 students and 80 faculty members</p>", spec["url"])
+
+        route = ("home", "both", "fetch", "https://college.example/", {"language": "en", "mode": "http"})
+        with patch.dict(os.environ, {"RESEARCH_PROXY_PROFILE": "/tmp/test-profile"}):
+            with tempfile.TemporaryDirectory() as tmp:
+                with acq.web_store(Path(tmp), row) as db:
+                    acq.acquire(Path(tmp), plan, db, row, route, transport)
+        self.assertEqual(seen[-1].get("proxy"), "preferred")
+
+        with patch.dict(os.environ, {"RESEARCH_PROXY_PROFILE": "/tmp/test-profile", "RESEARCH_FETCH_PROXY": "0"}):
+            with tempfile.TemporaryDirectory() as tmp:
+                with acq.web_store(Path(tmp), row) as db:
+                    acq.acquire(Path(tmp), plan, db, row, route, transport)
+        self.assertNotIn("proxy", seen[-1])
 
     def test_acquire_uses_fallback_without_changing_step_id_or_locking(self):
         from backend.agents.research.ranking import acquire as acq

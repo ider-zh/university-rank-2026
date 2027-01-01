@@ -398,8 +398,8 @@ class Web:
             evidence["text_sha256"] = self.store.raw(page["text"].encode())
         return dict(page, url=final, evidence=evidence)
 
-    def download(self, url, referrer=None, language="zh"):
-        return self.fetch(url, mode="document", referrer=referrer, language=language)
+    def download(self, url, referrer=None, language="zh", proxy="auto"):
+        return self.fetch(url, mode="document", referrer=referrer, language=language, proxy=proxy)
 
 
 def read_task(store, host, action, value, options, batch, *, transport=None):
